@@ -307,7 +307,7 @@ enum = enum[enum.index('SI_ANGLE,', re.search(r'enum\s*\{', enum).end()):enum.in
 slot = [n.strip() for n in enum.split(',') if n.strip()].index('SI_OFFANIM')
 _, err = sim(PP + ROW, extra={'SIM_TEXTLOG': '1'})
 case('setting: from HOME: TAN (System), UP, OK (System > CG100+), 2 DOWN: the Power-off Animation row',
-     'Power-off Animation' in err, err[-300:])
+     'Power-off Picture' in err, err[-300:])      # (the row's label: Power-off Picture since 16 Dec)
 _, err0 = sim(CALC + ' SHIFT AC ON')
 case('setting: On for a fresh CG100+ (SHIFT AC plays the picture)', 'OFF played' in err0)
 case('setting: Boot Screen is gone from the page', 'Boot Screen' not in err)
@@ -318,7 +318,7 @@ w, h, d = ppm(top)
 sb = [y for y in range(0, h) if at(d, w, 381, y) == (0, 0, 0)]
 case('setting: the page has a scrollbar (more rows than shown)', len(sb) > 60, len(sb))
 _, errv = sim(PP + ROW, vanilla=True, extra={'SIM_TEXTLOG': '1'})
-case('setting: hidden with the extras off (no Power-off Animation row)', 'Power-off Animation' not in errv)
+case('setting: hidden with the extras off (no Power-off Animation row)', 'Power-off Picture' not in errv)
 
 
 def with_cfg(cfg, fn):

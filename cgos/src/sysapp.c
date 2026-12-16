@@ -897,7 +897,7 @@ static cgrow_t const cg_all[] = {
     { "Look", CK_HEAD, 0 },
     { "Theme", CK_THEME, SI_THEME },
     { "Full Screen", CK_FULL, CG_FULL },
-    { "Power-off Animation", CK_TOG, SI_OFFANIM },
+    { "Power-off Picture", CK_TOG, SI_OFFANIM },    /* (was "Power-off Animation": it ran into its toggle) */
     { "Power", CK_HEAD, 0 },
     { "Power Mode", CK_LIST, SI_POWERMODE },
     { "Start in CG100+", CK_TOG, SI_BOOTSTART },
