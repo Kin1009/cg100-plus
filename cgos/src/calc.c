@@ -3133,7 +3133,8 @@ os_next_t calc_run(void)
         keep_visible();
         draw();
         os_shift_exe = !tab && sel < 0 && edit < 0;
-        int k = wait_key();
+        bool consts = catalog_open_consts;
+        int k = consts ? K_CATALOG : wait_key();
         os_shift_exe = false;
         if(k >= 0 && (k & K_CLIPKEY)) {         /* KEYS1: a key while CLIP is on */
             clip_key(&cur, k & ~K_CLIPKEY, draw_behind);
@@ -3210,6 +3211,7 @@ os_next_t calc_run(void)
                 catalog_behind = draw_behind;
                 catalog_run(&cur, 0);
                 if(catalog_go_home) { hist_save(); return GO_HOME; }       /* SRCH2: a screen the search in All opened */
+                if(consts && os_key_last == K_BACK && m2_empty(line)) { hist_save(); return GO_HOME; }     /* nothing picked: the results again */
                 hist_postfix_ans(was_fresh);            /* HIST1: Ans in front of x! */
             }
             continue;

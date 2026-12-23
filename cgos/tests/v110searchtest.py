@@ -117,7 +117,7 @@ Q = [
     ('avogadro', None, 'Avogadro constant  Constants', ['Physico-Chemical']),
     ('boltzmann', None, 'Boltzmann constant  Constants', ['Physico-Chemical']),
     ('electron mass', None, 'Electron mass  Constants', ['Atomic & Nuclear']),
-    ('physical constants', None, 'Physical Constants  CATALOG', ['Universal', 'Adopted Values']),
+    ('physical constants', None, 'Physical Constants  CATALOG', ['Sci Constants', 'Universal', 'Adopted Values']),
     # AQA's short forms
     ('sd', None, 'Mean, SD, quartiles  1-Variable', ['List 1']),
     ('hcf', None, 'GCD(,)  GCD', ['GCD(']),
