@@ -757,6 +757,7 @@ static bool plain_key(int k)
     return k != K_SHIFT && k != K_ALPHA && k != K_FORMAT && !eq_types_something(k);
 }
 
+bool os_shift_arrow;
 int os_key_filter(int k)
 {
     key_del_repeats = key_accel = os_extras;        /* KEYS1: held DEL repeats with CG100+'s extras (lib/keys.c) */
@@ -818,7 +819,8 @@ int os_key_filter(int k)
         return k;
     }
     if(alpha_on && plain_key(k)) keypad_mod_clear();
-    if(shift_on && (k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT)) keypad_mod_clear();
+    os_shift_arrow = shift_on && (k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT);
+    if(os_shift_arrow) keypad_mod_clear();
     if(k == K_EXP10 && shift_on) {
         /* KEYS1: SHIFT x10 (the camera printed over the key): the screen capture, from
            any screen, as on the OS (capture.c). The app gets a second SHIFT, as after OFF,
