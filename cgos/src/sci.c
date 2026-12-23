@@ -2049,7 +2049,9 @@ static int list(char const *title, char const *(*name)(int), int n, int *lit_at,
     int at = *lit_at;
     int vis = (FR_H - VALUE_Y) / 24;
     osfont_t f = OSF_MATH;
+    int x = MENU_X;
     for(int i = 0; i < n; i++) if(18 + os_text_width(OSF_MATH, name(i)) > at_right(360)) f = OSF_MENU;
+    for(int i = 0; i < n; i++) if(x + os_text_width(f, name(i)) > at_right(360)) x = 18;        /* (the numbers' gap, where it fits) */
     key_wait_release();
     while(1) {
         if(at < *top) *top = at;
@@ -2061,7 +2063,8 @@ static int list(char const *title, char const *(*name)(int), int n, int *lit_at,
             int y = VALUE_Y + 24 * r;
             bool lit = *top + r == at;
             if(lit) { eq_bar(0, y, list_end(sb), y + 23, OS_BLACK); theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(sb), FR_Y + y + 23); }
-            eq_put(18, f == OSF_MATH ? y : y + 3, f, lit ? OS_WHITE : OS_BLACK, name(*top + r));
+            menu_number(1, y + 5, *top + r, lit ? OS_WHITE : OS_BLACK);
+            eq_put(x, f == OSF_MATH ? y : y + 3, f, lit ? OS_WHITE : OS_BLACK, name(*top + r));
             db_chevron(y, lit ? OS_WHITE : OS_BLACK);
         }
         if(sb) {
@@ -2077,7 +2080,9 @@ static int list(char const *title, char const *(*name)(int), int n, int *lit_at,
         if(k == K_UP) at = (at + n - 1) % n;
         if(k == K_DOWN) at = (at + 1) % n;
         at = list_page(k, at, *top, vis, n);
-        if(k == K_OK || k == K_RIGHT || k == K_EXE) return *lit_at = at;
+        int key = menu_num_key(k, n);
+        if(key >= 0) at = key;
+        if(key >= 0 || k == K_OK || k == K_RIGHT || k == K_EXE) return *lit_at = at;
     }
 }
 static sci_group_t const *lg;
