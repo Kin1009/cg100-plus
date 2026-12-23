@@ -2,8 +2,8 @@
    Equation app's Type style: "Question" blue in the maths font at (0, 24), three 48-row items from row 48
    (name in the menu font at x 18, row + 15; a picture at the right from x 295), the lit item a bar to
    list_end, a scroll bar by rows, the Type | Setup tabs. EXE, OK, RIGHT or NEXT TAB opens the type's
-   Setup (x_eqx.c, its Setup | Result tabs); BACK there comes back here. ALPHA (or a letter) opens the
-   old search by the question's words. The pictures are CG100+'s own
+   Setup (x_eqx.c, its Setup | Result tabs); BACK there comes back here. A letter's key opens the
+   search by the question's words. The pictures are CG100+'s own
    (logos.h), in the order of XS_. */
 #include "os.h"
 #include "theme.h"
@@ -110,7 +110,6 @@ int question_pick(int last)
 {
     if(last >= 0 && last < xs_shown()) go_to(last);
     key_wait_release();
-    bool alpha = false;
     while(1) {
         draw();
         dupdate();
@@ -122,13 +121,11 @@ int question_pick(int last)
         else if(k == K_PGDOWN) { qsel += 3; if(qsel >= n) qsel = n - 1; }
         else if(k == K_PGUP) { qsel -= 3; if(qsel < 0) qsel = 0; }
         else if(k == K_OK || k == K_EXE || k == K_RIGHT || k == K_NEXTTAB) { key_wait_release(); return list[qsel]; }
-        else if(k == K_ALPHA) { alpha = !alpha; continue; }
-        else if(alpha && letter_key(k)) {
-            /* the search by words, over this screen */
+        else if(letter_key(k)) {
+            /* the search by words, over this screen (with ALPHA before it or not: no letter's key does anything else here) */
             int t = catalog_solve_pick(draw, list[qsel], k);
             if(t >= 0) { go_to(t); key_wait_release(); return t; }
             if(t == -2) return -3;          /* a row of HOME's search (catalog.h) */
         }
-        alpha = false;
     }
 }

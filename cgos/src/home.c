@@ -13,7 +13,7 @@
    - the view scrolls by the least needed to keep the selection visible;
    - page up selects the first visible app, or if already there the page
      before; page down the same with the last visible app;
-   - an app's badge key (1-9, A-L) opens it directly (+ on: M opens Solve a Question, V101FIX).
+   - an app's badge key (1-9, A-L) opens it directly (+ on: M, or 0, opens Solve a Question, V101FIX).
    + on: CATALOG searches everything (homesearch.h); with it off the key does nothing here, as on the OS.
    CG100+ adds the other add-ins in storage as cells after Question, the way
    Casio's HOME shows add-ins on models that have them: the add-in's own
@@ -85,8 +85,8 @@ static int eact_index = -1;               /* EACT.g3a's place in the loader's li
 /* HOME has no input line, so it passes SHIFT and ALPHA on itself (+ on); home_alpha: the key just
    read came after ALPHA (or in A-LOCK) */
 static bool home_alpha;
-/* K_7 + ALPHA (or A-LOCK) types M: the Question badge */
-static bool solve_key(int k) { return k == K_7 && solve_n() && home_alpha; }
+/* K_7 + ALPHA (or A-LOCK) types M: the Question badge. 0 alone opens it too: no app has that key */
+static bool solve_key(int k) { return solve_n() && k == (home_alpha ? K_7 : K_0); }
 static void mod_off(void)
 {
     keypad_mod_clear();
