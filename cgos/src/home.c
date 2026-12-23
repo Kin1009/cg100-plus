@@ -43,6 +43,7 @@ int keypad_mod(void);   /* SHIFT/ALPHA status: K_7 + ALPHA types M */
 enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "x_eqx.h"
 #include "usblink.h"
+#include "sci.h"
 #include "gt.h"         /* keypad_type */
 void keypad_mod_clear(void);
 
@@ -75,6 +76,10 @@ static int link_n(void) { return os_extras ? 1 : 0; }
 #define EACT_AT (LINK_AT + 1)
 #define EACT_CELL (-3)
 static int eact_n(void) { return os_extras ? 1 : 0; }
+/* + on: Science after eActivity (badge P = K_4 + ALPHA): Chemistry and Biology (sci.c), which were rows of Database */
+#define SCI_AT (EACT_AT + 1)
+#define SCI_CELL (-4)
+static int scicell_n(void) { return os_extras && sci_subjects() ? 1 : 0; }
 bool cudb_run(void);     /* My Files, a row of eActivity's list: opened from here without EACT.g3a */
 static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 /* HOME has no input line, so it passes SHIFT and ALPHA on itself (+ on); home_alpha: the key just
@@ -110,7 +115,8 @@ static int cell_item(int c)
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
     if(link_n() && c == LINK_AT) return LINK_CELL;
     if(eact_n() && c == EACT_AT) return EACT_CELL;
-    int a = c >= APP_COUNT ? c - solve_n() - link_n() - eact_n() : c;
+    if(scicell_n() && c == SCI_AT) return SCI_CELL;
+    int a = c >= APP_COUNT ? c - solve_n() - link_n() - eact_n() - scicell_n() : c;
     return a < APP_COUNT ? place_app(a) : a;   /* (>= APP_COUNT: an add-in) */
 }
 static int app_cell(int a)
@@ -118,8 +124,8 @@ static int app_cell(int a)
     return app_place(a);
 }
 static int add_n(void) { return os_extras ? nadd : 0; }
-#define CELLS (APP_COUNT + add_n() + solve_n() + link_n() + eact_n())
-#define ADD_AT (APP_COUNT + solve_n() + link_n() + eact_n())     /* the first add-in's cell */
+#define CELLS (APP_COUNT + add_n() + solve_n() + link_n() + eact_n() + scicell_n())
+#define ADD_AT (APP_COUNT + solve_n() + link_n() + eact_n() + scicell_n())     /* the first add-in's cell */
 #define TOTAL_ROWS ((CELLS + COLS - 1) / COLS)
 #define MAX_SCROLL (TOTAL_ROWS - ROWS)
 
@@ -242,13 +248,14 @@ static bool addin_there(int k)
     return false;
 }
 
-/* ALPHA + these type P-Z: the badges after Question's M, Link's N and eActivity's O */
-#define ADD_KEYS 11
+/* ALPHA + these type Q-Z: the badges after Question's M, Link's N, eActivity's O and Science's P */
+#define ADD_KEYS 10
 static int const add_keys[ADD_KEYS] = {
-    K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0,
+    K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0,
 };
 static bool link_key(int k) { return k == K_8 && link_n() && home_alpha; }
 static bool eact_key(int k) { return k == K_9 && eact_n() && home_alpha; }
+static bool sci_key(int k) { return k == K_4 && scicell_n() && home_alpha; }
 
 /* USB1: the Link cell, drawn: a plug and its cable in the apps' colours, its name in the narrow font */
 static void draw_link(int x, int y, bool selected)
@@ -279,8 +286,8 @@ static void draw_link(int x, int y, bool selected)
     os_text(x + (CELL_W - w) / 2, y + 45, OSF_NARROW, OS_BLACK, "Link");
 }
 
-/* eActivity's cell: a page with thick lines of text (logos.h); the name in the narrow font */
-static void draw_eact(int x, int y, bool selected)
+/* eActivity's cell (a page with thick lines of text) and Science's (a flask): logos.h; the name in the narrow font */
+static void draw_logo_cell(int x, int y, bool selected, int logo, char badge, char const *name)
 {
     drect(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
     if(selected) {
@@ -290,12 +297,14 @@ static void draw_eact(int x, int y, bool selected)
             drect(x + 9 - i, y + 42 - i, x + 82 + i, y + 42 - i, OS_BLACK);
         }
     }
-    logo_draw(LOGO_EACT, x + 34, y + 8, selected);
-    draw_badge(x, y, 'O', selected);
+    logo_draw(logo, x + 34, y + 8, selected);
+    draw_badge(x, y, badge, selected);
     if(selected) lit_tile(x, y);
-    int w = os_text_width(OSF_NARROW, "eActivity");
-    os_text(x + (CELL_W - w) / 2, y + 45, OSF_NARROW, OS_BLACK, "eActivity");
+    int w = os_text_width(OSF_NARROW, name);
+    os_text(x + (CELL_W - w) / 2, y + 45, OSF_NARROW, OS_BLACK, name);
 }
+static void draw_eact(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_EACT, 'O', "eActivity"); }
+static void draw_sci(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_SCI, 'P', "Science"); }
 
 static void draw_addin(int k, int x, int y, bool selected)
 {
@@ -320,7 +329,7 @@ static void draw_addin(int k, int x, int y, bool selected)
         drect(x + 33, y + 11, x + 58, y + 36, page);
         os_text(x + 46 - os_text_width(OSF_BOLD, c) / 2, y + 15, OSF_BOLD, mark, c);
     }
-    if(k < ADD_KEYS) draw_badge(x, y, 'P' + k, selected);
+    if(k < ADD_KEYS) draw_badge(x, y, 'Q' + k, selected);
     if(selected) lit_tile(x, y);
     int len = (int)strlen(add_name[k]);
     char t[17];
@@ -497,6 +506,7 @@ static void draw_screen(void)
         if(it == SOLVE_CELL) { draw_solve(x, y, i == sel); continue; }
         if(it == LINK_CELL) { draw_link(x, y, i == sel); continue; }
         if(it == EACT_CELL) { draw_eact(x, y, i == sel); continue; }
+        if(it == SCI_CELL) { draw_sci(x, y, i == sel); continue; }
         if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
         draw_cell(it, x, y, i == sel);
     }
@@ -530,6 +540,7 @@ static void cells(int was)
         if(it == SOLVE_CELL) draw_solve(x, y, i == sel);
         else if(it == LINK_CELL) draw_link(x, y, i == sel);
         else if(it == EACT_CELL) draw_eact(x, y, i == sel);
+        else if(it == SCI_CELL) draw_sci(x, y, i == sel);
         else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
         else draw_cell(it, x, y, i == sel);
     }
@@ -614,9 +625,9 @@ static int home_pick(void)
             home_alpha = m == MOD_ALPHA || m == MOD_ALOCK;
             keypad_mod_clear();
         }
-        /* ALPHA and a letter N-Z: an add-in; with none there the key does nothing (not its number's app) */
+        /* ALPHA and a letter Q-Z: an add-in; with none there the key does nothing (not its number's app) */
         int add = -1;
-        if(home_alpha && k != K_7 && k != K_8 && k != K_9) {
+        if(home_alpha && k != K_7 && k != K_8 && k != K_9 && k != K_4) {
             for(int i = 0; i < ADD_KEYS; i++) if(k == add_keys[i]) add = i;
             if(add >= add_n()) continue;
         }
@@ -642,6 +653,20 @@ static int home_pick(void)
                 else draw();
             }
             link_run();
+            was = -1;
+            continue;
+        }
+        if((k == K_OK || k == K_EXE || sci_key(k)) && cell_item(sci_key(k) ? SCI_AT : sel) == SCI_CELL) {
+            /* Science opens as an app would; HOME or BACK comes back here */
+            if(sci_key(k)) {
+                int s0 = scroll;
+                was = sel;
+                sel = SCI_AT;
+                keep_visible();
+                if(scroll == s0 && !OS_SLOW) cells(was);
+                else draw();
+            }
+            science_run();
             was = -1;
             continue;
         }
