@@ -130,7 +130,7 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
             check('%s is %s' % (k, w), f(p) and f(p) == f(q), '-> %s %s' % (f(p), f(q)))
         # no memory for the forms' names (SIM_NOINDEX: that many times): the search says so, Database still opens every form
         none = 'Science: not enough memory'
-        look = lambda k, **e: [plain(m) for m in (lambda s: re.findall(r'TEXT 44 \d+ (.*)', s[s.rfind('\nKEY '):]))(sim(k, **e)[1])]
+        look = lambda k, **e: [plain(m) for m in (lambda s: re.findall(r'TEXT 44 (?!45 )\d+ (.*)', s[s.rfind('\nKEY '):]))(sim(k, **e)[1])]       # (the rows: 45 is the title's line)
         word = lambda w: ['CATALOG'] + [LET[c] for c in w]
         check('no memory for the names: said', look(word('TITRATION'), SIM_NOINDEX='9999') == [none], '-> %s' % look(word('TITRATION'), SIM_NOINDEX='9999'))
         check('no memory for the names: the maths is found as before', look(word('NORMAL'), SIM_NOINDEX='9999') == look(word('NORMAL')))
