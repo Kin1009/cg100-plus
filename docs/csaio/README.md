@@ -72,7 +72,7 @@ Start in CG100+ and Question on HOME. When a password is set, choosing Start in 
 ## Checked
 
 - **In the PC simulator only.** This merged version has not run on a real calculator.
-- With the + off, @PO@ key sequences were compared with `main`. All end on the same screen but those on the Exam Mode page,
+- With the + off, 477 key sequences were compared with `main`. All end on the same screen but those on the Exam Mode page,
   where the message has other words.
 - 48 screens were looked at side by side in Light and in Femboy Dark:
   [1](../shots/csaio/light-and-femboy-dark-1.png), [2](../shots/csaio/light-and-femboy-dark-2.png),
