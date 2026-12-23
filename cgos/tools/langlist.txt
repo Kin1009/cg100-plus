@@ -564,7 +564,7 @@ Working	wraps	113	cudb.c:774 cudb.c:926 cudb.c:928 +4	File damaged
 Working	wraps	65	cudb.c:774	no rows
 Working	wraps	152	cudb.c:926 cudb_parse.c:481	not a picture file
 Working	wraps	177	cudb.c:932 cudb_parse.c:486	page table cut short
-Working	wraps	190	cudb.c:1257 eact.c:730 eact.c:874 +2	Needs a newer CG100+
+Working	wraps	190	cudb.c:1257 eact.c:751 eact.c:895 +2	Needs a newer CG100+
 Working	wraps	190	cudb_parse.c:482	needs a newer CG100+
 Working	wraps	103	cudb_parse.c:482	bad version
 Working	wraps	131	cudb_parse.c:483	file over 16 MB
@@ -2069,7 +2069,7 @@ help	wraps	781	x_statnotes.c:221	r < -(critical value) for : <0, r > critical va
 help	wraps	763	x_statnotes.c:224	: <0 if it says negative (1-tailed), >0 positive (1-tailed), 0 any correlation (2-tailed)
 help	wraps	961	x_statnotes.c:227	Reject : Sufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
 help	wraps	1035	x_statnotes.c:228	Do not reject : Insufficient evidence at the __%svel to suggest a negative (positive) correlation between ___ and ___
-line, maths font	19 characters	71	cudb.c:225 eact.c:1928	My Files
+line, maths font	19 characters	71	cudb.c:225 eact.c:1992	My Files
 line, maths font	19 characters	123	dyna.c:125	Variable    :%s
 line, maths font	19 characters	157	equation.c:366 x_eqx.c:153	Simultaneous: Any
 line, maths font	19 characters	30	equation.c:381 x_eqx.c:153	Any
@@ -2101,19 +2101,19 @@ message	wraps	221	cudb.c:1248	(40 characters at most).
 message	wraps	208	cudb.c:1249	Can't open: its name has
 message	wraps	256	cudb.c:1249	letters the calculator lacks.
 message	wraps	218	cudb.c:1249	Rename it on a computer.
-message	wraps	77	eact.c:1007	Page full
-message	wraps	84	eact.c:1078 eact.c:2000 eact.c:2033 +1	Not saved
-message	wraps	235	eact.c:1078	Storage full. The last save
-message	wraps	236	eact.c:1078	Page too big. The last save
-message	wraps	74	eact.c:1078	is kept.
-message	wraps	207	eact.c:1114	Already in a Notes strip
-message	wraps	125	eact.c:1117	Strip damaged
-message	wraps	146	eact.c:1230	No pictures yet.
-message	wraps	197	eact.c:1230	SHIFT \xa910 saves one of
-message	wraps	105	eact.c:1230	any screen.
-message	wraps	191	eact.c:1238	Can't use this picture
-message	wraps	170	eact.c:1968	nothing can be read
-message	wraps	117	eact.c:2000 eact.c:2033	Storage full.
+message	wraps	77	eact.c:1028	Page full
+message	wraps	84	eact.c:1099 eact.c:2064 eact.c:2097 +1	Not saved
+message	wraps	235	eact.c:1099	Storage full. The last save
+message	wraps	236	eact.c:1099	Page too big. The last save
+message	wraps	74	eact.c:1099	is kept.
+message	wraps	207	eact.c:1135	Already in a Notes strip
+message	wraps	125	eact.c:1138	Strip damaged
+message	wraps	146	eact.c:1251	No pictures yet.
+message	wraps	197	eact.c:1251	SHIFT \xa910 saves one of
+message	wraps	105	eact.c:1251	any screen.
+message	wraps	191	eact.c:1259	Can't use this picture
+message	wraps	170	eact.c:2032	nothing can be read
+message	wraps	117	eact.c:2064 eact.c:2097	Storage full.
 message	wraps	270	explorer.c:377	Can't open: its name is too long
 message	wraps	250	explorer.c:377	or has letters the calculator
 message	wraps	281	explorer.c:377	lacks. Rename it on a computer.
@@ -2221,9 +2221,9 @@ message	wraps	198	x_statnotes.c:880	Type the stratum sizes
 message	wraps	146	x_statnotes.c:880	in this list first
 page title	19 characters	68	sysapp.c:716 sysapp.c:743	Licence
 popup title	300	105	cudb.c:735 cudb.c:846	Send to List
-popup title	300	66	eact.c:1232 eact.c:1451	Picture
-popup title	300	85	eact.c:1390 eact.c:1478	Memo List
-popup title	300	89	eact.c:1427 eact.c:1455	Text Style
+popup title	300	66	eact.c:1253 eact.c:1515	Picture
+popup title	300	85	eact.c:1454 eact.c:1542	Memo List
+popup title	300	89	eact.c:1491 eact.c:1519	Text Style
 popup title	300	71	explorer.c:435 explorer.c:668	New File
 popup title	300	202	g3d_graph.c:744	\xe6\x9e > Draw Cross Section
 popup title	300	259	gt_graph.c:2286	\xe6\x9e > Pre-set Windows > Square
@@ -2605,7 +2605,7 @@ reason	wraps	232	x_solve_stats.h:1120	Aim: in %, 95 and not 0.95
 row	250	127	advanced.c:20	giac commands
 row	250	91	advanced.c:27	Test entry
 row	250	139	advanced.c:50	Advanced adds: 
-row	250	234	apps.c:54 home.c:714 home.c:781	Coming in a future update.
+row	250	234	apps.c:54 home.c:716 home.c:783	Coming in a future update.
 row	250	193	apps.c:54	HOME or BACK returns.
 row	250	320	binomtest.c:71	%s evidence at the %svel to suggest 
 row	250	93	binomtest.c:71 x_solve.c:4356	Sufficient
@@ -2632,15 +2632,15 @@ row	250	310	calc.c:2502	A \xa910 exponent has at most 2 digits
 row	250	86	calc.c:2569	%d digits
 row	250	202	calc.c:2726	%s...%s (%d digits)=
 row	250	240	calc.c:2756	Factors (last one not split)
-row	250	115	calc.c:3225 calc.c:3374 eact.c:1457 +7	Show Working
-row	250	179	calc.c:3229 x_eqx.c:5576	Integration Methods
-row	250	99	calc.c:3229 x_eqx.c:5576	Expansions
-row	250	143	calc.c:3229 catalog.c:1342 onboard.c:188	Solve a Question
-row	250	55	calc.c:3230 x_eqx.c:355 x_eqx.c:355	R Form
-row	250	85	calc.c:3230 catalog.c:1815 catalog.c:1818 +6	Show That
-row	250	131	calc.c:3230 x_eqx.c:366 x_eqx.c:5600	Complex Series
-row	250	108	calc.c:3230	CG100+ Help
-row	250	158	calc.c:3751	No calculation yet
+row	250	115	calc.c:3227 calc.c:3376 eact.c:1521 +7	Show Working
+row	250	179	calc.c:3231 x_eqx.c:5576	Integration Methods
+row	250	99	calc.c:3231 x_eqx.c:5576	Expansions
+row	250	143	calc.c:3231 catalog.c:1342 onboard.c:188	Solve a Question
+row	250	55	calc.c:3232 x_eqx.c:355 x_eqx.c:355	R Form
+row	250	85	calc.c:3232 catalog.c:1815 catalog.c:1818 +6	Show That
+row	250	131	calc.c:3232 x_eqx.c:366 x_eqx.c:5600	Complex Series
+row	250	108	calc.c:3232	CG100+ Help
+row	250	158	calc.c:3753	No calculation yet
 row	250	161	capture.c:104	Capt\\Capt%d.bmp
 row	250	66	capture.c:116	Capt%d
 row	250	73	capture.c:117	Not Capt
@@ -3620,7 +3620,7 @@ row	250	347	cudb.c:236	the "My files" folder: open Link, plug in
 row	250	346	cudb.c:237	a cable, choose USB Flash, drag them in.
 row	250	329	cudb.c:238	Tables saved in an app come here too.
 row	250	126	cudb.c:239	[OK]: Add files
-row	250	154	cudb.c:242 eact.c:1951	No title has this.
+row	250	154	cudb.c:242 eact.c:2015	No title has this.
 row	250	80	cudb.c:306 cudb.c:1190	Add files
 row	250	147	cudb.c:612 cudb.c:671	(cut: over 64 KB)
 row	250	53	cudb.c:732	List 1
@@ -3684,59 +3684,59 @@ row	250	123	dist.c:1691 x_formula.c:503	Find \xe6K and \xe6Q
 row	250	63	dist.c:1700 x_eqx.c:305 x_eqx.c:305	Least n
 row	250	112	dist.c:1701 x_eqx.c:308 x_eqx.c:308	r-th Success
 row	250	112	dist.c:1900	No result yet
-row	250	31	eact.c:211 textedit.c:250	Abc
-row	250	49	eact.c:443 sci.c:1803	Notes
-row	250	52	eact.c:616	Empty
-row	250	106	eact.c:731	EXE opens it
-row	250	169	eact.c:731	Empty: EXE opens it
-row	250	46	eact.c:938	Style
-row	250	74	eact.c:939	Work out
-row	250	97	eact.c:941	Full screen
-row	250	37	eact.c:941 explorer.c:699 x_freebody.c:1929 +2	Size
-row	250	47	eact.c:945 stat.c:4025 stat.c:4027	Lists
-row	250	48	eact.c:946 eact.c:1323	Chart
-row	250	296	eact.c:975	Type a note, or press TOOLS to add
-row	250	307	eact.c:976	a strip (an app inside this page) or
-row	250	359	eact.c:977	a picture. NEXTTAB starts a calculation.
-row	250	105	eact.c:1219	Capt\\*.bmp
-row	250	74	eact.c:1224	Capt\\%s
-row	250	44	eact.c:1378 eact.c:1472	Memo
-row	250	69	eact.c:1423	Heading
-row	250	53	eact.c:1423	Bullet
-row	250	88	eact.c:1424	Automatic
-row	250	133	eact.c:1458	Exact / Decimal
-row	250	93	eact.c:1463	Large Card
-row	250	90	eact.c:1463	Small Card
-row	250	97	eact.c:1465 onboard.c:120 settings.c:806 +1	Full Screen
-row	250	67	eact.c:1469	Move Up
-row	250	88	eact.c:1470	Move Down
-row	250	93	eact.c:1471	Line Above
-row	250	111	eact.c:1476	Calculate All
-row	250	88	eact.c:1477 eact.c:1603 eact.c:1994 +1	Page Title
-row	250	142	eact.c:1478	Delete All Memos
-row	250	40	eact.c:1505 eact.c:1507	Page
-row	250	47	eact.c:1506 eact.c:1507 eact.c:1508	Close
-row	250	95	eact.c:1589	Strip Title
-row	250	151	eact.c:1605	Delete all memos?
-row	250	39	eact.c:1825	Stay
-row	250	184	eact.c:1825	Leave without saving
-row	250	159	eact.c:1826	Not saved. Leave?
-row	250	76	eact.c:1928	New Page
-row	250	79	eact.c:1929	PC, notes
-row	250	73	eact.c:1930	Damaged
-row	250	137	eact.c:1932	%d line, %d app
-row	250	147	eact.c:1932	%d lines, %d app
-row	250	157	eact.c:1932	%d lines, %d apps
-row	250	41	eact.c:1939 eact.c:1940	More
-row	250	39	eact.c:1939 sci_chem.c:1302 sci_phys.c:628 +6	Find
-row	250	79	eact.c:1940	All pages
-row	250	95	eact.c:1947	Search: %s
-row	250	84	eact.c:1948 home.c:306 homesearch.c:60	eActivity
-row	250	186	eact.c:1964	Not an eActivity page
-row	250	148	eact.c:1966	Open what is left
-row	250	118	eact.c:1967 eact.c:1968 eact.c:2026	Page damaged
-row	250	85	eact.c:2007	Duplicate
-row	250	151	eact.c:2020 eact.c:2085	Delete this page?
+row	250	31	eact.c:213 textedit.c:250	Abc
+row	250	49	eact.c:464 sci.c:1803	Notes
+row	250	52	eact.c:637	Empty
+row	250	106	eact.c:752	EXE opens it
+row	250	169	eact.c:752	Empty: EXE opens it
+row	250	46	eact.c:959	Style
+row	250	74	eact.c:960	Work out
+row	250	97	eact.c:962	Full screen
+row	250	37	eact.c:962 explorer.c:699 x_freebody.c:1929 +2	Size
+row	250	47	eact.c:966 stat.c:4025 stat.c:4027	Lists
+row	250	48	eact.c:967 eact.c:1387	Chart
+row	250	296	eact.c:996	Type a note, or press TOOLS to add
+row	250	307	eact.c:997	a strip (an app inside this page) or
+row	250	359	eact.c:998	a picture. NEXTTAB starts a calculation.
+row	250	105	eact.c:1240	Capt\\*.bmp
+row	250	74	eact.c:1245	Capt\\%s
+row	250	44	eact.c:1442 eact.c:1536	Memo
+row	250	69	eact.c:1487	Heading
+row	250	53	eact.c:1487	Bullet
+row	250	88	eact.c:1488	Automatic
+row	250	133	eact.c:1522	Exact / Decimal
+row	250	93	eact.c:1527	Large Card
+row	250	90	eact.c:1527	Small Card
+row	250	97	eact.c:1529 onboard.c:120 settings.c:806 +1	Full Screen
+row	250	67	eact.c:1533	Move Up
+row	250	88	eact.c:1534	Move Down
+row	250	93	eact.c:1535	Line Above
+row	250	111	eact.c:1540	Calculate All
+row	250	88	eact.c:1541 eact.c:1667 eact.c:2058 +1	Page Title
+row	250	142	eact.c:1542	Delete All Memos
+row	250	40	eact.c:1569 eact.c:1571	Page
+row	250	47	eact.c:1570 eact.c:1571 eact.c:1572	Close
+row	250	95	eact.c:1653	Strip Title
+row	250	151	eact.c:1669	Delete all memos?
+row	250	39	eact.c:1889	Stay
+row	250	184	eact.c:1889	Leave without saving
+row	250	159	eact.c:1890	Not saved. Leave?
+row	250	76	eact.c:1992	New Page
+row	250	79	eact.c:1993	PC, notes
+row	250	73	eact.c:1994	Damaged
+row	250	137	eact.c:1996	%d line, %d app
+row	250	147	eact.c:1996	%d lines, %d app
+row	250	157	eact.c:1996	%d lines, %d apps
+row	250	41	eact.c:2003 eact.c:2004	More
+row	250	39	eact.c:2003 sci_chem.c:1302 sci_phys.c:628 +6	Find
+row	250	79	eact.c:2004	All pages
+row	250	95	eact.c:2011	Search: %s
+row	250	84	eact.c:2012 home.c:306 homesearch.c:60	eActivity
+row	250	186	eact.c:2028	Not an eActivity page
+row	250	148	eact.c:2030	Open what is left
+row	250	118	eact.c:2031 eact.c:2032 eact.c:2090	Page damaged
+row	250	85	eact.c:2071	Duplicate
+row	250	151	eact.c:2084 eact.c:2149	Delete this page?
 row	250	142	equation.c:942	(repeated, \xa9%d)
 row	250	57	equation.c:1133 x_eqx.c:5409	Divide
 row	250	133	equation.c:1133 x_eqx.c:242 x_eqx.c:242 +2	Factor Theorem
@@ -3818,11 +3818,14 @@ row	250	39	g3d.c:315	Xst=
 row	250	39	g3d.c:315	Yst=
 row	250	39	g3d.c:315	Zst=
 row	250	141	g3d_graph.c:443	Enter %s-Value:
-row	250	99	geom.c:2923	 Times   :%d
-row	250	99	geom.c:2924	 Steps   :%d
-row	250	101	geom.c:2925	 Animations
-row	250	63	geom.c:2926	 Traces
-row	250	93	geom.c:3053	Supp Angle
+row	250	71	geom.c:2617 geom.c:2617	Slide by
+row	250	177	geom.c:2617	Right (a minus: left)
+row	250	159	geom.c:2617	Up (a minus: down)
+row	250	99	geom.c:2927	 Times   :%d
+row	250	99	geom.c:2928	 Steps   :%d
+row	250	101	geom.c:2929	 Animations
+row	250	63	geom.c:2930	 Traces
+row	250	93	geom.c:3057	Supp Angle
 row	250	91	gt_func.c:820 homesearch.c:528	Key Points
 row	250	204	gt_func.c:1626	No graph is switched on
 row	250	107	gt_func.c:1626	No graph yet
@@ -3876,9 +3879,9 @@ row	250	96	help.c:134	#Every app
 row	250	397	help.c:137	On HOME, HOME again lists the apps used last.
 row	250	130	help.c:138	#The commands
 row	250	59	home.c:374	Recent
-row	250	117	home.c:596	Open My Files
-row	250	149	home.c:597	 is not in storage
-row	250	116	home.c:737	Exit CG100+?
+row	250	117	home.c:598	Open My Files
+row	250	149	home.c:599	 is not in storage
+row	250	116	home.c:739	Exit CG100+?
 row	250	246	homesearch.c:58	Physical Constants  CATALOG
 row	250	162	homesearch.c:59	My files  eActivity
 row	250	281	homesearch.c:67	Simultaneous (Curves)  Equation
@@ -4002,7 +4005,7 @@ row	250	39	numineq.c:234 numineq.c:239 sci_phys.c:2255 +7	 and
 row	250	227	numineq.c:553	A coefficient must be real
 row	250	224	numineq.c:711 x_eqx.c:5388	The first coefficient is 0
 row	250	222	numineq.c:711	The numbers are too large
-row	250	86	offfx.c:72 offfx.c:254 theme.c:1975	ocbp @%0
+row	250	86	offfx.c:72 offfx.c:254 theme.c:1984	ocbp @%0
 row	250	86	offfx.c:171 offfx.c:174 offfx.c:189	off-black
 row	250	79	offfx.c:173 offfx.c:189	off-still
 row	250	66	offfx.c:189	off-crt
@@ -7624,8 +7627,10 @@ row	250	84	theme.c:84	Blueprint
 row	250	52	theme.c:85	Lemon
 row	250	48	theme.c:86	Retro
 row	250	162	theme.c:87	High Contrast Dark
-row	250	212	theme.c:1268	you've got this, cutie <3
-row	250	83	theme.c:1846	ocbi @%0
+row	250	113	theme.c:91	Femboy (Gay)
+row	250	156	theme.c:92	Femboy (Gay) Dark
+row	250	212	theme.c:1276	you've got this, cutie <3
+row	250	83	theme.c:1855	ocbi @%0
 row	250	164	usblink.c:86	USB: Not connected
 row	250	111	usblink.c:86	USB: Cable in
 row	250	131	usblink.c:86	USB: Connected
@@ -11775,8 +11780,8 @@ search words	-	209	x_formula.c:3469	must be between 0 and 1
 search words	-	121	x_formula.c:3469	must be 0 to 1
 search words	-	88	x_mech.c:1636	velocity v
 search words	-	127	x_mech.c:1636	acceleration a
-small print	-	65	eact.c:1933	%d line
-small print	-	75	eact.c:1933	%d lines
+small print	-	65	eact.c:1997	%d line
+small print	-	75	eact.c:1997	%d lines
 small print	-	38	home.c:285 home.c:286 homesearch.c:61 +1	Link
 small print	-	44	mytheme.c:266	Title
 small print	-	79	mytheme.c:267	Text 123
