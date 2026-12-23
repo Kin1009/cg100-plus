@@ -163,7 +163,7 @@ try:
     check('the record: the calculation and its Solve for', 'Compound Interest' in t and 'FV' in t, t)
     r = results('EXP RIGHT RIGHT', SIM_STORE=tmp)
     check('one memory for each letter: n in Amortization', r.get('n') == '48' and r.get('PV') == '-1000', r)
-    t = [x.replace(r'\x87', '-') for k in ('EXP DOWN', 'EXP PGUP') for x in last(run(k, SIM_STORE=tmp)[2])]
+    t = [x.replace(r'\x87', '-') for k in ('EXP DOWN', 'EXP PGDOWN') for x in last(run(k, SIM_STORE=tmp)[2])]
     check('the record: the cards read it too', 'Compound interest' in t and '48' in t and '4 a year' in t, t)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
@@ -202,7 +202,7 @@ def shows(keys, *want, **kw):
     return all(any(w == x or w in x for x in t) for w in want), t
 for n, (keys, want) in {
         'nine cards': ('EXP', ('Simple interest', 'Loan payments', 'Bonds', 'Interest on the start amount only')),
-        'typing: a page for the one number': ('EXP 2 2', ('Number of payments', 'How many in all', 'EXE', 'Done')),
+        'typing: in its row': ('EXP 2 2', ('Number of payments', 'Interest per year', 'Leave it')),
         'typing: UP, it is got': ('EXP 2 4 EXE 3 EXE 2 0 0 0 UP EXE UP', ('2000', 'you get')),
         'a date on one page': ('EXP 7 EXE 1 2 EXE 2 5 EXE', ('Month', 'Day', 'Year', 'Wed 25 Dec 2024')),
         '... taken': ('EXP 7 EXE 1 2 EXE 2 5 EXE EXE', ('Wed 25 Dec 2024', 'Second date')),
@@ -261,7 +261,7 @@ for w, name, title in (('compound interest', 'Compound Interest', 'Compound Inte
     check('search %s lists %s' % (w.upper(), name), any(x.split('  ')[0] == name for x in t), t[:8])
     if title:
         t = last(run(SEARCH + typed(w) + ' EXE')[2])
-        check('... EXE opens its Setup', CARD.get(title, title) in t and '? Find this' in t, t[:8])
+        check('... EXE opens its Setup', CARD.get(title, title) in t and 'Answer' in t, t[:8])
 t = last(run(SEARCH + typed('payment point') + ' EXE')[2])
 check('... EXE opens Settings with the three rows', t[0] == 'Settings' and all(x in t for x in ('Payment Point', 'Number of Days/Year', 'Interest Paid')), t[:8])
 a, b = run(SEARCH + typed('mortgage')), run(SEARCH + typed('mortgage') + ' EXE BACK')
