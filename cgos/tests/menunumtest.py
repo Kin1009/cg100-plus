@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The numbers of the full-screen menus (+ on): Equation, Distribution, Inequality, the constants, Formulae and the sciences' lists.
+"""The numbers of the full-screen menus (+ on): Equation, Distribution, Inequality, Formulae and the sciences' lists.
     tests/menunumtest.py [-v]
 1. a row's number opens what DOWN to it and EXE open: 1 to 9, 0 the tenth, then A to E with ALPHA;
 2. a number past the last row does nothing;
@@ -30,9 +30,9 @@ C = lambda words: 'HOME CATALOG ' + ' '.join(LET[c] for c in words) + ' '       
 # (DOWN UP: the simulator started in an app takes that app's own HOME key, pressed first, for the one that opened it)
 MENUS = [('Equation', 'equation', 'DOWN UP', 10, 'DOWN UP', 3), ('Distribution', 'dist', 'DOWN UP', None, 'DOWN UP', None),
          ('Degree of Inequality', 'numineq', '', 3, '', 3), ('Type of Inequality', 'numineq', 'EXE', 4, 'EXE', 4),
-         ('Physical Constants', 'os', C('SCI CONST') + 'EXE', 6, None, 0), ('Formulae', 'os', C('FORMULAE') + 'DOWN EXE', None, None, 0),
+         ('Formulae', 'os', C('FORMULAE') + 'DOWN EXE', None, None, 0),
          ('Chemistry', 'os', C('CHEMISTRY') + 'DOWN EXE', None, None, 0)]
-CONST = C('SCI CONST')[5:] + 'EXE'
+FORM = C('FORMULAE')[5:] + 'DOWN EXE'       # (the constants' own menu is gone: they are in CATALOG)
 OFF = 'HOME CATALOG ' + ' '.join(LET[c] for c in 'SHOW OPTION NUMBERS') + ' EXE EXE HOME '
 def rows(app, keys):
     """how many rows: DOWN comes round to the first (the frame after as many DOWNs is the first's)"""
@@ -63,8 +63,8 @@ for name, app, keys, n, vkeys, vn in MENUS:
             add('+ off: %s: %s does nothing' % (name, KEYS[i]), lambda app=app, vkeys=vkeys, i=i: sim(app, (vkeys + ' DOWN UP ' + KEYS[i]).strip(), SIM_VANILLA='1')[1] == sim(app, (vkeys + ' DOWN UP').strip(), SIM_VANILLA='1')[1])
 add('from HOME: 3 is Distribution, 3 there Poisson', lambda: sim('os', 'HOME 3 3') == sim('os', 'HOME 3 DOWN DOWN EXE') != sim('os', 'HOME 3'))
 for i, k in ((0, '1'), (2, '3'), (4, '5')):
-    add('Show Option Numbers off: Constants: no number on row %d' % (i + 1), lambda i=i: not number('os', OFF + CONST, i, 7) if i < 1 else True)
-    add('Show Option Numbers off: Constants: %s still opens' % k, lambda i=i, k=k: sim('os', OFF + CONST + ' ' + k) == sim('os', OFF + CONST + ' DOWN' * i + ' EXE'))
+    add('Show Option Numbers off: Formulae: no number on row %d' % (i + 1), lambda i=i: not number('os', OFF + FORM, i, 7) if i < 1 else True)
+    add('Show Option Numbers off: Formulae: %s still opens' % k, lambda i=i, k=k: sim('os', OFF + FORM + ' ' + k) == sim('os', OFF + FORM + ' DOWN' * i + ' EXE'))
 with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '6'))) as ex:
     for (name, _), ok in zip(jobs, ex.map(lambda j: j[1](), jobs)): check(name, ok)
 print('passed %d of %d' % (passed, total))
