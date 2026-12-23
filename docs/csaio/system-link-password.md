@@ -1,40 +1,19 @@
-# System, Password & Username, Link, CATALOG and the Periodic Table
+# Password & Username, Link, CATALOG and the Periodic Table
 
 All of this is there with the + on. With the + off, these screens are Casio's own.
 
-## System
-
-![System, its first and last rows](../shots/csaio/system-menu.png)
-
-HOME > System. `UP` and `DOWN` choose a row, `OK` opens it, `BACK` goes back. On a row with a switch, `OK` flips it.
-
-| Row | What is in it |
-|---|---|
-| Display | Theme, Full Screen, Backlight Level, Backlight Duration, Large Text, Colour-blind Safe, Question on HOME, Menu Animations |
-| Power | Auto Power Off (1 minute to 3 hours), Power-off Effect, Power Mode, Start in CG100+ |
-| Battery | Battery Type, Battery Warning, Battery Log |
-| Language, Country, Capture Format | a list opens over the menu, and the row shows the value |
-| CSV Format | Separator, Decimal Separator, Import Sub Name |
-| Password & Username | see below |
-| Version | the OS, CG100+, how to update the OS, the licence |
-| Reset | Settings, Main Memory, Storage Memory, Main&Storage, Initialize All |
-
-![Display (top and end), Power and Battery](../shots/csaio/system-pages.png)
-
-- The maths settings (Answer Form, Unlimited Integers, Exam Board and so on) are in Calculate: press `SETTINGS`.
-- `CATALOG` on HOME finds any of these rows by name. `EXE` opens the page with that row lit.
-- Start in CG100+ is saved as soon as you flip it, so the next start already follows it.
-- Backlight Duration goes from 10 seconds to 10 minutes. It is never longer than Auto Power Off: when you pick a shorter
-  Auto Power Off, a box says that the Backlight changed with it.
-- On OS 02.00 Backlight Level is left out: where that OS keeps it is not known.
-
 ## Password & Username
+
+This is System's last row (`User Name` with the + off). The rest of System is as on `main`, except that
+Start in CG100+ stays on while there is a password.
+
+![System's last row, and its page](../shots/csaio/system-password.png)
 
 ![Making a password](../shots/csaio/password-make.png)
 
 To make a password:
 
-1. HOME > System > Password & Username, then `OK` on Password.
+1. HOME > System > Password/Username, then `OK` on Password.
 2. Choose 4, 6 or 8 digits, or Custom (4 to 16 letters or digits).
 3. Type it twice. After a custom one, press `EXE`.
 4. Write down the 12-digit recovery code. It is shown only this once. Press `OK`.
@@ -111,16 +90,12 @@ Everything here ran in the PC simulator with an OS 02.20 image. Each suite is in
 
 | Suite | What it covers |
 |---|---|
-| `set2test`, `v101settest`, `boot1test`, `v1imptest`, `apps1test`, `clk1test` | System's rows, that they fit, that they are saved, and search |
 | `locktest` | the password's files and hashes, wrong tries, the recovery code, Exam Mode, damaged files |
 | `linktest`, `v110linktest` | cables in and out, chargers, a computer, sleep, power off, and that no other screen opens a box |
 | `cntrytest`, `searchtest`, `homesearchtest` | CATALOG's order in each country, and search |
 | `v110learntest` | Formulae |
 | `v1dbtest` | the Periodic Table and the constants against frames of the real OS |
 | `v103themetest`, `theme3test` | these screens in every theme |
-
-`v101settest` and `clk1test` ran only in part: some of their checks need Casio's stock OS images or tools that were not on
-the computer used. Every check they made in the simulator passed.
 
 **Not tested on a real calculator:** this merged version of all of it. That matters most for Link and sleep with a real
 cable, and for the password at power-on.

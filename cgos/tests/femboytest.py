@@ -81,7 +81,7 @@ HEART, CURSOR, G0, G1 = c8(0xFFC8E6), c8(0xD81B67), c8(0xC03A7C), c8(0x8456C0)
 
 #--- 2. The route from HOME -------------------------------------------------------------------------
 
-ROUTE = 'TAN OK'        # System > Display (System's first row), Theme lit first
+ROUTE = 'TAN DOWN DOWN DOWN DOWN OK DOWN'     # V110FIXES: System > Display Settings, its Theme row
 # V103THEME2: the picker is one list (light themes, dark themes, then the palettes with extras): Femboy and
 # Femboy Dark are its last two rows; UP from Light is New Theme (V110MYTHEME, the first row), UP goes round to the last, UP again to Femboy
 EX = [n for n, p in PAL if p.get('ex')]
@@ -124,7 +124,7 @@ SCREENS = [     # name, keys from HOME, the extras it must show
     ('Calculate Tools', 'OK TOOLS', {'rowheart'}),
     ('Calculate Catalog', 'OK CATALOG', {'norowheart'}),
     ('Search', 'SHIFT CATALOG', {'rowheart'}),
-    ('System Manager', 'TAN', {'nosparkle'}),   # (its rows have pictures, 42 px tall)     # V101FIX: the apps by their badges (+ on, HOME's Question cell moves the arrows' way)
+    ('System Manager', 'TAN', {'rowheart'}),     # V101FIX: the apps by their badges (+ on, HOME's Question cell moves the arrows' way)
     ('Display Settings', ROUTE, {'norowheart'}),   # SET2: where Theme is now (Level's row has a value: no heart, as Settings)
     ('Theme list', ROUTE + ' OK', {'rowheart'}),                 # (V103THEME2: the list: a heart after the lit theme's name)
     ('Equation', '2', {'nosparkle'}),           # V103THEME2: sparkles only on HOME's tiles

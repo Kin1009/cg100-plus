@@ -108,10 +108,11 @@ check('copy: found from HOME\'s search', any('Copy an Answer' in t for t in text
 # 3. settings ---------------------------------------------------------------------------------------------
 SYS = lambda n: 'TAN' + ' DOWN' * n + ' OK'
 ROWS = [   # name, page's title, keys from HOME
-    ('Theme', 'Display', SYS(0)), ('Full Screen', 'Display', SYS(0) + ' DOWN'), ('Large Text', 'Display', SYS(0) + ' DOWN' * 4),
-    ('Colour-blind Safe', 'Display', SYS(0) + ' DOWN' * 5), ('Question on HOME', 'Display', SYS(0) + ' DOWN' * 6),
-    ('Power-off Effect', 'Power', SYS(1) + ' DOWN'), ('Power Mode', 'Power', SYS(1) + ' DOWN' * 2),
-    ('Start in CG100+', 'Power', SYS(1) + ' DOWN' * 3), ('Battery Warning', 'Battery', SYS(2) + ' DOWN'),
+    ('Theme', 'Display Settings', SYS(4) + ' DOWN'), ('Full Screen', 'Display Settings', SYS(4) + ' DOWN' * 2),
+    ('Power-off Effect', 'Display Settings', SYS(4) + ' DOWN' * 3), ('Large Text', 'Display Settings', SYS(4) + ' DOWN' * 4),
+    ('Colour-blind Safe', 'Display Settings', SYS(4) + ' DOWN' * 5), ('Question on HOME', 'Display Settings', SYS(4) + ' DOWN' * 6),
+    ('Power Mode', 'Power Properties', SYS(5) + ' DOWN' * 2), ('Start in CG100+', 'Power Properties', SYS(5) + ' DOWN' * 3),
+    ('Battery Warning', 'Battery Settings', SYS(6) + ' DOWN' * 2),
     ('Answer Form', 'Calculate Settings', '1 SETTINGS' + ' DOWN' * 10), ('Unlimited Integers', 'Calculate Settings', '1 SETTINGS' + ' DOWN' * 11),
     ('Exact ln and e', 'Calculate Settings', '1 SETTINGS' + ' DOWN' * 12), ('Error Reasons', 'Calculate Settings', '1 SETTINGS' + ' DOWN' * 13),
     ('Lowercase Letters', 'Calculate Settings', '1 SETTINGS' + ' DOWN' * 14)]
@@ -131,8 +132,9 @@ def row(r):
 
 
 for name, page, t, where, same, t2, out, o2 in ThreadPoolExecutor(8).map(row, ROWS):
-    check('settings: %s is on %s' % (name, page), name in t and (page in t or page == 'Calculate Settings'), t)
-    check('settings: %s: search says %s' % (name, page), where == name + '  ' + (page if page == 'Calculate Settings' else 'System > ' + page) or where == name, where)
+    label = name + (':' if page == 'Power Properties' else '')
+    check('settings: %s is on %s' % (name, page), label in t and (page in t or 'Settings' in t or page == 'Calculate Settings'), t)
+    check('settings: %s: search says %s' % (name, page), where == name + '  ' + page or where == name, where)
     if page == 'Calculate Settings':        # (over HOME, not Calculate: the popup's own box; the row on its page)
         check('settings: %s: search opens its list with it' % name, name in t2 and 'Settings' in t2, t2)
     else:
@@ -145,7 +147,7 @@ for n, page, want in ((4, 'Display Settings', ['Backlight Level']), (5, 'Power P
 t = texts(sim('1 SETTINGS UP', SIM_VANILLA='1')[1])
 check('settings: + off: Calculate\'s Settings end at FORMAT Key', 'FORMAT Key' in t and 'Lowercase Letters' not in t, t)
 t = texts(sim('TAN UP')[1])
-check('settings: System\'s list ends with Reset (CG100+ only with something on its page)', t[-1:] == ['Reset'] and 'CG100+' not in t, t)
+check('settings: System\'s rows are Casio\'s ten (User Name last, Password/Username with the +; CG100+ only with something on its page)', t[-1:] == ['Password/Username'] and 'CG100+' not in t, t)
 for keys, name, page in (('1 SETTINGS UP OK SHIFT AC', 'Lowercase Letters', 0), ('1 SETTINGS UP UP OK SHIFT AC', 'Error Reasons', 0)):
     with tempfile.TemporaryDirectory() as st:
         sim('1', SIM_STORE=st)

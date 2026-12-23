@@ -272,8 +272,8 @@ check('choices: ... shown on the page', 'Fast' in words(err), words(err))
 with tempfile.TemporaryDirectory() as st:
     e = {'SIM_STORE': st, 'SIM_ONBOARD': '1'}
     sim(TO[6] + ' UP UP UP OK DOWN DOWN OK DOWN DOWN DOWN OK', extra=e)   # Fast, then Start
-    _, e2 = sim('TAN DOWN OK DOWN DOWN', extra=e)            # System > Power, Power Mode lit
-    check('choices: System > Power shows the Power Mode picked', 'Fast' in words(e2), words(e2))
+    _, e2 = sim('TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN', extra=e)            # Power Properties, Power Mode lit
+    check('choices: Power Properties shows the Power Mode picked', 'Fast' in words(e2), words(e2))
 out, err, cfg, cs = fresh(TO[6] + ' UP UP OK')
 check('choices: Start in CG100+ OK: On, saved, the loader\'s file written',
       cfg and cfg[12 + BS] == 1 and cs is not None and cs.startswith(b'CUSTART1'), (cfg and cfg[12 + BS], cs))
@@ -313,8 +313,8 @@ for th in ('Light', 'Dark', 'OLED', 'Femboy Dark'):
     check('full: %s: the page fits, the hint above the button' % th, r and max(r) <= 392
           and max(y for x, y, s in texts(err) if 'whole panel' in s) + 16 <= min(y for x, y, s in texts(err) if s == 'Start') + 1,
           [(y, s) for x, y, s in texts(err)][-4:])
-o2, e2 = sim('TAN OK DOWN', extra=dict(FD, SIM_HOMEQ='0'))
-check('full: the same setting is in System > Display', 'Full Screen' in words(e2))
+o2, e2 = sim('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN', extra=dict(FD, SIM_HOMEQ='0'))
+check('full: the same setting is in System > Display Settings', 'Full Screen' in words(e2))
 
 # 6. reopen ----------------------------------------------------------------------------------
 _, err = sim('SHIFT TOOLS', 'calc')

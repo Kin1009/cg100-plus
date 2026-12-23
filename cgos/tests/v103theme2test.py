@@ -238,7 +238,7 @@ for t, s, shown, chk, bad in par(bluejob, [(t, s) for t in range(1, len(ORDER)) 
 dark = lambda n: lum(rgb(PAL[n]['bg'])) < lum(rgb(PAL[n]['ink']))
 PICK = [n for n in ORDER if not PAL[n]['ex'] and not dark(n)] + [n for n in ORDER if not PAL[n]['ex'] and dark(n)] \
     + [n for n in ORDER if PAL[n]['ex']]
-ROUTE = ['TAN', 'OK', 'OK']            # System > Display > Theme
+ROUTE = ['TAN'] + ['DOWN'] * 4 + ['EXE', 'DOWN'] + ['OK']
 ROW0, PITCH = 48, 24
 
 

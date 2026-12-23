@@ -123,7 +123,7 @@ check('tags are distinct', len(set(TAGS)) == len(TAGS))
 #--- 3. Light is Casio's colours ------------------------------------------------------------
 
 GKEYS = 'RIGHT RIGHT RIGHT RIGHT OK XTT SQUARE MINUS 2 EXE SIN XTT EXE NEXTTAB EXE'
-ROUTE = 'TAN OK'     # System > Display, its first row Theme
+ROUTE = 'TAN DOWN DOWN DOWN DOWN OK DOWN'     # V110FIXES: System > Display Settings, its Theme row
 SCREENS = [         # (name, keys from HOME)
     ('HOME', ''),
     ('HOME page 2', 'PGDOWN PGDOWN'),

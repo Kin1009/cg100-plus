@@ -79,7 +79,7 @@ b = sim('5 XTT SQUARE EXE UP HOME 5')
 check("Dyna Graph left: Graph&Table's switches as they were", a[1] == b[1])
 
 #--- 2. the name dialog -------------------------------------------------------------------------
-NEW = 'TAN EXE EXE UP EXE '            # Theme list, New Theme
+NEW = 'TAN DOWN DOWN DOWN DOWN EXE DOWN EXE UP EXE '            # Theme list, New Theme
 long_ = sim(NEW + 'UP EXE AC ' + word('G' * 15))
 t = [t for t in texts(long_[2]) if set(t) == {'G'}]
 check('dialog: a 15-letter theme name: the letters that fit its line', t and len(t[-1]) == 8, t)
@@ -127,19 +127,18 @@ for th in ('Dark', 'Femboy Dark', 'OLED'):
         check('theme %s: %s: no light corner under the tab' % (th, name), all(max(c) < 250 for c in low), low)
 
 #--- 5. TOOLS on New Theme ----------------------------------------------------------------------
-r = sim('TAN EXE EXE UP TOOLS')
+r = sim('TAN DOWN DOWN DOWN DOWN EXE DOWN EXE UP TOOLS')
 check('Theme list, New Theme: TOOLS is Theme Files only', 'Theme Files' in texts(r[2]) and not any(t in ('Edit', 'Copy and Edit', 'Copy', 'Delete Theme') for t in texts(r[2])), texts(r[2])[-6:])
 
 #--- 6. PGUP and PGDOWN -------------------------------------------------------------------------
 same = [    # (name, keys with PGDOWN / PGUP, the same place by arrows)
-    ('System', 'TAN PGDOWN EXE', 'TAN DOWN DOWN DOWN EXE'),                # (four rows a page: the page's last one first)
-    ('System, twice', 'TAN PGDOWN PGDOWN EXE', 'TAN DOWN DOWN DOWN DOWN DOWN DOWN DOWN EXE'),
-    ('System, to the end', 'TAN PGDOWN PGDOWN PGDOWN EXE', 'TAN UP EXE'),
-    ('System, PGUP back', 'TAN PGDOWN PGDOWN PGUP PGUP PGUP EXE', 'TAN EXE'),
-    ('Display', 'TAN EXE PGDOWN PGDOWN', 'TAN EXE UP'),
-    ('Power', 'TAN DOWN EXE PGDOWN PGDOWN EXE', 'TAN DOWN EXE UP EXE'),
-    ('Reset', 'TAN UP EXE PGDOWN PGDOWN EXE', 'TAN UP EXE UP EXE'),
-    ('Theme', 'TAN EXE EXE UP PGDOWN', 'TAN EXE EXE UP' + ' DOWN' * 6),
+    ('System Manager', 'TAN PGDOWN EXE', 'TAN DOWN DOWN DOWN DOWN DOWN DOWN EXE'),
+    ('System Manager, twice', 'TAN PGDOWN PGDOWN EXE', 'TAN UP EXE'),
+    ('System Manager, PGUP back', 'TAN PGDOWN PGDOWN PGUP PGUP EXE', 'TAN EXE'),
+    ('Display Settings', 'TAN DOWN DOWN DOWN DOWN EXE PGDOWN PGDOWN', 'TAN DOWN DOWN DOWN DOWN EXE UP'),
+    ('Power Properties', 'TAN DOWN DOWN DOWN DOWN DOWN EXE PGDOWN PGDOWN EXE', 'TAN DOWN DOWN DOWN DOWN DOWN EXE UP EXE'),
+    ('Reset', 'TAN EXE PGDOWN PGDOWN EXE', 'TAN EXE UP EXE'),
+    ('Theme', 'TAN DOWN DOWN DOWN DOWN EXE DOWN EXE UP PGDOWN', 'TAN DOWN DOWN DOWN DOWN EXE DOWN EXE UP' + ' DOWN' * 6),
     ('Main Memory', 'COS PGDOWN', 'COS DOWN'),
     ('Formulae', '1 CATALOG FRAC PGDOWN PGDOWN EXE', '1 CATALOG FRAC UP EXE'),
 ]

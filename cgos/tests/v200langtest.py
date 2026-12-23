@@ -84,7 +84,7 @@ with tempfile.TemporaryDirectory() as tmp:
     open(tmp + '/os.bin', 'wb').write(bad)
     ppm, log = run('1 SETTINGS', SIM_LANG='fr', CG100_OS=tmp + '/os.bin')
     check('tables not known: English', last(log) and all(a == b for a, b in last(log)))
-    ppm2, log = run('TAN DOWN DOWN DOWN OK DOWN OK', SIM_LANG='fr', CG100_OS=tmp + '/os.bin')
+    ppm2, log = run('TAN DOWN DOWN OK OK DOWN OK', SIM_LANG='fr', CG100_OS=tmp + '/os.bin')
     check('tables not known: System > Language says so', 'English only' in log)
 
     # 3. the setting

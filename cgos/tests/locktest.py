@@ -54,8 +54,7 @@ class Run:
         return self.rc == 0 and all(w in self.last() for w in words)
 
 
-PAGE = 'DOWN ' * 7 + 'OK '
-CASIO = 'DOWN ' * 9 + 'OK '           # User Name, the extras off
+PAGE = CASIO = 'DOWN ' * 9 + 'OK '    # System's last row: Password & Username, or User Name with the extras off
 CODE = r'TEXT \d+ \d+ (\d{4})-(\d{4})-(\d{4})'
 
 
@@ -191,7 +190,7 @@ def screens(base):
     r = lock(un + '1 1 PLUS 2 PAUSE=700000 ON', 'off5')
     case('off/auto', r.has('Locked') and 'POWER OFF' in r.err, r.err)
     # Auto Power Off's own times (powertime.c): 1 Min., and an off put back while a computer talks over the cable
-    one = un + 'TAN DOWN OK OK 1 HOME 1 1 PLUS 2 '
+    one = un + 'TAN DOWN DOWN DOWN DOWN DOWN OK OK 1 HOME 1 1 PLUS 2 '
     r = lock(one + 'PAUSE=60000 ON', 'off10')
     case('off/auto-1-min', r.has('Locked', 'Enter password') and r.err.count('POWER OFF') == 1, r.last())
     r = lock(one + 'PAUSE=60000 ON 6 5 4 3 2 1', 'off11')
@@ -201,7 +200,7 @@ def screens(base):
     r = lock(one + 'PAUSE=200000 ON', 'off14', SIM_LINKBUSY='150000', SIM_PAUSELOG='1')
     m = re.search(r'POWER OFF at (\d+)', r.err)
     case('off/auto-put-back-by-a-computer', r.has('Locked', 'Enter password') and m and 150000 <= int(m[1]) <= 151000, (m and m[1], r.last()))
-    r = lock(un + 'TAN DOWN OK OK 1 SHIFT AC ON PAUSE=61000', 'off15')
+    r = lock(un + 'TAN DOWN DOWN DOWN DOWN DOWN OK OK 1 SHIFT AC ON PAUSE=61000', 'off15')
     case('off/auto-1-min-at-the-lock-screen', not r.open() and r.err.count('POWER OFF') == 2, r.err[-300:])
     r = lock('', src=base + '/off10', SIM_POWERON='1')         # (the same store after CG100+ was left or the OS restarted)
     case('off/auto-1-min-then-a-start', r.has('Locked', 'Enter password'), r.last())
@@ -214,7 +213,7 @@ def screens(base):
         fr = os.path.join(base, 'frames%d' % eff)
         os.mkdir(fr)
         if eff != 1:
-            Run(d, 'DOWN ' * 10 + 'OK DOWN DOWN OK DOWN%s OK' % (' DOWN' if eff == 0 else ''), app='sys')
+            Run(d, 'DOWN ' * 4 + 'OK DOWN DOWN DOWN OK DOWN%s OK' % (' DOWN' if eff == 0 else ''), app='sys')
         r = Run(d, un + '1 1 PLUS 2 SHIFT AC ON', SIM_FRAMELOG='1', SIM_FRAMEDIR=fr)
         names = sorted(os.listdir(fr))
         k = [i for i, n in enumerate(names) if 'os-off' in n][-1]
@@ -345,7 +344,7 @@ def screens(base):
     case('extras-off/casios-page', r.has('User Name', 'Organization', 'Sam'), r.last())
     r = lock(un + '1 1 PLUS 2 SHIFT AC ON', 'va3', SIM_VANILLA='1')
     case('extras-off/on-asks', r.has('Locked'), r.last())
-    r = lock('DOWN OK ' + 'DOWN ' * 3 + 'OK', 'cg0', app='sys')
+    r = lock('DOWN ' * 5 + 'OK ' + 'DOWN ' * 3 + 'OK 2', 'cg0', app='sys')
     case('start-setting/stays-on', r.has('The password needs this.'), r.last())
     # --- the hooks' file: every off outside CG100+ restarts the OS, with Casio's own off (its lists are kept)
     for van in ({}, {'SIM_VANILLA': '1'}):

@@ -200,7 +200,7 @@ if part('protected'):
     # a real lock (one that is not whole is taken away when CG100+ starts)
     LOCK = dict(SIM_CALC_ID='A1B2C3D4', SIM_LOCKPASS='1')
     with tempfile.TemporaryDirectory() as d:
-        subprocess.run([SIM] + ('DOWN ' * 7 + 'OK OK 2 1 2 3 4 5 6 1 2 3 4 5 6 OK OK').split(), capture_output=True, env=dict({k: v for k, v in os.environ.items() if k != 'SIM_VANILLA'}, SIM_APP='sys', SIM_STORE=d, SIM_CALC_ID='A1B2C3D4'))
+        subprocess.run([SIM] + ('DOWN ' * 9 + 'OK OK 2 1 2 3 4 5 6 1 2 3 4 5 6 OK OK').split(), capture_output=True, env=dict({k: v for k, v in os.environ.items() if k != 'SIM_VANILLA'}, SIM_APP='sys', SIM_STORE=d, SIM_CALC_ID='A1B2C3D4'))
         lk = {n: open(d + '/' + n, 'rb').read() for n in ('CG100P.LCK', 'CG100P.LC2') if os.path.exists(d + '/' + n)}
     check('protected: a lock to try it on', len(lk) == 2, lk)
     SAFE.update(lk)

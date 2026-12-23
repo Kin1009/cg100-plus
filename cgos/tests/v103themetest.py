@@ -463,7 +463,7 @@ if 'OLED' in PAL:
     dk = lambda n: lum(rgb(PAL[n]['bg'])) < lum(rgb(PAL[n]['ink']))
     pick = [n for n in ORDER if not PAL[n].get('ex') and not dk(n)] + [n for n in ORDER if not PAL[n].get('ex') and dk(n)] \
         + [n for n in ORDER if PAL[n].get('ex')]
-    _, log = run(['TAN', 'OK', 'OK'] + ['DOWN'] * pick.index('OLED'), {'SIM_TEXTLOG': '1'})
+    _, log = run(['TAN'] + ['DOWN'] * 4 + ['EXE', 'DOWN'] + ['OK'] + ['DOWN'] * pick.index('OLED'), {'SIM_TEXTLOG': '1'})
     check('6. the Theme picker lists OLED', re.search(r'TEXT \d+ \d+ OLED$', log, re.M) is not None)
     for word, keys in (('oled', ['9', 'RPAR', 'SQUARE', 'POW']), ('black', ['FRAC', 'RPAR', 'XTT', 'SQRT', 'LPAR'])):
         _, log = run(['CATALOG'] + keys, {'SIM_TEXTLOG': '1'})
