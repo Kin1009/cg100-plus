@@ -14,7 +14,32 @@
 #include "logos.h"
 #include <string.h>
 
-_Static_assert(XS_N == LOGO_E - LOGO_Q, "one picture for each type");
+/* the picture of each type (logos.h: the 56 drawn so far, in the order the types had then); a type that came later
+   has the picture of the nearest one */
+static uint8_t const pic[XS_N] = {
+    [XS_STAT] = 0, [XS_TANGENT] = 1, [XS_AREA] = 2, [XS_TRIG] = 3, [XS_PFRAC] = 4, [XS_BINOM] = 5, [XS_PARTS] = 6,
+    [XS_SUBST] = 7, [XS_ROOT] = 8, [XS_VECT] = 9, [XS_IMPLICIT] = 10, [XS_PARAM] = 11, [XS_RFORM] = 12,
+    [XS_TRIANGLE] = 13, [XS_SECTOR] = 14, [XS_DE] = 15, [XS_RATES] = 16, [XS_MODEL] = 17, [XS_OPT] = 18,
+    [XS_CIRCLE] = 19, [XS_CHORD] = 20, [XS_PERR] = 21, [XS_SEQ] = 22, [XS_BTEST] = 23, [XS_NTEST] = 24, [XS_COND] = 25,
+    [XS_NORMAL] = 26, [XS_BDIST] = 27, [XS_CORR] = 28, [XS_SUVAT] = 29, [XS_SLOPE] = 30, [XS_MOMENTS] = 31,
+    [XS_PROJ] = 32, [XS_VARACC] = 33, [XS_FMA] = 34, [XS_CONNECT] = 35, [XS_NAPPROX] = 36, [XS_LADDER] = 37,
+    [XS_STAGES] = 38, [XS_VLINE] = 39, [XS_VENN] = 40, [XS_TABLE] = 41, [XS_BOTH] = 42, [XS_PROFIT] = 43,
+    [XS_JOINT] = 44, [XS_HIST] = 45, [XS_HCURVE] = 46, [XS_IMAGE] = 47, [XS_EFUNC] = 48, [XS_FIT] = 49, [XS_CROSS] = 50,
+    [XS_TERMS] = 51, [XS_RECUR] = 52, [XS_ELOGS] = 53, [XS_EPROOF] = 54, [XS_WAVE] = 55, [XS_VTGRAPH] = 29,
+    [XS_FUNC] = 48, [XS_DISC] = 50, [XS_PROOF] = 54, [XS_INTGIVEN] = 2, [XS_ASSUME] = 35, [XS_FACTOR] = 4,
+    [XS_VMOVE] = 9, [XS_STRINGS] = 37, [XS_LOGS] = 53, [XS_SHAPE] = 9, [XS_TRANS] = 47, [XS_P3TABLE] = 41,
+    [XS_P3PICK] = 25, [XS_P3VENN] = 40, [XS_P3DATA] = 45, [XS_P3MODEL] = 49, [XS_P3LDS] = 45, [XS_FZ] = 19,
+    [XS_FZEQ] = 50, [XS_FPGON] = 19, [XS_FLOCI] = 19, [XS_FMAT] = 41, [XS_FPLANES] = 9, [XS_FVEC] = 9, [XS_FCROSS] = 9,
+    [XS_FPOLAR] = 11, [XS_FINDDIV] = 54, [XS_FINDSUM] = 54, [XS_FINDMAT] = 54, [XS_FINDSEQ] = 54, [XS_FINDDER] = 54,
+    [XS_FSUM] = 22, [XS_FCIS] = 22, [XS_FMAC] = 5, [XS_FROOTS] = 50, [XS_FDE] = 15, [XS_FSYS] = 15, [XS_FINT] = 2,
+    [XS_FDM] = 3, [XS_FHYP] = 50, [XS_FCI] = 26, [XS_FMEAN] = 24, [XS_FCHI] = 41, [XS_FGOF] = 45, [XS_FREG] = 28,
+    [XS_FEST] = 28, [XS_FSPEAR] = 28, [XS_FLIN] = 42, [XS_FUNIF] = 45, [XS_FPDF] = 46, [XS_FDRV] = 43, [XS_FPOIS] = 27,
+    [XS_FGEO] = 27, [XS_FGROUP] = 44, [XS_FSIM] = 44, [XS_FSAY] = 54, [XS_MDIM] = 54, [XS_MCOL] = 34, [XS_MOBL] = 34,
+    [XS_MWALL] = 32, [XS_MIMP] = 34, [XS_MPOW] = 34, [XS_MWE] = 30, [XS_MBLK] = 35, [XS_MHC] = 19, [XS_MVC] = 19,
+    [XS_MCOMP] = 31, [XS_MCOMC] = 31, [XS_MTOP] = 30, [XS_MPT] = 34, [XS_MCPL] = 31, [XS_MROD] = 37, [XS_MIPL] = 32,
+    [XS_MTRJ] = 32, [XS_MSPR] = 35, [XS_MSHM] = 55, [XS_MVEC] = 9, [XS_MVF] = 33, [XS_MPEG] = 37, [XS_MAIR] = 32,
+    [XS_MSAY] = 54,
+};
 
 static int qsel, qtop;
 
@@ -24,13 +49,25 @@ static char const *name_of(int k)
     static char t[48];
     char const *s = xq_solve_name(k), *c = strchr(s, ':');
     if(!c || c - s >= (int)sizeof t || 18 + os_text_width(OSF_MENU, s) <= at_right(293)) return s;
+    if(!strncmp(s, "Further: ", 9)) return s + 9;
     memcpy(t, s, c - s);
     t[c - s] = 0;
     return t;
 }
 
 /* the order on the screen: pure, then statistics, then mechanics (sforms' own order) */
-static int nq(void) { return xs_shown(); }
+static uint8_t list[XS_N], nlist;      /* the types this exam board has (xs_hidden: another tool does that one's job) */
+static int nq(void)
+{
+    nlist = 0;
+    for(int t = 0; t < xs_shown(); t++) if(!xs_hidden(t)) list[nlist++] = (uint8_t)t;
+    return nlist;
+}
+static void go_to(int t)               /* the row of type t */
+{
+    t = xs_kept(t);
+    for(int i = nq(); i-- > 0;) if(list[i] == t) qsel = i;
+}
 
 static void draw(void)
 {
@@ -41,14 +78,14 @@ static void draw(void)
     if(qsel < qtop) qtop = qsel;
     if(qsel > qtop + 2) qtop = qsel - 2;
     for(int r = 0; r < 3 && qtop + r < n; r++) {
-        int k = qtop + r, y = 48 + 48 * r;
-        bool s = k == qsel;
+        int k = list[qtop + r], y = 48 + 48 * r;
+        bool s = qtop + r == qsel;
         if(s) {
             eq_bar(0, y, list_end(true), y + 47, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(true), FR_Y + y + 47);
         }
         eq_put(18, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, name_of(k));
-        logo_draw(LOGO_Q + k, FR_X + at_right(295), FR_Y + y, s);
+        logo_draw(LOGO_Q + pic[k], FR_X + at_right(295), FR_Y + y, s);
     }
     int y0 = 48 + 144 * qtop / n, y1 = 48 + 144 * (qtop + 3) / n - 1;
     eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
@@ -71,7 +108,7 @@ static bool letter_key(int k)
 
 int question_pick(int last)
 {
-    if(last >= 0 && last < nq()) qsel = last;
+    if(last >= 0 && last < xs_shown()) go_to(last);
     key_wait_release();
     bool alpha = false;
     while(1) {
@@ -84,12 +121,12 @@ int question_pick(int last)
         else if(k == K_DOWN) qsel = (qsel + 1) % n;
         else if(k == K_PGDOWN) { qsel += 3; if(qsel >= n) qsel = n - 1; }
         else if(k == K_PGUP) { qsel -= 3; if(qsel < 0) qsel = 0; }
-        else if(k == K_OK || k == K_EXE || k == K_RIGHT || k == K_NEXTTAB) { key_wait_release(); return qsel; }
+        else if(k == K_OK || k == K_EXE || k == K_RIGHT || k == K_NEXTTAB) { key_wait_release(); return list[qsel]; }
         else if(k == K_ALPHA) { alpha = !alpha; continue; }
         else if(alpha && letter_key(k)) {
             /* the search by words, over this screen */
-            int t = catalog_solve_pick(draw, qsel, k);
-            if(t >= 0) { qsel = t; key_wait_release(); return t; }
+            int t = catalog_solve_pick(draw, list[qsel], k);
+            if(t >= 0) { go_to(t); key_wait_release(); return t; }
             if(t == -2) return -3;          /* a row of HOME's search (catalog.h) */
         }
         alpha = false;

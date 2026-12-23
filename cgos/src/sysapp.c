@@ -22,6 +22,7 @@
 #include <stdlib.h>
 #include "lock.h"
 #include "country.h"
+#include <stdlib.h>
 #include <string.h>
 
 #define BATT_ASK_H 159          /* measured (bat2_ref/bat_confirm.png) */
@@ -208,12 +209,6 @@ static void draw_manager(void)
     mgr_scrollbar(ROWS, VIS, top);
 }
 
-/* System Manager > Display Settings: the OS has one item, Backlight Level. SET2: CG100+'s
-   Full Screen and Theme, which followed it, are in System > CG100+ (cg_page): the page is Casio's */
-#define PROWS 1
-static int psel;
-static char const *const pnames[PROWS] = { "Backlight Level" };
-
 
 #ifndef M2_HOST
 #include "backlight.h"
@@ -241,6 +236,15 @@ bool sys_item_shown(int item)
    where the OS has 5; the dot moves in finer steps along the same track. */
 extern bopti_image_t img_bl_a, img_bl_z;
 
+/* V110KEYS (measured): Casio's five levels, with the + off: the nearest */
+static int os_step(int level)
+{
+    int best = 1;
+    for(int l = 2; l <= 5; l++)
+        if(abs(backlight_from_os_level(l) - level) < abs(backlight_from_os_level(best) - level)) best = l;
+    return best;
+}
+
 static void draw_backlight(int level)
 {
     /* the page is frame-anchored: status bar and body grow with Full Screen */
@@ -260,6 +264,7 @@ static void draw_backlight(int level)
         }
     }
     int left = 66 + (level - 1) * 240 / (BACKLIGHT_MAX - 1);   /* dot's left column: 66 .. 306 */
+    if(!os_extras) left = 66 + 60 * (os_step(level) - 1);
     if(left - 3 > 0) dsubimage(FR_X, FR_Y + 96, &img_bl_z, 0, 0, left - 3, 24, DIMAGE_NONE);
     drect(FR_X + left - 3, FR_Y + 96, FR_X + left + 14, FR_Y + 119, OS_WHITE);
     dsubimage(FR_X + left, FR_Y + 96, &img_bl_a, 66, 96, 12, 24, DIMAGE_NONE);
@@ -277,7 +282,12 @@ static os_next_t backlight_page(void)
         dupdate();
         int k = key_wait();
         if(k == K_HOME) { next = GO_HOME; break; }
-        if(k == K_BACK || k == K_OK || k == K_EXE) break;
+        if(!os_extras && (k == K_LEFT || k == K_RIGHT)) {       /* V110KEYS (measured): a level a key; OK and EXE do nothing */
+            int l = os_step(level) + (k == K_RIGHT ? 1 : -1);
+            if(l >= 1 && l <= 5) backlight_set(level = backlight_from_os_level(l));
+            continue;
+        }
+        if(k == K_BACK || (os_extras && (k == K_OK || k == K_EXE))) break;
         if(k == K_LEFT && level > 1) backlight_set(--level);
         if(k == K_RIGHT && level < BACKLIGHT_MAX) backlight_set(++level);
     }
@@ -480,36 +490,6 @@ void sys_preview(void) { draw_manager(); }      /* (mytheme.c) */
 /* V1ONB: the Theme picker for the welcome tour's first choices (onboard.c); 0 when left with HOME */
 int sys_theme_page(void) { return theme_page(); }
 
-static void draw_display(void)
-{
-    title("Display Settings");
-    for(int i = 0; i < PROWS; i++) {
-        int y = 48 + 24 * i;
-        bool hl = i == psel;
-        uint16_t fg = hl ? OS_WHITE : OS_BLACK;
-        if(hl) {
-            drect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23, OS_BLACK);
-            theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23);
-        }
-        os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, pnames[i]);
-        chevron(y, fg);
-    }
-}
-
-static os_next_t display_page(void)
-{
-    psel = 0;
-    while(1) {
-        draw_display();
-        dupdate();
-        int k = key_wait();
-        if(k == K_HOME) return GO_HOME;
-        if(k == K_BACK || k == K_LEFT) return GO_QUIT;      /* back to the manager */
-        if(k == K_OK || k == K_EXE || k == K_RIGHT)
-            if(backlight_page() == GO_HOME) return GO_HOME;
-    }
-}
-
 /* BAT1: System Manager > Power Properties, as OS 02.20's (tests/bat1_ref/):
    two rows of two lines, the name and under it the value, right-aligned; the
    selected row is a black bar with a chevron after the value. OK opens the
@@ -565,7 +545,9 @@ static void draw_power(void)
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(wrows() > WVIS), FR_Y + y + 47);
         }
         os_text(FR_X + 18, FR_Y + y, OSF_MATH, fg, wnames[i]);
-        os_text(FR_X + at_right(360) - os_text_width(OSF_MATH, v), FR_Y + y + 24, OSF_MATH, fg, v);
+        /* (V110KEYS, measured: "1 Min." is Casio's with a space after it) */
+        int pad = !os_extras && i == 1 && choice(os_dim_ms(), dim_ms, 3) ? os_text_width(OSF_MATH, " ") : 0;
+        os_text(FR_X + at_right(360) - pad - os_text_width(OSF_MATH, v), FR_Y + y + 24, OSF_MATH, fg, v);
         if(hl) chevron(y + 24, fg);
     }
     scrollbar(wrows(), WVIS, wtop);
@@ -662,7 +644,7 @@ static int warn_ask(int sx, char const *head, char const *l1, char const *l2,
             int y = 138 + 25 * i;
             popup_row(y, i == sel, false, false);
             popup_badge(40, y - 2, i, i == sel);
-            os_text(OS_X + 67, OS_Y + y, OSF_MENU, i == sel ? OS_WHITE : OS_BLACK, labels[i]);
+            os_text(OS_X + 67 + popup_num_dx(), OS_Y + y, OSF_MENU, i == sel ? OS_WHITE : OS_BLACK, labels[i]);
         }
         dupdate();
         int k = key_wait();
@@ -940,7 +922,7 @@ static os_next_t csv_page(int row)
             p = popup_choose(t, dec_names, 2, set_v[SI_CSVDEC] & 1, draw_csv);
             if(p < 0) continue;
             /* the manual: with Comma as the separator, Comma cannot be chosen here */
-            if(p == 1 && set_v[SI_CSVSEP] == 0) continue;
+            if(p == 1 && set_v[SI_CSVSEP] == 0) { popup_message("Condition ERROR", NULL, draw_csv); continue; }     /* V110KEYS (measured) */
             set_v[SI_CSVDEC] = (uint8_t)p;
         }
         else {
@@ -1143,7 +1125,11 @@ static os_next_t reset_page(void)
         if(k == K_DOWN) rsel = (rsel + 1) % 5;
         rsel = list_page(k, rsel, 0, 5, 5);
         if(k != K_OK && k != K_EXE && !(os_extras && k == K_RIGHT)) continue;
+        /* V110KEYS (measured): it asks first */
+        static char const *const ask[3] = { "Reset OK?\nStorage Memory", "Reset OK?\nMain Memory\nStorage Memory", "Reset OK?\nInitialize All" };
+        static char const *const yn2[2] = { "OK", "Cancel" };
         if(rsel >= 2) {
+            if(!os_extras && popup_ask(ask[rsel - 2], yn2, 2, draw_reset) != 0) continue;
             popup_message("Storage is reset by", "the OS's own System app", draw_reset);
             continue;
         }
@@ -1427,7 +1413,7 @@ static os_next_t sys_page(bool again)
     case 1: return version_page();
     case 2: return one_value_page(draw_language, "Language:", lang_names, 6, cur_language, pick_language);
     case 3: return one_value_page(draw_country, "Country:", country_names, CTRY_COUNT, cur_country, pick_country);
-    case 4: return display_page();
+    case 4: return backlight_page();     /* V110KEYS (measured): Casio's is the level at once */
     case 5: return power_page(again ? wsel : 0);
     case 6: return battery_page();
     case 7: if(!again) csv_att = false;

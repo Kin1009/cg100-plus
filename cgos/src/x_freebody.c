@@ -9,6 +9,7 @@
    letters (all positive, angles acute). */
 #include "x_freebody.h"
 #include "theme.h"
+#include "coldstr.h"
 #include "cas.h"
 
 #include <math.h>
@@ -2407,6 +2408,7 @@ static void tools_menu(void)
 
 bool x_freebody(void)
 {
+    LATE(formula);
     bool result = false;
     lit = top = shift = 0;
     for(int i = 0; i < fb.nf; i++) if(fb.f[i].body) two = true;
@@ -2473,6 +2475,7 @@ static bool fb_loaded;
 
 void xfb_save(void)
 {
+    LATE(formula);
     if(!fb_loaded) return;
     vpack_t w;
     vp_begin(&w, FB_STATE);
@@ -2485,6 +2488,7 @@ static bool fb_text_ok(char *s, int size) { return memchr(s, 0, size) != NULL; }
 
 void xfb_load(void)
 {
+    LATE(formula);
     if(fb_loaded) return;
     fb_loaded = true;
     vread_t r;

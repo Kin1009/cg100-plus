@@ -20,7 +20,6 @@ bool os_full_screen;
 int os_backlight;
 
 int assets_unpack(void);
-void rawpack_init(void);
 
 extern int os_resume_keep;      /* keywait.c */
 
@@ -46,7 +45,6 @@ int main(void)
                                  at in the first quiet second (V200SNAP) */
     settings_power_apply();   /* CLK1: Power Mode (Normal: the OS's clock, never touched) */
     assets_unpack();          /* big images, LZ-packed in packed_assets.c */
-    rawpack_init();           /* popup panels and System icons (rawpack.c) */
     if(backlight_init() && os_backlight > 0) backlight_set(os_backlight);
     batt_start();             /* BAT2: the battery level, before the first screen (batt.c) */
     usb_start();              /* USB1: how often the cable is looked at (usblink.c) */

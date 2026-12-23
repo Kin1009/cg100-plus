@@ -317,6 +317,7 @@ static bool e_stat(A, uint8_t const *ch)
         F = parse(a[0], 0, &ok);
         if(!ok) return false;
     }
+    cx D0 = D;                              /* EDXFIX2: term by term, before it is one fraction */
     D = cas_simplify(D);
     char const *vn = vname(v);
     char d1[24], d2n[32], t[200], hd[60];
@@ -382,6 +383,7 @@ static bool e_stat(A, uint8_t const *ch)
         cx q = c_arg(sol, 0);
         if(c_type(q) == C_REL) q = c_arg(q, 1);
         D = cas_simplify(cas_subst(D, k, q));
+        D0 = cas_subst(D0, k, q);
         if(F) F = cas_simplify(cas_subst(F, k, q));
         k = e_other(D, v);
         if(cas_error) return fail("Math ERROR", NULL, -1);
@@ -429,6 +431,7 @@ static bool e_stat(A, uint8_t const *ch)
     head(hd);
     cx Nf = cas_factor(N);
     if(cas_error || !Nf) { cas_error = 0; Nf = N; }
+    if(F) xa_clear(D0, v);
     WK("\x06" "0 = 0", Nf);
     if(turn) { snprintf(t, sizeof t, "From 0 to 2" PI " (fill in From, To for more)"); }
     if(!n) {
@@ -738,7 +741,7 @@ static cx piece(cx f, cx g, int v, cx lo, cx hi)
     WK("\x06I\x06" "0\x02\x06" "1\x03(\x06" "2) dx", lo, hi, d);
     int st = 0;
     cx r = cas_defint(d, v, lo, hi, &st);
-    if(!r || cas_error) { fail("Math ERROR", "No exact integral found", 0); return 0; }
+    if(!r || cas_error) { fail("Math ERROR", st == 3 ? "The curve is undefined between the limits" : "No exact integral found", 0); return 0; }
     return r;
 }
 /* a: Curve, -, Line, Line 2, From, To; the region between the curve and the x-axis, a line, or two lines that meet */
@@ -864,13 +867,16 @@ static bool e_pfrac(A, uint8_t const *ch)
     snprintf(c, sizeof c, "partfrac(%s)", a[0]);
     if(!cmd(c, 0)) return false;
     head("Partial fractions");
-    put_rows(0, cmd_n);
     cas_work_reset();
     cx r = cas_last;
-    if(r && e_other(r, S_X) < 0) pfrac_identity(a[0], r);
-    work_answer("");
-    if(!r || !ascii_of(r, p, sizeof p)) m2_to_ascii(cmd_out, p, sizeof p);
-    put_answer(lab(""), NULL, 0);
+    if(!r || e_other(r, S_X) >= 0 || !pfrac_typed(a[0], r, p, sizeof p)) {
+        put_rows(0, cmd_n);
+        cas_work_reset();
+        if(r && e_other(r, S_X) < 0) pfrac_identity(a[0], r);
+        work_answer("");
+        if(!r || !ascii_of(r, p, sizeof p)) m2_to_ascii(cmd_out, p, sizeof p);
+        put_answer(lab(""), NULL, 0);
+    }
     cmd_free();
     part++;
     if(ch[1] == 1) {
@@ -1772,6 +1778,26 @@ static bool e_trig(A)
     snprintf(b[2], sizeof b[2], "%s", a[2]);
     b[3][0] = b[4][0] = 0;
     int nw = cas_work_n();
+    /* EDXFIX2: "hence solve" (9MA0/01 Oct21 Q10b): a side that is tan 2x by the identity of part (a), first */
+    for(int i = 0; i < 2 && !T; i++) {
+        double bad[6], turn = ev_angle == ANGLE_DEG ? 360 : ev_angle == ANGLE_GRA ? 400 : 2 * DM_PI;
+        cx w, o = c_arg(E, 1 - i);
+        int nb = cas_ratio_tan(c_arg(E, i), &w, bad, 6);
+        if(nb < 0) continue;
+        double p0 = at(w, v, 0), p1 = at(w, v, 1) - p0;
+        cx Or = cas_trig_radians(o);
+        for(int j = 0; j < nb; j++) for(int k = 0; k < 8; k++) {        /* (a root the cancelled bracket would let in) */
+            double x = (atan(bad[j]) * turn / (2 * DM_PI) + k * turn / 2 - p0) / p1;
+            if(!(fabs(at(Or, v, x) - bad[j]) > 1e-7)) nb = -1;
+        }
+        if(cas_error || nb < 0) { cas_error = 0; cas_work_trim(nw); break; }
+        cx eq = c_rel(R_EQ, c_fn(F_TAN, w), o);
+        line("The identity first", true);
+        WK("So \x06" "0", eq);
+        take();
+        ascii_of(eq, b[0], sizeof b[0]);
+        return trig_roots_named((char const (*)[200])b);
+    }
     cx t = to_tan(E, h, v, ang, na, &u);
     if(t) {
         if(T) {
@@ -1841,6 +1867,13 @@ static bool e_rform(A, uint8_t const *ch)
     static char b[8][200];
     for(int i = 0; i < 8; i++) b[i][0] = 0;
     snprintf(b[0], 200, "%s", a[0]);
+    if(a[2][0]) {                                   /* the model's own greatest and least; with a letter in it they come below */
+        if(!cas_ready()) return false;
+        bool ok = true;
+        cx F = parse(a[2], 2, &ok);
+        if(!ok) return false;
+        if(e_other(F, S_X) < 0) snprintf(b[2], 200, "%s", a[2]);
+    }
     if(!t_rform((char const (*)[200])b, ch)) return false;
     if(!cas_ready()) return false;
     bool ok = true, deg = ev_angle == ANGLE_DEG;
@@ -2109,7 +2142,7 @@ static bool e_model(A, uint8_t const *ch)
         ans_num("x=", xv, "");
     }
     if(plus) { snprintf(t, sizeof t, "After a long time y gets close to %s", cs); line(t, false); }
-    model_limits();
+    model_limits(plus ? 0 : k > 0 ? 1 : -1);
     return true;
 }
 
@@ -2207,13 +2240,7 @@ static bool e_de(A, uint8_t const *ch)
         L = -1;
     }
     cx gx = c_int(1), hy = c_int(1);
-    int nf = c_type(f) == C_MUL ? c_n(f) : 1;
-    for(int i = 0; i < nf; i++) {
-        cx q = c_type(f) == C_MUL ? c_arg(f, i) : f;
-        if(c_free_of(q, YS)) gx = c_mul(gx, q);
-        else if(c_free_of(q, S_X)) hy = c_mul(hy, q);
-        else return de_out(fail("Math ERROR", "Not separable: not (x part)(y part)", 1));
-    }
+    if(!de_split(f, &gx, &hy)) { cas_error = 0; return de_out(fail("Math ERROR", "Not separable: not (x part)(y part)", 1)); }
     gx = cas_simplify(gx);
     cx inv = cas_simplify(c_div(c_int(1), hy));
     /* y(P + Qy): partial fractions, and the form P/(... - Q) */
@@ -2280,6 +2307,8 @@ static bool e_de(A, uint8_t const *ch)
         S->value(lab(t), kv);
         G = cas_simplify(cas_subst(G, L, kv));
         C = cas_simplify(cas_subst(C, L, kv));
+        f = cas_simplify(cas_subst(f, L, kv));
+        gx = cas_simplify(cas_subst(gx, L, kv));
         L = -1;
     }
     next_part();
@@ -2316,7 +2345,8 @@ static bool e_de(A, uint8_t const *ch)
             bool any = false;
             cx dc = dec_tree(ans, &any);
             if(any) WK("(\x06" "0)", dc);
-            if(L < 0) sol = c_pow(r, c_div(c_int(1), n));
+            if(L < 0) sol = de_root(r, n, y0);
+            if(sol && y0 < 0 && p % 2 == 0) WK("y is negative at the start: y = \x06" "0", sol);
         }
         else if((sol = ln_product(H, G, YS, X0, Y0)) != 0) {
             ans = c_rel(R_EQ, y, sol);
@@ -2335,6 +2365,7 @@ static bool e_de(A, uint8_t const *ch)
                 double yv = c_free_of(r, YS) ? ev_at(r, S_X, x0, -1, 0) : NAN;
                 if(isfinite(yv) && fabs(yv - y0) < 1e-7 * (1 + fabs(y0))) sol = tidy_exp(r);
             }
+            if(!sol && L < 0) sol = de_log(H, rhs);
             ans = sol ? c_rel(R_EQ, y, sol) : c_rel(R_EQ, H, rhs);
             WK("\x06" "0", ans);
         }
@@ -2352,6 +2383,8 @@ static bool e_de(A, uint8_t const *ch)
         for(int i = 0; s && i < (c_type(s) == C_LIST ? c_n(s) : 1); i++) {
             cx r = c_type(s) == C_LIST ? c_arg(s, i) : s;
             double d = cas_eval(r, NULL);
+            double xe, ye;
+            if(sol && isfinite(d) && (fabs(ev_at(sol, S_X, d, -1, 0) - cas_eval(v[7], NULL)) > 1e-6 * (1 + fabs(cas_eval(v[7], NULL))) || de_stops(sol, f, gx, x0, d, &xe, &ye))) continue;     /* (past an end, or the other root's) */
             if(isfinite(d) && d >= x0 - 1e-9 && (!best || d < cas_eval(best, NULL))) best = r;
         }
         double yb = best && sol ? ev_at(sol, S_X, cas_eval(best, NULL), -1, 0) : NAN, yw = cas_eval(v[7], NULL);
@@ -2379,8 +2412,9 @@ static bool e_de(A, uint8_t const *ch)
         next_part();
         if(!sol) return de_out(fail("Math ERROR", "No y= form to put it in", 8));
         double yv = ev_at(sol, S_X, cas_eval(v[8], NULL), -1, 0);
-        if(!isfinite(yv)) return de_out(fail("Math ERROR", "No value there", 8));
         head("Its value then");
+        if(de_past(sol, f, gx, x0, cas_eval(v[8], NULL), dl, il)) return de_out(true);
+        if(!isfinite(yv)) return de_out(fail("Math ERROR", "No value there", 8));
         fmt_acc(yv, d1, sizeof d1);
         if(!P && c_type(c_arg(ans, 0)) == C_POW) WK("x = \x06" "0: \x06" "1 = \x06" "2", v[8], c_arg(ans, 0), cas_simplify(cas_subst(c_arg(ans, 1), S_X, v[8])));
         snprintf(t, sizeof t, "x = \x06" "0: y = %s", d1);
@@ -2421,7 +2455,8 @@ static bool e_de(A, uint8_t const *ch)
             S->value(lab(t), r[n - 1]);
         }
     }
-    if(lim) {
+    double xe, ye;
+    if(lim && !de_stops(sol, f, gx, x0, x0 + 900, &xe, &ye)) {
         next_part();
         head("After a long time");
         WK(power ? "As x gets large the power of e tends to 0, so y \xe6\x9e \x06" "0" : "As x gets large, y \xe6\x9e \x06" "0", lim);

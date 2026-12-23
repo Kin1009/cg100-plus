@@ -77,6 +77,42 @@ void cas_reset(void)
     mknum(0, 1); mknum(1, 1); mknum(-1, 1); mknum(2, 1); mknum(1, 2);
 }
 
+/* V110FMMECH: what was built since the mark goes, except v: a long solution (letters in every value) filled the arena.
+   v[] move down in place, parts before the wholes as they were made. No kept work rows may point there */
+cas_mark_t cas_mark(void) { return (cas_mark_t){ nn, nk, nq }; }
+static uint32_t *keep_bits;
+static int keep_from;
+static void keep_mark(cx x)
+{
+    if(x < keep_from || (keep_bits[(x - keep_from) >> 5] >> ((x - keep_from) & 31) & 1)) return;
+    keep_bits[(x - keep_from) >> 5] |= 1u << ((x - keep_from) & 31);
+    for(int i = 0; i < NC(x); i++) keep_mark(CH(x, i));
+}
+void cas_keep(cas_mark_t m, cx *v, int n)
+{
+    int w = ((nn - m.n) >> 5) + 1;
+    if(cas_error || nn - m.n < 64) return;
+    keep_bits = calloc(w, sizeof *keep_bits + sizeof(uint16_t));
+    if(!keep_bits) return;
+    uint16_t *before = (uint16_t *)(keep_bits + w);      /* how many are kept before each 32 */
+    keep_from = m.n;
+    for(int i = 0; i < n; i++) keep_mark(v[i]);
+    for(int i = 1; i < w; i++) before[i] = before[i - 1] + __builtin_popcount(keep_bits[i - 1]);
+    #define MOVED(x) ((x) < m.n ? (x) : m.n + before[((x) - m.n) >> 5] + __builtin_popcount(keep_bits[((x) - m.n) >> 5] & ((1u << (((x) - m.n) & 31)) - 1)))
+    int top = nn;
+    nk = m.k; nq = m.q; nn = m.n;
+    for(int x = m.n; x < top; x++) {
+        if(!(keep_bits[(x - m.n) >> 5] >> ((x - m.n) & 31) & 1)) continue;
+        cnode c = N[x];
+        if(c.type == C_NUM || c.type == C_FLT) { Q[nq] = Q[c.a]; c.a = nq++; }
+        else { int a = nk; for(int i = 0; i < c.n; i++) { int k = K[c.a + i]; K[nk++] = MOVED(k); } c.a = a; }
+        N[nn++] = c;
+    }
+    for(int i = 0; i < n; i++) v[i] = MOVED(v[i]);
+    free(keep_bits);
+    cas_gen++;
+}
+
 //--- Exact numbers -----------------------------------------------------------------
 
 static int64_t gcd64(int64_t a, int64_t b)
@@ -1338,6 +1374,7 @@ char const *cas_work_txt(int i) { return work[i].txt; }
 cx cas_work_ref(int i, int k) { return k < CAS_WORK_REFS ? work[i].ref[k] : 0; }
 int cas_work_n(void) { return nwork; }
 void cas_work_trim(int n) { if(n >= 0 && n < nwork) nwork = n; }
+void cas_work_drop(int at, int n) { if(at >= 0 && n > 0 && at + n <= nwork) { memmove(work + at, work + at + n, (nwork - at - n) * sizeof *work); nwork -= n; } }     /* EDXFIX2: lines at.. that led nowhere */
 char const *cas_work_label(int i) { return work[i].label; }
 cx cas_work_expr(int i) { return work[i].a; }
 
