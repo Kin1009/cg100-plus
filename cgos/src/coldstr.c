@@ -33,6 +33,13 @@ static void late_unpack(late_t const *p, late_t const *over)
 {
     if(over) *over->done = 0;
     *p->done = zinflate_late(p->ram, p->len, p->z, p->zlen) == p->len;      /* (coldlink.py checked the stream) */
+    if(p->share & 2) {      /* (code: out of the data cache, and what the instruction cache has of the pack before forgotten) */
+        uintptr_t a = (uintptr_t)p->ram & ~31u, e = (uintptr_t)p->ram + p->len;
+        for(uintptr_t q = a; q < e; q += 32) __asm__ volatile("ocbwb @%0" :: "r"(q) : "memory");
+        __asm__ volatile("synco" ::: "memory");
+        for(uintptr_t q = a; q < e; q += 32) __asm__ volatile("icbi @%0" :: "r"(q) : "memory");
+        __asm__ volatile("synco" ::: "memory");
+    }
 }
 uint8_t *late_copy(late_t const *p)
 {

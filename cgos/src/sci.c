@@ -2050,6 +2050,7 @@ bool sci_run(int i)
 static char const *subject_name(int i) { return sci_subject(i)->name; }
 bool science_run(void)
 {
+    LATE(sci);
     static int at, top;
     static bool left;                       /* HOME was pressed inside the subject */
     bool in = left, home = false;

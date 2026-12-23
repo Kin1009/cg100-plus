@@ -13,7 +13,11 @@ cg100_addin(TARGET eact FILE "EACT.g3a" NAME "eActivity" GIAC ROM 3
   ICON_UNS assets/icon-uns.png ICON_SEL assets/icon-sel.png
   # as cgos: the text of these files and of all that is link-time optimised is kept deflated, and unpacked before
   # main() (cgos/src/coldstr.c, a constructor)
-  COLD x_eqx.c x_statnotes.c x_basen.c cas_cmd.c catalog.c x_solve.c x_mech.c x_alg.c help.c DEFLATE ../cgos/tools/deflate.py
+  COLD conic.c x_basen.c cas_cmd.c help.c settings.c homesearch.c DEFLATE ../cgos/tools/deflate.py
+  # ... and these files' constants on their own, unpacked when they are first needed, the largest taking turns in one
+  # area: the code asks for them by these names (cgos/src/coldstr.h), so the list is cgos/CMakeLists.txt's, less Python
+  LATE sci=*/cgos/src/sci.c.obj,*/cgos/src/sci_mr.c.obj lab=*/cgos/src/sci_chem.c.obj,*/cgos/src/sci_bio.c.obj phys=*/cgos/src/sci_phys.c.obj solve=*/cgos/src/x_solve.c.obj,*/cgos/src/x_eqx.c.obj,*/cgos/src/x_alg.c.obj,*/cgos/src/x_mech.c.obj catalog=*/cgos/src/catalog.c.obj formula=*/cgos/src/x_formula.c.obj,*/cgos/src/x_freebody.c.obj notes=*/cgos/src/x_statnotes.c.obj
+  SHARE solve lab phys
   SOURCES src/main.c ${EACT_SOURCES})
 target_include_directories(eact PRIVATE "${CGOS}")
 # as cgos: the active theme's palette goes on the way to the display (theme.c)
@@ -25,7 +29,12 @@ foreach(f src/main.c ${EACT_SOURCES})
   get_filename_component(n "${f}" NAME_WE)
   if(NOT n MATCHES "^(g3d_draw|cudb_img|theme|inflate|keywait|boot)$")
     set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-move-loop-invariants -fno-tree-loop-im -fno-tree-dominator-opts -fno-caller-saves -fmerge-all-constants -fno-tree-sra -fno-reorder-blocks -fno-tree-pre -frename-registers -fno-tree-forwprop -fno-optimize-sibling-calls)
-    if(NOT n MATCHES "^(boot|main|coldstr|inflate|theme|elog|keywait|rigcfg|x_formula)$")
+    if(n MATCHES "^(sci.*|x_formula|x_freebody|x_solve|x_eqx|x_alg|x_mech|x_statnotes|catalog)$")          # (LATE, above)
+      set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants)
+      if(NOT n MATCHES "^(x_formula|x_freebody|catalog)$")
+        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-inline-small-functions)
+      endif()
+    elseif(NOT n MATCHES "^(boot|main|coldstr|inflate|theme|elog|keywait|rigcfg)$")
       set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -flto)
     endif()
   endif()

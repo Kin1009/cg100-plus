@@ -16,6 +16,8 @@
 #include <stddef.h>
 #include <stdint.h>
 
+/* A pack under CODE has the program code of its files too, run from there: LATE(name) stands before every call into them.
+   share: 1 it takes turns, 2 it has code */
 typedef struct { uint8_t *ram; int32_t *done; int32_t len, zlen, share; uint8_t const *z; } late_t;     /* (made by lib/coldlink.py) */
 #if defined CG_COLD || defined CG_LATE_TEST
 late_t const *late_enter(late_t const *p);              /* (NULL: nothing to do); what was at work */

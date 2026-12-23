@@ -52,7 +52,7 @@ def link(z):
          '_cold_len: .long %d' % z[''][0], '_cold_zlen: .long %d' % len(z[''][1])]
     # each pack's late_t (coldstr.h), before anything whose length changes: tables may hold their addresses
     for n, (raw, packed) in z.items():
-        if n: a += ['    .global _late_' + n, '_late_{0}: .long _late_{0}_ram, _late_{0}_done, {1}, {2}, {3}, _late_{0}_z'.format(n, raw, len(packed), int(n in share))]
+        if n: a += ['    .global _late_' + n, '_late_{0}: .long _late_{0}_ram, _late_{0}_done, {1}, {2}, {3}, _late_{0}_z'.format(n, raw, len(packed), (n in share) + 2 * (n in code))]
     for n, (_, packed) in z.items():
         with open('cold_z%s.bin' % n, 'wb') as f: f.write(packed)
         a += ['%s: .incbin "cold_z%s.bin"' % ('_late_%s_z' % n if n else '_cold_z', n), '    .balign 4']
@@ -74,6 +74,7 @@ def link(z):
 if lto: keep(open('cold_unit.txt').read() if os.path.exists('cold_unit.txt') else 'ltrans0')
 late = re.findall(r'_late_(\w+)_ram = ', open('cold.ld').read())
 share = re.findall(r'^\s*\.late_(\w+) \{', open('cold.ld').read(), re.M)
+code = [n for n in share if '(.text' in open('cold.ld').read().split('_late_%s_ram = ' % n)[1].split('_late_%s_end' % n)[0]]
 empty = {n: (0, b'\0' * 4) for n in [''] + late}
 raw = link(empty)
 if lto and start_unit() != open('cold_unit.txt').read():

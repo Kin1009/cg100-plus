@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "../mpy129/mpy129.h"
+#include "coldstr.h"
 #include "explorer.h"
 #include "batlog.h"                     /* os_rtc_s() */
 #ifdef M2_HOST
@@ -51,9 +52,15 @@ static char const *w_answer;
 
 /* PY129: the + has MicroPython 1.29; without it the app is Casio's, 1.9.4. Fixed while an interpreter lives */
 static bool plus;
-static bool live(void) { return plus ? mpy129_running() : mpy_running(); }
-static bool start(void) { return plus ? mpy129_start() : mpy_start(); }
-static void stop(void) { if(plus) mpy129_stop(); else mpy_stop(); }
+static bool up;                 /* one lives */
+/* all of 1.29, its code too, is a pack (coldstr.h): nothing of it is called, or gone back to, before this has said so */
+#if defined CG_COLD || defined CG_LATE_TEST
+extern late_t const late_pyplus;
+#endif
+#define INTERPRETER() LATE_TAKE(plus ? LATE_PACK(pyplus) : NULL)
+static bool live(void) { return up; }
+static bool start(void) { INTERPRETER(); return up = plus ? mpy129_start() : mpy_start(); }
+static void stop(void) { if(!up) return; INTERPRETER(); if(plus) mpy129_stop(); else mpy_stop(); up = false; }
 
 static void script(void)
 {
@@ -123,6 +130,7 @@ static int held = -1, polls;            /* a key pressed while the script runs, 
 
 static int go(void)
 {
+    INTERPRETER();
     busy_at = cg_ms();
     stopped = false;
     while(1) {
@@ -162,6 +170,7 @@ bool py_syntax_ok(char const *s, int n)
     bool was = live();
     if(!was) plus = os_extras;
     if(!was && !start()) return true;
+    INTERPRETER();
     bool ok = plus ? mpy129_syntax_ok(s, n) : mpy_syntax_ok(s, n);
     if(!was) stop();
     return ok;
