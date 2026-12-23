@@ -81,7 +81,7 @@ def run(ks, vanilla=False):
         m = re.match(r'(TEXT|MATH) (-?\d+) (-?\d+) (.*)$', l)
         if m: shown.append((m.group(1), int(m.group(2)), int(m.group(3)), decode(m.group(4))))
     work = [decode(l[5:]) for l in log.split('\n') if l.startswith('WORK ')]
-    return {'rc': p.returncode, 'shown': shown, 'texts': [t for k, x, y, t in shown], 'work': work}
+    return {'rc': p.returncode, 'shown': shown, 'texts': [t for k, x, y, t in shown], 'work': work, 'frame': p.stdout}
 
 passed = total = 0
 def check(name, ok, info=''):
@@ -140,8 +140,9 @@ job('home pulley open', HOME_S + word('pulley') + ['EXE'])
 job('home pulley back', HOME_S + word('pulley') + ['EXE', 'BACK'])
 job('homes pulley back', ['HOME', 'CATALOG'] + word('pulley') + ['EXE', 'BACK'])
 # a row of HOME's search picked from Question's own search (V110MATHS1): question_pick gives -3, xq_solve opens it
-for n, w, k in (('app', 'statistics', []), ('table', 'periodic', []), ('setting', 'brightness', []), ('command', 'sin', ['DOWN'] * 3)):
+for n, w, k in (('app', 'statistics', []), ('table', 'periodic', []), ('setting', 'brightness', []), ('command', 'sin', ['DOWN'] * 6)):
     for t in ('', 'BACK', 'HOME'): job('pick %s %s' % (n, t), FIND + word(w) + k + ['EXE'] + t.split())
+job('setting from home', ['HOME', 'CATALOG'] + word('brightness') + ['EXE'])
 job('home vanilla', ['HOME'], vanilla=True)
 
 with ThreadPoolExecutor(max_workers=os.cpu_count() or 4) as ex:
@@ -203,7 +204,7 @@ check('search: BACK from it goes to the types', 'Question' in res['home pulley b
 check('HOME search: BACK from it goes back to the search', 'Search: PULLEY' in res['homes pulley back']['texts'] and 'Connected Particles: Pulley' in res['homes pulley back']['texts'], res['homes pulley back']['texts'][:3])
 for n, there, q in (('app', 'List 3', 'STATISTICS'), ('table', '[OK]:Detail', 'PERIODIC'), ('setting', 'Backlight Level', 'BRIGHTNESS'), ('command', 'sin()', 'SIN')):
     r, b, h = (res['pick %s %s' % (n, t)] for t in ('', 'BACK', 'HOME'))
-    check("Question's search: EXE on HOME's %s opens it" % n, r['rc'] == 0 and there in r['texts'] and not any('Question: ' in t for t in r['texts']), r['texts'][-6:])
+    check("Question's search: EXE on HOME's %s opens it" % n, r['rc'] == 0 and (r['frame'] == res['setting from home']['frame'] if n == 'setting' else there in r['texts']) and not any('Question: ' in t for t in r['texts']), r['texts'][-6:])
     check("Question's search: BACK from the %s is HOME's search, the word kept" % n, b['rc'] == 0 and 'Search: ' + q in b['texts'], b['texts'][-6:])
     check("Question's search: HOME from the %s is HOME" % n, h['rc'] == 0 and any(w in ''.join(h['texts']) for w in ('Periodic Table', 'eActivity')) and not any('Search: ' in t for t in h['texts']), h['texts'][-6:])
 check('accuracy: 3 s.f. (b=20.6, not 20.62...)', 'b=20.6' in '\n'.join(res['tri']['texts']) and 'b=20.62' not in '\n'.join(res['tri']['texts']))

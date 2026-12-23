@@ -198,7 +198,7 @@ types3 = lambda r: [t for k, x, y, t in sorted(r['shown'], key=lambda s: s[2]) i
 check('types: the title', 'Question' in res['picker']['texts'], res['picker']['texts'][:2])
 check('types: ALPHA and a letter: the search, that letter in it', any(t.startswith('Question: S') for t in res['word STATIONARY']['texts']), res['word STATIONARY']['texts'][:2])
 check('types: the first three in order', types3(res['picker']) == NAMES[:3], types3(res['picker']))
-check('types: UP wraps to the last', types3(res['picker end'])[-1:] == NAMES[-1:], types3(res['picker end']))
+check('types: UP wraps to the last', [t for k, x, y, t in sorted(res['picker end']['shown'], key=lambda s: s[2]) if k == 'TEXT' and x == 18][-1:] == ['Further: Explain, Mechanics'], res['picker end']['texts'])
 for w, t in TYPE_WORDS:
     r = rows(res['word ' + w])
     check('types: %s finds %s first' % (w, t), r[:1] == [t], r)
