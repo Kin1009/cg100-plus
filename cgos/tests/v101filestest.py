@@ -33,7 +33,7 @@ VERB = '-v' in sys.argv
 UPDATE = '--update' in sys.argv
 ONLY = [a for a in sys.argv[1:] if not a.startswith('-')]
 passed = total = 0
-MY = ['UP', 'RIGHT', 'RIGHT', 'RIGHT', 'OK', 'OK']   # HOME > eActivity > My Files
+MY = ['ALPHA', '9', 'OK']   # HOME > eActivity > My Files
 
 
 def want(name):

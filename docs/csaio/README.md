@@ -9,6 +9,7 @@ This folder describes what this branch adds to CG100+ and how to use it. Everyth
 | [eactivity.md](eactivity.md) | eActivity: pages of text, calculations, pictures and strips; My files |
 | [maths.md](maths.md) | Simultaneous > Any, big integers, menus while typing, Question's Type list |
 | [system-link-password.md](system-link-password.md) | System, Password & Username, Link, CATALOG, Periodic Table |
+| [science-memory-python.md](science-memory-python.md) | Science, Memory's file explorer and editor, Python 1.29 |
 | [../g4e.md](../g4e.md) | the file format of an eActivity page |
 
 ## Where this replaces what is on `main`
@@ -18,7 +19,7 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 | On `main` | Here |
 |---|---|
 | System's list and pages | our list, with pictures and values on the rows; every setting on `main` is still there |
-| Database on HOME: Periodic Table, Physical Constants, My files, Unit Circle, Formulae | Periodic Table on HOME; the constants in CATALOG > Sci Constants; Formulae in CATALOG; My files in eActivity |
+| Database on HOME: Periodic Table, Physical Constants, My files, Formulae, Chemistry, Biology | Periodic Table and Science on HOME; the constants in CATALOG > Sci Constants; Formulae in CATALOG; My files in eActivity |
 | Question on HOME: off until chosen, second cell | on until switched off, after E-CON5 |
 | Question's small icons (`xq_icons`) | a picture for each question type (`logos.c`, 17 KB packed) |
 | Popup messages of one to three lines | the same up to three lines; longer ones wrap, the panel grows, then it scrolls |
@@ -27,14 +28,14 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 | Dark themes: the popup's shadow in the frame's colour | the shadow stays black, the frame is one line |
 | Exam Board, Digits: rows in Calculate's Settings and System | Exam Board stays in Calculate's Settings; Digits is in System > CG100+ |
 
-What `main` gained lately and this branch keeps: HOME's search, Python, Recent, undo and redo, the copy offers, Large
+What `main` gained lately and this branch keeps: Country, Edexcel's question types, off and on at once, HOME's search, Python, Recent, undo and redo, the copy offers, Large
 Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and PGDOWN in lists.
 
 ## HOME
 
 ![HOME, first and last page](../shots/csaio/home.png)
 
-- After Casio's apps come **Question**, **Link** and **eActivity**, then add-ins in storage.
+- After Casio's apps come **Question**, **Link**, **eActivity** and **Science**, then add-ins in storage.
 - `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M).
 - Apps that are not built yet (Exam Mode, E-CON5) are grey. Opening one says so and stays on HOME.
 - `CATALOG` searches every app, tool, formula and setting.
@@ -71,7 +72,10 @@ Start in CG100+ and Question on HOME. When a password is set, choosing Start in 
 ## Checked
 
 - **In the PC simulator only.** This merged version has not run on a real calculator.
-- With the + off, 459 key sequences were compared with `main`. 447 end on the same screen. The other 12 are the message on
-  the Exam Mode page.
+- With the + off, @PO@ key sequences were compared with `main`. All end on the same screen but those on the Exam Mode page,
+  where the message has other words.
+- 48 screens were looked at side by side in Light and in Femboy Dark:
+  [1](../shots/csaio/light-and-femboy-dark-1.png), [2](../shots/csaio/light-and-femboy-dark-2.png),
+  [3](../shots/csaio/light-and-femboy-dark-3.png), [4](../shots/csaio/light-and-femboy-dark-4.png).
 - The numbers for each suite, the sizes and what is not known yet are in
   [REPORT-csaio.md](../reports/REPORT-csaio.md).

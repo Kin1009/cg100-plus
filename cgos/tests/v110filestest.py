@@ -91,7 +91,7 @@ check('+ off: Statistics\' Save list lights ROOT (the OS\'s): FILE1.csv at the t
       os.listdir(d))
 shutil.rmtree(d)
 
-MY = 'UP RIGHT RIGHT RIGHT OK OK'        # (HOME > eActivity > My Files)
+MY = 'ALPHA 9 OK'        # (HOME > eActivity > My Files)
 def viewer(name, data, more=''):
     d = store()
     os.makedirs(os.path.join(d, 'My files'))

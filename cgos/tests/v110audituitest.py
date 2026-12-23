@@ -161,7 +161,7 @@ for n, base in (('Equation', '2 EXE EXE 3 EXE LEFT'), ('Distribution', '3 EXE DO
 d = os.path.join(tmp, 'files')
 os.makedirs(os.path.join(d, 'My files'))
 open(os.path.join(d, 'My files', 'Roots.txt'), 'w', encoding='utf-8').write('\u221a3 \u2248 \u222b \u03a3 \u0394 \u221e \u2192\n\u03b1 \u03b2 \u03bb \u03bc \u03c3\n')
-r = sim('UP RIGHT RIGHT RIGHT OK OK EXE', SIM_STORE=d)
+r = sim('ALPHA 9 OK EXE', SIM_STORE=d)
 tx = ' '.join(texts(r[2]))
 check('files: a page with roots, sums and Greek letters: none is ?', '3' in tx and '?' not in tx, texts(r[2])[-6:])
 check('files: they are the OS\'s own signs', '\x863' in tx.replace('\\x86', '\x86'), texts(r[2])[-6:])

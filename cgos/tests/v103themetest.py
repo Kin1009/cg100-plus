@@ -126,7 +126,7 @@ def my_files_store():
 
 
 my_files_store()
-MY = ['UP', 'RIGHT', 'RIGHT', 'RIGHT', 'OK', 'OK']
+MY = ['ALPHA', '9', 'OK']
 SC = ['OK', 'CATALOG', 'XTT']
 # name: (keys, extra env, store (None: none, '': empty, path), kinds)  kinds: pt = the table (no popup), pop = a popup is up
 S = {

@@ -148,7 +148,7 @@ def content(d):
     return c
 
 
-MY = ['UP', 'RIGHT', 'RIGHT', 'RIGHT', 'OK', 'OK']       # HOME > eActivity > Open My Files (no EACT.g3a in the store)
+MY = ['ALPHA', '9', 'OK']       # HOME > eActivity > Open My Files (no EACT.g3a in the store)
 
 OWN_CASES = {
     'my_list': MY,
