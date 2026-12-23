@@ -369,12 +369,12 @@ def icon_colours(im, cols, box):
     m[190:] &= cols is None or cols[0] < 200
     g = im // 32                                # (Casio's pictures dither between neighbouring shades: one colour)
     key = g[..., 0] * 65536 + g[..., 1] * 256 + g[..., 2]
-    # lit: the rows black at the left edge (a list), HOME's selected tile
+    # lit: the rows black at the left edge, clear of their numbers (a list), HOME's selected tile
     lit = np.zeros(m.shape, bool)
     if cols is not None:
-        lit[(im[:, 1] == 0).all(1) & (im[:, 200] == 0).all(1)] = True
+        lit[(im[:, 0] == 0).all(1) & (im[:, 200] == 0).all(1)] = True
         for y in range(46, 215):                # (a letter at x 200: its rows are lit when their neighbours are)
-            lit[y] |= lit[max(0, y - 14):y].any() and lit[y + 1:y + 15].any() or (im[y, 1] == 0).all() 
+            lit[y] |= lit[max(0, y - 14):y].any() and lit[y + 1:y + 15].any() or (im[y, 0] == 0).all() 
     else:
         x0, y0, x1, y1 = box
         lit[y0:y1 + 1, x0:x1 + 1] = True

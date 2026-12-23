@@ -1,5 +1,5 @@
-type list: Differential Equation lit ae6bb14588eb8f9b
-DE popup 0ad15ca8fdad42d3
+type list: Differential Equation lit 334d556ffb652ecd
+DE popup 8640aed507996dff
 first order setup 7a52ea26f9119a4f
 first order tools 15459231a9dff4ac
 first order descriptions af8dd871ec653a11
@@ -62,8 +62,8 @@ linked rates setup 401381e1b91eb250
 linked rates descriptions 63938bbf6262f248
 linked rates general e2a962a46ad4be12
 linked rates at H=3 60a06c7e02807e32
-select: Discrete (Table) lit 79ddcfa7656c00a6
-select: Continuous pdf lit 034371b08c499bcc
+select: Discrete (Table) lit 79116275603d6199
+select: Continuous pdf lit da18e687cc35ee06
 discrete setup d3ac77d91dd6b50f
 discrete tools 215fbc6e8ab93c78
 discrete descriptions bae7c8069971fdad
