@@ -85,6 +85,7 @@ for n, (i, k, name, line) in APPS.items():
         jobs[n + m + '/lit'] = (k + ' BACK' if line and not m else arrows(i, not m), env)
         jobs[n + m + '/home'] = (k + ' HOME', env)
         jobs[n + m + '/back'] = (k + ' BACK', env)
+        if n == 'geom' and m == '': jobs[n + '/back'], jobs[n] = (k + ' BACK BACK', env), (k + ' BACK', env)     # (the first BACK puts away its question, v200geomboxtest)
 with ThreadPoolExecutor(8) as ex:
     res = dict(zip(jobs, ex.map(lambda j: sim(*j), jobs.values())))
 

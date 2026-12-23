@@ -196,3 +196,4 @@ locktest 154 154
 theme3test 144 144
 memfilestest 258 258
 py129test 111 111
+v200geomboxtest 159 159

@@ -16,7 +16,7 @@ from PIL import Image
 from conform import cursor_mask, list_strip_mask
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 SIM = 'sim/sim'
-env = dict(os.environ, SIM_APP='os')
+env = dict(os.environ, SIM_APP='os', SIM_VANILLA='1')       # (the + has its own screens: v200geomboxtest)
 for k in ('SIM_STORE', 'SIM_THEME', 'SIM_FULL', 'SIM_SLOW', 'SIM_LOWER'):
     env.pop(k, None)
 words = sys.argv[1:]
