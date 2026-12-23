@@ -398,8 +398,10 @@ if not ONLY:
 KEEP = [('%s %s q%d' % ('edx' if j[5] else 'aqa', j[0], j[1]), got[j[0], j[1], j[2], j[3], j[5]][1]) for j in jobs if j[3] == 'ask']
 if not ONLY:
     own = [('Calculate K+1', CALC + tok('k+1') + ['EXE'], ''), ('Calculate K+1 stored', CALC + tok('k+1') + ['EXE'], 'K=5'), ('Calculate AX stored', CALC + tok('a*x+2') + ['EXE'], 'A=3,X=4')]
-    casio = own
-    for st in ('', 'K=5'): own.append(('Binomial CD, x=K' + (' stored' if st else ''), K('HOME RIGHT RIGHT EXE EXE DOWN DOWN ALPHA LPAR EXE 1 0 EXE DOT 5 EXE EXE'), st))
+    casio = list(own)
+    for st in ('', 'K=5'): 
+        for l, home in ((own, 'HOME RIGHT RIGHT'), (casio, 'HOME RIGHT RIGHT RIGHT')):      # (the + off: main's keys and main's frames)
+            l.append(('Binomial CD, x=K' + (' stored' if st else ''), K(home + ' EXE EXE DOWN DOWN ALPHA LPAR EXE 1 0 EXE DOT 5 EXE EXE'), st))
     for b in (0, 1):
         for van, l in ((False, own), (True, casio)):
             for nm, keys, st in l: KEEP.append(('%s %s%s' % ('edx' if b else 'aqa', nm, ', + off' if van else ''), play(keys, b, st, van)[1]))

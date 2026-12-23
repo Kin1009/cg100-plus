@@ -310,5 +310,6 @@ if part('builds'):
     check('builds: its licence', 'The MIT License' in open('../mpy129/LICENSE').read())
     if os.path.exists('../CGOS.g3a'):
         b = open('../CGOS.g3a', 'rb').read()
-        check('builds: CGOS.g3a under 3548 KiB, with 1.29', len(b) <= 3548 << 10 and b'v1.29.0' in b and b'pystack exhausted' in b, len(b))
+        elf = open('../build-cg/cgos', 'rb').read() if os.path.exists('../build-cg/cgos') else b      # (in the file 1.29 is packed: its words are in the program before that)
+        check('builds: CGOS.g3a under 3548 KiB, with 1.29', len(b) <= 3548 << 10 and b'v1.29.0' in elf and b'pystack exhausted' in elf, len(b))
 print('py129test: passed %d of %d' % (passed, total))
