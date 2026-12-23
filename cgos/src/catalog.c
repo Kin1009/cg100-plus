@@ -3451,8 +3451,11 @@ int catalog_solve_pick(void (*behind)(void), int last, int first)
     return pre_item >= 0 ? -2 : picked;            /* -2: a row of HOME's search (xq_solve opens it there) */
 }
 
+bool catalog_open_consts;
 bool catalog_run(cursor_t *c, int app)
 {
+    bool consts = catalog_open_consts;
+    catalog_open_consts = false;
     LATE(catalog);
     /* apps whose CATALOG key does nothing (Equation, Distribution, Num Ineq,
        Conic Graphs, 3D Graph, Database, Financial, Geometry, Prob Sim,
@@ -3485,6 +3488,15 @@ bool catalog_run(cursor_t *c, int app)
     int depth = 0;
     bool alpha = false;
     stack[0] = (level_t){ L_MENU, (uint16_t)root_menu, 0, 0 };
+    if(consts) {                                /* as if its row had been picked */
+        build(&l, &stack[0]);
+        for(int i = 0; i < l.n; i++) if(l.ref[i] == (CAT_SUB | CM_SCICONST)) {
+            stack[0].sel = (uint8_t)i;
+            stack[0].top = (uint8_t)(i >= POP_ROWS ? i - POP_ROWS + 1 : 0);
+            stack[1] = (level_t){ L_MENU, CM_SCICONST, 0, 0 };
+            depth = 1;
+        }
+    }
     cat_under = true;
     key_wait_release();
     int picked = -1;
@@ -3511,7 +3523,7 @@ bool catalog_run(cursor_t *c, int app)
         if(k == K_ALPHA) { alpha = !alpha; continue; }
         if(k == K_AC || k == K_CATALOG || (k == K_HOME && os_extras)) break;     /* (the OS takes no notice of HOME here) */
         if(k == K_BACK || k == K_LEFT) {
-            if(!depth) break;
+            if(!depth || (consts && depth == 1)) break;
             depth--;
         }
         else if(k == K_UP) sel = (sel + n - 1) % n;

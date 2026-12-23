@@ -54,7 +54,7 @@ hs_row_t const hs_rows[] = {
     { "System", "settings setup version", HS_APP, 0, 18, 0 },
     { "E-CON5", "econ", HS_APP, 0, 20, 0 },
 
-    /* HOME's cells that are not Casio's apps, and the constants' own page */
+    /* HOME's cells that are not Casio's apps, and the constants' place in Catalog */
     { "Physical Constants  CATALOG", "constant physics", HS_DB, 0, 1, 0 },
     { "My files  eActivity", "note document picture photo pdf own revision", HS_DB, 0, 2, 0 },
     { "eActivity", "notes page pages", HS_DB, 0, 2, 0 },
@@ -589,7 +589,7 @@ static int hs_open1(int r, void (*behind)(void))
         return home_of(home);
     }
     case HS_DB: {
-        if(h->a == 1) return hs_open_const(-1);
+        if(h->a == 1) { catalog_open_consts = true; return home_open_app(0); }      /* their one menu: Catalog > Sci Constants */
         int e = home_eact ? home_eact() : -1;                /* (its add-in, or My files without it) */
         if(e < HOME_ADDIN) return HS_BACK;
         catalog_home_exit = e;              /* (HOME_ADDIN + n: home.c returns it as it is) */
