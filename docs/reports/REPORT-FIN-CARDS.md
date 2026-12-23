@@ -6,6 +6,8 @@ Pictures: `docs/shots/FIN-CARDS/`, from the simulator, Light and Femboy Dark.
 - **The form** has the names a person would say ("Start amount") with Casio's letter beside them, "you pay" or "you get"
   in place of a minus sign (LEFT and RIGHT change it), and "? Find this" on the one that is wanted. EXE goes on, VARIABLE
   finds the lit row. In compound interest the end amount is wanted at first.
+- **A number** is typed on a page of its own, at twice the size, with "you pay" and "you get" under it (UP). A date is one page:
+  month, day and year side by side. The form has five rows, not seven, and larger values.
 - **The answer** is a card: the value rounded to pence, all its digits under it, what it means, and Working, Graph, Change.
 - **The bars** show what was paid in and the interest on it, year by year. The next tab is Casio's own graph.
 - With the + off Financial is as it was: pixels, words and keys.

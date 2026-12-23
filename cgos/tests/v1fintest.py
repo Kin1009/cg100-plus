@@ -163,7 +163,7 @@ try:
     check('the record: the calculation and its Solve for', 'Compound Interest' in t and 'FV' in t, t)
     r = results('EXP RIGHT RIGHT', SIM_STORE=tmp)
     check('one memory for each letter: n in Amortization', r.get('n') == '48' and r.get('PV') == '-1000', r)
-    t = [x.replace(r'\x87', '-') for x in last(run('EXP DOWN', SIM_STORE=tmp)[2])]
+    t = [x.replace(r'\x87', '-') for k in ('EXP DOWN', 'EXP PGUP') for x in last(run(k, SIM_STORE=tmp)[2])]
     check('the record: the cards read it too', 'Compound interest' in t and '48' in t and '4 a year' in t, t)
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
@@ -202,6 +202,13 @@ def shows(keys, *want, **kw):
     return all(any(w == x or w in x for x in t) for w in want), t
 for n, (keys, want) in {
         'nine cards': ('EXP', ('Simple interest', 'Loan payments', 'Bonds', 'Interest on the start amount only')),
+        'typing: a page for the one number': ('EXP 2 2', ('Number of payments', 'How many in all', 'EXE', 'Done')),
+        'typing: UP, it is got': ('EXP 2 4 EXE 3 EXE 2 0 0 0 UP EXE UP', ('2000', 'you get')),
+        'a date on one page': ('EXP 7 EXE 1 2 EXE 2 5 EXE', ('Month', 'Day', 'Year', 'Wed 25 Dec 2024')),
+        '... taken': ('EXP 7 EXE 1 2 EXE 2 5 EXE EXE', ('Wed 25 Dec 2024', 'Second date')),
+        '... that is none': ('EXP 7 2 EXE 3 0 EXE EXE', ('There is no such date',)),
+        'a list by its number': ('EXP 3 DOWN 2 EXE', ('List2',)),
+        '... of 27': ('EXP 3 DOWN 2 7 EXE', ('Out of Domain',)),
         '7 opens the seventh': ('EXP 7', ('First date', 'Mon 1 Jan 2024', '? Find this')),
         'DOWN goes a row down, EXE opens': ('EXP DOWN DOWN EXE', ('First date',)),
         'UP from the top: the bottom': ('EXP UP RIGHT EXE', ('Years it lasts',)),
@@ -285,7 +292,7 @@ SCR = {'list': 'EXP', 'name': 'EXP OK', 'solve for': 'EXP OK DOWN', 'answer': GC
 SCR = {n: k.replace(GCSE, ask(1, 4, [4, 3, -2000, 0, None, 1, 1])) for n, k in SCR.items() if n != 'working'}
 SAVE = cards(1, 4, [60, '4.5', -1000, -50, None, 12, 12])
 SCR.update({'+ cards': 'EXP DOWN RIGHT', '+ form': 'EXP 2 4 EXE', '+ wanted': 'EXP 2 UP UP UP', '+ typing': 'EXP 2 1 2', '+ loan': 'EXP 4 UP', '+ days': 'EXP 7', '+ bond': 'EXP 9', '+ list': 'EXP 3 DOWN',
-            '+ date': 'EXP 7 EXE', '+ list no': 'EXP 3 DOWN EXE', '+ answer': GCSE, '+ loan answer': cards(3, 3, [1, 12, 60, 7, 20000, 400, 0, 12, 12]),
+            '+ date': 'EXP 7 EXE', '+ typing pay': 'EXP 2 DOWN DOWN 2 0', '+ list no': 'EXP 3 DOWN EXE', '+ answer': GCSE, '+ loan answer': cards(3, 3, [1, 12, 60, 7, 20000, 400, 0, 12, 12]),
             '+ depreciation': cards(7, 0, [5, 20, 12000, 2000, 1, 7]), '+ table': cards(7, 0, [5, 20, 12000, 2000, 1, 7]) + ' 2', '+ bars': SAVE + ' 2 LEFT', '+ graph': SAVE + ' 2 NEXTTAB',
             '+ tools': GCSE + ' TOOLS', '+ mode': GCSE + ' TOOLS 1', '+ working': GCSE + ' 1', '+ error': 'EXP 2 TOOLS 2 1 NEXTTAB', '+ settings': 'EXP 2 SETTINGS'})
 def theme(a):
