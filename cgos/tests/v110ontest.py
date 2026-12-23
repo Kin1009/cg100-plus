@@ -160,7 +160,7 @@ def still(fr):
     return fr.get('000-off-still.ppm', b'')
 
 
-USER = 'TAN ' + 'DOWN ' * 7 + 'OK DOWN '    # System > Password & Username, Username lit; its alpha lock is on: XTT A, FRAC B, SQRT C
+USER = 'TAN UP OK DOWN '     # System > Password & Username (the last row), Username lit; its alpha lock is on: XTT A, FRAC B, SQRT C
 a, b = tempfile.mkdtemp(), tempfile.mkdtemp()
 _, f0 = sim('SHIFT AC', a)
 _, _ = sim(USER + 'XTT FRAC SQRT DOWN FRAC FRAC EXE BACK HOME', b)

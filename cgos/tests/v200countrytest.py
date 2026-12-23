@@ -95,7 +95,7 @@ def sysk(c): return KEYS[ORDER[c].index('System')]
 NAMES = dict(zip(CTRY, ('International', 'Portugal', 'United Kingdom', 'United States')))
 texts = lambda log: re.findall(r'^TEXT -?\d+ -?\d+ (.*)$', log[log.rfind('KEY '):], re.M)
 for c in CTRY:
-    t = texts(run(sysk(c) + ' DOWN DOWN DOWN DOWN', SIM_COUNTRY=c)[1])
+    t = texts(run(sysk(c) + ' DOWN DOWN DOWN OK', SIM_COUNTRY=c)[1])
     check('System > Country, %s' % c, NAMES[c] in t, t)
 
 
@@ -106,7 +106,7 @@ def store(d, **o):
 def country(st, **o):
     """the country CG100+ starts in: the System key that opens System, and the row's words"""
     for c in ('uk', 'us', 'int'):
-        t = texts(run(sysk(c) + ' DOWN DOWN DOWN DOWN', **store(st, **o))[1])
+        t = texts(run(sysk(c) + ' DOWN DOWN DOWN OK', **store(st, **o))[1])
         n = [x for x in t if x in NAMES.values()]
         if n: return n[0]
 
@@ -139,13 +139,13 @@ with tempfile.TemporaryDirectory() as tmp:
         run('1 SETTINGS 1 2 HOME', **store(st, SIM_OSCOUNTRY=c))
         check('... after the file is written again', country(st, SIM_OSCOUNTRY=c) == NAMES['uk'])
     open(st + '/CG100P.CFG', 'wb').write(old)
-    run('TAN DOWN DOWN DOWN DOWN OK 4 HOME', **store(st, SIM_OSCOUNTRY='int'))
+    run('TAN DOWN DOWN DOWN OK OK 4 HOME', **store(st, SIM_OSCOUNTRY='int'))
     check('... until another is chosen', country(st, SIM_OSCOUNTRY='us') == NAMES['us'])
     # an OS whose country cannot be read
     st = tmp + '/none'; os.mkdir(st)
     check('an OS that is not known: United Kingdom', country(st, SIM_OSCOUNTRY='none') == NAMES['uk'])
     for i, c in enumerate(CTRY):
-        run('%s DOWN DOWN DOWN DOWN OK %d HOME' % (sysk('uk' if i == 0 else CTRY[i - 1]), i + 1), **store(st, SIM_OSCOUNTRY='none'))
+        run('%s DOWN DOWN DOWN OK OK %d HOME' % (sysk('uk' if i == 0 else CTRY[i - 1]), i + 1), **store(st, SIM_OSCOUNTRY='none'))
         check('... %s chosen there is kept' % c, country(st, SIM_OSCOUNTRY='none') == NAMES[c])
 
 # 4. CG100+'s own
@@ -182,11 +182,11 @@ for c in CTRY:
 # the first off after a change is the OS's own, once
 with tempfile.TemporaryDirectory() as st:
     cfgat = lambda i: open(st + '/CG100P.CFG', 'rb').read()[12 + i]
-    run('TAN DOWN DOWN DOWN DOWN OK 4 HOME', **store(st, SIM_COUNTRY=None, SIM_OSCOUNTRY='uk'))
+    run('TAN DOWN DOWN DOWN OK OK 4 HOME', **store(st, SIM_COUNTRY=None, SIM_OSCOUNTRY='uk'))
     check('a country chosen: the OS has it to save', cfgat(enum.index('SI_OSSAVE')) == 1)
     run('SHIFT AC', **store(st, SIM_OSCOUNTRY='us'))
     check('... saved by one off', cfgat(enum.index('SI_OSSAVE')) == 0)
-    run('COS DOWN DOWN DOWN DOWN OK 4 HOME', **store(st, SIM_OSCOUNTRY='us'))
+    run('COS DOWN DOWN DOWN OK OK 4 HOME', **store(st, SIM_OSCOUNTRY='us'))
     check('the same one again: nothing to save', cfgat(enum.index('SI_OSSAVE')) == 0)
 
 # 5. the real chain in the emulator
@@ -200,7 +200,7 @@ else:
     os.makedirs(E.WORK + '/shots', exist_ok=True)
     first = E.cached('first', E.sha(E.FLASH, E.MPM), lambda s: E.drv('boot', 'wait=1500', 'put=%s:mpm.bin' % E.MPM, 'wait=500', 'save=' + s))
     WORD = {'int': 0, 'pt': 7, 'uk': 2, 'us': 4}
-    pick = lambda n, row=4: ['LPAR', 'wait=1500'] + ['DOWN', 'wait=300'] * row + ['OK', 'wait=800', str(n), 'wait=1000', 'HOME', 'wait=1500']
+    pick = lambda n, row=3: ['LPAR', 'wait=1500'] + ['DOWN', 'wait=300'] * row + ['OK', 'wait=800', 'OK', 'wait=800', str(n), 'wait=1000', 'HOME', 'wait=1500']
     peek = lambda o, a: [int(x.replace(' ', ''), 16) for x in re.findall(r'peek %s ((?:[0-9a-f]{2} ){4})' % a, o)]
     C, L = 'peek=FD801428:4', 'peek=FD801418:4'
 
@@ -220,7 +220,7 @@ else:
     with ThreadPoolExecutor(4) as ex:
         got = dict(zip(CTRY, ex.map(fresh, CTRY)))
         LEAVE = ['TOOLS', 'wait=500', 'EXE', 'wait=3000', 'HOME', 'wait=1500']
-        jobs = {'us-inside': pick(4), 'us-outside': pick(4) + LEAVE, 'spanish': pick(2, 3)}
+        jobs = {'us-inside': pick(4), 'us-outside': pick(4) + LEAVE, 'spanish': pick(2, 2)}
         after = dict(zip(jobs, ex.map(lambda k: lost(k, jobs[k]), jobs)))
     for c in CTRY:
         o, p = got[c]

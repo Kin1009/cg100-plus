@@ -24,7 +24,6 @@ extern bopti_image_t img_sys_status;
 char sys_alpha_char(int k);         /* sysapp.c: the letter and the digit of a key */
 char sys_digit_char(int k);
 bool sys_start_no(void (*behind)(void));    /* sysapp.c: CG100+ cannot start by itself here (it said why) */
-void sys_names_reload(void);        /* sysapp.c: System's own User Name page reads them again */
 void sys_names_draw(char const name[2][LOCK_NAME + 1], int cur, bool open, int abc);
 
 #ifdef M2_HOST
@@ -187,7 +186,7 @@ static int names_abc;               /* 0 ABC, 1 abc, 2 123: as the page shows th
 static void draw_names(void)
 {
     sys_names_draw((char const (*)[LOCK_NAME + 1])name, row, open_names, open_names && row ? names_abc : -1);
-    for(int i = 1; i < 3 && !open_names; i++) picture(at_right(360), 52 + 28 * i, i == row ? LOCK_ROW_LIT : LOCK_ROW, 16, 20);
+    for(int i = 1; i < 3 && !open_names; i++) picture(at_right(360), 50 + 24 * i, i == row ? LOCK_ROW_LIT : LOCK_ROW, 16, 20);
 }
 
 static void draw(void)
@@ -536,7 +535,6 @@ static bool names_write(uint8_t const *key)
     if(ok) ok = owner_write(name[0], name[1]);
     owner_changed();
     oshook_sync();                  /* (the power-off picture has the name) */
-    sys_names_reload();
     return ok;
 }
 

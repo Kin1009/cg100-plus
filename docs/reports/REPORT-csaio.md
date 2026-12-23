@@ -1,11 +1,10 @@
-# csaio: eActivity, System, Link, a password, and more maths
+# csaio: eActivity, Link, a password, and more maths
 
 ## In short
 
 - **eActivity**: a new add-in (`EACT.g3a`) for pages with text, calculations, pictures and strips that open other apps.
 - **A password** for CG100+, asked at the start and after `ON`, with a recovery code.
 - **Link** on HOME: shows whether a cable or a computer is there, and starts USB Flash or OS Update.
-- **System** drawn again: a list with pictures, and each row's value beside it.
 - **Simultaneous > Any** (2 to 6 letters, any kind of equation) and **whole numbers up to 2700 digits**.
 - **Femboy Dark**, a picture for every Question type, and `TOOLS` and `SETTINGS` while typing.
 - **Memory** is a file explorer with a text editor ([REPORT-memfiles.md](REPORT-memfiles.md)).
@@ -23,7 +22,7 @@ These are choices, not fixes, and each is separate. If you prefer the screen on 
 
 | On `main` | Here | Where |
 |---|---|---|
-| System's list and pages | our list and pages; every setting is still there | `sysapp.c` |
+| System > User Name | Password/Username, on the same row; the rest of System is as on `main` | `sysapp.c` |
 | Database on HOME | gone from HOME. Periodic Table is an app, Chemistry and Biology are in Science, the constants are in CATALOG > Sci Constants, Formulae is a CATALOG row, My files is in eActivity | `home.c`, `catalog.c`, `database.c` |
 | Question on HOME, off until chosen | on until switched off | `settings.c` |
 | Question's icons (`xq_icons`) | our pictures, one for each type | `logos.c` |
@@ -111,7 +110,7 @@ looking at them next to the old ones.
 
 ## With v200snap and v200country
 
-- Country is the engine from `main`, as a row of our System. International on OS 02.00 has another order than on 02.20
+- Country is the engine and the page from `main`. International on OS 02.00 has another order than on 02.20
   (screenshots of an fx-CG100 on 02.00): both are there (`country_os200`).
 - **Off and on with a password**: the screen kept for a start at ON (`keepscr.c`) is not stored when there is a password, and
   the lock screen is the first picture at ON. Typing the password no longer leaves SHIFT on in the app.
@@ -128,5 +127,5 @@ looking at them next to the old ones.
 - **A popup glitch** seen earlier (a box drawn over an old one): the code was changed, but the glitch was
   never reproduced in the simulator, so whether it is gone is not known.
 - **Languages**: our own settings, and eActivity's own words, are in English in every language.
-- **OS 02.00**: the simulator can only pretend to be it. Backlight Level is left out of System there.
+- **OS 02.00**: the simulator can only pretend to be it.
 - **The password** asks before CG100+ opens. It does not encrypt files.

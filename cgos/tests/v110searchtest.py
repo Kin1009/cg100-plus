@@ -54,7 +54,7 @@ Q = [
     ('chain rule', None, 'diff()  dy/dx: Differentiate', ['diff(']),
     ('binomial test', None, 'Binomial Test  Statistics', ['Binomial Test', 'H1']),
     ('normal', None, 'Normal  Distribution', ['Normal', 'Tail', 'Normal  Distribution']),     # its facts over the form
-    ('dark theme', None, 'Theme  System > Display', ['Theme', 'Light']),
+    ('dark theme', None, 'Theme  Display Settings', ['Theme', 'Light']),
     ('iron', None, 'Iron (Fe, 26)  Periodic Table', ['26 Fe', 'Iron']),
     ('x2+y2', 'ALPHA XTT SQUARE PLUS ALPHA MINUS SQUARE', 'Circle: Centre, Radius, Points', ['Equation:', 'Centre=']),    # (maths: "circle")
     ('my notes', None, 'My files  eActivity', ['Open My Files']),
@@ -71,7 +71,7 @@ Q = [
     ('base n', None, 'Base-N', ['[Decimal]']),
     ('prob sim', None, 'Prob Sim', ['Probability Sim', 'Coin Toss']),
     ('memory', None, 'Memory', ['SMEM']),
-    ('system', None, 'System', ['System', 'Display', 'Power']),
+    ('system', None, 'System', ['System Manager', 'Version']),
     # CG100+'s tools: forms, Equation's types, Solve a Question
     ('simultaneous', None, 'Simultaneous  Equation', ['Number of Unknowns?']),
     ('polynomial', None, 'Polynomial  Equation', ['Degree of Polynomial?']),
@@ -97,10 +97,10 @@ Q = [
     ('correlation', None, 'Correlation r (pmcc)', ['Correlation r (pmcc)']),
     ('histogram', None, 'Histogram: frequency density', ['Used as the class widths differ']),
     # settings
-    ('theme', None, 'Theme  System > Display', ['Theme']),
-    ('full screen', None, 'Full Screen  System > Display', ['Full Screen']),
+    ('theme', None, 'Theme  Display Settings', ['Theme']),
+    ('full screen', None, 'Full Screen  Display Settings', ['Full Screen']),
     ('language', None, 'Language  System', ['English']),
-    ('brightness', None, 'Backlight Level  System > Display', []),
+    ('brightness', None, 'Backlight Level  Display Settings', []),
     # the Periodic Table: name, symbol, number
     ('hydrogen', None, 'Hydrogen (H, 1)  Periodic Table', ['1 H', 'Hydrogen']),
     ('oxygen', None, 'Oxygen (O, 8)  Periodic Table', ['8 O', 'Oxygen']),

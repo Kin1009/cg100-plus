@@ -1,4 +1,4 @@
-# eActivity, System, Link, a password, and the rest of this branch
+# eActivity, Link, a password, and the rest of this branch
 
 This folder describes what this branch adds to CG100+ and how to use it. Everything here is a CG100+ extra: with the
 + off, Casio's screens stay as they are on `main` (see "Checked" below).
@@ -8,7 +8,7 @@ This folder describes what this branch adds to CG100+ and how to use it. Everyth
 | This page | HOME, the first-start pages, themes, popups, power off |
 | [eactivity.md](eactivity.md) | eActivity: pages of text, calculations, pictures and strips; My files |
 | [maths.md](maths.md) | Simultaneous > Any, big integers, menus while typing, Question's Type list |
-| [system-link-password.md](system-link-password.md) | System, Password & Username, Link, CATALOG, Periodic Table |
+| [system-link-password.md](system-link-password.md) | Password & Username, Link, CATALOG, Periodic Table |
 | [science-memory-python.md](science-memory-python.md) | Science, Memory's file explorer and editor, Python 1.29 |
 | [../g4e.md](../g4e.md) | the file format of an eActivity page |
 
@@ -18,7 +18,7 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 
 | On `main` | Here |
 |---|---|
-| System's list and pages | our list, with pictures and values on the rows; every setting on `main` is still there |
+| System > User Name | Password/Username, on the same row |
 | Database on HOME: Periodic Table, Physical Constants, My files, Formulae, Chemistry, Biology | Periodic Table and Science on HOME; the constants in CATALOG > Sci Constants; Formulae in CATALOG; My files in eActivity |
 | Question on HOME: off until chosen, second cell | on until switched off, after E-CON5 |
 | Question's small icons (`xq_icons`) | a picture for each question type (`logos.c`, 17 KB packed) |
@@ -26,7 +26,6 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 | A grey "TOOLS: Working" row under an answer | no row; `TOOLS` still opens on Show Working |
 | CATALOG's search: the typed words centred in the title | "Search:" with a line to type on |
 | Dark themes: the popup's shadow in the frame's colour | the shadow stays black, the frame is one line |
-| Exam Board, Digits: rows in Calculate's Settings and System | Exam Board stays in Calculate's Settings; Digits is in System > CG100+ |
 
 What `main` gained lately and this branch keeps: Country, Edexcel's question types, off and on at once, HOME's search, Python, Recent, undo and redo, the copy offers, Large
 Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and PGDOWN in lists.

@@ -122,10 +122,11 @@ def make_cfg(base, values, count=None):
     return bytes(b)
 
 
-CG = 'TAN DOWN DOWN OK'                     # SYS3: HOME: System, its third row Battery, OK
-PAGE_BW = CG + ' DOWN'                      # Battery Type lit first, Battery Warning
-PAGE_START = 'TAN DOWN OK DOWN DOWN DOWN'   # Power: Start in CG100+
-PAGE_PFX = 'TAN DOWN OK DOWN'
+# V110FIXES: each on Casio's own page (all were in System > CG100+)
+CG = 'TAN DOWN DOWN DOWN DOWN DOWN DOWN OK' # HOME: System, Battery Settings
+PAGE_BW = CG + ' UP'                        # the type, Battery Log, Battery Warning
+PAGE_START = 'TAN DOWN DOWN DOWN DOWN DOWN OK UP'    # Power Properties: its last row, a list popup (On, Off)
+PAGE_PFX = 'TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN' # Display Settings: Power-off Effect
 
 # 1. setting ----------------------------------------------------------------------------------
 jobs = {
@@ -140,12 +141,12 @@ with ThreadPoolExecutor(8) as ex:
     res = dict(zip(jobs, ex.map(lambda j: sim(*j), jobs.values())))
 out, err = res['row']
 t = texts(err)
-names = [s for x, y, s in t if x <= 18]
-check('setting: System > Battery has Battery Warning, right after Battery Type',
-      'Battery Warning' in names and 'Battery Type' in names
-      and names.index('Battery Warning') == names.index('Battery Type') + 1, names)
-check('setting: HOME, TAN, DOWN x2, OK, DOWN lights it', lit(out, err, 'Battery Warning'))
-check('setting: Start in CG100+ is Power\'s fourth', lit(*res['start'], 'Start in CG100+'))
+names = [s for x, y, s in t if x < 300]
+check('setting: Battery Settings has Battery Warning, right after Battery Log',
+      'Battery Warning' in names and 'Battery Log' in names
+      and names.index('Battery Warning') == names.index('Battery Log') + 1, names)
+check('setting: HOME, TAN, DOWN x6, OK, UP lights it', lit(out, err, 'Battery Warning'))
+check('setting: ... and Start in CG100+ is the last row of Power Properties', lit(*res['start'], 'Start in CG100+:'))
 row = [(x, y) for x, y, s in t if s == 'Battery Warning']
 check('setting: the label ends before the switch (15 letters; a switch row fits 18)', row and len('Battery Warning') <= 18, row)
 check('setting: hidden with the extras off (Casio\'s one row)', 'Battery Warning' not in res['vanilla'][1])
@@ -179,7 +180,7 @@ for k, w in (('search', 'battery'), ('search2', 'low battery'), ('search3', 'war
     check('search: "%s" lists Battery Warning (row %s)' % (w, None if p is None else p + 1), p is not None and p < 10, ids[:12])
     if k == 'search' and p is not None:
         o2, e2 = sim('CATALOG ' + word(w) + ' DOWN' * p + ' EXE')
-        check('search: EXE on it opens System > Battery with Battery Warning lit, as the route does',
+        check('search: EXE on it opens Battery Settings with Battery Warning lit, as the route does',
               lit(o2, e2, 'Battery Warning') and o2 == res['row'][0])
 
 # 2. warn -------------------------------------------------------------------------------------
@@ -369,10 +370,10 @@ else:
 sysc = open('../src/sysapp.c').read()
 batc = open('../src/batt.c').read()
 ohc = open('../src/oshook.c').read()
-# CUSTART.BIN and the hook file are written as the switch is flipped (a power cycle can come before the idle pause),
-# CUSTART.BIN first
-check('src: Start in CG100+\'s switch: the files at once, CUSTART.BIN and then the hook file',
-      re.search(r'if\(r->item == SI_BOOTSTART\) \{\s*(/\*.*?\*/)?\s*settings_files_later\(\);\s*settings_flush\(\);', sysc, re.S) is not None
+# V101FIX: the switch redraws at once; CUSTART.BIN and the hook file are written by settings_flush (the idle pause,
+# power-off, leaving CG100+), CUSTART.BIN first
+check('src: Start in CG100+\'s switch: the files later (V101FIX), CUSTART.BIN and then the hook file',
+      re.search(r'set_v\[SI_BOOTSTART\] = p == 0;\s*settings_files_later\(\);', sysc) is not None
       and re.search(r'hook_due = true; settings_start_sync\(\);.*?oshook_begin\(\);', open('../src/settings.c').read(), re.S) is not None)
 check('src: batt.c warns only with Battery Warning On (and the extras)',
       re.search(r'if\(low && !warned && os_extras && set_v\[SI_BATTWARN\] == 1\)', batc) is not None)

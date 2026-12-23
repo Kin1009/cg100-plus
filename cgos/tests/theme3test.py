@@ -95,7 +95,7 @@ def one(theme):
             if LD.getpixel((x, y)) == (0, 0, 0) and luma(B.getpixel((x, y))) < 128 and luma(D.getpixel((x, y))) >= 128)
     res.append((f'{theme}: tab bar behind a popup', n == 0, f'{n} px light'))
     # (V110POLISH: what is lit behind a popup stays lit, dimmed: its own colour, not the page's)
-    D = shot(theme, 'sys', 'DOWN OK OK')
+    D = shot(theme, 'sys', 'DOWN DOWN DOWN DOWN DOWN OK OK')
     most = lambda y: max(D.crop((2, y, 24, y + 18)).getcolors(999))[1]
     d = sum(abs(a - b) for a, b in zip(most(50), most(140)))
     res.append((f'{theme}: a lit row behind a popup', d >= 60, f'{most(50)} on {most(140)}'))

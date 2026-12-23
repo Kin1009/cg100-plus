@@ -224,8 +224,8 @@ static void draw(void)
         row(0, "{Periodic Table}: every element's data");
         row(1, "{eActivity}: your own notes and PDFs");
         row(2, "{Power Mode}: Battery Saver, Normal, Fast");
-        row(3, "{System}: theme, power, battery and more;");
-        row(4, "the maths ones are in Calculate's Settings");
+        row(3, "CG100+'s settings are with Casio's own:");
+        row(4, "in {System} and Calculate's {Settings}");
         row(5, "Search finds any setting by its name");
         break;
     case 4:
