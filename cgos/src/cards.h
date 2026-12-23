@@ -36,17 +36,11 @@ int card_say(int x, int y, osfont_t f, uint16_t c, int where, char const *s);
 /* the status bar's words, right of the SHIFT and ALPHA mark; right: at its end, or NULL */
 void card_head(char const *t, char const *right);
 
-/* a page for one number: its name, a line on what it is, and what is typed at twice the size. The caller clears the
-   screen and draws the status bar's picture first */
-typedef struct {
-    char const *head, *name, *what, *unit;     /* (what, unit: or NULL) */
-    char const *pick[2];                        /* two things it can be ("you pay", "you get"), or NULL */
-    int on;                                     /* the lit one */
-    char const *const *keys;                    /* the bar */
-} card_input_t;
-void card_input(card_input_t const *p, expr_t const *e, cursor_t const *c);
-/* what is typed, at x, y in w columns and 48 rows of white: twice the size, or its own if it does not fit */
-void card_big(int x, int y, int w, expr_t const *e, cursor_t const *c);
-/* the same for words in font f, the cursor cur columns along (at normal size; -1: none); right: from the right side */
-void card_big_text(int x, int y, int w, osfont_t f, char const *s, int cur, bool right);
+/* what is typed, at x, y in w columns and card_tall(e) rows of white: 24, more for a fraction or a root */
+int card_tall(expr_t const *e);
+void card_field(int x, int y, int w, int tall, expr_t const *e, cursor_t const *c);
+/* a strip over the bottom of the screen, above the bar, for something typed tall rows high: its name, a word on what
+   it takes (or NULL) at the right; the row the field starts at (from column 16, CARD_STRIP_W wide) */
+int card_strip(char const *name, char const *what, int tall);
+#define CARD_STRIP_W 352
 #endif

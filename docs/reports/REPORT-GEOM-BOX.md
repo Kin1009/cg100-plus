@@ -13,5 +13,5 @@ Pictures: `docs/shots/GEOM-BOX/`, from the simulator, Light and Femboy Dark.
 Code: `cgos/src/geom_box.inc` (part of `geom.c`), and `cgos/src/cards.c`, cards any app can draw.
 Tests: `v200geomboxtest.py`; `v101geomtest.py` and `v110geomtest.py` now ask for Casio's own screens. Not run on a real calculator.
 
-- **Typing a number** (sides, a turn, a size, View Window, Slide by) has a page of its own, at twice the size; over a
-  measurement the strip becomes one large field.
+- **Typing a number** (sides, a turn, a size, View Window, Slide by) is a strip under the drawing; it grows for a
+  fraction or a root, so nothing is cut off.

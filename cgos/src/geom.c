@@ -2317,10 +2317,10 @@ static expr_t *ask_e;
 static bool ask_s;
 extern bool keypad_flat;        /* calc.c: x² and ^ as characters */
 static bool ask_3;              /* (cgemu) a whole number up to 3 digits ([2~100]): the line 18 px longer */
-static void b_page(char const *title, char const *label, expr_t const *e, cursor_t const *c);      /* geom_box.inc: with the + on */
+static void b_entry(char const *title, char const *label, expr_t const *e, cursor_t const *c);      /* geom_box.inc: with the + on */
 static void ask_draw(cursor_t *c)
 {
-    if(os_extras) { b_page(ask_t, ask_l, ask_e, c); return; }
+    if(os_extras) { b_entry(ask_t, ask_l, ask_e, c); return; }
     int w, up, dn, x0 = ask_s ? ask_3 ? 270 : 288 : 54, lim = ask_3 ? 3 : 2;
     m2_measure(ask_e, &w, &up, &dn);
     /* V110AUDITGRAPH: a fraction or a root is taller than the line: the box grows down to hold it (it was
