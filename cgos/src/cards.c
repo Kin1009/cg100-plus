@@ -3,6 +3,8 @@
 #include "gt.h"
 #include "cudb.h"
 #include "theme.h"
+#include "catalog.h"
+#include <stdlib.h>
 #include <string.h>
 
 static void dot(int x, int y, uint16_t c, int c0, int c1)
@@ -139,4 +141,70 @@ void card_head(char const *t, char const *right)
     card_say(40, 3, OSF_MENU, OS_WHITE, 0, t);
     if(right) card_say(FR_W - 7, 3, OSF_MENU, OS_WHITE, 2, right);
     keypad_mod_icon(FR_X + 16, FR_Y);
+}
+
+//--- a page for one number --------------------------------------------------------------------------
+
+/* w x 24 pixels at x, y become 2w x 48 there: each pixel four, a stair's corners cut (Scale2x) */
+static void twice(int x, int y, int w)
+{
+    enum { H = 24 };
+    uint16_t *b = malloc(sizeof *b * (w + 2) * (H + 2)), *at = gint_vram + DWIDTH * (FR_Y + y) + FR_X + x;
+    if(!b) return;
+    for(int r = -1; r <= H; r++) for(int c = -1; c <= w; c++)
+        b[(r + 1) * (w + 2) + c + 1] = at[DWIDTH * (r < 0 ? 0 : r == H ? H - 1 : r) + (c < 0 ? 0 : c == w ? w - 1 : c)];
+    for(int r = 0; r < H; r++) for(int c = 0; c < w; c++) {
+        uint16_t const *p = b + (r + 1) * (w + 2) + c + 1;
+        uint16_t u = p[-(w + 2)], d = p[w + 2], l = p[-1], n = p[1], *o = at + DWIDTH * 2 * r + 2 * c;
+        bool cut = u != d && l != n;
+        o[0] = cut && l == u ? l : *p;
+        o[1] = cut && u == n ? n : *p;
+        o[DWIDTH] = cut && l == d ? l : *p;
+        o[DWIDTH + 1] = cut && d == n ? n : *p;
+    }
+    free(b);
+}
+void card_big(int x, int y, int w, expr_t const *e, cursor_t const *c)
+{
+    int ew = 0, up = 0, dn = 0;
+    card_fill(x, y, x + w - 1, y + 47, OS_WHITE, 0, FR_H - 1);
+    if(m2_empty(e)) { if(c) card_fill(x, y + 2, x + 3, y + 45, OS_BLACK, 0, FR_H - 1); return; }
+    m2_measure(e, &ew, &up, &dn);
+    /* (the cursor's cell after it) */
+    if(up + dn <= 26 && ew + 18 <= w / 2) { field_flat(e, c, x, x + w / 2 - 1, y); twice(x, y, w / 2); return; }
+    if(up + dn <= 26) { field_flat(e, c, x, x + w - 1, y + 12); return; }
+    /* a fraction or a root: the whole of it, and the end of a long one */
+    int y0, y1, x0, x1, over = c && c->e == e && c->pos == e->n && ew + 6 > w ? ew + 6 - w : 0, t = (48 - up - dn) / 2;
+    m2_clip_get(&y0, &y1, &x0, &x1);
+    m2_clip(y - 4, y + 51);
+    m2_clip_x(x, x + w - 1);
+    m2_draw(e, x - over, y + (t > 0 ? t : 0) + (up > 8 ? up - 6 : 0), c);
+    m2_clip(y0, y1);
+    m2_clip_x(x0, x1);
+}
+void card_big_text(int x, int y, int w, osfont_t f, char const *s, int cur, bool right)
+{
+    int tw = os_text_width(f, s), dy = f == OSF_MENU || f == OSF_BOLD ? 3 : 0, k = 2 * tw + 6 <= w ? 2 : 1;
+    if(right) { int in = w - k * tw - 6; if(in > 0) { x += in; w -= in; } }
+    int at = y + (k == 1 ? 12 : 0);
+    card_say(x, at + dy, f, OS_BLACK, 0, s);
+    if(cur >= 0) card_fill(x + cur, at + 1, x + cur + 1, at + 22, OS_BLACK, 0, FR_H - 1);
+    if(k == 2) twice(x, y, w / 2 < tw + 3 ? w / 2 : tw + 3);
+}
+void card_input(card_input_t const *p, expr_t const *e, cursor_t const *c)
+{
+    int R = at_right(376), top = 79, uw = p->unit ? os_text_width(OSF_LARGE, p->unit) + 14 : 0;
+    card_head(p->head, NULL);
+    card_say(12, 28, OSF_LARGE, OS_BLACK, 0, p->name);
+    if(p->what) card_say(12, 54, OSF_MENU, OS_BLACK, 0, p->what);
+    card_box(7, top, R, top + 59, 9, 2, OS_BLACK, OS_WHITE);
+    card_big(16, top + 6, R - 24 - uw, e, c);
+    if(p->unit) card_say(R - 10, top + 18, OSF_LARGE, OS_BLACK, 2, p->unit);
+    for(int i = 0, half = (R - 7 - 8) / 2; p->pick[0] && i < 2; i++) {
+        int x = 7 + i * (half + 8), y = top + 68;
+        bool on = i == p->on;
+        card_box(x, y, x + half, y + 28, 9, 1, on ? card_lit() : CARD_EDGE, on ? card_lit() : OS_WHITE);
+        card_say(x + half / 2, y + 6, OSF_MENU, on ? card_lit_ink() : OS_BLACK, 1, p->pick[i]);
+    }
+    card_hints(p->keys);
 }

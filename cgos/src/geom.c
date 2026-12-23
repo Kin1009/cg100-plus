@@ -2317,8 +2317,10 @@ static expr_t *ask_e;
 static bool ask_s;
 extern bool keypad_flat;        /* calc.c: x² and ^ as characters */
 static bool ask_3;              /* (cgemu) a whole number up to 3 digits ([2~100]): the line 18 px longer */
+static void b_page(char const *title, char const *label, expr_t const *e, cursor_t const *c);      /* geom_box.inc: with the + on */
 static void ask_draw(cursor_t *c)
 {
+    if(os_extras) { b_page(ask_t, ask_l, ask_e, c); return; }
     int w, up, dn, x0 = ask_s ? ask_3 ? 270 : 288 : 54, lim = ask_3 ? 3 : 2;
     m2_measure(ask_e, &w, &up, &dn);
     /* V110AUDITGRAPH: a fraction or a root is taller than the line: the box grows down to hold it (it was
@@ -2341,7 +2343,7 @@ static void ask_draw(cursor_t *c)
     m2_no_box = nb;
     for(int x = x0; x <= 326; x++) for(int y = 168 + mv + hi + lo; y <= 169 + mv + hi + lo; y++) gint_vram[DWIDTH * (OS_Y + y) + OS_X + x] = OS_BLACK;
 }
-static void ask_behind(void) { behind(); popup_dim(); ask_draw(NULL); }
+static void ask_behind(void) { if(!os_extras) { behind(); popup_dim(); } ask_draw(NULL); }
 static bool ask(char const *title, char const *label, expr_t *e, bool shrt)
 {
     cursor_t c = { e, shrt ? 0 : e->n };       /* (V110AUDITGRAPH, measured: after an error the cursor is before the value) */
@@ -2350,7 +2352,7 @@ static bool ask(char const *title, char const *label, expr_t *e, bool shrt)
     ask_t = title; ask_l = label; ask_e = e; ask_s = shrt;
     if(ask_key >= 0) { keypad_type(&c, ask_key); ask_key = -1; }
     while(1) {
-        popup_under(behind, &first);
+        if(!os_extras) popup_under(behind, &first);
         ask_draw(&c);
         dupdate();
         int k = key_wait();
@@ -2612,6 +2614,7 @@ static void pill(int x, int y, int w, bool sel, char const *t)
 }
 static bool trans_form(double *vx, double *vy)
 {
+    if(os_extras) return ask_value("Slide by", "Right (a minus: left)", vx, 0, 1e99, false) && ask_value("Slide by", "Up (a minus: down)", vy, 0, 1e99, false);
     double v[2] = { 0, 0 };
     int row = 0;
     expr_t *e = m2_new(NULL, 0, false);
@@ -2699,12 +2702,13 @@ static bool vw_edit(char const *label, double *v)
         first = -2;
     }
     bool ok;
-    while((ok = popup_input(label, e, vw_behind, first))) {
+    if(os_extras) ask_key = first;
+    while((ok = os_extras ? ask("View Window", label, e, false) : popup_input(label, e, vw_behind, first))) {
         char ascii[128];
         double val;
         m2_to_ascii(e, ascii, sizeof ascii);
         if(ev_value(ascii, &val)) { *v = val; break; }
-        popup_message("Syntax ERROR", NULL, vw_behind);
+        popup_message("Syntax ERROR", NULL, os_extras ? ask_behind : vw_behind);
         first = -1;
     }
     m2_free(e);

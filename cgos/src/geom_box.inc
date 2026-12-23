@@ -247,13 +247,47 @@ static void b_lock(int x, int y, bool shut)
     bar(x + 7, y + 1, x + 8, y + (shut ? 6 : 3), OS_BLACK);
     bar(x + 3, y, x + 7, y + 1, OS_BLACK);
 }
+/* a dialog's number on a page of its own (cards.c). label: Casio's, "[3~12]:", "List[1~26]:", "x Minimum:" */
+static void b_page(char const *title, char const *label, expr_t const *e, cursor_t const *c)
+{
+    static char const *const h[] = { "EXE", "Done", "BACK", "Leave it", "AC", "Clear", NULL };
+    char name[40], what[48];
+    int lo, hi;
+    snprintf(name, sizeof name, "%s", title);
+    char *inf = strchr(name, 1);
+    if(inf) { *inf = 0; if(inf > name && (inf = strchr(name, '('))) *inf = 0; }
+    char const *b = strchr(label, '[');
+    if(b && sscanf(b, "[%d~%d]", &lo, &hi) == 2) snprintf(what, sizeof what, inf ? "%d to %d (0: till AC)" : "%d to %d", lo, hi);
+    else { snprintf(what, sizeof what, "%s", label); int n = (int)strlen(what); if(n && what[n - 1] == ':') what[n - 1] = 0; }
+    card_input_t p = { "Geometry", name, what, NULL, { NULL, NULL }, 0, h };
+    os_clear();
+    os_status(&img_ps_status);
+    card_input(&p, e, c);
+}
+/* what is typed over a measurement: the whole strip, a little taller, and twice the size */
+static void b_measure_type(int m, int ns)
+{
+    int x0 = at_mid_x(4), y0 = at_bottom(114), w = 351;
+    char t[96], pre[32];
+    osfont_t f = m == M_EXPR ? OSF_MENU : OSF_MATH;
+    card_box(x0, y0, x0 + 375, y0 + 77, 8, 2, OS_BLACK, OS_WHITE);
+    card_say(x0 + 12, y0 + 5, OSF_MENU, OS_BLACK, 0, b_kind_name(m, ns));
+    memcpy(pre, mtx, mcur); pre[mcur] = 0;
+    int from = 0;                                       /* what fits, the cursor in it */
+    while(os_text_width(f, box_text(pre + from, t, sizeof t)) > w - 6) from += tok_len(pre + from);
+    int at = os_text_width(f, t);
+    box_text(mtx + from, t, sizeof t);
+    b_fit(t, f, w - 2);
+    card_big_text(x0 + 12, y0 + 25, w, f, t, at, false);
+}
 static void b_measure(void)
 {
     int s[MSEL], ns, k[8], nk, ki, m = m_now(s, &ns, k, &nk, &ki);
     int x0 = at_mid_x(4), y0 = at_bottom(136);
     char t[96], ex[24];
-    card_box(x0, y0, x0 + 375, y0 + 55, 7, 1, CARD_EDGE, OS_WHITE);
+    if(!medit) card_box(x0, y0, x0 + 375, y0 + 55, 7, 1, CARD_EDGE, OS_WHITE);
     if(!nk) { card_say(x0 + 12, y0 + 19, OSF_MENU, OS_BLACK, 0, "Nothing to measure here"); return; }
+    if(medit) { b_measure_type(m, ns); return; }
     /* the lit one is wider, and so is an equation */
     int sum = 0, wt[8];
     for(int i = 0; i < nk; i++) sum += wt[i] = i == ki ? 11 : k[i] == M_EQN || k[i] == M_XY || k[i] == M_VEC ? 6 : k[i] == M_LABEL ? 3 : 4;
@@ -263,22 +297,10 @@ static void b_measure(void)
         bool on = i == ki;
         card_frame(x, y, x + w, y + 45, on, 23, FR_H - 1);
         snprintf(t, sizeof t, "%s", b_kind_name(k[i], ns));
-        int we = on && !medit && m_exact(s, ns, m, ex) ? os_text_width(OSF_MENU, ex) + 8 : 0;      /* its exact form on the right */
+        int we = on && m_exact(s, ns, m, ex) ? os_text_width(OSF_MENU, ex) + 8 : 0;      /* its exact form on the right */
         b_fit(t, OSF_SMALL, w - 10 - we);
         card_say(x + 7, y + 6, OSF_SMALL, OS_BLACK, 0, t);
-        if(on && medit) {
-            char pre[32];
-            memcpy(pre, mtx, mcur); pre[mcur] = 0;
-            int from = 0, X = x + 7;                    /* what fits, the cursor in it */
-            while(os_text_width(OSF_MENU, box_text(pre + from, t, sizeof t)) > w - 18) from += tok_len(pre + from);
-            char cur[48];
-            int at = X + os_text_width(OSF_MENU, box_text(pre + from, cur, sizeof cur));
-            box_text(mtx + from, t, sizeof t);
-            b_fit(t, OSF_MENU, w - 12);
-            card_say(X, y + 22, OSF_MENU, OS_BLACK, 0, t);
-            bar(at, y + 22, at + 1, y + 39, OS_BLACK);
-        }
-        else {
+        {
             bool lk = on && m_can(s, ns, m);
             int r = w - 12 - (lk ? 16 : 0);
             b_value(s, ns, k[i], t, 4);
