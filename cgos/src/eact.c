@@ -1590,11 +1590,11 @@ static void sheet_draw(int tab, cell_t const *c, int n, int sel)
         bool const on = i == sel;
         uint16_t const bg = on ? CARD_FILL : OS_WHITE;
         if(!tab) {
-            int x = x0 + 5 + i % 4 * 91, y = 54 + i / 4 * 45, w = os_text_width(OSF_NARROW, c[i].text);
+            int x = x0 + 5 + i % 4 * 91, y = 54 + i / 4 * 45, w = os_text_width(OSF_SMALL, c[i].text);
             card_frame(x, y, x + 88, y + 42, on, 0, last);
-            add_icon(c[i].id, x + 31, y + 4, on ? OS_BLACK : BLUE);
+            add_icon(c[i].id, x + 31, y + 5, on ? OS_BLACK : BLUE);
             card_number(x + 5, y + 5, i, OS_BLACK, bg, 0, last);
-            os_text(pxx(x + (89 - w) / 2), pxy(y + 24), OSF_NARROW, OS_BLACK, c[i].text);
+            os_text(pxx(x + (89 - w) / 2), pxy(y + 27), OSF_SMALL, OS_BLACK, c[i].text);
         }
         else {
             int x = x0 + 5 + i % 2 * 182, y = 54 + i / 2 * 27;
