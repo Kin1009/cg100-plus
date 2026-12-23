@@ -102,6 +102,7 @@ def play(name, values=(), grid=None, acc=0, subject=None, run=True, start=None, 
             r += 1
             if not G['names']: gr = min(G['rows'], r + 1)
         line = r if r < gr else gr              # (past the last row: the first field)
+        if not G['names'] and r >= G['rows']: keys += ['DOWN']; line = 0      # (a full table: Execute is lit)
     show = lambda: [i for i, x in enumerate(f['f']) if not x['flags'] & HIDE and (x['when'] < 0 or x['on'] >> opt[x['when']] & 1)]
     def go(to):
         nonlocal line
@@ -145,6 +146,8 @@ def play(name, values=(), grid=None, acc=0, subject=None, run=True, start=None, 
         else:
             m = re.match(r'TEXT 72 \d+ (.*)', l)
             if m: err.append(m.group(1))
+            m = re.match(r'TEXT \d+ \d+ (\(-?\d[^ ]*\))$', l)
+            if m: work.append(m.group(1))       # (the value before rounding, in grey, as drawn)
     play.png = p.stdout
     return ans, work, ' '.join(err), keys
 

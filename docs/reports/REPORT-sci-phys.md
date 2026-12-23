@@ -10,6 +10,88 @@ on the row) whatever the calculator's angle setting is.
 ![topics](../shots/sci-phys/menu.png) ![setup](../shots/sci-phys/projectile-setup.png) ![result](../shots/sci-phys/projectile-result.png)
 ![total reflection](../shots/sci-phys/total-reflection.png) ![working](../shots/sci-phys/shm-working.png) ![OLED](../shots/sci-phys/binding-oled.png)
 
+## Round 5: the hunt over all three sciences (branch sci-fix3)
+
+About 6,650 cases by a fresh reader. What was wrong, and is mended with a case each in `scitest`:
+
+| Fault | Now |
+|---|---|
+| Power Lines: "Power delivered" was what is sent | What arrives: sent, less the loss in the line, times the efficiencies. 500 kW delivered with 520 kW sent works |
+| Newton's Second Law, downwards: the pull was taken as holding back, said only in Notes | It asks: the way it moves, or against it |
+| Moving in a Field: the potential rose along the field | It falls; the line above the answer says which way is - |
+| Water Potential: -1.1+0.4 and -0.7 MPa "not equal" | Equal within 10^-12 of their size. SD bars that touch, and a difference equal to its uncertainty, too |
+| Young Modulus: 1.4 wires | "The values don't agree" for wires, cells, springs, turns left empty that come out not whole; other counts say so above the answer |
+| Log-Log with x=0 gave a gradient of 0 | Refused |
+
+**The figures of an answer** (one rule, `fair_sf` and `least_sf` in `sci.c`): those of the value with the fewest; noughts at the end of a whole
+number count (500: three; four digits or more: at least three); a sum goes by its last place. It never has one figure, unless one says it all (26-20=6),
+and never says 100 % for 99.96 %. Biology counts a whole number as three figures at least, as before. AQA's own words for physics are the same: the
+datum with the fewest, and one figure is not normally enough.
+
+In the 337 past questions in the tests the rule changes two, both to the mark scheme's value:
+
+| Question | The data | Before | Now | Mark scheme |
+|---|---|---|---|---|
+| Physics Jun 20 P1 5.4, series total | 46, 46, 33.3 | 130 ohm | 125 ohm | 125 |
+| the current | 12 V | 0.096 A | 0.096 A | 0.096 |
+| Physics Jun 20 P1 5.2 | 96, 12 | 0.38 A | 0.38 A | 0.38, at least 2 figures |
+| Physics Jun 22 P1 24, a sum | 1100, 1300, 2.3 | 4100 N | 4100 N | 4100 |
+| Physics Jun 22 P2 1.1, 125-20 | 1.2, 450, 2100 | 27 s | 27 s | 27 |
+| Physics Jun 22 P2 2.3 | 6.7x10^-21 | 324 K | 324 K | 324 |
+| Physics Jun 22 P2 5.4 | 72, 98, 94, 25 | 3200 A | 3200 A | 3200 |
+| Physics Jun 20 P3BC 2.2, a sum | 7.2, 95, 11.5, 45 | 8.9 rad/s | 8.9 rad/s | 8.9, at least 2 figures |
+| Chemistry Jun 19 P1 1.4, a difference | 337, 298 | 334 kJ/mol | 334 kJ/mol | 334 |
+| Chemistry Jun 20 P1 1.1, a sum | 828, 164, 548, 1060 | -365 | -365 | -365 |
+| Chemistry Jun 20 P1 10.1, zeros | 890, 394 | -180, 111 | -180, 111 | -180, 111 |
+| Chemistry Jun 20 P2 9.2, two figures | 0.30, 0.25, 0.020 | 0.13 | 0.13 | 0.13 |
+| Chemistry Jun 22 P1 8.4, a difference | 1.23, 0.83 | 0.40 V | 0.40 V | 0.4(0) |
+| Chemistry Jun 22 P3 1.7, a difference | 26, 298, 108 | -6.2 | -6.2 | -6.184, -6.18 or -6.2 |
+| Chemistry Jun 19 P3 5.6, one figure | 0.005, 0.680 | 1.5 % | 1.5 % | 1.47, or 1.5 |
+| Chemistry Jun 20 P3 5.4, one figure | 0.1, 12.2 | 1.6 % | 1.6 % | 1.64, or 1.6 |
+| Biology Jun 20 P2 1.3, the radius | 3000 | 2 mm | 1.5 mm | (a step) |
+| the % of the whole | 3000, 1094 | 0.65 % | 0.65 % | 0.6, later figures ignored |
+| Biology Jun 22 P1 3.4, 4.0-2.2 | two figures | 2.5 | 2.5 | 2.5 |
+| Biology Jun 22 P1 6.2, a difference | 0.75, 0.80 | 6.7 % | 6.7 % | 6.67 to 7 |
+| Biology Jun 19 P1 8.1, one figure, a difference | 1, 0.04, 20 | 0.80, 19.20 | 0.80, 19.20 | 0.8, 19.2 |
+| Biology Jun 20 P2 3.2, one figure | 100, 15.7, 2 | 3.28 | 3.28 | 3.28 or 3.3 |
+| Biology Jun 24 P1 9.1, zeros | 800, 97.5 | 20.0 | 20.0 | 20 |
+
+**Growth Rate Constant**: AQA's one question of this kind (Biology Jun 21 P3 4) gives the formula with natural logs, as the form has it. The form
+names it above the answer, with what a formula with log10 and 0.301 would give.
+
+Also: Change, %, Ratio finds the first value; Gravity says whether a typed g agrees with the mass and radius; Hardy-Weinberg takes three counted genotypes.
+Spearman's table still ends at 15 pairs, and says so.
+
+**The sweep.** In every case of the tests each typed number was changed (2,332 of them): the answer changed, or the value rightly doesn't count (the
+one in excess, order 0, a move of 0). Way of the motion is now on the row for constant and angular acceleration ("other way: -", "slowing down: -").
+A count that comes out not whole is refused when all else was typed, or said above the answer (turns, nucleons); Millikan's drop names the nearest
+whole number of e. The 25 forms with fewer than 5 cases, and "x mol of B, D or E" in Kc and Kp, have 5 or more each, worked out with scipy or by hand.
+
+## Round 4: June 2017
+
+A third independent check, on June 2017, gave **112 of 166** (148 with plain own steps). June 2018 gave **121 of 191**. Both are blind: played
+before the faults they found were mended. The papers have not been scored again since, so there is no newer number.
+
+| Fault | Now |
+|---|---|
+| Specific Charge refused a negative ion, and 3 for a 3- ion gave the wrong sign without a word | The charge takes its sign (-3); typed as 3, "Taken as a positive ion. For a negative one type -3" stands above the answer. Uniform Field, Deflected by Plates, Charge in a Field, de Broglie and Millikan take a negative charge too, and say that its size is used |
+| Moments said "in equilibrium" when only the moments balance | "They balance", and that the forces must too. With the forces up and down filled in, it compares them. Resultant of Forces says the same the other way round |
+| Resistor for an LED left out the cell's resistance | A row for the resistance there already; empty, the result says above the answer that none was taken |
+| 370 days for 365.5 | The value before rounding is shown in fewer figures, or on a second row, when it did not fit (all three sciences); Relativity also gives by how much the clocks, or the lengths, differ |
+| Op-Amp took every supply as a double one | It asks: +V and -V, or +V and 0 V; the comparator and "It saturates at" follow it |
+| SHM at displacement 0 refused: -6.94x10^-18 | What is left of terms that cancel is 0 (`sci_z` in `sci.c`), for every form's equations and for Projectile Motion, Energy Conservation, Op-Amp |
+| Potential Divider's Working "I=R1" | A value counts as a copy only when it is the same kind of quantity |
+| Ultrasound Reflection could not go back from a percentage | Both impedances, the larger and the smaller |
+| Taken without a word: refractive index 58, a photon of 1.46 J, a planet of radius 1190 m | "Check the unit: Its radius=1190 m. Is it in km?" The units that would make a typed value usual are named, wherever a row has a usual range; about 50 rows of Physics have a new one, and volumes, solute potential and magnification in Chemistry and Biology |
+
+Also new: peak power (AC), change of temperature (Gas Before and After), the next dark speed (Speed of Light), y^2=kx (Test a Relationship), the number of
+different photons from so many levels, a coil's diameter (Induced EMF), cm s^-1 and microwatts.
+
+Still not done: a third cell in a row of mixed cells, water heated by its own fall, a spring three times as stiff, the sign of a recoil, and graphs
+to draw or read. A range can't catch every wrong unit: a value that is also possible in the unit chosen gets no question.
+
+CGOS.g3a: 3,365,412 bytes, 3,361,328 before this round (+4,084). Fixed memory: 577,872 bytes, 578,112 before.
+
 ## Round 3: June 2018
 
 A second independent check, on June 2018 (all five options, 90 parts), gave 121 of 191 (129 with plain own steps). The parts below were then

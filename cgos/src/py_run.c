@@ -59,13 +59,13 @@ extern late_t const late_pyplus;
 #endif
 #define INTERPRETER() LATE_TAKE(plus ? LATE_PACK(pyplus) : NULL)
 static bool live(void) { return up; }
-static bool start(void) { INTERPRETER(); return up = plus ? mpy129_start() : mpy_start(); }
-static void stop(void) { if(!up) return; INTERPRETER(); if(plus) mpy129_stop(); else mpy_stop(); up = false; }
+static bool start(void) { INTERPRETER(); return up = plus ? mpy129_api.start() : mpy_start(); }
+static void stop(void) { if(!up) return; INTERPRETER(); if(plus) mpy129_api.stop(); else mpy_stop(); up = false; }
 
 static void script(void)
 {
     while(1) {
-        if(plus) mpy129_line(w_line);
+        if(plus) mpy129_api.line(w_line);
         else mpy_line(w_line);
         want = W_DONE;
         to_app();
@@ -171,7 +171,7 @@ bool py_syntax_ok(char const *s, int n)
     if(!was) plus = os_extras;
     if(!was && !start()) return true;
     INTERPRETER();
-    bool ok = plus ? mpy129_syntax_ok(s, n) : mpy_syntax_ok(s, n);
+    bool ok = plus ? mpy129_api.syntax_ok(s, n) : mpy_syntax_ok(s, n);
     if(!was) stop();
     return ok;
 }

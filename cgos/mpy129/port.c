@@ -28,9 +28,8 @@ int mpy129_ticks;
 void mpy129_files_settle(char const *path);
 void mpy129_files_end(void);            /* modfiles.c: what was written goes to the storage */
 
-bool mpy129_running(void) { return heap != NULL; }
 
-bool mpy129_start(void)
+static bool mpy129_start(void)
 {
     if(heap) return true;
     pystack = malloc(PYSTACK);
@@ -47,7 +46,7 @@ bool mpy129_start(void)
     return true;
 }
 
-void mpy129_stop(void)
+static void mpy129_stop(void)
 {
     if(!heap) return;
     mp_deinit();
@@ -57,7 +56,7 @@ void mpy129_stop(void)
     pystack = NULL;
 }
 
-bool mpy129_syntax_ok(char const *s, int n)
+static bool mpy129_syntax_ok(char const *s, int n)
 {
     char here, *was = stack_top;
     stack_top = &here;
@@ -108,7 +107,7 @@ static bool line_run(char const *line)
     return tell(MP_OBJ_FROM_PTR(nlr.ret_val));
 }
 
-bool mpy129_line(char const *line)
+static bool mpy129_line(char const *line)
 {
     char here;
     stack_top = &here;
@@ -248,3 +247,5 @@ mp_lexer_t *mp_lexer_new_from_file(qstr name)
 
 void nlr_jump_fail(void *val) { (void)val; abort(); }
 mp_uint_t mp_hal_ticks_cpu(void) { return mp_hal_ticks_us(); }
+
+mpy129_api_t const mpy129_api = { mpy129_start, mpy129_stop, mpy129_line, mpy129_syntax_ok };

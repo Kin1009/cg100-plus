@@ -4,11 +4,15 @@
 #define MPY129_H
 #include "../mpy/mpy.h"
 
-bool mpy129_start(void);
-void mpy129_stop(void);
-bool mpy129_running(void);
-bool mpy129_line(char const *line);
-bool mpy129_syntax_ok(char const *s, int n);
+/* The app calls it only through this table: the code is in a pack with it (src/coldstr.h, LATE_CODE), and is not there before
+   LATE(pyplus) */
+typedef struct {
+    bool (*start)(void);
+    void (*stop)(void);
+    bool (*line)(char const *line);
+    bool (*syntax_ok)(char const *s, int n);
+} mpy129_api_t;
+extern mpy129_api_t const mpy129_api;
 
 //--- from the app, for this one only ------------------------------------------------------------
 uint32_t mpy_app_clock(void);           /* the calculator's clock: seconds since 1 Jan 2000 */

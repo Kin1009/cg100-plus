@@ -41,8 +41,8 @@ int mpy_draw_key(void) { return 0; }
 int main(int c, char **v)
 {
     dir = v[1];
-    if(!mpy129_start()) return 2;
-    for(int i = 2; i < c; i++) mpy129_line(v[i]);
-    mpy129_stop();
+    if(!mpy129_api.start()) return 2;
+    for(int i = 2; i < c; i++) mpy129_api.line(v[i]);
+    mpy129_api.stop();
     return 0;
 }

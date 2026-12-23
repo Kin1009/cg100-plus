@@ -50,7 +50,7 @@ cg_font(font_l    25x23 23)
 cg_font(font_mono 13x14 14)
 
 function(cg100_addin)
-  cmake_parse_arguments(A "GIAC" "TARGET;FILE;NAME;ICON_UNS;ICON_SEL;DEFLATE;ROM;ROM_K" "SOURCES;ASSETS;COLD;LATE;SHARE;CODE" ${ARGN})
+  cmake_parse_arguments(A "GIAC" "TARGET;FILE;NAME;ICON_UNS;ICON_SEL;DEFLATE;ROM;ROM_K;SHARE_ROOM" "SOURCES;ASSETS;COLD;LATE;LATE_CODE;SHARE" ${ARGN})
   # V101TLB: lib/tlb (CGDoom's, GPL-2.0 only) is gone; lib/codemap.c and codemap.S do its job
   file(GLOB CG_LIB_SOURCES CONFIGURE_DEPENDS "${CG_LIB_DIR}/*.c" "${CG_LIB_DIR}/*.S")
   if(A_ASSETS)
@@ -69,9 +69,10 @@ function(cg100_addin)
   # Such a build is GPL-3.0-or-later as a whole, since giac is (REPORT-khicas1.md 1.1); without
   # CG_GIAC nothing changes (CG_GIAC is 0, giac_cg_*() are not called). giac makes the image larger
   # than the loader's RAM limit: CG_ROM_MIB defaults to 8 then, and the add-in runs from flash.
-  # ROM n: the add-in may be n MiB. ROM_K k: k KiB instead, when n MiB is too little and n + 1 too much (CG100+: 3472,
-  # 23 Dec: with the file's 28 KiB header 3500 KiB). The Casio Unlocked loader copies up to 0x370000 bytes (3520 KiB)
-  # to RAM: stay under that. What the image takes, the heap loses.
+  # ROM n: the add-in may be n MiB. ROM_K k: k KiB instead, when n MiB is too little and n + 1 too much (CG100+: 3520,
+  # 23 Dec). That is all the Casio Unlocked loader copies to RAM: 0x370000 bytes, not counting the file's 0x7000 of header (CODE_MAX,
+  # G3A_HEADER in cu-loader's src). It does count the 4 bytes of checksum behind the image, which the linker doesn't know of:
+  # cgos/tests/loadertest.py and CI look at the file itself. What the image takes, the heap loses.
   set(giac "$ENV{CG_GIAC}")
   set(rom "$ENV{CG_ROM_MIB}")
   if(A_GIAC AND giac)
@@ -139,10 +140,43 @@ function(cg100_addin)
     # their text to the first file that has the same)
     # SHARE name ...: these of them take turns in one area as large as the largest (src/coldstr.h says how). Each is a section
     # of its own there; ld refuses one that refers to another (NOCROSSREFS), and coldlink.py takes them out of the file
-    # CODE name ...: of those under SHARE, the ones whose program code is packed with their constants. It runs where it is
-    # unpacked, in static RAM, so LATE(name) is said before every call into those files
+    # SHARE_ROOM n: that area may have n bytes. A pack that needs more ends the build (coldlink.py): it is fixed RAM
+    # LATE_CODE name=pattern[,pattern] ...: in the pack of that name (one of SHARE) also the machine code of these files, after its
+    # constants: 30 % smaller there. It runs where it is unpacked; src/coldstr.h says what that asks of the code. pattern/fit: a
+    # file with more code than SHARE_ROOM leaves room for. coldlink.py takes its largest functions until the room is full, by itself at
+    # every link, and the others stay outside as usual (@fit and @rest are its places in cold.ld). CG_LATE_CODE_SKIP=name
+    # (environment, tests/latecodetest.py): not for that pack
+    set(coded "")
+    set(rest "")
+    foreach(l ${A_LATE_CODE})
+      string(REGEX MATCH "^([a-z]+)=(.+)$" ok "${l}")
+      set(n "${CMAKE_MATCH_1}")
+      string(REPLACE "," ";" files "${CMAKE_MATCH_2}")
+      if(NOT ok OR NOT n IN_LIST A_SHARE OR NOT A_SHARE_ROOM)
+        message(FATAL_ERROR "LATE_CODE: name=pattern with a name of SHARE, and SHARE_ROOM, not ${l}")
+      endif()
+      if(n STREQUAL "$ENV{CG_LATE_CODE_SKIP}")
+        continue()
+      endif()
+      foreach(p ${files})
+        if(p MATCHES "^(.+)/fit$")
+          set(p "${CMAKE_MATCH_1}")
+          string(APPEND code_${n} "\t\t@fit */${A_TARGET}.dir/${p}\n")
+          string(APPEND rest "\n\t\t@rest */${A_TARGET}.dir/${p}")
+        else()
+          string(APPEND code_${n} "\t\t*/${A_TARGET}.dir/${p}(.text .text.*)\n")
+        endif()
+        string(APPEND coded " */${A_TARGET}.dir/${p}")
+      endforeach()
+    endforeach()
+    if(coded)
+      string(REPLACE "\t\t*(.text .text.*)\n" "\t\t*(EXCLUDE_FILE(${coded}) .text EXCLUDE_FILE(${coded}) .text.*)${rest}\n" ld2 "${ld}")
+      if(ld2 STREQUAL ld)
+        message(FATAL_ERROR "LATE_CODE: fxcg50.ld has changed")
+      endif()
+      set(ld "${ld2}")
+    endif()
     set(late_names "")
-    set(code "")
     set(share "")
     foreach(l ${A_LATE})
       string(REGEX MATCH "^([a-z]+)=(.+)$" ok "${l}")
@@ -153,13 +187,9 @@ function(cg100_addin)
       string(REPLACE "," ";" files "${CMAKE_MATCH_2}")
       set(pack "\t\t_late_${n}_ram = . ;\n")
       foreach(p ${files})
-        if(n IN_LIST A_CODE)
-          string(APPEND pack "\t\t*/${A_TARGET}.dir/${p}(.text .text.*)\n")
-          string(APPEND code " */${A_TARGET}.dir/${p}")
-        endif()
         string(APPEND pack "\t\t*/${A_TARGET}.dir/${p}(.rodata .rodata.*)\n")
       endforeach()
-      string(APPEND pack "\t\t_late_${n}_end = . ;\n")
+      string(APPEND pack "\t\t. = ALIGN(4);\n\t\t_late_${n}_code = . ;\n${code_${n}}\t\t_late_${n}_end = . ;\n")
       if(n IN_LIST A_SHARE)
         string(APPEND share "\t\t.late_${n} {\n${pack}\t\t}\n")
       else()
@@ -167,19 +197,7 @@ function(cg100_addin)
       endif()
     endforeach()
     if(share)
-      set(share "\tOVERLAY ALIGN(16) : NOCROSSREFS {\n${share}\t} > ram :NONE\n\n")
-    endif()
-    foreach(n ${A_CODE})
-      if(NOT n IN_LIST A_SHARE)
-        message(FATAL_ERROR "CODE: ${n} is not under SHARE")
-      endif()
-    endforeach()
-    if(code)
-      string(REPLACE "\t\t*(.text .text.*)\n" "\t\t*(EXCLUDE_FILE(${code}) .text EXCLUDE_FILE(${code}) .text.*)\n" ld3 "${ld}")
-      if(ld3 STREQUAL ld)
-        message(FATAL_ERROR "CODE: fxcg50.ld has changed")
-      endif()
-      set(ld "${ld3}")
+      set(share "\t/* SHARE_ROOM ${A_SHARE_ROOM} */\n\tOVERLAY ALIGN(16) : NOCROSSREFS {\n${share}\t} > ram :NONE\n\n")
     endif()
     # (first, so that .rodata's own pattern does not take them; ". > ram" puts .bss after it)
     string(REPLACE "\t.rodata : SUBALIGN(4) {" "\t.gint_bss ORIGIN(ram) : ALIGN(16) {\n\t\t_cold_ram = . ;\n${cold}\t\t. = ALIGN(16);\n\t} > ram :NONE\n\n${share}\t.rodata : SUBALIGN(4) {" ld2 "${ld}")

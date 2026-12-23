@@ -11,7 +11,11 @@ file(GLOB CGOS_MPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy/*.c" "${CM
 file(GLOB CGOS_MPY129 CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/py/*.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/extmod/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/shared/*/*.c")
 list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S")
-cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" GIAC ROM 3 ROM_K 3472
+# (LATE_CODE wants its files one by one)
+set(PLUS_CODE ${CGOS_MPY129})
+list(TRANSFORM PLUS_CODE REPLACE "^${CMAKE_CURRENT_SOURCE_DIR}/(.*)$" "\\1.obj")
+string(REPLACE ";" "," PLUS_CODE "${PLUS_CODE}")
+cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" GIAC ROM 3 ROM_K 3520
   ICON_UNS assets/icon-uns.png ICON_SEL assets/icon-sel.png
   # V110FIN, V110G3D: the text of these files, and of every file that is link-time optimised (all but a few, below), is
   # kept deflated and unpacked before main() (src/coldstr.c, a constructor): nothing of theirs may run before that
@@ -21,9 +25,12 @@ cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" GIAC ROM 3 ROM_K 3472
   # science forms, HOME's search too) is opened (src/coldstr.h)
   LATE sci=src/sci.c.obj,src/sci_mr.c.obj lab=src/sci_chem.c.obj,src/sci_bio.c.obj phys=src/sci_phys.c.obj solve=src/x_solve.c.obj,src/x_eqx.c.obj,src/x_alg.c.obj,src/x_mech.c.obj catalog=src/catalog.c.obj formula=src/x_formula.c.obj,src/x_freebody.c.obj notes=src/x_statnotes.c.obj python=mpy/*.obj pyplus=mpy129/*.obj
   # the largest of them take turns in one area of static RAM (src/coldstr.h: what that asks of the code)
+  # the area may have SHARE_ROOM bytes: it is RAM the heap for giac and Python doesn't get. A pack that needs more ends the build: make
+  # it smaller, or give the area more if the heap can spare it
   SHARE solve lab phys pyplus
-  # and of Python 1.29 the program code too: it is there while the Python app runs
-  CODE pyplus
+  SHARE_ROOM 319488
+  # and in the packs of these their code (src/coldstr.h); of Python 1.29 all of it: py_run.c calls it through mpy129_api
+  LATE_CODE lab=src/sci_chem.c.obj,src/sci_bio.c.obj phys=src/sci_phys.c.obj pyplus=${PLUS_CODE}
   SOURCES ${CGOS_SOURCES})
 # THEME1: the active theme's palette goes on the way to the display (src/theme.c)
 target_link_options(cgos PRIVATE -Wl,--wrap=dupdate -Wl,--wrap=cg_update_rect)
@@ -31,7 +38,7 @@ target_link_options(cgos PRIVATE -Wl,--wrap=dupdate -Wl,--wrap=cg_update_rect)
 target_link_options(cgos PRIVATE -Wl,--wrap=cu_panic_show -Wl,--wrap=abort)
 set_source_files_properties(${CGOS_MPY} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy;-DNDEBUG;-w;-fno-merge-constants")
 set_source_files_properties(${CGOS_MPY129} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy129;-DNDEBUG;-w;-fno-merge-constants")
-# A small build loads faster and leaves the heap more (the limit is 3500 KiB). Measured (V101GEOM3, V110G3D) on all of CG100+ at -Os: the passes switched off here
+# A small build loads faster and leaves the heap more (the limit is 3548 KiB). Measured (V101GEOM3, V110G3D) on all of CG100+ at -Os: the passes switched off here
 # cost code on the SH-4, renaming registers saves some, and link-time optimisation saves 30 KB more (-flto=auto: 9 s a
 # build) and has all the text deflated (105 KB more). The flags must be the same in every file, or nothing is inlined
 # from one to another. Left as they were: what draws or inflates against the clock (3D Graph's picture, My files'
@@ -48,9 +55,15 @@ foreach(f ${CGOS_OWN})
   if(NOT n MATCHES "^(g3d_draw|cudb_img|theme|inflate|keywait|boot)$")
     set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-move-loop-invariants -fno-tree-loop-im -fno-tree-dominator-opts -fno-caller-saves -fmerge-all-constants -fno-tree-sra -fno-reorder-blocks -fno-tree-pre -frename-registers -fno-tree-forwprop -fno-optimize-sibling-calls)
     if(n MATCHES "^(sci.*|x_formula|x_freebody|x_solve|x_eqx|x_alg|x_mech|x_statnotes|catalog)$")          # (LATE, above)
-      set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants)
+      set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants -fno-guess-branch-probability)
+      if(n STREQUAL "x_solve")          # (its inliner's choices: 1.2 KB less, 17 KB before edx-fix4's helpers were noinline)
+        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-ipa-sra -fno-inline-functions-called-once)
+      endif()
       if(NOT n MATCHES "^(x_formula|x_freebody|catalog)$")  # (forms: 13 KB less; what they reckon with is in the cas, eval and distmath files)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-inline-small-functions)
+      endif()
+      if(n MATCHES "^sci_(chem|bio|phys)$")  # (LATE_CODE: what deflates best, not what is shortest: 13 KB more code, 12 KB less in the file)
+        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-schedule-insns2 -fno-rename-registers -fno-delayed-branch -fno-tree-tail-merge)
       endif()
     elseif(NOT n MATCHES "^(boot|main|coldstr|inflate|theme|elog|keywait|rigcfg)$")
       set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -flto)

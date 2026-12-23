@@ -159,6 +159,7 @@ bool sci_has(char sym);                     /* given (typed, or a starting value
 double sci_v(char sym);                     /* its value in the equations' unit; NAN: not given (nor worked out) */
 void sci_set(char sym, double v);           /* worked out: sci_solve_eqs goes on from it */
 int sci_opt(char sym);                      /* a choice */
+extern int sci_table_sf;                    /* the figures of the next sci_ans(.., 0) come from: 1 the table alone, 2 its sum */
 int sci_sf(char sym);                       /* the significant figures it was typed with (0: empty) */
 char const *sci_typed(char sym);            /* the field's text as typed (a formula) */
 char const *sci_unit(char sym);             /* the unit picked on its row */
@@ -169,6 +170,8 @@ void sci_check(char const *fmt, ...);       /* a line between the answers and th
 /* an answer: sf 0: the least significant figures given (2 or more), else that many; -2: 2 decimal places */
 void sci_ans(char const *name, double v, char const *unit, int sf);
 void sci_ans_in(char sym, char const *name, double v);  /* v (in the equations' unit) in the unit picked on sym's row; name NULL: the row's */
+void sci_doubt(char sym, double lo, double hi);     /* "Check the unit ... Is it in km?" above the answers, when the value is outside */
+double sci_z(double v, double of);          /* v, or 0 when it is only the rounding of terms as large as of */
 void sci_conv(char const *syms);            /* the lines that convert these rows' values ("uvs") */
 void sci_ans_text(char const *name, char const *text);
 bool sci_fail(char const *l1, char const *l2);      /* returns false */

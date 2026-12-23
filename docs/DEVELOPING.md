@@ -32,14 +32,20 @@ installed: a rebuild after an edit then takes seconds.
 `./toolchain` (a symlink is fine), `make VARIANT=light core`. Then `tools/build-giac.sh` here gives `cgos/CGOS-giac.g3a`.
 `CG_GIAC` points at another `giaccore`.
 
-**Size.** CGOS.g3a may be up to 3500 KiB, 3,584,000 bytes (`ROM_K` in `cgos/CMakeLists.txt`). The Casio Unlocked loader copies an add-in of
-up to 0x370000 bytes (3.4 MiB) to RAM and runs a larger one from flash, as it does the giac build. Other add-ins get
+**Size.** CGOS.g3a may be up to 3548 KiB, 3,633,152 bytes (`ROM_K` in `cgos/CMakeLists.txt`). That is the most the Casio Unlocked loader
+copies to RAM: 0x370000 bytes (3520 KiB) behind the file's header of 0x7000. It runs a larger one from flash, as it does the giac build,
+or an older loader refuses it. There is no margin left above it: `cgos/tests/loadertest.py` checks the built file. Other add-ins get
 2 MiB unless they say `ROM`.
 Tables and text of the big apps are in the add-in deflated (`LATE` in `cgos/CMakeLists.txt`) and unpacked on first use: a
 function in those files that another file calls says `LATE(name);` first (`cgos/src/coldstr.h`; `tests/latetest.py` finds
 one that forgets). Unpacked they are static RAM, 1019 KiB in all with everything else.
 The packs under `SHARE` (Solve a Question, the science subjects) take turns in one area as large as the largest of them. Nothing
 outside a pack's own files may keep a pointer into it: `coldstr.h` says why, and `tests/latetest.py` looks for such pointers.
+The machine code of the science subjects is in their packs too (`LATE_CODE`). No other file may name a function of such a file (the
+build stops if one does), and none may be given to code that keeps it. `tests/latecodetest.py` runs them in the emulated calculator with
+a strict model of its caches; `tests/latecalltest.py` checks where every call in the built add-in goes: run it after a change to the link.
+The area may have `SHARE_ROOM` bytes. If a pack outgrows it the build stops and names the pack: make it smaller, or raise `SHARE_ROOM`,
+which takes as much from the heap of giac and Python.
 
 ## The simulator's OS image
 

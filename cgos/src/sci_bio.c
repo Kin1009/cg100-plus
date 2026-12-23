@@ -281,7 +281,7 @@ static bool q10(void)
 static sci_field_t const mag_f[] = {
     { 'I', "Size of image", "image size", U_MIC, SF_POS },
     { 'A', "Actual size", "actual size", U_MIC, SF_POS, 1 },
-    { 'M', "Magnification", "magnification", NULL, SF_POS, .lo = 0.01, .hi = 1e7 },
+    { 'M', "Magnification", "magnification", NULL, SF_POS, .lo = 0.2, .hi = 1e7 },
     { 'u', "Uncertainty, ruler " PM, "uncertainty of image", U_MIC, SF_POS | SF_IN, .ph = "(if asked)" },
     { 'U', "Uncertainty, size " PM, "uncertainty of size", U_MIC, SF_POS, 1 },
 };
@@ -290,7 +290,7 @@ static char const *const mag_e[] = { "M=I/A", "U=u/M", 0 };
 static sci_field_t const bar_f[] = {
     { 'b', "Scale bar, measured", "bar measured", U_MIC, SF_POS },
     { 'L', "Scale bar, its label", "bar's label", U_MIC, SF_POS, 1 },
-    { 'M', "Magnification", "magnification", NULL, SF_POS, .lo = 0.01, .hi = 1e7 },
+    { 'M', "Magnification", "magnification", NULL, SF_POS, .lo = 0.2, .hi = 1e7 },
     { 'I', "Size of image", "image size", U_MIC, SF_POS },
     { 'A', "Actual size", "actual size", U_MIC, SF_POS, 1 },
 };
@@ -334,7 +334,7 @@ static char const *const count_e[] = { "N=c*D/v", "T=N*W", 0 };
 
 static sci_field_t const wp_f[] = {
     { 'w', "Water potential " PSI, PSI, U_WP },
-    { 's', "Solute potential " PSI "s", PSI "s", U_WP },
+    { 's', "Solute potential " PSI "s", PSI "s", U_WP, .lo = -1e5, .hi = -5 },
     { 'p', "Pressure potential " PSI "p", PSI "p", U_WP },
     { 'b', PSI " of the other side", NULL, U_WP, SF_IN, .ph = "(which way?)" },
 };
@@ -348,6 +348,7 @@ static bool water(void)
     if(sci_v('w') > 0) return sci_fail("Check the values:", "The water potential would be over 0");
     if(!sci_has('b')) return true;
     double w = sci_v('w'), b = sci_v('b');
+    if(sci_z(w - b, fabs(b)) == 0) w = b;       /* -1.1+0.4 is -0.7 */
     sci_line("Water moves by osmosis from the higher (less negative) water potential to the lower");
     sci_line(w == b ? "%s=%s kPa: no net movement" : w > b ? "%s > %s kPa: out of the first, into the other" : "%s < %s kPa: from the other, into the first", sci_n(w, 0), sci_n(b, 0));
     sci_ans_text("Water moves", w == b ? "no net movement" : w > b ? "to the other side" : "in from the other side");
@@ -622,7 +623,9 @@ static bool overlap(void)
     if(k == 2) sci_line("The bars are " PM "2 SD: twice the SD each way");
     sci_line("A: %s" PM "%s: from %s to %s", sci_n(sci_v('m'), 0), sci_n(k * sci_v('s'), 0), sci_n(a0, 0), sci_n(a1, 0));
     sci_line("B: %s" PM "%s: from %s to %s", sci_n(sci_v('M'), 0), sci_n(k * sci_v('S'), 0), sci_n(b0, 0), sci_n(b1, 0));
-    bool o = a0 <= b1 && b0 <= a1;
+    double gap = fmax(a0 - b1, b0 - a1), z = sci_z(gap, fabs(a1) + fabs(b1));
+    bool o = z <= 0;
+    if(z == 0) sci_check("!They just touch: counted as an overlap");
     sci_line(o ? "The bars overlap: the difference is not likely to be significant, it could be due to chance"
                : "The bars do not overlap: the difference is likely to be significant, not due to chance");
     sci_line("Only a statistical test (a t-test) can show whether it is significant");
@@ -825,8 +828,15 @@ static sci_field_t const hw_f[] = {
     { 'g', "Number with AA", "number of AA", NULL, SF_GE0 | SF_EXACT | SF_CNT },
 };
 static char const *const hw_e[] = { "N=r+d", "Q=100*r/N", "D=100*d/N", "H=100*h/N", "P=100*g/N", "Q=100-D", "Q=100*q^2", "P=100*p^2", "p=1-q", "H=100*2*p*q", 0 };
+static bool alleles(void);
 static bool hardy(void)
 {
+    if(sci_has('g') && sci_has('h') && sci_has('r')) {      /* all three were counted: nothing is taken from Hardy-Weinberg */
+        double n = sci_v('g') + sci_v('h') + sci_v('r');
+        for(char const *s = "QDHPqpd"; *s; s++) if(sci_has(*s)) return sci_fail("All three were counted", "Clear the other rows");
+        if(sci_has('N') && sci_v('N') != n) return sci_fail("The values don't agree", "Check the population");
+        return alleles();
+    }
     double H = sci_has('H') ? sci_v('H') : sci_has('h') && sci_has('N') ? 100 * sci_v('h') / sci_v('N') : NAN;
     bool other = false;
     for(char const *s = "QDPqprdg"; *s; s++) other |= sci_has(*s);
@@ -1232,6 +1242,11 @@ static void kgrow_sync(void)                /* one choice for both, so that they
     UN(1, "%s", p[sci_opt('U')]);
 }
 static char const *const kgrow_e[] = { "k=(ln(N)-ln(A))/t", 0 };
+static bool kgrow(void)                     /* AQA: natural logs (June 2021 paper 3, question 4) */
+{
+    sci_check("!k=(ln N-ln N0)/t. With log\xe5\xd1\xe5\xd0 and 0.301 instead k is 1.44 times this");
+    return sci_solve_eqs();
+}
 
 static sci_field_t const logs_f[] = {
     { 'x', "Number", "N(1)", NULL, SF_POS },
@@ -1859,7 +1874,7 @@ static sci_form_t const gene_l[] = {
         .note = "Each division doubles the number: N=N(start)" S_X "2\xe5\xde.|Standard form: Accuracy has it."),
     SCI_FORM("Generations, x Number", "generation generations each offspring produces female females multiply multiplied factor population flies fifth immigration each generation", gen_f, gen_e, .calc = generations,
         .note = "The first generation is the number at the start.|Half the offspring are female: 1/2 in Fraction that breed."),
-    SCI_FORM("Growth Rate Constant", "exponential growth rate constant k ln log bacteria yeast microorganism day week", kgrow_f, kgrow_e, .sync = kgrow_sync, .note = "The constant and the time count in the same unit: 0.097 per day needs days."),
+    SCI_FORM("Growth Rate Constant", "exponential growth rate constant k ln log bacteria yeast microorganism day week", kgrow_f, kgrow_e, .calc = kgrow, .sync = kgrow_sync, .note = "The constant and the time count in the same unit: 0.097 per day needs days."),
     SCI_FORM("Log Scale", "log scale logarithmic log10 number cells bacteria graph axis tumour percentage maximum antilog 10x logarithmic scale", logs_f, logs_e, .note = "A reading of 9 on a log\xe5\xd1\xe5\xd0 scale is 10\xe5\xc9."),
 };
 static sci_form_t const gtech[] = {
