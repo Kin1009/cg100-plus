@@ -122,6 +122,7 @@ static bool same(char const *path, uint8_t const *b, char const *other, int n)
     return ok;
 }
 
+static bool quiet;                      /* another app is on the screen */
 /* path is not there: the bytes b, or the file from, written to it and read back */
 static int write_new(char const *path, uint8_t const *b, char const *from, int n)
 {
@@ -131,7 +132,7 @@ static int write_new(char const *path, uint8_t const *b, char const *from, int n
     if(!b && n && !t) return -1;
     for(int at = 0; at < n && r >= 0; at += CHUNK) {
         int k = n - at > CHUNK ? CHUNK : n - at;
-        if(n > 2 * CHUNK) {
+        if(n > 2 * CHUNK && !quiet) {
             char s[2 * FILE_NAME_MAX + 2];
             fx_shown(base_of(path), s, sizeof s);
             draw();
@@ -161,6 +162,13 @@ static int put_file(char const *path, uint8_t const *b, char const *from, int n)
     return file_rename(tmp, path) < 0 && !cg_files_sandbox ? -1 : 0;       /* (NAME.cgt is whole: recover) */
 }
 int fx_save(char const *path, void const *b, int n) { return put_file(path, b, NULL, n); }
+int fx_save_quiet(char const *path, void const *b, int n)
+{
+    quiet = true;
+    int r = put_file(path, b, NULL, n);
+    quiet = false;
+    return r;
+}
 
 /* The power went during put_file: NAME there, NAME.cgt may be cut short; NAME gone, NAME.cgt is the new one, whole */
 static bool recover(void)

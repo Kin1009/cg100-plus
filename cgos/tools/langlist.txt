@@ -537,31 +537,31 @@ Working	wraps	126	cudb_parse.c:498	page over 1 MB
 Working	wraps	126	cudb_parse.c:499	page cut short
 Working	wraps	126	explorer.c:104	Protected file
 Working	wraps	154	explorer.c:104	CG100+ needs it.
-Working	wraps	182	explorer.c:378 explorer.c:407 explorer.c:442 +4	The path is too long.
-Working	wraps	214	explorer.c:383	Can't delete this folder:
-Working	wraps	293	explorer.c:383 explorer.c:453	some files in it can't be reached.
-Working	wraps	249	explorer.c:398	Not everything was deleted.
-Working	wraps	184	explorer.c:405 explorer.c:507	The name is too long.
-Working	wraps	189	explorer.c:414 explorer.c:523 explorer.c:635	Folders go three deep
-Working	wraps	76	explorer.c:414 explorer.c:523 explorer.c:635	at most.
-Working	wraps	76	explorer.c:419 explorer.c:432	Not made
-Working	wraps	114	explorer.c:419 explorer.c:432 explorer.c:536	Storage full?
-Working	wraps	218	explorer.c:453	Can't rename this folder:
-Working	wraps	105	explorer.c:466	Not renamed
-Working	wraps	143	explorer.c:522	A folder can't go
-Working	wraps	106	explorer.c:522	into itself.
-Working	wraps	292	explorer.c:526	Can't paste this folder: too deep,
-Working	wraps	273	explorer.c:526	or some files can't be reached.
-Working	wraps	165	explorer.c:528	Not enough storage
-Working	wraps	94	explorer.c:536	Not pasted
-Working	wraps	209	explorer.c:537	Copied, but the original
-Working	wraps	182	explorer.c:537	couldn't be deleted.
-Working	wraps	160	explorer.c:645	An eActivity page:
-Working	wraps	184	explorer.c:645	open it in eActivity.
-Working	wraps	179	explorer.c:650	Too long to edit here
-Working	wraps	144	explorer.c:650 textedit.c:222	(64 KB at most).
-Working	wraps	130	explorer.c:653 textedit.c:606	Not a text file:
-Working	wraps	166	explorer.c:653 textedit.c:606	it can't be edited.
+Working	wraps	182	explorer.c:386 explorer.c:415 explorer.c:450 +4	The path is too long.
+Working	wraps	214	explorer.c:391	Can't delete this folder:
+Working	wraps	293	explorer.c:391 explorer.c:461	some files in it can't be reached.
+Working	wraps	249	explorer.c:406	Not everything was deleted.
+Working	wraps	184	explorer.c:413 explorer.c:515	The name is too long.
+Working	wraps	189	explorer.c:422 explorer.c:531 explorer.c:643	Folders go three deep
+Working	wraps	76	explorer.c:422 explorer.c:531 explorer.c:643	at most.
+Working	wraps	76	explorer.c:427 explorer.c:440	Not made
+Working	wraps	114	explorer.c:427 explorer.c:440 explorer.c:544	Storage full?
+Working	wraps	218	explorer.c:461	Can't rename this folder:
+Working	wraps	105	explorer.c:474	Not renamed
+Working	wraps	143	explorer.c:530	A folder can't go
+Working	wraps	106	explorer.c:530	into itself.
+Working	wraps	292	explorer.c:534	Can't paste this folder: too deep,
+Working	wraps	273	explorer.c:534	or some files can't be reached.
+Working	wraps	165	explorer.c:536	Not enough storage
+Working	wraps	94	explorer.c:544	Not pasted
+Working	wraps	209	explorer.c:545	Copied, but the original
+Working	wraps	182	explorer.c:545	couldn't be deleted.
+Working	wraps	160	explorer.c:653	An eActivity page:
+Working	wraps	184	explorer.c:653	open it in eActivity.
+Working	wraps	179	explorer.c:658	Too long to edit here
+Working	wraps	144	explorer.c:658 textedit.c:222	(64 KB at most).
+Working	wraps	130	explorer.c:661 textedit.c:606	Not a text file:
+Working	wraps	166	explorer.c:661 textedit.c:606	it can't be edited.
 Working	wraps	69	gt_exact.c:210	Equal y:
 Working	wraps	197	gt_exact.c:245	d\xe5\xc2y/dx\xe5\xc2<0: maximum
 Working	wraps	195	gt_exact.c:245	d\xe5\xc2y/dx\xe5\xc2>0: minimum
@@ -1607,7 +1607,7 @@ line, maths font	19 characters	123	dyna.c:125	Variable    :%s
 line, maths font	19 characters	84	eact.c:1414 home.c:306 homesearch.c:59	eActivity
 line, maths font	19 characters	157	equation.c:366 x_eqx.c:152	Simultaneous: Any
 line, maths font	19 characters	30	equation.c:381 x_eqx.c:152	Any
-line, maths font	19 characters	88	explorer.c:555	Other File
+line, maths font	19 characters	88	explorer.c:563	Other File
 line, maths font	19 characters	71	gt_func.c:988	%d:Line
 line, maths font	19 characters	102	lockui.c:155	Wait %d:%d
 line, maths font	19 characters	61	lockui.c:172	Locked
@@ -1644,9 +1644,9 @@ message	wraps	105	eact.c:966	any screen.
 message	wraps	191	eact.c:974	Can't use this picture
 message	wraps	170	eact.c:1466	nothing can be read
 message	wraps	117	eact.c:1498 eact.c:1531	Storage full.
-message	wraps	270	explorer.c:369	Can't open: its name is too long
-message	wraps	250	explorer.c:369	or has letters the calculator
-message	wraps	281	explorer.c:369	lacks. Rename it on a computer.
+message	wraps	270	explorer.c:377	Can't open: its name is too long
+message	wraps	250	explorer.c:377	or has letters the calculator
+message	wraps	281	explorer.c:377	lacks. Rename it on a computer.
 message	wraps	74	gt_func.c:799 x_eqx.c:4712	No Graph
 message	wraps	208	gt_func.c:799 x_eqx.c:4712	Type a y= function first
 message	wraps	151	gt_func.c:1526	Cannot solve this
@@ -1679,7 +1679,7 @@ message	wraps	140	mytheme.c:546	delete one first
 message	wraps	184	mytheme.c:600	Can't save the theme:
 message	wraps	225	onboard.c:312 sysapp.c:1290	The password needs this.
 message	wraps	138	onboard.c:312 sysapp.c:1290	Delete it first.
-message	wraps	140	python.c:906	Needs OS 02.20
+message	wraps	140	python.c:929	Needs OS 02.20
 message	wraps	164	sci.c:1534	The power is empty
 message	wraps	251	sci.c:1534	Type it first: a whole number
 message	wraps	241	sci.c:1535	The power is a whole number
@@ -1748,7 +1748,7 @@ popup title	300	105	cudb.c:735 cudb.c:846	Send to List
 popup title	300	66	eact.c:968 eact.c:1054	Picture
 popup title	300	47	eact.c:1045 eact.c:1054	Strip
 popup title	300	89	eact.c:1094 eact.c:1113	Text Style
-popup title	300	71	explorer.c:427 explorer.c:660	New File
+popup title	300	71	explorer.c:435 explorer.c:668	New File
 popup title	300	202	g3d_graph.c:744	\xe6\x9e > Draw Cross Section
 popup title	300	259	gt_graph.c:2252	\xe6\x9e > Pre-set Windows > Square
 popup title	300	186	lockui.c:443	Forgot the Password?
@@ -2984,22 +2984,22 @@ row	250	432	eval.c:1063	A number can't follow a value:\nput \xa9 between them
 row	250	337	eval.c:1289	Input value must be a matrix\nor vector
 row	250	273	eval.c:1325 eval.c:1959	Something is in the wrong place
 row	250	124	eval.c:1480	%sd\x9c%sd'%sd
-row	250	42	explorer.c:261 explorer.c:660	Move
-row	250	86	explorer.c:272 explorer.c:272	First 400
-row	250	128	explorer.c:386	Delete all of it
-row	250	194	explorer.c:389	Files: %d  Folders: %d
-row	250	170	explorer.c:394	Delete this add-in?
-row	250	99	explorer.c:424	Text (.txt)
-row	250	94	explorer.c:424	Note (.md)
-row	250	99	explorer.c:554	Add-In File
-row	250	123	explorer.c:554	eActivity File
-row	250	186	explorer.c:557	Files:%d  Folders:%d
-row	250	311	explorer.c:560	Protected: CG100+ needs this file.
-row	250	92	explorer.c:660	Paste Here
-row	250	93	explorer.c:660	New Folder
-row	250	38	explorer.c:661 explorer.c:694	Sort
-row	250	37	explorer.c:691 x_freebody.c:1928 x_freebody.c:1972 +1	Size
-row	250	39	explorer.c:691	Kind
+row	250	42	explorer.c:269 explorer.c:668	Move
+row	250	86	explorer.c:280 explorer.c:280	First 400
+row	250	128	explorer.c:394	Delete all of it
+row	250	194	explorer.c:397	Files: %d  Folders: %d
+row	250	170	explorer.c:402	Delete this add-in?
+row	250	99	explorer.c:432	Text (.txt)
+row	250	94	explorer.c:432	Note (.md)
+row	250	99	explorer.c:562	Add-In File
+row	250	123	explorer.c:562	eActivity File
+row	250	186	explorer.c:565	Files:%d  Folders:%d
+row	250	311	explorer.c:568	Protected: CG100+ needs this file.
+row	250	92	explorer.c:668	Paste Here
+row	250	93	explorer.c:668	New Folder
+row	250	38	explorer.c:669 explorer.c:702	Sort
+row	250	37	explorer.c:699 x_freebody.c:1928 x_freebody.c:1972 +1	Size
+row	250	39	explorer.c:699	Kind
 row	250	97	fin.c:77	Dirty Price
 row	250	134	fin.c:405	Iteration Limit
 row	250	75	fin_work.c:153	Interest
@@ -3265,13 +3265,14 @@ row	250	88	probsim.c:1800	Sector %d
 row	250	70	probsim.c:1801	Type %s
 row	250	272	python.c:51	abcdefghijklmnopqrstuvwxyz "
 row	250	271	python.c:141	LMNOPQRSTUVWXYZabcdefghijkl
-row	250	149	python.c:942	Catalog > All > %s
-row	250	108	python.c:944	Catalog > %s
-row	250	182	python.c:1311	MicroPython v1.9.4
-row	250	180	python.c:1314	* SHELL Initialized *
-row	250	69	python.c:1324	from %s
-row	250	77	python.c:1327	 import *
-row	250	133	python.c:1337	File "%s", line 
+row	250	149	python.c:965	Catalog > All > %s
+row	250	108	python.c:967	Catalog > %s
+row	250	194	python.c:1335	MicroPython v1.29.0
+row	250	182	python.c:1335	MicroPython v1.9.4
+row	250	180	python.c:1338	* SHELL Initialized *
+row	250	69	python.c:1348	from %s
+row	250	77	python.c:1351	 import *
+row	250	133	python.c:1361	File "%s", line 
 row	250	221	question.c:17	one picture for each type
 row	250	243	recur.c:179	Table Start %d is before %s
 row	250	217	recur.c:183	Table End must be > Start
