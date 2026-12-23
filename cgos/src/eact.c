@@ -85,13 +85,18 @@ static int code_text(int code, char *s)
     return n;
 }
 static expr_t one_item(expr_t const *e, int i) { expr_t p = *e; p.it += i; p.n = 1; return p; }
+/* what is typed on the typing sheet: its words are drawn large (the maths font's letters) */
+#define STYLE_LARGE 100
+static osfont_t style_font(int style) { return style == STYLE_LARGE ? OSF_LARGE : OSF_MENU; }
+static int style_row(int style) { return style == STYLE_LARGE ? 27 : style == G4S_HEADING ? 24 : 20; }
+
 static int item_w(expr_t const *e, int i, int style, int *up, int *down)
 {
     if(e->it[i].kind == IT_CHAR) {
         char s[3];
         code_text(e->it[i].code, s);
         *up = *down = 0;
-        return os_text_raw_width(OSF_MENU, s) + (style == G4S_HEADING && s[0] != ' ');
+        return os_text_raw_width(style_font(style), s) + ((style == G4S_HEADING && s[0] != ' ') || style == STYLE_LARGE);
     }
     expr_t p = one_item(e, i);
     int w;
@@ -126,7 +131,7 @@ static int text_rows(expr_t const *e, int style, int width)
         r->up = (int16_t)up;
         r->y = (int16_t)y;
         /* (text: 18 rows, 3 below the maths line's top) */
-        r->h = (int16_t)(down ? up + (down > 21 ? down : 21) + 3 : style == G4S_HEADING ? 24 : 20);
+        r->h = (int16_t)(down ? up + (down > 21 ? down : 21) + 3 : style_row(style));
         y += r->h;
         ntr++;
     } while(i < e->n && ntr < TROWS);
@@ -170,11 +175,12 @@ static void text_draw(expr_t const *e, int style, uint16_t col, int x0, int y, i
     int sa = 0, sb = 0;
     if(m2_sel_e == e) { sa = m2_sel_a < m2_sel_b ? m2_sel_a : m2_sel_b; sb = m2_sel_a + m2_sel_b - sa; }
     m2_clip(y0, y1);
+    int const rows = style == STYLE_LARGE ? 24 : 18;
     if(style == G4S_BULLET && y + 7 >= y0 && y + 12 <= y1) fill(x0 + 7, y + 8, x0 + 11, y + 12, col);
     for(int k = 0; k < ntr; k++) {
         trow_t const *r = &tr[k];
         int ry = y + r->y, x = x0 + r->x, u, d;
-        bool maths = r->h != (style == G4S_HEADING ? 24 : 20);
+        bool maths = r->h != style_row(style);
         if(ry > y1 || ry + r->h <= y0) continue;
         int L = ry + r->up + 1, ty = maths ? L + 3 : ry + (style == G4S_HEADING ? 3 : 1);
         for(int i = r->a; i < r->b; i++) {
@@ -183,10 +189,10 @@ static void text_draw(expr_t const *e, int style, uint16_t col, int x0, int y, i
                 char s[3];
                 uint16_t fg = col;
                 code_text(e->it[i].code, s);
-                if(i >= sa && i < sb && ty >= y0) { drect(pxx(x), pxy(ty - 1), pxx(x + w - 1), pxy(ty + 17), OS_BLACK); fg = OS_WHITE; }
+                if(i >= sa && i < sb && ty >= y0) { drect(pxx(x), pxy(ty - 1), pxx(x + w - 1), pxy(ty + rows - 1), OS_BLACK); fg = OS_WHITE; }
                 /* (a row cut by the status bar is drawn whole: the bar goes over it) */
                 if(ty > 0 && ty <= y1) {
-                    os_text_raw(pxx(x), pxy(ty), OSF_MENU, fg, s);
+                    os_text_raw(pxx(x), pxy(ty), style_font(style), fg, s);
                     if(style == G4S_HEADING) os_text_raw(pxx(x + 1), pxy(ty), OSF_MENU, fg, s);
                 }
             }
@@ -195,10 +201,10 @@ static void text_draw(expr_t const *e, int style, uint16_t col, int x0, int y, i
                 if(c || col == OS_BLACK) m2_draw(&p, x + 1, L, c);
                 else m2_draw_color(&p, x + 1, L, col);
             }
-            if(c && c->e == e && c->pos == i && !m2_sel_e) bar_cursor(x - 2, ty, 18);
+            if(c && c->e == e && c->pos == i && !m2_sel_e) bar_cursor(x - 2, ty, rows);
             x += w;
         }
-        if(c && c->e == e && c->pos == r->b && row_of(c->pos) == k && !m2_sel_e) bar_cursor(x - 2 > FR_W - 6 ? FR_W - 6 : x - 2, ty, 18);
+        if(c && c->e == e && c->pos == r->b && row_of(c->pos) == k && !m2_sel_e) bar_cursor(x - 2 > FR_W - 6 ? FR_W - 6 : x - 2, ty, rows);
     }
     m2_clip(0, DHEIGHT - 1);
 }
@@ -369,6 +375,27 @@ static void to_text(expr_t const *e, char *out)
     out[n] = 0;
 }
 
+/* The typing sheet: one thing to type, on nearly the whole screen: what it is in a bar at the top, the typing large
+   under it, the keys at the bottom. The page behind stays in sight at the edges only */
+#define SHEET_Y  27
+#define SHEET_X  ((FR_W - 372) / 2)
+#define SHEET_IN (SHEET_X + 12)             /* what is typed: from here, */
+#define SHEET_W  348                        /* this wide, */
+#define SHEET_T  (SHEET_Y + 32)             /* from this row, */
+#define SHEET_B  (SHEET_Y + 156)            /* to this one */
+static void typing_sheet(char const *label, char const *right, void (*behind)(void), char const *const *keys, bool *first)
+{
+    int const x0 = SHEET_X, last = FR_H - 1;
+    popup_under(behind, first);
+    popup_surface(pxx(x0) - OS_X, pxy(SHEET_Y) - OS_Y, 372, 164);
+    card_fill(x0, SHEET_Y, x0 + 371, SHEET_Y + 163, OS_BLACK, 0, last);
+    card_fill(x0 + 2, SHEET_Y + 2, x0 + 369, SHEET_Y + 161, OS_WHITE, 0, last);
+    card_frame(x0 + 6, SHEET_Y + 4, x0 + 365, SHEET_Y + 26, true, 0, last);
+    os_text(pxx(x0 + 14), pxy(SHEET_Y + 7), OSF_MENU, OS_BLACK, label);
+    if(right) os_text(pxx(x0 + 357 - os_text_width(OSF_MENU, right)), pxy(SHEET_Y + 7), OSF_MENU, OS_BLACK, right);
+    card_hints(keys);
+}
+
 /* "Title:" and a text of up to max characters over what behind draws; false: BACK, or nothing typed (unless none) */
 static bool ask_text(char const *label, char *s, int max, bool none, void (*behind)(void))
 {
@@ -377,24 +404,22 @@ static bool ask_text(char const *label, char *s, int max, bool none, void (*behi
     m2_insert_string(&(cursor_t){ e, 0 }, s);
     cursor_t c = { e, e->n };
     bool ok = false, first = true;
-    int const tall = max > 40 ? 96 : 34;
+    int style = STYLE_LARGE;
+    static char const *const keys[] = { "EXE", "OK", "AC", "Clear", "BACK", "Cancel", NULL };
     int const mod = keypad_mod();
     key_wait_release();
     keypad_mod_lock(true);
     os_mod_own = true;
     while(1) {
-        popup_under(behind, &first);
-        letters_icon();
-        popup_frame(50, tall + 56);
-        os_text(OS_X + 44, OS_Y + 62, OSF_MENU, BLUE, label);
-        char t[16];
+        char s1[24];
         int m = keypad_mod();
-        snprintf(t, sizeof t, "%s %d/%d", m == MOD_NONE ? "123" : case_text[letter_case], e->n, max);
-        os_text(OS_X + 340 - os_text_width(OSF_MENU, t), OS_Y + 62, OSF_MENU, GREY, t);
-        text_rows(e, G4S_NORMAL, 300);
-        text_draw(e, G4S_NORMAL, OS_BLACK, OS_X - FR_X + 40, OS_Y - FR_Y + 84, 0, FR_H - 1, &c);
-        int uy = OS_Y + 84 + (max > 40 ? tall - 4 : 22);
-        drect(OS_X + 44, uy, OS_X + 340, uy, OS_BLACK);
+        snprintf(s1, sizeof s1, "%s   %d/%d", m == MOD_NONE ? "123" : case_text[letter_case], e->n, max);
+        typing_sheet(label, s1, behind, keys, &first);
+        letters_icon();
+        /* (large while it fits; a long memo goes on in the menus' letters) */
+        style = STYLE_LARGE;
+        if(text_rows(e, style, SHEET_W) > SHEET_B - SHEET_T) text_rows(e, style = G4S_NORMAL, SHEET_W);
+        text_draw(e, style, OS_BLACK, SHEET_IN - 4, SHEET_T, 0, FR_H - 1, &c);
         dupdate();
         int k = key_wait();
         if(k == K_BACK || k == K_HOME) break;
@@ -403,7 +428,7 @@ static bool ask_text(char const *label, char *s, int max, bool none, void (*behi
         if(k == K_TOOLS || k == K_SETTINGS) continue;
         if(k == K_UP || k == K_DOWN) {
             int r = row_of(c.pos), q = r + (k == K_UP ? -1 : 1);
-            if(q >= 0 && q < ntr) c.pos = pos_at(e, 0, &tr[q], x_in(e, 0, &tr[r], c.pos));
+            if(q >= 0 && q < ntr) c.pos = pos_at(e, style, &tr[q], x_in(e, style, &tr[r], c.pos));
             continue;
         }
         text_key(&c, k, true, behind);
@@ -1290,6 +1315,50 @@ static void zoom_by(int in)
     nice_ticks();
 }
 static void fit_window(int a) { (void)a; gt_live_fit(); nice_ticks(); }
+/* a formula typed on the typing sheet, all the keys of Calculate's line with it (CATALOG too) */
+static bool ask_formula(char const *label, expr_t *e, void (*behind)(void))
+{
+    static char const *const keys[] = { "EXE", "OK", "AC", "Clear", "BACK", "Cancel", NULL };
+    cursor_t c = { e, e->n };
+    bool first = true, ok = false;
+    int left = 0, down = 0;
+    key_wait_release();
+    keypad_mod_lock(false);
+    while(1) {
+        int w, u, d;
+        typing_sheet(label, NULL, behind, keys, &first);
+        m2_measure(e, &w, &u, &d);
+        /* in the middle of the sheet; a wide one follows the cursor */
+        int const room = SHEET_B - SHEET_T, h = u + d;
+        int y = SHEET_T + u + (h < room ? (room - h) / 2 : 0);
+        m2_clip(0, -1);
+        m2_cursor_off = true;
+        m2_draw(e, 0, 0, &c);
+        m2_cursor_off = false;
+        int const cx = m2_cursor_x;
+        if(cx - left > SHEET_W - 12) left = cx - SHEET_W + 12;
+        if(cx - left < 20) left = cx > 20 ? cx - 20 : 0;
+        if(w <= SHEET_W - 4) left = 0;
+        /* (taller than the sheet: its end shows, or its top with the cursor at the start) */
+        down = h <= room || c.pos == 0 ? 0 : h - room;
+        m2_clip(SHEET_T, SHEET_B);
+        m2_clip_x(SHEET_IN, SHEET_IN + SHEET_W - 1);
+        m2_draw(e, SHEET_IN - left, y - down, &c);
+        m2_clip_x(0, FR_W - 1);
+        m2_clip(0, DHEIGHT - 1);
+        dupdate();
+        int const k = key_wait();
+        if(k == K_EXE || k == K_OK) { ok = true; break; }
+        if(k == K_BACK || k == K_HOME) break;
+        if(k == K_AC) { m2_clear(e); c = (cursor_t){ e, 0 }; continue; }
+        if(k == K_TOOLS || k == K_SETTINGS) continue;
+        field_type(&c, k, behind);
+        first = true;               /* (its menus were over the page) */
+    }
+    key_wait_release();
+    return ok;
+}
+
 static expr_t *new_formula;
 static void put_formula(int a) { (void)a; gt_live_put(new_formula); }
 static void edit_formula(g4line_t *l)
@@ -1301,7 +1370,7 @@ static void edit_formula(g4line_t *l)
     bool const first = !l->len;
     if(!e) return;
     os_mod_own = false;
-    if(popup_input(name, e, draw_page, -1) && !m2_empty(e)) {
+    if(ask_formula(name, e, draw_page) && !m2_empty(e)) {
         new_formula = e;
         strip_edit(l, put_formula, 0);
         if(first) strip_edit(l, fit_window, 0);
