@@ -650,6 +650,7 @@ static void mod_patch(uint16_t *buf, bool get)
         }
 }
 
+bool os_shift_arrows;           /* EACT3: the screen has a use for SHIFT and an arrow key (eActivity's page) */
 bool os_mod_own;                /* V1APPS: the screen draws its own (File Name) */
 /* V110GEOM: ALPHA is a command there (Geometry's Select Figure): no ALPHA indicator after it */
 void os_alpha_off(void) { alpha_on = alpha_lock_key = false; }
@@ -818,7 +819,7 @@ int os_key_filter(int k)
         return k;
     }
     if(alpha_on && plain_key(k)) keypad_mod_clear();
-    if(shift_on && (k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT)) keypad_mod_clear();
+    if(shift_on && !os_shift_arrows && (k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT)) keypad_mod_clear();     /* (EACT3: eActivity's page has a use for them) */
     if(k == K_EXP10 && shift_on) {
         /* KEYS1: SHIFT x10 (the camera printed over the key): the screen capture, from
            any screen, as on the OS (capture.c). The app gets a second SHIFT, as after OFF,

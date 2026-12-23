@@ -116,8 +116,10 @@ static void draw_one(sketch_t const *s)
     }
 }
 
+bool gt_sketch_off;             /* EACT3: a card of eActivity: not what is sketched in the app */
 void gt_sketch_draw(void)
 {
+    if(gt_sketch_off) return;
     for(int i = 0; i < nsk; i++) draw_one(&sk[i]);
 }
 

@@ -727,3 +727,42 @@ bool gt_table_invalid(void)
     }
     return false;
 }
+
+//--- EACT3: an eActivity card's table (gt_func.c gt_live) ---------------------------------
+#include "eact_live.h"
+int gt_live_cols(int *out, int max)
+{
+    int f[NCOLS], n = table_funcs(f);
+    if(n > max) n = max;
+    memcpy(out, f, n * sizeof *f);
+    return n;
+}
+/* column c of the card's: col, or x (-1) */
+void gt_live_col(live_t *l, int c, int col)
+{
+    if(col < 0) {
+        int const t = tlist;
+        tlist = -1;                 /* (Table Setting's List is the app's, not the strip's) */
+        gt_tdirty = true;
+        table_fill();
+        tlist = t;
+        l->n = (int16_t)(gt_ntx < LIVE_ROWS ? gt_ntx : LIVE_ROWS);
+        l->more = (int16_t)(gt_ntx - l->n);
+    }
+    int const row = col < 0 ? 0 : COLROW(col), ty = gt_fn[row].type;
+    if(col < 0) {
+        int f[NCOLS], n = table_funcs(f), t0 = n ? gt_fn[COLROW(f[0])].type : GT_Y;
+        snprintf(l->head[c], sizeof l->head[c], "%s", t0 == GT_R ? "\xE6\x47" : t0 == GT_PARAM ? "T" : "\x90");
+    }
+    else if(ty == GT_R) snprintf(l->head[c], sizeof l->head[c], "r%d", row + 1);
+    else if(ty == GT_PARAM) snprintf(l->head[c], sizeof l->head[c], "%ct%d", col & YT ? 'Y' : 'X', row + 1);
+    else snprintf(l->head[c], sizeof l->head[c], "y%s%d", col & DERIV ? "'" : "", row + 1);
+    l->ccol[c] = col < 0 ? OS_BLACK : gt_fcol(row);
+    for(int r = 0; r < l->n; r++) {
+        bool ok = true;
+        double v = col < 0 ? gt_tx[r] : col_value(col, gt_tx[r], &ok);
+        if(ok) gt_cell_text(v, l->cell[r][c], sizeof l->cell[r][c]);
+        else snprintf(l->cell[r][c], sizeof l->cell[r][c], "ERROR");
+    }
+    gt_tdirty = true;               /* (the app's own table is filled again) */
+}

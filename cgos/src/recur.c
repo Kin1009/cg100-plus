@@ -1589,3 +1589,55 @@ static void recur_unpack(void)
         }
     }
 }
+
+//--- EACT3: the table of terms on an eActivity card ---------------------------------------
+#include "eact_live.h"
+bool recur_live(live_t *l, int view)
+{
+    (void)view;
+    if(!rc_seq[0].f) for(int i = 0; i < RC_NSEQ; i++) {
+        rc_seq[i].f = m2_new(NULL, 0, false);
+        rc_seq[i].init[0] = m2_new(NULL, 0, false);
+        rc_seq[i].init[1] = m2_new(NULL, 0, false);
+    }
+    clear_all();
+    recur_unpack();
+    tab = 0;
+    int f = -1;
+    for(int i = RC_NSEQ - 1; i >= 0; i--) if(rc_kind(i) >= 0 && rc_seq[i].on && !m2_empty(rc_seq[i].f)) f = i;
+    char const *err = f < 0 ? "No sequence yet" : build_with_period();
+    if(f >= 0) {
+        l->colour = popup_colours[rc_seq[f].colour];
+        seq_name(l->name, f, rc_kind(f));
+        strcat(l->name, "=");
+        l->e = m2_copy(rc_seq[f].f, NULL, 0);
+    }
+    if(err) snprintf(l->why, sizeof l->why, "%s", err);
+    else {
+        uint8_t seq[6];
+        bool sum[6];
+        int nv = value_cols(seq, sum);
+        l->kind = LIVE_TABLE;
+        l->ncol = (uint8_t)(1 + (nv < LIVE_COLS - 1 ? nv : LIVE_COLS - 1));
+        l->n = (int16_t)(rc_rows < LIVE_ROWS ? rc_rows : LIVE_ROWS);
+        l->more = (int16_t)(rc_rows - l->n);
+        for(int c = 0; c < l->ncol; c++) {
+            if(!c) snprintf(l->head[c], sizeof l->head[c], "n");
+            else seq_name(l->head[c] + (sum[c - 1] ? sprintf(l->head[c], "\xE5\x51") : 0), seq[c - 1], 0);
+            l->ccol[c] = c ? popup_colours[rc_seq[seq[c - 1]].colour] : OS_BLACK;
+            for(int r = 0; r < l->n; r++) {
+                char t[32];
+                rc_cell_t v = { 0, 0, 0, false };
+                if(c) v = rc_term(r, seq[c - 1], sum[c - 1]);
+                if(v.err) snprintf(t, sizeof t, "ERROR");
+                else if(c) vars_element_text(v.v, t, sizeof t);
+                else snprintf(t, sizeof t, "%d", rc_n0 + r);
+                snprintf(l->cell[r][c], sizeof l->cell[r][c], "%s", t);
+            }
+        }
+    }
+    /* the app's own again */
+    clear_all();
+    vars_app_restale(VA_APP_RECUR);
+    return l->kind != LIVE_NONE;
+}

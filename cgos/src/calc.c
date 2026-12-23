@@ -3737,3 +3737,35 @@ void calc_mem_delete(void)
     clear_history();
     hist_save();
 }
+
+//--- EACT3: the last line of a Calculate strip on its eActivity card ----------------------
+#include "eact_live.h"
+/* (a line kept without its answer is not worked out here: it may store in a variable) */
+bool calc_live(live_t *l, int view)
+{
+    uint32_t len, at = 4;
+    uint8_t const *d = vars_hist(&len);
+    (void)view;
+    l->colour = OS_BLACK;
+    if(!d || len < 4 || d[0] != HIST_VER || (d[2] | d[3] << 8) != (int)sizeof(value_t) || !d[1]) {
+        snprintf(l->why, sizeof l->why, "No calculation yet");
+        return false;
+    }
+    for(int k = 0; k < d[1] && at + 6 <= len; k++) {
+        uint32_t el = d[at + 2] | d[at + 3] << 8, rl = d[at + 4] | d[at + 5] << 8;
+        bool stored = d[at] & 4;
+        uint32_t need = el + (stored ? rl + sizeof(value_t) : 0);
+        at += 6;
+        if(!el || need > len - at) break;
+        if(k == d[1] - 1) {
+            l->e = vars_unpack_expr(d + at, el);
+            if(l->e && !hist_expr_ok(l->e, false)) { m2_free(l->e); l->e = NULL; }
+            if(l->e && stored) {
+                l->res = vars_unpack_expr(d + at + el, rl);
+                if(l->res && !hist_expr_ok(l->res, false)) { m2_free(l->res); l->res = NULL; }
+            }
+        }
+        at += need;
+    }
+    return false;
+}

@@ -1552,3 +1552,170 @@ void gt_eq_solve(int f, void (*under)(void))
     cas_work_nrows = 0;
     m2_free(res);
 }
+
+//--- EACT3: the graph or the table on an eActivity card ---------------------------------
+#include "eact_live.h"
+double gt_nice_scale(double v);
+extern bool gt_sketch_off;
+int gt_live_cols(int *out, int max);
+void gt_live_col(live_t *l, int c, int col);
+
+static int by_value(void const *a, void const *b)
+{
+    double x = *(double const *)a, y = *(double const *)b;
+    return (x > y) - (x < y);
+}
+/* the x range stays; y from the values without their far ends (a pole, a steep power), the x axis in it */
+void gt_live_fit(void)
+{
+    enum { STEP = 6, MAX = 4 * (GW / STEP + 1) };
+    double *v = malloc(MAX * sizeof *v);
+    int n = 0;
+    if(!v) return;
+    fn_load();
+    fnmem_rows = gt_rows;
+    fnmem_forget();
+    for(int i = 0; i < gt_nfn; i++) {
+        if(!gt_yfn(i)) continue;
+        for(int c = GX0; c <= GX1 && n < MAX; c += STEP) {
+            bool ok;
+            double y = gt_fval(i, gt_col_x(c), &ok);
+            if(ok && isfinite(y)) v[n++] = y;
+        }
+    }
+    fnmem_rows = NULL;
+    if(n > 4) {
+        qsort(v, n, sizeof *v, by_value);
+        double lo = v[n / 12], hi = v[n - 1 - n / 6];
+        if(hi - lo > 4 * (v[n / 2] - lo) + 8 && v[n / 2] > lo) hi = lo + 4 * (v[n / 2] - lo) + 8;
+        if(lo > 0) lo = 0;
+        if(hi < 0) hi = 0;
+        if(hi - lo < 1e-9) { lo -= 3.1; hi += 3.1; }
+        double pad = (hi - lo) / 6;
+        gt_ymin = lo - pad;
+        gt_ymax = hi + pad;
+        /* to two digits: the window's own form shows these */
+        double u = pow(10, floor(log10(gt_ymax - gt_ymin)) - 1);
+        gt_ymin = floor(gt_ymin / u) * u;
+        gt_ymax = ceil(gt_ymax / u) * u;
+        gt_yscl = 1;
+        double const px = GH / (gt_ymax - gt_ymin);
+        for(int i = 0; i < 40 && gt_yscl * px < 18; i++) gt_yscl = gt_nice_scale(gt_yscl * 2.5);
+        for(int i = 0; i < 40 && gt_yscl * px > 60; i++) gt_yscl = gt_nice_scale(gt_yscl / 2.2);
+    }
+    free(v);
+}
+
+bool gt_live(live_t *l, int view)
+{
+    value_t *keep = malloc(sizeof(value_t) * 26);      /* (drawing leaves X, R, T and theta changed) */
+    if(!keep) { snprintf(l->why, sizeof l->why, "Memory ERROR"); return false; }
+    memcpy(keep, ev_vars, sizeof(value_t) * 26);
+    fn_load();
+    fnmem_rows = gt_rows;
+    fnmem_forget();
+    fnmem_stack_hit = gt_dim_hit = gt_syntax_hit = false;
+    gt_setup_t const set = gt_set;
+    int const marks = gt_nmark, s1 = gt_shade_fn, s2 = gt_shade_fn2, points = gt_points_mode, member = gt_member;
+    bool const guide = gt_guide_on, full = os_full_screen, dyna = gt_dyna, split = gt_split_live;
+    gt_dyna = false;
+    gt_setup_load();
+    int f = -1;
+    for(int i = gt_nfn - 1; i >= 0; i--) if(gt_fn[i].on && !m2_empty(gt_fn[i].e)) f = i;
+    if(f < 0) {
+        snprintf(l->why, sizeof l->why, gt_nfn ? "No graph is switched on" : "No graph yet");
+        goto done;
+    }
+    static char const *const side[] = { "y", "r", "Xt", "X", "" };
+    int const ty = gt_fn[f].type;
+    l->colour = gt_fcol(f);
+    if(ty < GT_EQ) {
+        char const *rel = gt_fn[f].rel && gt_fn[f].rel < 5 ? gt_rel_text[gt_fn[f].rel] : "=";
+        snprintf(l->name, sizeof l->name, "%s%d%s", side[ty], f + 1, rel);
+    }
+    l->e = m2_copy(gt_fn[f].e, NULL, 0);
+    if(view != LV_TABLE) {
+        /* the same window on the card's fewer rows: more of y drawn, and only the middle rows shown */
+        double const w[6] = { gt_xmin, gt_xmax, gt_xscl, gt_ymin, gt_ymax, gt_yscl };
+        double mid = (gt_ymin + gt_ymax) / 2, half = (gt_ymax - gt_ymin) / 2 * GH / (LIVE_H - 4);
+        gt_ymin = mid - half;
+        gt_ymax = mid + half;
+        for(int i = 0; i < 20 && gt_yscl > 0 && gt_yscl * GH / (2 * half) < 15; i++) gt_yscl = gt_nice_scale(gt_yscl * 2.5);
+        gt_set.axes = GT_AXES_SCALE;
+        gt_set.label = false;           /* (the axes' letters would be cut) */
+        gt_set.with_table = false;
+        gt_nmark = gt_points_mode = gt_member = 0;
+        gt_shade_fn = gt_shade_fn2 = -1;
+        gt_guide_on = gt_split_live = os_full_screen = false;
+        gt_sketch_off = true;
+        gt_graph_keep(false);
+        gt_draw_bare();
+        gt_sketch_off = false;
+        l->kind = LIVE_PICTURE;
+        l->h = LIVE_H;
+        l->y0 = (int16_t)((GY0 + GY1 - LIVE_H) / 2);
+        snprintf(l->xn, sizeof l->xn, "\x90=");
+        snprintf(l->yn, sizeof l->yn, "y=");
+        if(gt_yfn(f)) {
+            int best = 0;
+            double near = 1e300;
+            for(int c = GX0 + 3; c < GX1 - 3 && l->n < LIVE_PTS; c += 3) {
+                bool ok;
+                double x = gt_clean(gt_col_x(c), gt_xmax - gt_xmin), y = gt_fval(f, x, &ok);
+                if(!ok || !isfinite(y)) continue;
+                int r = gt_sy(y);
+                if(r < l->y0 || r >= l->y0 + LIVE_H) continue;
+                l->px[l->n] = (int16_t)c;
+                l->py[l->n] = (int16_t)r;
+                l->x[l->n] = x;
+                l->y[l->n] = y;
+                if(fabs(c - (GX0 + GX1) / 2.0) < near) { near = fabs(c - (GX0 + GX1) / 2.0); best = l->n; }
+                l->n++;
+            }
+            l->first = (int16_t)best;
+        }
+        gt_xmin = w[0]; gt_xmax = w[1]; gt_xscl = w[2]; gt_ymin = w[3]; gt_ymax = w[4]; gt_yscl = w[5];
+    }
+    else if(gt_table_invalid()) snprintf(l->why, sizeof l->why, "This graph has no table");
+    else {
+        int col[LIVE_COLS], n = gt_live_cols(col, LIVE_COLS - 1);
+        l->kind = LIVE_TABLE;
+        l->ncol = (uint8_t)(n + 1);
+        gt_live_col(l, 0, -1);
+        for(int c = 0; c < n; c++) gt_live_col(l, c + 1, col[c]);
+    }
+    char const *why = fnmem_stack_hit ? "Stack ERROR" : gt_syntax_hit ? "Syntax ERROR" : gt_dim_hit ? "Dimension ERROR" : NULL;
+    if(why) { l->kind = LIVE_NONE; snprintf(l->why, sizeof l->why, "%s", why); }
+done:
+    fnmem_stack_hit = gt_dim_hit = gt_syntax_hit = false;
+    fnmem_rows = NULL;
+    fnmem_forget();
+    gt_set = set;
+    gt_nmark = marks; gt_shade_fn = s1; gt_shade_fn2 = s2; gt_points_mode = points; gt_member = member;
+    gt_guide_on = guide; os_full_screen = full; gt_dyna = dyna; gt_split_live = split;
+    memcpy(ev_vars, keep, sizeof(value_t) * 26);
+    free(keep);
+    return l->kind != LIVE_NONE;
+}
+
+void gt_live_put(expr_t const *e)
+{
+    bool const dyna = gt_dyna;
+    gt_dyna = false;
+    fn_load();
+    int f = -1;
+    for(int i = gt_nfn - 1; i >= 0; i--) if(gt_fn[i].on && !m2_empty(gt_fn[i].e)) f = i;
+    expr_t *c = m2_copy(e, NULL, 0);
+    if(c && f < 0 && gt_nfn < NFUNC) {
+        f = gt_nfn++;
+        gt_fn[f] = (func_t){ .e = m2_new(NULL, 0, false), .on = true, .type = GT_Y, .colour = GT_CYCLE[f % NCOL] };
+    }
+    if(c && f >= 0) {
+        gt_close_brackets(c);
+        m2_free(gt_fn[f].e);
+        gt_fn[f].e = c;
+        fn_save();
+    }
+    else m2_free(c);
+    gt_dyna = dyna;
+}

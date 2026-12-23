@@ -2458,6 +2458,7 @@ void gt_zoom_factors(void (*under)(void))
 }
 
 /* 1, 2 or 5 times a power of ten, at most v */
+double gt_nice_scale(double v);
 static double nice_scale(double v)
 {
     if(!(v > 0)) return 1;
@@ -2465,6 +2466,7 @@ static double nice_scale(double v)
     return v >= 5 * p * (1 - 1e-9) ? 5 * p : v >= 2 * p * (1 - 1e-9) ? 2 * p : p;
 }
 
+double gt_nice_scale(double v) { return nice_scale(v); }       /* EACT3 */
 static double round_to(double v, double unit) { return round(v / unit) * unit; }
 
 /* V1APPS3: Zoom Auto's scales (measured on 40 windows and graphs): from half the range h, the

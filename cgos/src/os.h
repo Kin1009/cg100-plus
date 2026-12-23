@@ -109,6 +109,8 @@ void keypad_mod_clear(void);
    nothing: on a lit value they leave it as it is (they started an empty line in its place) */
 bool keypad_types_none(int k);
 void keypad_mod_used(bool one);     /* keywait.c: a key goes to the app with SHIFT or ALPHA on */
+extern char const *os_back_to;                /* EACT3 (popup.c): the eActivity page HOME goes back to, at the status bar's right */
+extern bool os_shift_arrows;               /* keywait.c: SHIFT stays on for an arrow key, the screen uses it */
 extern bool os_mod_own;                 /* keywait.c: the screen draws SHIFT/ALPHA itself (V1APPS) */
 void os_alpha_off(void);                /* keywait.c: no ALPHA indicator after this ALPHA (V110GEOM) */
 void os_mod_unpatch(uint16_t *frame);       /* keywait.c: the status-bar indicator taken out of a saved frame */

@@ -62,7 +62,9 @@ An item whose first byte is `0F` is a CATALOG word by its name: 1 value or 0 fun
 A pixel is RGB565. The same as a page of a `.CUI` picture (docs/cudb.md).
 
 **Strips**: app 0 Calculate, 1 Graph&Table, 2 Equation, 3 Statistics, 4 Distribution, 5 Recursion, 6 Num Ineq,
-7 Notes. The work of Notes is a whole `.g4e` file. The others' is the records of `CG100P.VAR` (src/vars.c) that the
+7 Notes. The low two bits of the chunk's flags say how its card shows (0 as the
+app chooses, 1 the picture, 2 the table, 3 small); older versions keep them and show the strip as before. The work of
+Notes is a whole `.g4e` file. The others' is the records of `CG100P.VAR` (src/vars.c) that the
 app uses: type (1), index (1), length (4, little-endian), data.
 
 ## Limits

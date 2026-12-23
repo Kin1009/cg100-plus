@@ -924,6 +924,7 @@ static void axis_label(int x, int y, osfont_t f, char const *t, int clip)
         for(int i = 0; i < tw; i++) px(x + i, y + j, keep[j * 64 + i]);
 }
 
+static bool on_card;            /* EACT3: drawn for an eActivity card */
 static void draw_graph(void)
 {
     dist_t D = params();
@@ -1044,7 +1045,7 @@ static void draw_graph(void)
     }
 
     if(full && axes_mode == 2) {
-        if(yaxis) axis_label(axis - 14, AXIS + 4, OSF_MENU, "O", 0);
+        if(yaxis && !on_card) axis_label(axis - 14, AXIS + 4, OSF_MENU, "O", 0);
         int last = -1000;
         for(int i = 0; i < 200; i++) {
             double g = (first + i) * w.xstep;
@@ -1879,4 +1880,56 @@ static void dist_unpack(void)
         full = false;
         screen = 2;
     }
+}
+
+//--- EACT3: the distribution on an eActivity card -----------------------------------------
+#include "eact_live.h"
+bool dist_live(live_t *l, int view)
+{
+    bool const was_full = full, fs = os_full_screen, names = axis_names;
+    (void)view;
+    os_full_screen = false;
+    screen = 0;
+    init_all();
+    dist_unpack();
+    setup_t const *s = &st[dsel];
+    l->colour = OS_BLACK;
+    if(screen != 2) snprintf(l->why, sizeof l->why, "No result yet");
+    else if(s->list) {
+        int nc = ncols();
+        snprintf(l->text, sizeof l->text, "%s", info[dsel].name);
+        l->kind = LIVE_TABLE;
+        l->ncol = (uint8_t)(nc < LIVE_COLS ? nc : LIVE_COLS);
+        l->n = (int16_t)(ln < LIVE_ROWS ? ln : LIVE_ROWS);
+        l->more = (int16_t)(ln - l->n);
+        for(int c = 0; c < l->ncol; c++) {
+            snprintf(l->head[c], sizeof l->head[c], "%s", c == nc - 1 ? "P" : nc == 2 ? "X" : c ? "Upper" : "Lower");
+            l->ccol[c] = c == nc - 1 ? BLUE : OS_BLACK;
+            for(int r = 0; r < l->n; r++) field_text(cell(r, c), 6, l->cell[r][c], sizeof l->cell[r][c]);
+        }
+    }
+    else {
+        static char const sym[6][3] = { "\x10", "", "\x12", "=", "<", ">" };
+        char a[16], b[16], p[16], z = zmode() ? 'Z' : 'X';
+        full = true;                /* (the numbers under the axis) */
+        axis_names = false;
+        on_card = true;
+        blank();
+        draw_graph();
+        axis_names = names;
+        on_card = false;
+        field_text(vx(s->tail == TAIL_RANGE ? s->lo : s->x), 6, a, sizeof a);
+        field_text(vx(s->hi), 6, b, sizeof b);
+        field_text(prob, 8, p, sizeof p);
+        if(s->tail == TAIL_RANGE) snprintf(l->text, sizeof l->text, "P(%s\x10%c\x10%s)=%s", a, z, b, p);
+        else snprintf(l->text, sizeof l->text, "P(%c%s%s)=%s", z, sym[s->tail], a, p);
+        l->kind = LIVE_PICTURE;
+        l->h = 132;
+        l->y0 = (int16_t)(AXIS + 14 - 132);
+    }
+    full = was_full;
+    os_full_screen = fs;
+    screen = 0;
+    inited = false;                 /* (the app reads its own record again) */
+    return l->kind != LIVE_NONE;
 }

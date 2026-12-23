@@ -1026,11 +1026,11 @@ static void strip_put(uint8_t const *p, uint32_t n)
     app_stale |= strip_what & ((1u << VA_APPS) - 1);       /* each app reads its record again when it opens */
 }
 
-bool vars_strip_begin(uint32_t what, uint8_t const *p, uint32_t n, void (*idle)(void))
+static bool strip_begin(uint32_t what, uint8_t const *p, uint32_t n, void (*idle)(void), bool save)
 {
     vars_init();
     if(strip_on) return false;
-    vars_save_if_dirty();
+    if(save) vars_save_if_dirty();
     memset(&strip_hold, 0, sizeof strip_hold);
     image(&strip_hold);
     if(strip_hold.fail) { free(strip_hold.p); return false; }
@@ -1040,6 +1040,10 @@ bool vars_strip_begin(uint32_t what, uint8_t const *p, uint32_t n, void (*idle)(
     strip_put(p, n);
     return true;
 }
+
+bool vars_strip_begin(uint32_t what, uint8_t const *p, uint32_t n, void (*idle)(void)) { return strip_begin(what, p, n, idle, true); }
+/* EACT3: only to look at it (a card of the page): nothing is written to storage */
+bool vars_strip_look(uint32_t what, uint8_t const *p, uint32_t n) { return strip_begin(what, p, n, NULL, false); }
 
 uint8_t *vars_strip_take(uint32_t *n)
 {
@@ -1067,6 +1071,7 @@ void vars_strip_end(void)
     strip_idle = NULL;
 }
 
+void vars_app_restale(int app) { app_stale |= 1u << app; }       /* EACT3 */
 bool vars_app_stale(int app)
 {
     bool s = app_stale >> app & 1;

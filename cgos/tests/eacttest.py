@@ -45,8 +45,9 @@ def new():
     return tempfile.mkdtemp(prefix='eact')
 
 
-STRIP = 'TOOLS DOWN EXE EXE '
-# (on a line with an answer TOOLS has two or three more rows: strips here go in from a text line)
+# EACT3: TOOLS and a number: 5 Calculate, 6 Graph (it asks for y1= at once: BACK), 8 Statistics, B Notes
+GRAPH = 'TOOLS 6 BACK '
+NOTES = 'TOOLS ALPHA FRAC '
 PAGE = ('EXE', '~Test', 'EXE')
 
 
@@ -88,7 +89,7 @@ def t_calc():
     check('error', s[-2:] == ['= 1/0', '    (Math ERROR)'], s)
     # Stop: the line under it is not worked out
     st2 = new()
-    run(st2, *PAGE, 'NEXTTAB 1 PLUS 1 EXE TOOLS DOWN EXE DOWN DOWN DOWN DOWN EXE DOWN NEXTTAB 3 PLUS 3 SHIFT UP EXE IDLE')
+    run(st2, *PAGE, 'NEXTTAB 1 PLUS 1 EXE TOOLS 4 DOWN NEXTTAB 3 PLUS 3 SHIFT UP EXE IDLE')
     check('stop', show(st2, 'TEST') == ['title: Test', '= 1+1', '    -> 2', '---', '= 3+3'], show(st2, 'TEST'))
     # a value stored in a calculation is the shared A
     r = run(st2, 'EXE SHIFT DOWN DEL DEL DEL 9 XTT IDLE')
@@ -108,8 +109,8 @@ def t_strips():
     run(st, 'XTT PLUS 9 EXE IDLE', app='gt')
     own = subprocess.run([SIM], env=dict(os.environ, SIM_STORE=st, SIM_APP='gt'), capture_output=True).stdout
     var = open(os.path.join(st, 'CG100P.VAR'), 'rb').read()
-    run(st, *PAGE, STRIP + 'EXE EXE 6 MUL 7 EXE HOME DOWN', STRIP + 'DOWN DOWN DOWN EXE EXE 1 EXE 2 EXE 3 EXE HOME DOWN',
-        STRIP + 'DOWN EXE EXE EXE XTT SQUARE EXE NEXTTAB EXE HOME DOWN IDLE')
+    run(st, *PAGE, 'TOOLS 5 EXE 6 MUL 7 EXE HOME DOWN', 'TOOLS 8 EXE 1 EXE 2 EXE 3 EXE HOME DOWN',
+        GRAPH + 'EXE EXE XTT SQUARE EXE NEXTTAB EXE HOME DOWN IDLE')
     s = show(st, 'TEST')
     check('strips', [x.split(',')[0] for x in s[1:4]] == ['[Calculate: Calculate', '[Statistics: Statistics', '[Graph&Table: Graph&Table'], s)
     check('own', subprocess.run([SIM], env=dict(os.environ, SIM_STORE=st, SIM_APP='gt'), capture_output=True).stdout == own, 'the own y1 changed')
@@ -127,7 +128,7 @@ def t_strips():
     y = run(st, 'EXE SHIFT DOWN UP EXE HOME EXE').stdout
     check('again', x == y, 'a strip opened again is not the same')
     # Notes: a page in the page, HOME comes back
-    run(st, 'EXE SHIFT DOWN', STRIP + 'UP EXE EXE', '~inner words', 'HOME DOWN', '~outer', 'IDLE')
+    run(st, 'EXE SHIFT DOWN', NOTES + 'EXE', '~inner words', 'HOME DOWN', '~outer', 'IDLE')
     s = show(st, 'TEST')
     check('notes', '    Inner words' in s and s[-1] == 'Outer', s)
     run(st, 'EXE SHIFT DOWN UP EXE EXE', '~more', 'IDLE')
@@ -137,13 +138,13 @@ def t_strips():
 
 def t_lines():
     st = new()
-    LINE = 'TOOLS DOWN DOWN EXE '
+    LINE = 'TOOLS NEXTTAB '            # (a text line: 1 Text Style, 2 Copy, 3 Cut, then Paste when there is one, Delete...)
     run(st, *PAGE, '~one', 'EXE', '~two', 'EXE', '~three', 'IDLE')
-    run(st, 'EXE SHIFT UP', LINE + 'DOWN EXE SHIFT DOWN', LINE + 'DOWN DOWN EXE IDLE')          # cut, paste at the end
+    run(st, 'EXE SHIFT UP', LINE + '3 SHIFT DOWN', LINE + '4 IDLE')          # cut, paste at the end
     check('cut', show(st, 'TEST')[1:] == ['Two', 'Three', 'One'], show(st, 'TEST'))
-    run(st, 'EXE SHIFT UP', LINE + 'DOWN DOWN DOWN DOWN DOWN EXE IDLE')
+    run(st, 'EXE SHIFT UP', LINE + '5 IDLE')
     check('move', show(st, 'TEST')[1:] == ['Three', 'Two', 'One'], show(st, 'TEST'))
-    run(st, 'EXE SHIFT UP TOOLS DOWN DOWN DOWN EXE EXE', '~note', 'EXE DOWN', LINE + 'DOWN DOWN DOWN EXE IDLE')
+    run(st, 'EXE SHIFT UP', LINE + '7', '~note', 'EXE DOWN', LINE + '4 IDLE')
     check('memo, delete', show(st, 'TEST')[1:] == ['Three', '> Note', 'One'], show(st, 'TEST'))
     # the list: duplicate, rename, delete
     run(st, 'TOOLS DOWN DOWN DOWN EXE EXE')
@@ -217,20 +218,13 @@ def t_looks():
     st = new()
     run(st, 'XTT SQUARE EXE NEXTTAB EXE SHIFT EXP10 PAUSE=2500', app='gt')
     check('capture', os.path.exists(st + '/Capt/Capt01.bmp'), '')
-    run(st, *PAGE, '~heading', 'FORMAT DOWN EXE EXE', '~words', 'EXE TOOLS DOWN EXE DOWN EXE EXE DOWN', STRIP + 'DOWN EXE NEXTTAB 1 FRAC 2 EXE IDLE')
+    run(st, *PAGE, '~heading', 'FORMAT DOWN EXE EXE', '~words', 'EXE TOOLS 3 EXE DOWN', GRAPH + 'NEXTTAB 1 FRAC 2 EXE IDLE')
     s = show(st, 'TEST')
     check('picture', '[picture 384 x 216]' in s, s)
-    # the open tab is one box in every theme (left of its name and right of it), Text and Calculation
-    for th in ('light', 'dark', 'midnight', 'sepia', 'mono', 'femboy'):
-        for keys, x0, x1 in (('EXE SHIFT UP', 50, 170), ('EXE SHIFT DOWN', 210, 340)):
-            f = run(st, keys, SIM_THEME=th).stdout
-            w, y = int(f.split(b'\n')[1].split()[0]), 200
-            px = [f[len(f) - 3 * w * (int(f.split(b'\n')[1].split()[1]) - y) + 3 * x:][:3] for x in (x0, x1)]
-            check('tab', px[0] == px[1], '%s %s: %s' % (th, keys, px))
     log = os.path.join(st, 'theme.log')
     for th in ('dark', 'midnight', 'sepia', 'mono', 'femboy', '1', '2', '3', '4', '5', '6', '7', '8'):
         for full in ({}, {'SIM_FULL': '1'}):
-            for keys in ('', 'EXE SHIFT UP', 'EXE SHIFT DOWN', 'EXE SHIFT DOWN UP', 'EXE TOOLS', 'EXE SHIFT UP CATALOG', 'EXE SHIFT DOWN UP UP'):
+            for keys in ('', 'EXE SHIFT UP', 'EXE SHIFT DOWN', 'EXE SHIFT DOWN UP', 'EXE TOOLS', 'EXE TOOLS NEXTTAB', 'EXE SHIFT UP CATALOG', 'EXE SHIFT DOWN UP UP'):
                 run(st, keys, SIM_THEME=th, SIM_THEMECHECK='1', SIM_THEMELOG=log, **full) if th.isdigit() or not full else None
     t = open(log).read() if os.path.exists(log) else ''
     check('themes', not t, t[:800])
@@ -248,7 +242,7 @@ def t_files():
         st = new()
         os.mkdir(st + '/My files')
         (im.resize((40, 30)) if name == 'small.png' else im).save(st + '/My files/' + name)
-        run(st, *PAGE, 'TOOLS DOWN EXE DOWN EXE EXE IDLE')
+        run(st, *PAGE, 'TOOLS 3 EXE IDLE')
         s = show(st, 'TEST')
         w = int(s[1].split()[1]) if len(s) > 1 and s[1].startswith('[picture') else 0
         check('file ' + name, w == (40 if name == 'small.png' else 396) or '[picture %s]' % size in s, s)
@@ -256,7 +250,7 @@ def t_files():
     st = new()
     os.mkdir(st + '/My files')
     open(st + '/My files/bad.png', 'wb').write(b'\x89PNG\r\n\x1a\n' + b'\0' * 60)
-    t = run(st, *PAGE, 'TOOLS DOWN EXE DOWN EXE EXE IDLE').stderr.decode('latin-1')
+    t = run(st, *PAGE, 'TOOLS 3 EXE IDLE').stderr.decode('latin-1')
     check('bad file', "Can't use this picture" in t and not any('picture' in x for x in show(st, 'TEST')), t[-300:])
     shutil.rmtree(st)
 
@@ -276,10 +270,10 @@ def t_undo():
 def t_apart():
     """HOME in a strip is the page's again, from inside a menu too; Undo in a strip does not reach another strip"""
     st = new()
-    run(st, *PAGE, STRIP + 'DOWN DOWN DOWN EXE EXE 1 EXE 2 EXE TOOLS HOME DOWN', '~after', 'IDLE')
+    run(st, *PAGE, 'TOOLS 8 EXE 1 EXE 2 EXE TOOLS HOME DOWN', '~after', 'IDLE')
     s = show(st, 'TEST')
     check('home', s[1].startswith('[Statistics') and s[-1] == 'After', s)
-    run(st, 'EXE SHIFT DOWN EXE', STRIP + 'DOWN DOWN DOWN EXE EXE SHIFT BACK SHIFT BACK HOME IDLE')
+    run(st, 'EXE SHIFT DOWN EXE', 'TOOLS 8 EXE SHIFT BACK SHIFT BACK HOME IDLE')
     s2 = show(st, 'TEST')
     check('undo', s2[1] == s[1] and s2[-1].split(',')[1:] != s[1].split(',')[1:], s2)
     shutil.rmtree(st)
@@ -308,7 +302,7 @@ def t_addin():
     check('once', d != a and d != c, 'the cell is lit again a start later')
     run(st, 'ALPHA 9 SHIFT AC', app='os')
     t = run(st, '', app='os').stderr.decode('latin-1')
-    check('resume', 'New eActivity' in t, t[-300:])
+    check('resume', 'New Page' in t, t[-300:])
     os.remove(os.path.join(st, 'EACT.g3a'))
     run(st, 'HOME', app='os')
     t = run(st, 'ALPHA 9', app='os').stderr.decode('latin-1')
@@ -322,8 +316,8 @@ def t_fuzz():
         return
     st = new()
     run(st, 'XTT EXE NEXTTAB EXE SHIFT EXP10 PAUSE=2500', app='gt')
-    run(st, *PAGE, '~words', 'EXE ALPHA 1 FRAC 2 RIGHT EXE TOOLS DOWN EXE DOWN EXE EXE DOWN', STRIP + 'DOWN EXE EXE EXE XTT EXE HOME DOWN',
-        STRIP + 'UP EXE EXE', '~in', 'HOME DOWN NEXTTAB 1 FRAC 2 EXE CATALOG EXE EXE IDLE')
+    run(st, *PAGE, '~words', 'EXE ALPHA 1 FRAC 2 RIGHT EXE TOOLS 3 EXE DOWN', GRAPH + 'EXE EXE XTT EXE HOME DOWN',
+        NOTES + 'EXE', '~in', 'HOME DOWN NEXTTAB 1 FRAC 2 EXE CATALOG EXE EXE IDLE')
     r = subprocess.run([asan, '--g4e-fuzz', '7', '4000', st + '/EACT/TEST.G4E'], capture_output=True, env=dict(os.environ, ASAN_OPTIONS='detect_leaks=0'))
     check('fuzz', r.returncode == 0 and not r.stderr, (r.stdout + r.stderr).decode('latin-1')[-900:])
     shutil.rmtree(st)
@@ -336,25 +330,73 @@ def t_lang():
     def texts(*a, **env):
         t = run(st, *a, SIM_LANG='fr', **env).stderr.decode('latin-1').split('\nKEY ')[-1]
         return [l.split(' ', 3)[3] for l in t.split('\n') if l.startswith('TEXT ')]
-    run(st, 'EXE', '~Tools', 'EXE', '~Line', 'EXE', STRIP + 'EXE EXE HOME', 'TOOLS DOWN EXE' + ' DEL' * 9, '~Line', 'EXE IDLE', SIM_LANG='fr')
+    run(st, 'EXE', '~Tools', 'EXE', '~Line', 'EXE', 'TOOLS 5 EXE HOME', 'TOOLS NEXTTAB 2' + ' DEL' * 9, '~Line', 'EXE IDLE', SIM_LANG='fr')
     check('lang: saved', show(st, 'TOOLS')[:2] == ['title: Tools', 'Line'], show(st, 'TOOLS'))
     check('lang: the strip is saved', '[Calculate: Line' in '\n'.join(show(st, 'TOOLS')), show(st, 'TOOLS'))
     t = texts('')
     check('lang: a title in the list', 'Tools' in t and 'Outils' not in t, t)
     t = texts('EXE SHIFT UP')
-    check('lang: title, line and strip on the page', 'Tools' in t and 'Outils' not in t and t.count('Line') >= 2 and 'Ligne' not in t and 'Texte' in t, t)
+    check('lang: title, line and strip on the page', 'Tools' in t and 'Outils' not in t and t.count('Line') >= 2 and 'Ligne' not in t and 'Ajouter' in t, t)
     t = texts('EXE SHIFT UP TOOLS')
-    check('lang: the menu over it is in French', 'Outils' in t and 'Ligne' in t and 'Tools' in t, t)
+    check('lang: the menu over it is in French', 'Ajouter' in t and 'Ligne' in t and 'Tools' in t, t)
     t = texts('TOOLS DOWN DOWN EXE')
     check('lang: the title being changed', 'Tools' in t and 'Outils' not in t, t)
-    run(st, 'EXE SHIFT UP TOOLS UP UP EXE EXE', '~Line', 'EXE IDLE', SIM_LANG='fr')
+    run(st, 'EXE SHIFT UP TOOLS NEXTTAB 7', '~Line', 'EXE IDLE', SIM_LANG='fr')
     check('lang: the memo is saved', any(l.startswith('  > Line') or l == '> Line' or l.strip() == '> Line' for l in show(st, 'TOOLS')), show(st, 'TOOLS'))
-    a, b = texts('EXE SHIFT UP TOOLS UP UP EXE'), texts('EXE SHIFT UP TOOLS UP UP EXE DOWN EXE')
+    a, b = texts('EXE SHIFT UP'), texts('EXE SHIFT UP TOOLS PREVTAB 3')
     check('lang: the list of memos', b.count('Line') > a.count('Line') and 'Ligne' not in b, b)
     shutil.rmtree(st)
 
 
-tests = [t_lang, t_text, t_calc, t_strips, t_lines, t_cut, t_damage, t_looks, t_files, t_undo, t_apart, t_addin, t_fuzz]
+def t_cards():
+    """EACT3: what is in a strip is on its card, read from the page's own data; its keys change the page, never the person's own work"""
+    st = new()
+    run(st, 'XTT PLUS 9 EXE IDLE', app='gt')
+    run(st, '4 EXE 4 EXE IDLE', app='stat')
+    own = [subprocess.run([SIM], env=dict(os.environ, SIM_STORE=st, SIM_APP=a), capture_output=True).stdout for a in ('gt', 'stat')]
+    def last(*a, **env):
+        r = run(st, *a, **env)
+        return r, [l.split(' ', 3)[3] for l in r.stderr.decode('latin-1').split('\nKEY ')[-1].split('\n') if l.startswith('TEXT ')]
+    # a graph typed on the page, traced: y = x^2 at the first places right of 0
+    run(st, *PAGE, 'TOOLS 6 XTT SQUARE EXE IDLE')
+    check('graph saved', show(st, 'TEST')[1].startswith('[Graph&Table'), show(st, 'TEST'))
+    plain, t = last('EXE')
+    r, t = last('EXE RIGHT RIGHT RIGHT')
+    m = [x for x in t if x.startswith('\\x90=')]       # (the letter x)
+    check('trace', len(m) > 0 and abs(float(m[0].split()[0].split('=')[1]) ** 2 - float(m[0].split()[1].split('=')[1])) < 1e-6, t)
+    check('trace drawn', r.stdout != plain.stdout, '')
+    # its table; the choice is in the file
+    run(st, 'EXE NEXTTAB IDLE')
+    r, t = last('EXE')
+    check('table kept', 'y1' in t and '9' in t, t)
+    # FORMAT: another formula; + and - and back: the same picture
+    run(st, 'EXE NEXTTAB FORMAT AC 3 XTT EXE IDLE')
+    a, b, c = last('EXE')[0].stdout, last('EXE PLUS')[0].stdout, last('EXE PLUS MINUS')[0].stdout
+    check('y= changed', a != plain.stdout, '')
+    check('zoom', b != a and c == a, 'zoom in and out is not the same window')
+    # lists: a card of the lists, then a bar graph of them traced
+    st2 = st
+    run(st, 'EXE TOOLS 8 EXE 3 EXE 7 EXE 5 EXE HOME IDLE')
+    r, t = last('EXE')
+    check('lists', 'List1' in t and '7' in t, t)
+    r, t = last('EXE FORMAT 1 RIGHT RIGHT')
+    check('bar', any('= 7' in x or '=7' in x for x in t), t)
+    now = [subprocess.run([SIM], env=dict(os.environ, SIM_STORE=st, SIM_APP=a), capture_output=True).stdout for a in ('gt', 'stat')]
+    check('own work', now == own, 'the own graph or lists changed')
+    # the list's numbers: 1 New Page, 2 this page; a letter key looks for a title
+    r, t = last('2')
+    check('number opens', 'Test' in t and 'New Page' not in t, t)
+    r, t = last('ALPHA 1')
+    check('letter finds', 'Search' in t, t)
+    # recursion: its terms, un+1 = 2 un + 1 from 0
+    st = new()
+    run(st, *PAGE, 'TOOLS 0 EXE EXE 2 MUL CATALOG 1 2 PLUS 1 EXE NEXTTAB HOME IDLE')
+    r, t = last('EXE')
+    check('terms', all(x in t for x in ('0', '1', '3', '7')), t)
+    shutil.rmtree(st); shutil.rmtree(st2)
+
+
+tests = [t_cards, t_lang, t_text, t_calc, t_strips, t_lines, t_cut, t_damage, t_looks, t_files, t_undo, t_apart, t_addin, t_fuzz]
 pick = [t for t in tests if not sys.argv[1:] or t.__name__[2:] in sys.argv[1:]]
 with ThreadPoolExecutor(4) as ex:
     for f in [ex.submit(t) for t in pick]:

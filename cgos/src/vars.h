@@ -205,9 +205,11 @@ extern int vars_resume;
 #define VS_HIST  0x80000000u
 _Static_assert(VA_APPS <= 28, "an app record's bit is one of VS_...");
 bool vars_strip_begin(uint32_t what, uint8_t const *p, uint32_t n, void (*idle)(void));
+bool vars_strip_look(uint32_t what, uint8_t const *p, uint32_t n);       /* EACT3: only to read it: no save first */
 uint8_t *vars_strip_take(uint32_t *n);
 void vars_strip_end(void);
 bool vars_app_stale(int app);
+void vars_app_restale(int app);         /* EACT3: ... read again when it opens next: a card had its variables */
 
 /* The exact form of a stored list (VX_LIST: slot 0-25 or VARS_ANS, in the list
    file in use) or matrix / vector (VX_MAT: 0-26 Mat, 27-53 Vct), kept beside

@@ -8,6 +8,7 @@
    others have a dotted line (x 32-344, every other pixel) at y+21;
    the panel (popup_panel.h) is cut from the Tools popup over an empty screen; number badges at x 40, y-2. */
 #include "os.h"
+#include "cards.h"
 #include <stdio.h>
 #include <string.h>
 #include "math2d.h"
@@ -86,7 +87,8 @@ void os_strip(int y, bopti_image_t const *img, int split)
    x 77 as Calculate's) get Calculate's Deg / Gra word over it */
 extern int ev_angle;
 extern bopti_image_t img_calc_status_deg, img_calc_status_gra, img_status_list, img_stat_status,
-                     img_eq_status_abi, img_dist_status;
+                     img_eq_status_abi, img_dist_status, img_ps_status, img_calc_status;
+char const *os_back_to;
 void os_status(bopti_image_t const *img)
 {
     os_strip(0, img, OS_W);
@@ -94,6 +96,18 @@ void os_status(bopti_image_t const *img)
                          || img == &img_dist_status))
         columns(77, 0, ev_angle == 1 /* ANGLE_DEG */ ? &img_calc_status_deg : &img_calc_status_gra, 77, 0, 25, 23);
     settings_status_art(img);           /* Settings: the mode words */
+    if(os_back_to && (img == &img_status_list || img == &img_stat_status || img == &img_dist_status || img == &img_ps_status
+                      || img == &img_calc_status || img == &img_calc_status_deg || img == &img_calc_status_gra)) {
+        /* EACT3: inside an eActivity strip: [HOME] and the page it goes back to, right of the mode words */
+        int room = at_right(366) - 240 - 41, w = os_text_raw_width(OSF_MENU, os_back_to);
+        /* (a long title: small letters, cut when they are too long too) */
+        bool const small = w > room;
+        if(small) { w = os_text_raw_width(OSF_SMALL, os_back_to); if(w > room) w = room; }
+        int x = at_right(366) - w;
+        card_cap(x - 41, 3, "HOME", OS_WHITE, OS_BLACK);
+        if(small && os_text_raw_width(OSF_SMALL, os_back_to) <= room) os_text_raw(FR_X + x, FR_Y + 6, OSF_SMALL, OS_WHITE, os_back_to);
+        else card_text(x, 3, room, OS_WHITE, false, os_back_to, 0, 22);
+    }
 }
 
 /* V101GEOM2: the sim links no packed_assets.c (its pictures come unpacked) */
