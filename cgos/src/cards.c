@@ -2,6 +2,7 @@
 #include "cards.h"
 #include "gt.h"
 #include "cudb.h"
+#include "theme.h"
 #include <string.h>
 
 static void dot(int x, int y, uint16_t c, int c0, int c1)
@@ -77,7 +78,7 @@ int card_cap(int x, int y, char const *key, uint16_t ink, uint16_t bg)
     #define D(px, py) dot(x + (px), y + (py), ink, 0, FR_H - 1)
     for(int r = 0; r < 16; r++) {
         int a = r == 0 || r == 15 ? 2 : r == 1 || r == 14 ? 1 : 0;
-        for(int i = a; i < w - a; i++) dot(x + i, y + r, r == 0 || r == 13 || r == 15 || i <= a || i >= w - 1 - a ? ink : bg, 0, FR_H - 1);
+        for(int i = a; i < w - a; i++) dot(x + i, y + r, r == 0 || (r >= 13 && r != 14) || i <= a || i >= w - 1 - a ? ink : bg, 0, FR_H - 1);
     }
     if(tab) {
         for(int i = 4; i <= 11; i++) { D(i, 6); D(i, 7); }
@@ -111,4 +112,31 @@ void card_chevron(int x, int y, uint16_t c, bool back)
         dot(x + a, y + i, c, 0, FR_H - 1);
         dot(x + a, y + 8 - i, c, 0, FR_H - 1);
     }
+}
+
+/* (Financial, Geometry) */
+void card_box(int x0, int y0, int x1, int y1, int r, int w, uint16_t edge, uint16_t in)
+{
+    for(int y = y0; y <= y1; y++) {
+        int d = y - y0 < y1 - y ? y - y0 : y1 - y, a = d < r ? corner(d, r) : 0;
+        drect(FR_X + x0 + a, FR_Y + y, FR_X + x1 - a, FR_Y + y, edge);
+        if(d < w) continue;
+        int b = w + (d - w < r - w ? corner(d - w, r - w) : 0);
+        if(in != edge) drect(FR_X + x0 + b, FR_Y + y, FR_X + x1 - b, FR_Y + y, in);
+    }
+}
+uint16_t card_lit(void) { return theme_cur ? TH_T_SEL : OS_BLACK; }
+uint16_t card_lit_ink(void) { return theme_cur ? TH_T_SEL_INK : OS_WHITE; }
+int card_say(int x, int y, osfont_t f, uint16_t c, int where, char const *s)
+{
+    int w = os_text_width(f, s);
+    os_text(FR_X + x - (where == 1 ? w / 2 : where ? w : 0), FR_Y + y, f, c, s);
+    return w;
+}
+void card_head(char const *t, char const *right)
+{
+    drect(FR_X + 24, FR_Y, FR_X + FR_W - 1, FR_Y + 22, OS_BLACK);
+    card_say(40, 3, OSF_MENU, OS_WHITE, 0, t);
+    if(right) card_say(FR_W - 7, 3, OSF_MENU, OS_WHITE, 2, right);
+    keypad_mod_icon(FR_X + 16, FR_Y);
 }

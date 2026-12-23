@@ -26,4 +26,12 @@ int card_cap(int x, int y, char const *key, uint16_t ink, uint16_t bg);
 /* the bar: { key, what it does, ..., NULL }; pairs that do not fit are left out */
 void card_hints(char const *const *h);
 void card_chevron(int x, int y, uint16_t c, bool back);
+/* (Financial, Geometry) any round box, in runs (quick); a lit thing's fill and what is written on it, in every theme */
+void card_box(int x0, int y0, int x1, int y1, int r, int w, uint16_t edge, uint16_t in);
+uint16_t card_lit(void);
+uint16_t card_lit_ink(void);
+/* our own words in font f: from x (where 0), about x (1) or up to x (2); its width */
+int card_say(int x, int y, osfont_t f, uint16_t c, int where, char const *s);
+/* the status bar's words, right of the SHIFT and ALPHA mark; right: at its end, or NULL */
+void card_head(char const *t, char const *right);
 #endif
