@@ -67,7 +67,7 @@ def read_frames(path):
 
 # 1. hook -------------------------------------------------------------------------------------
 HK, RF = os.path.join(TMP, 'hk'), os.path.join(TMP, 'rf')
-r1 = subprocess.run(['cc', '-O2', '-Wall', '-Wno-unused-function', '-o', HK, 'v1pwrhook.c'], capture_output=True, text=True)
+r1 = subprocess.run(['cc', '-O2', '-Wall', '-Wno-unused-function', '-D_FORTIFY_SOURCE=0', '-o', HK, 'v1pwrhook.c'], capture_output=True, text=True)
 r2 = subprocess.run(['cc', '-O2', '-Wall', '-DBOOT_NO_PLAY', '-o', RF, 'v1pwrref.c'], capture_output=True, text=True)
 check('hook: v1pwrhook.c (the payload, HOOK_HOST) and v1pwrref.c (CG100+\'s renderer) build',
       r1.returncode == 0 and r2.returncode == 0, r1.stderr[-300:] + r2.stderr[-300:])
