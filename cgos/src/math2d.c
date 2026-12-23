@@ -233,6 +233,11 @@ static int glyph(int x, int y, uint16_t code, int small)
         glyph1(x + adv, y, typed ? 0xE6F5 : 0xB5, small);
         return 2 * adv;
     }
+    if(code == 0xB8 && !small) {        /* V110AUDITMATHS: the x-th root sign of a one-line field: a raised x, then the root (measured) */
+        glyph1(x, y, 0xE5DD, false);
+        glyph1(x + BIG_ADV, y, 0x86, false);
+        return 2 * BIG_ADV;
+    }
     if(cat_token_const(code) >= 0) {       /* SCSYM: a Sci Constant: the OS's picture of its symbol */
         uint64_t const *m;
         int w = db_const_mask(cat_token_const(code), &m);
