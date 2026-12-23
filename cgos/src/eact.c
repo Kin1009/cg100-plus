@@ -1258,7 +1258,7 @@ static bool page_key(int k)
         return true;
     }
     case K_UP: case K_DOWN:
-        if(sh || os_shift_arrow) { keypad_mod_clear(); go(k == K_UP ? 0 : pg->n - 1, k == K_DOWN); return true; }
+        if(sh) { keypad_mod_clear(); go(k == K_UP ? 0 : pg->n - 1, k == K_DOWN); return true; }
         if(ed && cu.e->parent && (k == K_UP ? m2_up(&cu) : m2_down(&cu))) return true;
         if(kind == G4_TEXT && !cu.e->parent) {
             text_rows(l->e, l->style, TEXT_W);
@@ -1340,7 +1340,9 @@ static bool edit_page(void)
     while(1) {
         draw_page();
         dupdate();
+        os_shift_arrows = true;
         int k = key_wait();
+        os_shift_arrows = false;
         if(!page_key(k)) break;
         if(leave_home) break;
         os_mod_own = true;

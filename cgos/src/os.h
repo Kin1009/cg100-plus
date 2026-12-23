@@ -75,7 +75,7 @@ int os_key_wait_timeout(int ms);
 /* INP1 (keywait.c): SHIFT then AC = OFF from any screen. os_key_filter() takes
    every key (the simulator's too); os_cur_app is set by main.c's loop */
 extern int os_cur_app;
-extern bool os_shift_arrow;     /* the arrow just given came after SHIFT, which is off by now (eActivity's first and last line) */
+extern bool os_shift_arrows;               /* keywait.c: SHIFT stays on for an arrow key, the screen uses it */
 extern bool os_shift_unused;            /* V110KEYS (measured): this K_SHIFT is SHIFT and a key without a use for it: a graph loses its tab bar */
 extern bool os_shift_exe, os_hotkeys;   /* V110KEYS: keywait.c, os_key_filter */
 int os_message_wait(void);              /* any key closes a message (that key); SHIFT and ALPHA leave it up */
