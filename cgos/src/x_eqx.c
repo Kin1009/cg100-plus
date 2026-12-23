@@ -1473,7 +1473,7 @@ static form_t const sforms[XS_N] = {
     { "End speed=", F_NUM, D_NONE, 1, NULL, "(empty: found)" }, { "a=", F_NUM, D_NONE, 1, NULL, "(0: constant speed)" }
 #define YGIVEN { "Typed is:", F_CHOICE, D_NONE, 0, "Typed is: the curve's y, or its\ndy/dx when only that is given", "y|dy/dx" }
 static form_t const eforms[] = {
-    [XS_SECTOR] = { "Arc and Sector", "Arc and Sector", 9, (field_t const[]){       /* (r, theta in letters) */
+    [XS_SECTOR] = { "Arc and Sector", "Arc and Sector", 11, (field_t const[]){       /* (r, theta in letters) */
         { "r=", F_EXPR, D_NONE, 1, "Fill in what is given (letters\ntoo); the rest are found", "" },
         { THETA "=", F_EXPR, D_NONE, 1, THETA ": in radians", "rad" },
         { "Arc=", F_EXPR, D_NONE, 1, NULL, "" },
@@ -1482,6 +1482,8 @@ static form_t const eforms[] = {
         { "Chord=", F_EXPR, D_NONE, 1, NULL, "" },
         { "Perimeter=", F_EXPR, D_NONE, 1, "Perimeter: the sector's", "" },
         { "Pair beside=", F_EXPR, D_NONE, 1, "Pair beside: two equal sectors\nthat fill the straight line with\nit: their r", "(empty: none)" },
+        { "Other circle r=", F_EXPR, D_NONE, 1, "Other circle: two circles that\ncross, for the perimeter of both\ntogether (give r, not " THETA ")", "(empty: none)" },
+        { "Centres apart=", F_EXPR, D_NONE, 1, "Centres apart: from one centre to\nthe other", "(empty: none)" },
         ACCROW } },
     [XS_VECT] = { "Vectors: Points A, B, C, D", "Vectors A, B, C, D", 17, (field_t const[]){
         /* EDXFIX2: AB and BC typed as the points B and C gave a false AC (9MA0/01 Oct21 Q6a) */
@@ -1629,8 +1631,8 @@ static form_t const eforms[] = {
         { "To=", F_NUM, D_NONE, 1, NULL, "(empty: not asked)" } } },
     [XS_EPROOF] = { "Proof: Sums, No Solutions", "Proof: Sums", 4, (field_t const[]){
         { "Prove:", F_CHOICE, D_NONE, 0, "Prove: the statement", "pq even: p or q even|n" SQ " even: n even|Sum of arithmetic terms|Sum of geometric terms|No whole-number solutions|One inequality from another|Two curves meet at x=" },
-        { "Bracket 1=", F_EXPR, D_NONE, 1, "(3x+2Y)(2x-5Y)=28: its brackets\nand its number", "(not for this one)" },
-        { "Bracket 2=", F_EXPR, D_NONE, 1, NULL, "(not for this one)" },
+        { "Bracket 1=", F_EXPR, D_NONE, 1, "(3x+2Y)(2x-5Y)=28: its brackets\nand number. 4P" SQ "-Q" SQ "=25: all of the\nleft side in Bracket 1", "(not for this one)" },
+        { "Bracket 2=", F_EXPR, D_NONE, 1, NULL, "(empty: factorise 1)" },
         { "Number=", F_NUM, D_NONE, 1, NULL, "(not for this one)" } } },
     /* EDXCALC: x_ecalc.inc (what the papers give and ask for, in the types both boards have, and one of its own) */
     [XS_STAT] = { "Stationary Points", "Stationary Points", 8, (field_t const[]){
@@ -3723,7 +3725,10 @@ static bool run_cmd(char const *cmd)
     cas_keep_ans = true;
     cas_show_paren = which >= X_VANGLE;     /* HOMES2: (1, 2, 3), not braces, in the Working */
     cas_show_lower = which >= X_DIVA && !caps() && which != X_IFORM;    /* ... and its letters as on the Result (w, k; the lines' L, M stay) */
+    int ang = ev_angle;
+    if(which == X_VANGLE) ev_angle = ANGLE_DEG;      /* EDXFIX5: its rows and its Working are in degrees (the command follows Angle) */
     bool ok = which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : cas_line(cmd, out, &code);
+    ev_angle = ang;
     transf_reversed = false;
     if(ok && code == EV_OK && which == X_TRANSF) {
         /* UX7: not found this way: try the other way and say so */
@@ -3798,7 +3803,9 @@ static bool run_cmd(char const *cmd)
                     ev_num_text(cas_eval(mvlo ? lo0 : hi0, NULL), 10, '-', xo, sizeof xo);
                     snprintf(tx, sizeof tx, "f(%s) has no value: %s is used", xo, mvlo ? xa : xb); add_text(tx, true);
                 }
-                if(jump) { add_text("f is not continuous between", true); add_text("them: no conclusion", true); }
+                bool za = fabs(fa) < 1e-12;
+                if(za || fabs(fb) < 1e-12) { snprintf(lab, sizeof lab, "f(%s)=0: it is itself a root", za ? xa : xb); add_text(lab, true); }
+                else if(jump) { add_text("f is not continuous between", true); add_text("them: no conclusion", true); }
                 else if(k) {
                     /* NOV2FIX1: the ends as typed and f's own letter: "a root lies in π/5 < θ < 2π/5" (AQA 7357/1 Jun22
                        Q10b: R1 needs π/5 and 2π/5 in the conclusion), never cut off */
@@ -4340,6 +4347,7 @@ static bool run_cmd(char const *cmd)
            row); then the method: the ordinates as the question counts them, h, the rule with the values put in */
         cx h = work_find("h=");
         add_fit("Estimate=", v);
+        if(fv[0] && fv[0]->n && fv[1] && fv[1]->n) add_text("From the y values: f(x) is not used", true);
         if((c_type(v) == C_NUM || c_type(v) == C_FLT) && c_float(v) < 0) {
             /* (all of it below, or the curve crosses the axis and |estimate| is no area) */
             cx o = work_find("Ordinates:");
