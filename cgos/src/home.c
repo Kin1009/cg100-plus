@@ -75,13 +75,13 @@ static int link_n(void) { return os_extras ? 1 : 0; }
    from ../eactivity), opened as the other add-ins are but from this cell: 35 KB less in CG100+ */
 #define EACT_AT (LINK_AT + 1)
 #define EACT_CELL (-3)
-static int eact_n(void) { return os_extras ? 1 : 0; }
+static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
+static int eact_n(void) { return os_extras && eact_index >= 0 ? 1 : 0; }  /* show only when EACT.g3a is installed */
 /* + on: Science after eActivity (badge P = K_4 + ALPHA): Chemistry and Biology (sci.c), which were rows of Database */
 #define SCI_AT (EACT_AT + 1)
 #define SCI_CELL (-4)
 static int scicell_n(void) { return os_extras && sci_subjects() ? 1 : 0; }
 bool cudb_run(void);     /* My Files, a row of eActivity's list: opened from here without EACT.g3a */
-static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 /* HOME has no input line, so it passes SHIFT and ALPHA on itself (+ on); home_alpha: the key just
    read came after ALPHA (or in A-LOCK) */
 static bool home_alpha;
