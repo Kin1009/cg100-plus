@@ -27,22 +27,30 @@ def q(im):
     a = np.asarray(im, int)
     return np.stack([a[..., 0] >> 3, a[..., 1] >> 2, a[..., 2] >> 3], axis=2)
 
-entries = [x for x in json.load(open('ref/scrape/index.json')) if x['path'].startswith('Geometry/')]
-BOX_FROM = 'survey/tab0/variable-no-popup'
-cases, box = [], False
-for x in entries:
-    name = x['path'][len('Geometry/'):]
-    if name == BOX_FROM:
-        box = True
-    if name.startswith('survey2'):
-        box = False
-    keys = x['keys']
-    if box and name != BOX_FROM:
-        keys = ['COMMA', 'VARIABLE', 'HOME'] + keys
-    cases.append((name, keys, 'ref/scrape/frames/%s.png' % x['frame']))
+cases, box, skipped = [], False, []
+if os.path.isfile('ref/scrape/index.json'):
+    entries = [x for x in json.load(open('ref/scrape/index.json')) if x['path'].startswith('Geometry/')]
+    BOX_FROM = 'survey/tab0/variable-no-popup'
+    for x in entries:
+        name = x['path'][len('Geometry/'):]
+        if name == BOX_FROM:
+            box = True
+        if name.startswith('survey2'):
+            box = False
+        keys = x['keys']
+        if box and name != BOX_FROM:
+            keys = ['COMMA', 'VARIABLE', 'HOME'] + keys
+        cases.append((name, keys, 'ref/scrape/frames/%s.png' % x['frame']))
+else:
+    skipped.append('ref/scrape/index.json (private OS 02.20 frames absent here)')
 if os.path.exists('v101geom_ref/keys.json'):
     extra = json.load(open('v101geom_ref/keys.json'))
-    cases += [('os/' + n, v['sim'].split(), 'v101geom_ref/%s.png' % n) for n, v in sorted(extra.items())]
+    for n, v in sorted(extra.items()):
+        ref = 'v101geom_ref/%s.png' % n
+        if os.path.isfile(ref):
+            cases.append(('os/' + n, v['sim'].split(), ref))
+        else:
+            skipped.append(ref)
 
 good = tot = pixels = 0
 for name, keys, ref in cases:
@@ -68,3 +76,6 @@ for name, keys, ref in cases:
         os.makedirs('conform/v101geom', exist_ok=True)
         s.save('conform/v101geom/' + name.replace('/', '_').replace('>', '') + '.png')
 print('v101geomtest: passed %d of %d frames identical (%d pixels differ)' % (good, tot, pixels))
+if skipped:
+    print('v101geomtest: %d private reference inputs unavailable and excluded from the score (%s)'
+          % (len(skipped), skipped[0]))

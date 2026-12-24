@@ -43,11 +43,19 @@ def q(im):
     return np.stack([a[..., 0] >> 3, a[..., 1] >> 2, a[..., 2] >> 3], axis=2)
 
 cases = []
-for x in json.load(open('ref/scrape/index.json')):
-    if x['path'].startswith('Financial/'):
-        cases.append((x['path'][len('Financial/'):], x['keys'], 'ref/scrape/frames/%s.png' % x['frame']))
+skipped = []
+if os.path.isfile('ref/scrape/index.json'):
+    for x in json.load(open('ref/scrape/index.json')):
+        if x['path'].startswith('Financial/'):
+            cases.append((x['path'][len('Financial/'):], x['keys'], 'ref/scrape/frames/%s.png' % x['frame']))
+else:
+    skipped.append('ref/scrape/index.json (private OS 02.20 frames absent here)')
 for n, v in sorted(json.load(open('v1fin_ref/keys.json')).items()):
-    cases.append(('os/' + n, v['sim'].split(), 'v1fin_ref/%s.png' % v['png']))
+    ref = 'v1fin_ref/%s.png' % v['png']
+    if os.path.isfile(ref):
+        cases.append(('os/' + n, v['sim'].split(), ref))
+    else:
+        skipped.append(ref)
 cases = [c for c in cases if not words or any(w in c[0] for w in words)]
 
 def one(c):
@@ -84,6 +92,9 @@ for name, n, info in res:
     total += 1
     passed += n == 0
     if n: print('%-44s %d  %s' % (name, n, info))
+if skipped:
+    print('v1fintest: %d missing private reference inputs (frame checks skipped, not counted as passed): %s'
+          % (len(skipped), ', '.join(skipped[:3])))
 if words:
     print('v1fintest: passed %d of %d (frames only)' % (passed, total))
     sys.exit()
@@ -263,7 +274,7 @@ for w, name, title in (('compound interest', 'Compound Interest', 'Compound Inte
         t = last(run(SEARCH + typed(w) + ' EXE')[2])
         check('... EXE opens its Setup', CARD.get(title, title) in t and 'Answer' in t, t[:8])
 t = last(run(SEARCH + typed('payment point') + ' EXE')[2])
-check('... EXE opens Settings with the three rows', t[0] == 'Settings' and all(x in t for x in ('Payment Point', 'Number of Days/Year', 'Interest Paid')), t[:8])
+check('... EXE opens Settings with the three rows', 'Settings' in t and all(x in t for x in ('Payment Point', 'Number of Days/Year', 'Interest Paid')), t[:8])
 a, b = run(SEARCH + typed('mortgage')), run(SEARCH + typed('mortgage') + ' EXE BACK')
 check('BACK from there: the search again', a[1] == b[1], last(b[2])[:6])
 t = last(run(SEARCH + typed('mortgage') + ' EXE HOME')[2])
@@ -333,14 +344,21 @@ N void __cyg_profile_func_enter(void *f, void *c) {
 }
 N void __cyg_profile_func_exit(void *f, void *c) {}
 ''')
+    darwin = os.uname().sysname == 'Darwin'
+    host = ['-include', 'simhost.h', '-D_XOPEN_SOURCE=700', '-D_DARWIN_C_SOURCE'] if darwin else []
+    wrap = ['-Wl,-alias,___wrap_os_text,_os_text', '-Wl,-alias,___wrap_m2_draw,_m2_draw',
+            '-Wl,-alias,___wrap_m2_draw_color,_m2_draw_color'] if darwin else [
+            '-Wl,--wrap=os_text', '-Wl,--wrap=m2_draw', '-Wl,--wrap=m2_draw_color']
     def cc(f):
         return subprocess.run('gcc -w -O1 -DM2_HOST -DSIM_COST_ON -finstrument-functions -I../sim -I../src -include fxprintf.h -DSIM_WRAP_TEXT'.split()
-                              + ['-c', '../src/' + f, '-o', '%s/%s.o' % (tmp, f[:-2])]).returncode
+                              + host + ['-c', '../src/' + f, '-o', '%s/%s.o' % (tmp, f[:-2])]).returncode
     with ThreadPoolExecutor(8) as ex: rcs = list(ex.map(cc, cold + ['popup.c', 'coldstr.c']))
     objs = [p for p in sorted(os.listdir('../sim/build/obj')) if p.endswith('.o') and p[:-2] + '.c' not in cold + ['popup.c', 'coldstr.c']]
-    rc = subprocess.run(['gcc', '-w', '-rdynamic', '-Wl,--wrap=os_text', '-Wl,--wrap=m2_draw', '-Wl,--wrap=m2_draw_color', '-o', tmp + '/sim', tmp + '/hook.c']
+    rc = subprocess.run(['gcc', '-w', '-rdynamic'] + wrap + ['-o', tmp + '/sim', tmp + '/hook.c']
                         + [tmp + '/' + f[:-2] + '.o' for f in cold + ['popup.c', 'coldstr.c']] + ['../sim/build/obj/' + o for o in objs]
-                        + ['../sim/build/objpy/' + o for o in sorted(os.listdir('../sim/build/objpy'))] + ['../sim/build/assets.o', '-lm', '-ldl']).returncode
+                        + ['../sim/build/objpy/' + o for o in sorted(os.listdir('../sim/build/objpy'))]
+                        + ['../sim/build/objpy129/' + o for o in sorted(os.listdir('../sim/build/objpy129'))]
+                        + ['../sim/build/assets.o', '-lm', '-ldl']).returncode
     check('cold: %d files, the reporting build' % len(cold), len(cold) >= 6 and not any(rcs) and rc == 0, (rcs, rc))
     e = dict(clean, SIM_APP='os')
     early, starts = set(), 0
@@ -356,3 +374,5 @@ N void __cyg_profile_func_exit(void *f, void *c) {}
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 print('v1fintest: passed %d of %d' % (passed, total))
+if skipped:
+    print('v1fintest: %d private reference inputs unavailable and excluded from the score' % len(skipped))

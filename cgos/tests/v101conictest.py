@@ -25,12 +25,19 @@ def q(im):
     a = np.asarray(im, int)
     return np.stack([a[..., 0] >> 3, a[..., 1] >> 2, a[..., 2] >> 3], axis=2)
 
-cases = []
-for x in json.load(open('ref/scrape/index.json')):
-    if x['path'].startswith('Conic Graphs/'):
-        cases.append((x['path'][len('Conic Graphs/'):], x['keys'], 'ref/scrape/frames/%s.png' % x['frame']))
+cases, skipped = [], []
+if os.path.isfile('ref/scrape/index.json'):
+    for x in json.load(open('ref/scrape/index.json')):
+        if x['path'].startswith('Conic Graphs/'):
+            cases.append((x['path'][len('Conic Graphs/'):], x['keys'], 'ref/scrape/frames/%s.png' % x['frame']))
+else:
+    skipped.append('ref/scrape/index.json (private OS 02.20 frames absent here)')
 for n, v in sorted(json.load(open('v101conic_ref/keys.json')).items()):
-    cases.append(('os/' + n, v['sim'].split(), 'v101conic_ref/%s.png' % v['png']))
+    ref = 'v101conic_ref/%s.png' % v['png']
+    if os.path.isfile(ref):
+        cases.append(('os/' + n, v['sim'].split(), ref))
+    else:
+        skipped.append(ref)
 cases = [c for c in cases if not words or any(w in c[0] for w in words)]
 
 def one(c):
@@ -68,3 +75,6 @@ with ThreadPoolExecutor(8) as ex:
 for name, n, info in res:
     if n: print('%-44s %d  %s' % (name, n, info))
 print('v101conictest: passed %d of %d frames identical (%d pixels differ)' % (sum(n == 0 for _, n, _ in res), len(res), sum(max(n, 0) for _, n, _ in res)))
+if skipped:
+    print('v101conictest: %d private reference inputs unavailable and excluded from the score (%s)'
+          % (len(skipped), skipped[0]))
