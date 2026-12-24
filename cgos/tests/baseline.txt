@@ -137,7 +137,7 @@ v110mergetest 36 36
 v110filestest 39 39
 v110merge2test 54 54
 v101geomtest 735 789
-v110geomtest 72 72
+v110geomtest 76 76
 v101geom3test 25 25
 v101conictest 1059 1182
 v110conictest 109 109
@@ -196,7 +196,7 @@ locktest 154 154
 theme3test 144 144
 memfilestest 258 258
 py129test 111 111
-v200geomboxtest 159 159
+v200geomboxtest 161 161
 menunumtest 147 147
 edxfix5test 175 175
 purehunttest 342 342
