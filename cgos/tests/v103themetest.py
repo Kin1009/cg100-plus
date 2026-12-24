@@ -313,7 +313,7 @@ for n, (keys, extra, store, kinds) in S.items():
             on_row = near(im, p['sel_ink'], 2) & dilate(is_sel, 8)
             body = inside & ~same & ~on_row
             wrong = body & ~is_bg
-            if p.get('ex') and t == 'Femboy Dark':  # (its popups' own heart and sparkle, 7 x 7 in the panel's top corners)
+            if p.get('ex') and t.endswith('Dark'):  # (its popups' own heart and sparkle, 7 x 7 in the panel's top corners)
                 ys, xs = np.nonzero(inside)
                 if len(ys):
                     top = ys.min()

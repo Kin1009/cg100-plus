@@ -4002,7 +4002,7 @@ row	250	39	numineq.c:234 numineq.c:239 sci_phys.c:2255 +7	 and
 row	250	227	numineq.c:553	A coefficient must be real
 row	250	224	numineq.c:711 x_eqx.c:5388	The first coefficient is 0
 row	250	222	numineq.c:711	The numbers are too large
-row	250	86	offfx.c:72 offfx.c:254 theme.c:1975	ocbp @%0
+row	250	86	offfx.c:72 offfx.c:254 theme.c:1984	ocbp @%0
 row	250	86	offfx.c:171 offfx.c:174 offfx.c:189	off-black
 row	250	79	offfx.c:173 offfx.c:189	off-still
 row	250	66	offfx.c:189	off-crt
@@ -7624,8 +7624,10 @@ row	250	84	theme.c:84	Blueprint
 row	250	52	theme.c:85	Lemon
 row	250	48	theme.c:86	Retro
 row	250	162	theme.c:87	High Contrast Dark
-row	250	212	theme.c:1268	you've got this, cutie <3
-row	250	83	theme.c:1846	ocbi @%0
+row	250	113	theme.c:91	Femboy (Gay)
+row	250	156	theme.c:92	Femboy (Gay) Dark
+row	250	212	theme.c:1276	you've got this, cutie <3
+row	250	83	theme.c:1855	ocbi @%0
 row	250	164	usblink.c:86	USB: Not connected
 row	250	111	usblink.c:86	USB: Cable in
 row	250	131	usblink.c:86	USB: Connected
