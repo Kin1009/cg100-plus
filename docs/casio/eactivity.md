@@ -3,7 +3,7 @@
 eActivity keeps text, calculations, pictures and the work of other apps together on one page. It is a separate
 add-in, `EACT.g3a`. HOME has a cell for it.
 
-![A page with a heading, text, a calculation and a strip](../shots/csaio/eact-text.png)
+![A page with a heading, text, a calculation and a strip](../shots/casio/eact-text.png)
 
 ## Open it and make a page
 
@@ -11,7 +11,7 @@ add-in, `EACT.g3a`. HOME has a cell for it.
 2. On HOME, choose eActivity and press OK. If the file is missing, CG100+ says so and offers My Files.
 3. Choose New eActivity, press EXE, type a title and press EXE.
 
-![The list of pages](../shots/csaio/eact-list.png)
+![The list of pages](../shots/casio/eact-list.png)
 
 In the list, a letter key searches the titles. TOOLS has New, Search, Rename, Duplicate and Delete.
 
@@ -34,7 +34,7 @@ In the list, a letter key searches the titles. TOOLS has New, Search, Rename, Du
 | TOOLS | Insert, Line (copy, cut, paste, move), Memo, Page Title, and what fits the line |
 | BACK, HOME | saves and goes to the list, or to HOME |
 
-![TOOLS > Insert](../shots/csaio/eact-insert.png)
+![TOOLS > Insert](../shots/casio/eact-insert.png)
 
 ## Strips
 
@@ -44,14 +44,14 @@ Calculate, Graph&Table, Equation, Statistics, Distribution, Recursion, Num Ineq 
 Press EXE to open the strip and HOME to come back to the page. The strip has its own lists, functions and equations.
 What you had in the app itself is not changed.
 
-![A strip on the page](../shots/csaio/eact-page.png)
+![A strip on the page](../shots/casio/eact-page.png)
 
 ## Pictures
 
 Put PNG, JPEG, BMP or `.CUI` files in the `My files` folder from a computer. Then press TOOLS > Insert > Picture. A big
 picture is made to fit the screen. A file that can't be read gives "Can't use this picture" and adds nothing.
 
-![A picture on the page](../shots/csaio/eact-picture.png)
+![A picture on the page](../shots/casio/eact-picture.png)
 
 ## Files
 

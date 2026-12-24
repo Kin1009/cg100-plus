@@ -1,4 +1,4 @@
-# csaio: eActivity, Link, a password, and more maths
+# casio: eActivity, Link, a password, and more maths
 
 ## In short
 
@@ -14,7 +14,7 @@
   screens look different or sit somewhere else. The table below lists each one.
 - **This merged version has not run on a real calculator.** Everything here was checked in the PC simulator.
 
-How to use each part, with pictures: [docs/csaio](../csaio/README.md).
+How to use each part, with pictures: [docs/casio](../casio/README.md).
 
 ## What this replaces
 

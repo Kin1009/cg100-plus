@@ -15,8 +15,8 @@ one point that fits them all.
 
 | | |
 |---|---|
-| ![Any, the last row](../shots/csaio/any-list.png) | ![How many letters](../shots/csaio/any-letters.png) |
-| ![Two equations](../shots/csaio/any-setup.png) | ![The answer](../shots/csaio/any-result.png) |
+| ![Any, the last row](../shots/casio/any-list.png) | ![How many letters](../shots/casio/any-letters.png) |
+| ![Two equations](../shots/casio/any-setup.png) | ![The answer](../shots/casio/any-result.png) |
 
 Limits:
 
@@ -31,7 +31,7 @@ In Calculate, turn on SETTINGS > Unlimited Integers. Whole-number answers then s
 (1000! has 2568). It works with + - × ÷, powers, factorials, brackets, GCD, LCM, MOD, nPr, nCr and roots that come out.
 Ans and the letters A to Z keep every digit too. FORMAT shows the answer as ten digits.
 
-![60! with all 82 digits](../shots/csaio/big-factorial.png)
+![60! with all 82 digits](../shots/casio/big-factorial.png)
 
 A line with anything else in it, such as π or sin, gives CASIO's usual answer. So does everything with the setting off.
 
@@ -48,7 +48,7 @@ Question, the two keys still do nothing while you type: press EXE first.
 
 | | |
 |---|---|
-| ![TOOLS while a coefficient is typed](../shots/csaio/tools-typing.png) | ![SETTINGS while a list is typed](../shots/csaio/settings-typing.png) |
+| ![TOOLS while a coefficient is typed](../shots/casio/tools-typing.png) | ![SETTINGS while a list is typed](../shots/casio/settings-typing.png) |
 
 ## Question
 
@@ -61,12 +61,12 @@ Question lists the types of exam question. Each type has a picture.
 
 | | |
 |---|---|
-| ![The list of types](../shots/csaio/question-list.png) | ![A search](../shots/csaio/question-search.png) |
+| ![The list of types](../shots/casio/question-list.png) | ![A search](../shots/casio/question-search.png) |
 
 The newest types have their own pictures too: Largest or Smallest, Circle, Gradient from First Principles, Percentage
 Error and Sequence. With Edexcel as the exam board there are two more, Normal Approximation and Ladder.
 
-![Largest or Smallest, Circle and First Principles](../shots/csaio/question-new.png)
+![Largest or Smallest, Circle and First Principles](../shots/casio/question-new.png)
 
 The search also finds apps, settings and commands, below the types. EXE on one opens it as HOME's search does, and BACK
 then goes to HOME's search with your word still there.

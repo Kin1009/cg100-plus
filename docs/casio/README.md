@@ -32,7 +32,7 @@ Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and P
 
 ## HOME
 
-![HOME, first and last page](../shots/csaio/home.png)
+![HOME, first and last page](../shots/casio/home.png)
 
 - After Casio's apps come **Question**, **Link**, **eActivity** and **Science**, then add-ins in storage.
 - `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M).
@@ -40,19 +40,19 @@ Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and P
 - `CATALOG` searches every app, tool, formula and setting.
 - With Country set to International, the apps are in the order of Casio's international models.
 
-![An app that is not built yet](../shots/csaio/coming-soon.png)
+![An app that is not built yet](../shots/casio/coming-soon.png)
 
 ## The first-start pages
 
-![The first-start pages](../shots/csaio/first-start-1.png)
-![Exam board and first choices](../shots/csaio/first-start-2.png)
+![The first-start pages](../shots/casio/first-start-1.png)
+![Exam board and first choices](../shots/casio/first-start-2.png)
 
 Seven pages, shown once after installing. `OK` goes on, `BACK` skips. The last page sets Theme, Full Screen, Power Mode,
 Start in CG100+ and Question on HOME. When a password is set, choosing Start in CG100+ asks for it.
 
 ## Themes and popups
 
-![Femboy Dark](../shots/csaio/femboy-dark.png)
+![Femboy Dark](../shots/casio/femboy-dark.png)
 
 - **Femboy Dark** is new: the Femboy theme's bars on a dark page, with its heart and sparkle on popups.
 - In dark themes a popup has one light frame and Casio's black shadow.
@@ -74,7 +74,7 @@ Start in CG100+ and Question on HOME. When a password is set, choosing Start in 
 - With the + off, 477 key sequences were compared with `main`. All end on the same screen but those on the Exam Mode page,
   where the message has other words.
 - 48 screens were looked at side by side in Light and in Femboy Dark:
-  [1](../shots/csaio/light-and-femboy-dark-1.png), [2](../shots/csaio/light-and-femboy-dark-2.png),
-  [3](../shots/csaio/light-and-femboy-dark-3.png), [4](../shots/csaio/light-and-femboy-dark-4.png).
+  [1](../shots/casio/light-and-femboy-dark-1.png), [2](../shots/casio/light-and-femboy-dark-2.png),
+  [3](../shots/casio/light-and-femboy-dark-3.png), [4](../shots/casio/light-and-femboy-dark-4.png).
 - The numbers for each suite, the sizes and what is not known yet are in
-  [REPORT-csaio.md](../reports/REPORT-csaio.md).
+  [REPORT-casio.md](../reports/REPORT-casio.md).

@@ -7,9 +7,9 @@ All of this is there with the + on. With the + off, these screens are Casio's ow
 This is System's last row (`User Name` with the + off). The rest of System is as on `main`, except that
 Start in CG100+ stays on while there is a password.
 
-![System's last row, and its page](../shots/csaio/system-password.png)
+![System's last row, and its page](../shots/casio/system-password.png)
 
-![Making a password](../shots/csaio/password-make.png)
+![Making a password](../shots/casio/password-make.png)
 
 To make a password:
 
@@ -20,7 +20,7 @@ To make a password:
 
 Start in CG100+ is then turned on, and it stays on while there is a password.
 
-![The lock screen, and TOOLS for a forgotten password](../shots/csaio/password-lock.png)
+![The lock screen, and TOOLS for a forgotten password](../shots/casio/password-lock.png)
 
 - CG100+ asks for the password when it starts and after `ON`.
 - With no key for one minute, the lock screen turns the calculator off.
@@ -42,7 +42,7 @@ Start in CG100+ is then turned on, and it stays on while there is a password.
 
 ## Link
 
-![Link with no cable, with a cable, and with a computer](../shots/csaio/link.png)
+![Link with no cable, with a cable, and with a computer](../shots/casio/link.png)
 
 HOME > Link. The line at the top changes by itself:
 
@@ -65,19 +65,19 @@ cable goes in, because that page asks for the cable.
 
 ## CATALOG: Sci Constants and Formulae
 
-![CATALOG > Sci Constants](../shots/csaio/catalog-constants.png)
+![CATALOG > Sci Constants](../shots/casio/catalog-constants.png)
 
 In Calculate press `CATALOG`, then `A` for Sci Constants. Choose a group, then a constant. `OK` puts it in the line.
 With Country set to International, Sci Constants is row 6.
 
-![CATALOG > Formulae](../shots/csaio/catalog-formulae.png)
+![CATALOG > Formulae](../shots/casio/catalog-formulae.png)
 
 The row after it is Formulae: the formula booklet, what to know by heart, the GCSE sheet, the unit circle and exact
 values. They are the screens `main` has in Database. Exam Board in Calculate's `SETTINGS` picks AQA or Edexcel.
 
 ## Periodic Table
 
-![The table, zoomed in, an element, and TOOLS](../shots/csaio/periodic-table.png)
+![The table, zoomed in, an element, and TOOLS](../shots/casio/periodic-table.png)
 
 HOME > Periodic Table (`ALPHA` and its letter, or choose it). It is Casio's table, opened directly.
 

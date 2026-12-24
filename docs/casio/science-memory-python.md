@@ -2,7 +2,7 @@
 
 ## Science
 
-![Science, Chemistry, a result](../shots/csaio/science.png)
+![Science, Chemistry, a result](../shots/casio/science.png)
 
 - **HOME > Science** (`ALPHA 4`, the letter P) has **Chemistry** and **Biology**. They are the pages `main` has in Database.
 - Pick a topic, then a form. Fill in what the question gives and leave out what it asks for, then `NEXT TAB`: the answer
@@ -15,7 +15,7 @@ What each form does: [REPORT-sci-chem.md](../reports/REPORT-sci-chem.md), [REPOR
 
 ## Memory
 
-![Files, TOOLS, the editor](../shots/csaio/light-and-femboy-dark-4.png)
+![Files, TOOLS, the editor](../shots/casio/light-and-femboy-dark-4.png)
 
 - Memory opens on **Storage Memory**: your files and folders. **Main Memory** is the other tab.
 - `OK` opens a folder or a file. `TOOLS` has Edit, New File, New Folder, Copy and the rest.
