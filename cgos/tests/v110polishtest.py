@@ -445,6 +445,8 @@ for t, full, n, ims, last in par(busy, [(t, f) for t in THEMES + ['Light'] for f
     x1 = Wd - fx
     a = ims[0][fy:fy + 23, x1 - 40:x1]
     fb = 'Femboy' in t
+    if '(Gay)' in t:                            # (GAYTHEME: its gradient ends further from the bar's middle colour)
+        bar = rgb(((0x50 >> 3) << 11) | ((0x49 >> 2) << 5) | (0xCC >> 3))
     ok = between(a, bar, ink, 40 if fb else 12)
     inkpx = (np.abs(a - bar).max(2) > 60).sum()
     yy, xx = np.nonzero(np.abs(a - bar).max(2) > 60)     # (the ring: the four corners round it are bare bar, not a box)
