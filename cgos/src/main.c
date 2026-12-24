@@ -15,6 +15,7 @@
 #include "elog.h"
 #include "usblink.h"
 #include "lock.h"
+#include "cgupdate.h"
 
 bool os_full_screen;
 int os_backlight;
@@ -88,7 +89,7 @@ int main(void)
         elog_app(NULL);
         os_last_app = app;
         vars_app_leave();       /* SAVE1: the app's state record (written at the top of the loop) */
-        if(next == GO_QUIT)
+        if(next == GO_QUIT || cgu_go)       /* (cgu_go: CG100+ Update, cgupdate.c) */
             break;
     }
 leave:
@@ -104,5 +105,6 @@ leave:
     elog_flush();             /* V101CRASH: errors since the last pause */
     backlight_restore();      /* the OS's own level again */
     cg_quit();
+    cgu_leave();              /* CG100+ Update: the launcher does it now */
     return rc;
 }

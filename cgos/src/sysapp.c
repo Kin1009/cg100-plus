@@ -20,6 +20,7 @@
 #include "website.h"
 #include "mytheme.h"
 #include "country.h"
+#include "cgupdate.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -740,11 +741,13 @@ static os_next_t version_page(void)
             /* V1GIAC: the licence's notice (GPL-3 section 5(d)) as one more Tools item, with the extras only
                (Casio's own list stays one item). V101TLB: in both builds (CG100+ is GPL-3 without giac too),
                a page of its own with where the source is */
-            static popitem_t const t[2] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 } };
-            int p = sys_list("Tools", t, os_extras ? 2 : 1, draw_version);
+            static popitem_t const t[3] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "CG100+ Update", NULL, 0 } };
+            int p = sys_list("Tools", t, !os_extras ? 1 : cgu_here() ? 3 : 2, draw_version);
             if(p == 0)
                 popup_message("OS Update: leave CG100+", "and use the OS's System app", draw_version);
             else if(p == 1 && licence_page() == GO_HOME)
+                return GO_HOME;
+            else if(p == 2 && cgu_page() == GO_HOME)
                 return GO_HOME;
         }
     }
