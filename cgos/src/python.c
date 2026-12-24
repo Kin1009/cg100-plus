@@ -926,7 +926,7 @@ static bool catalog(py_word_t *out)
         { "matplotlib.pyplot", PW_PYPLOT }, { "turtle", PW_TURTLE }, { "casioplot", PW_CASIOPLOT }, { "Symbol", PW_SYMBOL }, { "All", 0 },
         { "os", PW_OS }, { "time", PW_TIME } };       /* PY129: the + only */
     int const n_groups = os_extras ? 10 : 8;
-    if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
+    if(!py_words()) { popup_message("Catalog needs OS 02.20 word table", "os/time words available with Extras on", screen_behind); return false; }
     popitem_t root[10], *it = malloc(py_words() * sizeof *it);
     char low[26][2];
     found = malloc(py_words() * sizeof *found);

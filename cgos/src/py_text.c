@@ -187,7 +187,7 @@ static py_word_t const own[] = {
 };
 #define OWN ((int)(sizeof own / sizeof *own))
 static int words_n(void);
-int py_words(void) { int n = words_n(); return n && os_extras ? n + OWN : n; }
+int py_words(void) { int n = words_n(); return os_extras ? n + OWN : n; }
 static bool rom_word(int i, py_word_t *w);
 /* both lists as one, by letter: Casio's word first where they are alike */
 static int order_of(char const *a, char const *b)
@@ -202,9 +202,15 @@ static int order_of(char const *a, char const *b)
 bool py_word(int i, py_word_t *w)
 {
     if(!os_extras) return rom_word(i, w);
+    int n = words_n();
+    if(!n) {                            /* OS 02.00 / no ROM word table: expose only the + extras */
+        if(i < 0 || i >= OWN) return false;
+        *w = own[i];
+        return true;
+    }
     static short at[OWN];               /* the place of each of own[] in the whole list */
     static bool made;
-    if(!made && words_n()) {
+    if(!made) {
         made = true;
         for(int k = 0, r = 0; k < OWN; k++) {
             /* (its letters end with the row before the signs: +) */
@@ -214,7 +220,7 @@ bool py_word(int i, py_word_t *w)
     }
     int before = 0;
     for(int k = 0; k < OWN; k++) {
-        if(at[k] == i) { if(!words_n()) return false; *w = own[k]; return true; }
+        if(at[k] == i) { *w = own[k]; return true; }
         before += at[k] < i;
     }
     return rom_word(i - before, w);
