@@ -207,7 +207,6 @@ os_next_t db_run(void)
         db_preset_title = db_preset_words = NULL;
         bool home = what == 0 ? (arg >= 1 ? db_elem_open(arg) : db_table_run())
                   : what == 1 ? (arg >= 0 ? db_const_open(arg) : db_const_run())
-                  : what == 3 ? (arg > 0 ? learn_open(arg - 1) : learn_run())     /* V110MERGE2: Formulae (arg: catalog.c's SC_LEARN row) */
                   : title ? cudb_open_title(title) : words ? cudb_search(words) : cudb_run();
         db_img_free();
         os_key_last = home ? K_HOME : K_BACK;

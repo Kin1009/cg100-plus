@@ -54,7 +54,7 @@ BASE = '1 1 1 PLUS 2 EXE SQRT 8 EXE'
 # (what is behind has no blinking cursor in the rows compared: a lit row or an answer)
 SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP'  # (Display Settings, on Behind Menus)
 POP = {'a list': BASE + ' TOOLS', 'the catalog': BASE + ' CATALOG', 'settings': BASE + ' SETTINGS', 'a choice': SET + ' DOWN OK', 'a question': 'TOOLS',
-       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'SQRT DOWN OK OK DOWN OK', 'database search': 'SQRT TOOLS 5'}
+       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'OK CATALOG XTT OK DOWN', 'database search': 'SQRT TOOLS 5'}
 
 
 def panel(im):
@@ -88,7 +88,7 @@ def shape(im, y0, y1, x0, w):
 
 if 'frame' in PARTS:
     L = dict(zip(POP, par(lambda k: panel(sim(POP[k], style=CASIO)), POP)))
-    L['database search'] = (53, 184)    # (a lit row behind its last rows)
+    L['database search'] = (35, 202)    # (the table's black cells run on beside its last row)
     J = [(t, n, AUTO) for t in THEMES for n in POP] + [('Light', n, s) for n in POP for s in (DARKEN, MORE)]
     for (t, n, s), im in zip(J, par(lambda j: sim(POP[j[1]], j[0], j[2]), J)):
         y0, y1 = L[n]
@@ -116,7 +116,7 @@ def one_to_one(a, b):                   # {colour of a: its colour in b}, or Non
 DOT = np.zeros((216, 384), bool)
 for y in range(216): DOT[y, y & 1::2] = True
 
-BG = {'Display Settings': (SET, SET + ' OK'), 'Periodic Table': ('SQRT DOWN RIGHT', 'SQRT DOWN RIGHT OK'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
+BG = {'Display Settings': (SET, SET + ' OK'), 'Periodic Table': ('SQRT RIGHT', 'SQRT RIGHT OK'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
 if 'behind' in PARTS:
     Q = {n: panel(sim(k[1], style=CASIO)) for n, k in BG.items()}
     J = [(t, n, s) for t in ['Light'] + THEMES for n in BG for s in (CASIO, DARKEN, MORE)]

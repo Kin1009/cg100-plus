@@ -210,7 +210,7 @@ def ys(log, s):
 t = last(run('CATALOG ' + word('csv')))
 check('HOME\'s search CSV: v110files\' Save as CSV and Open a CSV first', t[1:3] == ['Save as CSV  My files', 'Open a CSV  My files'], t)
 t = last(run('CATALOG ' + word('csv') + ' EXE'))
-check('... EXE: its card says where, whole (TOOLS > CSV > Save As > My files)', has(t, 'TOOLS > CSV > Save As > My files'), t)
+check('... EXE: its card says where, whole (TOOLS > CSV > Save As > My files)', 'TOOLS > CSV > Save As > My files' in ' '.join(t), t)       # (a card wraps a long row)
 t = last(run('CATALOG ' + word('colour') + ' EXE DOWN'))       # (V200ANIM: one row lower, after Start-up)
 check('HOME\'s search COLOUR, EXE: Display Settings with Graph Lines and the two accessibility rows together',
       'Display Settings' in t and t[-5:-1] == ['Large Text', 'Smooth Text', 'Colour-blind Safe', 'Graph Lines'], t)      # (V200SMOOTH: Question on HOME one below)

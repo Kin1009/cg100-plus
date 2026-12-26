@@ -136,8 +136,9 @@ static void find_data(void)
 #endif
 }
 
-static char const *sym(int n) { return recs ? (char const *)recs + 52 * (n - 1) : ""; }
-static uint8_t const *config(int n) { return recs ? recs + 52 * (n - 1) + 4 : (uint8_t const *)""; }
+static uint8_t const no_rec[52];         /* (an OS with no table of elements: a record is read by its bytes, not as text) */
+static char const *sym(int n) { return recs ? (char const *)recs + 52 * (n - 1) : (char const *)no_rec; }
+static uint8_t const *config(int n) { return recs ? recs + 52 * (n - 1) + 4 : no_rec; }
 static int flags(int n) { return recs ? recs[52 * (n - 1) + 34] << 8 | recs[52 * (n - 1) + 35] : 0; }
 static char const *def_weight(int n) { return recs ? (char const *)recs + 52 * (n - 1) + 36 : ""; }
 static char const *ename(int n) { return strs ? strs[n - 1] : ""; }

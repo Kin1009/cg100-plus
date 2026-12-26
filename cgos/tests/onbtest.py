@@ -149,6 +149,8 @@ TOO = ' '.join(['OK'] * 6)                                         # OK alone to
 NEW = {'SIM_SUBJ': 'fresh'}                                        # ... as somebody who leaves the subjects as they are: A-level Maths, no icons
 HOME_FRAME = sim('', extra=dict(NEW, SIM_HOMEQ='0'))[0]            # HOME at start, the tour counted as shown (as every suite)
 HOME_ON = sim('', extra=NEW)[0]
+HOME_END = sim('UP', extra=dict(NEW, SIM_HOMEQ='0'))[0]            # ... its last row, which shows if Question is there
+HOME_END_ON = sim('UP', extra=NEW)[0]
 VHOME = sim('', extra={'SIM_VANILLA': '1'})[0]
 W_SCREEN = 384
 
@@ -291,8 +293,8 @@ out, err, cfg, _ = fresh(TO[6] + ' OK')
 check('choices: Question on HOME is On unless switched off (HOME has the cell)', out == HOME_ON and (cfg is None or cfg[12 + HQ] == 1), cfg and cfg[12 + HQ])
 _, err, _, _ = fresh(TO[6] + ' DOWN')
 check('choices: DOWN from Start goes round to Look, and says what is in it', any(s.startswith('Theme, Full Screen') for s in words(err)), words(err))
-out, err, cfg, _ = fresh(group(5, 'OK HOME'))
-check('choices: Question on HOME OK: Off, saved, HOME is without the cell', cfg and cfg[12 + HQ] == 0 and out == HOME_FRAME and out != HOME_ON, cfg and cfg[12 + HQ])
+out, err, cfg, _ = fresh(group(5, 'OK HOME UP'))
+check('choices: Question on HOME OK: Off, saved, HOME is without the cell', cfg and cfg[12 + HQ] == 0 and out == HOME_END and out != HOME_END_ON, cfg and cfg[12 + HQ])
 out, err, cfg, _ = fresh(group(5, 'OK OK HOME'))
 check('choices: ... OK again: On', cfg and cfg[12 + HQ] == 1 and out == HOME_ON)
 out, err, cfg, _ = fresh(group(5, 'DOWN DOWN DOWN OK'))

@@ -1952,6 +1952,7 @@ static void solve_shown(char const *lab, expr_t *e)
     fprintf(stderr, "= %s%s\n", lab ? lab : "", t);
 }
 void home_preview(void) __attribute__((weak));   /* (tests/recurvalues.py links without home.c) */
+int home_eact(void) __attribute__((weak));
 /* V200SELFTEST: the self-test's checks (selftest.c), its own player pressing the keys, as main.c starts one. SIM_SELFTEST=n: the nth, a line
    "ST n sum" for each screen it compares; SIM_STDIR=<folder>: those screens as pictures too, n-look.ppm; SIM_SELFTEST=list: their names */
 static int st_from(void) { char const *s = getenv("SIM_SELFTEST"); return s ? atoi(s) : -1; }
@@ -2043,10 +2044,9 @@ int main(int argc, char **argv)
     /* V1ONB: every suite starts at HOME, so the welcome tour counts as shown; SIM_ONBOARD=1 keeps what was
        saved (none: a first start, the tour at once; onbtest.py) */
     if(!getenv("SIM_ONBOARD")) set_v[SI_WELCOME] = ONB_VERSION;
-    /* V102: Question on HOME is Off by default on a calculator (Sayer, 19 Dec). The suites were recorded with the cell
-       there, so the sim turns it on, as it marks the tour shown; SIM_HOMEQ=0 or the tour's own runs (SIM_ONBOARD)
-       keep the real default (v102test checks that) */
-    if(!getenv("SIM_ONBOARD") && !(getenv("SIM_HOMEQ") && getenv("SIM_HOMEQ")[0] == '0')) set_v[SI_HOMEQ] = 1;
+    /* V102: Question on HOME. The suites were recorded with the cell there; SIM_HOMEQ=0 takes it off (it is On by
+       default here, so leaving the default would keep it), and the tour's own runs (SIM_ONBOARD) keep the default */
+    if(!getenv("SIM_ONBOARD")) set_v[SI_HOMEQ] = !(getenv("SIM_HOMEQ") && getenv("SIM_HOMEQ")[0] == '0');
     cg_clock_init();            /* CLK1: as lib's cg_init (the fake registers: the OS's clock) */
     settings_power_apply();     /* ... and main.c's Power Mode */
     if(getenv("SIM_THEME")) {

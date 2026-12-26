@@ -324,6 +324,7 @@ def t_fuzz():
 def t_lang():
     """System > Language: CG100+'s words in French, what the person typed never (a title, a line, a memo or a strip called as
     one of CASIO's own words: Tools is Outils, Line is Ligne)"""
+    words = b'Langdata.l0' in open(os.environ['CG100_OS'], 'rb').read()     # (the stand-in for CASIO's OS has no other language)
     st = new()
     def texts(*a, **env):
         t = run(st, *a, SIM_LANG='fr', **env).stderr.decode('latin-1').split('\nKEY ')[-1]
@@ -334,9 +335,9 @@ def t_lang():
     t = texts('')
     check('lang: a title in the list', 'Tools' in t and 'Outils' not in t, t)
     t = texts('EXE SHIFT UP')
-    check('lang: title, line and strip on the page', 'Tools' in t and 'Outils' not in t and t.count('Line') >= 2 and 'Ligne' not in t and 'Ajouter' in t, t)
+    check('lang: title, line and strip on the page', 'Tools' in t and 'Outils' not in t and t.count('Line') >= 2 and 'Ligne' not in t and ('Ajouter' in t or not words), t)
     t = texts('EXE SHIFT UP TOOLS')
-    check('lang: the menu over it is in French', 'Ajouter' in t and 'Ligne' in t and 'Tools' in t, t)
+    check('lang: the menu over it is in French', (('Ajouter' in t and 'Ligne' in t) or not words) and 'Tools' in t, t)
     t = texts('TOOLS DOWN DOWN EXE')
     check('lang: the title being changed', 'Tools' in t and 'Outils' not in t, t)
     run(st, 'EXE SHIFT UP TOOLS NEXTTAB 7', '~Line', 'EXE IDLE', SIM_LANG='fr')

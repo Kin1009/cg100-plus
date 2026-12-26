@@ -731,6 +731,7 @@ with ThreadPoolExecutor(16) as ex:
     # Setup tab's calculation 2-Variable, Results tab, TOOLS > Comment > Correlation
     q10_rows = rows(run('HOME CATALOG ' + ' '.join(LETTER[c] for c in 'CORRELATIO')))
     q10_opt = {w: said(run('HOME CATALOG ' + ' '.join(LETTER[c] for c in w))) for w in ('STRONG', 'MODERATE')}
+    q10_opt = {w: v[v.index('Search: ' + w):] if 'Search: ' + w in v else v for w, v in q10_opt.items()}     # (not HOME's own words under it)
     off21 = said(run(SEARCH('CORRELATION') + ' EXE', True))
     Q10X = [(284, 421), (387, 465), (448, 476), (500, 506), (552, 540), (595, 547), (622, 556)]   # page 12, axes x=197, y=681
     q10_pts = [(x - 197, 681 - y) for x, y in Q10X]
@@ -1917,6 +1918,7 @@ check('Jun19 Q10 B1: the crosses %s (r<0: %s), on a line ("Near 1, -1: %s (%s)";
       (q10_up, q10_down, q10_str, q10_line, q10_spread) == ('rise', 'fall', 'strong', 'line', 'scattered')
       and q10_r < -0.9 and q10_pick == ['strong negative'] and not any('moderate' in l for l in co_home),
       '-> %r %r' % (q10_m2 and q10_m2.groups(), q10_m3 and q10_m3.groups()))
+q10_com = [l.replace('\x87', '-') for l in q10_com]           # (Casio's own minus sign)
 q10_cr = next((m.group(1) for m in (re.fullmatch(r'r=(-?\d\.\d+), n=7', l) for l in q10_com) if m), '')
 check('Jun19 Q10 cross-check from HOME: the crosses in Statistics, 2-Variable, TOOLS > Comment > Correlation: r=%s (python %.4f),'
       ' "Strong negative correlation" (the Comment\'s Strong: |r| >= 0.7), the row\'s word' % (q10_cr, q10_r),

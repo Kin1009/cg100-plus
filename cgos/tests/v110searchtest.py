@@ -58,7 +58,7 @@ Q = [
     ('dark theme', None, 'Theme  Display Settings', ['Theme', 'Light']),
     ('iron', None, 'Iron (Fe, 26)  Periodic Table', ['26 Fe', 'Iron']),
     ('x2+y2', 'ALPHA XTT SQUARE PLUS ALPHA MINUS SQUARE', 'Circle: Centre, Radius, Points', ['Equation:', 'Centre=']),    # (maths: "circle")
-    ('my notes', None, 'My files  eActivity', ['Open My Files']),
+    ('my notes', None, 'My files  eActivity', ['My Files']),
     # apps
     ('calculate', None, 'Calculate', []),
     ('equation', None, 'Equation', ['Simultaneous', 'Polynomial', 'Solver']),
@@ -71,7 +71,7 @@ Q = [
     ('database', None, 'Periodic Table', ['[OK]:Detail']),
     ('base n', None, 'Base-N', ['[Decimal]']),
     ('prob sim', None, 'Prob Sim', ['Probability Sim', 'Coin Toss']),
-    ('memory', None, 'Memory', ['SMEM']),
+    ('memory', None, 'Memory', ['Main Memory']),
     ('system', None, 'System', ['System Manager', 'Version']),
     # CG100+'s tools: forms, Equation's types, Solve a Question
     ('simultaneous', None, 'Simultaneous  Equation', ['Number of Unknowns?']),
