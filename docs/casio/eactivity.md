@@ -1,13 +1,13 @@
 # eActivity
 
 eActivity keeps text, calculations, pictures and the work of other apps together on one page. It is a separate
-add-in, `EACT.g3a`. HOME has a cell for it.
+add-in, `EACT.g3a`, with a part of its own, `CGEACT.CGP`. HOME has a cell for it.
 
 ![A page with a heading, text, a calculation and a strip](../shots/casio/eact-text.png)
 
 ## Open it and make a page
 
-1. Copy `EACT.g3a` to the calculator's storage, next to `CGOS.g3a`.
+1. Copy `EACT.g3a` and `CGEACT.CGP` from the same build to the calculator's storage, next to `CGOS.g3a`.
 2. On HOME, choose eActivity and press OK. If the file is missing, CG100+ says so and offers My Files.
 3. Choose New eActivity, press EXE, type a title and press EXE.
 

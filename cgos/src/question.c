@@ -116,10 +116,9 @@ int question_pick(int last)
         int k = key_wait(), n = nq();
         if(k == K_HOME) return -2;
         if(k == K_BACK || k == K_AC || k == K_PREVTAB) return -1;
-        if(k == K_UP) qsel = (qsel + n - 1) % n;
-        else if(k == K_DOWN) qsel = (qsel + 1) % n;
-        else if(k == K_PGDOWN) { qsel += 3; if(qsel >= n) qsel = n - 1; }
-        else if(k == K_PGUP) { qsel -= 3; if(qsel < 0) qsel = 0; }
+        if(k == K_UP || k == K_DOWN) qsel = list_step(k, qsel, n);     /* V200HOLD: a held key stops at the end */
+        else if(k == K_PGDOWN) { qsel += 3; if(qsel >= n) qsel = n - 1; page_on(k, qsel, n); }
+        else if(k == K_PGUP) { qsel -= 3; if(qsel < 0) qsel = 0; page_on(k, qsel, n); }
         else if(k == K_OK || k == K_EXE || k == K_RIGHT || k == K_NEXTTAB) { key_wait_release(); return list[qsel]; }
         else if(letter_key(k)) {
             /* the search by words, over this screen (with ALPHA before it or not: no letter's key does anything else here) */

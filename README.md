@@ -60,7 +60,7 @@ You need an fx-CG100 / Graph Math+ and a Windows or Linux computer.
 
 New in 2.0.0 so far:
 
-- **eActivity**: pages that mix text, calculations, pictures and the work of other apps. It is a second add-in, `EACT.g3a` ([how to use it](docs/casio/eactivity.md)).
+- **eActivity**: pages that mix text, calculations, pictures and the work of other apps. It is a second add-in, `EACT.g3a` with its part `CGEACT.CGP` ([how to use it](docs/casio/eactivity.md)).
 - A password for CG100+ ([guide](docs/casio/README.md)).
 - Simultaneous > Any, for equations of any kind in up to 6 letters.
 - Dyna Graph, Conic Graphs, 3D Graph, Geometry, Financial and Python.
@@ -81,7 +81,7 @@ Linux x86_64, with curl, git, cmake, make, gcc, python3 with Pillow, and libpng:
     git clone https://github.com/PointOfPressure/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
     ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/CG*.CGP
-    ./build.sh eactivity            # eactivity/EACT.g3a
+    ./build.sh eactivity            # eactivity/EACT.g3a and its part eactivity/CGEACT.CGP
 
 Copy `CGOS.g3a` and the `CG*.CGP` files (all, or those you want: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) to the calculator in USB Flash mode. The simulator, the screen tests and building the toolchain yourself
 are in [docs/DEVELOPING.md](docs/DEVELOPING.md).
