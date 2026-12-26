@@ -24,6 +24,8 @@
 - simulttest.py: simultaneous equations vs reviewed answers (simulttest_expected.txt).
 - anytest.py: Equation > Simultaneous > Any: the first point of 2 to 6 equations of any kind vs SymPy's answers
   (anytest_cases.txt), and its screens, messages, AC and saved state.
+- ourstest.py: screens CG100+ gained with the password, eActivity, Science, Question's categories and CATALOG, key by key
+  from HOME, so a merge of a newer main can't drop one unseen (`-v`, `SIM_BIN=sim`).
 - ineqtest.py: inequalities vs reviewed answers (ineqtest_expected.txt; --update after checking by hand).
 - inttest.py (SymPy): every integral in inttest_cases.txt must integrate and differentiate back.
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.

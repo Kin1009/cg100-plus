@@ -91,7 +91,7 @@ Everything here ran in the PC simulator with an OS 02.20 image. Each suite is in
 | Suite | What it covers |
 |---|---|
 | `locktest` | the password's files and hashes, wrong tries, the recovery code, Exam Mode, damaged files |
-| `linktest`, `v110linktest` | cables in and out, chargers, a computer, sleep, power off, and that no other screen opens a box |
+| `v110linktest` | cables in and out, chargers, a computer, sleep, power off, and that no other screen opens a box |
 | `cntrytest`, `searchtest`, `homesearchtest` | CATALOG's order in each country, and search |
 | `v110learntest` | Formulae |
 | `v1dbtest` | the Periodic Table and the constants against frames of the real OS |

@@ -2404,7 +2404,7 @@ int main(int argc, char **argv)
     if(argc > 1 && !strcmp(argv[1], "--big")) {
         /* KINBIG: Unlimited Integers (bigint.c) as calc.c uses it, one ASCII line per input line, Ans carried on:
            "W <digits>" a whole answer, "F <value>" another, "LONG", "STOP" (SIM_STOPAT=n: AC at the nth look of a line)
-           or "-" (not one for it), then what the evaluator alone says; "@sci" is the last whole answer by FORMAT */
+           or "-" (not one for it), then what the evaluator alone says; "@sci" is the last whole answer by FORMAT, "@factor N" the prime factors of N */
         char *in = malloc(8192), last[BI_DIGITS + 3] = "0", sci[48];
         while(fgets(in, 8192, stdin)) {
             in[strcspn(in, "\r\n")] = 0;
@@ -2417,6 +2417,20 @@ int main(int argc, char **argv)
                 m2_to_linear(e, lin, sizeof lin);
                 printf("%s\n", lin);
                 m2_free(e);
+                continue;
+            }
+            if(!strncmp(in, "@factor ", 8)) {       /* "2^3*7", "?" after it: the last one is not split; "-" */
+                bool rest;
+                work_begin();
+                char *f = bi_factors(in + 8, &rest);
+                work_end();
+                bool up = false;
+                for(uint8_t *q = (uint8_t *)f; q && *q; q++) {
+                    if(*q == 0xE5) { if(!up) putchar('^'); up = true; putchar(*++q - 0xC0 + '0'); }
+                    else { up = false; putchar(*q == 0xA9 ? '*' : *q); }
+                }
+                puts(f ? rest ? "?" : "" : bi_stopped ? "STOP" : "-");
+                free(f);
                 continue;
             }
             fn_prep(in, 8192);

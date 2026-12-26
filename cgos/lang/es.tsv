@@ -17715,7 +17715,7 @@ Unit vector: ①1②⑥0③⑥1	Vector unitario: ①1②⑥0③⑥1
 UnitV needs a vector	UnitV pide un vector
 Units: %s	Unidades: %s
 Unlimited Integers	Enteros ilimitados
-Unlimited Integers: whole numbers up to 2700 digits (1000!)	Enteros ilimitados: números enteros de hasta 2700 cifras (1000!)
+Unlimited Integers: whole numbers up to 2700 digits (1000!). SHIFT FORMAT > Prime Factorization works on them too	Enteros ilimitados: números enteros de hasta 2700 cifras (1000!). SHIFT FORMAT > Factores primos también funciona con ellos
 Unsigned	Sin signo
 Until accel	Hasta acel.
 Until t is that	Hasta que t sea eso
@@ -22599,3 +22599,4 @@ Type the equation as printed	Escriba la ecuación tal como está
 Motion, Projectiles	Movimiento y tiros
 No password	Ninguna
 New Page (list)	Nueva
+Factors (last one not split)	Factores (último sin descomponer)

@@ -193,7 +193,7 @@ py129test 149 149
 pycmptest 797 797
 py129libtest 93 93
 py129safetest 69 69
-v200kinbigtest 7248 7248
+v200kinbigtest 7927 7927
 v200qpicstest 412 412
 v200binomtest 735 735
 loadertest 9 9
@@ -207,10 +207,9 @@ edxfix2test 165 165
 solveidtest 132 132
 seriestest 372 372
 anytest 84 84
-bigtest 11213 11213
+ourstest 38 38
 cntrytest 12 12
-eacttest 358 358
-linktest 52 52
+eacttest 360 360
 locktest 154 154
 theme3test 144 144
 edxfix5test 175 175

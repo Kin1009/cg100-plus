@@ -340,6 +340,9 @@ def t_lang():
     check('lang: the menu over it is in French', (('Ajouter' in t and 'Ligne' in t) or not words) and 'Tools' in t, t)
     t = texts('TOOLS DOWN DOWN EXE')
     check('lang: the title being changed', 'Tools' in t and 'Outils' not in t, t)
+    for l, w in (('fr', 'Nouveau'), ('nl', 'Nieuw')):       # (the card is narrow: the short word, not the long one cut off)
+        t = run(st, 'BACK', SIM_LANG=l).stderr.decode('latin-1').split('\nKEY ')[0]
+        check('lang: New Page card, ' + l, (w in t and 'New Page' not in t) or not words, t)
     run(st, 'EXE SHIFT UP TOOLS NEXTTAB 7', '~Line', 'EXE IDLE', SIM_LANG='fr')
     check('lang: the memo is saved', any(l.startswith('  > Line') or l == '> Line' or l.strip() == '> Line' for l in show(st, 'TOOLS')), show(st, 'TOOLS'))
     a, b = texts('EXE SHIFT UP'), texts('EXE SHIFT UP TOOLS PREVTAB 3')

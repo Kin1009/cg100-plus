@@ -30,6 +30,8 @@ Limits:
 In Calculate, turn on SETTINGS > Unlimited Integers. Whole-number answers then show every digit, up to 2700 digits
 (1000! has 2568). It works with + - × ÷, powers, factorials, brackets, GCD, LCM, MOD, nPr, nCr and roots that come out.
 Ans and the letters A to Z keep every digit too. FORMAT shows the answer as ten digits.
+SHIFT FORMAT > Prime Factorization splits it into primes. AC stops it. When the last factor is too long to split (over 18
+digits, with no factor below 60000), the title says so.
 
 ![60! with all 82 digits](../shots/casio/big-factorial.png)
 
@@ -78,7 +80,7 @@ These tests ran in the PC simulator:
 | test | what it checks | passed |
 |---|---|---|
 | `anytest.py` | answers against SymPy or bisection, every message and screen of Any | 84 of 84 |
-| `bigtest.py` | random lines against Python's own whole numbers and fractions | 11213 of 11213 |
+| `v200kinbigtest.py` | random lines and prime factors against Python's own whole numbers and fractions | 7927 of 7927 |
 | `ux8test.py` | TOOLS, SETTINGS and CATALOG while typing | 121 of 121 |
 | `v1solve2test.py` | the types, their search, what it opens, and their answers | 92 of 92 |
 | `v110maths1test.py` | AQA Paper 1 questions, typed key by key, with our menus | 118 of 118 |

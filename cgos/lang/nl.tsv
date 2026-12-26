@@ -17595,7 +17595,7 @@ Unit vector: ①1②⑥0③⑥1	Eenheidsvector: ①1②⑥0③⑥1
 UnitV needs a vector	UnitV vraagt een vector
 Units: %s	Eenheden: %s
 Unlimited Integers	Onbeperkte gehele getallen
-Unlimited Integers: whole numbers up to 2700 digits (1000!)	Onbeperkte gehele getallen: tot 2700 cijfers (1000!)
+Unlimited Integers: whole numbers up to 2700 digits (1000!). SHIFT FORMAT > Prime Factorization works on them too	Onbeperkte gehele getallen: tot 2700 cijfers (1000!). SHIFT FORMAT > Priemfactorisatie werkt er ook mee
 Unsigned	Zonder teken
 Until accel	Tot versn.
 Until t is that	Tot t dat is
@@ -22423,3 +22423,4 @@ Type the equation as printed	Typ de vergelijking zoals gedrukt
 Motion, Projectiles	Beweging, projectielen
 No password	Geen
 New Page (list)	Nieuw
+Factors (last one not split)	Factoren (laatste niet ontbonden)

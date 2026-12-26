@@ -2569,6 +2569,14 @@ static char *big_digits(entry_t const *h)
     if(t) t[e->n] = 0;
     return t;
 }
+/* the digits of an answer above 1 that shows as a whole number (malloc'd), or NULL */
+static char *whole_digits(entry_t const *h)
+{
+    if(h->symbolic || h->val.kind || h->val.im != 0) return NULL;
+    expr_t const *e = h->exact ? h->exact : h->res;
+    for(int i = 0; i < e->n; i++) if(e->it[i].kind != IT_CHAR || e->it[i].code < '0' || e->it[i].code > '9') return NULL;
+    return e->n ? big_digits(h) : NULL;
+}
 static expr_t *big_expr(char const *s)
 {
     expr_t *e = m2_new(NULL, 0, false);
@@ -3019,11 +3027,32 @@ static void hist_prime_factor(void)
     else if(edit < 0 && nhist > 0 && m2_empty(line)) h = &hist[nhist - 1];
     if(!h || h->symbolic || h->val.kind || h->val.im != 0) return;
     double v = h->val.d;
-    if(!(v >= 2 && v <= 999999999.0) || v != floor(v)) return;
-    uint32_t n = (uint32_t)v, m = n;
-    char head[16], text[96], num[12];
+    char head[40], text[96], num[12];
+    char *all = NULL;                       /* Unlimited Integers: a longer number's factors */
+    bool rest = false;
     int len = 0;
-    snprintf(head, sizeof head, "%u=", (unsigned)n);
+    uint32_t n = 0, m = 1;
+    if(v >= 2 && v <= 999999999.0 && v == floor(v)) {
+        n = m = (uint32_t)v;
+        snprintf(head, sizeof head, "%u=", (unsigned)n);
+    }
+    else {
+        char *t = set_bigint && os_extras && v > 999999999.0 ? whole_digits(h) : NULL;
+        if(!t) return;
+        work_begin();
+        all = bi_factors(t, &rest);
+        int nd = (int)strlen(t), how = work_end();
+        if(nd <= 20) snprintf(head, sizeof head, "%s=", t);
+        else {
+            char a[9];
+            memcpy(a, t, 8);
+            a[8] = 0;
+            snprintf(head, sizeof head, "%s...%s=", a, t + nd - 8);
+        }
+        free(t);
+        if(how) { free(all); work_break(how, draw_behind); return; }
+        if(!all) return;
+    }
     for(uint32_t f = 2; m > 1; f += (f == 2 ? 1 : 2)) {
         if(f * f > m) f = m;                /* what is left is prime */
         int k = 0;
@@ -3040,7 +3069,8 @@ static void hist_prime_factor(void)
     text[len] = 0;
     expr_t *fe = m2_new(NULL, 0, false);
     cursor_t fc = { fe, 0 };
-    m2_insert_string(&fc, text);
+    m2_insert_string(&fc, all ? all : text);
+    free(all);
     enum { CELLS = 15, X0 = 54, L = 144 };
     int hs = 0, max = fe->n > CELLS ? fe->n - CELLS : 0;
     bool under = true;
@@ -3048,7 +3078,7 @@ static void hist_prime_factor(void)
     while(1) {
         popup_under(draw_behind, &under);
         popup_frame(53, 132);
-        os_text(OS_X + 48, OS_Y + 67, OSF_MENU, OS_BLACK, "Prime Factorization");
+        os_text(OS_X + 48, OS_Y + 67, OSF_MENU, OS_BLACK, rest ? "Factors (last one not split)" : "Prime Factorization");
         for(int x = 32; x <= 344; x += 2) gint_vram[DWIDTH * (OS_Y + 108) + OS_X + x] = OS_BLACK;
         os_text(OS_X + 48, OS_Y + 115, OSF_MENU, OS_BLACK, head);
         m2_clip(0, FR_H - 1);
@@ -3692,14 +3722,12 @@ os_next_t calc_run(void)
                    the Working is TOOLS > Show Working. With SETTINGS > FORMAT key: Menu, the menu has
                    S<->D and Show Working */
                 if(fmt_menu) {
-                    popitem_t fm[3];
-                    int nf = 0, fw = -1, ff = -1;
+                    popitem_t fm[2];
+                    int nf = 0, fw = -1;
                     fm[nf++] = (popitem_t){ "\x02" "0", NULL, 0 };
                     if(h->nwork) { fw = nf; fm[nf++] = (popitem_t){ "Show Working", NULL, 0 }; }
-                    if(os_extras) { ff = nf; fm[nf++] = (popitem_t){ "Prime Factorization", NULL, 0 }; }
                     int f = calc_popup("Format", fm, nf);
                     if(f >= 0 && f == fw) { show_working(h); continue; }
-                    if(f >= 0 && f == ff) { hist_prime_factor(); continue; }
                     if(f != 0) continue;
                 }
                 if(h->exact) {
@@ -3717,7 +3745,16 @@ os_next_t calc_run(void)
                 }
                 continue;
             }
-            if(h->big) { big_format(h); continue; }
+            if(h->big) {
+                if(fmt_menu) {                      /* (a long number has no other form; its factors) */
+                    static popitem_t const bm[2] = { { "\x02" "0", NULL, 0 }, { "Prime Factorization", NULL, 0 } };
+                    int f = calc_popup("Format", bm, 2);
+                    if(f == 1) hist_prime_factor();
+                    if(f != 0) continue;
+                }
+                big_format(h);
+                continue;
+            }
             if(h->exact) {                         /* Exact ln and e: exact <-> decimal */
                 h->decimal = !h->decimal;
                 h->area_alt = h->decimal;           /* EX1: the area line's decimals with the answer's (PFIX3) */
@@ -3726,11 +3763,13 @@ os_next_t calc_run(void)
                 continue;
             }
             if(fmt_menu) {
-                static popitem_t const fm[7] = { { "\x02" "0", NULL, 0 }, { "\x02" "1", NULL, 0 },
+                static popitem_t const fm[8] = { { "\x02" "0", NULL, 0 }, { "\x02" "1", NULL, 0 },
                     { "Sexagesimal", NULL, 0 }, { "ENG Notation", NULL, 0 }, { "Reverse ENG Notation", NULL, 0 },
+                    { "Prime Factorization", NULL, 0 },         /* PF1: with the + it is here, not in TOOLS */
                     { "Standard Form", NULL, 0 }, { "Ordinary Number", NULL, 0 } };      /* GCSE's two, under Casio's (board.h) */
-                int f = calc_popup("Format", fm, board_gcse() && !h->val.kind && !h->val.im ? 7 : 5);
-                if(f >= 5) { gcse_form(h->val.d, f == 6, h->res); continue; }
+                int f = calc_popup("Format", fm, !os_extras ? 5 : board_gcse() && !h->val.kind && !h->val.im ? 8 : 6);
+                if(f == 5) { hist_prime_factor(); continue; }
+                if(f >= 6) { gcse_form(h->val.d, f == 7, h->res); continue; }
                 if(f == 0) { h->decimal = !h->decimal; ev_show(h->val, h->decimal ? 2 : 1, h->res); h->area_alt = !h->area_alt; }
                 if(f == 1) { h->mixed = !h->mixed; ev_show(h->val, h->mixed ? 3 : 1, h->res); }
                 if(f >= 2 && !h->eng) m2_clear(h->res);         /* V110KEYS: ENG and Reverse ENG go on from the last one */
