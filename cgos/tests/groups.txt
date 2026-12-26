@@ -28,6 +28,7 @@ v200g3dtest: cgos/src/g3d* cgos/src/eval.* cgos/src/busy.c
 v200usbtest: cgos/src/giac_run.* cgos/src/usblink.* cgos/src/home.c cgos/src/keywait.c cgos/src/cudb.c cgos/src/sysapp.c
 v200screenemu: cgos/src/usblink.* cgos/src/home.c cgos/src/keywait.c cgos/src/theme.* cgos/src/sysapp.c
 partscachetest:
+v201cachetest:
 partstest:
 partsgiactest: cgos/src/giac_*
 giacparttest: cgos/src/giac_* cgos/giac/*

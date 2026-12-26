@@ -218,9 +218,9 @@ static bool begin(void)
     if(vars_raw) return true;
     uint32_t t0 = (uint32_t)cu_clock_us();
     vars_size = (uint32_t)(part->vars_end - part->vars);
-    uint8_t *raw = parts_alloc(vars_size + PAGE - 1);
+    uint8_t *raw = parts_alloc(vars_size + CG_PLACE - 1);
     if(!raw) return false;
-    uint8_t *mem = (uint8_t *)(((uint32_t)raw + PAGE - 1) & ~(uint32_t)(PAGE - 1));
+    uint8_t *mem = cg_codemap_place(part->vars, raw);
     memset(mem, 0, vars_size);
     memcpy(mem, part->init, part->vars_init);
     vars_at = part->vars;

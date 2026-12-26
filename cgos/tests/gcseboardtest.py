@@ -179,7 +179,7 @@ r = run(board(GCSE) + MATHS.split() + ['HOME'] + board(AQA) + ['UP'])
 check('a GCSE form left with HOME, then AQA: no GCSE Maths on HOME', 'Science' in r['t'] and 'GCSE Maths' not in r['t'], j(r))
 r = run(board(GCSE) + MATHS.split() + ['HOME'] + board(AQA) + ['HOME', 'EXE'])
 check('... and by Recent Apps: no GCSE form', r['rc'] == 0 and not any('GCSE Maths' in x for x in r['t']), j(r))
-r = run(CHEM + ' HOME ' + ROW[5:] + 'EXE EXE DOWN EXE BACK HOME ALPHA 4 DOWN EXE')
+r = run(CHEM + ' HOME ' + ROW[5:] + 'EXE EXE DOWN EXE BACK HOME ALPHA 4')        # (Science opens where it was left)
 check('AQA to Edexcel: Chemistry still where it was left, as before GCSE', r['img'] == run(CHEM)['img'], j(r))
 for w, n in (('kc', 'Kc'), ('histogram', 'Histogram')):  # a row picked in the search opens the form it names, with every board that lists it
     for b in (AQA, EDX, GCSE):
@@ -278,7 +278,7 @@ for n, w in (('the sheet (AQA insert 2027, Pearson Exam Aid 2026)', ['Area of a 
 w = ['Arc length', 'Area of a sector', 'Exterior angles', 'Speed', 'Density', 'Pressure', 'Percentage change', 'Inverse proportion', 'Perpendicular lines', 'Circle, centre (0, 0)', 'nth term', 'frequency density',
      'Interquartile range', 'Given in the question', 'Sphere', 'v=u+at']
 check('Must Know', all(x in K for x in w), [x for x in w if x not in K])
-bad = [x for x in ('dy/dx', 'radian', '\xe5\x51', 'A-level', 'AQA', 'Edexcel') if x in S + K + run(F + ' UP EXE TOOLS', GCSE)['all']]
+bad = [x for x in ('dy/dx', 'radian', '\xe5\x51', 'A-level', 'AQA', 'Edexcel') if x in S + K + ' '.join(x for f in run(F + ' UP EXE TOOLS', GCSE)['frames'][-3:] for x in f)]       # (not what the search listed on the way)
 check('no A-level words there', not bad, bad)
 check('Exact Values in degrees with Calculate in radians', '30\x9c' in run(F + ' UP EXE', GCSE, SIM_RAD='1')['t'], run(F + ' UP EXE', GCSE, SIM_RAD='1')['t'])
 for w, want in (('must know', 'Must Know'), ('gcse formulae', 'Formulae Sheet')):

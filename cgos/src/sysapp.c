@@ -1601,6 +1601,8 @@ static os_next_t cg_page(int page, int item)
                 continue;
             }
             if(r->item == SI_BOOTSTART && set_v[SI_BOOTSTART] != 1 && sys_start_no(draw_cg)) continue;      /* V103POWER: it stays Off */
+            /* V201HOMEKEYS (Sayer, 26 Dec: "i can enable the CAS option but i dont actually have it"): it stays Off, and says why */
+            if(r->item == SI_CASHOME && set_v[SI_CASHOME] != 1 && !PART_READY(casapp, draw_cg)) continue;
             if(r->kind == CK_FULL) link_full_toggle();
             else set_v[r->item] = set_v[r->item] != 1;
             if(r->item == SI_BOOTSTART) settings_files_later();     /* (and the start hook's entry) */

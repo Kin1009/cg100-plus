@@ -58,8 +58,9 @@ if 'letters' in PARTS:
 if 'num' in PARTS:
     r, o = compiled('v103perf_num.c')
     check('num: 3,000,000 numbers as the plain way writes them', r == 0 and ' 0 wrong' in o and 'runtime' not in o, o)
-if 'double' in PARTS:
-    B = os.environ.get('CG_TOOLCHAIN') or os.environ.get('CG100_TOOLCHAIN') or os.path.expanduser('~/.local/share/cg100-toolchain')
+B = os.environ.get('CG_TOOLCHAIN') or os.environ.get('CG100_TOOLCHAIN') or os.path.expanduser('~/.local/share/cg100-toolchain')
+if 'double' in PARTS and not os.path.exists(B + '/bin/sh-elf-gcc'): print('double: needs the toolchain (tools/get-toolchain.sh), not run')
+elif 'double' in PARTS:
     WRAP = ','.join('--wrap=__' + f for f in 'muldf3 divdf3 adddf3 subdf3 eqdf2 nedf2 ltdf2 ledf2 gtdf2 gedf2'.split())
     each = int(os.environ.get('DOUBLES', '100000'))
     with tempfile.TemporaryDirectory() as t:

@@ -47,6 +47,17 @@ void cg_codemap_test(void);
    page) they are that memory from now on, with NULL they are empty again and the memory can be freed. false: this add-in runs from
    flash, or has no such addresses. Whoever writes code there: ocbwb, synco, icbi, as ever */
 bool cg_codemap_part(void *addr, uint32_t size, void *mem);
+/* V201CACHE: where in a block of memory (CG_PLACE - 1 bytes longer than what it is for) the memory for addr has to begin.
+   The data cache finds a line by bits 5 to 12 of its address and knows it by its place in RAM. The OS's flush (0x80020474: before
+   every power-off, and our cu_cache_flush before each sum of giac's) reads the place from the line and writes back at that address:
+   a line whose two addresses differ in bit 12 is not found, stays unwritten, and is then thrown away with the rest. So memory that
+   is written at a second address has the same bit 12 at both. An emulator without caches can't show it (Sayer's calculator,
+   26 Dec: 9 x 9 in CAS had a wrong answer, then a crash). cg_codemap_part takes no other memory. */
+#define CG_PLACE 0x2000u
+static inline uint8_t *cg_codemap_place(void const *addr, void *raw)
+{
+    return (uint8_t *)raw + (((uint32_t)(uintptr_t)addr - (uint32_t)(uintptr_t)raw) & (CG_PLACE - 1));
+}
 /* V200GIAC: n pages of 4 KiB from addr on (behind every part's addresses) are these pieces of a file in flash (file_pages, cg.h); NULL: they
    are empty again. The OS moves files whenever it writes storage, so they are good until the next call of the OS and have to be
    empty by then: whoever uses them asks where they are before every use (cgos/src/giac_run.c). false: no memory for the table */

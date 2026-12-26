@@ -245,9 +245,10 @@ static bool vars(int i)
     part_t const *q = &part_list[i];
     uint32_t size = ((uint32_t)(q->vars_end - q->vars) + PAGE - 1) & ~(uint32_t)(PAGE - 1);
     if(open_[i].vars || !size) return true;
-    uint8_t *raw = room(size + PAGE - 1, i);
+    uint8_t *raw = room(size + CG_PLACE - 1, i);
     if(!raw) return false;
-    uint8_t *mem = (uint8_t *)(((uint32_t)raw + PAGE - 1) & ~(uint32_t)(PAGE - 1));
+    uint8_t *mem = cg_codemap_place(q->vars, raw);
+    krealloc(raw, (size_t)(mem - raw) + size);          /* (shorter: it stays where it is) */
     memset(mem, 0, size);
     open_[i].vars = cg_codemap_part(q->vars, size, mem);
     if(!open_[i].vars) kfree(raw);
@@ -268,9 +269,9 @@ static int open_part(int i)
         for(int k = 0; k < PARTS_MAX && part_list[k].pack; k++) if(k != i) vars(k);
     }
     if(!vars(i)) return PART_MEMORY;
-    uint8_t *raw = room((all > size ? all : size) + PAGE - 1, i);
+    uint8_t *raw = room((all > size ? all : size) + CG_PLACE - 1, i);
     if(!raw) return PART_MEMORY;
-    uint8_t *mem = (uint8_t *)(((uint32_t)raw + PAGE - 1) & ~(uint32_t)(PAGE - 1)), *z = mem + at;
+    uint8_t *mem = cg_codemap_place(q->pack->ram, raw), *z = mem + at;
     /* the sum the add-in was linked with says whether it will do; what the file says it is, only why it won't */
     /* V200CATBACK: in pieces: no key is seen while the OS reads, and one tapped in the middle of a long read would be lost */
     int why = PART_OK, n = 0;

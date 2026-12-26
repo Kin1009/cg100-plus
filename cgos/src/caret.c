@@ -23,6 +23,7 @@ typedef struct { int16_t lx, L, top, bot; int8_t app; uint8_t kind; bool ins; } 
 #define PX 3000                         /* pixels of a cursor's box with its sides */
 #define STEP_MS 8                       /* (the wait wakes at the clock's ticks: 16 ms) */
 #define FULL 8                          /* a mix: eighths */
+#define PYTHON 12                       /* (home.c: PYTHON_APP) */
 
 static uint16_t *buf;                   /* four of PX: the box without the cursor, with it, and what a patch covers */
 #define OFF_PX  (buf)
@@ -37,6 +38,8 @@ static line_t line;                     /* the line it was in */
 static bool have;                       /* the last frame had a cursor */
 static bool gliding, cut, timed;
 static uint32_t t0;
+static uint32_t frame_at;               /* when the last frame with a cursor went out */
+static int steady;                      /* V201HOLD: this glide's time when keys come one after another; 0: glide_ms(), slower at its end */
 static uint16_t *frame, *patched;       /* the last frame; ... still with the cursor elsewhere in it */
 static box_t pat_at;
 static uint8_t level = FULL;            /* how much of it the panel shows */
@@ -197,6 +200,8 @@ static bool near_by(line_t const *n, box_t const *r)
 {
     int k = os_key_last, dx = r->x - at.x, ax = abs(dx);
     if(n->app != line.app || n->kind != line.kind || n->ins || line.ins) return false;
+    /* V201HOLD (Sayer, 26 Dec): EXE in Calculate and in a program: from the line's end to the start of the next one */
+    if((k == K_EXE || k == K_OK) && (n->app == 0 || n->app == PYTHON)) return r->x < at.x || r->y != at.y;
     if(!caret_demo && (k == K_AC || k == K_EXE || k == K_OK)) return false;
     if(n->L != line.L && n->top != line.top && n->bot != line.bot && abs(n->top + n->bot - line.top - line.bot) > 1) return false;
     if(ax > FR_W / 2 || (n->lx != line.lx && ax > 40)) return false;
@@ -214,12 +219,29 @@ void caret_frame_part(uint16_t *f, int y0, int y1, int x0, int x1)
 }
 static bool in_part(box_t b) { return b.x >= part.x && b.y >= part.y && b.x + b.w <= part.x + part.w && b.y + b.h <= part.y + part.h; }
 
+/* where the glide is, ms after it began */
+static box_t way(int ms)
+{
+    int all = steady ? steady : glide_ms();
+    if(ms >= all) return rest;
+    int u = 256 - ms * 256 / all, k = steady ? 256 - u : 256 - u * u / 256;        /* fast first, then slower */
+#define WAY(m) (int16_t)(from.m + ((rest.m - from.m) * k + (rest.m < from.m ? -128 : 128)) / 256)
+    return (box_t){ WAY(x), WAY(y), WAY(w), WAY(h) };
+}
+
+/* V201HOLD (Sayer, 26 Dec: a key held down "makes the cursor skip around rather than glide"): a held key's repeats come every
+   50 ms, before a glide is over, and drawing takes part of that. So then the cursor goes at one speed: this glide takes as long
+   as the last key took to come, from the frame on, and the next one starts where it is by then, drawn or not */
+#define KEYS_MS 100
 void caret_frame(uint16_t *f)
 {
     m2_blink_t const *b = &m2_blink;
     caret_restore();
     bool was = have;
-    box_t shown = at;
+    uint32_t now = cg_ms();
+    int gap = (int)(now - frame_at);
+    bool held = was && gap > 0 && gap <= KEYS_MS;
+    box_t shown = at, on = held && cut && timed ? way((int)(now - t0)) : at;
     gliding = cut = have = false;
     level = FULL;
     frame = f;
@@ -227,10 +249,13 @@ void caret_frame(uint16_t *f)
     line_t n = { b->lx, b->L, b->top, b->bot, (int8_t)os_cur_app, b->kind, b->ins };
     box_t r = { (int16_t)b->x0, (int16_t)b->y0, (int16_t)b->w, (int16_t)b->h };
     bool go = was && caret_smooth() && !same_box(&r, &shown) && near_by(&n, &r) && load(f);
-    box_t a = sides(shown);
+    box_t a = sides(shown), a2 = sides(on);
+    /* (what the panel shows now goes with this frame only if it is in the part that is sent) */
+    if(go && in_part(a) && a2.w * a2.h <= PX && in_part(a2) && !same_box(&r, &on)) { shown = on; a = a2; }
     line = n;
     rest = at = r;
     have = true;
+    frame_at = now;
     if(!go || a.w * a.h > PX || !in_part(a) || !in_part(rest_s)) return;
     /* f with the cursor where the panel has it */
     at = from = shown;
@@ -249,7 +274,9 @@ void caret_frame(uint16_t *f)
     }
     patched = f;
     gliding = true;
-    timed = false;
+    steady = held ? gap : 0;
+    timed = held;
+    t0 = now;
 }
 bool caret_away(void) { return cut || gliding; }
 
@@ -271,11 +298,7 @@ void caret_step(void)
 {
     if(!gliding) return;
     if(patched) { panel_done(); caret_restore(); }
-    int ms = (int)(cg_ms() - t0), all = glide_ms();
-    if(ms >= all) { land(); return; }
-    int u = 256 - ms * 256 / all, k = 256 - u * u / 256;        /* fast first, then slower */
-#define WAY(m) (int16_t)(from.m + ((rest.m - from.m) * k + (rest.m < from.m ? -128 : 128)) / 256)
-    box_t c = { WAY(x), WAY(y), WAY(w), WAY(h) };
+    box_t c = way((int)(cg_ms() - t0));
     if(same_box(&c, &at)) return;
     if(same_box(&c, &rest)) { land(); return; }
     box_t a = at;

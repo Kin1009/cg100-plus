@@ -161,12 +161,21 @@ if want('keys'):
                 b = play(n, long + ' ' + keys, caret=2, blink=1, SIM_DRAWMS=draw)
                 check('%s, %s held, %s ms a frame: the same line, frames and times' % (n, keys, draw), a.rc == b.rc == 0 and a.raw == b.raw and held(a, a.way + 28) == held(b, b.way + 28)
                       and sum(map(len, held(a, a.way + 28))) > 12 and a.err.count('LATE') == b.err.count('LATE') and a.shots[-1] == b.shots[-1], (a.rc, b.rc, a.err.count('LATE'), b.err.count('LATE'), held(a, a.way + 28), held(b, b.way + 28)))
+    # V201HOLD: between a held key's repeats it goes at one speed (18 px in 50 ms), and never falls behind; the first two are the press
+    for keys, draw in (('9:1200', '12'), ('9:1200', '25'), ('9 ' * 16 + 'DEL:1100', '25'), ('9 ' * 20 + 'LEFT:1100', '12')):
+        c = [(e[7], e[2]) for e in carets(play('Calculate', keys, caret=2, SIM_DRAWMS=draw)) if e[7]]
+        c = [x for x in c if x[0] >= c[-1][0] - 550][:-2]
+        off = [round(abs(x - a) - 18 * (t - s) / 50, 1) for (s, a), (t, x) in zip(c, c[1:])]
+        check('%s, %s ms a frame: an even speed' % (keys[-8:], draw), len(off) >= 8 and max(map(abs, off)) <= 2.5, off)
+    r = play('Calculate', '1 2 PLUS 3 EXE', caret=2)
+    c = [e for e in carets(r) if e[0] == r.way + 4]
+    check('EXE: it glides to the new line', len(c) >= 3 and all(a[2] > b[2] and a[3] < b[3] for a, b in zip(c, c[1:])) and c[-1][2] == 0, c)
     b = play('Calculate', long + ' LEFT:1500', caret=2)
     check('held LEFT: it glides between the repeats', len(carets(b)) > 20, len(carets(b)))
 
 if want('jumps'):
     for what, n, keys in (('LEFT at the start: to the end', 'Calculate', '1 2 LEFT LEFT LEFT'), ('RIGHT at the end: to the start', 'Calculate', '1 2 3 RIGHT'),
-                          ('AC', 'Calculate', '1 2 3 4 AC'), ('EXE: a new line', 'Calculate', '1 2 EXE'), ('a table\'s next cell', 'a table cell', '1 2 EXE'),
+                          ('AC', 'Calculate', '1 2 3 4 AC'), ('a table\'s next cell', 'a table cell', '1 2 EXE'),
                           ('a form\'s next field', 'a form', '1 2 EXE'), ('TOOLS, a popup over it', 'Calculate', '1 2 TOOLS'), ('HOME', 'Calculate', '1 2 HOME')):
         r = play(n, keys, caret=2)
         last = r.way + len(keys.split()) - 1

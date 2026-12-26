@@ -102,9 +102,9 @@ bool cg_codemap_init(bool safe, uint32_t image_size)
     if(&part_end[0] > &far_ram[0]) {
         /* the pages of the packs, and first a page that every address between the image and them shows (nothing reads there) */
         int n = (int)((uint32_t)(far_end - far_ram + 0xFFF) >> 12) + 1;
-        uint8_t *raw = kmalloc(((uint32_t)n << 12) + 0xFFF, "_ld1");
+        uint8_t *raw = kmalloc(((uint32_t)n << 12) + CG_PLACE - 1, "_ld1");
         if(!raw) return false;
-        text = (uint8_t *)(((uintptr_t)raw + 0xFFF) & ~(uintptr_t)0xFFF);
+        text = cg_codemap_place((uint8_t *)(((uintptr_t)far_ram & ~(uintptr_t)0xFFF) - 0x1000), raw);      /* (its second page is far_ram's) */
         memset(text, 0, (size_t)n << 12);
         purge(text, (size_t)n << 12);       /* it is written and read at its other address from here on */
         late = (int)(((uintptr_t)far_ram - BASE) >> 12);
@@ -192,6 +192,7 @@ static bool longer(uint32_t end)
 bool cg_codemap_part(void *addr, uint32_t size, void *mem)
 {
     uint32_t first = ((uint32_t)(uintptr_t)addr - BASE) >> 12, n = (size + 0xFFF) >> 12;
+    if(mem && (((uint32_t)(uintptr_t)mem ^ (uint32_t)(uintptr_t)addr) & (CG_PLACE - 1))) return false;       /* (cg_codemap_place) */
     if(!g_zero || addr < (void *)part_ram || !longer((uint32_t)(uintptr_t)addr + size)) return false;
     uint32_t at = (uint32_t)(uintptr_t)addr;
     /* What the caches hold of this memory they hold under one address at a time: out under the one it had until now

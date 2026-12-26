@@ -20,8 +20,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 233 0 9
-crithomefixtest 233 0 10
+crithomefixtest 234 0 9
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 75 0 3
@@ -53,8 +52,7 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 39 51 0 image private
-groupstest 87 0 16
-groupstest 86 0 15
+groupstest 88 0 13
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -67,18 +65,15 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 19 0 3
-latetest 2069 0 577
 latecalltest 18 0 3
-latetest 2336 0 333
+latetest 2362 0 248
 lettertest 3264 542 233 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 262 0 12
-menunumtest 608 0 72
-menunumtest 608 0 73
+menunumtest 608 0 61
 nb1test 57 0 2
 noexamtest 7 0 1
 noparttest 99 0 6
@@ -102,10 +97,8 @@ nov4fix3test 36 0 3
 numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
-onbtest 203 21 7 image emulator
-opt1test 177 229 28 image
-onbtest 178 20 5 image emulator
-opt1test 177 229 29 image
+onbtest 203 21 6 image emulator
+opt1test 178 229 25 image
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -171,7 +164,7 @@ v101settest 48 50 4 image emulator
 v101sheettest 30 221 13 image
 v101tlbtest 20 28 0 image emulator
 v101worktest 273 0 7 giac
-v103perftest 3 1 17 image
+v103perftest 7 1 29 image
 v103powertest 19 24 1 image emulator
 v103theme2test 647 0 42
 v103themetest 112 6 630 image
@@ -230,7 +223,7 @@ v200aqamathstest 79 0 3
 v200binomtest 734 1 12 image
 v200boottest 0 0 0 emulator loader
 v200caretemutest 0 1 0 emulator
-v200carettest 327 0 114
+v200carettest 331 0 114
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
@@ -279,6 +272,7 @@ v200triangletest 76 0 4
 v200usbtest 0 158 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
+v201homekeystest 25 0 1
 v210casemutest 0 0 0 image
 v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator

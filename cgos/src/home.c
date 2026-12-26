@@ -17,8 +17,8 @@
    + on: CATALOG searches everything (homesearch.h); with it off the key does nothing here, as on the OS.
    CG100+ adds the other add-ins in storage as cells after Question, the way
    Casio's HOME shows add-ins on models that have them: the add-in's own
-   icon (its top 44 rows), its name below in the narrow font; the first 13
-   also open with ALPHA and a letter, N-Z. Opening one hands it to the loader
+   icon (its top 44 rows), its name below in the narrow font; the first ones
+   also open with ALPHA and a letter, up to Z. Opening one hands it to the loader
    (exit code 0x40 + its place in the loader's list), which starts it and
    comes back to CG100+ when it ends. */
 #include "cas.h"
@@ -211,6 +211,14 @@ static void draw_badge(int x, int y, char c, bool selected)
     os_text(x + 77 - os_text_width(OSF_BOLD, b) / 2, y + 4, OSF_BOLD, tile, b);
 }
 
+/* V201HOMEKEYS in ours: Q-Z go on by place in the cells after Science: the other subjects, CAS, the add-ins */
+#define ADD_KEYS 10
+static void draw_place(int x, int y, int cell, bool selected)
+{
+    int l = cell - SUBJ_AT;
+    if(l >= 0 && l < ADD_KEYS) draw_badge(x, y, 'Q' + l, selected);
+}
+
 static void draw_solve(int x, int y, bool selected)
 {
     dsubimage(x, y, &img_home_solve, 0, selected ? CELL_H : 0, CELL_W, CELL_H, DIMAGE_NONE);
@@ -243,7 +251,7 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int 
     cell_text(x, y, false, name);
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, 'N', "Link"); }
-static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, 0, "CAS"); }     /* tools/mkcas.py */
+static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, CAS_AT - SUBJ_AT < ADD_KEYS ? 'Q' + CAS_AT - SUBJ_AT : 0, "CAS"); }     /* tools/mkcas.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -256,6 +264,7 @@ static void draw_subject(int s, int x, int y, bool selected)
         os_fill(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
         dsubimage(x + 14, y + 6, &img_home_subj, CELL_W * c + 14, 6, 64, 36, DIMAGE_NONE);
     }
+    draw_place(x, y, subj_cell(s), selected);
     if(selected) lit_tile(x, y);
     char const *t = TR(subjects[s].cell);
     int w = os_text_raw_width(OSF_NARROW, t);
@@ -346,7 +355,6 @@ static bool addin_there(int k)
 }
 
 /* ALPHA + these type Q-Z: the badges after Question's M, Link's N, eActivity's O and Science's P */
-#define ADD_KEYS 10
 static int const add_keys[ADD_KEYS] = {
     K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0,
 };
@@ -397,7 +405,7 @@ static void draw_addin(int k, int x, int y, bool selected)
         drect(x + 33, y + 11, x + 58, y + 36, page);
         os_text(x + 46 - os_text_width(OSF_BOLD, c) / 2, y + 15, OSF_BOLD, mark, c);
     }
-    if(k < ADD_KEYS) draw_badge(x, y, 'Q' + k, selected);
+    draw_place(x, y, ADD_AT + k, selected);
     if(selected) lit_tile(x, y);
     int len = (int)strlen(add_name[k]);
     char t[17];
@@ -812,16 +820,17 @@ static int home_pick(void)
             home_alpha = m == MOD_ALPHA || m == MOD_ALOCK;
             keypad_mod_clear();
         }
-        /* ALPHA and a letter Q-Z: an add-in; with none there the key does nothing (not its number's app) */
+        /* ALPHA and a letter Q-Z: a subject, CAS or an add-in; with none there the key does nothing (not its number's app) */
         int add = -1;
+        if(home_alpha && ((k == K_7 && !solve_n()) || (k == K_8 && !link_n()) || (k == K_9 && !eact_n()) || (k == K_4 && !scicell_n()))) continue;
         if(home_alpha && k != K_7 && k != K_8 && k != K_9 && k != K_4) {
             for(int i = 0; i < ADD_KEYS; i++) if(k == add_keys[i]) add = i;
-            if(add >= add_n()) continue;
+            if(SUBJ_AT + add >= CELLS) continue;
         }
         if(add >= 0) {
             int s0 = scroll;
             was = sel;
-            sel = ADD_AT + add;
+            sel = SUBJ_AT + add;
             keep_visible();
             if(scroll == s0 && !OS_SLOW) cells(was);
             else draw();

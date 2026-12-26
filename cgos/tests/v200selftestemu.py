@@ -186,7 +186,7 @@ if want('good'):
     after = files(tmp('good'))
     check('good: all %d screens as expected' % SCREENS, first(tmp('good'))[:1] == ['All %d screens are as expected.' % SCREENS], (first(tmp('good')), said[-300:]))
     check('good: the page says it', os.path.exists(tmp('good') + '.png'))
-    check('good: the build and the OS are named', re.search(r'\nCG100\+ \d+\.\d+\.\d+ \S+-[0-9a-f]{7}\S*\nOS 02\.20\.', log_of(tmp('good'))), log_of(tmp('good'))[:300])
+    check('good: the build and the OS are named', re.search(r'\nCG100\+ \d+\.\d+\.\d+ \S+-g?[0-9a-f]{7}\S*\nOS 02\.20\.', log_of(tmp('good'))), log_of(tmp('good'))[:300])
     lines = [l for l in log_of(tmp('good')).split('\n') if re.match(r'\d+ .*: as expected, (\d+)/\1, \d+\.\d\d s, \d+ \d+, 0$', l)]
     check('good: a line for each check, its time and memory', len(lines) == len(CHECKS), (len(lines), log_of(tmp('good'))[-300:]))
     check('good: the battery before and after', re.search(r'\nbattery \d+, then \d+;', log_of(tmp('good'))))
