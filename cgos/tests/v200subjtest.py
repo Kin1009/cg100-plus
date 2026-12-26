@@ -43,10 +43,10 @@ def boards(r):
     """the page's text: {subject: what stands right of it}"""
     at = [(r['t'].index(n), n) for n in NAMES if n in r['t']]
     return {n: r['t'][i + 1] if r['t'][i + 1] in list(SHOWN.values()) + ['Made for AQA', 'Not installed'] else '' for i, n in at}
-# (Biology, Chemistry and Physics are one icon, Science, with a list of those that are taken)
+# (Biology, Chemistry and Physics are one icon, Science, with a list of those that are taken; all three while none is, so the icon is always there)
 def icons(names):
     sci = [x for x in names if x in CELLS[:3]]
-    return ['Science'] * bool(sci) + [x for x in names if x not in sci]
+    return ['Science'] + [x for x in names if x not in sci]
 def cells(r): return [x for x in r['t'] if x in CELLS + ['Science']]
 MADE = 'Made for AQA'
 def want(maths='', further='', gcse=''): return dict(zip(NAMES, [maths, further, MADE, MADE, MADE, MADE, gcse]))
@@ -156,7 +156,9 @@ for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel'], ['AQA', 'Edexcel', 'O
 #--- 4. HOME --------------------------------------------------------------------------------------------------------
 ALL = 'maths,further=all,biology,chemistry,physics,computing,gcse'
 check('all: the list\'s order', cells(run('HOME UP', SIM_SUBJ=ALL)) == icons(CELLS))
-check('none: no icon', cells(run('HOME UP', SIM_SUBJ='none')) == [])
+check('none: Science alone', cells(run('HOME UP', SIM_SUBJ='none')) == icons([]))
+r = run('HOME ALPHA 4', SIM_SUBJ='none')
+check('... with all three', r['t'][-3:] == CELLS[:3], r['t'])
 check('three', cells(run('HOME UP', SIM_SUBJ='maths,physics,biology,gcse')) == icons(['Biology', 'Physics', 'GCSE Maths']))
 for s in ('biology', 'chemistry,physics', 'physics,biology,gcse', 'biology,chemistry,physics'):
     r = run('HOME ALPHA 4', SIM_SUBJ=s)
@@ -171,7 +173,7 @@ for k, c in zip(KEYS[2:], CELLS):
     check(c + ': opened by its name', FIRST[k] in r['t'][0], r['t'])
     b = run('CATALOG ' + word(FIRST[k]) + ' OK BACK', SIM_SUBJ=k)
     check(c + ': BACK is the search again', any(x.startswith('Search: ') for x in b['t']), b['t'])
-for k in ('maths', 'further'): check(k + ' alone: no icon (it is Solve a Question)', cells(run('HOME UP', SIM_SUBJ=k)) == [])
+for k in ('maths', 'further'): check(k + ' alone: no icon of its own (it is Solve a Question)', cells(run('HOME UP', SIM_SUBJ=k)) == icons([]))
 base = [run(k, SIM_VANILLA='1', SIM_SUBJ='none')['img'] for k in ('HOME', 'HOME UP', 'HOME DOWN DOWN DOWN DOWN')]
 for s in (ALL, 'maths', 'physics,gcse=edexcel'):
     got = [run(k, SIM_VANILLA='1', SIM_SUBJ=s)['img'] for k in ('HOME', 'HOME UP', 'HOME DOWN DOWN DOWN DOWN')]
@@ -188,9 +190,13 @@ for k, n in zip(KEYS, NAMES):
     r = find(n if k != 'maths' else 'maths', SIM_SUBJ=k)
     check(n + ' taken: by its name, first', rows(r) and rows(r)[0].startswith(n + '  '), r['t'])
     if k in ('maths', 'gcse'): continue
-    r = find(n, SIM_SUBJ='maths')
+    if n in CELLS[:3]:
+        r = find(n, SIM_SUBJ='maths')
+        check(n + ', no science taken: its name opens it from HOME', rows(r)[0] == n + '  HOME', r['t'])
+    mine = 'maths' + ',physics' * (k in ('biology', 'chemistry')) + ',biology' * (k == 'physics')       # (another science, then this one isn't on HOME)
+    r = find(n, SIM_SUBJ=mine)
     check(n + ' not taken: its name leads to My Subjects', rows(r)[0] == n + '  My Subjects', r['t'])
-    r = run('CATALOG ' + word(n) + ' OK', SIM_SUBJ='maths')
+    r = run('CATALOG ' + word(n) + ' OK', SIM_SUBJ=mine)
     check('... on its row', r['t'][0] == 'My Subjects' and boards(r)['A-level Maths'] == 'AQA', r['t'])
 # nothing CG100+ has is ever "No Match", whatever somebody takes
 WORDS = ['titration', 'photosynthesis', 'half life', 'moles', 'chi squared', 'lens', 'floating point', 'turing', 'eigenvalue', 'complex', 'projectile', 'tangent', 'pythagoras', 'compound interest',
