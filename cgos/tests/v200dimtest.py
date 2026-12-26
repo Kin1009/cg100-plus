@@ -116,9 +116,10 @@ def one_to_one(a, b):                   # {colour of a: its colour in b}, or Non
 DOT = np.zeros((216, 384), bool)
 for y in range(216): DOT[y, y & 1::2] = True
 
-BG = {'Display Settings': (SET, SET + ' OK'), 'Periodic Table': ('SQRT RIGHT', 'SQRT RIGHT OK'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
+BG = {'Display Settings': (SET, SET + ' OK'), 'Periodic Table': ('SQRT RIGHT', 'SQRT RIGHT TOOLS'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
 if 'behind' in PARTS:
     Q = {n: panel(sim(k[1], style=CASIO)) for n, k in BG.items()}
+    Q['Periodic Table'] = (35, 202)     # (as above: the table's black runs on beside its last row)
     J = [(t, n, s) for t in ['Light'] + THEMES for n in BG for s in (CASIO, DARKEN, MORE)]
     R = dict(zip(J, par(lambda j: sim(BG[j[1]][1], j[0], j[2]), J)))
     A = dict(zip(J, par(lambda j: sim(BG[j[1]][0], j[0], j[2]), J)))
@@ -142,7 +143,7 @@ if 'behind' in PARTS:
     J = [(t, s) for t in TH for s in (AUTO, CASIO, DARKEN, MORE)]
     def job(j):
         r = lambda k: sim(k, *j)
-        return [r(k) for k in (SET + ' OK', SET + ' OK DOWN DOWN', SET + ' OK DOWN DOWN UP UP', SET, SET + ' OK BACK', 'SQRT OK OK DOWN', 'SQRT OK OK DOWN TOOLS BACK')]
+        return [r(k) for k in (SET + ' OK', SET + ' OK DOWN DOWN', SET + ' OK DOWN DOWN UP UP', SET, SET + ' OK BACK', 'SQRT OK DOWN', 'SQRT OK DOWN TOOLS BACK')]
     for (t, s), (p, dn, up, a, back, b0, b3) in zip(J, par(job, J)):
         name = 'behind: %s: %s: ' % (t, ('Automatic', 'Casio', 'Darken', 'Darken More')[s])
         m = outside(*Q['Display Settings'])
@@ -150,7 +151,7 @@ if 'behind' in PARTS:
         check(name + 'closed, each pixel is back', (back == a).all(), (back != a).sum())
         check(name + 'a popup from TOOLS closed, each pixel is back', (b3[24:] == b0[24:]).all(), (b3[24:] != b0[24:]).sum())
     # "No data" over the search's own box: the screen behind both twice, the box once
-    K = ('SQRT OK', 'SQRT OK TOOLS 5 3', 'SQRT OK TOOLS 5 3 2 0 0 OK')
+    K = ('SQRT', 'SQRT TOOLS 5 3', 'SQRT TOOLS 5 3 2 0 0 OK')
     B1, B2 = (53, 184), (61, 168)
     for t in TH:
         for s in (DARKEN, MORE):
@@ -169,7 +170,7 @@ if 'behind' in PARTS:
 
     # a photo with a tag's number among its colours (iron's has two): in its own colours, and darkened with them
     E = [1, 6, 8, 26, 29, 47, 53, 56]
-    H = lambda n: 'SQRT OK' + ' RIGHT' * (n - 1) + ' OK'
+    H = lambda n: 'SQRT' + ' RIGHT' * (n - 1) + ' OK'
     J = [(n, t) for n in E for t in ('Dark', 'Femboy Dark', 'OLED')]
     for (n, t), (l, a, b) in zip(J, par(lambda j: (sim(H(j[0])), sim(H(j[0]), j[1]), sim(H(j[0]) + ' TOOLS', j[1], DARKEN)), J)):
         check('behind: %s: photo %d in its own colours' % (t, n), (l[24:120, 192:384] == a[24:120, 192:384]).all())

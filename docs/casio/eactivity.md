@@ -8,7 +8,8 @@ add-in, `EACT.g3a`, with a part of its own, `CGEACT.CGP`. HOME has a cell for it
 ## Open it and make a page
 
 1. Copy `EACT.g3a` and `CGEACT.CGP` from the same build to the calculator's storage, next to `CGOS.g3a`.
-2. On HOME, choose eActivity and press OK. If the file is missing, CG100+ says so and offers My Files.
+2. On HOME, choose eActivity and press OK. Its cell is there only while `EACT.g3a` is in the storage. Without it, search HOME for
+   My Files to look at your notes and pictures.
 3. Choose New eActivity, press EXE, type a title and press EXE.
 
 ![The list of pages](../shots/casio/eact-list.png)
