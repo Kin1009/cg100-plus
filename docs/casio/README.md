@@ -39,7 +39,7 @@ Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, 
 - After Casio's apps come **Question**, **Link**, **eActivity** (once its two files are on the calculator) and **Science**,
   then add-ins in storage.
 - `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M).
-- E-CON5 is not built yet and is grey. Opening it says so and stays on HOME.
+- Exam Mode and E-CON5 are not built yet and are grey. Opening one says so and stays on HOME.
 - `CATALOG` searches every app, tool, formula and setting.
 - With Country set to International, the apps are in the order of Casio's international models.
 

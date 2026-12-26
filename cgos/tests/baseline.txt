@@ -277,7 +277,7 @@ v200fonttest 189 189
 v200eqfasttest 310 310
 v200eqfastemutest 119 119
 critsubjectsfixtest 75 75
-v200readingtest 1209 1209
+v200readingtest 1208 1208
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
