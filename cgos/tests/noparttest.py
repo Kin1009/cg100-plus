@@ -93,7 +93,7 @@ for w, name in (('KRUSKAL', 'Minimum Spanning Tree'), ('ROUTE INSPECTION', 'Rout
             a, b = run(where(w)), run(where(w), no)
             check('%s: there with it, not without %s' % (w, no), any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any(name in x or 'Discrete' in x for x in b['t'][1:]), j(b))
 a, b, c = run('HOME 0 UP'), run('HOME 0 UP', DISC), run('HOME 0 UP', CS)
-check("Discrete not installed: not in Question's list", 'Further: Discrete, Decision' in a['t'] and not any('Discrete, Dec' in x for x in b['t'] + c['t']) and 'Further: Explain, Mechanics' in b['t'], j(b))
+check("Discrete not installed: not in Question's list", 'Further: Discrete' in a['t'] and not any('Discrete' in x for x in b['t'] + c['t']) and 'Further: Forces and Motion' in b['t'], j(b))
 a, b = run(find('TURING')), run(find('TURING'), DISC)
 check('... Computer Science without it is as with it', a['img'] == b['img'] and run(find('HASH TABLE') + ['OK'], DISC)['img'] == run(find('HASH TABLE') + ['OK'])['img'])
 
@@ -111,13 +111,13 @@ check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['im
 with tempfile.TemporaryDirectory() as st:
     os.mkdir(st + '/My files')
     open(st + '/My files/Sums.md', 'w').write('# Sums\n\n= u = 5\n= 2u\n')
-    L = 'HOME SQRT DOWN DOWN OK '
+    L = 'HOME CATALOG 7 MINUS OK '          # (My Files by HOME's search: no Database menu with the + on)
     CAS = dict(SIM_CASHOME='1')             # (the documents are a part of CAS (Experimental), which is off by default)
     a, b = run(L + 'TOOLS', SIM_STORE=st, **CAS), run(L + 'TOOLS', DOCS, SIM_STORE=st, **CAS)
     check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
     a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
     check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
-    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 7
     a, b = run(down, **CAS), run(down, DOCS, **CAS)
     check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
 

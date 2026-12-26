@@ -51,7 +51,7 @@ def nm(o):
         if not m: continue
         at, sect, how, name = m.groups()
         name = name.removeprefix('_')
-        if sect == 'undefined': out.append(['U', name]); continue
+        if sect == 'undefined': out.append(['w' if 'weak' in how else 'U', name]); continue      # (w: sim.c's checks of what fits, as Linux's nm has them)
         k = {'__TEXT,__text': 'T', '__DATA,__data': 'D', '__DATA,__const': 'D', '__DATA,__bss': 'B', '__DATA,__common': 'B'}.get(sect, 'B' if sect == 'common' else 'R')     # (a constant that holds pointers is D, as on Linux)
         out.append([at or '0', k if 'non-external' not in how else k.lower(), name])
     return out
@@ -284,7 +284,7 @@ try:
     B += ['POW NEXTTAB 2 POW 1 0 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
     B += [CSCI + ' DOWN DOWN OK OK TOOLS OK UP OK']        # (Computer Science: a trace table)
     B += ['EXP 2 1 EXE 2 EXE', 'COMMA 1 EXE']        # (Financial: a card; Geometry: a triangle's first corner)
-    B += ['SQRT DOWN DOWN OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
+    B += ['CATALOG 7 MINUS OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
     B += [W('CAS') + ' OK OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: a page's sums, the menus, the list)
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
