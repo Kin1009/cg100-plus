@@ -2408,6 +2408,17 @@ static int list(char const *title, char const *(*name)(int), int n, int *lit_at,
         if(key >= 0 || k == K_OK || k == K_RIGHT || k == K_EXE) return *lit_at = at;
     }
 }
+/* HOME's Science: the sciences that are taken, in one list */
+static char const *const *pick_names;
+static char const *pick_name(int i) { return pick_names[i]; }
+int sci_list_pick(char const *const *names, int n, int *at)
+{
+    LATE(sci);
+    static int top;
+    pick_names = names;
+    if(*at >= n) *at = 0;
+    return list("Science", pick_name, n, at, &top);
+}
 static sci_group_t const *lg;
 static char const *group_name(int i) { return ls->groups[i].name; }
 static char const *form_name(int i) { return lg->forms[i].name; }

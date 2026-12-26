@@ -14,6 +14,7 @@
 #include "memory.h"
 #include "explorer.h"
 #include "cudb.h"
+#include "lock.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -102,6 +103,10 @@ static void draw(void);
 static void say(char const *l1, char const *l2) { popup_message(l1, l2, draw); }
 static bool guarded(char const *path)
 {
+    if(!strchr(path, '\\') && lock_exists() && lock_is_file(path)) {     /* LOCK */
+        say("Delete the password in", "System first.");
+        return true;
+    }
     if(!fx_protected(path)) return false;
     say("Protected file", "CG100+ needs it.");
     return true;

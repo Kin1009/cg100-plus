@@ -82,7 +82,7 @@ ORDER = {'uk': UK,
                 'System', 'Memory', 'Exam Mode', 'E-CON5']}
 ORDER['pt'] = ORDER['int']
 src = open('../src/home.c').read()
-rows = [[int(x) for x in r.split(',') if x.strip()] for r in re.findall(r'^    \{ ([\d, ]+)\},\s+/\* (?:International|United)', src, re.M)]
+rows = [[int(x) for x in r.split(',') if x.strip()] for r in re.findall(r'^    \{ ([\d, ]+)\},\s+/\* (?:International, Portugal|United)', src, re.M)]
 check('home.c has the two orders, each app once', len(rows) == 2 and all(sorted(r) == list(range(21)) for r in rows), rows)
 if len(rows) == 2:
     check('International\'s order', [UK[i] for i in rows[0]] == ORDER['int'], [UK[i] for i in rows[0]])
@@ -159,12 +159,11 @@ for c in CTRY:
     check('back from an app, it is lit, %s' % c, (a == b).all())
     t = texts(run(k + ' HOME HOME', SIM_COUNTRY=c)[1])
     check('Recent, %s' % c, 'Recent' in t and 'Statistics' in t, t)
-    q = pic(run('', SIM_COUNTRY=c, SIM_HOMEQ='1')[0])
-    v = pic(run('', SIM_COUNTRY=c)[0])
-    check('Question on HOME is the second cell, %s' % c, (q[:, :96] == v[:, :96])[:88].all() and (q[24:88, 104:180] != v[24:88, 104:180]).any())
-    a = pic(run(k + ' HOME', SIM_COUNTRY=c, SIM_HOMEQ='1')[0])
-    b = pic(run(' '.join(['RIGHT'] * (ORDER[c].index('Statistics') + 1)), SIM_COUNTRY=c, SIM_HOMEQ='1')[0])
-    check('... and moves the others along, %s' % c, (a == b).all())
+    # (Question's cell is after Casio's 21: it moves none of them, and keeps its letter)
+    q, v = pic(run('', SIM_COUNTRY=c, SIM_HOMEQ='1')[0]), pic(run('', SIM_COUNTRY=c, SIM_HOMEQ='0')[0])
+    check('Question on HOME moves no app, %s' % c, (q[:, :380] == v[:, :380]).all())
+    t = texts(run('ALPHA 7', SIM_COUNTRY=c, SIM_HOMEQ='1')[1])
+    check('... and ALPHA M opens it, %s' % c, 'Question' in t, t)
 ALPHA = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0'.split()))
 lists = {}
 for c in CTRY:

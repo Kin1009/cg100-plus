@@ -11,6 +11,7 @@
 #include "subject.h"
 #include "caret.h"
 #include "math2d.h"
+#include "lock.h"
 #include "batt.h"
 #include "batlog.h"
 #include "badges.h"
@@ -139,7 +140,7 @@ static void draw_manager(void)
         else if(icon_of[i] == 2 && hl) icon_lit(14, y);
         else if(icon_of[i] == 3 && hl) icon_lit(15, y);     /* V200COUNTRY: Country's globe, as cut */
         else if(icon_of[i] >= 0) icon(icon_of[i], y, hl);
-        os_text(FR_X + 36, FR_Y + y, OSF_MATH, fg, names[i]);
+        os_text(FR_X + 36, FR_Y + y, OSF_MATH, fg, i == 9 && os_extras ? "Password/Username" : names[i]);     /* LOCK (lockui.c); (no room before the arrow for " & ") */
         chevron(y, fg);
     }
     mgr_scrollbar(ROWS, VIS, top);
@@ -525,6 +526,7 @@ static os_next_t power_page(int row)
             if(p >= 0 && wsel == 1) os_casio_set_dim_ms(dim_ms[p]);
             if(p < 0 || p == cur || wsel < 2) continue;
             if(wsel == 2) { set_v[SI_POWERMODE] = (uint8_t)p; calc_save_settings(); settings_power_apply(); }
+            else if(p == 1 && lock_exists()) popup_message("The password needs this.", "Delete it first.", draw_power);     /* LOCK */
             else if(p == 1 || !sys_start_no(draw_power)) {      /* V103POWER: Off when it can't work, saying why */
                 set_v[SI_BOOTSTART] = p == 0;
                 settings_files_later();     /* V1HOOKS: CG100P.CFG and the start hook's entry, written later */
@@ -973,7 +975,9 @@ static uint16_t const pencil[15] = { 0x0018,0x003c,0x001e,0x00ce,0x01e4,0x03f0,0
 
 static void user_load(void)
 {
-    owner_read(uname[0], uname[1]);     /* V110FIXES: the OS's own name, the one its off screen shows */
+    if(lock_exists())                   /* LOCK: the names are the lock's */
+        for(int i = 0; i < 2; i++) strncpy(uname[i], lock_name(i), UN_MAX);
+    else owner_read(uname[0], uname[1]);     /* V110FIXES: the OS's own name, the one its off screen shows */
 }
 static void draw_user(void);
 static void user_save(void)
@@ -1009,7 +1013,7 @@ static void draw_user(void)
 }
 
 /* the letter each key types with ALPHA (the orange legends) */
-static char alpha_char(int k)
+char sys_alpha_char(int k)
 {
     static int const keys[27] = { K_XTT, K_FRAC, K_SQRT, K_POW, K_SQUARE, K_EXP, K_COMMA, K_SIN, K_COS,
         K_TAN, K_LPAR, K_RPAR, K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS,
@@ -1017,7 +1021,7 @@ static char alpha_char(int k)
     for(int i = 0; i < 27; i++) if(keys[i] == k) return i < 26 ? (char)('A' + i) : ' ';
     return 0;
 }
-static char digit_char(int k)
+char sys_digit_char(int k)
 {
     static int const keys[11] = { K_0, K_1, K_2, K_3, K_4, K_5, K_6, K_7, K_8, K_9, K_DOT };
     for(int i = 0; i < 11; i++) if(keys[i] == k) return "0123456789."[i];
@@ -1029,6 +1033,8 @@ static os_next_t user_page(void)
     user_load();
     usel = 0;
     ualock = true;
+    uint8_t key[LOCK_KEY];              /* LOCK: with a password, the first change asks for it */
+    bool have_key = !lock_exists();
     os_next_t next = GO_QUIT;
     while(1) {
         draw_user();
@@ -1039,6 +1045,10 @@ static os_next_t user_page(void)
         if(k == K_UP || k == K_DOWN) { usel ^= 1; continue; }
         if(k == K_PGUP || k == K_PGDOWN) { usel = k == K_PGDOWN; continue; }
         if(k == K_ALPHA) { ualock = !ualock; continue; }
+        if(!have_key && (k == K_TOOLS || k == K_DEL || k == K_AC || (ualock ? sys_alpha_char(k) : sys_digit_char(k)))) {
+            have_key = lock_ask(key);
+            continue;
+        }
         if(k == K_TOOLS) {
             static popitem_t const t[1] = { { "Delete All", NULL, 0 } };
             if(sys_list("Tools", t, 1, draw_user) == 0) uname[0][0] = uname[1][0] = 0;
@@ -1050,13 +1060,52 @@ static os_next_t user_page(void)
         else if(k == K_AC) s[0] = 0;
         else if(k == K_OK || k == K_EXE) usel ^= 1;
         else {
-            char c = ualock ? alpha_char(k) : digit_char(k);
+            char c = ualock ? sys_alpha_char(k) : sys_digit_char(k);
             if(c && n < UN_MAX) { s[n] = c; s[n + 1] = 0; os_typed(); }
         }
     }
-    user_save();
+    if(have_key) {
+        if(lock_exists()) lock_set_names(key, (char const (*)[UN_MAX + 1])uname);
+        user_save();
+    }
+    lock_wipe(key, sizeof key);
     return next;
 }
+
+/* LOCK: with CG100+'s extras the row is Password & Username (lockui.c). Its rows as the System Manager's, then what
+   ALPHA types (abc: 0 ABC, 1 abc, 2 123; -1: not said) */
+void sys_names_draw(char const name[2][UN_MAX + 1], int cur, bool open, int abc)
+{
+    char id[16] = "";
+    website_id(id);
+    char const *const label[4] = { "Password", "Username", "Organization", "ID" };
+    char const *const value[4] = { lock_exists() ? "On" : "None", name[0], name[1], id };
+    title("Password & Username");
+    for(int i = 0; i < 4; i++) {
+        int y = 48 + 24 * i;
+        bool hl = i == cur;
+        uint16_t fg = hl ? OS_WHITE : OS_BLACK;
+        if(hl) {
+            drect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23, OS_BLACK);
+            theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23);
+        }
+        os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, label[i]);
+        int room = at_right(352) - 8 - os_text_width(OSF_MATH, label[i]) - 12;
+        osfont_t f = OSF_MENU;
+        while(f == OSF_MENU && os_text_width(f, value[i]) > room) f = OSF_SMALL;
+        os_text_raw(FR_X + at_right(352) - os_text_width(f, value[i]), FR_Y + y + (f == OSF_MENU ? 3 : 7), f, fg, value[i]);
+        if(!i) chevron(y, fg);
+        else if(open && hl)
+            for(int r = 0; r < 15; r++)
+                for(int c = 0; c < 16; c++)
+                    if((pencil[r] >> (15 - c)) & 1) px(at_right(360) + c, y + 4 + r, fg);
+    }
+    if(abc >= 0) {
+        static char const *const kinds[3] = { "ALPHA: ABC", "ALPHA: abc", "ALPHA: 123" };
+        os_text(FR_X + 8, FR_Y + at_bottom(183), OSF_MENU, OS_BLACK, kinds[abc]);
+    }
+}
+static os_next_t names_page(void) { return os_extras ? lock_page() : user_page(); }
 
 /* Reset: the OS's five kinds. Settings and Main Memory are CG100+'s own (its
    settings, and its variables, lists, matrices, functions and history); the
@@ -1495,7 +1544,7 @@ os_next_t sys_open(int page, int row)
     case SP_CAPTURE:   return one_value_page(draw_capture, "Capture Format:", capture_names, 2, cur_capture, pick_capture);
     case SP_LANGUAGE:  return one_value_page(draw_language, "Language:", lang_names, 6, cur_language, pick_language);
     case SP_COUNTRY:   return one_value_page(draw_country, "Country:", country_names, CTRY_COUNT, cur_country, pick_country);
-    case SP_USER:      return user_page();
+    case SP_USER:      return names_page();
     case SP_RESET:     return reset_page();
     case SP_CG:        if(row == SI_SUBJ) return subject_page() ? GO_HOME : GO_QUIT;
                        return cg_page(PG_CG, row);
@@ -1517,7 +1566,7 @@ static os_next_t sys_page(bool again)
     case 7: if(!again) csv_att = false;
             return csv_page(again ? csel : 0);
     case 8: return one_value_page(draw_capture, "Capture Format:", capture_names, 2, cur_capture, pick_capture);
-    case 9: return user_page();
+    case 9: return names_page();
     case 10: return cg_page(PG_CG, -1);
     }
     return GO_QUIT;

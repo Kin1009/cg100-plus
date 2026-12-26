@@ -24,7 +24,7 @@ You need an fx-CG100 / Graph Math+ and a Windows or Linux computer.
 
 1. Get [Casio Unlocked](https://casio-unlocked.pages.dev). It jailbreaks the calculator and puts CG100+ on it.
 2. On the calculator: HOME, TOOLS, CG100+, EXE.
-3. To update later, plug the calculator in and use the same app.
+3. To update later, plug the calculator in, open Link on its HOME, and use the same app.
 
 ## Screens
 
@@ -54,18 +54,21 @@ You need an fx-CG100 / Graph Math+ and a Windows or Linux computer.
 - **Equation**: trig solve beside Solver, Polynomial and Simultaneous.
 - **Graphs**: exact roots, turning points and intersections.
 - **Statistics and Distribution**: tests with a written conclusion, inverse Normal setups.
-- **Database**: Periodic Table, Constants, and My files for your own notes, tables, pictures and PDFs.
+- **Periodic Table** on HOME, the physical constants in CATALOG, and My Files in eActivity for your own notes, tables, pictures and PDFs.
 - **Themes**, light and dark, and Full Screen.
 - **giac**: on calculators with the 15 MB storage unlock, Bernard Parisse's giac does the maths CG100+'s own engine can't.
 
 New in 2.0.0 so far:
 
+- **eActivity**: pages that mix text, calculations, pictures and the work of other apps. It is a second add-in, `EACT.g3a` ([how to use it](docs/casio/eactivity.md)).
+- A password for CG100+ ([guide](docs/casio/README.md)).
+- Simultaneous > Any, for equations of any kind in up to 6 letters.
 - Dyna Graph, Conic Graphs, 3D Graph, Geometry, Financial and Python.
 - Search from HOME (CATALOG) for every app, tool, formula and setting.
 - Edexcel beside AQA: its formula booklet, tables and wording.
 - Geometry with a toolbox of pictures, Financial with a card for each calculation, and numbers on the full-screen menus that open their rows.
 - Implicit graphs and inequalities, sliders for letters in graphs, and a Trace that stops at the points that matter.
-- The unit circle, formula booklet and exact values in Database.
+- The unit circle, formula booklet and exact values in CATALOG > Formulae.
 - Python is MicroPython 1.29, with files, statistics, fractions, json and more: [what it can do](docs/PYTHON.md).
 - Undo and redo, use any answer in another app, and carry on where you left off.
 - Your own themes, made on the calculator or [as a file](docs/THEMES.md).
@@ -78,6 +81,7 @@ Linux x86_64, with curl, git, cmake, make, gcc, python3 with Pillow, and libpng:
     git clone https://github.com/PointOfPressure/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
     ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/CG*.CGP
+    ./build.sh eactivity            # eactivity/EACT.g3a
 
 Copy `CGOS.g3a` and the `CG*.CGP` files (all, or those you want: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) to the calculator in USB Flash mode. The simulator, the screen tests and building the toolchain yourself
 are in [docs/DEVELOPING.md](docs/DEVELOPING.md).

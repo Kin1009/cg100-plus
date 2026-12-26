@@ -18,6 +18,7 @@
 #include "save.h"
 #include "cas.h"
 #include "elog.h"
+#include "lock.h"
 #include <stddef.h>
 #include <string.h>
 #include <stdlib.h>
@@ -32,7 +33,7 @@
     [SI_SHOWEQ] = 1, [SI_PLOTCOL] = 4, [SI_SUBNAME] = 1, [SI_AUTOCALC] = 1, [SI_PAYMENT] = 1, \
     [SI_ANIM] = 1, [SI_SPEED] = 1, [SI_3DAXES] = 1, [SI_BOX] = 1, [SI_3DLABEL] = 1, \
     [SI_ANGLEUNIT] = 1, [SI_LENUNIT] = 8, [SI_GEO_GRID] = 1, [SI_GEO_AXES] = 1, [SI_POWERMODE] = 1, [SI_LOWER] = 1, \
-    [SI_OFFANIM] = 1, [SI_BATTWARN] = 1, [SI_MENUANIM] = 1, [SI_ANIMSPEED] = 1, \
+    [SI_OFFANIM] = 1, [SI_BATTWARN] = 1, [SI_HOMEQ] = 1, [SI_MENUANIM] = 1, [SI_ANIMSPEED] = 1, \
     [SI_CARET] = 2, [SI_CARETBLINK] = 1, [SI_KEYREP] = 1, [SI_SELANIM] = 1, \
     [SI_SUBJ ... SI_SUBJ_LAST] = SUBJ_NO, [SI_SUBJ + SJ_MATHS] = SUBJ_ON(BD_AQA) }
 uint8_t set_v[SI_COUNT] = FACTORY;
@@ -366,10 +367,12 @@ void settings_flush(void)
    add-in's file name (NUL-padded), which the loader starts at power-on. Any doubt there (no file, a bad magic, a
    name it cannot find) is a normal start: Casio's HOME. */
 #define START_FILE "CUSTART.BIN"
+/* LOCK: a password is only asked if CG100+ starts, so with one it is On, the extras off too */
+bool settings_start_on(void) { return lock_exists() || (set_v[SI_BOOTSTART] == 1 && os_extras); }
 void settings_start_sync(void)
 {
     static char const flag[32] = "CUSTART1" "CGOS.g3a";
-    bool on = set_v[SI_BOOTSTART] == 1 && os_extras;
+    bool on = settings_start_on();
     char got[33];
     int n = file_read(START_FILE, got, sizeof got);
     if(on == (n == 32 && !memcmp(got, flag, 32))) return;
@@ -850,7 +853,7 @@ static srow_t const sys_rows[] = {
     { "Capture Format", "System", "screenshot screen capture bitmap bmp", W_SYS, SP_CAPTURE, 0 },
     { "Language", "System", "english", W_SYS, SP_LANGUAGE, 0 },
     { "Country", "System", "uk us usa portugal region", W_SYS, SP_COUNTRY, 0 },
-    { "User Name", "System", "name owner organization", W_SYS, SP_USER, 0 },
+    { "Password & Username", "System", "password passcode lock pin security name user name username owner organization", W_SYS, SP_USER, 0 },
     { "Reset", "System", "factory default defaults clear restore", W_SYS, SP_RESET, 0 },
     /* CG100+'s own, on Casio's pages (sysapp.c) and in Calculate's Settings (l_calc) */
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },

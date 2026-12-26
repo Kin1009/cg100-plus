@@ -58,8 +58,8 @@ POLY = EQ + K('DOWN EXE DOWN EXE 1 EXE MINUS 2 EXE MINUS 5 EXE 6 EXE TOOLS')
 DE = EQ + K('UP EXE')
 FD = DE + K('EXE TOOLS DOWN EXE')
 DIST = search('distribution')
-TI = CALC + K('TOOLS DOWN DOWN DOWN DOWN DOWN EXE')
-TE = CALC + K('TOOLS DOWN DOWN DOWN DOWN DOWN DOWN EXE')
+TI = CALC + K('TOOLS DOWN DOWN DOWN DOWN EXE')
+TE = CALC + K('TOOLS DOWN DOWN DOWN DOWN DOWN EXE')
 TC = CALC + K('SETTINGS 2 2 BACK TOOLS UP UP EXE')
 REC = search('recursion')
 GT = search('graph')
@@ -360,7 +360,7 @@ LETTER = {'X_CIS': 'M', 'X_CISBIN': 'M', 'X_VPAR': 'M', 'X_FPROP': 'M', 'XS_P3MO
 def way(n, b=0):
     w, i = FORMS[n][0], TYPES.index(n.split('/')[0]) if FORMS[n][0] == 'S' else 0
     if b: i -= sum(t in HID for t in TYPES[:i])
-    return ['HOME', 'CATALOG'] + word('question') + ['EXE'] + ['DOWN'] * i + ['EXE'] if w == 'S' else w
+    return ['HOME', 'ALPHA', '7'] + ['DOWN'] * i + ['EXE'] if w == 'S' else w
 jobs = []       # (name, form, question, field, keys, board, store)
 for n, (w, qs) in FORMS.items():
     if ONLY and n not in ONLY or not qs: continue
@@ -428,8 +428,10 @@ if not ONLY:
 KEEP = [('%s %s q%d' % ('edx' if j[5] else 'aqa', j[0], j[1]), got[j[0], j[1], j[2], j[3], j[5]][1]) for j in jobs if j[3] == 'ask']
 if not ONLY:
     own = [('Calculate K+1', CALC + tok('k+1') + ['EXE'], ''), ('Calculate K+1 stored', CALC + tok('k+1') + ['EXE'], 'K=5'), ('Calculate AX stored', CALC + tok('a*x+2') + ['EXE'], 'A=3,X=4')]
-    casio = own
-    for st in ('', 'K=5'): own.append(('Binomial CD, x=K' + (' stored' if st else ''), K('HOME RIGHT RIGHT RIGHT EXE EXE DOWN DOWN ALPHA LPAR EXE 1 0 EXE DOT 5 EXE EXE'), st))
+    casio = list(own)
+    for st in ('', 'K=5'): 
+        for l, home in ((own, 'HOME RIGHT RIGHT'), (casio, 'HOME RIGHT RIGHT RIGHT')):      # (the + off: main's keys and main's frames)
+            l.append(('Binomial CD, x=K' + (' stored' if st else ''), K(home + ' EXE EXE DOWN DOWN ALPHA LPAR EXE 1 0 EXE DOT 5 EXE EXE'), st))
     for b in (0, 1):
         for van, l in ((False, own), (True, casio)):
             for nm, keys, st in l: KEEP.append(('%s %s%s' % ('edx' if b else 'aqa', nm, ', + off' if van else ''), play(keys, b, st, van)[1]))

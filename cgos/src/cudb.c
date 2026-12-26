@@ -52,8 +52,11 @@ static void say(char const *l1, char const *l2) { popup_message(l1, l2, NULL); }
 //--- Files ---------------------------------------------------------------------------
 
 /* V101FILES: a file's path: "CUDB\\TRIG.MD", "My files\\Photo 3.jpg" */
+#define LONG_PATH 100                       /* (three folders deep, lib/files.c's longest) */
+static char const *own_path;                /* cudb_open_path: the file shown is this one */
 static void path_of(int where, char const *name, char *out, int size)
 {
+    if(own_path) { snprintf(out, size, "%s", own_path); return; }
     snprintf(out, size, "%s\\%s", where ? MYF_DIR : CUDB_DIR, name);
 }
 
@@ -176,7 +179,8 @@ static int scan_read(void *path, int at, char *buf, int n) { return file_read_pa
 static bool scan_stop(void) { return work_stop(); }
 
 static void draw_list(void);
-static void redraw_list(void) { draw_list(); }
+static void (*own_behind)(void);             /* My files opened from another list: what is under its messages */
+static void redraw_list(void) { if(own_behind) own_behind(); else draw_list(); }
 #define LIST_H 168
 static int total_h;                         /* all the list's rows, in pixels */
 static int row_high(int r) { return inside && inside[shown[r]].at >= 0 ? 44 : 24; }
@@ -295,6 +299,16 @@ static void icon(int type, int x, int y, bool lit)
     }
 }
 
+/* EACT1: the list icons for eActivity's own list: a type's, or 5: a folder */
+void cudb_icon(int type, int x, int y, bool lit)
+{
+    if(type < 5) { icon(type, x, y, lit); return; }
+    uint16_t c = lit ? OS_WHITE : OS_BLACK;
+    fill(x + 1, y + 3, x + 6, y + 4, c);
+    fill(x + 1, y + 5, x + 15, y + 14, c);
+    fill(x + 2, y + 7, x + 14, y + 13, lit ? 0x7d7f : 0xffe0);
+}
+
 static void scrollbar(int n, int first, int vis, int y0, int h)
 {
     if(n <= vis) return;
@@ -380,9 +394,9 @@ static void draw_list(void)
     os_clear();
     os_status(&img_sys_status);
     char t[48];
-    char const *w = in_capitals(word);
-    if(word[0] && strlen(word) <= 11) snprintf(t, sizeof t, "My files: %s", w);
-    else snprintf(t, sizeof t, word[0] ? "My files:" : "My files");
+    char const *w = in_capitals(word);     /* (a row of eActivity's list, eact.c) */
+    if(word[0] && strlen(word) <= 11) snprintf(t, sizeof t, "My Files: %s", w);
+    else snprintf(t, sizeof t, word[0] ? "My Files:" : "My Files");
     os_text(pxx(0), pxy(24), OSF_MATH, BLUE, t);
     if(strlen(word) > 11) {                 /* V200NOTEFIND: more than the maths font has room for */
         char l[CUDB_WHAT + 4];
@@ -403,8 +417,8 @@ static void draw_list(void)
         os_text(pxx(12), pxy(56), OSF_MENU, OS_BLACK, version_state == CUDB_NOT_INDEX
                 ? "CUDB\\INDEX.TXT is damaged." : "No files yet.");
         os_text(pxx(12), pxy(84), OSF_MENU, OS_BLACK, "Put notes, tables and pictures in");
-        os_text(pxx(12), pxy(102), OSF_MENU, OS_BLACK, "the \"My files\" folder: connect the");
-        os_text(pxx(12), pxy(120), OSF_MENU, OS_BLACK, "cable, choose USB Flash, drag them in.");
+        os_text(pxx(12), pxy(102), OSF_MENU, OS_BLACK, "the \"My files\" folder: open Link, plug in");
+        os_text(pxx(12), pxy(120), OSF_MENU, OS_BLACK, "a cable, choose USB Flash, drag them in.");
         os_text(pxx(12), pxy(138), OSF_MENU, OS_BLACK, "Tables saved in an app come here too.");   /* V110FILES */
         os_text(pxx(12), pxy(168), OSF_MENU, OS_BLACK, "[OK]: Add files");     /* (V110FILES: was 156) */
         return;
@@ -479,7 +493,7 @@ static void search(char first)
 
 static bool delete_entry(cudb_entry_t const *e)
 {
-    char path[64];
+    char path[LONG_PATH];
     if(e->line >= 0) {
         /* named by its folder's INDEX.TXT: the line goes too */
         path_of(e->where, "INDEX.TXT", path, sizeof path);
@@ -607,6 +621,28 @@ bool cudb_search(char const *w)
     return cudb_run();
 }
 bool cudb_open_title(char const *title) { open_title = title; return cudb_run(); }
+
+/* Memory's file explorer: a file of any folder in its viewer (name: as file_find_all gives it). true: HOME */
+bool cudb_open_path(char const *path, char const *name, void (*behind)(void))
+{
+    cudb_entry_t e;
+    int raw, type = cudb_kind_of(name, true, &raw);
+    if(type < 0) return false;
+    memset(&e, 0, sizeof e);
+    e.type = (uint8_t)type;
+    e.raw = (uint8_t)raw;
+    e.line = -1;
+    snprintf(e.file, sizeof e.file, "%s", name);
+    cudb_title_of(name, e.title, sizeof e.title);
+    own_path = path;
+    own_behind = behind;
+    go_home = false;
+    view(&e);
+    pic_cache_free();
+    own_path = NULL;
+    own_behind = NULL;
+    return go_home;
+}
 
 /* V110SEARCH: HOME's search: every title on My files' list (Casio text), in one malloc'd block (the pointers,
    then the titles); the count */
@@ -1043,7 +1079,7 @@ static bool note_find(char const *w, int type, bool all, int from, void (*behind
 static void view_note(cudb_entry_t const *e)
 {
     int whole;
-    char path[64];
+    char path[LONG_PATH];
     path_of(e->where, e->file, path, sizeof path);
     nb = load(path, CUDB_NOTE_MAX, &nn, &whole);
     if(!nb) { say("File missing", NULL); return; }
@@ -1239,7 +1275,7 @@ static bool table_find(char const *w, bool all, int r, int c, void (*behind)(voi
 static void view_table(cudb_entry_t const *e)
 {
     int n, whole;
-    char path[64];
+    char path[LONG_PATH];
     path_of(e->where, e->file, path, sizeof path);
     char *b = load(path, CUDB_CSV_MAX, &n, &whole);
     if(!b) { say("File missing", NULL); return; }
@@ -1319,7 +1355,7 @@ static void view_table(cudb_entry_t const *e)
 //--- pictures ------------------------------------------------------------------------
 
 typedef struct {
-    char path[64];
+    char path[LONG_PATH];
     uint32_t size;
     int pages;
     uint32_t *off;
@@ -1492,7 +1528,7 @@ static void pic_loop(pic_t *pp, bool pdf, cimg_t const *raw)
 //--- V101FILES: picture files (PNG, JPEG, BMP) -----------------------------------------
 
 /* the last picture decoded, kept while My files is open: BACK and OK again is instant */
-typedef struct { char path[64]; uint32_t size; cimg_t img; } pic_cache_t;
+typedef struct { char path[LONG_PATH]; uint32_t size; cimg_t img; } pic_cache_t;
 static pic_cache_t *pcache;
 static void pic_cache_free(void)
 {
@@ -1508,9 +1544,97 @@ static int pic_read(void *ctx, uint32_t at, uint8_t *buf, int n)
 }
 static bool pic_tick(void *ctx) { (void)ctx; return work_stop(); }      /* V200STOP: AC stops a long one */
 
+/* EACT1: the pictures of My Files for an eActivity page: their titles and files, at most max */
+int cudb_pictures(char (*title)[2 * CUDB_TITLE + 1], char (*path)[CUDB_PATH], int max)
+{
+    int n = 0;
+    ent = malloc(CUDB_LIST * sizeof *ent);
+    if(!ent) return 0;
+    read_index(false);
+    for(int i = 0; i < nent && n < max; i++) if(ent[i].type == CT_IMAGE && (ent[i].raw == RAW_NONE || ent[i].raw == RAW_PIC)) {
+        snprintf(title[n], sizeof *title, "%s", ent[i].title);
+        path_of(ent[i].where, ent[i].file, path[n++], sizeof *path);
+    }
+    free(ent);
+    ent = NULL;
+    nent = 0;
+    return n;
+}
+
+/* w x h pixels as a .CUI page: rows of runs (docs/cudb.md) */
+static uint8_t *page_of(uint16_t const *px, int w, int h, uint32_t *len)
+{
+    uint32_t cap = 8 + 4 * h + 2, n = 8 + 4 * h;
+    uint8_t *out = malloc(cap);
+    for(int y = 0; y < h && out; y++, px += w) {
+        if(n + w * 2 + w / 64 + 8 > cap) {
+            cap = cap * 2 + 2 * w + 1024;
+            uint8_t *q = realloc(out, cap);
+            if(!q) { free(out); return NULL; }
+            out = q;
+        }
+        uint32_t o = n - 8 - 4 * h;
+        uint8_t *t = out + 8 + 4 * y;
+        t[0] = o >> 24; t[1] = o >> 16; t[2] = o >> 8; t[3] = o;
+        for(int x = 0; x < w; ) {
+            int run = 1, k = 1;
+            while(x + run < w && run < 128 && px[x + run] == px[x]) run++;
+            if(run > 1) { out[n++] = (uint8_t)(0x80 + run - 1); out[n++] = px[x] >> 8; out[n++] = (uint8_t)px[x]; x += run; continue; }
+            while(x + k < w && k < 128 && !(x + k + 1 < w && px[x + k] == px[x + k + 1])) k++;
+            out[n++] = (uint8_t)(k - 1);
+            for(; k > 0; k--, x++) { out[n++] = px[x] >> 8; out[n++] = (uint8_t)px[x]; }
+        }
+    }
+    if(!out) return NULL;
+    uint32_t L = n - 8 - 4 * h;
+    uint8_t const head[8] = { w >> 8, w, h >> 8, h, L >> 24, L >> 16, L >> 8, L };
+    memcpy(out, head, 8);
+    *len = n;
+    return out;
+}
+
+/* ... one as an eActivity page keeps it (8-byte head, row table, rows; malloc'd): a .CUI's first page as it is, a
+   picture file (a screen capture too) decoded to at most the screen's size. NULL: not one, why says why (empty:
+   stopped with AC) */
+uint8_t *cudb_picture(char const *path, uint32_t *len, char *why, int wsize)
+{
+    uint8_t h[16];
+    int size = file_size(path);
+    snprintf(why, wsize, "File damaged");
+    if(size < 16 || file_read_part(path, 0, h, 16) != 16) return NULL;
+    if(cimg_sniff(h, 16) != CK_CUI) {
+        pic_src_t s = { path, cg_ms(), 0 };
+        cimg_src_t src = { pic_read, pic_tick, &s, (uint32_t)size };
+        cimg_t img;
+        int rc = cimg_decode(&src, DWIDTH, DHEIGHT, &img, why, wsize);
+        if(rc == CI_STOPPED) why[0] = 0;
+        if(rc == CI_MEMORY) snprintf(why, wsize, "Not enough memory");
+        if(rc != CI_OK) return NULL;
+        uint8_t *b = page_of(img.px, img.w, img.h, len);
+        free(img.px);
+        if(!b) snprintf(why, wsize, "Not enough memory");
+        return b;
+    }
+    if(cudb_cui_pages(h, 8, (uint32_t)size, why, wsize) < 1) return NULL;
+    uint32_t off = (uint32_t)h[8] << 24 | h[9] << 16 | h[10] << 8 | h[11];
+    pic_t p = { .size = (uint32_t)size, .pages = 1, .off = &off };
+    snprintf(p.path, sizeof p.path, "%s", path);
+    cudb_page_t pg;
+    if(!page_load(&p, 0, &pg, why, wsize)) return NULL;
+    *len = 8 + 4 * (uint32_t)pg.h + pg.len;
+    uint8_t *b = *len <= 400000 ? malloc(*len) : NULL;
+    if(!b) snprintf(why, wsize, "Picture too big");
+    else {
+        file_read_part(path, (int)off, b, 8);
+        memcpy(b + 8, pg.data, *len - 8);
+    }
+    free(pg.data);
+    return b;
+}
+
 static void view_raw_pic(cudb_entry_t const *e)
 {
-    char path[64];
+    char path[LONG_PATH];
     path_of(e->where, e->file, path, sizeof path);
     int size = file_size(path);
     if(size < 0) { say("File missing", NULL); return; }
@@ -1569,8 +1693,8 @@ static void add_files_draw(int cable)
         "3. Eject. The files are listed here.",
     };
     static char const *const home[] = {
-        "1. Press HOME, then plug the USB",
-        "    cable into a computer.",
+        "1. Exit CG100+ (TOOLS on HOME), then",
+        "    plug the USB cable into a computer.",
         "2. Choose USB Flash.",
         "3. Drag files into the \"My files\"",
         "    folder, then eject. Open My files.",

@@ -27,6 +27,7 @@
 #include "oshook.h"
 #include "onboard.h"
 #include "usblink.h"
+#include "lock.h"
 #include <string.h>
 
 extern bopti_image_t img_sys_status;
@@ -120,7 +121,7 @@ static void logo(int cx, int y)
 }
 
 /* the first choices' rows, as System's Display Settings draws them, from the same y (48) */
-/* V102 (Sayer, 19 Dec): Question on HOME is a choice here, Off by default, not a cell forced onto HOME */
+/* V102 (Sayer, 19 Dec): Question on HOME is a choice here (On by default) */
 /* V110FIXES (Sayer, 21 Dec): Full Screen, On for a new setup (settings.c, settings_default_full) */
 enum { CH_THEME, CH_FULL, CH_POWER, CH_START, CH_HOMEQ, NCH };
 #define CH_Y0 48
@@ -130,7 +131,7 @@ static char const *const choice_hint[NCH + 1] = {
     "On: the whole panel; Off: Casio's border",
     "Fast: quicker answers, more battery use",
     "On: the calculator switches on in CG100+",
-    "On: Solve a Question on HOME, key [0]",
+    "On: Solve a Question has its cell on HOME",
     "Change these any time in System",
 };
 void popup_toggle(int x, int y, bool on, uint16_t c);
@@ -204,7 +205,7 @@ static void draw(void)
         break;
     case 2:
         row(0, "Whole exam questions, part by part");
-        row(1, "In Calculate: [TOOLS], Solve a Question");    /* V102: the HOME cell is a choice (last page), Off by default */
+        row(1, "On HOME: {Question}, near the end: [ALPHA] [7]");   /* its HOME cell, badge M */
         row(2, "Pick the type, fill in what it gives:");
         row(3, "every answer, with the Working to write");
         if(giac_on()) {
@@ -213,8 +214,8 @@ static void draw(void)
         }
         break;
     case 3:
-        row(0, "{Database}: Periodic Table, Constants,");
-        row(1, "and My files: your own notes and PDFs");
+        row(0, "{Periodic Table}: every element's data");
+        row(1, "{eActivity}: your own notes and PDFs");
         row(2, "{Power Mode}: Battery Saver, Normal, Fast");
         row(3, "CG100+'s settings are with Casio's own,");
         row(4, "in {System}; search finds them by name");
@@ -315,6 +316,8 @@ static bool run(void)
                 settings_power_apply();
             }
         }
+        else if(choice == CH_START && lock_exists() && set_v[SI_BOOTSTART] == 1)      /* LOCK */
+            popup_message("The password needs this.", "Delete it first.", draw_behind);
         else if(choice == CH_START) {
             if(set_v[SI_BOOTSTART] != 1 && sys_start_no(draw_behind)) {     /* V103POWER: it stays Off */
                 key_wait_release();

@@ -109,9 +109,9 @@ def word(s):
 
 
 _enum = re.sub(r'/\*.*?\*/', '', open('../src/settings.h').read(), flags=re.S)
-SI = re.findall(r'\bSI_\w+', _enum[_enum.index('SI_ANGLE'):_enum.index('SI_COUNT')])
+SI = re.findall(r'\bSI_\w+', _enum[_enum.index('SI_ANGLE'):_enum.index('SI_COUNT\n')])
 WEL, PM, BS, TH = SI.index('SI_WELCOME'), SI.index('SI_POWERMODE'), SI.index('SI_BOOTSTART'), SI.index('SI_THEME')
-HQ = SI.index('SI_HOMEQ')     # V102: Question on HOME, the 4th choice, Off by default
+HQ = SI.index('SI_HOMEQ')     # V102: Question on HOME, the 5th choice, On unless switched off
 VERSION = int(re.search(r'#define ONB_VERSION (\d+)', open('../src/onboard.h').read()).group(1))
 
 
@@ -149,6 +149,7 @@ TO = [' '.join(['RIGHT'] * i) for i in range(7)]
 TOO = ' '.join(['OK'] * 6)                                         # OK alone to the last page (V200UX: Next is lit first on the subjects' page)
 NEW = {'SIM_SUBJ': 'fresh'}                                        # ... as somebody who leaves the subjects as they are: A-level Maths, no icons
 HOME_FRAME = sim('', extra=dict(NEW, SIM_HOMEQ='0'))[0]            # HOME at start, the tour counted as shown (as every suite)
+HOME_ON = sim('', extra=NEW)[0]
 VHOME = sim('', extra={'SIM_VANILLA': '1'})[0]
 W_SCREEN = 384
 
@@ -283,11 +284,11 @@ t = words(err)
 check('choices: Theme, Power Mode, Start in CG100+, Question on HOME and Start', all(k in t for k in ('Theme', 'Power Mode', 'Start in CG100+', 'Question on HOME', 'Start')), t)
 # V102 (Sayer, 19 Dec): Question on HOME is a choice, Off by default; On puts the cell on HOME
 out, err, cfg, _ = fresh(TO[6] + ' OK')
-check('choices: Question on HOME is Off unless chosen (HOME without the cell)', out == HOME_FRAME and (cfg is None or cfg[12 + HQ] == 0), cfg and cfg[12 + HQ])
+check('choices: Question on HOME is On unless switched off (HOME has the cell)', out == HOME_ON and (cfg is None or cfg[12 + HQ] == 1), cfg and cfg[12 + HQ])
 out, err, cfg, _ = fresh(TO[6] + ' UP OK DOWN OK')
-check('choices: Question on HOME OK: On, saved, HOME has the cell', cfg and cfg[12 + HQ] == 1 and out != HOME_FRAME and out == sim('', extra=NEW)[0], cfg and cfg[12 + HQ])
+check('choices: Question on HOME OK: Off, saved', cfg and cfg[12 + HQ] == 0, cfg and cfg[12 + HQ])
 out, err, cfg, _ = fresh(TO[6] + ' UP OK OK DOWN OK')
-check('choices: ... OK again: Off', cfg and cfg[12 + HQ] == 0 and out == HOME_FRAME)
+check('choices: ... OK again: On', cfg and cfg[12 + HQ] == 1 and out == HOME_ON)
 check('choices: the values shown (Light, Normal)', 'Light' in t and 'Normal' in t, t)
 check('choices: Start lit first, its hint', any('any time in System' in s for s in t), t)
 for k, hint in ((5, 'Light is Casio'), (4, 'the whole panel'), (3, 'quicker answers'), (2, 'switches on in CG100+'), (1, 'Question on HOME'), (0, 'any time in System')):
@@ -368,7 +369,7 @@ _, err = sim('TOOLS UP OK OK', 'calc')
 check('reopen: Help from TOOLS, OK: the tour', title_of(err) == TITLES[0], title_of(err))
 for q in ('welcome', 'tour', 'getting started', 'getting', 'introduction', 'tutorial', 'guide'):
     _, err = sim('CATALOG ' + word(q))
-    rows = [s for x, y, s in texts(err) if y > 40 and not s.startswith('Search:')]
+    rows = [s for x, y, s in texts(err) if x == 44 and y > 70]       # (the list; HOME's cells are under it)
     check('reopen: search "%s" lists Welcome Tour first' % q, rows[:1] == ['Welcome Tour  System > CG100+'], rows[:4])
     _, err = sim('CATALOG ' + word(q) + ' OK')
     check('reopen: ... OK opens the tour', title_of(err) == TITLES[0], title_of(err))

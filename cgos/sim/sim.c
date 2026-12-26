@@ -27,6 +27,7 @@
 static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
+#include "osfont.h"
 /* V200LANG: SIM_LANGLOG=1: each text drawn, "LANG app x y font width-in-English width|English|as drawn" */
 void sim_lang_log(int x, int y, int font, char const *en, char const *t)
 {
@@ -71,6 +72,12 @@ void sim_lang_miss(char const *s)
 #include "onboard.h"
 #include "subject.h"
 #include "database.h"
+#undef drect            /* (os.h: the screens' boxes also tell the theme; this file is the display) */
+#include "lock.h"
+#include "lines.h"
+extern lock_start_t lock_start(void) __attribute__((weak));     /* (the harnesses build without them) */
+extern bool lock_link __attribute__((weak));
+extern int os_resume_keep __attribute__((weak));
 
 uint16_t gint_vram[DWIDTH * DHEIGHT];
 
@@ -231,8 +238,20 @@ static int nkeys, ki;
    tests/costtest.py replays a fixed list of key sequences with this. */
 #include <unistd.h>
 #include <sys/ioctl.h>
+#if defined(__linux__)
 #include <sys/syscall.h>
 #include <linux/perf_event.h>
+#else
+/* macOS has no perf_event: the instruction counts are 0, every other count is as on Linux */
+struct perf_event_attr { uint32_t type, size, config, exclude_kernel, exclude_hv; };
+#define PERF_TYPE_HARDWARE 0
+#define PERF_COUNT_HW_INSTRUCTIONS 0
+#define SYS_perf_event_open 0
+#define PERF_EVENT_IOC_RESET 0
+#define PERF_EVENT_IOC_DISABLE 0
+#define PERF_EVENT_IOC_ENABLE 0
+#define syscall(...) (-1)
+#endif
 long sim_cost[COST_N];
 _Bool sim_slow;
 static int sim_argc;            /* (the keys, for the logs) */
@@ -247,14 +266,19 @@ static int perf_open(struct perf_event_attr *a)          /* HOST_NO_COUNTER: as 
 }
 static void cost_start(void)
 {
-    struct perf_event_attr a;
     sim_slow = getenv("SIM_SLOW") != NULL;
     cost_on = getenv("SIM_COST") != NULL;
     if(!cost_on) return;
+#if defined(__linux__)
+    struct perf_event_attr a;
     memset(&a, 0, sizeof a);
     a.type = PERF_TYPE_HARDWARE; a.size = sizeof a; a.config = PERF_COUNT_HW_INSTRUCTIONS;
     a.exclude_kernel = 1; a.exclude_hv = 1;
     cost_fd = perf_open(&a);
+#else
+    /* No Linux perf_event on macOS: report 0 instructions, keep the other counters. */
+    cost_fd = -1;
+#endif
     memcpy(cost_prev, gint_vram, sizeof cost_prev);
 }
 static void cost_report(void)
@@ -348,11 +372,13 @@ static void panel_frame(void)
     if(fd == -2) {
         fd = -1;
         if(getenv("SIM_PANELCOST")) {
+#if defined(__linux__)
             struct perf_event_attr a;
             memset(&a, 0, sizeof a);
             a.type = PERF_TYPE_HARDWARE; a.size = sizeof a; a.config = PERF_COUNT_HW_INSTRUCTIONS;
             a.exclude_kernel = 1; a.exclude_hv = 1;
             fd = perf_open(&a);
+#endif
         }
     }
     long long i0 = 0, i1 = 0;
@@ -671,8 +697,6 @@ bool cg_remote_used(void) { return getenv("SIM_USB_USED") != NULL; }
 /* V200BOOT: SIM_LINKBUSY=<ms>: a computer talks over the cable until then */
 bool cg_remote_busy(void) { char const *b = getenv("SIM_LINKBUSY"); return b && (int)sim_now < atoi(b); }
 bool cg_remote_open(void) { return false; }     /* CLK1 (lib/remote.c): no USB link in the simulator */
-bool cg_remote_start(void) { return true; }
-void cg_remote_stop(void) {}
 void cg_remote_hold(void) {}
 void cg_remote_release(void) {}
 
@@ -741,6 +765,10 @@ bool cg_usb_session(cg_usb_kind_t kind)
     file_write(name, buf, size);
     return true;
 }
+/* LOCK: SIM_LINKLOG=1: a line on stderr each time the link and the emergency exit change */
+bool cg_remote_start(void) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "LINK open\n"); return true; }
+void cg_remote_stop(void) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "LINK closed\n"); }
+void cg_kill_chord(bool on) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "CHORD %d\n", on); }
 uint32_t cg_ms(void) { return sim_now; }
 uint32_t cg_us(void) { return sim_now * 1000; }
 void cg_sleep_ms(int ms) { (void)ms; }
@@ -938,6 +966,18 @@ int file_find_all(char const *pattern, file_find_t *out, int max)
     free(list);
     return n;
 }
+/* as lib/files.c's: no folders, nothing shorter than a g3a header, names cut to FILE_NAME_MAX */
+int file_list(char const *pattern, file_entry_t *out, int max)
+{
+    static file_find_t all[256];
+    int n = file_find(pattern, all, 256), k = 0;
+    for(int i = 0; i < n && k < max; i++) {
+        if(all[i].folder || all[i].size < 0x7002) continue;
+        memcpy(out[k].name, all[i].name, sizeof out[k].name);
+        out[k++].size = all[i].size;
+    }
+    return n < 0 ? n : k;
+}
 int file_size(char const *n)
 {
     FILE *f = store_open(n, "rb");
@@ -990,6 +1030,7 @@ int file_write_part_exact(char const *n, int offset, void const *d, int size, in
 {
     if(size < 0 || offset < 0 || total < offset + size) return -102;
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE PART %s %d %d %d\n", n, offset, size, total);
+    if(getenv("SIM_ROOM") && !strncmp(n, "EACT", 4) && total > atoi(getenv("SIM_ROOM"))) return -36;
     if(sim_cut_in(n)) { file_write_part(n, offset, d, size / 2, total); _exit(0); }
     int rc = file_write_part(n, offset, d, size, total);
     if(rc < 0) return rc;
@@ -1982,6 +2023,7 @@ int main(int argc, char **argv)
     if(getenv("SIM_FBPLAIN")) theme_fb_plain = true;    /* FEMBOY: the extras over the frame left out (tests) */
     /* the angle unit, for tests (cleartest.py); set_v too: a Settings menu writes it back */
     if(getenv("SIM_DEG")) { ev_angle = ANGLE_DEG; set_v[SI_ANGLE] = 0; }
+    if(getenv("SIM_BIGINT")) set_bigint = 1;        /* Unlimited Integers on */
     if(getenv("SIM_ADVANCED")) set_v[SI_LEVEL] = 1;
     if(getenv("SIM_INDEX")) set_v[SI_ANSFORM] = 1;      /* V101INDEX: Answer Form Index (v101indextest.py) */     /* GIAC1: the Advanced tube (giac1test.py) */
     if(getenv("SIM_GIACDIGITS")) set_v[SI_GIACDIGITS] = (uint8_t)atoi(getenv("SIM_GIACDIGITS"));  /* GIAC2: 0..4 */
@@ -2074,6 +2116,10 @@ int main(int argc, char **argv)
         return cudb_cimg_file(argv[2], atoi(argv[3]), atoi(argv[4]));
     }
     if(argc > 1 && !strcmp(argv[1], "--cudb-chars")) { int cudb_chars(void); return cudb_chars(); }     /* V200CHARS */
+    if(argc > 3 && !strcmp(argv[1], "--g4e-fuzz")) {        /* EACT1: broken .g4e files, read and drawn */
+        int g4e_fuzz(uint32_t seed, int count, char const *file);
+        return g4e_fuzz((uint32_t)strtoul(argv[2], NULL, 10), atoi(argv[3]), argc > 4 ? argv[4] : NULL);
+    }
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);
         int cudb_fuzz_img(uint32_t seed, int count, char **files, int nfiles);
@@ -2363,11 +2409,16 @@ int main(int argc, char **argv)
     char const *want = getenv("SIM_APP") ? getenv("SIM_APP") : "calc";
     int app = -1;
     extern int home_run(void) __attribute__((weak));    /* (the harnesses build without home.c) */
+    { extern void home_addins_load(void) __attribute__((weak)); if(home_addins_load) home_addins_load(); }   /* as main.c */
+    if(!strcmp(want, "eact")) { bool ea_run(void); vars_save_if_dirty(); os_cur_app = OS_IN_EACT; ea_run(); dump(); return 0; }       /* EACT1: eActivity, a cell of HOME */
     if(!strcmp(want, "home") && home_run) {     /* the HOME screen itself (an app picked: HOME again) */
         cost_start();
         setjmp(restart);
         ELOG(elog_start);       /* V101CRASH: as main.c */
-        while(1) home_run();
+        while(1) {
+            int a = home_run();
+            if(a >= HOME_ADDIN && getenv("SIM_FILELOG")) fprintf(stderr, "ADDIN %d\n", a - HOME_ADDIN);
+        }
     }
     if(!strcmp(want, "os") && home_run) {       /* PERF2: main.c's loop: HOME, the app picked, HOME again */
         cost_start();
@@ -2379,6 +2430,19 @@ int main(int argc, char **argv)
         int resume = os_resume_app ? os_resume_app() : -1;      /* INP1: as main.c */
         extern void home_resume_subject(int s) __attribute__((weak));
         if(os_power_on_black) os_power_on_black();           /* BOOT3: as main.c */
+        lock_start_t lock = LOCK_IN;
+        if(lock_start) {            /* LOCK: as main.c */
+            os_resume_keep = resume;
+            if(getenv("SIM_LOCKPASS")) lock_pass();         /* (as if from eActivity) */
+            lock = lock_start();
+            os_resume_keep = -1;
+        }
+        if(lock != LOCK_IN) {
+            fprintf(stderr, "LEAVE %s\n", lock == LOCK_ASIDE ? "exam mode" : "picked");
+            settings_flush();
+            dump();
+        }
+        if(&lock_link) { lock_link = true; cg_remote_start(); }
         onb_first_start();          /* V1ONB: as main.c */
         if(resume < 0) {            /* FEMBOY: as main.c (its line is drawn and kept, not a screen's text) */
             int tl = textlog;
@@ -2390,6 +2454,15 @@ int main(int argc, char **argv)
         while(1) {
             int a = resume >= 0 ? resume : home_run();
             if(resume >= 0) { home_select(resume); resume = -1; }
+            if(a == OS_IN_EACT) a = home_eact();         /* EACT2: as main.c; the loader's part: eActivity, then CG100+ again */
+            if(a >= HOME_ADDIN && home_eact() == a) {
+                extern bool ea_run(void);
+                os_cur_app = OS_IN_EACT; ea_run(); os_cur_app = -1;
+                vars_resume = OS_AT_EACT;
+                vars_save_if_dirty();
+                home_select(os_resume_app());
+                continue;
+            }
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
     }

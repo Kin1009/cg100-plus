@@ -41,6 +41,7 @@
 #include "theme.h"
 #include "memory.h"
 #include "explorer.h"
+#include "lock.h"
 #include "csvio.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -675,6 +676,10 @@ static void smem_tools(void)
             return;
         }
         if(r == 3) {
+            if(!depth && lock_exists() && lock_is_file(si[sel].name)) {      /* LOCK */
+                popup_message("Delete the password in", "System first.", draw_smem);
+                return;
+            }
             if(!ask_delete(draw_smem)) return;
             char full[64];
             child(full, sizeof full, si[sel].name);

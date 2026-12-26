@@ -16,6 +16,7 @@
 #include "catalog.h"
 #include "cudb.h"
 #include "parts.h"
+#include "usblink.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -46,7 +47,7 @@ hs_row_t const hs_rows[] = {
     { "3D Graph", "3d three dimensional dimensions surface", HS_APP, 0, 8, 0 },
     { "Dyna Graph", "dynamic vary varying family coefficient", HS_APP, 0, 9, 0 },
     { "Spreadsheet", "cell sheet excel", HS_APP, 0, 10, 0 },
-    { "Database", "periodic elements constants", HS_APP, 0, 11, 0 },
+    { "Periodic Table", "periodic element elements chemistry atomic atom database", HS_APP, 0, 11, 0 },
     { "Python", "program programs programming code coding script turtle", HS_APP, 0, 12, 0 },
     { "Base-N", "base binary hexadecimal hex octal denary bits twos complement", HS_APP, 0, 13, 0 },
     { "Financial", "finance", HS_APP, 0, 14, 0 },
@@ -57,11 +58,10 @@ hs_row_t const hs_rows[] = {
     { "System", "settings setup version", HS_APP, 0, 18, 0 },
     { "E-CON5", "econ", HS_APP, 0, 20, 0 },
 
-    /* Database's own doors (Formulae is found by its topics) */
-    { "Periodic Table  Database", "element chemistry atomic atom", HS_DB, 0, 0, 0 },
-    { "Physical Constants  Database", "constant physics", HS_DB, 0, 1, 0 },
-    { "My files  Database", "note document picture photo pdf own revision",
-      HS_DB, 0, 2, 0 },
+    /* HOME's cells that are not Casio's apps, and the constants' place in Catalog */
+    { "Physical Constants  CATALOG", "constant physics", HS_DB, 0, 1, 0 },
+    { "My files  eActivity", "note document picture photo pdf own revision", HS_DB, 0, 2, 0 },
+    { "eActivity", "notes page pages", HS_DB, 0, 2, 0 },
 
     /* Equation's types: Casio's three, then CG100+'s that no topic row below opens */
     { "Simultaneous  Equation", "linear unknowns", HS_EQN, 0, 0, 0 },
@@ -157,7 +157,7 @@ int hs_override(char const *label)
     return -1;
 }
 
-//--- The physical constants (Database > Physical Constants, OS 02.20's order: CODATA 2022) -------------
+//--- The physical constants (dbconst.c, OS 02.20's order: CODATA 2022) -------------
 
 /* each: its name, then the words that find it besides its name (one string: no table of pointers) */
 static char const cdata[] =
@@ -738,7 +738,13 @@ static int hs_open1(int r, void (*behind)(void))
         xfb_save();
         return home_of(home);
     }
-    case HS_DB: db_preset(h->a, -1); return home_open_app(11);
+    case HS_DB: {
+        if(h->a == 1) { catalog_open_consts = true; return home_open_app(0); }      /* their one menu: Catalog > Sci Constants */
+        int e = home_eact ? home_eact() : -1;                /* (its add-in, or My files without it) */
+        if(e < HOME_ADDIN) return HS_BACK;
+        catalog_home_exit = e;              /* (HOME_ADDIN + n: home.c returns it as it is) */
+        return HS_HOME;
+    }
     case HS_G3D: g3_preset(h->a); return home_open_app(8);
     case HS_FIN:
         if(!PART_READY(apps, behind)) return HS_BACK;
@@ -762,9 +768,11 @@ int hs_find_files(char const *words)
 int hs_open_file(int i)
 {
     if(i < 0 || i >= nfile) return HS_BACK;
-    /* (the viewer reads the list again: the title, not the place, names the file; the titles stay till the app is left) */
-    db_preset(2, 0);
-    extern char const *db_preset_title;
-    db_preset_title = hs_file_title(i);
-    return home_open_app(11);
+    /* (the viewer reads the list again: the title, not the place, names the file) */
+    char *t = strdup(hs_file_title(i));
+    if(!t) return HS_BACK;
+    bool home = cudb_open_title(t);
+    free(t);
+    hs_files_forget();
+    return home_of(home);
 }

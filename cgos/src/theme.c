@@ -77,7 +77,7 @@ palette_t const palettes[] = {
     /* V103THEME2 (Sayer 20 Dec 20:18: "dark femboy theme, more themes as well"). Femboy Dark: Femboy's
        extras (extras = 2: its own gradient, hearts and cursor, theme.c fbx) on a near-black plum page,
        soft pink-white text, hot-pink lit rows, deep rose-to-lavender bars, lilac / pink / baby-blue icons */
-    PALX("Femboy Dark",     0x170D1A, 0xF8E8F4, 0x44184C, 0xFFFFFF, 0xC42C7C, 0xFFFFFF, 0x8AA2FF, 0xBFA3C4, 0x33224A, 0x050208, 0x050208, 0xFF5C9A, 0x5EE0A0, 0xC890FF, 0x6CD8F0, 0xFFD86A, 0xC39BFF, 0xFF6FB0, 0x8CC8FF, 2),
+    PALX("Femboy Dark",     0x1A1020, 0xF5E6F0, 0xA2489E, 0xFFFFFF, 0xC8317A, 0xFFFFFF, 0x9DB4FF, 0xB8A2BC, 0x3E2250, 0x000000, 0x000000, 0xFF6FA8, 0x6EE0A0, 0xD08CFF, 0x7CD4FF, 0xFFD86A, 0xB48CFF, 0xFF7AB8, 0x8FB8FF, 2),
     /* ... and five more, each unlike the 23 before: Ember (graphite page, a burning-orange lit row),
        Blueprint (a blue page, white lines, a pale lit row with dark text), Lemon (a pale yellow page,
        gold bars), Retro (a handheld's olive-green screen) and High Contrast Dark (black page, white
@@ -88,10 +88,10 @@ palette_t const palettes[] = {
     PAL("Retro",           0xC5D3A0, 0x1E3320, 0x34502E, 0xDDE6C0, 0x3E5F2E, 0xE8F0D0, 0x203C9A, 0x44543A, 0xA9BE80, 0x1E3320, 0x1E3320, 0x9A1E1E, 0x1E6A1E, 0x7A1E7A, 0x0E5E6E, 0x6A5A00, 0x2C4E9A, 0x9A3E1E, 0x3E6A1E, 0),
     PAL("High Contrast Dark", 0x000000, 0xFFFFFF, 0x000000, 0xFFFFFF, 0xFFE600, 0x000000, 0x8CC8FF, 0xC8C8C8, 0x1A3A66, 0x000000, 0x000000, 0xFF6060, 0x40FF40, 0xFF70FF, 0x40FFFF, 0xFFFF40, 0x8CC8FF, 0xFF9040, 0xFFE600, 0),
     /* GAYTHEME (Kin, 24 Dec): Femboy's extras in the gay men's flag's colours (green, teal, white, blue, indigo):
-       a mint page with deep green text, or a near-black green one with mint text and blue titles; indigo lit rows, teal-to-indigo
+       a mint page with deep green text, or a near-black navy one with mint-white text; indigo lit rows, teal-to-indigo
        bars (bar = their middle), mint hearts. extras = 3 and 4 (fbx) */
-    PALX("Gay",             0xDAF8E6, 0x063C32, 0x2B6296, 0xFFFFFF, 0x5049CC, 0xFFFFFF, 0x0A5CA8, 0x3E645E, 0xA8EBCB, 0x063C32, 0x063C32, 0xC8303C, 0x0A7A4C, 0x9A3CB8, 0x0E7C9C, 0x846A00, 0x5049CC, 0x0A8C68, 0x3478BC, 3),
-    PALX("Gay Dark",        0x07201C, 0xCFFFE8, 0x0C443C, 0xFFFFFF, 0x6A48E0, 0xFFFFFF, 0x6FA0FF, 0x93B0B8, 0x14403F, 0x000000, 0x000000, 0xFF7C86, 0x5CE8A8, 0xD894FF, 0x5CD4F0, 0xFFD86A, 0x8F8AFF, 0x78E8B8, 0x7BB4F0, 4),
+    PALX("Femboy (Gay)",     0xDAF8E6, 0x063C32, 0x2B6296, 0xFFFFFF, 0x5049CC, 0xFFFFFF, 0x0A5CA8, 0x3E645E, 0xA8EBCB, 0x063C32, 0x063C32, 0xC8303C, 0x0A7A4C, 0x9A3CB8, 0x0E7C9C, 0x846A00, 0x5049CC, 0x0A8C68, 0x3478BC, 3),
+    PALX("Femboy (Gay) Dark", 0x0B1424, 0xE2F8F0, 0x2B6296, 0xFFFFFF, 0x5650D8, 0xFFFFFF, 0x8CBCF4, 0x93B0B8, 0x14403F, 0x000000, 0x000000, 0xFF7C86, 0x5CE8A8, 0xD894FF, 0x5CD4F0, 0xFFD86A, 0x8F8AFF, 0x78E8B8, 0x7BB4F0, 4),
     /* SYRUP (Sayer, 24 Dec: thanks to OverheatedSyrup, who boosted the Casio Unlocked server and tested the storage unlock):
        a warm maple-brown page with cream text, bars from dark maple to amber (bar = their middle), a golden lit row with dark
        text, and a drip in the status bar's corner. extras = 5 (fbx): the gradient, none of Femboy's hearts */
@@ -262,17 +262,18 @@ static uint16_t recolour(uint16_t c, uint16_t white, uint16_t black, bool lit)
 }
 
 /* FEMBOY: the colours of the extras (theme.h), per palette (palette_t.extras: 1 Femboy,
-   V103THEME2: 2 Femboy Dark; 3 Gay, 4 Gay Dark): the bars' gradient from g0 at the left to g1 at the right
-   (white text >= 4.5 all along), the hearts, the cursor (4.5 on the page). GAYTHEME: 3 Gay,
-   4 Gay Dark. SYRUP: 5, no hearts (0: no sparkles, heart cursor or splash line either) but a drip */
-typedef struct { uint32_t g0, g1, heart, cursor, drip; } fbx_t;
+   V103THEME2: 2 Femboy Dark): the bars' gradient from g0 at the left to g1 at the right
+   (white text >= 4.5 all along), the hearts, the cursor (4.5 on the page), a popup's sparkle (0: a popup
+   gets no heart nor sparkle). GAYTHEME: 3 Femboy (Gay), 4 Femboy (Gay) Dark.
+   SYRUP: 5, no hearts (0: no sparkles, heart cursor or splash line either) but a drip */
+typedef struct { uint32_t g0, g1, heart, cursor, spark, drip; } fbx_t;
 static fbx_t const fbx[] = {
-    { 0, 0, 0, 0, 0 },
-    { 0xC03A7C, 0x8456C0, 0xFFC8E6, 0xD81B67, 0 },     /* Femboy: rose to lavender, pastel pink, hot pink */
-    { 0x501640, 0x34205C, 0xFFB0D8, 0xFF6FAE, 0 },     /* Femboy Dark: plum to violet, dark enough that a mid grey on it keeps 4.5 */
-    { 0x067A61, 0x5049CC, 0xB4F5D8, 0x067A61, 0 },     /* Gay: teal to indigo, mint, teal */
-    { 0x0A443A, 0x2B2A70, 0xB4F5D8, 0x3EE0BC, 0 },  /* Gay Dark: the same two, as dark as Femboy Dark's */
-    { 0x2A1206, 0x8A5210, 0, 0, 0xE8A62C },         /* Syrup: dark maple to amber */
+    { 0, 0, 0, 0, 0, 0 },
+    { 0xC03A7C, 0x8456C0, 0xFFC8E6, 0xD81B67, 0, 0 },          /* Femboy: rose to lavender, pastel pink, hot pink */
+    { 0xC03A7C, 0x8456C0, 0xFFC8E6, 0xFF6FA8, 0xD08CFF, 0 },     /* Femboy Dark: the same bars on the dark page ("keep the gradient"), a lighter cursor */
+    { 0x067A61, 0x5049CC, 0xB4F5D8, 0x067A61, 0, 0 },          /* Femboy (Gay): teal to indigo, mint, teal */
+    { 0x067A61, 0x5049CC, 0xB4F5D8, 0x3EE0BC, 0x7BADE2, 0 },     /* Femboy (Gay) Dark: the same bars, a lighter cursor, the flag's blue */
+    { 0x2A1206, 0x8A5210, 0, 0, 0, 0xE8A62C },                /* Syrup: dark maple to amber */
 };
 static uint16_t fb_heart_c, fb_cursor_c;
 
@@ -341,8 +342,7 @@ static uint16_t bar2, bar2_ink;         /* V110MYTHEME: the tab bar's colours: a
 static uint16_t bar2_rule;              /* ... its rule */
 static uint16_t bar_rule;               /* V103THEME: the bars' edge rule when a bar is the page's colour (OLED), else 0 */
 /* V103THEME: popups' panels over a dimmed screen (theme_popup_rect) */
-#define POP_MAX 4
-static int16_t popr[POP_MAX][4];
+static int16_t popr[POP_MAX][5];         /* (the fifth: 1 = with Casio's shadow, theme_popup_shadow) */
 static int popn;
 /* V103THEME: the black page's box (blkr, blk_on: theme_black_page; os_clear forgets it) */
 static int16_t blkr[4];
@@ -375,6 +375,15 @@ static uint16_t scale_lin(uint16_t c, uint16_t dark, uint16_t light)
         v[i] = unlin(la + (lb - la) * lv / 10000);
     }
     return pack8(v[0], v[1], v[2]);
+}
+/* A Casio dim icon may need a little more separation from its themed surface: towards the ink a step at a
+   time, so that it still looks dimmed (the ink itself is a button that works). 5.0: lin_tab's straight pieces
+   read a dark bar up to 0.3 too high, and 4.5 is wanted */
+static uint16_t readable_gray(uint16_t c, uint16_t bg, uint16_t ink)
+{
+    uint16_t v = scale(c, bg, ink), w = v;
+    for(int k = 1; k <= 8 && !contrast_at_least(w, bg, 50); k++) w = mix(ink, v, k);
+    return w;
 }
 /* V110FILES: System > CG100+ > Colour-blind Safe: the graph colours (Plot and Line
    Color's Red, Magenta, Green, Cyan and Yellow) are the theme's own colour-blind-safe set (cb_cols.h,
@@ -510,6 +519,7 @@ uint16_t theme_map(uint16_t c, int bar)
         case 0x001f: case 0xf800: case 0x07e0: case 0xf81f: case 0x07ff: case 0xffe0:
         case 0x8410: case 0x7412:           /* (its light-blue fill, 0x967f, is a lit icon's blue: V110POLISH) */
             if(graph_cb) c = cb_of(c);      /* V110FILES: a swatch on a lit row (Colour-blind Safe) */
+            if(c == 0x8410 || c == 0x7412) return readable_gray(c, p->sel, p->sel_ink);
             return s > k ? c : scale(c, p->sel, p->sel_ink);
         }
         return recolour(c, p->sel_ink, p->sel, true);
@@ -527,6 +537,7 @@ uint16_t theme_map(uint16_t c, int bar)
     if(bar == TH_ON_BAR2) {
         if(c == 0x0000) return bar2;
         if(c == 0xffff) return bar2_ink;
+        if(c == 0x8410 || c == 0x7412) return readable_gray(c, bar2, bar2_ink);
         return scale(c, bar2, bar2_ink);
     }
     if(bar) {
@@ -534,7 +545,10 @@ uint16_t theme_map(uint16_t c, int bar)
         if(c == 0xffff) return p->bar_ink;
         /* V103THEME: Casio's grey on a bar (a dimmed icon: the table's zoom-out at its least) is the
            theme's grey when that reads on the bar (4.5), as on the page */
-        if((c == 0x8410 || c == 0x7412) && contrast_at_least(p->muted, p->bar, 45)) return p->muted;
+        if(c == 0x8410 || c == 0x7412) {
+            if(contrast_at_least(p->muted, p->bar, 45)) return p->muted;
+            return readable_gray(c, p->bar, p->bar_ink);
+        }
         return scale(c, p->bar, p->bar_ink);
     }
     switch(c) {
@@ -866,7 +880,6 @@ static int bar0_y1 = -1, bar1_y0 = 1 << 20, bar1_y1 = -1;
 /* THEME2: the active tab of the tab bar (its white top row's columns), -1 none,
    and each tab bar row's part of it */
 static int tab_x0 = -1, tab_x1 = -1;
-#define TAB_ROWS 32
 static int16_t tab_l[TAB_ROWS], tab_r[TAB_ROWS];
 static bool dimmed;                     /* V103THEME: a popup is up (the frame's bottom row has its dots) */
 
@@ -906,11 +919,9 @@ static bool dim_black(int y0, int y1)
     return all && 3 * black >= all;
 }
 
-#define SEL_MAX 16
 static int16_t selr[SEL_MAX][4];
 static int seln;
 /* THEME2: preview areas (the Theme picker's cards): drawn in their own colours, never mapped */
-#define RAW_MAX 8
 static int16_t rawr[RAW_MAX][4];
 static int rawn;
 
@@ -1009,9 +1020,13 @@ void theme_popup_rect(int x0, int y0, int x1, int y1)
     for(int i = 0; i < popn; i++)
         if(popr[i][0] == x0 && popr[i][1] == y0 && popr[i][2] == x1 && popr[i][3] == y1) return;
     if(popn >= POP_MAX) return;
-    popr[popn][0] = x0; popr[popn][1] = y0; popr[popn][2] = x1; popr[popn][3] = y1;
+    popr[popn][0] = x0; popr[popn][1] = y0; popr[popn][2] = x1; popr[popn][3] = y1; popr[popn][4] = 0;
     popn++;
 }
+
+/* POLISH: the last panel's right 2 columns and bottom 2 rows are Casio's black shadow: the page's ink on a
+   light page; on a dark one a shadow, not a second, thicker light border (theme_row) */
+void theme_popup_shadow(void) { if(theme_cur && popn) popr[popn - 1][4] = 1; }
 
 static bool in_pop(int x, int y)
 {
@@ -1191,7 +1206,12 @@ static void lit_grow(int x0, int y0, int x1, int y1, uint8_t *tagged)
         if(b > x1 && b - x1 <= GROW) any |= tag_run(y, x1 + 1, b);
         if(any && tagged) tagged[y] = 1;
     }
-    for(int dir = -1; dir <= 1; dir += 2)
+    for(int dir = -1; dir <= 1; dir += 2) {
+        /* (a box named with an empty row at its end: what comes after is another button's outline, not its edge) */
+        uint16_t const *e0 = gint_vram + DWIDTH * (dir < 0 ? y0 : y1);
+        bool lit = false;
+        for(int x = x0; x <= x1 && !lit; x++) lit = sel_dark(e0[x]);
+        if(!lit) continue;
         for(int k = 1, y = (dir < 0 ? y0 : y1) + dir; k <= 5 && y >= FR_Y && y < FR_Y + FR_H; k++, y += dir) {
             if(theme_bar_row(y) && !in_pop(x0, y)) break;
             uint16_t const *r = gint_vram + DWIDTH * y;
@@ -1205,6 +1225,7 @@ static void lit_grow(int x0, int y0, int x1, int y1, uint8_t *tagged)
             if((a > fx0 && r[a - 1] == 0x0000) || (b < fx1 && r[b + 1] == 0x0000) || 2 * (b - a + 1) < x1 - x0 + 1) break;
             if(tag_run(y, a, b) && tagged) tagged[y] = 1;
         }
+    }
 }
 /* V200G3D: a row that is a picture in the theme's own colours from side to side has no lit box to look for: on a black page the
    whole of 3D Graph's plot was taken for one in every picture, tagged and untagged again (a quarter of a second) */
@@ -1249,6 +1270,23 @@ static void find_lit(uint8_t const *dirty, uint8_t *tagged)
         lit_grow(bx0, top, bx1, top + h - 1, tagged);
         y = top + h;
     }
+}
+
+/* LOCK: what is known of the screen's rows (theme.h) */
+static int *const mark_v[8] = { &bar0_y1, &bar1_y0, &bar1_y1, &tab_x0, &tab_x1, &seln, &rawn, &popn };
+static bool *const mark_b[4] = { &dimmed, &blk_on, &no_tabs, &canvas };
+void theme_marks(theme_marks_t *m, bool put)
+{
+    struct { void *here, *kept; unsigned n; } const part[] = {
+        { selr, m->sel, sizeof selr }, { rawr, m->raw, sizeof rawr }, { popr, m->pop, sizeof popr },
+        { tab_l, m->tab[0], sizeof tab_l }, { tab_r, m->tab[1], sizeof tab_r }, { blkr, m->blk, sizeof blkr },
+        { lit_on, m->lit, sizeof lit_on } };
+    for(unsigned i = 0; i < sizeof part / sizeof *part; i++) {
+        if(put) memcpy(part[i].here, part[i].kept, part[i].n);
+        else memcpy(part[i].kept, part[i].here, part[i].n);
+    }
+    for(int i = 0; i < 8; i++) { if(put) *mark_v[i] = m->v[i]; else m->v[i] = *mark_v[i]; }
+    for(int i = 0; i < 4; i++) { if(put) *mark_b[i] = m->b[i]; else m->b[i] = *mark_b[i]; }
 }
 
 static void frame_bars(int *nsel);
@@ -1560,7 +1598,7 @@ static uint16_t const fb_core3[3] = {      /* V103THEME2: a sparkle's white core
 /* the splash line, as a mask (theme_splash): 1 bit a pixel, FB_SPW wide */
 #define FB_SPW 192
 #define FB_SPH 12
-char const theme_splash_text[] = "you've got this, cutie";
+char const theme_splash_text[] = "you've got this, cutie <3";
 static uint8_t fb_splash_mask[FB_SPH][FB_SPW / 8];
 static int fb_splash_w;                 /* its width; 0: not shown (or the first key came) */
 
@@ -1608,7 +1646,7 @@ static void fb_lit(int x0, int y0, int x1, int y1)
     int w = x1 - x0 + 1, h = y1 - y0 + 1;
     /* V103THEME2: only on a HOME tile (a tall list row, Equation's or Prob Sim's types, got them as
        stray marks), and soft: pastel arms round a white core */
-    if(h >= 28 && w >= 40) {
+    if(h > 28 && w >= 40) {         /* (28: System's list rows, SYS2) */
         if(w > 120) return;
         if(fb_empty(x0 + 2, y0 + 1, x0 + 11, y0 + 10, TH_T_SEL)) {
             fb_add(x0 + 4, y0 + 3, 7, 7, fb_heart_c, fb_spark7);
@@ -1620,7 +1658,7 @@ static void fb_lit(int x0, int y0, int x1, int y1)
         }
         return;
     }
-    if(h < 10 || h > 27 || w < 120) return;
+    if(h < 10 || h > 28 || w < 120) return;
     /* THEME2: only in the row's empty end: the last clear stretch of 44 columns
        (wider than a space between words in any font) after something on the bar,
        with at most a chevron (16 columns) after it, never between a name and its
@@ -1656,7 +1694,7 @@ static void fb_cursor(void)
     fb_cw = 0;
     if(!&m2_blink) return;
     m2_blink_t const *b = &m2_blink;
-    if(!b->w || b->w > 3 || b->h < 6) return;
+    if(b->off || !b->w || b->w > 3 || b->h < 6) return;     /* (off: the heart blinks with the cursor) */
     if(!fb_empty(b->x0, b->y0, b->x0 + b->w - 1, b->y0 + b->h - 1, 0x0000)) return;
     fb_cx = b->x0; fb_cy = b->y0; fb_cw = b->w; fb_ch = b->h;
 }
@@ -1724,13 +1762,23 @@ static void fb_frame(int nsel)
         int hx = FR_X + FR_W - 17, hy = FR_Y + 7;
         bool heart = fb_empty(hx - 3, hy - 2, hx + 11, hy + 9, 0x0000);
         if(heart) fb_add(hx, hy, 9, 8, fb_heart_c, fb_heart9);
-        /* the splash line, ending 8 columns left of the heart (on HOME: right of its title) */
+        /* the splash line, ending 6 columns left of the heart (on HOME: right of its title; "<3" made it touch HOME at 8) */
         if(fb_splash_w) {
-            int sx = hx - 8 - fb_splash_w, sy = FR_Y + 6;
+            int sx = hx - 6 - fb_splash_w, sy = FR_Y + 6;
             if(fb_empty(sx - 4, sy - 2, sx + fb_splash_w + 3, sy + FB_SPH + 1, 0x0000))
                 fb_add(sx, sy, fb_splash_w, FB_SPH, p->bar_ink, NULL);
         }
     }
+    /* POLISH (the dark ones): a popup's panel gets a heart in its top left corner and a sparkle in its top
+       right one, each only where the panel is empty */
+    uint32_t spark = fbx[p->extras].spark;
+    if(spark)
+        for(int i = 0; i < popn && fb_n + 2 <= FB_MAX; i++) {
+            int16_t const *r = popr[i];
+            if(r[2] - r[0] < 120 || r[3] - r[1] < 40) continue;
+            if(fb_empty(r[0] + 6, r[1] + 5, r[0] + 18, r[1] + 15, 0xffff)) fb_add(r[0] + 9, r[1] + 7, 7, 6, fb_heart_c, fb_heart7);
+            if(fb_empty(r[2] - 20, r[1] + 4, r[2] - 8, r[1] + 16, 0xffff)) fb_add(r[2] - 17, r[1] + 6, 7, 7, C8(spark), fb_spark7);
+        }
     /* the lit boxes still lit (a frame shown again without drawing keeps its tags) */
     for(int i = 0; i < fb_seln; i++) fb_lit(fb_sel[i][0], fb_sel[i][1], fb_sel[i][2], fb_sel[i][3]);
     fb_cursor();
@@ -1776,8 +1824,11 @@ static void fb_row(uint16_t *dst, uint16_t const *src, int x0, int y, int a, int
    font into VRAM (HOME then draws its whole screen over it) and kept as a mask */
 void theme_splash(void)
 {
+    /* POLISH: HOME shows it again on each entry (home_run) from the kept mask: VRAM is not touched then */
+    static int kept;
     fb_splash_w = 0;
     if(!fb_hearts()) return;
+    if(kept) { fb_splash_w = kept; return; }
     int w = os_text_width(OSF_SMALL, theme_splash_text);
     if(w <= 0 || w > FB_SPW) return;
     drect(0, 0, FB_SPW + 1, FB_SPH + 1, OS_WHITE);
@@ -1789,7 +1840,7 @@ void theme_splash(void)
             else fb_splash_mask[y][x >> 3] &= ~(0x80 >> (x & 7));
         }
     drect(0, 0, FB_SPW + 1, FB_SPH + 1, OS_WHITE);
-    fb_splash_w = w;
+    fb_splash_w = kept = w;
 }
 
 /* the first key: the splash line goes (keywait.c) */
@@ -2001,6 +2052,7 @@ again:
                 }
                 uint16_t c = src[i];
                 if(c == 0x0000) dst[i] = g[x0 + i];
+                else if(c == 0x8410 || c == 0x7412) dst[i] = readable_gray(c, g[x0 + i], p->bar_ink);     /* (Femboy Dark's gradient is lighter than its bar) */
                 else if(c != 0xffff) dst[i] = grad_shift(dst[i], c, g[x0 + i], p->bar);
             }
         }
@@ -2010,6 +2062,13 @@ again:
             if(rule) for(i = s[k].a < a ? a : s[k].a; i < e; i++) if(src[i] == 0x0000) dst[i] = rule;
         }
     }
+    if(popn && theme_dark(theme_cur))
+        for(int k = 0; k < popn; k++) {
+            int16_t const *r = popr[k];
+            if(!r[4] || y < r[1] + 2 || y > r[3]) continue;
+            for(int i = (y >= r[3] - 1 ? r[0] + 2 : r[2] - 1) - x0; i <= r[2] - x0; i++)
+                if(i >= a && i < b && src[i] == 0x0000) dst[i] = p->dim;
+        }
     if(dim) behind_row(dst, src, x0, y);
     if(p->extras) fb_row(dst, src, x0, y, a, b);
 }

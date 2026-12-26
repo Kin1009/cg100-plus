@@ -45,6 +45,9 @@ static uint32_t down_at;
 static uint32_t slow = ENUM, reset_at, reset_for;
 static bool gives_up;
 usb_interface_t const usb_ff_bulk;
+/* (Select Connection Mode: no case opens it) */
+char const *cg_os_version(void) { return ""; }
+void cg_os_keys_drop(void) {}
 uint16_t gint_vram[DWIDTH * DHEIGHT];
 uint32_t key_last_at;
 bool cg_files_sandbox;

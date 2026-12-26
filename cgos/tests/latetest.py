@@ -12,7 +12,7 @@ LATE(name) has unpacked them, and the simulator, where they are always there, wo
              From every screen of one to every screen of another and back, all the text drawn on the way is the ordinary
              simulator's; and at each closing all of the memory is searched for pointers into the part that goes: only its own files may keep one.
 Prints 'passed N of M'."""
-import bisect, glob, os, re, shutil, subprocess, sys, tempfile
+import bisect, functools, glob, os, re, shutil, subprocess, sys, tempfile
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 from sciplay import LET
@@ -39,9 +39,13 @@ SCIENCES = {f for _, f in SUBJ}         # (they run only inside sci.c, and use i
 SCIENCES = {f + '.c' for f in SCIENCES}
 KEEP = re.compile(r'part_keep_')        # (PART_KEEP: what the core's copies are made from when it is linked)
 obj = lambda f: '../sim/build/obj%s/%s.o' % ('py129', objpath(f)[6:-2]) if '/mpy129/' in f else '../sim/build/obj%s/%s.o' % ('py' if '/mpy/' in f else '', os.path.basename(f)[:-2])
+MAC = sys.platform == 'darwin'          # (1. can be checked there; 2. and 3. need Linux: objcopy, /proc)
 
 #--- 1. ways in
-def nm(o): return [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
+@functools.cache
+def nm(o):
+    s = [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
+    return [x[:-2] + ['R' if x[-2] == 'S' else x[-2], x[-1].removeprefix('_')] for x in s] if MAC else s        # (a constant is S there)
 every = sorted(glob.glob('../sim/build/obj/*.o') + glob.glob('../sim/build/objpy/*.o') + glob.glob('../sim/build/objpy129/*.o'))
 for name, files in SRC.items():
     own = {os.path.normpath(obj(f)) for f in files}
@@ -71,6 +75,12 @@ for f, s in sorted(READ):
     code = open('../src/' + f, encoding='latin1').read()
     fn = [b for b in re.split(r'\n}\n', code) if re.search(r'\b%s\b' % s, re.sub(r'/\*.*?\*/', '', b, flags=re.S))]
     check('%s asks before it reads %s' % (f, s), fn and all(0 <= b.find('LATE(') < re.search(r'= *&?%s\b' % s, b).start() for b in fn))
+
+code = open('../src/py_run.c', encoding='latin1').read()
+for fn in re.findall(r'\n(?:static [^\n;=]*\)|[a-z][^\n;=]*\)\n)\s*\{.*?(?=\n(?:static|\w[^\n]*\)\n\{|//|#|\n))', code, re.S):
+    if 'mpy129_api' in fn and 'void script(' not in fn: check('py_run.c: %s asks before it uses mpy129_api' % re.search(r'(\w+)\(', fn).group(1), 0 <= fn.find('INTERPRETER();') < fn.find('mpy129_api'))
+check('py_run.c: the scripts are entered from go() alone, which asks', re.search(r'static int go\(void\)\s*\{\s*INTERPRETER\(\);', code) and code.count('to_script();') == 1)
+if MAC: print('latetest: passed %d of %d (1. only: 2. and 3. need Linux)' % (passed, total)); sys.exit()
 
 #--- 2. a simulator that faults
 HOOK = '''#define _GNU_SOURCE

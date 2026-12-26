@@ -55,7 +55,9 @@ int key_repeat_left(void);      /* V200GLIDE: as lib/cg.h */
 extern uint32_t key_last_at;     /* V110FIXES: cg_ms() of the last press (0: none) */
 void key_wait_release(void);
 bool cg_remote_connected(void);
+void cg_kill_chord(bool enabled);
 bool cg_remote_open(void);
+bool cg_remote_busy(void);
 bool cg_remote_start(void);
 void cg_remote_stop(void);
 void cg_remote_hold(void);      /* V110FIXES (lib/linkplan.h) */
@@ -88,6 +90,8 @@ int file_write_part_exact(char const *name, int offset, void const *data, int si
 typedef struct { char name[FILE_NAME_MAX + 1]; bool folder; uint32_t size; uint8_t cut; } file_find_t;
 int file_find(char const *pattern, file_find_t *out, int max);
 int file_find_all(char const *pattern, file_find_t *out, int max);     /* V101FILES (lib/cg.h) */
+typedef struct { char name[FILE_NAME_MAX + 1]; uint32_t size; } file_entry_t;
+int file_list(char const *pattern, file_entry_t *out, int max);
 int file_write_exact(char const *name, void const *data, int size);
 int file_size(char const *name);
 int file_delete(char const *name);

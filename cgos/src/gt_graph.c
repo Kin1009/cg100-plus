@@ -3211,6 +3211,7 @@ static void pill_picture(int i, int y, bool sel)
 {
     if(i != pill_row) return;
     uint8_t const *b = sel ? pill_on : pill_off;
+    if(sel) theme_sel_pill(OS_X + pill_x, OS_Y + y - 3, OS_X + pill_x + pill_w - 1, OS_Y + y - 3 + PILL_TABLE_OFF_H - 1);
     int nb = (pill_w + 7) / 8;
     for(int r = 0; r < PILL_TABLE_OFF_H; r++)
         for(int c = 0; c < pill_w; c++) {
@@ -3592,6 +3593,7 @@ void gt_zoom_factors(void (*under)(void))
 }
 
 /* 1, 2 or 5 times a power of ten, at most v */
+double gt_nice_scale(double v);
 static double nice_scale(double v)
 {
     if(!(v > 0)) return 1;
@@ -3599,6 +3601,7 @@ static double nice_scale(double v)
     return v >= 5 * p * (1 - 1e-9) ? 5 * p : v >= 2 * p * (1 - 1e-9) ? 2 * p : p;
 }
 
+double gt_nice_scale(double v) { return nice_scale(v); }       /* EACT3 */
 static double round_to(double v, double unit) { return round(v / unit) * unit; }
 
 /* V1APPS3: Zoom Auto's scales (measured on 40 windows and graphs): from half the range h, the

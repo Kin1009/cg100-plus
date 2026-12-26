@@ -10,6 +10,8 @@
 #include <string.h>
 #include "../mpy129/mpy129.h"
 
+int file_create(char const *name);      /* (lib/files.c) */
+int file_write_at(char const *name, int offset, void const *data, int size);
 #ifdef M2_HOST
 #define cg_files_sandbox false          /* (lib/files.c: nothing is written; not in the simulator) */
 #endif
