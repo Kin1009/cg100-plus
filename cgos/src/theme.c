@@ -431,12 +431,12 @@ static uint16_t scale_lin(uint16_t c, uint16_t dark, uint16_t light)
     return pack8(v[0], v[1], v[2]);
 }
 /* A Casio dim icon may need a little more separation from its themed surface: towards the ink a step at a
-   time, so that it still looks dimmed (the ink itself is a button that works). 5.0: lin_tab's straight pieces
-   read a dark bar up to 0.3 too high, and 4.5 is wanted */
+   time, so that it still looks dimmed (the ink itself is a button that works). 5.6: lin_tab's straight pieces
+   read a dark bar up to 0.6 too high (Syrup's), and 4.5 is wanted */
 static uint16_t readable_gray(uint16_t c, uint16_t bg, uint16_t ink)
 {
     uint16_t v = scale(c, bg, ink), w = v;
-    for(int k = 1; k <= 8 && !contrast_at_least(w, bg, 50); k++) w = mix(ink, v, k);
+    for(int k = 1; k <= 8 && !contrast_at_least(w, bg, 56); k++) w = mix(ink, v, k);
     return w;
 }
 /* V110FILES: System > CG100+ > Colour-blind Safe: the graph colours (Plot and Line
@@ -1729,6 +1729,8 @@ static void fb_lit(int x0, int y0, int x1, int y1)
        stray marks), and soft: pastel arms round a white core */
     if(h > 28 && w >= 40) {         /* (28: System's list rows, SYS2) */
         if(w > 120) return;
+        /* (HOME's tile kept from before, on a page that has a lit row where the tile was: Periodic Table's elements) */
+        if(!fb_empty(x0 + 1, y0 + 1, x0 + 1, y1 - 1, TH_T_SEL)) return;
         if(fb_empty(x0 + 2, y0 + 1, x0 + 11, y0 + 10, TH_T_SEL)) {
             fb_add(x0 + 4, y0 + 3, 7, 7, fb_heart_c, fb_spark7);
             fb_add(x0 + 6, y0 + 5, 3, 3, cur_pal->sel_ink, fb_core3);

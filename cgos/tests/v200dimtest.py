@@ -116,10 +116,9 @@ def one_to_one(a, b):                   # {colour of a: its colour in b}, or Non
 DOT = np.zeros((216, 384), bool)
 for y in range(216): DOT[y, y & 1::2] = True
 
-BG = {'Display Settings': (SET, SET + ' OK'), 'Periodic Table': ('SQRT RIGHT', 'SQRT RIGHT TOOLS'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
+BG = {'Display Settings': (SET, SET + ' OK'), 'Element': ('SQRT OK DOWN', 'SQRT OK DOWN TOOLS'), 'HOME': ('RIGHT RIGHT', 'RIGHT RIGHT TOOLS')}
 if 'behind' in PARTS:
     Q = {n: panel(sim(k[1], style=CASIO)) for n, k in BG.items()}
-    Q['Periodic Table'] = (35, 202)     # (as above: the table's black runs on beside its last row)
     J = [(t, n, s) for t in ['Light'] + THEMES for n in BG for s in (CASIO, DARKEN, MORE)]
     R = dict(zip(J, par(lambda j: sim(BG[j[1]][1], j[0], j[2]), J)))
     A = dict(zip(J, par(lambda j: sim(BG[j[1]][0], j[0], j[2]), J)))
@@ -183,7 +182,7 @@ if 'casio' in PARTS:
         a, c, v, w, x = par(lambda e: sim(k, None, **e), [dict(), dict(style=CASIO), dict(SIM_VANILLA=1), dict(SIM_VANILLA=1, style=DARKEN), dict(SIM_VANILLA=1, style=MORE)])
         check('casio: Light: %s: Automatic is Casio' % n, (a == c).all())
         check('casio: the + off: %s: always Casio\'s' % n, (v == w).all() and (v == x).all())
-        y0, y1 = panel(c)
+        y0, y1 = panel(c) if n != 'database search' else (35, 202)      # (as in 'frame')
         check('casio: Light: %s: black dots' % n, (c[outside(y0, y1) & DOT] == 0).all())
 
 if 'fade' in PARTS:

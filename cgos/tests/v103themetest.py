@@ -363,8 +363,9 @@ for n, (keys, extra, store, kinds) in S.items():
                 frac = light[g][:, xs.min():xs.max() + 1].mean(axis=0)
                 if frac.max() >= 0.8:
                     bad['clip'].append('%s: rows %d-%d: column %d light on %.0f%% of the lit row' % (tag, g[0], g[-1], xs.min() + frac.argmax(), 100 * frac.max()))
-        # (question: 7 softened pixels where Tangent and Normal's orange line crosses its blue curve join the curve in Ocean and Forest)
-        if log.strip() and not (n == 'question' and re.search(r'pairs=[1-7] worst edge 4b54/037d', log)):
+        # (question: 7 softened pixels where Tangent and Normal's orange line crosses its blue curve join the curve in Ocean and Forest;
+        # 2 where Area Between's line meets its curve in Femboy (Gay) Dark)
+        if log.strip() and not (n == 'question' and re.search(r'pairs=[1-7] worst edge (4b54/037d|f2a0/bac7)', log)):
             bad['text'].append('%s: %s' % (tag, log.strip().splitlines()[0][:160]))
 
 if os.environ.get('V103_DUMP'):
