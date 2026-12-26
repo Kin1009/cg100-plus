@@ -4,10 +4,10 @@ All of this is there with the + on. With the + off, these screens are Casio's ow
 
 ## Password & Username
 
-This is System's last row (`User Name` with the + off). The rest of System is as on `main`, except that
+This is the row above CG100+ in System (`User Name` with the + off). The rest of System is as on `main`, except that
 Start in CG100+ stays on while there is a password.
 
-![System's last row, and its page](../shots/casio/system-password.png)
+![The row in System, and its page](../shots/casio/system-password.png)
 
 ![Making a password](../shots/casio/password-make.png)
 
@@ -42,26 +42,12 @@ Start in CG100+ is then turned on, and it stays on while there is a password.
 
 ## Link
 
-![Link with no cable, with a cable, and with a computer](../shots/casio/link.png)
+![Link](../shots/casio/link.png)
 
-HOME > Link. The line at the top changes by itself:
+HOME > Link is `main`'s app, unchanged: USB Flash, OS Update, Screen Receiver (Beta) and When plugged in. The line under the
+title says what the cable is doing. When plugged in decides what a cable does on the other screens: Ask, Nothing or Remote.
 
-- **USB: Not connected**: no cable.
-- **USB: Cable in**: a cable, but no computer has answered. A charger stays like this.
-- **USB: Connected**: a computer has answered.
-
-| Key | What it does |
-|---|---|
-| `1` USB Flash | the calculator's files show up as a drive on the computer |
-| `2` OS Update | asks first, then starts the OS's update mode |
-| `3` Select Connection Mode | opens the OS's own box |
-
-**On every other screen a cable opens nothing.** This is a choice, and it differs from `main`. The processor can sleep
-between key presses with a cable in. Before, a due look for the cable kept the key wait running without a pause.
-
-Because of that, a tool on a computer (`cg100-remote`, or the installer's update by cable) can only connect if CG100+ was
-started with the cable in, or after Link has been opened. My Files > `TOOLS` > Add files still opens the OS's box when the
-cable goes in, because that page asks for the cable.
+With a password set, nothing opens for a cable until the password has been typed.
 
 ## CATALOG: Sci Constants and Formulae
 
@@ -91,11 +77,10 @@ Everything here ran in the PC simulator with an OS 02.20 image. Each suite is in
 | Suite | What it covers |
 |---|---|
 | `locktest` | the password's files and hashes, wrong tries, the recovery code, Exam Mode, damaged files |
-| `v110linktest` | cables in and out, chargers, a computer, sleep, power off, and that no other screen opens a box |
+| `v110linktest`, `v200usbtest` | `main`'s own: cables in and out, chargers, a computer, sleep, power off |
 | `cntrytest`, `searchtest`, `homesearchtest` | CATALOG's order in each country, and search |
 | `v110learntest` | Formulae |
 | `v1dbtest` | the Periodic Table and the constants against frames of the real OS |
 | `v103themetest`, `theme3test` | these screens in every theme |
 
-**Not tested on a real calculator:** this merged version of all of it. That matters most for Link and sleep with a real
-cable, and for the password at power-on.
+**Not tested on a real calculator:** any of it in this version. That matters most for the password at power-on.

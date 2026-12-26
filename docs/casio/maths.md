@@ -54,21 +54,21 @@ Question, the two keys still do nothing while you type: press EXE first.
 
 ## Question
 
-Question lists the types of exam question. Each type has a picture.
+Question lists the topics, then the types of exam question in the topic you choose. Each has a picture.
 
 1. Open Question from HOME.
-2. UP and DOWN move in the list. PAGE UP and PAGE DOWN move three rows.
-3. EXE, OK, RIGHT or NEXT TAB opens the type's Setup. BACK there returns to the list.
-4. To search, press ALPHA and type a word from the question, such as PULLEY.
+2. Choose a topic, then a type. UP and DOWN move in a list; PAGE UP and PAGE DOWN move three rows.
+3. EXE, OK, RIGHT or NEXT TAB opens the type's Setup. BACK there returns to the types, and BACK again to the topics.
+4. To search all of them at once, press ALPHA and type a word from the question, such as PULLEY.
 
 | | |
 |---|---|
-| ![The list of types](../shots/casio/question-list.png) | ![A search](../shots/casio/question-search.png) |
+| ![The topics](../shots/casio/question-list.png) | ![A search](../shots/casio/question-search.png) |
 
-The newest types have their own pictures too: Largest or Smallest, Circle, Gradient from First Principles, Percentage
-Error and Sequence. With Edexcel as the exam board there are two more, Normal Approximation and Ladder.
+The Further Maths topics show when Further Maths is chosen in System > CG100+ > My Subjects. The exam board there decides
+which types a topic has.
 
-![Largest or Smallest, Circle and First Principles](../shots/casio/question-new.png)
+![The types of one topic](../shots/casio/question-new.png)
 
 The search also finds apps, settings and commands, below the types. EXE on one opens it as HOME's search does, and BACK
 then goes to HOME's search with your word still there.

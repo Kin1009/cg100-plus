@@ -4,7 +4,8 @@
 
 ![Science, Chemistry, a result](../shots/casio/science.png)
 
-- **HOME > Science** (`ALPHA 4`, the letter P) has **Chemistry** and **Biology**. They are the pages `main` has in Database.
+- **HOME > Science** (`ALPHA 4`, the letter P) has **Biology**, **Chemistry** and **Physics**: `main`'s apps in one place. Those you
+  take (System > CG100+ > My Subjects) are listed.
 - Pick a topic, then a form. Fill in what the question gives and leave out what it asks for, then `NEXT TAB`: the answer
   with its unit, and the working below it.
 - `LEFT` and `RIGHT` on a row change its unit.
@@ -17,9 +18,10 @@ What each form does: [REPORT-sci-chem.md](../reports/REPORT-sci-chem.md), [REPOR
 
 ![Files, TOOLS, the editor](../shots/casio/light-and-femboy-dark-4.png)
 
-- Memory opens on **Storage Memory**: your files and folders. **Main Memory** is the other tab.
-- `OK` opens a folder or a file. `TOOLS` has Edit, New File, New Folder, Copy and the rest.
-- A text file opens in an editor. CG100+'s own files, such as its settings and the password, can't be changed or deleted here.
+- It is `main`'s Memory app. **Main Memory** opens first; NEXT TAB goes to **Storage Memory**, your files and folders.
+- `OK` opens a folder or a file. `TOOLS` has New File, New Folder, Copy, Move and the rest.
+- A text file opens in an editor. Ours: CG100+'s own files, such as its settings and the
+  password, can't be changed or deleted here.
 
 More: [REPORT-memfiles.md](../reports/REPORT-memfiles.md).
 

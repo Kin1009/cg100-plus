@@ -20,23 +20,26 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 |---|---|
 | System > User Name | Password/Username, on the same row |
 | Database on HOME: Periodic Table, Physical Constants, My files, Formulae, Chemistry, Biology | Periodic Table and Science on HOME; the constants in CATALOG > Sci Constants; Formulae in CATALOG; My files in eActivity |
-| Question on HOME: off until chosen, second cell | on until switched off, after E-CON5 |
+| Question on HOME: off until chosen, second cell | on until switched off, after E-CON5; its types are sorted into topics |
 | Question's small icons (`xq_icons`) | a picture for each question type (`logos.c`, 17 KB packed) |
 | Popup messages of one to three lines | the same up to three lines; longer ones wrap, the panel grows, then it scrolls |
+| Prime Factorization in Calculate's TOOLS | in `FORMAT`, for long whole numbers too |
+| Four of the LGBTQ+ themes with blended colours | plain stripes in the flags' own colours |
 | A grey "TOOLS: Working" row under an answer | no row; `TOOLS` still opens on Show Working |
 | CATALOG's search: the typed words centred in the title | "Search:" with a line to type on |
 | Dark themes: the popup's shadow in the frame's colour | the shadow stays black, the frame is one line |
 
-What `main` gained lately and this branch keeps: Country, Edexcel's question types, off and on at once, HOME's search, Python, Recent, undo and redo, the copy offers, Large
-Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and PGDOWN in lists.
+Everything `main` has and this branch does not name here is as on `main`: the CAS app, documents, the languages, Link with
+Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, Geometry, Financial and the parts (`.CGP`).
 
 ## HOME
 
 ![HOME, first and last page](../shots/casio/home.png)
 
-- After Casio's apps come **Question**, **Link**, **eActivity** and **Science**, then add-ins in storage.
+- After Casio's apps come **Question**, **Link**, **eActivity** (once its two files are on the calculator) and **Science**,
+  then add-ins in storage.
 - `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M).
-- Apps that are not built yet (Exam Mode, E-CON5) are grey. Opening one says so and stays on HOME.
+- E-CON5 is not built yet and is grey. Opening it says so and stays on HOME.
 - `CATALOG` searches every app, tool, formula and setting.
 - With Country set to International, the apps are in the order of Casio's international models.
 
@@ -47,8 +50,8 @@ Text, Colour-blind Safe, Menu Animations, custom themes, Edexcel, and PGUP and P
 ![The first-start pages](../shots/casio/first-start-1.png)
 ![Exam board and first choices](../shots/casio/first-start-2.png)
 
-Seven pages, shown once after installing. `OK` goes on, `BACK` skips. The last page sets Theme, Full Screen, Power Mode,
-Start in CG100+ and Question on HOME. When a password is set, choosing Start in CG100+ asks for it.
+`main`'s seven pages, with the words that name our apps. `OK` goes on, `BACK` skips. When a password is set, choosing
+Start in CG100+ asks for it.
 
 ## Themes and popups
 
@@ -63,17 +66,13 @@ Start in CG100+ and Question on HOME. When a password is set, choosing Start in 
 
 ## Power off
 
-- A cable plugged in while CG100+ is open no longer turns the calculator back on straight after `SHIFT AC`
-  (`lib/power.c`). The cause: the OS notes the cable for its own key loop, which an add-in never runs.
 - After an off inside one of Casio's apps, `ON` comes back to CG100+ when Start in CG100+ is on (`cgos/hook/offhook.c`).
 - In Exam Mode the hook does not restart the OS, because a restart would lose what was typed.
 
 ## Checked
 
-- **In the PC simulator only.** This merged version has not run on a real calculator.
-- With the + off, 477 key sequences were compared with `main`. All end on the same screen but those on the Exam Mode page,
-  where the message has other words.
-- 48 screens were looked at side by side in Light and in Femboy Dark:
+- **In the PC simulator, and in part in an emulator with Casio's OS.** This version has not run on a real calculator.
+- Some of the screens, side by side in Light and in Femboy Dark:
   [1](../shots/casio/light-and-femboy-dark-1.png), [2](../shots/casio/light-and-femboy-dark-2.png),
   [3](../shots/casio/light-and-femboy-dark-3.png), [4](../shots/casio/light-and-femboy-dark-4.png).
 - The numbers for each suite, the sizes and what is not known yet are in
