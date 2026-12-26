@@ -12,20 +12,35 @@
 #define BYTES (QPIC_W / 2 * QPIC_H)
 static uint8_t *pics;
 
-bool qpic_draw(int t, int x, int y, bool lit)
+/* type t's picture, unpacked; NULL: no memory */
+static uint8_t const *qpic(int t)
 {
     if(!pics) {
         uint8_t *p = malloc(QPIC_N * BYTES);
         if(p && zinflate_packed(p, QPIC_N * BYTES, qpic_z, sizeof qpic_z) != QPIC_N * BYTES) { free(p); p = NULL; }
-        if(!p) return false;
+        if(!p) return NULL;
         pics = p;
     }
-    int k = t >= 0 && t < XS_N && qpic_of[t] ? qpic_of[t] - 1 : QPIC_N - 1;
-    uint8_t const *s = pics + k * BYTES;
+    return pics + (t >= 0 && t < XS_N && qpic_of[t] ? qpic_of[t] - 1 : QPIC_N - 1) * BYTES;
+}
+bool qpic_draw(int t, int x, int y, bool lit)
+{
+    uint8_t const *s = qpic(t);
+    if(!s) return false;
     uint16_t const *pal = qpic_pal[lit];
     uint16_t *d = gint_vram + DWIDTH * (OS_Y + y) + OS_X + x;
     for(int r = 0; r < QPIC_H; r++, d += DWIDTH - QPIC_W)
         for(int c = 0; c < QPIC_W / 2; c++, s++) { *d++ = pal[*s >> 4]; *d++ = pal[*s & 15]; }
     return true;
+}
+void qpic_draw_large(int t, int x, int y, bool lit)
+{
+    uint8_t const *s = qpic(t);
+    if(!s || x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH || y + 2 * QPIC_H > DHEIGHT) return;
+    for(int r = 0; r < 2 * QPIC_H; r++)
+        for(int c = 0; c < 2 * QPIC_W; c++) {
+            uint8_t b = s[r / 2 * (QPIC_W / 2) + c / 4];
+            gint_vram[DWIDTH * (y + r) + x + c] = qpic_pal[lit][c & 2 ? b & 15 : b >> 4];
+        }
 }
 void qpic_free(void) { free(pics); pics = NULL; }

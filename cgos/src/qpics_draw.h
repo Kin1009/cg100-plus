@@ -4,4 +4,5 @@
 /* type t's picture (34 x 22), its top left corner at x, y of the OS's screen; one without its own gets a plain one.
    false: no memory for them, nothing drawn */
 bool qpic_draw(int t, int x, int y, bool lit);
+void qpic_draw_large(int t, int x, int y, bool lit);     /* twice the size, at the panel's x, y (question.c) */
 void qpic_free(void);

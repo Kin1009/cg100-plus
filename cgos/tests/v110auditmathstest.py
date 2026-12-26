@@ -54,14 +54,13 @@ class Scr:
 
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0'.split()))
 Y = 'ALPHA MINUS '
-def Q(n): return 'ALPHA 7 ' + ('DOWN ' * n if n >= 0 else 'UP ' * (1 - n)) + 'OK '        # the n-th Question (from the end: the last row, Discrete, is not counted)
-FUR = 129         # (the types after Connected Particles: V110MATHS2's 12, V110MATHS3's 6, then the Further types: V110FMPURE, V110FMSTATS, V110FMMECH)
+def Q(words): return 'ALPHA 7 ' + ' '.join('DOT' if c == ' ' else LET[c] for c in words) + ' EXE '        # Question, by its search: whatever topic it is in
 CIRCLE = '1 CATALOG FRAC DOWN DOWN DOWN OK '      # Calculate's CATALOG > Formulae > Unit Circle
 MAT = '1 NEXTTAB NEXTTAB OK OK '
 
 #--- 1. the Question forms ----------------------------------------------------------------------
 # x^2-3xy+y^2=1 at (3,1): 2x-3y-3xy'+2yy'=0, y'=(3y-2x)/(2y-3x)=3/7; y'=0 on y=2x/3, where -5x^2/9=1: none
-IMP = Q(11) + 'XTT SQUARE MINUS 3 XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 1 EXE '
+IMP = Q('IMPLICIT') + 'XTT SQUARE MINUS 3 XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 1 EXE '
 s = Scr(IMP + '3 EXE 1 EXE NEXTTAB')
 check('implicit: no stationary points: dy/dx and the gradient at the point', s.has('dy/dx=', '(3)\\xb9(7)'), s.all)
 check('implicit: ... and the tangent there', s.has('y=(3\\x90)\\xb9(7)-(2)\\xb9(7)'), s.m)
@@ -70,22 +69,22 @@ check('implicit: no point asked: "No stationary points"', s.has('No stationary p
 s = Scr(IMP + '3 EXE 1 EXE NEXTTAB ' + 'DOWN ' * 40)
 check('implicit: ... and the Working says why', s.has('No real roots: no stationary point here') or s.has('no stationary points'), s.all)
 # (x+y)^2=4 is two lines, y'=-1 everywhere
-s = Scr(Q(11) + 'XTT SQUARE PLUS 2 XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 4 EXE MINUS 3 EXE 1 EXE NEXTTAB')
+s = Scr(Q('IMPLICIT') + 'XTT SQUARE PLUS 2 XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 4 EXE MINUS 3 EXE 1 EXE NEXTTAB')
 check('implicit: a pair of lines: gradient -1, its tangent, none stationary', s.has('Gradient=', 'y=\\x87\\x90-2', 'No stationary points'), s.all)
 # x^2+xy+y^2=7: y'=0 where y=-2x: 3x^2=7
-s = Scr(Q(11) + 'XTT SQUARE PLUS XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 7 EXE NEXTTAB')
+s = Scr(Q('IMPLICIT') + 'XTT SQUARE PLUS XTT ' + Y + 'PLUS ' + Y + 'SQUARE SHIFT LPAR 7 EXE NEXTTAB')
 check('implicit: where there are some they are given as before', s.has('Point') and not s.has('none'), s.all)
 # x=t^2, y=2t at t=1: 1/t, (1,2), y=x+1
-s = Scr(Q(12) + 'XTT SQUARE EXE 2 XTT EXE 1 EXE NEXTTAB')
+s = Scr(Q('PARAMETRIC') + 'XTT SQUARE EXE 2 XTT EXE 1 EXE NEXTTAB')
 check('parametric: x,THETA,T types t', s.has('(1)\\xb9(t)', '(1, 2)', 'y=\\x90+1'), s.all)
-s = Scr(Q(12) + 'XTT SQUARE EXE 2 XTT')
+s = Scr(Q('PARAMETRIC') + 'XTT SQUARE EXE 2 XTT')
 check('parametric: ... seen while typing', s.has('2T') or s.has('2t'), s.m)
-s = Scr(Q(11) + 'XTT')
+s = Scr(Q('IMPLICIT') + 'XTT')
 check('implicit: x,THETA,T is still x', s.has('\\x90') and not s.has('T'), s.m)
 # s=t^3-2t at t=2: 4, 10, 12
-s = Scr(Q(-3 - FUR) + 'EXE EXE XTT POW 3 RIGHT MINUS 2 XTT EXE EXE EXE EXE EXE EXE EXE 2 EXE NEXTTAB')
+s = Scr(Q('VARIABLE ACC') + 'EXE EXE XTT POW 3 RIGHT MINUS 2 XTT EXE EXE EXE EXE EXE EXE EXE 2 EXE NEXTTAB')
 check('variable acceleration: s in t with the key: v=3t^2-2, a=12 at t=2', s.has('3t', '6t', '10', '12'), s.all)
-s = Scr(Q(-6 - FUR) + 'DOWN ' * 10)
+s = Scr(Q('SLOPE') + 'DOWN ' * 10)
 check('slope: From rest is one of the ways it moves, and the first', s.has('From rest'), s.t)
 
 #--- 2. the unit circle -------------------------------------------------------------------------

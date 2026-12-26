@@ -6190,10 +6190,12 @@ static bool solve_form(int t)
     pasted = NULL;
     return home;
 }
+static bool solve_seen;     /* a type was opened since the start: before that Question is on its first topic */
 /* V200SUBJ: the board of its subject answers while it is open (board.h) */
 bool xq_solve_form(int t)
 {
     if(t < 0 || t >= XS_N) return false;
+    solve_seen = true;
     /* (Further Maths is a part of its own: read here, before its form is drawn, not when EXE is pressed) */
     if(XS_FURTHER(t) && t != XS_FDRV && t != XS_DISCR && !PART_READY(furth, NULL)) return false;
     int was = subject_use(xs_subject(t));
@@ -6203,24 +6205,27 @@ bool xq_solve_form(int t)
 }
 
 static int first_lit = -1;
+static bool lit_open;       /* ... and the types open at it (its topic's list), not at the topics */
 bool xq_solve(void (*behind)(void))
 {
     LATE(solve);
-    bool home = false;
+    bool home = false, inside = lit_open;
+    lit_open = false;
     while(1) {
         /* the types as a full screen, Equation's Type style (question.c); BACK from a setup comes back to it */
-        int t = question_pick(first_lit >= 0 ? first_lit : solve_t);
+        int t = question_pick(first_lit >= 0 ? first_lit : solve_seen ? solve_t : -1, inside);
         first_lit = -1;
         if(t == -2) { home = true; break; }
         if(t == -3) { calc_search(behind); home = true; break; }     /* V110MATHS1: what HOME's search opens */
         if(t < 0) break;
+        inside = true;                      /* BACK from its setup: in its topic */
         if(xq_solve_form(t)) { home = true; break; }
     }
     carry_live = xs_carry_curve();          /* V1SOLVE2: what a solution carries ends with the visit (V200AQAMATHS: but the curve) */
     return home;
 }
 
-/* V200SUBJ: the types with t lit: a subject found by its name (subject.c) */
+/* V200SUBJ: the topics with t's lit: a subject found by its name (subject.c) */
 bool xq_solve_from(int t, void (*behind)(void))
 {
     first_lit = t;
@@ -6233,7 +6238,8 @@ bool xq_solve_at(int t, void (*behind)(void))
     LATE(solve);
     if(t < 0 || t >= XS_N) return false;
     if(xq_solve_form(t)) { carry_live = xs_carry_curve(); return true; }
-    return xq_solve(behind);
+    lit_open = true;
+    return xq_solve_from(t, behind);
 }
 
 /* V110SEARCH: a type's setup alone (HOME's search: BACK is its results, not the types) */
