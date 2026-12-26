@@ -69,7 +69,7 @@ EXCEPT = {
     ('Cursor', 'Shape'): "a maths word (the box plot's): found by CURSOR SHAPE",
 }
 VALUES = {'Language', 'Country', 'Capture Format', 'User Name'}     # their rows are what is chosen or typed
-ALIAS = {'Screen Receiver (Beta)': 'Screen Receiver'}
+ALIAS = {'Screen Receiver (Beta)': 'Screen Receiver', 'Screen Receiver (Receive)': 'Screen Receiver Receive'}
 SYS = walk('TAN')
 check('System: its pages', len(SYS) >= 11 and SYS[0] == 'Reset' and 'CG100+' in SYS, SYS)
 jobs = []           # (what is typed, the page's title, the row lit or None, the row's name in search)

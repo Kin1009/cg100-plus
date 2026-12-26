@@ -15,6 +15,7 @@
 #include "theme.h"
 #include "settings.h"
 #include "usblink.h"
+#include "screenrecv.h"
 #include "menuanim.h"
 #include "cg.h"
 #ifndef M2_HOST
@@ -35,7 +36,7 @@ static int plug_mode(void) { return set_v[SI_OSSAVE] & 4 ? PLUG_REMOTE : set_v[S
 
 #ifndef M2_HOST
 /* lib/cable.c, lib/usbflash.c */
-bool cg_link_wanted(void) { return plug_mode() == PLUG_REMOTE; }
+bool cg_link_wanted(void) { return plug_mode() == PLUG_REMOTE || screen_recv_on(); }
 void __real_dupdate(void);
 void cg_panel_plain(void) { __real_dupdate(); }     /* Casio's colours, not the theme's */
 #endif
@@ -181,9 +182,9 @@ void link_update(void (*behind)(void))
 
 //--- The screen ----------------------------------------------------------------------
 
-enum { ROW_FLASH, ROW_UPDATE, ROW_SCREEN, ROW_PLUG, NROWS };
-static char const *const row_name[NROWS] = { "USB Flash", "OS Update", "Screen Receiver (Beta)", "When plugged in" };
-#define ROW_H 36
+enum { ROW_FLASH, ROW_UPDATE, ROW_SCREEN, ROW_PLUG, ROW_RECV, NROWS };
+static char const *const row_name[NROWS] = { "USB Flash", "OS Update", "Screen Receiver (Beta)", "When plugged in", "Screen Receiver (Receive)" };
+#define ROW_H 28
 static char const *const plug_name[] = { "Ask", "Nothing", "Remote" };
 static int lsel;
 static bool waiting;            /* the lit row was picked with no cable: it starts when the cable goes in */
@@ -201,7 +202,7 @@ static void state_look(bool start)
     say_next = s;
 }
 
-/* as Equation's Type list, its rows a little lower for four of them: the title, then rows of 36 px with a picture at the right; the
+/* as Equation's Type list, its rows lower for five of them: the title, then rows of 28 px with a picture at the right; the
    cable's state has the line between them */
 static void link_draw(void)
 {
@@ -214,7 +215,7 @@ static void link_draw(void)
     os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, "Link");
     bool ask = waiting && say == SAY_OUT;
     os_text(FR_X + 18, FR_Y + 51, OSF_MENU, ask ? 0x001f : OS_BLACK, ask ? "Plug in the USB cable" : state_name[say]);
-    dsubimage(FR_X + at_right(295), FR_Y + 47, &img_link_pics, 0, 288 + 24 * state_pic[say], 84, 24, DIMAGE_NONE);
+    dsubimage(FR_X + at_right(295), FR_Y + 47, &img_link_pics, 0, 2 * ROW_H * (NROWS - 1) + 24 * state_pic[say], 84, 24, DIMAGE_NONE);
     for(int r = 0; r < NROWS; r++) {
         int y = FR_Y + 72 + ROW_H * r;
         bool s = r == lsel;
@@ -222,10 +223,10 @@ static void link_draw(void)
             drect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1, OS_BLACK);
             theme_sel_rect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1);
         }
-        os_text(FR_X + 18, y + 9, OSF_MENU, s ? OS_WHITE : OS_BLACK, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
+        os_text(FR_X + 18, y + 5, OSF_MENU, s ? OS_WHITE : OS_BLACK, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
         char const *v = plug_name[plug_mode()];
-        if(r == ROW_PLUG) os_text(FR_X + at_right(368) - os_text_width(OSF_MENU, v), y + 9, OSF_MENU, s ? OS_WHITE : OS_BLACK, v);
-        else dsubimage(FR_X + at_right(295), y, &img_link_pics, 0, 96 * r + (s ? 48 : 0) + 6, 84, ROW_H, DIMAGE_NONE);
+        if(r == ROW_PLUG) os_text(FR_X + at_right(368) - os_text_width(OSF_MENU, v), y + 5, OSF_MENU, s ? OS_WHITE : OS_BLACK, v);
+        else dsubimage(FR_X + at_right(295), y, &img_link_pics, 0, ROW_H * (2 * (r == ROW_RECV ? ROW_PLUG : r) + s), 84, ROW_H, DIMAGE_NONE);
     }
 }
 
@@ -262,7 +263,7 @@ bool link_run(int go)
         shown = -1;
         if(waiting && (k == K_BACK || k == K_AC)) { waiting = false; continue; }
         if(k == K_HOME || k == K_BACK) return k == K_HOME;
-        int n = k == K_1 ? 0 : k == K_2 ? 1 : k == K_3 ? 2 : k == K_4 ? 3 : -1;
+        int n = k == K_1 ? 0 : k == K_2 ? 1 : k == K_3 ? 2 : k == K_4 ? 3 : k == K_5 ? 4 : -1;
         if(k == K_UP || k == K_DOWN) lsel = list_step(k, lsel, NROWS);
         else if(n >= 0) lsel = n;
         if(k == K_UP || k == K_DOWN) waiting = false;
@@ -272,6 +273,7 @@ bool link_run(int go)
         else if(lsel == ROW_UPDATE) link_update(link_draw);     /* (it waits for the cable itself) */
         else if(lsel == ROW_SCREEN && cg_screen_on()) cg_screen_stop("Screen Receiver ended: Stop");
         else if(cg_usb_cable() < 0) popup_message("Not on this OS version", "(02.00 and 02.20 only)", link_draw);
+        else if(lsel == ROW_RECV) { if(screen_recv_run()) return true; }
         else waiting = true;                                    /* (at once with the cable in: above) */
         state_look(true);
     }

@@ -123,6 +123,7 @@ hs_row_t const hs_rows[] = {
     /* Link's other rows, lit there: what is under them isn't started by a search */
     { "OS Update  Link", "", HS_LINK, 0, LINK_LIT + 1, 0 },
     { "When plugged in  Link", "remote", HS_LINK, 0, LINK_LIT + 3, 0 },
+    { "Screen Receiver Receive  Link", "", HS_LINK, 0, LINK_LIT + 4, 0 },
     /* V200UX: HOME's TOOLS has it; who looks for the way out types it */
     { "Exit CG100+  HOME TOOLS", "exit quit leave close stop", HS_EXIT, 0, 0, 0 },
 

@@ -222,7 +222,7 @@ v200crashtest 69 69
 v200kinfixtest 140 140
 memfilestest 262 262
 v200usbtest 163 163
-v200screentest 82 82
+v200screentest 92 92
 v200screenemu 37 37
 v200stoptest 314 314
 v200g3dtest 203 203
@@ -266,3 +266,4 @@ v200selftestemu 94 94
 v200eqfasttest 310 310
 v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
+v210recvtest 148 148
