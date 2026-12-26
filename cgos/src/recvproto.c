@@ -2,12 +2,20 @@
 #include "recvproto.h"
 #include <string.h>
 
-enum { P_PIXELS, P_SAME, P_KEEP, P_NOTHING };
+enum { P_PIXELS, P_SAME, P_KEEP, P_NOTHING, P_MOVE };
+#define MOVE 0xc001
 
-void recv_begin(recv_t *r, uint16_t *pic)
+#if __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
+#define BE(c) (c)
+#else
+#define BE(c) __builtin_bswap16(c)
+#endif
+
+void recv_begin(recv_t *r, uint16_t *pic, bool blocks)
 {
     memset(r, 0, sizeof *r);
     r->pic = pic;
+    r->blocks = blocks;
 }
 
 static void touch(recv_t *r, int at, int n)
@@ -15,21 +23,86 @@ static void touch(recv_t *r, int at, int n)
     for(int b = at / (4 * RECV_W); b <= (at + n - 1) / (4 * RECV_W); b++) r->band[b] = true;
 }
 
-/* Pixels are the picture's own bytes on both sides: copied, never read as numbers */
+/* Part of the picture to another place in it: the two may overlap */
+static void move(recv_t *r, uint8_t const *p)
+{
+    int v[6];
+    for(int i = 0; i < 6; i++) v[i] = p[2 * i] << 8 | p[2 * i + 1];
+    int x = v[0], y = v[1], w = v[2], h = v[3], sx = v[4], sy = v[5];
+    if(!w || !h || x + w > RECV_W || sx + w > RECV_W || y + h > RECV_H || sy + h > RECV_H) { r->bad = true; return; }
+    for(int i = 0; i < h; i++) {
+        int n = y > sy ? h - 1 - i : i;
+        memmove(r->pic + (y + n) * RECV_W + x, r->pic + (sy + n) * RECV_W + sx, 2 * w);
+    }
+    for(int b = y / 4; b <= (y + h - 1) / 4; b++) r->band[b] = true;
+}
+
+/* A third of the way from a to b: all three parts at once would need more than 32 bits */
+static inline int third(int a, int b)
+{
+    int red = 2 * (a >> 11) + (b >> 11), green = 2 * (a >> 5 & 63) + (b >> 5 & 63), blue = 2 * (a & 31) + (b & 31);
+    return red * 171 >> 9 << 11 | (green * 171 >> 9) << 5 | blue * 171 >> 9;
+}
+
+__attribute__((optimize("O2")))
+static void block(recv_t *r, uint8_t const *p)
+{
+    uint16_t *d = r->pic + r->at / RECV_BLOCKS_W * 4 * RECV_W + r->at % RECV_BLOCKS_W * 4;
+    int a = p[0] << 8 | p[1];
+    r->band[r->at / RECV_BLOCKS_W] = true;
+    r->at++;
+    r->left--;
+    if(r->what == P_SAME) {
+        uint16_t c = BE(a);
+        for(int y = 0; y < 4; y++, d += RECV_W) d[0] = d[1] = d[2] = d[3] = c;
+        return;
+    }
+    int b = p[2] << 8 | p[3];
+    uint16_t c[4] = { BE(a), BE(third(a, b)), BE(third(b, a)), BE(b) };
+    for(int y = 0; y < 4; y++, d += RECV_W) {
+        int w = p[4 + y];
+        d[0] = c[w >> 6];
+        d[1] = c[w >> 4 & 3];
+        d[2] = c[w >> 2 & 3];
+        d[3] = c[w & 3];
+    }
+}
+
+/* Pixels are the picture's own bytes on both sides: copied, never read as numbers. Blocks and moves are done whole */
 __attribute__((optimize("O2")))
 void recv_feed(recv_t *r, uint8_t const *p, int bytes)
 {
     uint8_t const *end = p + (bytes & ~1);
+    int all = r->blocks ? RECV_BLOCKS_N : RECV_PIXELS;
     if(bytes & 1) r->bad = true;
     while(p < end && !r->bad) {
         if(!r->left) {
             int w = p[0] << 8 | p[1];
             p += 2;
             r->what = w >> 14;
+            if(w == MOVE) { r->what = P_MOVE; r->left = 1; continue; }
             if(r->what == P_NOTHING) continue;
             r->left = (w & 0x3fff) + 1;
-            if(r->left > RECV_PIXELS - r->at) { r->bad = true; return; }
+            if(r->left > all - r->at) { r->bad = true; return; }
             if(r->what == P_KEEP) { r->at += r->left; r->left = 0; }
+            continue;
+        }
+        if(r->blocks || r->what == P_MOVE) {
+            int size = r->what == P_MOVE ? 12 : r->what == P_SAME ? 2 : 8;
+            uint8_t const *q = p;
+            if(r->held || end - p < size) {
+                int n = size - r->held;
+                if(n > end - p) n = (int)(end - p);
+                memcpy(r->hold + r->held, p, n);
+                r->held += n;
+                p += n;
+                if(r->held < size) return;
+                r->held = 0;
+                q = r->hold;
+            }
+            else p += size;
+            if(r->what == P_MOVE) { move(r, q); r->left = 0; }
+            else block(r, q);
             continue;
         }
         int n = r->left;
@@ -102,7 +175,7 @@ static int area(uint32_t size, uint16_t *pic, uint8_t *buf)
     size -= sizeof head;
     bool whole = head[3] & RECV_WHOLE, fine = pic && (whole || !need_whole);
     recv_t r;
-    recv_begin(&r, pic);
+    recv_begin(&r, pic, head[3] & RECV_BLOCKS);
     if(fine) recv_shown();
     while(size) {
         uint32_t n = size < RECV_CHUNK ? size : RECV_CHUNK, t = recv_us();
@@ -113,7 +186,7 @@ static int area(uint32_t size, uint16_t *pic, uint8_t *buf)
         size -= n;
     }
     if(fine) {
-        fine = recv_end(&r) && (!whole || r.at == RECV_PIXELS);
+        fine = recv_end(&r) && (!whole || r.at == (r.blocks ? RECV_BLOCKS_N : RECV_PIXELS));
         need_whole = !fine;
         int y, rows;
         if(fine) while(recv_bands(&r, &y, &rows)) recv_show(pic, y, rows);

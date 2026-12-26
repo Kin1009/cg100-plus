@@ -5,8 +5,9 @@
     python3 tools/screenrecv_pc.py            the main screen, until Ctrl+C or BACK on the calculator
     python3 tools/screenrecv_pc.py --speed    how fast the cable and the calculator are: a table, also in screenrecv_speed.txt
 
-Only what changed is sent, at most two pictures are on their way, and the next one is always the newest: a slow moment costs
-pictures, never delay. The messages are described in cgos/src/recvproto.h.
+Only what changed is sent; what scrolled is moved on the calculator, not sent again; when a lot moves it goes as blocks of 4 x 4
+pixels and four colours, a quarter of the size, and is put right as soon as it keeps still. At most two pictures are on their way, and
+the next one is always the newest: a slow moment costs pictures, never delay. The messages are described in cgos/src/recvproto.h.
 """
 import argparse
 import queue
@@ -22,9 +23,11 @@ PIXELS = W * H
 MOST = 16384                    # pixels a piece can have
 HEAD = struct.Struct("<III16s16s")
 VERSION = 0x100
-WHOLE = 1
-AREAS, SPEED = 1 | 2, 4         # "info"'s flags
+WHOLE, BLOCKS = 1, 4            # "area"'s flags
+AREAS, SPEED, QUICK = 1 | 2, 4, 8       # "info"'s flags
 ON_THE_WAY = 2
+BW, BH = W // 4, H // 4
+STILL = 0.15                    # seconds without a change until a block is put right
 EVERY = 1.0                     # seconds: something is said at least this often
 
 
@@ -72,8 +75,108 @@ def encode(new, old=None):
     return out.tobytes()
 
 
+def in_blocks(pic):
+    """-> 5544 x 16: the pixels of each block"""
+    return pic.reshape(BH, 4, BW, 4).transpose(0, 2, 1, 3).reshape(-1, 16)
+
+
+def from_blocks(b):
+    return b.reshape(BH, BW, 4, 4).transpose(0, 2, 1, 3).reshape(-1)
+
+
+def third(a, b):
+    """a third of the way from a to b, as the calculator does it (recvproto.c)"""
+    a, b = a.astype(np.uint32), b.astype(np.uint32)
+    part = lambda s, m: (2 * (a >> s & m) + (b >> s & m)) * 171 >> 9
+    return (part(11, 31) << 11 | part(5, 63) << 5 | part(0, 31)).astype(np.uint16)
+
+
+def encode_blocks(new, which):
+    """The blocks "which" says, as blocks of four colours: the pieces, and the pixels they give (n x 16)"""
+    b = in_blocks(new)[which].astype(np.uint16)
+    c = np.stack([(b >> 11) * 8, (b >> 5 & 63) * 4, (b & 31) * 8], -1).astype(np.float32)
+    # the two ends are the outermost pixels along the direction in which the colours differ most
+    d = c - c.mean(1, keepdims=True)
+    spread = np.einsum("bij,bik->bjk", d, d)
+    v = spread[np.arange(len(b)), np.einsum("bii->bi", spread).argmax(1)]
+    for _ in range(3):
+        v = np.einsum("bjk,bk->bj", spread, v)
+        v /= np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-6)
+    t = np.einsum("bij,bj->bi", d, v)
+    i = np.arange(len(b))
+    c0, c1 = b[i, t.argmin(1)], b[i, t.argmax(1)]
+    colours = np.stack([c0, third(c0, c1), third(c1, c0), c1], 1)
+    t0 = t.min(1, keepdims=True)
+    index = np.rint((t - t0) * 3 / np.maximum(t.max(1, keepdims=True) - t0, 1e-6)).astype(np.uint32)
+    got = np.take_along_axis(colours, index.astype(np.int64), 1)
+    one = (got == got[:, :1]).all(1)
+    # a row for each block of the picture: a count if a piece starts there, then the block
+    kind = np.full(BW * BH, 2)
+    kind[which] = np.where(one, 1, 0)
+    starts = np.ones(BW * BH, bool)
+    starts[1:] = kind[1:] != kind[:-1]
+    at = np.flatnonzero(starts)
+    words, there = np.zeros((BW * BH, 5), np.uint16), np.zeros((BW * BH, 5), bool)
+    words[at, 0] = kind[at] << 14 | (np.diff(at, append=BW * BH) - 1)
+    there[:, 0] = starts
+    words[which, 1] = np.where(one, got[:, 0], c0)
+    words[which, 2] = c1
+    bits = (index << np.arange(30, -2, -2, dtype=np.uint32)).sum(1, dtype=np.uint32)
+    words[which, 3], words[which, 4] = bits >> 16, bits & 0xffff
+    there[:, 1] = kind != 2
+    there[:, 2:] = (kind == 0)[:, None]
+    return words[there].astype(">u2").tobytes(), got.astype(">u2")
+
+
+def best_part(gain):
+    """The stretch of a row of numbers with the largest sum: from, to, sum"""
+    run = np.concatenate([[0], np.cumsum(gain)])
+    low = np.minimum.accumulate(run)
+    to = int((run - low).argmax())
+    start = int(run[:to + 1].argmin())
+    return start, to, int(run[to] - run[start])
+
+
+def find_move(new, old):
+    """What scrolled, up or down: x, y, w, h, and the row it was in; or None"""
+    new, old = new.reshape(H, W), old.reshape(H, W)
+    if (new == old).mean() > 0.98:
+        return None
+    votes = {}
+    for x0, x1 in ((40, 150), (140, 260), (250, 360)):     # a page may have something that stays beside it
+        was = {}
+        for y in range(H):
+            row = old[y, x0:x1].tobytes()
+            was[row] = None if row in was else y            # rows that look like others say nothing
+        for y in range(H):
+            y0 = was.get(new[y, x0:x1].tobytes())
+            if y0 is not None and y0 != y:
+                votes[y - y0] = votes.get(y - y0, 0) + 1
+    if not votes or max(votes.values()) < 6:
+        return None
+    dy = max(votes, key=votes.get)
+    y0, y1 = max(0, dy), min(H, H + dy)
+    gain = (new[y0:y1] == old[y0 - dy:y1 - dy]).astype(np.int32) - (new[y0:y1] == old[y0:y1])
+    top, bottom, _ = best_part(gain.sum(1))
+    left, right, better = best_part(gain[top:bottom].sum(0))
+    if better < 200:
+        return None
+    return left, y0 + top, right - left, bottom - top, y0 + top - dy
+
+
+def moved(pic, m):
+    x, y, w, h, sy = m
+    out = pic.copy().reshape(H, W)
+    out[y:y + h, x:x + w] = pic.reshape(H, W)[sy:sy + h, x:x + w]
+    return out.reshape(-1)
+
+
 def area(number, new, old=None):
-    data = struct.pack(">HH", number & 0xffff, WHOLE if old is None else 0) + encode(new, old)
+    return packet(number, WHOLE if old is None else 0, encode(new, old))
+
+
+def packet(number, flags, pieces):
+    data = struct.pack(">HH", number & 0xffff, flags) + pieces
     # a message must not end with a full USB packet: 0xC000 is a piece that says nothing
     return data + b"\xc0\x00" if (HEAD.size + len(data)) % 512 == 0 else data
 
@@ -242,10 +345,13 @@ def take_pictures(newest, args, stop):
 class Sender:
     """Pictures to the calculator, changes only"""
     def __init__(self, link, flags):
-        self.link, self.areas = link, (flags & AREAS) == AREAS
+        self.link, self.areas, self.quick = link, (flags & AREAS) == AREAS, bool(flags & QUICK)
         self.there = None               # what the calculator has once all that was sent is shown
+        self.meant = None               # the picture that stands for: not the same where blocks went
+        self.changed = np.zeros(BW * BH)        # when each block did
+        self.most = 48 * 1024           # bytes of a picture: more goes as blocks
         self.number = self.shown = self.bytes = 0
-        self.waiting = []               # numbers on their way
+        self.waiting = []               # number, bytes, a new picture: on their way
         self.last = 0.0
         self.over = None
 
@@ -255,12 +361,17 @@ class Sender:
             kind, data = m
             if kind == "ready" and len(data) >= 4:
                 number, state = struct.unpack_from(">HH", data)
-                if number in self.waiting:
-                    self.waiting = self.waiting[self.waiting.index(number) + 1:]
+                sent = {n: (size, new) for n, size, new in self.waiting}
+                if number in sent:
+                    self.waiting = self.waiting[[n for n, _, _ in self.waiting].index(number) + 1:]
+                    if len(data) >= 12 and sent[number][0] > 8192 and not state:
+                        us = sum(struct.unpack_from(">II", data, 4))
+                        # what takes it 40 ms, changing slowly: one slow picture says little
+                        self.most = min(200000, max(16384, 0.8 * self.most + 0.2 * sent[number][0] * 40000 / max(us, 1)))
                 if state:
                     self.there = None   # it needs a whole one
-                else:
-                    self.shown += 1
+                elif number in sent:
+                    self.shown += sent[number][1]
             elif kind == "info":
                 self.there = None
             elif kind in ("srecv_stop", "lost"):
@@ -271,25 +382,72 @@ class Sender:
 
     def send(self, pic):
         """pic None: only a sign of life"""
-        now = time.monotonic()
         if not self.areas:              # the first version of the calculator's side: whole pictures
             if pic is not None:
                 self.link.send("frame", pic.tobytes())
                 self.shown += 1
                 self.bytes += 2 * PIXELS
-            return
-        if pic is None:
-            data = struct.pack(">HH", self.number & 0xffff, 0)
-        else:
-            if self.there is not None and np.array_equal(pic, self.there):
-                return
-            data = area(self.number, pic, self.there)
+        elif pic is None:
+            self._area(0, b"", False)
+        elif not self.quick:
+            if self.there is None or not np.array_equal(pic, self.there):
+                self._area(WHOLE if self.there is None else 0, encode(pic, self.there))
+                self.there = self.meant = pic
+        elif self.there is None:
+            pieces, flags = encode(pic), WHOLE
             self.there = pic
-        self.waiting.append(self.number & 0xffff)
+            if len(pieces) > self.most:
+                pieces, got = encode_blocks(pic, np.ones(BW * BH, bool))
+                self.there, flags = from_blocks(got), WHOLE | BLOCKS
+            self.meant = pic
+            self.changed[:] = time.monotonic()
+            self._area(flags, pieces)
+        elif not np.array_equal(pic, self.meant):
+            self._changes(pic)
+
+    def _changes(self, pic):
+        now, pieces, there, meant = time.monotonic(), b"", self.there, self.meant
+        if m := find_move(pic, meant):
+            x, y, w, h, sy = m
+            pieces = struct.pack(">7H", 0xc001, x, y, w, h, x, sy)
+            there, meant = moved(there, m), moved(meant, m)
+            self.changed.reshape(BH, BW)[y // 4:(y + h + 3) // 4, x // 4:(x + w + 3) // 4] = now
+        new = (in_blocks(pic) != in_blocks(meant)).any(1)
+        self.changed[new] = now
+        aim = in_blocks(there).copy()
+        aim[new] = in_blocks(pic)[new]
+        exact, flags = encode(from_blocks(aim), there), 0
+        if len(exact) > self.most:
+            exact, got = encode_blocks(pic, new)
+            aim[new], flags = got, BLOCKS
+        self.there, self.meant = from_blocks(aim), pic
+        self._area(flags, pieces + exact)
+        if self.free():                 # something moves all the time: the rest still comes right, a little at a time
+            self.put_right(16384)
+
+    def put_right(self, most=None):
+        """What went as blocks and keeps still now, exactly. True: something was sent"""
+        if not self.areas or self.there is None or self.there is self.meant:
+            return False
+        wrong = (in_blocks(self.there) != in_blocks(self.meant)).any(1)
+        still = np.flatnonzero(wrong & (self.changed <= time.monotonic() - STILL))
+        if not len(still):
+            return False
+        still = still[:int((most or self.most) / 34)]       # 16 pixels and a count, at worst
+        aim = in_blocks(self.there).copy()
+        aim[still] = in_blocks(self.meant)[still]
+        aim = from_blocks(aim)
+        self._area(0, encode(aim, self.there), False)
+        self.there = aim
+        return True
+
+    def _area(self, flags, pieces, new=True):
+        data = packet(self.number, flags, pieces)
+        self.waiting.append((self.number & 0xffff, len(data), new))
         self.number += 1
         self.link.send("area", data)
         self.bytes += len(data)
-        self.last = now
+        self.last = time.monotonic()
 
 
 def stream(link, flags, args, newest):
@@ -305,6 +463,8 @@ def stream(link, flags, args, newest):
                 held = pic
             if pic is not None or (s.there is None and held is not None):
                 s.send(held)
+            elif s.put_right():
+                pass
             elif time.monotonic() - s.last > EVERY:
                 s.send(None)
         now = time.monotonic()
@@ -343,6 +503,19 @@ def speed_scenes():
             ("typing", flat(0xffff), small)]
 
 
+class Held:
+    """Stands for the link: keeps what a Sender would send"""
+    def __init__(self):
+        self.parts = []
+
+    def send(self, kind, data):
+        self.parts.append(data)
+
+    def take(self):
+        parts, self.parts = self.parts, []
+        return parts
+
+
 def speed(link, flags):
     lines = []
 
@@ -365,32 +538,39 @@ def speed(link, flags):
         t = time.monotonic() - t
         say("%7d bytes  %7.0f KB/s on the calculator, %7.0f KB/s with the way there and back"
             % (size, size * n / 1024 / max(us / 1e6, 1e-9), size * n / 1024 / t))
-    say("\nPictures            KB each   reading ms   rest ms   pictures/s")
-    for name, first, rest in speed_scenes():
-        old, reading, work, size, t = None, 0, 0, 0, 0.0
-        tries, i = 0, 0
-        pics = [first] + rest
-        while i < len(pics):
-            data = area(i, pics[i], old)
-            t0 = time.monotonic()
-            link.send("area", data)
-            back = link.wait_for("ready")
-            took = time.monotonic() - t0
-            if back is None:
-                raise SystemExit("No answer in the speed test")
-            _, state, a, b = struct.unpack(">HHII", back)
-            if state:                   # it was still on its waiting page
-                old, tries = None, tries + 1
-                if tries > 50:
-                    raise SystemExit("The calculator refuses the pictures")
-                time.sleep(0.05)
-                continue
-            if i and old is not None:
-                reading, work, size, t = reading + a, work + b, size + len(data), t + took
-            old = pics[i]
-            i += 1
-        n = len(rest)
-        say("%-18s %8.1f %12.1f %9.1f %12.1f" % (name, size / n / 1024, reading / n / 1000, work / n / 1000, n / t))
+    for title, known in (("Pictures, exactly", flags & ~QUICK), ("Pictures, as streamed", flags)):
+        say("\n%-22s KB each   reading ms   rest ms   pictures/s" % title)
+        for name, first, rest in speed_scenes():
+            s, reading, work, size, t = Sender(Held(), known), 0, 0, 0, 0.0
+            tries, i = 0, 0
+            pics = [first] + rest
+            while i < len(pics):
+                s.waiting = []
+                s.send(pics[i])
+                parts, state = s.link.take(), 0
+                for data in parts:
+                    t0 = time.monotonic()
+                    link.send("area", data)
+                    back = link.wait_for("ready")
+                    took = time.monotonic() - t0
+                    if back is None:
+                        raise SystemExit("No answer in the speed test")
+                    _, state, a, b = struct.unpack(">HHII", back)
+                    if state:           # it was still on its waiting page
+                        break
+                    if i:
+                        reading, work, size, t = reading + a, work + b, size + len(data), t + took
+                if state:
+                    s.there, tries = None, tries + 1
+                    if tries > 50:
+                        raise SystemExit("The calculator refuses the pictures")
+                    time.sleep(0.05)
+                    continue
+                i += 1
+            n = len(rest)
+            say("%-22s %7.1f %12.1f %9.1f %12.1f" % (name, size / n / 1024, reading / n / 1000, work / n / 1000, n / max(t, 1e-9)))
+        if not flags & QUICK:
+            break
     return "\n".join(lines) + "\n"
 
 
