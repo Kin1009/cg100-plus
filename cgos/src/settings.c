@@ -142,6 +142,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_CASIOTIMES] = { "Casio's times", NULL, T_VALUE },
     [SI_OLDEXE]     = { "Old Calculations", "Copy\nWork Out Again=Redo", T_LIST },     /* V200STOP */
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
+    [SI_CASHOME]    = { "CAS (Experimental)", NULL, T_TOG },         /* V210CAS */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
 };
@@ -886,6 +887,7 @@ static srow_t const sys_rows[] = {
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
     { "Menu Numbers", "System > CG100+", "number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts", W_CG, SP_CG, SI_MENUNUM },   /* V200MENUNUM */
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
+    { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
 #define NPAGE 13

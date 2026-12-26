@@ -64,23 +64,33 @@ static void b_hints(void)
 
 //--- a tool's picture, half as big (22 x 20) --------------------------------------------------------
 
+__attribute__((optimize("O2")))
 static void b_icon(int k, int x, int y, bool half, bool on)
 {
     /* drawn, read back and put as the darkest of each 2 x 2: a thin line stays */
-    int const w = half ? 22 : 44, h = half ? 20 : 40, X = FR_X + x, Y = FR_Y + y;
+    int const w = 22, h = 20, X = FR_X + x, Y = FR_Y + y;
     static uint16_t keep[40][44];
     uint16_t *v = gint_vram + DWIDTH * Y + X;
     for(int j = 0; j < 40; j++) memcpy(keep[j], v + DWIDTH * j, sizeof keep[j]);
     dsubimage(X, Y, &img_geom_icons, 0, k * 40, 44, 40, DIMAGE_NONE);
+    if(!half) {                             /* (V103PERF: in one go, nothing to compare) */
+        for(int j = 0; j < 40; j++, v += DWIDTH) for(int i = 0; i < 44; i++) {
+            uint16_t c = v[i];
+            if(on && (c >> 11) < 12 && (c >> 5 & 63) < 24 && (c & 31) > 15) c = OS_BLACK;
+            v[i] = (c & 0xe71c) == 0xe71c || i + j < 6 || i + 39 - j < 6 ? keep[j][i] : c;
+        }
+        return;
+    }
     static uint16_t out[40][44];
+    int const n = 2;
     for(int j = 0; j < h; j++) for(int i = 0; i < w; i++) {
-        int n = half ? 2 : 1, best = 1 << 20;
         uint16_t c = OS_WHITE;
-        for(int q = 0; q < n * n; q++) {
-            int a = n * i + q % n, b = n * j + q / n;
+        int best = 1 << 20;
+        for(int b = n * j; b < n * j + n; b++) for(int a = n * i; a < n * i + n; a++) {
+            if(a + b < 6 || a + 39 - b < 6) continue;           /* (not the tab's corners, white here) */
             uint16_t d = v[DWIDTH * b + a];
             int l = (d >> 11) * 2 + (d >> 5 & 63) * 2 + (d & 31);
-            if(a + b >= 6 && a + 39 - b >= 6 && l < best) { best = l; c = d; }     /* (not the tab's corners, white here) */
+            if(l < best) { best = l; c = d; }
         }
         if(on && (c >> 11) < 12 && (c >> 5 & 63) < 24 && (c & 31) > 15) c = OS_BLACK;     /* (blue on the lit card: hard to read in some themes) */
         out[j][i] = c;

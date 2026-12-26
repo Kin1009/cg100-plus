@@ -83,7 +83,26 @@ double gt_clean(double v, double span)
 }
 static double frac_col_x(double col) { return gt_clean(gt_xmin + (col - GX0) * (gt_xmax - gt_xmin) / (GX1 - GX0), gt_xmax - gt_xmin); }
 /* the x of a column and the y of a row */
-double gt_col_x(int col) { return frac_col_x(col); }
+/* (V103PERF: kept for the window it was worked out for: a search for key points asks for every column again and again) */
+double gt_col_x(int col)
+{
+    static struct { double lo, hi; int a, b; } of;
+    static double *x;
+    static uint8_t *have;
+    if((unsigned)col >= DWIDTH) return frac_col_x(col);
+    if(!x) {
+        x = malloc(DWIDTH * (sizeof *x + 1));
+        if(!x) return frac_col_x(col);
+        have = (uint8_t *)(x + DWIDTH);
+        of.a = of.b = 0;
+    }
+    if(of.a != GX0 || of.b != GX1 || memcmp(&of.lo, &gt_xmin, 8) || memcmp(&of.hi, &gt_xmax, 8)) {
+        of.lo = gt_xmin; of.hi = gt_xmax; of.a = GX0; of.b = GX1;
+        memset(have, 0, DWIDTH);
+    }
+    if(!have[col]) x[col] = frac_col_x(col), have[col] = 1;
+    return x[col];
+}
 double gt_row_y(int row) { return gt_clean(gt_ymin + (GY1 - row) * (gt_ymax - gt_ymin) / (GY1 - GY0), gt_ymax - gt_ymin); }
 
 static void clamp(int *v, int lo, int hi)
@@ -167,8 +186,6 @@ int gt_gw = GW;
 static bool split_draw;         /* GT4: drawing the Table tab's half window */
 static uint32_t eval_wrote;     /* the variables gt_eval has set (the kept picture puts them back) */
 static bool memo_on;
-static expr_t const *memo_e;
-static char memo[256];
 
 /* GT4: a y= row's own forms (the manual's "special format input"), the text
    rewritten for member m of the row's family (gt_member):
@@ -304,12 +321,41 @@ static bool has_top_eq(char const *a)
 /* e's value with variable var (ev_vars: x 26, theta 27, T 19, Y 24) set to v */
 /* V110TRACE: values past 1e9 count (locating an asymptote: its x from where the values really end) */
 static bool gt_eval_nocap;
+/* V103PERF: more than one: Trace's key points ask two graphs in turn for each column, and y2 may use y1. busy: its text is
+   being read further out, so it stays */
+#define MEMOS 4
+typedef struct { expr_t const *e; int m, n, busy; bool eq; rowform_t f; char text[256]; } memo_t;
+static memo_t *memos;
+static int memo_next;
+static void memo_start(void)
+{
+    if(!memos) memos = calloc(MEMOS, sizeof *memos);
+    for(int i = 0; memos && i < MEMOS; i++) memos[i].e = NULL;
+}
+static memo_t *memo_of(expr_t const *e)
+{
+    for(int i = 0; i < MEMOS; i++) if(memos[i].e == e && memos[i].m == gt_member) return &memos[i];
+    for(int i = 0; i < MEMOS; i++) {
+        memo_t *o = &memos[memo_next = (memo_next + 1) % MEMOS];
+        if(o->busy) continue;
+        o->e = NULL;
+        o->busy++;                  /* (a domain's ends are worked out here, and may use a graph) */
+        m2_to_ascii(e, o->text, sizeof o->text);
+        o->eq = has_top_eq(o->text);
+        o->n = row_form(o->text, sizeof o->text, gt_member, &o->f);
+        o->busy--;
+        o->m = gt_member;
+        o->e = e;
+        return o;
+    }
+    return NULL;
+}
 /* V110SLIDER: the formula's text made once for many values outside a curve (Modify's words); returns what it was */
 bool gt_memo(bool on)
 {
     bool was = memo_on;
     memo_on = on;
-    memo_e = NULL;
+    memo_start();
     return was;
 }
 double gt_eval(expr_t const *e, int var, double v, bool *ok)
@@ -317,23 +363,12 @@ double gt_eval(expr_t const *e, int var, double v, bool *ok)
     if(work_halted()) { *ok = false; return 0; }        /* V200STOP */
     char ascii[256];
     char const *a = ascii;
-    /* speed: while one curve is drawn (y_curve) its formula's text is made
-       once, not for every point; a formula used inside it (y1 in y2) is not kept */
-    static int depth, memo_m, memo_n;
-    static bool memo_eq;
-    static rowform_t memo_f;
+    /* speed: while one curve is drawn (y_curve) its formula's text is made once, not for every point */
     rowform_t f;
     int n;
     bool eq;
-    if(memo_on && !depth) {
-        if(e != memo_e || gt_member != memo_m) {
-            m2_to_ascii(e, memo, sizeof memo);
-            memo_eq = has_top_eq(memo);
-            memo_n = row_form(memo, sizeof memo, gt_member, &memo_f);
-            memo_e = e; memo_m = gt_member;
-        }
-        a = memo; f = memo_f; n = memo_n; eq = memo_eq;
-    }
+    memo_t *o = memo_on && memos ? memo_of(e) : NULL;
+    if(o) { a = o->text; f = o->f; n = o->n; eq = o->eq; }
     else {
         m2_to_ascii(e, ascii, sizeof ascii);
         eq = has_top_eq(ascii);
@@ -349,10 +384,10 @@ double gt_eval(expr_t const *e, int var, double v, bool *ok)
         ev_vars[f.var].d = f.val; ev_vars[f.var].exact = false; ev_vars[f.var].n = 0; ev_vars[f.var].im = 0;
     }
     double r;
-    depth++;
+    if(o) o->busy++;
     *ok = ev_value(a, &r) && !isnan(r) && (gt_eval_nocap || fabs(r) < 1e9);
     if(ev_value_err == EV_SYNTAX) gt_syntax_hit = true;
-    depth--;
+    if(o) o->busy--;
     if(f.var >= 0) ev_vars[f.var] = keep;
     return r;
 }
@@ -1881,7 +1916,7 @@ static bool smooth_y(int i, uint16_t c, int style)
     cv.i = i; cv.swap = false;
     cv.lo = PY0 - 4; cv.hi = PY1 + 4;
     samp_begin(i);
-    memo_on = true; memo_e = NULL;
+    memo_on = true; memo_start();
     work_span_t was = work_part(0, 3, 4);
     for(int x = CX0; x <= CX1; x += 3) { double v; work_done(x - CX0, CX1 - CX0); samp_val(i, x, &v); }
     work_whole(was);
@@ -1897,7 +1932,7 @@ static void y_curve(int i, uint16_t c, int style)
 {
     if(smooth_y(i, c, style)) return;
     brush = style == GT_THICK ? 2 : style == GT_THIN ? 0 : 1;
-    memo_on = true; memo_e = NULL;
+    memo_on = true; memo_start();
     double pr = 0;
     bool have = false;                    /* is there a sample to join to? */
     samp_begin(i);
@@ -3958,6 +3993,30 @@ static int pick_second(int first, char const *what)
 static int gs_line;
 static double gs_c;
 static double gs_y;             /* x-Cal: the y looked for */
+/* V103PERF: while key points are looked for, the graph's value at each column, worked out once: the asymptotes, the turning
+   points, the roots and each graph it may cross all begin with them */
+static struct { int fi, m; double *v; uint8_t *have; } cols_of = { -1, 0, NULL, NULL };        /* have: 1 a value, 2 none */
+static double col_fval(int fi, int i, bool *ok)
+{
+    if(fi != cols_of.fi || gt_member != cols_of.m || !cols_of.v) return gt_fval(fi, gt_col_x(GX0 + i), ok);
+    if(!cols_of.have[i]) {
+        cols_of.v[i] = gt_fval(fi, gt_col_x(GX0 + i), ok);
+        cols_of.have[i] = *ok ? 1 : 2;
+    }
+    *ok = cols_of.have[i] == 1;
+    return cols_of.v[i];
+}
+static void cols_begin(int fi)
+{
+    cols_of.v = malloc((GW + 1) * (sizeof(double) + 1));
+    if(!cols_of.v) return;
+    cols_of.have = (uint8_t *)(cols_of.v + GW + 1);
+    memset(cols_of.have, 0, GW + 1);
+    cols_of.fi = fi;
+    cols_of.m = gt_member;
+}
+static void cols_end(void) { free(cols_of.v); cols_of.v = NULL; cols_of.fi = -1; }
+
 static double gfun(int a, int b, int deriv, double x, bool *ok)
 {
     bool o1 = true, o2 = true;
@@ -3991,7 +4050,13 @@ static int find_zeros_now(int a, int b, int deriv, double *out, int max)
     static bool ok_[GW + 1];
     for(int i = 0; i <= cols; i++) {
         work_done(3 * i, 4 * cols);
-        gx_[i] = gfun(a, b, deriv, gt_col_x(GX0 + i), &ok_[i]);
+        if(deriv || gs_line) gx_[i] = gfun(a, b, deriv, gt_col_x(GX0 + i), &ok_[i]);
+        else {                              /* (gfun's, by column) */
+            bool o1, o2 = true;
+            gx_[i] = col_fval(a, i, &o1) - gs_y;
+            if(b >= 0) gx_[i] -= gt_fval(b, gt_col_x(GX0 + i), &o2);
+            ok_[i] = o1 && o2 && !isnan(gx_[i]);
+        }
         if(ok_[i] && fabs(gx_[i]) > scale && fabs(gx_[i]) < 1e30) scale = fabs(gx_[i]);
     }
     double tiny = 1e-9 * (scale > 1 ? scale : 1);
@@ -4064,7 +4129,7 @@ static int find_turns_now(int a, double *out, int max)
     int n = 0, cols = GX1 - GX0;
     static double v_[GW + 1];
     static bool ok_[GW + 1];
-    for(int i = 0; i <= cols; i++) work_done(3 * i, 4 * cols), v_[i] = gt_fval(a, gt_col_x(GX0 + i), &ok_[i]), ok_[i] = ok_[i] && !isnan(v_[i]);
+    for(int i = 0; i <= cols; i++) work_done(3 * i, 4 * cols), v_[i] = col_fval(a, i, &ok_[i]), ok_[i] = ok_[i] && !isnan(v_[i]);
     for(int i = 1; i < cols && n < max; i++) {
         work_done(3 * cols + i, 4 * cols);
         if(!(ok_[i - 1] && ok_[i] && ok_[i + 1])) continue;
@@ -4908,7 +4973,7 @@ static int kp_asymptotes(int fi, double *out, int max)
     bool *ok_ = (bool *)(v_ + GW + 1);
     for(int i = 0; i <= cols; i++) {
         work_done(3 * i, 4 * cols);
-        v_[i] = gt_fval(fi, gt_col_x(GX0 + i), &ok_[i]);
+        v_[i] = col_fval(fi, i, &ok_[i]);
         ok_[i] = ok_[i] && isfinite(v_[i]);
     }
     for(int i = 0; i < cols && n < max; i++) {
@@ -4944,7 +5009,7 @@ static void kp_compute_now(int fi)
 {
     bool memo_was = memo_on;
     memo_on = true;             /* (the formula's text made once, not for every value) */
-    memo_e = NULL;
+    memo_start();
     nkp = 0;
     kp_fi = fi;
     kp_m = gt_member;
@@ -4954,6 +5019,7 @@ static void kp_compute_now(int fi)
     for(int j = 0; j < gt_nfn && gt_members(fi) <= 1; j++) others += j != fi && gt_yfn(j) && gt_members(j) <= 1;
 #define KP_PART(what) do { work_span_t was = work_part(at, at + 1, 4 + others); at++; what; work_whole(was); } while(0)
     int na, m;
+    cols_begin(fi);
     KP_PART(na = kp_asymptotes(fi, as, 16));
     KP_PART(m = find_turns(fi, c, 64));
     for(int i = 0; i < m; i++) {
@@ -4987,6 +5053,7 @@ static void kp_compute_now(int fi)
             KP_PART(m = find_zeros(fi, j, 0, c, 64));
             for(int i = 0; i < m; i++) kp_add(c[i], KP_ISECT, j);
         }
+    cols_end();
     if(gt_xmin <= 0 && gt_xmax >= 0) {
         bool ok;
         double y = gt_fval(fi, 0, &ok);

@@ -16,7 +16,11 @@ void card_fill(int x0, int y0, int x1, int y1, uint16_t c, int c0, int c1)
 {
     if(y0 < c0) y0 = c0;
     if(y1 > c1) y1 = c1;
-    for(int y = y0; y <= y1; y++) for(int x = x0; x <= x1; x++) dot(x, y, c, c0, c1);
+    if(x0 < 0) x0 = 0;
+    if(y0 < 0) y0 = 0;
+    if(x1 >= FR_W) x1 = FR_W - 1;
+    if(y1 >= FR_H) y1 = FR_H - 1;
+    os_fill(FR_X + x0, FR_Y + y0, FR_X + x1, FR_Y + y1, c);         /* (V103PERF: a card's face was 10,000 looks at its edges) */
 }
 /* the first column of row d (from the top or bottom edge) of a corner of radius r */
 static int corner(int d, int r)
@@ -32,7 +36,9 @@ void card_frame(int x0, int y0, int x1, int y1, bool on, int c0, int c1)
     for(int y = y0 < c0 ? c0 : y0; y <= y1 && y <= c1; y++) {
         int d = y - y0 < y1 - y ? y - y0 : y1 - y, a = d < r ? corner(d, r) : 0;
         int b = d < w ? 9999 : d - w < r - w ? w + corner(d - w, r - w) : w;     /* (the inside's) */
-        for(int x = x0 + a; x <= x1 - a; x++) dot(x, y, x - x0 < b || x1 - x < b ? edge : in, c0, c1);
+        card_fill(x0 + a, y, x1 - a, y, edge, c0, c1);
+        if(b < a) b = a;
+        if(b < 9999) card_fill(x0 + b, y, x1 - b, y, in, c0, c1);
     }
 }
 

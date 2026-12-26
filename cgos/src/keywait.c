@@ -23,6 +23,7 @@
 #include "batt.h"
 #include "settings.h"
 #include "subject.h"
+#include "casapp.h"
 #include "menuanim.h"
 #include "batlog.h"
 #include "tlog.h"
@@ -583,8 +584,10 @@ static void tap(int k)
 }
 static int fresh_key(uint8_t const now[12])
 {
-    for(int r = 0; r < 12; r++)
-        for(int c = 0; c < 8; c++) if((now[r] & ~seen[r]) >> c & 1) return r << 4 | (7 - c);
+    for(int r = 0; r < 12; r++) {
+        int b = now[r] & ~seen[r];
+        if(b) return r << 4 | (7 - __builtin_ctz(b));       /* (V103PERF: a long work asks at every other step) */
+    }
     return -1;
 }
 
@@ -1161,7 +1164,7 @@ int os_resume_app(void)
     vars_init();
     int a = vars_resume;
     vars_resume = -1;
-    return (a >= 0 && a < APP_COUNT + NSJ) || a == OS_AT_EACT || a == OS_IN_EACT ? a : -1;
+    return (a >= 0 && a < APP_COUNT + NSJ) || a == APP_COUNT + CAS_PLACE || a == OS_AT_EACT || a == OS_IN_EACT ? a : -1;
 }
 
 #ifndef M2_HOST
@@ -1277,6 +1280,7 @@ static bool wait_start(void)    /* true: an off the app had taken the SHIFT of *
     key_del_repeats = key_accel = os_extras;        /* KEYS1 (lib/keys.c) */
     type_repeats();
     os_wait_begin();
+    work_bar_rest();
     uint32_t now = cg_ms();
     if((int)(now - wait_end) > BUSY_MS && !(os_extras && ran_out)) key_at = now;
     if(work_dim && !ran_out) { undim_count(); dimmed = false; os_hw_dim(false); }      /* the answer is there */

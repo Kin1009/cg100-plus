@@ -10,7 +10,8 @@
     tear/          Tear: what the panel says about its refresh, and pictures sent in step with it or not (lib/panel.c)
     cucheck/ hwbig/ voxel/ badapple/    test and demo add-ins
     tools/         get-toolchain.sh, get-os-image.py, build-giac.sh, mkfont.py, ...
-    docs/          PLAN.md, THEMES.md, ANIMATIONS.md, cudb.md (My files' format), reports/ and shots/ (one per finished job)
+    docs/          PLAN.md, ARCHITECTURE.md, THEMES.md, ANIMATIONS.md, PYTHON.md, cudb.md (My files' format), PARTS-FORMAT.md,
+                   img/ (the README's pictures), reports/ and shots/ (one per finished job)
 
 Rules and checks for changes: ../AGENTS.md. Hardware background: cgdoom-cg100's
 [PLATFORM.md](https://github.com/cheparukhin/cgdoom-cg100/blob/main/docs/PLATFORM.md).
@@ -58,6 +59,12 @@ OS 02.20 image. That image can't be published, but `tools/get-os-image.py` takes
 
 The updater is CASIO's "fx-CG100 OS Ver.2.20 Update.exe" (12,958,432 bytes; TI-Planet keeps a copy, or get it
 from CASIO's site). The script checks the image's SHA-256 (1413bb39...) and says OK.
+
+## The README's pictures
+
+`python3 tools/readme-pictures.py` takes all of them again from this checkout (with `CG100_OS` set as above) and deletes those the README no longer
+shows. The keys for each are in the script. Run it after a change that shows on one of them, and look at every picture. The first one is rendered from a
+3D model that isn't in the repository: without it, that picture stays as it is.
 
 ## Put it on the calculator
 

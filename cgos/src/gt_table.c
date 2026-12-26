@@ -764,7 +764,7 @@ int gt_live_cols(int *out, int max)
     return n;
 }
 /* column c of the card's: col, or x (-1) */
-void gt_live_col(live_t *l, int c, int col)
+void gt_live_col(livecard_t *l, int c, int col)
 {
     if(col < 0) {
         int const t = tlist;

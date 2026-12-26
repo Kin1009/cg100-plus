@@ -152,4 +152,8 @@ finally: shutil.rmtree(T, True)
 clean('View Window after a function was deleted', dict(SIM_APP='gt'), 'XTT SQUARE EXE UP DEL EXE UP OK 2')
 rc, err, _ = sim(dict(SIM_APP='os', SIM_TEXTLOG='1'), '5 XTT SQUARE EXE UP DEL EXE HOME 2 DOWN DOWN EXE TOOLS 1')
 check('Solver > Recall after a function was deleted', rc == 0 and ' Recall' in err.split('KEY 1')[-1], (rc, err[-300:]))
+#--- HOME's search: a note's line cut to the room it has wrote its last byte past the line (V103PERF) -------------------------
+for keys in ('CATALOG FRAC COS XTT', 'CATALOG FRAC COS XTT DOWN DOWN DOWN DOWN PGDOWN'):
+    clean('a long line of a note found: ' + keys, dict(SIM_APP='os'), keys)
+
 print('passed %d of %d' % (passed, total))

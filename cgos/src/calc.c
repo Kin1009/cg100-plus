@@ -36,6 +36,8 @@
 #include "bigint.h"
 #include "settings.h"
 #include "vars.h"
+#include "parts.h"
+#include "doc.h"
 #include "cas.h"
 #include "fn_dist.h"
 #include "matrix.h"
@@ -1164,14 +1166,7 @@ static void error_popup(char const *msg)
     popup_dim();
     anim_shake();
     popup_surface(ERR_X, ERR_Y, ERR_W, ERR_H);
-    for(int r = 0; r < ERR_H; r++)
-        for(int c = 0; c < ERR_W; c++) {
-            int i = r * ERR_W + c;
-            PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            static uint16_t const col[4] = { 0, OS_WHITE, OS_BLACK, 0xf800 };
-            if(v) gint_vram[DWIDTH * (OS_Y + ERR_Y + r) + OS_X + ERR_X + c] = col[v];
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_sign);
     /* why (Settings > Error Reasons; a CG100+ command's own reason: always). A
        reason too wide for one row, or written with a line break, takes two rows
        beside the icon, and the title moves up */
@@ -3576,17 +3571,26 @@ os_next_t calc_run(void)
                 /* V1SOLVE: Solve a Question (x_eqx.c) after Expansions: every other item keeps its place from the
                    top (DOWN x5 Integration Methods) and from the bottom (UP UP Show That) */
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
-                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 } };
+                { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 },
+                { "Copy to Document", NULL, 0 } };      /* V210DOC: doc.c; shown after Solve a Question */
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[12];
-            int n = 0, id[12];
+            popitem_t it[13];
+            int n = 0, id[13];
+            bool const doc = os_extras && DOCS_ON && (nhist > 0 || !m2_empty(line));
             /* PF1: CG+ moves Prime Factorization to FORMAT; the OS keeps its TOOLS row */
-            for(int i = 0; i < 12 && os_extras; i++) if(i != 3 && (i != 10 || ev_complex == 1) && (i != 11 || set_v[SI_HELP])) { id[n] = i; it[n++] = items[i]; }
+            for(int i = 0; i < 12 && os_extras; i++) {
+                if(i != 3 && (i != 10 || ev_complex == 1) && (i != 11 || set_v[SI_HELP])) { id[n] = i; it[n++] = items[i]; }
+                if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
+            }
             /* NOV1FIX1: the newest answer has Working: the list opens on Show Working */
             int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 3 : 0;   /* (PF1: its row, one up) */
             int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);
             if(c >= 0 && os_extras) c = id[c];
             if(c == 11 && os_extras) { help_run(); continue; }
+            if(c == 12) {
+                if(PART_READY(docs, draw_behind)) doc_add((sel >= 0 || edit >= 0 || m2_empty(line)) && nhist > 0 ? hist[menu_entry()].expr : line, draw_behind);
+                continue;
+            }
             if(c == 7 && os_extras) {
                 if(xq_solve(draw_behind)) { mod = MOD_NONE; hist_save(); return GO_HOME; }
                 continue;
@@ -4103,7 +4107,7 @@ void calc_mem_delete(void)
 //--- EACT3: the last line of a Calculate strip on its eActivity card ----------------------
 #include "eact_live.h"
 /* (a line kept without its answer is not worked out here: it may store in a variable) */
-bool calc_live(live_t *l, int view)
+bool calc_live(livecard_t *l, int view)
 {
     uint32_t len, at = 4;
     uint8_t const *d = vars_hist(&len);

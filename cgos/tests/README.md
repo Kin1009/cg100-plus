@@ -112,6 +112,9 @@
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)
+- v210castest.py (V210CAS): CAS pages. 270 sums over all menus against SymPy and mpmath at random points (its path is found in the venv), sums that have no answer,
+  the same in another order and without giac, every menu row and example, every line of a Working worked out again, the screens key by key
+- v210casemutest.py (V210CAS): the same page in the emulator: times, giac's memory and stack, AC in the middle, without giac's file
 - v200crashtest.py (V200CRASH): every crash the crash hunt found, once more on the memory-checked simulator (`sim/build-hunt`,
   built by the suite: gcc's address and undefined-behaviour checks), and what the screen says now on the ordinary one.
 - crashhunt.py (not in run.sh): the hunt itself, one command, about 25 minutes: `python3 cgos/tests/crashhunt.py`. The tour of
@@ -186,6 +189,13 @@ The calculator is slow and the simulator is not, so speed is measured as cost, n
     cgos/tests/slowcheck.sh                   every frame of every screen suite, normally and with SIM_SLOW=1: must be the same
     cgos/tests/keytest.sh                     src/keywait.c against lib/keys.c on a made-up keyboard
 
+- costtest.py is a suite of run.sh since V103PERF. A key it calls SLOWER does more work than it did: find out what for. When
+  the work is wanted (a new row, a new page), `--update` and say so in the report; never to make it quiet.
+- v103perftest.py (V103PERF): the same question for the calculator's own build, in the emulator: ms from a key to the finished
+  picture on 29 screens and the pace of a held key in 22 lists against `v103perftest.txt` (over a tenth worse fails;
+  `--update` writes it), and that the quick ways of drawing icons, writing numbers and working out a graph's points give
+  exactly what the plain ways give. `v103perfemu.py prof "Trace" 1` says where a key's time goes, `cmp` compares every
+  picture with another build's.
 - The counter: `SIM_COST=1 sim/build/sim KEYS > out.ppm` prints on stderr, per key,
   `COST key instructions pixels-through-gint changed-pixels glyphs measured evals images frames copied-pixels`.
   Instructions are this PC's (perf counter): not the calculator's, but a key that takes 20 times fewer here takes far fewer

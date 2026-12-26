@@ -313,6 +313,7 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
     int n = snprintf(to, size, "%s%s", from ? DOTS_ : "", t + from);
     if(n > size - 1) { n = size - 1; if(two_bytes((uint8_t)to[n - 1])) to[--n] = 0; }
     if(os_text_raw_width(OSF_MENU, to) <= room) return;
+    if(n > size - 2) n = size - 2;          /* (the dots and their end are three bytes: V103PERF, found by the crash hunt) */
     while(n > 4) {                          /* (cut between characters) */
         n--;
         if(two_bytes((uint8_t)to[n - 1])) n--;

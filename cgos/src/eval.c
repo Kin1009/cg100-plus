@@ -1803,6 +1803,89 @@ static bool ec_run(ec_line_t const *l, value_t *out)
     return true;
 }
 
+/* V103PERF: the same steps for a graph's or a table's point, where x and all that comes of it is a plain decimal: such a value
+   is its double (v NULL) and is not carried about as a value_t; what is still exact (2 in 2x, pi/3) goes through the same
+   functions as in ec_run. The arithmetic is theirs, term for term, so the bits are too (tests/opt1test.py, v103perftest.py).
+   1: *out is the value; 0: an error was met; -1: not for this (complex, a list, an overflow in an exact part): ec_run */
+typedef struct { double d; value_t const *v; } eq_t;
+static value_t const *eq_full(eq_t const *a, value_t *room)
+{
+    if(a->v) return a->v;
+    *room = inexact(a->d);
+    return room;
+}
+__attribute__((optimize("O2")))
+static int ec_quick(ec_line_t const *l, double *out)
+{
+    value_t x[EC_DEPTH + 2], y[3];
+    eq_t st[EC_DEPTH + 2], *t = st;             /* t: the top (st[0]: nothing) */
+    if(l->decimal) saw_decimal = true;
+    if(l->exact) saw_exact = true;
+    for(int i = 0; i < l->n; i++) {
+        int a = l->s[i].a, k = l->s[i].k;
+        value_t const *v;
+        if(k == EC_CONST || k == EC_VAR) {
+            v = k == EC_VAR ? &ev_vars[a] : &l->c[a];
+            if(v->kind || v->im) return -1;
+            *++t = (eq_t){ v->d, v->exact ? v : NULL };
+            continue;
+        }
+        if(k == EC_NEG) {
+            if(!t->v) { t->d = -t->d; continue; }
+            x[t - st] = v_neg(*t->v);
+        }
+        else if(k == EC_FN) {
+            int n = l->s[i].b;
+            t -= n - 1;
+            if(n == 1 && !t->v) {
+                double d = t->d, r = ev_angle == ANGLE_DEG ? d * M_PI / 180 : ev_angle == ANGLE_GRA ? d * M_PI / 200 : d;
+                switch(a) {                     /* as fn_apply() */
+                case 4: t->d = sin(r); continue;
+                case 5: t->d = cos(r); continue;
+                case 7: if(d < 0) return ev_complex ? -1 : 0; saw_exact = true; t->d = sqrt(d); continue;
+                case 8: if(d <= 0) return ev_complex ? -1 : 0; t->d = log(d); continue;
+                case 9: if(d <= 0) return ev_complex ? -1 : 0; t->d = log10(d); continue;
+                case 13: if(d < 0) t->d = -d; continue;
+                }
+            }
+            for(int j = 0; j < n; j++) y[j] = *eq_full(&t[j], &y[j]);
+            x[t - st] = fn_apply(a, y);
+        }
+        else {
+            eq_t const *b = t--;
+            if(!t->v || !b->v) {
+                double p = t->d, q = b->d;
+                if(k == EC_ADD) p = p + q;
+                else if(k == EC_SUB) p = p + -q;
+                else if(k == EC_MUL) p = p * q;
+                else if(k == EC_DIV) {
+                    if(b->v ? b->v->n == 0 : q == 0) return 0;
+                    p = p / q;
+                }
+                else {
+                    bool zero = t->v ? t->v->n == 0 : p == 0;
+                    if(p < 0 && q != floor(q)) goto full;
+                    double d = pow(p, q);
+                    if((fabs(d) >= 1e100 && isfinite(p) && isfinite(q)) || (zero && q <= 0)) return 0;
+                    p = d;
+                }
+                *t = (eq_t){ p, NULL };
+                continue;
+            }
+        full:;
+            value_t const *p = eq_full(t, &y[0]), *q = eq_full(b, &y[1]);
+            x[t - st] = k == EC_ADD ? v_add(*p, *q) : k == EC_SUB ? v_sub(*p, *q) : k == EC_MUL ? v_mul(*p, *q) :
+                        k == EC_DIV ? v_div(*p, *q) : v_pow(*p, *q);
+        }
+        if(err) return 0;
+        v = &x[t - st];
+        if(ovf || v->kind || v->im) return -1;
+        *t = (eq_t){ v->d, v->exact ? v : NULL };
+    }
+    *out = st[1].d;
+    return 1;
+}
+
 /* V110IMPLICIT: a line's values over a box of x and Y (Graph&Table's Equation rows): interval arithmetic on
    the line cache's steps above. Every value the line takes in the box is in lo..hi (the range may be wider than
    the true one, never narrower). Returns -1: the line is not one the cache takes (use ev_value); 0: no value
@@ -2366,7 +2449,11 @@ bool ev_value(char const *ascii, double *out)
     ev_busy++;
     value_t v; v.dec = 0;
     char const *sr = ev_reason;
-    if(!l || !ec_run(l, &v)) {
+    int q = l ? ec_quick(l, &v.d) : 0;      /* V103PERF */
+    if(q > 0) v.im = 0, v.kind = 0;
+    else if(q < 0) ovf = false, err = EV_OK, ev_reason = sr;
+    if(q > 0) p += strlen(p);
+    else if(!l || !q || !ec_run(l, &v)) {
         if(l) { ovf = false; err = EV_OK; saw_decimal = saw_exact = false; ev_reason = sr; }   /* an error: the reading's own */
         v = expr();
     }
@@ -2397,6 +2484,28 @@ uint32_t ev_letters(char const *ascii)
 
 /* A number as plain text with sig significant digits, trailing zeros cut
    (no float printf: fxlibc cannot print doubles). neg: the minus to use. */
+/* V103PERF: an axis, a table, a readout write dozens of numbers a frame, and each took a pow, a log10 and thirty 64-bit divisions
+   without an FPU. A power of ten is pow's own value, kept; the exponent is found among them, and by log10 where v is so near one
+   that its rounding decides (so every text is what it was: tests/v103perftest.py) */
+#define P10 24
+static double p10(int e)
+{
+    static double kept[2 * P10 + 1];
+    if(e < -P10 || e > P10) return pow(10, e);
+    double *k = &kept[e + P10];
+    if(!*k) *k = pow(10, e);
+    return *k;
+}
+static int e10(double v)
+{
+    int b;
+    frexp(v, &b);                                   /* 2^(b-1) <= v < 2^b */
+    int e = ((b - 1) * 1233) >> 12;                 /* (log10 2: this or one more) */
+    if(e < -P10 || e >= P10) return (int)floor(log10(v));
+    if(v >= p10(e + 1)) e++;
+    if(v < p10(e) * (1 + 1e-9) || v > p10(e + 1) * (1 - 1e-9)) return (int)floor(log10(v));
+    return e;
+}
 void ev_num_text(double v, int sig, char neg, char *out, int size)
 {
     char buf[48];
@@ -2404,14 +2513,20 @@ void ev_num_text(double v, int sig, char neg, char *out, int size)
     if(isnan(v) || isinf(v)) { snprintf(out, size, "?"); return; }
     if(v == 0) { snprintf(out, size, "0"); return; }
     if(v < 0) { buf[n++] = neg; v = -v; }
-    int e = (int)floor(log10(v));
-    double scaled = v / pow(10, e - (sig - 1));
+    int e = e10(v);
+    double scaled = v / p10(e - (sig - 1));
     if(neg == '-' && sig < 10) scaled *= 1 + 1e-13;     /* EDXFIX9: a Working's 2.675 to 3 figures is 2.68 (Casio's own display: as measured) */
     long long m = (long long)(scaled + 0.5);
     long long lim = 1; for(int i = 0; i < sig; i++) lim *= 10;
     if(m >= lim) { m /= 10; e++; }
     char d[20];
-    for(int i = sig - 1; i >= 0; i--) { d[i] = '0' + m % 10; m /= 10; }
+    uint32_t part = (uint32_t)(m % 1000000000);     /* nine digits at a time */
+    m /= 1000000000;
+    for(int i = sig - 1, k = 0; i >= 0; i--) {
+        if(k++ == 9) { part = (uint32_t)(m % 1000000000); m /= 1000000000; k = 1; }
+        d[i] = '0' + part % 10;
+        part /= 10;
+    }
     int last = sig - 1;
     while(last > 0 && d[last] == '0') last--;
     if(e >= sig || e < -4) {
@@ -2428,8 +2543,9 @@ void ev_num_text(double v, int sig, char neg, char *out, int size)
         for(int i = 0; i < -e - 1; i++) buf[n++] = '0';
         for(int i = 0; i <= last; i++) buf[n++] = d[i];
     }
-    buf[n] = 0;
-    snprintf(out, size, "%s", buf);
+    if(n > size - 1) n = size - 1;
+    memcpy(out, buf, n);
+    out[n] = 0;
 }
 
 /* GT4: a value worked out inside the line being evaluated (a function

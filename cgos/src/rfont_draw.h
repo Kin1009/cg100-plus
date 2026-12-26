@@ -9,6 +9,13 @@
 #include "osfont.h"
 #include "theme.h"
 
+/* a pixel of strength k, 1 to 15, at P */
+#define RF_PUT(P, k) { \
+    if((k) == 15) *(P) = color; \
+    else { \
+        if(*(P) != back) { back = *(P); have = 0; } \
+        if(!(have >> (k) & 1)) { have |= 1u << (k); mix[k] = theme_blend(color, (uint16_t)back, ((k) * 32 + 7) / 15); } \
+        *(P) = mix[k]; } }
 /* s in Casio's codes from x on, y its base line; bold: the heavier letters. Gives its width. A character that isn't here is Casio's own */
 __attribute__((optimize("O2")))
 int RF_NAME(int x, int y, uint16_t color, char const *str, int bold, int draw)
@@ -19,6 +26,10 @@ int RF_NAME(int x, int y, uint16_t color, char const *str, int bold, int draw)
     uint32_t have = 0, back = 0x10000;
     int const x0 = x;
     while(*s) {
+        if(!draw) {                         /* V103PERF: a page's words are measured by the thousand */
+            for(int g; *s && *s < 0x7f && (g = rf_index[0][*s]) != 0; s++) x += set[g - 1].adv;
+            if(!*s) break;
+        }
         int page = *s < 0xe5 ? *s == 0x7f ? 4 : 0 : *s == 0xe5 ? 1 : *s == 0xe6 ? 2 : *s == 0xe8 ? 3 : *s == 0xe7 ? 5 : 0;
         char one[3] = { (char)*s, 0, 0 };
         if(page && s[1]) one[1] = (char)*++s;
@@ -32,16 +43,23 @@ int RF_NAME(int x, int y, uint16_t color, char const *str, int bold, int draw)
         rf_glyph_t const *q = &set[g - 1];
         if(draw) {
             uint8_t const *p = px + 2 * q->at;
+            bool const whole = x + q->x >= 0 && x + q->x + q->w <= DWIDTH;
             for(int j = 0, yy = y + q->y; j < q->h; j++, yy++, p += (q->w + 1) >> 1) {
                 if((unsigned)yy >= DHEIGHT) continue;
                 uint16_t *v = gint_vram + DWIDTH * yy + x + q->x;
+                if(whole) {                 /* V103PERF: two pixels at a time; most of a letter's box is empty */
+                    for(uint8_t const *e = p + ((q->w + 1) >> 1), *r = p; r < e; v += 2) {
+                        int const two = *r++;
+                        if(!two) continue;
+                        if(two >> 4) RF_PUT(v, two >> 4)
+                        if(two & 15) RF_PUT((v + 1), two & 15)
+                    }
+                    continue;
+                }
                 for(int i = 0; i < q->w; i++, v++) {
                     int const k = i & 1 ? p[i >> 1] & 15 : p[i >> 1] >> 4;
                     if(!k || (unsigned)(x + q->x + i) >= DWIDTH) continue;
-                    if(k == 15) { *v = color; continue; }
-                    if(*v != back) { back = *v; have = 0; }
-                    if(!(have >> k & 1)) { have |= 1u << k; mix[k] = theme_blend(color, (uint16_t)back, (k * 32 + 7) / 15); }
-                    *v = mix[k];
+                    RF_PUT(v, k)
                 }
             }
         }

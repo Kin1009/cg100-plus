@@ -38,6 +38,7 @@ v200boottest: cgos/src/oshook.* cgos/hook/* cgos/src/keepscr.*
 v103powertest: cgos/src/keywait.c cgos/src/powertime.c cgos/src/oshook.* cgos/hook/* cgos/src/offfx.* cgos/src/offstyle.* cgos/src/keepscr.*
 v200animtest: cgos/src/menuanim.* cgos/src/animstep.* cgos/src/offfx.* cgos/src/offstyle.* cgos/src/theme.* cgos/src/keepscr.* cgos/tools/mkanim.py
 v200powertest: cgos/src/keywait.c cgos/src/batt.* cgos/src/theme.* cgos/src/offfx.* cgos/src/py_run.* cgos/src/geom.* cgos/src/dyna.* cgos/src/cudb.* cgos/mpy129/*
+v103perftest: cgos/src/keywait.c cgos/src/blit.* cgos/src/theme.* +cgos/src/popup.c +cgos/src/eval.* +cgos/src/gt_*.c +cgos/src/os.h +cgos/src/osfont.* +cgos/src/cards.c +cgos/src/conic.c +cgos/src/db_*.c +cgos/src/home.c +cgos/src/homesearch.c +cgos/src/math2d.* +cgos/src/stat*.c +cgos/src/parts*
 critpythonemutest: cgos/src/py_run.* cgos/src/py_fs.* cgos/src/keywait.c cgos/src/stall.* cgos/src/save.* cgos/mpy129/*
 v110idletest: cgos/src/keywait.c cgos/src/powertime.c cgos/src/batt.* cgos/src/batlog.*
 v200teartest: cgos/src/theme.* cgos/src/menuanim.* cgos/src/animstep.* cgos/src/offfx.* cgos/src/explorer.c cgos/src/cudb.*
@@ -59,6 +60,8 @@ v200caretemutest: cgos/src/caret.* cgos/src/keywait.c cgos/src/math2d.* cgos/src
 v200realtest: cgos/src/stall.* cgos/src/elog.* cgos/src/memroom.* cgos/src/parts* cgos/src/keepscr.* cgos/src/busy.c cgos/src/keywait.c cgos/src/g3d* cgos/src/usblink.* cgos/src/py_run.c cgos/src/python.c
 v200selftestemu: cgos/src/selftest* cgos/src/strun.c cgos/src/parts* cgos/src/keywait.c cgos/src/theme.* cgos/src/elog.* cgos/src/osfont.* cgos/src/catalog_data.h tools/selftest-sums.py tools/mkselftestfiles.py cgos/tests/v101boot_emu/* cgos/tests/v200usb_emu/*
 v110colourtest: colour18/*
+v210docemutest: cgos/src/doc* cgos/src/cudb.* cgos/src/textedit.c cgos/src/keywait.c cgos/src/math2d.* cgos/src/eval.*
+v210casemutest: cgos/src/cw_* cgos/src/cw.h cgos/src/casapp.h cgos/src/doc_cas.* cgos/src/giac_* cgos/giac/*
 v210cg50test: cg50/*
 v200catbacktest: cgos/src/keywait.c cgos/src/catalog.c cgos/src/homesearch.c cgos/src/cudb.c cgos/src/menuanim.* cgos/src/animstep.* cgos/src/popup.c cgos/src/parts*
 v200eqfastemutest: cgos/src/busy.c cgos/src/gt_graph.c cgos/src/gt_func.c cgos/src/eval.* cgos/src/lines.* cgos/src/keywait.c cgos/src/theme.*

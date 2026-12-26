@@ -39,8 +39,14 @@ COST = {
     # (V200TEAR: a step a refresh, its rows whole and by the DMA, in step with the panel: more pixels for the bar, which are sent asleep, and
     # a nap before some; awake for a quarter less than before: 195863 and 135347)
     # (V200CATBACK: a key is looked for at every tick for 0.2 s after one, 12 short wakes a press: 8 of them are in these: 72.5 and 166.7 before)
-    ('menu slides in', 'idle'): (88, 147353, 1156485),
-    ('bar glides', 'idle'): (178, 98500, 733920),
+    # (V103PERF: a step is drawn a third sooner, so it naps until the panel's refresh before steps that used to be late for it: 5 more short
+    # naps in 0.4 s, as many pixels, awake 96528 and not 144483 us. 88, 147353, 1156485 and 178, 98500, 733920 before)
+    ('menu slides in', 'idle'): (107.5, 96528, 1002045),
+    ('bar glides', 'idle'): (150, 73373, 559680),
+    # (V103PERF: what came after the job, or was not looked at)
+    **{(s, 'idle'): (1.03, 375, 0) for s in ('Memory', 'Physics', 'Periodic Table', 'Unit Circle', 'Formulae', 'GCSE formulae', 'Trace', 'My files',
+                                            'Financial', 'System', 'Prob Sim', 'Equation', 'Python Catalog')},
+    ('Base-N', 'idle'): (1.35, 538, 41),            # (its field's cursor)
     ('Calculate, cable in', 'idle'): (5.6, 1288, 132),
     ('Calculate, cable in', 'rest'): (4.1, 330, 0),
     ('off', 'idle'): (2.0, 254, 0),

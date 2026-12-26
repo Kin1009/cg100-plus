@@ -31,6 +31,7 @@
 #include "settings.h"
 #include "website.h"
 #include "settings.h"     /* V102: SI_HOMEQ */
+#include "casapp.h"       /* V210CAS */
 #include "apps.h"
 #include "vars.h"
 #include "elog.h"
@@ -44,7 +45,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_subj;
+extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_subj;
 int keypad_mod(void);   /* SHIFT/ALPHA status: K_7 + ALPHA types M */
 enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "x_eqx.h"
@@ -94,7 +95,8 @@ static uint8_t scis;                      /* how many of them are taken (taken_u
 static int scicell_n(void) { return os_extras && scis ? 1 : 0; }
 static bool is_science(int s) { return s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS; }
 #define SUBJ_AT (SCI_AT + scicell_n())
-#define ADD_AT (SUBJ_AT + (os_extras ? ntaken : 0))      /* the first add-in's */
+#define CAS_AT (SUBJ_AT + (os_extras ? ntaken : 0))      /* CAS's, when chosen */
+#define ADD_AT (CAS_AT + cas_n())      /* the first add-in's */
 bool cudb_run(void);     /* My Files, a row of eActivity's list: opened from here without EACT.g3a */
 /* HOME has no input line, so it passes SHIFT and ALPHA on itself (+ on); home_alpha: the key just
    read came after ALPHA (or in A-LOCK) */
@@ -149,6 +151,9 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
     ntaken = n;
     return true;
 }
+/* V210CAS: the CAS app's, after the subjects', only when chosen (System > CG100+ > CAS on HOME, Off by default) */
+#define CAS_CELL (-5)
+static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cell_item(int c)
 {
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
@@ -156,6 +161,7 @@ static int cell_item(int c)
     if(link_n() && c == LINK_AT) return LINK_CELL;
     if(eact_n() && c == EACT_AT) return EACT_CELL;
     if(scicell_n() && c == SCI_AT) return SCI_CELL;
+    if(cas_n() && c == CAS_AT) return CAS_CELL;
     if(c < ADD_AT) return SUBJ_CELL + taken[c - SUBJ_AT];
     return c - ADD_AT + APP_COUNT;      /* an add-in */
 }
@@ -224,18 +230,20 @@ static void cell_text(int x, int y, bool selected, char const *t)
 }
 
 /* V200KINFIX: its icon (tools/mklink.py), drawn as Casio's: assets/home_link.png, unselected over selected */
-static void draw_link(int x, int y, bool selected)
+static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int letter, char const *name)
 {
     assets_unpack_rest();
-    if(selected) dsubimage(x, y, &img_home_link, 0, CELL_H, CELL_W, CELL_H, DIMAGE_NONE);
+    if(selected) dsubimage(x, y, img, 0, CELL_H, CELL_W, CELL_H, DIMAGE_NONE);
     else {      /* (speed: the picture is only here, the rest is the page) */
         os_fill(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
-        dsubimage(x + 14, y + 8, &img_home_link, 14, 8, 64, 32, DIMAGE_NONE);
+        dsubimage(x + 14, y + 8, img, 14, 8, 64, 32, DIMAGE_NONE);
     }
-    draw_badge(x, y, 'N', selected);
+    if(letter) draw_badge(x, y, letter, selected);
     if(selected) lit_tile(x, y);
-    cell_text(x, y, false, "Link");
+    cell_text(x, y, false, name);
 }
+static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, 'N', "Link"); }
+static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, 0, "CAS"); }     /* tools/mkcas.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -558,6 +566,7 @@ static void draw_screen(void)
         if(it == LINK_CELL) { draw_link(x, y, i == sel); continue; }
         if(it == EACT_CELL) { draw_eact(x, y, i == sel); continue; }
         if(it == SCI_CELL) { draw_sci(x, y, i == sel); continue; }
+        if(it == CAS_CELL) { draw_cas(x, y, i == sel); continue; }
         if(IS_SUBJ(it)) { draw_subject(it - SUBJ_CELL, x, y, i == sel); continue; }
         if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
         draw_cell(it, x, y, i == sel);
@@ -593,6 +602,7 @@ static void cells(int was)
         else if(it == LINK_CELL) draw_link(x, y, i == sel);
         else if(it == EACT_CELL) draw_eact(x, y, i == sel);
         else if(it == SCI_CELL) draw_sci(x, y, i == sel);
+        else if(it == CAS_CELL) draw_cas(x, y, i == sel);
         else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
         else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
         else draw_cell(it, x, y, i == sel);
@@ -708,9 +718,37 @@ static void science_open(void)
         if(subj_left >= 0) return;
     }
 }
+/* V210CAS: the CAS app over HOME or its search. For what asks which app is open it is Database, as a subject is; HOME: true */
+void cas_app_here(bool on)
+{
+    os_cur_app = on ? 11 : -1;
+    os_cur_subject = on ? CAS_PLACE : -1;
+}
+bool cas_app_open(void)
+{
+    if(!PART_READY(casapp, draw_screen) || !python_leave(draw_screen)) return false;
+    cas_app_here(true);
+    ELOG(elog_app, "CAS");
+    memory_app_opened(11);
+    parts_look_again();
+    os_key_last = -1;
+    bool home = cas_app_run(draw_screen);
+    cas_app_here(false);
+    os_home_clear();
+    ELOG(elog_app, NULL);
+    os_last_app = 11;
+    vars_app_leave();
+    hs_files_forget();
+    return home;
+}
 /* ... after an off in it (main.c) */
 void home_resume_subject(int s)
 {
+    if(s == CAS_PLACE) {                    /* V210CAS */
+        for(int i = 0; i < CELLS; i++) if(cell_item(i) == CAS_CELL) sel = i;
+        cas_app_open();
+        return;
+    }
     taken_update(true);
     if(subj_cell(s) < 0) return;
     sel = subj_cell(s);
@@ -803,6 +841,13 @@ static int home_pick(void)
             }
             if(python_leave(draw_screen)) link_run(-1);
             link_watch(true);
+            was = -1;
+            continue;
+        }
+        if((k == K_OK || k == K_EXE) && cell_item(sel) == CAS_CELL) {
+            cas_app_open();
+            link_watch(true);
+            key_wait_release();
             was = -1;
             continue;
         }

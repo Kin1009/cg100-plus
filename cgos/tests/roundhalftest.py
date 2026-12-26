@@ -29,7 +29,8 @@ static struct { int edx; } bd;          /* (AQA: Edexcel's 3 s.f. leaves a whole
 #define board() (&bd)
 int xs_acc;
 #define num xsi_num
-''' + cut('eval.c', 'void ev_num_text(') + cut('x_solve.c', 'void xsi_num(') + cut('x_solve.c', 'static bool acc_exact(') + cut('x_solve.c', 'void fmt_acc(') + \
+#define P10 24
+''' + cut('eval.c', 'static double p10(') + cut('eval.c', 'static int e10(') + cut('eval.c', 'void ev_num_text(') + cut('x_solve.c', 'void xsi_num(') + cut('x_solve.c', 'static bool acc_exact(') + cut('x_solve.c', 'void fmt_acc(') + \
 (cut('cas.c', 'double c_sf(') or 'double c_sf(double v, int sf) { return v; }\n') + '''
 #define S_X "x"
 static char const *sci_n(double v, int n) { return "?"; }

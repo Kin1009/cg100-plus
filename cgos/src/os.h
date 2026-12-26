@@ -262,10 +262,12 @@ int assets_unpack_img(bopti_image_t const *img);
 int assets_unpack_rest(void);       /* V110CONIC: the apps' pictures, after HOME's first frame */
 /* V200LANG: a picture with words in it is drawn, then its words in the language chosen (lang.c) */
 #include "lang.h"
+bool pic_quick(int x, int y, bopti_image_t const *img, int left, int top, int w, int h, int flags);     /* V103PERF: blit.c; false: it is gint's to draw */
 static inline void os_picture(int x, int y, bopti_image_t const *img, int left, int top, int w, int h, int flags)
 {
 #ifndef M2_HOST
     if(!img->data) return;      /* V200REAL: a packed one there was no memory to unpack: nothing, not what lies at address 0 */
+    if(!pic_quick(x, y, img, left, top, w, h, flags))
 #endif
     dsubimage(x, y, img, left, top, w, h, flags);
     if(lang_cur) lang_picture(x, y, img, left, top, w, h);
@@ -282,15 +284,12 @@ static inline void os_picture(int x, int y, bopti_image_t const *img, int left, 
 #define ICON_BLUE(lit) ((lit) ? 0x9e9f : 0x037d)      /* V110POLISH: the blue of Casio's icons (measured), on the page and on a lit row */
 #define OS_BLACK 0x0000
 
-/* Speed, in a loop that unpacks a 2-bit panel (popup_panel.h, err_assets.h):
-   when bit index i starts a byte of four white pixels they are stored at
-   once (c: the loop's column, of w; x, y: where that pixel goes, in the
-   popup's coordinates) and the loop goes on after them */
 void popup_surface(int x, int y, int w, int h);       /* a panel drawn over the screen (popup coordinates): the theme's page */
-#define PANEL_WHITE4(bits, i, c, w, x, y) \
-    if(!((i) & 3) && (c) + 3 < (w) && (bits)[(i) >> 2] == 0x55) { \
-        uint16_t *p4_ = gint_vram + DWIDTH * (OS_Y + (y)) + OS_X + (x); \
-        p4_[0] = p4_[1] = p4_[2] = p4_[3] = OS_WHITE; c += 3; continue; }
+/* V103PERF: rows r0 .. r1 - 1 of a panel kept as two bits a pixel (popup_panel.h, err_assets.h; w columns), its row 0 at screen x, y: 0 leaves
+   what is there, 1 is white, 2 and 3 are c2 and c3. What is not left in columns c0 .. c1 - 1 of rows b0 .. b1 - 1 is white (a panel without its sign) */
+typedef struct { uint16_t c2, c3; int16_t b0, b1, c0, c1; } panel_ink_t;
+void os_panel(uint8_t const *bits, int w, int r0, int r1, int x, int y, panel_ink_t const *ink);
+extern panel_ink_t const panel_plain, panel_sign, panel_blank;     /* a list's; the message's with its triangle; ... without it */
 
 /* V103THEME: a popup's panel (popup coordinates: x, y, w, h) is on the page in a theme (theme.h
    theme_popup_rect), even over a tab bar's rows */
@@ -333,6 +332,7 @@ work_span_t work_part(int from, int to, int of);
 void work_whole(work_span_t was);
 bool work_bar_in(uint16_t *frame);     /* theme.c: a frame is sent with the bar in it, then as it was, and the bar goes */
 void work_bar_out(uint16_t *frame, bool in);
+void work_bar_rest(void);               /* keywait.c: a wait for a key begins: a full bar that no frame took away goes */
 bool theme_panel_rows(int x0, int x1, int y0, int y1, uint16_t const *px);     /* px: DWIDTH a row, the panel's own colours */
 uint16_t const *theme_panel_now(void);          /* the frame on the panel, NULL: not kept */
 uint16_t theme_bar_accent(uint16_t on);
@@ -489,6 +489,7 @@ extern bool popup_filename_end;     /* V200UX: the cursor after the old name, wh
 extern bool popup_filename_space;   /* V200NOTEFIND: [.] types a space */
 extern bool popup_filename_empty;   /* V101GEOM3: EXE with nothing typed is taken */
 extern char const *popup_filename_title;
+void popup_filename_done(void);     /* V210DOC: a part's, before it is left: its words are forgotten */
 void popup_filename_again(void);    /* V101SHEET2: the last dialog taken, dimmed (under a question after it) */   /* V101SHEET2: set, popup_filename has this title over the label (taller) */
 /* the popup as popup_list draws it, without showing it (to put a dialog over it) */
 void popup_draw(char const *title, popitem_t const *items, int n, int sel, void (*behind)(void));

@@ -24,7 +24,7 @@ def check(name, ok, info=''):
     if not ok or VERB: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:900] if not ok else ''))
 def run(keys, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
-    e.update(SIM_APP='os', SIM_ROWLOG='1', **env)
+    e.update(SIM_APP='os', SIM_ROWLOG='1', SIM_CASHOME='1', **env)
     p = subprocess.run([SIM] + keys.split(), capture_output=True, timeout=300, env=e)
     if p.returncode: print('sim ended with', p.returncode, keys[:80], env)
     return p.stderr.decode('latin-1')

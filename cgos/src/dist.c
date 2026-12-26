@@ -1918,7 +1918,7 @@ static void dist_unpack(void)
 
 //--- EACT3: the distribution on an eActivity card -----------------------------------------
 #include "eact_live.h"
-bool dist_live(live_t *l, int view)
+bool dist_live(livecard_t *l, int view)
 {
     bool const was_full = full, fs = os_full_screen, names = axis_names;
     (void)view;

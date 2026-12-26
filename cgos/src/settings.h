@@ -164,6 +164,9 @@ enum {
     /* V200ONB: System > CG100+ > CG100+ Help (0 Off, the default, for everybody; 1 On): the pages about CG100+ (help.c), in Calculate's and HOME's
        TOOLS, SHIFT TOOLS and the search. + on only. Appended: older files load as Off */
     SI_HELP,
+    /* V210CAS: CAS on HOME (casapp.h), with the documents it is made of (doc.h, DOCS_ON): Off is the default, and then nothing of either is
+       to be seen (Sayer, 26 Dec: in 2.0.0, "mark it as experimental"). System > CG100+. + on only. Appended */
+    SI_CASHOME,
     SI_COUNT
 };
 

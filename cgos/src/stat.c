@@ -4023,14 +4023,14 @@ void stat_live_type(int kind)
     stat_pack();
 }
 
-static void live_at(live_t *l, int col, int row, double x, double y)
+static void live_at(livecard_t *l, int col, int row, double x, double y)
 {
     if(l->n >= LIVE_PTS || col < 3 || col > FR_W - 6 || row < l->y0 || row >= l->y0 + l->h) return;
     l->px[l->n] = (int16_t)col; l->py[l->n] = (int16_t)row;
     l->x[l->n] = x; l->y[l->n++] = y;
 }
 /* where LEFT and RIGHT go on graph 1 */
-static void live_places(live_t *l)
+static void live_places(livecard_t *l)
 {
     graph_t const *g = &graphs[drawn];
     char const *why = NULL;
@@ -4086,7 +4086,7 @@ static void live_places(live_t *l)
     l->first = (int16_t)(t == G_NORMAL || t == G_LINEAR ? l->n / 2 : 0);
 }
 
-static void live_lists(live_t *l)
+static void live_lists(livecard_t *l)
 {
     int most = 0;
     for(int i = 0; i < NLIST && l->ncol < LIVE_COLS; i++) {
@@ -4105,7 +4105,7 @@ static void live_lists(live_t *l)
     l->more = (int16_t)(most - l->n);
 }
 
-bool stat_live(live_t *l, int view)
+bool stat_live(livecard_t *l, int view)
 {
     if(!work_arrays()) { snprintf(l->why, sizeof l->why, "Memory ERROR"); return false; }
     double const w[6] = { gt_xmin, gt_xmax, gt_xscl, gt_ymin, gt_ymax, gt_yscl };

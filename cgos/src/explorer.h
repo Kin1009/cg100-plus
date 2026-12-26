@@ -21,6 +21,9 @@ void fx_shown(char const *name, char *out, int size);
 #define TED_MAX 65536                   /* the longest text it takes */
 /* A text file edited until it is left; false: go back to the list, true: HOME */
 bool ted_open(char const *path, void (*behind)(void));
+/* V210DOC: *text (malloc'd, n bytes; the changed one comes back in its place) edited from byte at on, until it is left; true: HOME.
+   On a pause and at power-off keep is given the text as it is then */
+bool ted_part(char const *name, char **text, int *n, int at, void (*keep)(char const *b, int n));
 /* text not saved when the calculator went off or was restarted: asked about once, when Memory opens */
 bool ted_restore(void (*behind)(void));
 /* the letter on a key (ALPHA), 0: none */

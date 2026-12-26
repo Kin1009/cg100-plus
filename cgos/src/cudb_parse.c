@@ -127,6 +127,7 @@ int cudb_next(char const *s, int n, char out[4], int *k)
     return at;
 }
 
+__attribute__((optimize("O2")))
 int cudb_text(char const *s, int n, char *out, int size)
 {
     int i = 0, o = 0;
@@ -135,6 +136,12 @@ int cudb_text(char const *s, int n, char *out, int size)
     while(i < n) {
         char c[4];
         int k, len;
+        uint8_t const a = (uint8_t)s[i];
+        if(a >= 32 && a < 127 && (i + 1 >= n || (uint8_t)s[i + 1] < 0x80)) {        /* V103PERF: as cudb_next has it: nearly all of a text */
+            if(o + 1 >= size) break;
+            out[o++] = (char)a; i++;
+            continue;
+        }
         if(s[i] == '\t') { if(o + 4 >= size) break; memcpy(out + o, "    ", 4); o += 4; i++; continue; }
         len = cudb_next(s + i, n - i, c, &k);
         if(o + k >= size) break;

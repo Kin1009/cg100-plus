@@ -1,7 +1,6 @@
 # Python in CG100+
 
-With the + on, the Python app runs MicroPython 1.29. Casio's own Python (MicroPython 1.9.4) runs when the + is off. There
-is nothing to install or switch on, and your scripts stay where they are.
+The Python app runs MicroPython 1.29. There is nothing to switch on, and your scripts stay where they are.
 
 Scripts written for Casio's Python run as they did: `math`, `random`, `turtle`, `matplotlib.pyplot` and `casioplot` are
 all there, with the same pictures, the same decimals and the same error messages.

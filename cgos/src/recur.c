@@ -1661,7 +1661,7 @@ static void recur_unpack(void)
 
 //--- EACT3: the table of terms on an eActivity card ---------------------------------------
 #include "eact_live.h"
-bool recur_live(live_t *l, int view)
+bool recur_live(livecard_t *l, int view)
 {
     (void)view;
     if(!rc_seq[0].f) for(int i = 0; i < RC_NSEQ; i++) {

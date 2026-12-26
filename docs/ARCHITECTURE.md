@@ -8,7 +8,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 |---|---|---|
 | `CGOS.g3a` | the core | |
 | `CGMATHS.CGP` | A-level Maths: the symbolic maths (exact answers, equations, the Working), Solve a Question, the formula forms | |
-| `CGPYTHON.CGP` | Python: Casio's MicroPython 1.9.4, and 1.29 with the extras on | |
+| `CGPYTHON.CGP` | Python: MicroPython 1.29, and Casio's 1.9.4 with the + off (only the tests have it off) | |
 | `CGFURTH.CGP` | Further Maths' question types in Solve a Question | `CGMATHS.CGP` |
 | `CGBIO.CGP`, `CGCHEM.CGP`, `CGPHYS.CGP` | Biology, Chemistry, Physics: their forms (the engine that draws and solves them is in the core) | |
 | `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
@@ -16,6 +16,8 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
+| `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations and CAS pages: `CGMATHS.CGP` |
+| `CGCAS.CGP` | CAS pages: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | its page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 | `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |

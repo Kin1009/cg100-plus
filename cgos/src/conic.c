@@ -88,9 +88,14 @@ void conic_mask(int m, int dx, int dy, uint16_t c)
 {
     if(!art) return;
     conic_mask_t const *k = &conic_masks[m];
-    for(int r = 0; r < k->h; r++)
-        for(int i = 0; i < k->w; i++)
-            if(bit(k, r, i)) px(k->x + dx + i, k->y + dy + r, c);
+    int const x = k->x + dx, i0 = x < 0 ? -x : 0, i1 = x + k->w > FR_W ? FR_W - x : k->w;
+    for(int r = 0; r < k->h; r++) {
+        int y = k->y + dy + r, b = 1 << (r & 7);
+        if(y < 0 || y >= FR_H) continue;
+        uint8_t const *s = art + k->off + (r >> 3) * k->w;
+        uint16_t *d = gint_vram + DWIDTH * (FR_Y + y) + FR_X + x;
+        for(int i = i0; i < i1; i++) if(s[i] & b) d[i] = c;
+    }
 }
 
 void conic_mask_shadow(int m, int dx, int dy)
@@ -121,14 +126,18 @@ static void cell(int n, int x, int y)
 {
     if(!art || n >= CA_NCELLS) return;
     uint8_t const *p = art + n * CA_CELL_W * CA_CELL_H;
-    for(int r = 0; r < CA_CELL_H; r++)
-        for(int i = 0; i < CA_CELL_W; i++) {
-            uint16_t c = conic_pal[p[r * CA_CELL_W + i]];
+    int const i0 = x < 0 ? -x : 0, i1 = x + CA_CELL_W > FR_W ? FR_W - x : CA_CELL_W;
+    for(int r = 0; r < CA_CELL_H; r++, p += CA_CELL_W) {
+        if(y + r < 0 || y + r >= FR_H) continue;
+        uint16_t *d = gint_vram + DWIDTH * (FR_Y + y + r) + FR_X + x;
+        for(int i = i0; i < i1; i++) {
+            uint16_t c = conic_pal[p[i]];
             /* a lit curve is a dither of three light blues; one of them is Casio's fill blue, which a theme
                maps apart (the curve came out in dots): its neighbour there */
             if(theme_cur && c == 0x967f) c = 0x969f;
-            px(x + i, y + r, c);
+            d[i] = c;
         }
+    }
 }
 
 void conic_tabs(int lit)

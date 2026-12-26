@@ -26,6 +26,7 @@ enum { HS_APP,          /* a: the app (apps.h, HOME order) */
        HS_CALCF,        /* Calculate's TOOLS form a, row b (xq_calc_form; an answer OK'd goes to Calculate) */
        HS_DB,           /* Database: a 0 the Periodic Table, 1 the Physical Constants, 2 My files */
        HS_LINK,         /* V200KINFIX: Link (usblink.h link_run's go) */
+       HS_CAS,          /* V210CAS: the CAS app (cw_doc.c) */
        HS_HELP,         /* Calculate's Help page */
        HS_EXIT,         /* V200UX: leaves CG100+, as HOME's TOOLS does */
        HS_FIN };        /* Financial's calculation a (fin.h FM_*), its Setup */
@@ -37,7 +38,7 @@ typedef struct { char const *label, *keys; uint8_t kind, flags; int8_t a, b; } h
 extern hs_row_t const hs_rows[];
 extern int const hs_nrows;
 /* row r is not found: what it opens is switched off (V200ONB; asked for each row at each letter: no call) */
-#define hs_gone(r) (hs_rows[r].kind == HS_HELP && !set_v[SI_HELP])
+#define hs_gone(r) ((hs_rows[r].kind == HS_HELP && !set_v[SI_HELP]) || (hs_rows[r].kind == HS_CAS && set_v[SI_CASHOME] != 1))
 /* the row that a topic screen of catalog.c opens from HOME (HSF_OVERRIDE), or -1 */
 int hs_override(char const *label);
 

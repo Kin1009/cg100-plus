@@ -226,6 +226,19 @@ static void meter_end(int how)
     meter.step = cg_ms();
     bar_all();
 }
+/* the picture is there: the bar stays until it has been seen, then fades; a key ends it at once */
+static void bar_fade(void)
+{
+    for(int left = METER_SEEN_MS - (int)(cg_ms() - meter.since); left > 0 && !key_fresh_down(); left -= METER_STEP_MS / 2) cg_sleep_ms(METER_STEP_MS / 2);
+    while(meter.alpha > 8 && !key_fresh_down()) {
+        meter.alpha -= 8;
+        bar_all();
+        cg_sleep_ms(METER_STEP_MS);
+    }
+    bar_off();
+}
+/* V103PERF: a key is waited for: no picture came after the work (Trace's key points, and none at the cursor), the full bar stayed */
+void work_bar_rest(void) { if(meter.due && !work_on) bar_fade(); }
 bool work_bar_in(uint16_t *f)
 {
     if(!meter.up) return false;
@@ -238,15 +251,7 @@ void work_bar_out(uint16_t *f, bool in)
 {
     if(!in) return;
     for(int r = 0; r < BAR_ROWS; r++) memcpy(f + DWIDTH * (BAR_Y + r), bar_clean[r], sizeof bar_clean[r]);
-    if(!meter.due) return;
-    /* the picture is there: the bar stays until it has been seen, then fades; a key ends it at once */
-    for(int left = METER_SEEN_MS - (int)(cg_ms() - meter.since); left > 0 && !key_fresh_down(); left -= METER_STEP_MS / 2) cg_sleep_ms(METER_STEP_MS / 2);
-    while(meter.alpha > 8 && !key_fresh_down()) {
-        meter.alpha -= 8;
-        bar_all();
-        cg_sleep_ms(METER_STEP_MS);
-    }
-    bar_off();
+    if(meter.due) bar_fade();
 }
 
 void work_begin(void)
@@ -302,7 +307,16 @@ bool work_look(void)
     if(work_halt) return true;
 #endif
     STALL_ALIVE();
-    if(work_keys && os_key_there()) { if(!work_halt) work_halt = WORK_KEY; return true; }
+#ifdef M2_HOST
+    bool const due = work_keys;
+#else
+    /* V103PERF: a graph asks a thousand times while it is drawn, and the keys are 500 instructions to read: once a ms is as good */
+    static uint32_t keys_at;
+    uint32_t const now = work_keys ? cg_ms() : 0;
+    bool const due = work_keys && now != keys_at;
+    if(due) keys_at = now;
+#endif
+    if(due && os_key_there()) { if(!work_halt) work_halt = WORK_KEY; return true; }
     if(++looks & 3) return false;       /* (the clock and the icon: one look in four) */
     work_turn();
     if(meter.on) meter_turn();

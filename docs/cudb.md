@@ -8,7 +8,8 @@ Version 1 (17 Dec 2026; the "My files" folder 20 Dec 2026, CG100+ 1.0.3). CG100+
 - **The CUDB folder**, which the Casio Unlocked installer (or any other program) writes: everything converted on
   the PC first (PDFs, and pictures the calculator cannot read itself), with titles chosen there.
 
-The calculator only reads both, apart from Delete.
+Notes (`.txt`, `.md`) can be written on the calculator too: docs/documents.md. A `.md` with lines that start with `= ` is a document and is worked
+out there. Everything else the calculator only reads, apart from Delete.
 
 ## The "My files" folder (no installer)
 

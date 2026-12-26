@@ -587,7 +587,7 @@ static window_t window_own(void)
 #define PIC_W  (CARD_X1 - CARD_X0 - 3)
 #define PIC_FROM 8              /* the picture's first column in the app */
 #define TAB_H  (22 + 4 * 19)    /* a table: its heads and four rows */
-typedef struct { uint32_t key, used; live_t *v; uint16_t *px; int16_t at, top; } peek_t;
+typedef struct { uint32_t key, used; livecard_t *v; uint16_t *px; int16_t at, top; } peek_t;
 static peek_t peeks[PEEKS];
 static uint32_t peek_clock;
 double gt_nice_scale(double v);
@@ -625,7 +625,7 @@ static peek_t *peek_of(g4line_t const *l)
 /* the strip looked at with its app (VRAM is drawn over) */
 static peek_t *peek_make(g4line_t const *l)
 {
-    static bool (*const look[STRIP_NOTES])(live_t *, int) = { calc_live, gt_live, NULL, stat_live, dist_live, recur_live, NULL };
+    static bool (*const look[STRIP_NOTES])(livecard_t *, int) = { calc_live, gt_live, NULL, stat_live, dist_live, recur_live, NULL };
     peek_t *p = &peeks[0];
     for(int i = 1; i < PEEKS; i++) if(peeks[i].used < p->used) p = &peeks[i];
     peek_free(p);
@@ -732,7 +732,7 @@ static void strip_icon_half(int k, int x, int y)
 static void strip_small(g4line_t const *l, peek_t const *p, int y, bool on, bool open)
 {
     strip_t const *s = l->app < STRIPS ? &strips[l->app] : NULL;
-    live_t const *v = p ? p->v : NULL;
+    livecard_t const *v = p ? p->v : NULL;
     int x = CARD_X0 + 10, end = CARD_X1 - 10;
     uint16_t const soft = on ? OS_BLACK : GREY;
     char t[100], f[80];
@@ -779,7 +779,7 @@ static void strip_small(g4line_t const *l, peek_t const *p, int y, bool on, bool
 
 static void strip_table(peek_t *p, int y, bool on)
 {
-    live_t const *v = p->v;
+    livecard_t const *v = p->v;
     int const x0 = PIC_X0 + 6, x1 = CARD_X1 - 8, cw = (x1 - x0 - 8) / (v->ncol < 3 ? 3 : v->ncol);
     if(p->top > v->n - 4) p->top = (int16_t)(v->n - 4);
     if(p->top < 0) p->top = 0;
@@ -1412,7 +1412,7 @@ static bool live_key(g4line_t *l, int k)
         if((k == K_NEXTTAB || k == K_PREVTAB) && l->len && (l->flags & 3) > LV_AUTO && (l->app == 1 || l->app == 3)) { set_view(l, LV_PICTURE); return true; }
         return false;
     }
-    live_t const *v = p->v;
+    livecard_t const *v = p->v;
     if((k == K_NEXTTAB || k == K_PREVTAB) && (l->app == 1 || l->app == 3)) {
         set_view(l, v->kind == LIVE_TABLE ? LV_PICTURE : LV_TABLE);
         return true;

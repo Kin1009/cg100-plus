@@ -16,6 +16,8 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits);
 void giac_halt(void);
 
 bool giac_used(void);                       /* it was asked since CG100+ started (the error log) */
+uint32_t giac_starts(void);                 /* V210CAS: how often it was started: another number, and what it was told is forgotten */
+
 
 /* for parts.c */
 uint32_t giac_held(void);                   /* the bytes of the heap it has now */

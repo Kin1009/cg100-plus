@@ -939,13 +939,7 @@ static void draw_list(list_t const *l, level_t const *v, char const **part, int 
     else os_clear();
     popup_dim();
     popup_surface(POP_X, POP_Y, POP_W, POP_H);
-    for(int r = 0; r < POP_H; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-            int p = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(p) px(POP_X + c, POP_Y + r, p == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
     if(catalog_solid_edge) {
         /* BASEN1 (measured over Base-N's white screen): the panel's bottom right edge is solid
            black there (the panel image was cut over Calculate's black tab bar, where it shows none) */
@@ -1048,22 +1042,18 @@ static int badge_of(int key, bool alpha)
 static void panel(void)
 {
     popup_surface(POP_X, POP_Y, POP_W, POP_H);
-    for(int r = 0; r < POP_H; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-            int p = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(p) px(POP_X + c, POP_Y + r, p == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
 }
 
 /* V110SEARCH: inlined everywhere (with HOME's callers too the compiler stopped: Calculate's search got 10% slower) */
-static inline __attribute__((always_inline)) bool word_char(int c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); }
+static uint8_t const word_chars[256] = { ['a' ... 'z'] = 1, ['A' ... 'Z'] = 1, ['0' ... '9'] = 1 };     /* (V103PERF: asked for every letter of every name) */
+static inline __attribute__((always_inline)) bool word_char(int c) { return word_chars[(uint8_t)c]; }
 
 static inline __attribute__((always_inline)) int lower(int c) { return c >= 'A' && c <= 'Z' ? c + 32 : c; }
+__attribute__((optimize("O2")))
 static bool same(char const *a, char const *b, int n)
 {
-    for(int i = 0; i < n; i++) if(lower(a[i]) != lower(b[i])) return false;
+    for(int i = 0; i < n; i++) if(a[i] != b[i] && lower(a[i]) != lower(b[i])) return false;
     return true;
 }
 
@@ -1088,6 +1078,7 @@ static int stem_len(char const *w, int n)
    asked for every item and screen, and split the query twice each time). V110FMMECH: and each one's length and stem */
 /* V200LANGTEXT: after the n words, up to na: the English ones CG100+ looks for where a word of another language was typed (of: which) */
 static struct { char q[80]; int n, na; char w[44][32]; int8_t len[44], stem[44], of[4]; uint8_t lang; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
+__attribute__((optimize("O2")))
 static int find_in(char const *s, int n, char const *q, bool kw)
 {
     uintptr_t at = ((uintptr_t)q - (uintptr_t)wq.w) / 32;
@@ -2098,7 +2089,7 @@ static __attribute__((noinline)) void home_scores(char const *q)
     q_alone = wq.n == 1;
     hn = nk = 0;
     home_add(hrow_score1, HROW0, 0, hs_nrows, 256, q);
-    for(int j = 0; j < hn; j++) if((hs_rows[hid(j) - HROW0].flags & HSF_KEYS) && !query_has(q, hs_rows[hid(j) - HROW0].keys)) hsc[j] = 255;
+    for(int j = 0; j < hn; j++) if((hs_rows[hid(j) - HROW0].flags & HSF_KEYS) && (!query_has(q, hs_rows[hid(j) - HROW0].keys) || (hs_rows[hid(j) - HROW0].kind == HS_CAS && (strlen(q) < 3 || !set_v[SI_CASHOME])))) hsc[j] = 255;
     home_add(solve_score1, SOLVE0, 0, xs_shown(), XS_N, q);
     home_add(addin_score1, ADDIN0, 0, home_addins ? home_addins() : 0, 16, q);
     home_add(elem_score1, ELEM0, 1, hs_elements() + 1, 119, q);
@@ -3889,6 +3880,7 @@ static void draw_search(char const *q, uint16_t const *found, int n, int sel, in
    count above only whole, or from their fifth letter: SEC is no "second".) From three letters on; with two, or with several
    words, only where nothing else was found */
 #define BEGIN_SCI (3 * NSCI)                /* the most of the subjects' forms added */
+__attribute__((optimize("O2")))
 static bool begins(char const *s, char const *w, int n)     /* w, small letters, begins a word of s */
 {
     int const w0 = *w;

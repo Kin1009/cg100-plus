@@ -15,7 +15,7 @@ def sym(*n):
     if not s:
         try: return A.sym(n[0], elf)
         except KeyError: s = [k for k in A._sym[elf] for x in n if k == x or k.startswith(x + '.')]
-    return A.sym(s[0], elf)
+    return max(A.sym(x, elf) for x in s) if s else A.sym(n[0], elf)
 size, parts = os.path.getsize(g3a), partfiles.of(g3a)
 ram = size - 0x7000 if size - 0x7000 <= 0x370000 else 0
 print('file %d, parts %d, together %d; copied to RAM %d' % (size, sum(os.path.getsize(p) for p, _ in parts), size + sum(os.path.getsize(p) for p, _ in parts), ram))
@@ -26,7 +26,7 @@ BOARD = int(os.environ.get('MEASURE_BOARD', 2))        # Exam Board: GCSE; 0 for
 st = A.installed('m', {'BOARD': BOARD, 'HOMEQ': 1}, g3a=g3a, files=files)
 off = A.installed('m0', {'BOARD': BOARD, 'HOMEQ': 1}, g3a=g3a, files=files, start=False)
 def peek(o): return [bytes.fromhex(x.replace(' ', '')) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
-ptrs = [p for p in struct.unpack('>16I', peek(A.drv('load=' + st, 'peek=%x:64' % sym('arenas')))[0]) if p]
+ptrs = [p for p in struct.unpack('>8I', peek(A.drv('load=' + st, 'peek=%x:32' % sym('arenas')))[0]) if p]
 ar = [struct.unpack('>7I', x) for x in peek(A.drv('load=' + st, *['peek=%x:28' % p for p in ptrs]))]
 names = [x.split(b'\0')[0] for x in peek(A.drv('load=' + st, *['peek=%x:8' % a[4] for a in ar]))]
 START = ar[names.index(b'_ld1')][5]

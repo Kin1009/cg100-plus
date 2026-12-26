@@ -25,7 +25,7 @@ def check(name, ok, info=''):
 def typed(s):
     """a search's keys: its letters are on, ALPHA is for the figures and the +"""
     out, abc = ['CATALOG'], True
-    for c in s.lower():
+    for c in s.lower().replace('(', '').replace(')', ''):
         if (c in LET) != abc: out.append('ALPHA' if abc else 'SHIFT ALPHA'); abc = not abc
         out.append(LET[c] if abc else 'PLUS' if c == '+' else c)
     return ' '.join(out)
@@ -106,6 +106,7 @@ def one(job):
     a, b = run(ks)[1], run(ks + ' OK')
     return job, first(a), title(b[1]), lit(*b), b[1]
 for (word, page, row), f, t, l, log in pool.map(one, jobs):
+    if word == 'CAS (Experimental)': check('search CAS (EXPERIMENTAL): its row is there, after Cash Flow', re.search(r'TEXT 44 97 CAS \(Experimental\)', log.split('Search: ')[-1]), f); continue
     check('search %s: its row is first' % word.upper(), f == word or f == word.rstrip('+'), f)
     if word in OWN: check('... OK: it opens', OWN[word] in log.split('KEY OK')[-1], t)
     elif page is None: check('... OK: it opens', 'KEY OK' in log and t not in ('', 'System Manager'), t)

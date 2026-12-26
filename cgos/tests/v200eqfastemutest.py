@@ -40,22 +40,23 @@ open(CSV, 'w').write(''.join('%.9g,%.9g,%d\n' % ((i * 37 % 211) / 7, 3 + (i * 29
 ST = {n: A.installed('lb-' + n, v, files=[(CSV, 'LONG.CSV')]) for n, v in
       (('light', {'ANGLE': 1, 'MENUANIM': 1}), ('still', {'ANGLE': 1, 'MENUANIM': 0}), ('deg', {'ANGLE': 0, 'MENUANIM': 1}), ('dark', {'ANGLE': 1, 'THEME': 23, 'full': 1, 'MENUANIM': 1}))}
 
-NEST = 'SIN COS SIN COS XTT RPAR RPAR RPAR RPAR'
-NEST8 = 'SIN COS ' * 4 + 'XTT' + ' RPAR' * 8
+NEST = 'SIN COS ' * 4 + 'XTT' + ' RPAR' * 8             # (V103PERF: twice as deep, doubles take half the time)
+NEST8 = 'SIN COS ' * 9 + 'XTT' + ' RPAR' * 18
 C2 = 'COS XTT RPAR SQUARE SHIFT LPAR SIN ALPHA MINUS RPAR SQUARE'
+C2L = C2 + ' PLUS SIN XTT RPAR MINUS SIN XTT RPAR'        # (the same line, more to reckon)
 LISTS = '4 TOOLS 6 1 OK OK '
 SYM = 'CATALOG UP EXE UP EXE' + ' DOWN' * 5
 # name, settings, the keys up to the one that starts the work, that key, ms to look at
 HEAVY = [
-    ('a graph', 'light', '5 %s EXE %s EXE %s EXE %s EXE NEXTTAB' % ((NEST8,) * 4), 'EXE', 4000),
+    ('a graph', 'light', '5 %s EXE %s EXE %s EXE %s EXE %s EXE %s EXE NEXTTAB' % ((NEST8,) * 6), 'EXE', 4000),
     ('an Equation row', 'deg', '5 %s EXE NEXTTAB 2 2' % C2, 'OK', 2500),
-    ('... in a dark theme, Full Screen', 'dark', '5 %s EXE %s MINUS 1 EXE NEXTTAB' % (C2, C2), 'EXE', 3000),
+    ('... in a dark theme, Full Screen', 'dark', '5 %s EXE %s MINUS 1 EXE NEXTTAB' % (C2L, C2L), 'EXE', 3000),
     ('... animations off', 'still', '5 %s EXE %s MINUS 1 EXE NEXTTAB' % (C2, C2), 'EXE', 3000),
     ('inequalities', 'light', '5 ' + ' '.join('XTT SQUARE PLUS ALPHA MINUS SQUARE %s EXE %d EXE' % (SYM, n) for n in (4, 6, 9)) + ' NEXTTAB', 'EXE', 3000),
     ('a root', 'light', '5 %s EXE NEXTTAB EXE TOOLS 2' % NEST, '1', 4000),
     ('a maximum', 'light', '5 %s EXE NEXTTAB EXE TOOLS 2' % NEST, '2', 4000),
     ('a sine regression of 999', 'light', LISTS + 'OK DOWN OK UP UP OK DOWN DOWN DOWN', 'EXE', 10000),     # (over two minutes: its beginning)
-    ('a distribution\'s graph', 'light', '3 EXE DOWN DOWN 4 9 9 9 9 EXE 9 9 9 9 9 EXE DOT 5 EXE DOWN', 'EXE', 4000),
+    ('a minimum', 'light', '5 %s EXE NEXTTAB EXE TOOLS 2' % NEST, '3', 4000),
 ]
 QUICK = [
     ('x^2', 'light', '5 XTT SQUARE EXE NEXTTAB', 'EXE', 900),
@@ -66,6 +67,7 @@ QUICK = [
     ('a scatter graph of 999', 'light', LISTS + 'OK OK 2 UP', 'EXE', 900),
     ('one-variable statistics of 999, half a second', 'light', LISTS + 'OK UP', 'EXE', 900),
     ('999 binomial probabilities', 'light', '3 OK OK 2 DOWN DOWN 2 EXE 5 EXE 9 9 9 EXE 0 DOT 3 EXE', 'NEXTTAB', 900),
+    ('a distribution\'s graph', 'light', '3 EXE DOWN DOWN 4 9 9 9 9 EXE 9 9 9 9 9 EXE DOT 5 EXE DOWN', 'EXE', 900),        # (V103PERF: half the time)
     ('a normal curve', 'light', '3 EXE DOWN', 'EXE', 900),
 ]
 

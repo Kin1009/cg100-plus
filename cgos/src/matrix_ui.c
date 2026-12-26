@@ -323,14 +323,7 @@ static void form_draw(void)
 static void value_panel(char const *name)
 {
     popup_surface(ERR_X, ERR_Y, ERR_W, ERR_H);
-    for(int r = 0; r < ERR_H; r++)
-        for(int x = 0; x < ERR_W; x++) {
-            int i = r * ERR_W + x;
-            PANEL_WHITE4(err_panel, i, x, ERR_W, ERR_X + x, ERR_Y + r)
-            int p = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(p == 3 || (p == 2 && r > 20 && r < ERR_H - 14 && x > 10 && x < ERR_W - 15)) p = 1;
-            if(p) gint_vram[DWIDTH * (OS_Y + ERR_Y + r) + OS_X + ERR_X + x] = p == 1 ? OS_WHITE : OS_BLACK;
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_blank);
     os_text(OS_X + 48, OS_Y + 86, OSF_MENU, OS_BLACK, name);
 }
 

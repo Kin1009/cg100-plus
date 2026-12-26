@@ -62,7 +62,7 @@ Every pull request and every push to `main` goes through `.github/workflows/buil
 
 ## How CG100+ must behave
 
-- Vanilla first: with the + off it must match the real OS exactly, pixels, words and keys. Anything CG100+ adds to a
+- Vanilla first: with the + off (`SIM_VANILLA=1`; the calculator has no switch for it) it must match the real OS exactly, pixels, words and keys. Anything CG100+ adds to a
   CASIO menu is hidden when `!os_extras` (os.h) and gets its own test without `SIM_VANILLA`.
 - Copy the OS's wording, layout and key behaviour. Don't invent UI where the OS already has a pattern.
 - Exact answers where the OS would give one; the Working shows steps a student would write.

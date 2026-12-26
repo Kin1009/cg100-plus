@@ -82,12 +82,24 @@ SEQ = [
 ]
 
 def run(app, keys, extra=None):
-    env = dict(os.environ, SIM_APP=app, SIM_COST='1')
-    env.pop('SIM_VANILLA', None)
+    env = {k: v for k, v in os.environ.items() if k[:4] != 'SIM_' or k == 'SIM_FULL'}         # (run.sh sets the OS's looks: not what the baseline is)
+    env.update(SIM_APP=app, SIM_COST='1')
     if extra: env.update(extra)
     p = subprocess.run([SIM] + keys, env=env, capture_output=True)
     rows = [l.split() for l in p.stderr.decode().splitlines() if l.startswith('COST ')]
     return p.stdout, rows
+
+def cost(r): return int(r[2]) + int(r[10])
+
+def least(app, setup, keys, limit):
+    """the frame and the keys' rows; where a key is over its limit, the least of a few runs: a busy PC counts up to a tenth more, never less"""
+    frame, rows = run(app, setup + keys)
+    rows = rows[len(rows) - len(keys):]
+    for _ in range(3):
+        if len(rows) != len(keys) or not any(m is not None and cost(r) > m for r, m in zip(rows, limit)): break
+        again = run(app, setup + keys)[1][-len(keys):]
+        if len(again) == len(rows): rows = [min(a, b, key=cost) for a, b in zip(rows, again)]
+    return frame, rows
 
 def fuzz(n):
     """n random key sequences per app: the last frame with the kept pictures and
@@ -144,11 +156,14 @@ def main():
             f = l.split()
             if len(f) == 3: base[(f[0], f[1])] = int(f[2])
     out, bad, differ, total = [], 0, 0, 0
-    for name, app, setup, keys in SEQ:
-        if words and not any(w in name for w in words): continue
-        setup, keys = setup.split(), keys.split()
-        frame, rows = run(app, setup + keys)
-        rows = rows[len(rows) - len(keys):]
+    most = lambda b: None if b is None or update else max(b * 1.15, b + 30000)
+    from concurrent.futures import ThreadPoolExecutor
+    seq = [(n, a, s.split(), k.split()) for n, a, s, k in SEQ if not words or any(w in n for w in words)]
+    got = ThreadPoolExecutor(8).map(lambda s: least(s[1], s[2], s[3], [most(base.get((s[0], '%d:%s' % (i + 1, k)))) for i, k in enumerate(s[3])]), seq)
+    if not any(int(r[2]) for r in run('home', ['RIGHT'])[1]):
+        print('no instruction counter here (kernel.perf_event_paranoid)\ncosttest: passed 0 of 1')
+        sys.exit(1)
+    for (name, app, setup, keys), (frame, rows) in zip(seq, got):
         if len(rows) != len(keys):
             print('%s: the simulator stopped early' % name); bad += 1; continue
         if shots:
@@ -170,14 +185,14 @@ def main():
         for i, (k, r) in enumerate(zip(keys, rows)):
             ins, px, changed, glyph, meas, ev, img, frames, copy = [int(x) for x in r[2:11]]
             wrote = int(r[11]) if len(r) > 11 else 0      # PERF2: bytes written to storage (a flash write on the calculator)
-            cost = ins + copy
+            took = ins + copy
             key = (name, '%d:%s' % (i + 1, k))
             b = base.get(key)
             flag = ''
-            if b is not None and cost > b * 1.15 and cost > b + 30000: flag = '  SLOWER'; bad += 1
+            if most(b) is not None and took > most(b): flag = '  SLOWER'; bad += 1
             if frames > 1: flag += '  %d frames' % frames
-            print('  %3d %-8s %10d %6d %6d %7d %6d %7d %7s%s' % (i + 1, k, cost, ev, glyph, changed, frames, wrote, b if b is not None else '-', flag))
-            out.append('%s %s %d' % (key[0], key[1], cost))
+            print('  %3d %-8s %10d %6d %6d %7d %6d %7d %7s%s' % (i + 1, k, took, ev, glyph, changed, frames, wrote, b if b is not None else '-', flag))
+            out.append('%s %s %d' % (key[0], key[1], took))
     if check:
         print('costtest --check: %d of %d frames the same' % (total - differ, total))
         sys.exit(1 if differ else 0)
@@ -186,6 +201,7 @@ def main():
         print('baseline written: %d keys' % len(out))
     else:
         print('costtest: %d keys, %d slower than the baseline' % (len(out), bad))
+        if not words: print('costtest: passed %d of %d' % (len(out) - bad, len(out)))
     sys.exit(1 if bad else 0)
 
 main()

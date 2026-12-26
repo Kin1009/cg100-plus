@@ -1747,7 +1747,7 @@ void gt_eq_solve(int f, void (*under)(void))
 double gt_nice_scale(double v);
 extern bool gt_sketch_off;
 int gt_live_cols(int *out, int max);
-void gt_live_col(live_t *l, int c, int col);
+void gt_live_col(livecard_t *l, int c, int col);
 
 static int by_value(void const *a, void const *b)
 {
@@ -1795,7 +1795,7 @@ void gt_live_fit(void)
     free(v);
 }
 
-bool gt_live(live_t *l, int view)
+bool gt_live(livecard_t *l, int view)
 {
     value_t *keep = malloc(sizeof(value_t) * 26);      /* (drawing leaves X, R, T and theta changed) */
     if(!keep) { snprintf(l->why, sizeof l->why, "Memory ERROR"); return false; }

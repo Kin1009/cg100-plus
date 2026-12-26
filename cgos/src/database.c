@@ -21,6 +21,37 @@
 
 extern bopti_image_t img_sys_status;
 
+/* n pixels but the magenta ones. V103PERF: two at a time where both begin on four bytes, the magenta ones are few */
+__attribute__((optimize("O2"), noinline))
+static void key_row(uint16_t *d, uint16_t const *s, int n)
+{
+    typedef uint32_t __attribute__((may_alias)) two_t;
+    int c = 0;
+    if(!(((uintptr_t)d ^ (uintptr_t)s) & 2)) {
+        if((uintptr_t)d & 2 && n > 0) { if(s[0] != 0xF81F) d[0] = s[0]; c = 1; }
+        two_t const *q = (two_t const *)(s + c);
+        two_t *o = (two_t *)(d + c);
+        uint32_t last = 0;
+        for(int left = (n - c) >> 1; left > 0; left--, q++, o++) {
+            uint32_t w = *q;
+            while(left > 4 && w == last && q[1] == w && q[2] == w && q[3] == w) {
+                o[0] = w; o[1] = w; o[2] = w; o[3] = w;
+                q += 4; o += 4; left -= 4;
+                w = *q;
+            }
+            if(w == last || (w >> 16 != 0xF81F && (w & 0xffff) != 0xF81F)) *o = last = w;
+            else {
+                uint16_t const *a = (uint16_t const *)q;
+                uint16_t *b = (uint16_t *)o;
+                if(a[0] != 0xF81F) b[0] = a[0];
+                if(a[1] != 0xF81F) b[1] = a[1];
+            }
+        }
+        c = (int)((uint16_t const *)q - s);
+    }
+    for(; c < n; c++) if(s[c] != 0xF81F) d[c] = s[c];
+}
+
 /* a picture (or rows sy .. sy + h - 1 of it) at frame (x, y) */
 void db_blit(int id, int x, int y, int sy, int h)
 {
@@ -36,7 +67,7 @@ void db_blit(int id, int x, int y, int sy, int h)
         int n = w;
         if(FR_X + x + n > DWIDTH) n = DWIDTH - FR_X - x;
         /* (magenta: the panel's round corners, where the screen behind shows) */
-        for(int c = 0; c < n; c++) if(s[c] != 0xF81F) d[c] = s[c];
+        key_row(d, s, n);
     }
 }
 
@@ -106,7 +137,7 @@ void db_blit_rect(int id, int x, int y, int sx, int sy, int w, int h)
         if(yy < 0 || yy >= DHEIGHT) continue;
         uint16_t const *s = p + (sy + r) * iw + sx;
         uint16_t *d = gint_vram + DWIDTH * yy + FR_X + x;
-        for(int c = 0; c < w && FR_X + x + c < DWIDTH; c++) if(s[c] != 0xF81F) d[c] = s[c];
+        key_row(d, s, FR_X + x + w > DWIDTH ? DWIDTH - FR_X - x : w);
     }
 }
 

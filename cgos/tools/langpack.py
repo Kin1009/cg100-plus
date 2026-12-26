@@ -215,6 +215,7 @@ def check(allow=False):
     same = {l.rstrip('\n') for l in open(p, encoding='utf-8')} if os.path.exists(p) else set()
     want = {}
     for t, (kind, _, _, at) in texts.items():
+        if all(re.match(r'(doc|cw)_|doc\.', x) for x in at): continue       # V200CAS: CAS (Experimental) and its documents are in English only for now
         b = t.encode('latin-1')
         b = b if HOLE.search(b) else bare(b)
         if kind != 'search words' and b not in have and readable(b) not in same: want.setdefault(readable(b), at[0])
@@ -222,7 +223,7 @@ def check(allow=False):
         with open(p, 'w', encoding='utf-8') as f: f.write(''.join(l + '\n' for l in sorted(same | set(want))))
         print('%d more in lang/same.txt' % len(want))
         return 0
-    for t, at in list(want.items())[:20]: print('no translation: %s: %s' % (at, t))
+    for t, at in list(want.items())[:20 if "--all" not in sys.argv else None]: print('no translation: %s: %s' % (at, t))
     print('%d texts without a translation%s' % (len(want), ' (a line in lang/fr.tsv, es, pt, it, nl; the same in all of them: in lang/same.txt)' if want else ''))
     return len(want)
 

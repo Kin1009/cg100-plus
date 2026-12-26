@@ -2008,6 +2008,7 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
     char t[900] = "";
@@ -2157,6 +2158,7 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
+    if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
@@ -2274,11 +2276,15 @@ int main(int argc, char **argv)
         char line[300];
         while(fgets(line, sizeof line, stdin)) {
             line[strcspn(line, "\n")] = 0;
-            for(int ang = 0; ang < 2; ang++) {
-                ev_angle = ang ? ANGLE_DEG : ANGLE_RAD;
+            for(int ang = 0; ang < (argc > 2 ? 8 : 2); ang++) {
+                /* V103PERF: --value all: also in gradians, in Complex Mode, and with A exact (1/3, pi: ev_quick's exact parts) */
+                ev_angle = ang == 7 ? ANGLE_GRA : ang & 1 ? ANGLE_DEG : ANGLE_RAD;
+                ev_complex = ang >= 4;
                 for(unsigned i = 0; i < sizeof xs / sizeof *xs; i++) {
                     ev_vars[26].d = xs[i]; ev_vars[26].exact = false; ev_vars[26].n = 0; ev_vars[26].im = 0;
                     ev_vars[0].d = xs[i] / 2; ev_vars[0].exact = false; ev_vars[0].n = 0; ev_vars[0].im = 0;
+                    if(ang == 2 || ang == 3 || ang == 6) ev_vars[0] = ev_frac((int)i - 3, 3), ev_vars[26] = i % 3 ? ev_vars[26] : ev_frac((int)i - 20, 6);
+                    else if(ang > 3) ev_vars[0] = ev_sqrt(ev_frac(i, 2));
                     double r = 0;
                     extern char const *ev_reason;
                     ev_reason = NULL;
@@ -2523,6 +2529,11 @@ int main(int argc, char **argv)
         }
         return 0;
     }
+    if(argc > 2 && !strncmp(argv[1], "--doc", 5) && dc_read) return doc_cli(argc, argv);     /* V210DOC: simdoc.h */
+    if(argc > 2 && !strcmp(argv[1], "--cw")) {              /* V210CAS: lines for the CAS app, from a file (cw_type.c) */
+        extern int cw_batch(char const *path);
+        return cw_batch(argv[2]);
+    }
     if(argc > 1 && !strcmp(argv[1], "--cas")) {
         /* Symbolic commands, drawn: sim --cas "expand((x+1)^(3))" ... > out.ppm
            (one result per line, as Calculate would show them; errors as text) */
@@ -2668,6 +2679,13 @@ int main(int argc, char **argv)
             }
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
+    }
+    extern bool cas_app_open(void) __attribute__((weak));
+    if(!strcmp(want, "cas") && cas_app_open) {      /* V210CAS: the CAS app, over and over */
+        cost_start();
+        setjmp(restart);
+        ELOG(elog_start);
+        while(1) { vars_save_if_dirty(); cas_app_open(); }
     }
     /* V200SUBJ: SIM_APP=biology, chemistry, physics, computing, gcse: that subject's own screens, over and over */
     for(int i = 0; i < NSJ; i++) if(!strcmp(want, subjects[i].key)) {

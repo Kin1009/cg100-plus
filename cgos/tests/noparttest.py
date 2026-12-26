@@ -13,9 +13,9 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2 = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS = 'cas,solve,formula', 'python,pyplus', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs'
 FURTH = 'furth'
-ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2))
+ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS))
 def run(keys, no='', board=0, **env):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1', SIM_BOARD=str(board), **env)
@@ -106,6 +106,20 @@ for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):
 a, b = run(find('DAYS')), run(find('DAYS'), APP2)
 check("Financial's calculations: in the search with it, not without", any('Days and Dates' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days and Dates' in x for x in b['t'][1:]), j(b))
 check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME 5', 'HOME 4', 'HOME SQRT', 'HOME COS')))
+
+#--- Documents: My files' notes with sums in them (V210DOC)
+with tempfile.TemporaryDirectory() as st:
+    os.mkdir(st + '/My files')
+    open(st + '/My files/Sums.md', 'w').write('# Sums\n\n= u = 5\n= 2u\n')
+    L = 'HOME SQRT DOWN DOWN OK '
+    CAS = dict(SIM_CASHOME='1')             # (the documents are a part of CAS (Experimental), which is off by default)
+    a, b = run(L + 'TOOLS', SIM_STORE=st, **CAS), run(L + 'TOOLS', DOCS, SIM_STORE=st, **CAS)
+    check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
+    a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
+    check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
+    a, b = run(down, **CAS), run(down, DOCS, **CAS)
+    check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
 
 #--- none of them: the + off is Casio's OS as before; every app opens
 WALK = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME SQRT', 'HOME 2', 'HOME 5']

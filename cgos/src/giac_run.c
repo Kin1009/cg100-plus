@@ -15,13 +15,17 @@
 #include <gint/timer.h>
 #include <setjmp.h>
 
-enum { PAGE = 4096, HEAD = 128, PAGES_MAX = GIAC_PART_MAX / PAGE, CHUNKS = 24, CHUNK = 128 << 10, SPARE = 48 << 10 };
+enum { PAGE = 4096, HEAD = 128, PAGES_MAX = GIAC_PART_MAX / PAGE, CHUNKS = 24, CHUNK = 128 << 10, SPARE = 48 << 10,
+       /* V210CAS: the OS's stack, which add-ins are on too, has 368 KB, and nothing notices its end. A sum that goes round for ever goes
+          deeper each time (simplify after integrate(1/(2+cos(x)),x) did) */
+       DEEP = 300 << 10 };
 static giac_part_t const *const part = (giac_part_t const *)GIAC_PART_BASE;
 
 /* what it costs, for the emulator's peek (tests/giacparttest.py): 'GMEM', sums asked, the heap it holds now (its variables too), the most it held,
    the last look for its pieces, look through the file and start in us, sums thrown out, the last sum and the longest in ms, starts, looks through,
    and the pieces its file was in the last time and a mark of where they were */
-__attribute__((used)) volatile uint32_t giac_mem[14] = { 0x474D454D };
+/* (and where the stack was when it was asked, and the deepest it was) */
+__attribute__((used)) volatile uint32_t giac_mem[16] = { 0x474D454D };
 
 static uint8_t *vars_raw, *vars_at;         /* the block its variables are in (NULL: it is not started), and their addresses */
 static uint32_t vars_size, used;
@@ -65,6 +69,9 @@ static void chunk_free(int i)
 }
 static void *alloc(size_t n)
 {
+    uint32_t sp = (uint32_t)__builtin_frame_address(0);
+    if(sp < giac_mem[15]) giac_mem[15] = sp;
+    if(giac_mem[14] - sp > DEEP) throw_out(GIAC_LONG);
     void *p = from(cur, n);
     for(int i = 0; i < CHUNKS && !p; i++) if(i != cur) p = from(i, n);
     if(p) return p;
@@ -266,6 +273,7 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
     uint32_t t0 = cg_ms();
     running = true;
     thrown = false;
+    giac_mem[14] = giac_mem[15] = (uint32_t)__builtin_frame_address(0);
     int r = setjmp(out_of_it);
     if(r) r--;
     else if(!begin()) r = GIAC_MEMORY;
@@ -288,6 +296,7 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
 
 bool giac_on(void) { see(); return !failed && giac_file_there(); }
 bool giac_used(void) { return giac_mem[1] != 0; }
+uint32_t giac_starts(void) { return giac_mem[10]; }
 int giac_state(void)
 {
     see();
@@ -308,11 +317,17 @@ void giac_halt(void) { }
 #if defined CG_GIAC && CG_GIAC
 bool giac_used(void) { return true; }
 #include "giac_cg.h"
+void giac_host_again(void);                 /* (sim/giac_host.cc: as giac starts) */
+static uint32_t starts;
+static bool started;
+uint32_t giac_starts(void) { return starts; }
+void giac_close(void) { if(started) giac_host_again(); started = false; }
 bool giac_on(void) { return part_open_(NULL, "giac") == PART_OK; }
 int giac_state(void) { return part_open_(NULL, "giac"); }
 int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
 {
     if(!giac_on()) return GIAC_ABSENT;
+    if(!started) { started = true; starts++; }
     if(digits) giac_cg_digits(digits);
     giac_cg_limit_ms(ms);
     int r = giac_cg_eval(in, out, size, 0);
@@ -320,6 +335,8 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
     return r;
 }
 #else
+uint32_t giac_starts(void) { return 0; }
+void giac_close(void) { }
 bool giac_used(void) { return false; }
 bool giac_on(void) { return false; }
 int giac_state(void) { int why = part_open_(NULL, "giac"); return why ? why : PART_MISSING; }

@@ -84,8 +84,9 @@ def frame(p):                           # without the cursor, which blinks
     i = Image.open(p).convert('RGB')
     i.paste((255, 255, 255), (6, 26, 14, 200))
     return i.tobytes()
-o = A.drv('load=' + state(), 'peek=%x:32' % sym('arenas'))
-arenas = [p for p in struct.unpack('>8I', peek(o, 'arenas')[0]) if p]
+ARENAS = next(v for k, v in A._sym[A.ELF].items() if re.match(r'_?arenas\b', k) and v >> 24 == 8)      # gint's: in RAM (LTO may add to its name; another table of that name is not)
+o = A.drv('load=' + state(), 'peek=%x:32' % ARENAS)
+arenas = [p for p in struct.unpack('>8I', peek(o, ARENAS)[0]) if p]
 o = A.drv('load=' + state(), *['peek=%x:28' % p for p in arenas])
 LD1_START, LD1_END = next((a[5], a[6]) for p in arenas for a in [struct.unpack('>7I', peek(o, p)[0])] if a[5] == 0x8c200000)      # the heap that parts use
 ROOM = LD1_END - 0x40000                # (its end: nothing in these runs gets that far)

@@ -137,6 +137,17 @@ static void px(int x, int y, uint16_t c)
         gint_vram[DWIDTH * (OS_Y + y) + OS_X + x] = c;
 }
 
+/* the checkerboard over h rows of w pixels (w even), the first row's first pixel black (V103PERF: 16 pixels at a time) */
+__attribute__((optimize("O2")))
+static void dim_checks(uint16_t *p, int w, int h)
+{
+    for(int y = 0; y < h; y++, p += DWIDTH) {
+        uint16_t *q = p + (y & 1), *e = p + w;
+        for(; q + 16 <= e; q += 16) { q[0] = OS_BLACK; q[2] = OS_BLACK; q[4] = OS_BLACK; q[6] = OS_BLACK; q[8] = OS_BLACK; q[10] = OS_BLACK; q[12] = OS_BLACK; q[14] = OS_BLACK; }
+        for(; q < e; q += 2) *q = OS_BLACK;
+    }
+}
+
 void popup_dim(void)
 {
     m2_blink_drop();            /* INP2: nothing blinks behind a popup */
@@ -145,11 +156,7 @@ void popup_dim(void)
     if(theme_behind_style() != BM_CASIO) { theme_dim_plain(); return; }     /* V200DIM: Behind Menus */
     /* Content rows only: the status bar stays as it is. One checkerboard
        over the whole frame */
-    for(int y = 24; y < FR_H; y++) {
-        uint16_t *row = gint_vram + DWIDTH * (FR_Y + y) + FR_X;
-        for(int x = y & 1; x < FR_W; x += 2)
-            row[x] = OS_BLACK;
-    }
+    dim_checks(gint_vram + DWIDTH * (FR_Y + 24) + FR_X, FR_W, FR_H - 24);
 }
 
 /* V200HOLD: a box of one colour in VRAM (screen coordinates, on the screen), two pixels at a write */
@@ -172,6 +179,46 @@ void popup_surface(int x, int y, int w, int h)
 {
     PANEL_BOX(x, y, w, h);
     theme_popup_shadow();       /* POLISH: its last 2 columns and rows are its shadow */
+}
+panel_ink_t const panel_plain = { OS_BLACK, OS_BLACK, 0, 0, 0, 0 }, panel_sign = { OS_BLACK, 0xf800, 0, 0, 0, 0 },
+                  panel_blank = { OS_BLACK, OS_WHITE, 21, ERR_H - 14, 11, ERR_W - 15 };
+/* one row of it, drawn n times from y down: found once as runs of a colour, each filled at once (V103PERF: it was a look at the
+   bits, two comparisons and a multiplication for each of a panel's 55,608 pixels) */
+__attribute__((optimize("O2")))
+static void panel_row(uint8_t const *bits, int w, int r, int x, int y, int n, panel_ink_t const *ink)
+{
+    int i = r * w, end = i + w, b0 = 0, b1 = 0;
+    if(r >= ink->b0 && r < ink->b1) { b0 = i + ink->c0; b1 = i + ink->c1; }
+    if(y < 0) { n += y; y = 0; }
+    if(y + n > DHEIGHT) n = DHEIGHT - y;
+    x -= i;
+    while(i < end) {
+        int v = (bits[i >> 2] >> (6 - 2 * (i & 3))) & 3, a = i++, whole = v * 0x55;
+        /* on to the first pixel that is another */
+        while(i < end) {
+            if(!(i & 3)) {
+                while(i + 4 <= end && bits[i >> 2] == whole) i += 4;
+                if(i >= end) break;
+            }
+            if(((bits[i >> 2] >> (6 - 2 * (i & 3))) & 3) != v) break;
+            i++;
+        }
+        if(!v) continue;
+        uint16_t c = v == 1 ? OS_WHITE : v == 2 ? ink->c2 : ink->c3;
+        for(int s = a, e; s < i; s = e) {       /* (cut where the blank part begins and ends) */
+            bool blank = s >= b0 && s < b1;
+            e = blank ? b1 : s < b0 ? b0 : i;
+            if(e > i) e = i;
+            int x0 = x + s, x1 = x + e - 1;
+            if(x0 < 0) x0 = 0;
+            if(x1 > DWIDTH - 1) x1 = DWIDTH - 1;
+            if(x0 <= x1) os_fill(x0, y, x1, y + n - 1, blank ? OS_WHITE : c);
+        }
+    }
+}
+void os_panel(uint8_t const *bits, int w, int r0, int r1, int x, int y, panel_ink_t const *ink)
+{
+    for(int r = r0; r < r1; r++) panel_row(bits, w, r, x, y + r, 1, ink);
 }
 
 #define POP_ROWS 5
@@ -445,13 +492,7 @@ static void draw_rows(char const *title, popitem_t const *items, int n, int sel,
     }
     else {
         popup_surface(POP_X, POP_Y, POP_W, POP_H);
-        for(int r = 0; r < POP_H; r++)
-            for(int c = 0; c < POP_W; c++) {
-                int i = r * POP_W + c;
-                PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, POP_Y + r)
-                int v = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-                if(v) px(POP_X + c, POP_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-            }
+        os_panel(pop_panel, POP_W, 0, POP_H, OS_X + POP_X, OS_Y + POP_Y, &panel_plain);
     }
 
     lang_page = page;      /* (after behind(): the app's own page) */
@@ -1014,23 +1055,15 @@ static void wrap_bar(int y0, int y1, int top, int shown, int n)
 static void stretched_panel(int y0, int h, int from)
 {
     popup_surface(ERR_X, y0, ERR_W, h);
-    for(int r = from; r < h; r++) {
-        int sr = r < 14 ? r : r >= h - 14 ? ERR_H - (h - r) : 14;
-        for(int c = 0; c < ERR_W; c++) {
-            int i = sr * ERR_W + c;
-            /* V1APPS2: two pixels of the bitmap's lower right corner are white where
-               the stretched dialog's frame is black (i_over1/2, measured) */
-            if((sr == ERR_H - 3 && c == ERR_W - 5) || (sr == ERR_H - 2 && c == ERR_W - 6)) {
-                px(ERR_X + c, y0 + r, OS_BLACK);
-                continue;
-            }
-            if(sr < ERR_H - 3) { PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, y0 + r) }
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v == 3) v = 1;
-            if(sr >= 20 && sr < ERR_H - 14 && v == 2 && c > 10 && c < ERR_W - 15) v = 1;
-            if(v) px(ERR_X + c, y0 + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
-    }
+    /* the picture's first 14 rows and its last, its 15th in between as often as it takes */
+    int x = OS_X + ERR_X, y = OS_Y + y0, mid = from > 14 ? from : 14;
+    os_panel(err_panel, ERR_W, from, 14, x, y, &panel_blank);
+    if(h - 14 > mid) panel_row(err_panel, ERR_W, 14, x, y + mid, h - 14 - mid, &panel_blank);
+    os_panel(err_panel, ERR_W, ERR_H - 14, ERR_H, x, y + h - ERR_H, &panel_blank);
+    /* V1APPS2: two pixels of the bitmap's lower right corner are white where
+       the stretched dialog's frame is black (i_over1/2, measured) */
+    px(ERR_X + ERR_W - 5, y0 + h - 3, OS_BLACK);
+    px(ERR_X + ERR_W - 6, y0 + h - 2, OS_BLACK);
 }
 
 /* POPWRAP: the question's lines. Three fit the panel; it grows for two more (up to y 27, down to 197), then
@@ -1249,14 +1282,7 @@ static bool input_box(char const *label, expr_t *e, void (*behind)(void), int fi
         if(hi || lo) popup_frame(ERR_Y, ERR_H + hi + lo);
         else {
         popup_surface(ERR_X, ERR_Y, ERR_W, ERR_H);
-        for(int r = 0; r < ERR_H; r++)
-            for(int cc = 0; cc < ERR_W; cc++) {
-                int i = r * ERR_W + cc;
-                PANEL_WHITE4(err_panel, i, cc, ERR_W, ERR_X + cc, ERR_Y + r)
-                int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-                if(v == 3 || (v == 2 && r > 20 && r < ERR_H - 14 && cc > 10 && cc < ERR_W - 15)) v = 1;
-                if(v) px(ERR_X + cc, ERR_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-            }
+        os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_blank);
         }
         os_text(OS_X + 48, OS_Y + 86, OSF_MENU, OS_BLACK, label);
         if(popup_whole_frame && m2_empty(e))   /* measured: just the cursor */
@@ -1309,6 +1335,7 @@ bool popup_input(char const *label, expr_t *e, void (*behind)(void), int first)
 
 /* V200UX: a tip (where something is, a fact) in the same panel: a blue i, where a mistake has Casio's red triangle. For the next message only */
 bool popup_tip;
+#define TIP_X1 (OS_X + 70 - ERR_X)      /* the triangle's place ends */
 static void tip_icon(void)
 {
     static uint8_t const half[10] = { 3, 6, 7, 8, 9, 9, 10, 10, 10, 10 };       /* the disc's rows, from its top */
@@ -1445,13 +1472,7 @@ void popup_frame(int y, int h)
        sides and bottom */
     stretched_panel(y, h, 16);
     popup_surface(POP_X, y, POP_W, h);
-    for(int r = 0; r < 16; r++)
-        for(int c = 0; c < POP_W; c++) {
-            int i = r * POP_W + c;
-            PANEL_WHITE4(pop_panel, i, c, POP_W, POP_X + c, y + r)
-            int v = (pop_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v) px(POP_X + c, y + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(pop_panel, POP_W, 0, 16, OS_X + POP_X, OS_Y + y, &panel_plain);
     /* the cut edges' checks fall one row out at some heights: these pixels
        are black at every height */
     for(int r = 8; r < h - 8; r++) { px(POP_X, y + r, OS_BLACK); px(POP_X + POP_W - 1, y + r, OS_BLACK); }
@@ -1555,28 +1576,14 @@ bool popup_value(char const *title, expr_t *e, void (*behind)(void), int first)
 static void plain_err_panel(void)
 {
     popup_surface(ERR_X, ERR_Y, ERR_W, ERR_H);
-    for(int r = 0; r < ERR_H; r++)
-        for(int cc = 0; cc < ERR_W; cc++) {
-            int i = r * ERR_W + cc;
-            PANEL_WHITE4(err_panel, i, cc, ERR_W, ERR_X + cc, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            if(v == 3 || (v == 2 && r > 20 && r < ERR_H - 14 && cc > 10 && cc < ERR_W - 15)) v = 1;
-            if(v) px(ERR_X + cc, ERR_Y + r, v == 1 ? OS_WHITE : OS_BLACK);
-        }
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, &panel_blank);
 }
 
 static void err_panel_sign(void)
 {
     popup_surface(ERR_X, ERR_Y, ERR_W, ERR_H);
-    for(int r = 0; r < ERR_H; r++)
-        for(int c = 0; c < ERR_W; c++) {
-            int i = r * ERR_W + c;
-            PANEL_WHITE4(err_panel, i, c, ERR_W, ERR_X + c, ERR_Y + r)
-            int v = (err_panel[i >> 2] >> (6 - 2 * (i & 3))) & 3;
-            static uint16_t const col[4] = { 0, OS_WHITE, OS_BLACK, 0xf800 };
-            if(v > 1 && popup_tip && r >= 20 && r < ERR_H - 14 && c >= 11 && c < OS_X + 70 - ERR_X) v = 1;
-            if(v) px(ERR_X + c, ERR_Y + r, col[v]);
-        }
+    static panel_ink_t const tip = { OS_BLACK, 0xf800, 20, ERR_H - 14, 11, TIP_X1 };
+    os_panel(err_panel, ERR_W, 0, ERR_H, OS_X + ERR_X, OS_Y + ERR_Y, popup_tip ? &tip : &panel_sign);
     if(popup_tip) tip_icon();
 }
 
@@ -1745,6 +1752,7 @@ static void fn_panel(char const *title, char const *label, char const *name, int
     os_text_raw(OS_X + fn_x, OS_Y + FN_Y + dy, OSF_MATH, OS_BLACK, part);
     for(int x = fn_x; x <= 326; x++) { px(x, 144 + dy, OS_BLACK); px(x, 145 + dy, OS_BLACK); }
 }
+void popup_filename_done(void) { fn_label = fn_title = NULL; fn_behind = NULL; }     /* V210DOC: they were a part's, which may go now */
 void popup_filename_again(void)
 {
     if(fn_behind) fn_behind();

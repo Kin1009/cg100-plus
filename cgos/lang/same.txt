@@ -221,6 +221,7 @@ Before: u = \x070, u.w = ⑥0
 Behind, m₂: T−%s=%sa
 Behind, m₂: −%s=%sa
 Best fit: %s
+Bi
 Bias = E(M)-⑥0 = ⑥1
 Bias = E(T)-⑥0 = ⑥1
 Big Data
@@ -237,6 +238,8 @@ Bottom = ⑥0+
 Bottom: power
 Bottom: ⑥0→0
 C = cos\xe5\xca(⑥0) = ⑥1%s
+CAS  App
+CAS (Experimental)
 CG100+ ended
 Called With: numbers
 Capt%d
@@ -264,11 +267,13 @@ Complete the square: ⑥0
 Conditional: P(A
 Conditional: P(A given B)
 Consecutive: %s=%s+1
+Copy to Document
 Corner: x
 Corner: ⑥0
 Cosine rule: %s④2②=%s④2②+%s④2②-2×%s×%s×cos %s°=%s
 Cost: %s
 Cost=%s×%s=%s
+Criftal
 Critical region: %s
 Critical value: %s
 Critical value: 0 to 1
@@ -442,6 +447,7 @@ Iₙ = ∫⑥0sec² dx-∫⑥0 dx
 J K⁻¹ mol⁻¹
 J mol⁻¹
 Keys: whole numbers
+Kin1009
 LMNOPQRSTUVWXYZabcdefghijkl
 Large Data Set
 Least Var(X)=0
@@ -515,6 +521,7 @@ Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n
 Nederlands
 Neither: 1-%s = %s
 Neutrons=A-Z=%s-%s=%s
+New Document
 New amount=%s×%s=%s
 New root: in A, e.g. 2A-1
 New time=%d h %d min
@@ -548,12 +555,6 @@ Outside: %s-%s = %s
 Outside: 1-%s = %s
 Outside=%s
 OverheatedSyrup
-Bi
-Trans
-bash-zip
-Kin1009
-Criftal
-PointOfPressure
 P - mg sin θ
 P = Fv cos %s = ⑥0×⑥1 cos %s = ⑥2
 P cos α - mg sin θ
@@ -576,6 +577,7 @@ Point: (1,2) or (1,2,3)
 Point: x
 Point: x,y
 Point: y
+PointOfPressure
 Points: (0,0),(1,0),(1,1)
 Points: (x,y)
 Português
@@ -665,6 +667,7 @@ Segment = ⑥0 - ⑥1 = ⑥2
 Segment=%s
 Segment=(1/2)r²(θ-sin θ)
 Selftest %d\n
+Server boost
 Shorten one by: a number
 Show: %s
 Side = ⑥0 sin ⑥1%s
@@ -765,6 +768,7 @@ Total=%s+%s=%s
 Total=%s=%s
 Total=%s×%s=%s
 Total=%s÷%s=%s
+Trans
 Triangle: |AB|
 True: %s is %s
 Two different real roots: b²-4ac > 0
@@ -877,6 +881,7 @@ atom economy percentage desired product waste sustainable
 b = Sxy÷Sxx = %s÷%s = %s
 b = r√(Syy÷Sxx) = %s×√(%s÷%s) = %s
 background=#081828
+bash-zip
 battery %d, then %d; state %d\n
 bit s⁻¹
 bit/s

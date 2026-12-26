@@ -91,8 +91,8 @@ V = 'TAN DOWN OK'
 S = V + ' TOOLS DOWN DOWN EXE'
 names = re.findall(r'LANG_RAW\("([^"]+)"\)', SRC[SRC.index('contributors[] = {'):].split('};')[0])
 ROWS = [(n or None, w) for n, w in re.findall(r'\{ (?:LANG_RAW\("([^"]+)"\)|NULL), "([^"]+)" \}', SRC[SRC.index('contributors[] = {'):].split('};')[0])]
-check('who made it, then the heading, OverheatedSyrup last', names[:4] == ['PointOfPressure', 'Criftal', 'Kin1009', 'bash-zip'] and names[-1] == 'OverheatedSyrup'
-      and ROWS[-2] == (None, 'Thanks to') and len(ROWS) == len(names) + 1, ROWS)
+check('who made it, then the heading, and who is thanked', names[:4] == ['PointOfPressure', 'Criftal', 'Kin1009', 'bash-zip'] and names[4:] == ['OverheatedSyrup', 'hexfalk']
+      and ROWS[4] == (None, 'Thanks to') and len(ROWS) == len(names) + 1, ROWS)
 t = run(V + ' TOOLS')[1]
 check('Tools: OS Update, Licence, Supporters', [x for x in t if x in ('OS Update', 'Licence', 'Contributors')] == ['OS Update', 'Licence', 'Contributors'], t)
 t = run(V + ' TOOLS', SIM_VANILLA='1')[1]
@@ -110,8 +110,8 @@ check('DOWN when they fit: nothing moves', (run(S + ' DOWN')[0] == im).all())
 E = dict(SIM_SUPPORTERS='10')
 F = [run(S + ' DOWN' * k, **E)[0] for k in range(7)]
 check('ten rows: a scroll bar', (F[0][30:, -4:] != F[0][30, 0]).any())
-check('... DOWN scrolls to the last and stops there', (F[3] != F[4]).any() and (F[4] == F[5]).all() and (F[5] == F[6]).all())
-check('... the last page is whole rows, the end bare', (F[4][204:, :300] == F[4][204, 0]).all())
+check('... DOWN scrolls to the last and stops there', (F[2] != F[3]).any() and (F[3] == F[4]).all() and (F[5] == F[6]).all())
+check('... the last page is whole rows, the end bare', (F[4][213:, :300] == F[4][213, 0]).all())
 check('... UP scrolls back', (run(S + ' DOWN' * 6 + ' UP' * 6, **E)[0] == F[0]).all())
 check('... opened again: from the top', (run(S + ' DOWN DOWN BACK TOOLS DOWN DOWN EXE', **E)[0] == F[0]).all())
 for l in ('es', 'fr', 'it', 'pt', 'nl'):

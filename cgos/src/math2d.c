@@ -94,6 +94,7 @@ int m2_shown_letter(int c)
 uint16_t m2_shown_code(expr_t const *e, int i)
 {
     uint16_t k = e->it[i].code;
+    if(k == 0x7F50 && low_ascii(e, i + 1) && (low_ascii(e, i - 1) || (low_ascii(e, i + 2) && low_ascii(e, i + 3)))) return 'i';     /* V210CAS: in a command's name it is a letter: eigenvalues( */
     if(m2_shown_letter(k) == k) return k;
     /* a word: a small letter before it, or one after it that is not the constant e or polar r on its own */
     uint16_t n1 = code_at(e, i + 1);

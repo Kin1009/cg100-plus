@@ -403,8 +403,13 @@ static void keep_draft(void)
     free(b);
 }
 
+/* V210DOC: ted_part: the text is a document's, and saved by it */
+static void (*part_keep)(char const *b, int n);
+static void keep_part(void) { if(dirty && changed) { changed = false; part_keep(tb, tn); } }
+
 static bool save(void)
 {
+    if(part_keep) { changed = true; keep_part(); return true; }
     int n = 0;
     char *b = file_bytes(&n);
     int r = b ? fx_save(path, b, n) : -1;
@@ -548,6 +553,7 @@ static void tools(void)
 static bool leave(void)
 {
     static char const *const yn[3] = { "Yes", "No", "Cancel" };
+    if(part_keep) return true;
     if(dirty) {
         int r = popup_ask("Save this file?", yn, 3, draw);
         if(r != 0 && r != 1) return false;
@@ -561,7 +567,7 @@ static bool leave(void)
 /* the text is in: until it is left; true: HOME */
 static bool edit(void)
 {
-    vars_app_hook(keep_draft);
+    vars_app_hook(part_keep ? keep_part : keep_draft);
     key_wait_release();
     bool home = false, shift_was = false;
     while(1) {
@@ -608,8 +614,29 @@ static bool edit(void)
         char const *s = typed(k, false);
         if(s) type(s);
     }
-    close_text();
+    if(!part_keep) close_text();
     key_wait_release();
+    return home;
+}
+
+bool ted_part(char const *name, char **text, int *n, int at, void (*keep)(char const *b, int n))
+{
+    drafted = false;
+    if(!take(*text, *n)) { close_text(); popup_message("Not enough memory", NULL, NULL); return false; }
+    snprintf(title, sizeof title, "%s", name);
+    letter_case = 0;
+    cur = at < 0 ? 0 : at > tn ? tn : at;
+    part_keep = keep;
+    bool home = edit();
+    part_keep = NULL;
+    tb[tn] = 0;                             /* (the editor's own block becomes the caller's) */
+    char *b = realloc(tb, tn + 1);
+    if(!b) b = tb;
+    free(*text);
+    *text = b;
+    *n = tn;
+    tb = NULL;
+    close_text();
     return home;
 }
 
