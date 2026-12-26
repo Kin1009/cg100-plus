@@ -32,7 +32,7 @@ def K(*a):
 def run(st, *a, app='eact', sim=SIM, **env):
     r = subprocess.run([sim] + K(*a), env=dict(os.environ, SIM_STORE=st, SIM_APP=app, SIM_TEXTLOG='1', SIM_FILELOG='1', **env),
                        capture_output=True, timeout=100)
-    check('exit', r.returncode == 0, '%s: %d %s' % (' '.join(a)[:80], r.returncode, r.stderr.decode('latin-1')[-600:] if r.returncode else ''))
+    check('exit', r.returncode == 0 or r.returncode == 9 and 'SIM_CUTAT' in env, '%s: %d %s' % (' '.join(a)[:80], r.returncode, r.stderr.decode('latin-1')[-600:] if r.returncode else ''))
     return r
 
 
@@ -281,15 +281,11 @@ def t_apart():
 
 def t_addin():
     """EACT2: HOME's cell opens EACT.g3a (the sim runs the loader's part), HOME comes back with it lit; off in it
-    comes back into it once; without the file CG100+ says so and My Files still opens"""
+    comes back into it once; without the file there is no cell, and HOME's search still opens My Files"""
     st = new()
     run(st, 'HOME', app='os')                       # (the welcome tour's own first start)
     t = run(st, 'ALPHA 9', app='os').stderr.decode('latin-1')
-    check('missing', 'EACT.g3a is not in storage' in t, t[-300:])
-    t = run(st, 'ALPHA 9 EXE', app='os').stderr.decode('latin-1')
-    check('my files', 'My Files' in t, t[-300:])
-    t = run(st, 'ALPHA 9 DOWN EXE EXE', app='os').stderr.decode('latin-1')
-    check('cancel', t.count('EACT.g3a is not in storage') >= 2, t[-300:])
+    check('no cell', 'eActivity' not in t and 'New Page' not in t and 'My Files' not in t, t[-300:])
     for n in ('AAA.g3a', 'EACT.g3a', 'ZZZ.g3a'):
         open(os.path.join(st, n), 'wb').write(n[:3].encode() * 11000)
     t = run(st, 'ALPHA 9', *PAGE, '~hi', 'EXE HOME', app='os').stderr.decode('latin-1')
@@ -306,7 +302,9 @@ def t_addin():
     os.remove(os.path.join(st, 'EACT.g3a'))
     run(st, 'HOME', app='os')
     t = run(st, 'ALPHA 9', app='os').stderr.decode('latin-1')
-    check('gone', 'EACT.g3a is not in storage' in t, t[-300:])
+    check('gone', 'eActivity' not in t and 'New Page' not in t, t[-300:])
+    t = run(st, 'CATALOG 7 MINUS OK', app='os').stderr.decode('latin-1')
+    check('my files', 'My Files' in t, t[-300:])
     shutil.rmtree(st)
 
 

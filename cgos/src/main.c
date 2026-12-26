@@ -74,7 +74,7 @@ int main(void)
     if(resume < 0 && !st_on) theme_splash();  /* FEMBOY: its line on HOME's status bar until a key (theme.c) */
     busy_quiet = st_on;
     if(resume >= 0) assets_unpack_rest();   /* V110CONIC: the app opens without HOME */
-    if(resume >= APP_COUNT) {               /* V200SUBJ: off in a subject: it again, over HOME */
+    if(resume >= APP_COUNT && resume < APP_COUNT + NSJ) {   /* V200SUBJ: off in a subject: it again, over HOME */
         home_resume_subject(resume - APP_COUNT);
         resume = -1;
     }
@@ -102,7 +102,8 @@ int main(void)
         parts_look_again();             /* V200CORE */
         os_next_t next = apps[app].run();
         os_cur_app = -1;
-        os_home_clear();        /* V110DAILY: HOME has come back to HOME */        elog_app(NULL);
+        os_home_clear();        /* V110DAILY: HOME has come back to HOME */
+        elog_app(NULL);
         os_last_app = app;
         vars_app_leave();       /* SAVE1: the app's state record (written at the top of the loop) */
         if(next == GO_QUIT)

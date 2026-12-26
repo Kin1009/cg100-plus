@@ -135,7 +135,8 @@ void db_status(char const *text)
 //--- The menu ------------------------------------------------------------------------
 
 static int menu_sel;
-static int num_w(void) { return os_extras && !popup_num_dx() ? 18 : 0; }
+/* Menu Numbers: they stand left of the icons, which make room: these begin at x 8, where the numbers' words do then */
+static int num_w(void) { return menu_nums() ? MENU_X - 8 : 0; }
 /* V200LANG: the pictures' words in the language on show: its lines from the OS's (the Constants' two, or one) */
 static void row_words(int i, int y, bool lit)
 {
@@ -155,7 +156,6 @@ static void draw_menu(void)
     else db_blit(DBI_TITLE, 0, 23, 0, -1);
     for(int i = 0; i < 2; i++) {
         int y = 48 + 48 * i;
-        uint16_t fg = menu_sel == i ? OS_WHITE : OS_BLACK;
         /* V103THEME: in Full Screen the row's picture parts at its chevron, which keeps to the right
            edge, and the gap is the row's own colour (a white strip ran through the lit row) */
         int sy = 96 * i + 48 * (menu_sel == i);
@@ -174,7 +174,7 @@ static void draw_menu(void)
             drect(FR_X + at_right(378), FR_Y + y, FR_X + list_end(false), FR_Y + y + 47, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 47);
         }
-        menu_number(4, y + 16, i, fg);
+        menu_number(y, 48, i, menu_sel == i);
     }
 }
 

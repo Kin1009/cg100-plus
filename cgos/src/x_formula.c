@@ -2093,7 +2093,9 @@ static int work_n;
 static expr_t *work_q;
 void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.c */
 extern char working_title[48];                                          /* calc.c: the viewer's title row */
-static int res_first;                   /* the result tab scrolled: first shown */
+static int res_first;                   /* the result tab's place (os.h, V200READING): 0 the title and the first result, then the results from the res_first - 1st on, from the top */
+#define RES_ROW (res_first ? res_first - 1 : 0)
+#define RES_Y (res_first ? READ_TOP : VALUE_Y)
 static bool res_more;                   /* a result is below the window */
 static uint32_t filled;                  /* bit k: val[k] has its defaults */
 
@@ -2562,7 +2564,7 @@ static int small_row(expr_t const *row, int top)
     for(int j = 0; j < n; j++) {
         int h = wv_line_h(&L[j]);
         bool cut = top + h > VALUE_Y + WINDOW;      /* V200EDGES: the line that only partly fits, cut */
-        if(!cut || page_row(top, h, VALUE_Y, TO_TABS)) wv_draw_at(&L[j], 0, top, OS_BLACK, VALUE_Y, cut ? TABS_END : VALUE_Y + WINDOW);
+        if(!cut || page_row(top, h, RES_Y, TO_TABS)) wv_draw_at(&L[j], 0, top, OS_BLACK, RES_Y, cut ? TABS_END : VALUE_Y + WINDOW);
         page_row_end();
         top += h;
         if(cut && top > TABS_END) { top = VALUE_Y + WINDOW; break; }
@@ -2591,10 +2593,10 @@ static double rest_f(void)
 static void draw_result(void)
 {
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
     if(letter_res) { draw_letter_rows(); eq_tab_bar(TB_SOLVED); return; }
     bool series = form->f == ap_f || form->f == gp_f;   /* NOV2FIX1: a value too wide for its row goes under its name */
-    int top = VALUE_Y;
+    int top = RES_Y;
     if(nsols > 1) {
         char s[24];
         snprintf(s, sizeof s, "Solution %d / %d", sol_at + 1, nsols);
@@ -2606,7 +2608,7 @@ static void draw_result(void)
     int shown = 0, count = 0;
     res_more = false;
     double still = rest_f();
-    if(still >= 0 && !res_first) {
+    if(still >= 0 && !RES_ROW) {
         char s[80];
         snprintf(s, sizeof s, "If at rest, it stays at rest: a=0, F=%.4g N. If already sliding:", still * HALF_UP);
         expr_t *r = m2_new(NULL, 0, false);
@@ -2622,7 +2624,7 @@ static void draw_result(void)
     }
     for(int i = 0; i < form->nf; i++) {
         if(!isnan(asked[i]) || no_such_n(i)) continue;
-        if(count++ < res_first) continue;
+        if(count++ < RES_ROW) continue;
         if(top >= VALUE_Y + WINDOW) { res_more = true; continue; }
         if(sym_result && res_e[sol_at][i] && !(res_dec && isfinite(sols[sol_at][i]))) {
             /* in letters: the name on the expression's main line */
@@ -2631,7 +2633,7 @@ static void draw_result(void)
             m2_measure(shown_e, &w, &up, &down);
             if(shown && top + up + (down > 24 ? down : 24) > VALUE_Y + WINDOW) {
                 res_more = true;
-                if(page_row(top, up + (down > 24 ? down : 24), VALUE_Y, TO_TABS)) {        /* V200EDGES: cut */
+                if(page_row(top, up + (down > 24 ? down : 24), RES_Y, TO_TABS)) {        /* V200EDGES: cut */
                     int x = put_name(36, top + up, OS_BLACK, i);
                     m2_clip_x(x, at_right(377));
                     if(!series || x + w <= at_right(377)) m2_draw(shown_e, x, top + up, NULL);
@@ -2694,8 +2696,8 @@ static void draw_result(void)
         m2_free(r);
     }
     if(res_first || res_more) {             /* the Solver's scroll bar, by results */
-        int track = at_bottom(192) - VALUE_Y;
-        int y0 = VALUE_Y + track * res_first / count, y1 = VALUE_Y + track * (res_first + shown) / count - 1;
+        int track = at_bottom(190) - READ_TOP;
+        int y0 = READ_TOP + track * res_first / (count + 1), y1 = READ_TOP + track * (RES_ROW + shown + 1) / (count + 1) - 1;
         eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
@@ -2712,9 +2714,9 @@ static void draw_letter_rows(void)
     if(ans >= 0) for(int i = ans; i < work_n && n < 64; i++) order[n++] = i;
     for(int i = mid; i < (ans >= 0 ? ans : work_n) && n < 64; i++) order[n++] = i;     /* NOV4FIX3: the answer's method, */
     for(int i = 0; i < mid && n < 64; i++) order[n++] = i;                              /* then the earlier part's lines */
-    int top = VALUE_Y, shown = 0;
+    int top = RES_Y, shown = 0;
     res_more = false;
-    for(int k = res_first; k < n; k++) {
+    for(int k = RES_ROW; k < n; k++) {
         int w, up, down;
         m2_measure(work_rows[order[k]], &w, &up, &down);
         int h = up + (down > 24 ? down : 24);
@@ -2726,7 +2728,7 @@ static void draw_letter_rows(void)
             shown++;
             continue;
         }
-        if(!page_row(top, h, VALUE_Y, TO_TABS)) { res_more = true; break; }
+        if(!page_row(top, h, RES_Y, TO_TABS)) { res_more = true; break; }
         m2_clip_x(0, at_right(377));
         bool lw = m2_lower;
         if(form->f == ap_f) m2_lower = false;               /* V110MATHS1: S36, not s36 (the CAS wrote its letters small) */
@@ -2739,8 +2741,8 @@ static void draw_letter_rows(void)
         shown++;
     }
     if(res_first || res_more) {
-        int track = at_bottom(192) - VALUE_Y;
-        int y0 = VALUE_Y + track * res_first / n, y1 = VALUE_Y + track * (res_first + shown) / n - 1;
+        int track = at_bottom(190) - READ_TOP;
+        int y0 = READ_TOP + track * res_first / (n + 1), y1 = READ_TOP + track * (RES_ROW + shown + 1) / (n + 1) - 1;
         eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
