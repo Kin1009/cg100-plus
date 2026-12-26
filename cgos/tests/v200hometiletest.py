@@ -261,7 +261,7 @@ if want('home'):
 
 # --- lists, popups, cards: the same code
 DISP = 'TAN DOWN DOWN DOWN DOWN OK'
-PHYS = 'ALPHA 4 DOWN DOWN OK'       # HOME > Science > Physics
+PHYS = 'ALPHA 4 UP OK'              # HOME > Science > Physics (up: a DOWN on the way would be taken for the walk's first)
 RECENT = '2 HOME 3 HOME 4 HOME 7 HOME HOME'
 # (what, keys to it, how many of its rows, there, back, what else)
 LISTS = [('Equation', '2', 2, 'DOWN', 'UP', dict(end=192)), ('Distribution', '3', 2, 'DOWN', 'UP', dict(end=192)), ('Science', 'ALPHA 4', 2, 'DOWN', 'UP', {}), ('System', 'TAN', 6, 'DOWN', 'UP', {}),
