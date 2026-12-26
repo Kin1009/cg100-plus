@@ -4800,9 +4800,9 @@ int catalog_solve_pick(void (*behind)(void), int last, int first)
 bool catalog_open_consts;
 bool catalog_run(cursor_t *c, int app)
 {
+    LATE(catalog);
     bool consts = catalog_open_consts;
     catalog_open_consts = false;
-    LATE(catalog);
     /* V200UX: SHIFT CATALOG is the search in every app that has a Catalog, as in Calculate and in the forms' fields (Base-N types none of it) */
     int const m = keypad_mod();
     if(os_extras && app != 13 && (m == 1 || m == 4)) {

@@ -83,7 +83,7 @@ Q = [('formula', 'Formulae  CATALOG', 1, 'Formulae'),
      ('unit circle', 'Unit Circle  CATALOG', 0, 'Unit Circle'),
      ('cast', 'Unit Circle  CATALOG', 0, 'Unit Circle'),
      ('exact values', 'Exact Values  CATALOG', 0, 'Exact Values'),
-     ('gcse', 'GCSE Formulae  CATALOG', 0, 'GCSE: Formulae'),
+     ('gcse', 'GCSE Formulae  CATALOG', 1, 'GCSE: Formulae'),
      ('must know', 'Must Know  Formulae', 0, 'A-level: Must Know')]
 def one(q):
     query, label, at, title = q
@@ -106,7 +106,7 @@ first = rows(s[-1])[:5]
 _, s = run('HOME CATALOG {values}' + ' DOWN' * 6)
 check("HOME search VALUES: main's rows, our Max(a,b) and Min(a,b), then Exact Values 7th",
       first == ['meanval()  Mean Value of f', 'rmsval()  RMS Value of f', 'Abs()  Absolute Value', 'Max()  Maximum Value', 'Min()  Minimum Value']
-      and rows(s[-1])[3:5] == ['Range  Graph Solve', 'Exact Values  CATALOG'], (first, rows(s[-1])))
+      and rows(s[-1])[-2:] == ['Range  Graph Solve', 'Exact Values  CATALOG'], (first, rows(s[-1])))
 FIVE = ('Formulae', 'Must Know', 'GCSE Formulae', 'Unit Circle', 'Exact Values')
 for q in ('exact', 'circle', 'iterative formula', 'surd'):
     _, s = run('HOME CATALOG {%s}' % q)
@@ -129,11 +129,11 @@ _, s = run('SQRT')
 check("HOME: SQRT is the Periodic Table's own app", '[OK]:Detail' in texts(s[-1]), texts(s[-1]))
 _, s = run('CATALOG FRAC', app='calc')
 check('CATALOG > Formulae: its five rows', 'Formulae' in texts(s[-1]) and 'Exact Values' in texts(s[-1]), texts(s[-1]))
-_, s = run('ALPHA 9 OK')
+_, s = run('CATALOG 7 MINUS OK')
 check("eActivity > My Files: v110files' line (tables saved in an app)", any('Tables saved in an app' in x for x in texts(s[-1])), texts(s[-1]))
 _, s = run('SQRT UP', SIM_VANILLA='1')
 check('Database + off: no Formulae, no 4th row', not any('Formulae' in x for seg in s for x in texts(seg)))
-_, s = run('HOME CATALOG {my files} EXE OK')
+_, s = run('HOME CATALOG {my files} EXE')
 check('HOME search MY FILES EXE: My Files', 'My Files' in texts(s[-1])[:2], texts(s[-1])[:3])
 _, s = run('HOME CATALOG {csv}')
 check('HOME search CSV: Save as CSV, Open a CSV first', rows(s[-1])[:2] == ['Save as CSV  My files', 'Open a CSV  My files'], rows(s[-1]))

@@ -64,15 +64,13 @@ USER = os.environ.get('KF_USER', 'TAN')
 
 
 def user_keys():
-    """System, down to the row that opens User Name"""
-    for n in range(0, 14):
-        k = 'TAN ' + 'DOWN ' * n + 'OK'
-        if 'User Name' in texts(run(k)[1])[:1]: return k
-    return None
+    """System > Password/Username, on the Username row (with + off: the row that opens User Name)"""
+    k = 'TAN UP UP OK DOWN'
+    return k if 'Username' in texts(run(k)[1]) else None
 
 
 uk = user_keys()
-check('System > User Name is there', uk)
+check('System > Password/Username is there', uk)
 if uk:
     with tempfile.TemporaryDirectory() as st:
         run(uk + ' 9 COS BACK', SIM_STORE=st)
@@ -81,7 +79,7 @@ if uk:
         t = texts(run(uk, SIM_STORE=st)[1])
         check('... and shown the next time', any(x.upper() == 'OI' for x in t), t)
         t = texts(run(uk + ' 9 BACK', SIM_STORE=st, SIM_FILEFAIL='write:-11')[1])
-        check('a name that cannot be saved: said', 'The name could not be saved.' in t, t)
+        check('a name that cannot be saved: said', 'It could not be saved.' in t, t)
 own = open('../src/owner.c').read()
 check('src: the file is only the fallback of the OS\'s record', 'if(!cg_user_write(name, org)) return old_write(name, org);' in own)
 
@@ -123,16 +121,17 @@ check('an unknown version is 02.20\'s HOME', (pic(run('LEFT', SIM_OSVER='09.00',
 
 # 4. not built yet -----------------------------------------------------------------------------------
 SOON = 'Coming in a future update.'
-for key, name, left in (('LPAR', 'Exam Mode', 3), ('RPAR', 'E-CON5', 2)):
+for key, name, left in (('LPAR', 'Exam Mode', 4), ('RPAR', 'E-CON5', 3)):
     lit = ' '.join(['LEFT'] * left)
     on_it = pic(run(lit)[0])
+    from_top = pic(run('RIGHT RIGHT RIGHT DOWN DOWN DOWN DOWN')[0]) if left == 4 else on_it       # (the rows a key scrolls to)
     for how in (key, lit + ' OK', lit + ' EXE'):
         ppm, log = run(how)
         check('%s by %s: the pop-up' % (name, how.split()[-1]), name in texts(log) and SOON in texts(log), texts(log))
         p = pic(ppm)
         check('... over HOME: its status bar and the lit cell stay', (p[:23] == on_it[:23]).all() and (p != on_it).any())
     for end in ('BACK', 'OK', 'AC'):
-        check('... %s: HOME, %s still lit' % (end, name), (pic(run('%s %s' % (key, end))[0]) == on_it).all())
+        check('... %s: HOME, %s still lit' % (end, name), (pic(run('%s %s' % (key, end))[0]) == from_top).all())
     t = texts(run('%s BACK HOME' % key)[1])
     check('... and it is not in Recent', name not in t, t)
     t = texts(run(key, **V)[1])
@@ -148,10 +147,11 @@ def cell(p, left):
 
 
 for theme in ('light', 'dark', 'amber', 'mono', 'femboy-dark'):
-    on, off = pic(run('LEFT', SIM_THEME=theme)[0]), pic(run('UP', SIM_THEME=theme, **V)[0])
-    row = on[157:195]
+    # (rows D-G, H-K, L-N; UP UP: Prob Sim lit, the same three rows)
+    on, off = pic(run('LEFT', SIM_THEME=theme)[0]), pic(run('UP UP', SIM_THEME=theme, **V)[0])
     sat = lambda x: int((x.max(2) - x.min(2) > 90).sum())
-    check('grey icons, %s: less colour in the two than in + off\'s' % theme, sat(row[:, 20:68]) + sat(row[:, 112:160]) <= sat(off[157:195, 20:68]) + sat(off[157:195, 112:160]))
+    two = lambda p: sat(p[95:131, 306:360]) + sat(p[162:196, 20:72])      # Exam Mode, E-CON5
+    check('grey icons, %s: less colour in the two than in + off\'s' % theme, two(on) < two(off) or two(off) == 0, (two(on), two(off)))
 
 # 5. Link --------------------------------------------------------------------------------------------
 check('the last cell of HOME is Link', texts(run('LEFT OK')[1])[:2] == ['Link', 'Not connected'], texts(run('LEFT OK')[1]))
@@ -226,7 +226,7 @@ def page(keys, **e):
         run(keys, SIM_USB_PAGE=f, **e)
         return np.fromfile(f, '<u2').reshape(224, 396) if os.path.exists(f) else np.zeros((224, 396), '<u2')
 for look, e in (('light', {}), ('dark', {'SIM_THEME': 'dark'}), ('femboy', {'SIM_THEME': 'Femboy Dark'}), ('Full Screen', {'SIM_FULL': '1'}), ('dark, Full Screen', {'SIM_FULL': '1', 'SIM_THEME': 'dark'})):
-    for where, keys, env in (('HOME', 'PAUSE=9000 1', {'SIM_USB_AT': '3000'}), ('Link', 'LEFT OK OK', {'SIM_USB': '1'}), ('My files', 'SQRT DOWN DOWN OK TOOLS 3 EXE', {'SIM_USB': '1'}),
+    for where, keys, env in (('HOME', 'PAUSE=9000 1', {'SIM_USB_AT': '3000'}), ('Link', 'LEFT OK OK', {'SIM_USB': '1'}), ('My files', 'CATALOG 7 MINUS OK TOOLS 3 EXE', {'SIM_USB': '1'}),
                              ('Version', 'TAN DOWN OK TOOLS OK', {'SIM_USB': '1'})):
         p = page(keys, **env, **e)
         check('page, %s, from %s: white, nothing on it, under a status bar' % (look, where), (p[4 + 24:4 + 216, 6:390] == 0xffff).all() and 20 < (p[4:28, 6:390] != 0).sum() < 4000,

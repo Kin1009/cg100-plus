@@ -361,8 +361,9 @@ def screens(base):
         r = lock('NEXTTAB ' + 'DOWN ' * names.index(f) + 'TOOLS 4 1', 'mem ' + f, app='memory', SIM_VANILLA='1')
         case('memory/extras-off/' + f, r.rc == 0 and os.path.exists(os.path.join(base, 'mem ' + f, f)) == stays, r.last())
         # with the + on it is explorer.c's list, which leaves every file of CG100+'s own alone (memfilestest.py)
-        r = lock('DOWN ' * sorted(names, key=str.lower).index(f) + 'TOOLS 8', 'memx ' + f, app='memory')
-        case('memory/' + f, r.rc == 0 and os.path.exists(os.path.join(base, 'memx ' + f, f)) and r.has('Protected file'), r.last())
+        r = lock('NEXTTAB ' + 'DOWN ' * sorted(names, key=str.lower).index(f) + 'TOOLS 7', 'memx ' + f, app='memory')
+        case('memory/' + f, r.rc == 0 and os.path.exists(os.path.join(base, 'memx ' + f, f))
+             and (r.has('Delete the password in', 'System first.') if f.startswith('CG100P.L') else r.has('Protected file')), r.last())
     # --- the last screen kept for a start at ON (keepscr.c; not in the simulator): never with a password
     kw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/keywait.c')).read()
     case('off/no-picture-kept', kw.count('keep_screen(') == 1 and '!lock_exists()) keep_screen(' in kw

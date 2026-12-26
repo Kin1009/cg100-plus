@@ -7,7 +7,6 @@
    item has a black bar (x 31-346, y-4 .. y+21, corners cut) with white text;
    others have a dotted line (x 32-344, every other pixel) at y+21;
    the panel (popup_panel.h) is cut from the Tools popup over an empty screen; number badges at x 40, y-2. */
-#include "cards.h"
 #include "os.h"
 #include "cards.h"
 #include <stdio.h>

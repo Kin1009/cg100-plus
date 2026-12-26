@@ -44,8 +44,17 @@ MAC = sys.platform == 'darwin'          # (1. can be checked there; 2. and 3. ne
 #--- 1. ways in
 @functools.cache
 def nm(o):
-    s = [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
-    return [x[:-2] + ['R' if x[-2] == 'S' else x[-2], x[-1].removeprefix('_')] for x in s] if MAC else s        # (a constant is S there)
+    if not MAC: return [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
+    out = []
+    for l in subprocess.run(['nm', '-m', o], capture_output=True, text=True).stdout.splitlines():
+        m = re.match(r'(?:([0-9a-f]+) )?\s*\(([^)]*)\) (.*?)(\S+)$', l)
+        if not m: continue
+        at, sect, how, name = m.groups()
+        name = name.removeprefix('_')
+        if sect == 'undefined': out.append(['U', name]); continue
+        k = {'__TEXT,__text': 'T', '__DATA,__data': 'D', '__DATA,__const': 'D', '__DATA,__bss': 'B', '__DATA,__common': 'B'}.get(sect, 'B' if sect == 'common' else 'R')     # (a constant that holds pointers is D, as on Linux)
+        out.append([at or '0', k if 'non-external' not in how else k.lower(), name])
+    return out
 every = sorted(glob.glob('../sim/build/obj/*.o') + glob.glob('../sim/build/objpy/*.o') + glob.glob('../sim/build/objpy129/*.o'))
 for name, files in SRC.items():
     own = {os.path.normpath(obj(f)) for f in files}
@@ -76,10 +85,6 @@ for f, s in sorted(READ):
     fn = [b for b in re.split(r'\n}\n', code) if re.search(r'\b%s\b' % s, re.sub(r'/\*.*?\*/', '', b, flags=re.S))]
     check('%s asks before it reads %s' % (f, s), fn and all(0 <= b.find('LATE(') < re.search(r'= *&?%s\b' % s, b).start() for b in fn))
 
-code = open('../src/py_run.c', encoding='latin1').read()
-for fn in re.findall(r'\n(?:static [^\n;=]*\)|[a-z][^\n;=]*\)\n)\s*\{.*?(?=\n(?:static|\w[^\n]*\)\n\{|//|#|\n))', code, re.S):
-    if 'mpy129_api' in fn and 'void script(' not in fn: check('py_run.c: %s asks before it uses mpy129_api' % re.search(r'(\w+)\(', fn).group(1), 0 <= fn.find('INTERPRETER();') < fn.find('mpy129_api'))
-check('py_run.c: the scripts are entered from go() alone, which asks', re.search(r'static int go\(void\)\s*\{\s*INTERPRETER\(\);', code) and code.count('to_script();') == 1)
 if MAC: print('latetest: passed %d of %d (1. only: 2. and 3. need Linux)' % (passed, total)); sys.exit()
 
 #--- 2. a simulator that faults

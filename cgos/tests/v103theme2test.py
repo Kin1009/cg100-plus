@@ -42,7 +42,7 @@ def check(name, ok, info=''):
 
 def env_for(extra):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
-    e.update(SIM_APP='os', SIM_RAD='1', SIM_LOWER='0')
+    e.update(SIM_APP='os', SIM_RAD='1', SIM_LOWER='0', SIM_LINES='1')
     e.update(extra)
     return e
 
@@ -203,7 +203,7 @@ for t, s, im, un in par(dimjob, [(t, s) for t in range(1, len(ORDER)) for s in P
 # --- 4. blue title bars -----------------------------------------------------------------------------------
 BLUE = {'Statistics': '4 1 EXE 2 EXE 3 EXE NEXTTAB'.split(), 'Spreadsheet Stats': ['FRAC', 'NEXTTAB', 'OK']}
 POPBLUE = {'Statistics popup': '4 1 EXE 2 EXE 3 EXE NEXTTAB EXE'.split(),
-           'Graph type popup': 'RIGHT RIGHT RIGHT RIGHT OK XTT SQUARE MINUS 2 EXE SIN XTT EXE NEXTTAB EXE'.split(),
+           'Graph type popup': '5 XTT SQUARE MINUS 2 EXE SIN XTT EXE NEXTTAB EXE'.split(),
            'Spreadsheet Stats popup': ['FRAC', 'NEXTTAB', 'OK', 'TOOLS']}
 LB = {k: run(v)[0] for k, v in list(BLUE.items()) + list(POPBLUE.items())}
 
