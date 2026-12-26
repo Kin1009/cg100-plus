@@ -355,3 +355,5 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   settles to the exact one; the loading bar on a heavy graph of each kind (never backwards, full at the end), never on a quick one.
 - `v200eqfastemutest.py`: the same on the emulated calculator: milliseconds for a drawing, an arrow, a held arrow; the bar, a key and AC half way, what the
   bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
+- `v200subjsearchtest.py`: the search inside a subject (CATALOG in its lists and pages): 20 words each of `v200subjsearch_words.py`, a word that only a
+  note has, nothing found, the way back, the hint and TOOLS, notes in HOME's search, what a letter costs.

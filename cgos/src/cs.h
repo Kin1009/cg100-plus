@@ -57,6 +57,7 @@ typedef struct {
     char const *xtt, *frac;     /* what the x and the fraction key type in CF_WORD and CF_PROG */
     char const *hint;           /* under the title's right end */
     char const *list;           /* a shorter name for its row, where the name is too long for the big letters: 18 at most */
+    char const *page;           /* cs_facts.c's: the text run writes */
 } cs_tool_t;
 typedef struct { char const *name; int n; cs_tool_t const *t; char const *list; } cs_topic_t;
 
@@ -64,6 +65,7 @@ typedef struct { char const *name; int n; cs_tool_t const *t; char const *list; 
 char const *cs_txt(int i);
 int cs_opt(int i);
 int cs_nlines(void);
+char const *cs_page(void);                              /* the tool's .page */
 char const *cs_line(int k);
 bool cs_int(char const *s, long *v);                    /* a whole number, all of s */
 int cs_list(char const *s, char (*out)[20], int max);   /* "7, 3,12" to its items; -1: too many, or one too long */
@@ -144,6 +146,8 @@ bool cs_term(char const *q);                              /* HOME's search: word
 bool cs_run(void);                                      /* its icon on HOME; true: HOME was pressed */
 bool cs_open_any(int i);                                /* (core) HOME's search: the i-th of all the tools, Discrete's behind Computer Science's */
 bool cs_open_tool(int i);                               /* the i-th of Computer Science's */
+bool cs_open_at(int i, int line);                       /* V200SUBJSEARCH: a page of facts, from that line of its text on */
+int cs_facts_first(void);                               /* (core) the number of the first of those */
 bool cs_numbers(void (*behind)(void));                  /* Base-N > TOOLS: the number tools as a popup */
 bool cs_harness(void);                                  /* tests: SIM_CSTOOL="name" or "name;value;value..." */
 #endif

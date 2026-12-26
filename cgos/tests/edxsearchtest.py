@@ -22,11 +22,15 @@ def check(name, ok, info=''):
     if not ok or VERB: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, info))
 
 LETTER = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0'.split()))
-def drawn(words, board='1', more='', sim=None):         # (y, x, text) drawn after the last key
+def drawn(words, board='1', more='', sim=None, names=False):         # (y, x, text) drawn after the last key
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
-    e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_BOARD=board)
+    e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_BOARD=board, **{'SIM_ROWLOG': '1'} if names else {})
     keys = ['HOME', 'CATALOG'] + ['DOT' if c == ' ' else LETTER[c] for c in words.upper()] + more.split()
     log = subprocess.run([sim or SIM] + keys, capture_output=True, timeout=120, env=e).stderr.decode('latin-1')
+    if names:                           # (V200SUBJSEARCH: without the words in notes, two places high, under the names)
+        f = [int(i) for i in log[log.rindex('\nFOUND '):].split('\n')[1].split('|')[1].split()]
+        names = next((k for k, i in enumerate(f) if 0xc390 <= i < 0xc3b8), 99)
+        return [(int(y), int(x), t) for x, y, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', log[log.rfind('KEY '):], re.M) if int(y) < 72 + 25 * names]
     return [(int(y), int(x), t) for x, y, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', log[log.rfind('KEY '):], re.M)]
 rows = lambda d: [t.replace('Solve a Question', 'Question') for y, x, t in sorted(d) if x in (44, 67) and y >= 72]
 SCIENCE = re.compile(r'  (Chemistry|Physics|Biology|Computer Science|Comp Science|CS|GCSE Maths|GCSE|Database|CATALOG)$|^Other subjects |^No Match$')
@@ -81,7 +85,7 @@ check('explain is no misspelling of explanatory', 'Statistics in Words' not in '
 
 #--- 4. AQA
 G = [l.rstrip('\n').split('\t') for l in open('edxsearch_aqa.txt', encoding='utf-8')]
-A = [[t for t in r if not SCIENCE.search(t)] for r in ex.map(lambda g: rows(drawn(g[0], '0')), G)]
+A = [[t for t in r if not SCIENCE.search(t)] for r in ex.map(lambda g: rows(drawn(g[0], '0', names=True)), G)]
 for g, r in zip(G, A): check('AQA: ' + g[0], r == g[1:], '%s, was %s' % (r, g[1:]))
 new = re.compile('Large Data Set  |Statistics in Words|Meets, Roots|Same P\(S')
 check('AQA: none of the new rows', not any(new.search(t) for r in A for t in r))

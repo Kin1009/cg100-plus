@@ -42,6 +42,8 @@ It goes in a part, not in the core. What it costs everyone is its names and key 
 3. `cgos/parts-info.json`: its title and one line for people, what it needs, whether it is there by default.
 4. Lists and searches show it while it is closed: `PART_KEEP(table) = {...}` beside the table, `PART_KEPT(table)` where the list is made
    (`cgos/src/parts.h`). The build copies the texts into the core, so there is no second list to look after.
+   Words inside its notes and pages, for the subject's own search and HOME's: a second table with `.raw = 2`, kept in the core as one packed
+   block, and `PART_TEXTS(table, &len)`, which unpacks it to the heap while a search is on screen (`cgos/src/notefind.c`; 27 KB for 64 KB now).
 5. It may not be installed. Rows of it: only if `PART_THERE(name)`. An app of its own: `if(!PART_READY(name, behind)) return;` says why it
    can't be opened. An extra to something else (an exact form beside a decimal): `PART_QUIET(name)`, and nothing is said.
 6. A school subject: its row in the list of subjects, `cgos/src/subject.h` says how. My Subjects, HOME and the searches follow.

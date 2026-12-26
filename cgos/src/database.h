@@ -19,6 +19,11 @@ void db_chevron(int y, uint16_t fg);
 bool learn_run(void);
 extern bool db_resume;          /* V110AUDITMATHS: the part left by HOME opens where it was (measured) */
 bool learn_open(int i);
+/* V200SUBJSEARCH: for the searches: row i's name (7, 8: the pages under Statistics Help), NULL if this board has it not; its page from a row
+   of its text on; the text of all the sheets (free it) */
+char const *learn_name(int i);
+bool learn_open_at(int i, int row);
+char *sheets_text(int *len);
 /* the Periodic Table and Physical Constants: true if HOME was pressed */
 bool db_table_run(void);
 bool db_const_run(void);

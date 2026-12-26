@@ -758,9 +758,21 @@ static void menu_words(int y, bool lit, char const *full, char const *list)
     os_text_raw(x, y + (cut ? 1 : 6), OSF_SMALL, c, a);
     if(cut) os_text_raw(x, y + 12, OSF_SMALL, c, a + cut + 1);
 }
+/* V200SUBJSEARCH: that CATALOG searches here, said as My files says it: grey, at the right of the title; beside a long one there is no room:
+   above it, in the status bar */
+static void find_hint(char const *title)
+{
+    char const *h = "[CATALOG]: Search";
+    int const x = at_right(376) - os_text_width(OSF_MENU, h);
+    bool const by = x > os_text_width(OSF_MATH, title) + 10;
+    os_text(FR_X + x, FR_Y + (by ? 27 : 3), OSF_MENU, by ? 0x8410 : OS_WHITE, h);
+}
+bool (*menu_find)(void);
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
 {
     enum { Y = 48, H = 24 };
+    bool (*const find)(void) = os_extras ? menu_find : NULL;
+    menu_find = NULL;
     int const vis = (FR_H - Y) / H;
     key_wait_release();
     while(1) {
@@ -769,6 +781,7 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
         bool sb = n > vis;
         os_clear();
         db_title(title);
+        if(find) find_hint(title);
         for(int r = *top, y = Y; r < n && page_row(y, H, Y, TO_PAGE); r++, y += H, page_row_end()) {
             bool lit = r == *at;
             if(lit) {
@@ -788,6 +801,7 @@ int menu_list(char const *title, menu_name_t name, int n, int *at, int *top)
         int k = key_wait();
         if(k == K_HOME) return -2;
         if(k == K_BACK) return -1;
+        if(k == K_CATALOG && find) { if(find()) return -2; key_wait_release(); continue; }
         if(k == K_UP || k == K_DOWN) *at = list_step(k, *at, n);
         *at = list_page(k, *at, *top, vis, n);
         int key = menu_num_key(k, n);

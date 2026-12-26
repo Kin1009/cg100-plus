@@ -256,6 +256,7 @@ def note():
     return json.load(open(m.group(1))) if m else {}
 
 keeps = {}      # {name: (rows, [text of each], bytes of the rows or None, {offset in them: number of its text})}: what the core has of closed parts
+long_texts = {} # {name: (length, packed bytes)}: a table's long texts (PART_KEEP's .raw = 2), one packed block
 def keep_names(raw):
     """the keep_t's of the parts (cgos/src/parts.h, PART_KEEP), read out of the parts as linked"""
     v = dict((n, int(a, 16)) for a, _, n in (l.split() for l in subprocess.check_output([gcc[:-3] + 'nm', out], text=True).splitlines() if len(l.split()) == 3))
@@ -274,6 +275,14 @@ def keep_names(raw):
         rows = [t + i * size for i in range(n)]
         for p, c, s in ((p0, c0, s0), (p1, c1, s1)):
             if s: rows = [long(r + p) + i * s for r in rows for i in range(at(r + c, 1)[0])]
+        if bare == 2:       # (a text, and a text of several lines: a table of addresses that ends with 0)
+            def lines(a):
+                l = []
+                while a and long(a): l.append(text(long(a))); a += 4
+                return b'\n'.join(l)
+            b = b''.join((lines if j else text)(long(r + o)) + b'\0' for r in rows for j, o in enumerate((t0, t1)[:nt]))
+            long_texts[k[11:]] = (len(b), deflate.pack(b))       # (a quarter smaller than lzpack: they are in the core, and unpacked while nobody waits)
+            continue
         keeps[k[11:]] = (len(rows), [text(long(r + o)) for r in rows for o in (t0, t1)[:nt]], at(t, n * size) if bare else None, {i * size + o: i * nt + j for i in range(n) for j, o in enumerate((t0, t1)[:nt])})
 
 def kept(names):
@@ -281,12 +290,14 @@ def kept(names):
     a, b, seen = ['    .balign 4'], [], {}
     for k in names:
         n, texts, bare, _ = keeps.get(k, (0, [], None, {}))
+        if k in long_texts: n = long_texts[k][0]
         a += ['    .global _part_kept_' + k, '_part_kept_%s: .long %d, _kept_%s_t, _kept_%s_r' % (k, n, k, k)]
     b += ['    .balign 4']
     label = lambda s: seen.setdefault(s, 'kept_s%d' % len(seen))
     for k in names:
         n, texts, bare, where = keeps.get(k, (0, [], None, {}))
         b += ['_kept_%s_t:' % k] + ['    .long ' + label(s) for s in texts] + ['_kept_%s_r:' % k]
+        if k in long_texts: b += ['    .long %d' % len(long_texts[k][1]), '    .byte ' + ','.join(map(str, long_texts[k][1])), '    .balign 4']
         for i in range(0, len(bare or b''), 4): b += ['    .long ' + (label(texts[where[i]]) if i in where else '%d' % struct.unpack('>I', bare[i:i + 4])[0])]
     b += ['%s: .byte %s' % (l, ','.join(str(c) for c in s + b'\0')) for s, l in seen.items()] + ['    .balign 4']
     return a, b
@@ -443,6 +454,7 @@ for n in share:
 if keep_list:
     keep_names(raw)
     print('coldlink: kept in the add-in of its parts: %d rows of %d tables, %d B of text' % (sum(k[0] for k in keeps.values()), len(keeps), len({t for k in keeps.values() for t in k[1]}) + sum(map(len, {t for k in keeps.values() for t in k[1]}))))
+    print('coldlink: and long texts: %d B kept as %d B' % (sum(n for n, _ in long_texts.values()), sum(len(z) for _, z in long_texts.values())))
 z = {n: (len(b), (lzpack if n in part_file else deflate.pack64 if n else deflate.pack)(b)) for n, b in raw.items()}        # (both check what they give)
 again = link(z)
 if again != raw:

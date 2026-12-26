@@ -3293,9 +3293,10 @@ bool calc_search(void (*behind)(void))
     search_was_fresh = ans_fresh && m2_empty(line);
     catalog_behind = behind;
     catalog_home = true;                /* V110SEARCH: HOME's search lists everything (homesearch.h) */
+    int (*was)(void) = catalog_home_calc;       /* (V200SUBJSEARCH: a subject the search opened may search too) */
     catalog_home_calc = search_open_calc;
     bool lit = catalog_search(&cur);
-    catalog_home_calc = NULL;
+    catalog_home_calc = was;
     catalog_home = false;
     return lit;
 }

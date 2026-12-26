@@ -171,7 +171,7 @@ scitabletest 1808 1808
 edxalgebratest 98 98
 edxcalctest 60 60
 edxfix3test 74 74
-latetest 2065 2065
+latetest 2069 2069
 inflate64test 22 22
 stdformtest 16 16
 v200triangletest 76 76
@@ -188,7 +188,7 @@ v110maths3test 80 80
 v110maths2test 119 119
 imp2test 306 306
 sertest 16 16
-v200holdtest 190 190
+v200holdtest 202 202
 py129test 149 149
 pycmptest 797 797
 py129libtest 93 93
@@ -222,7 +222,7 @@ partstest 281 281
 partsgiactest 191 191
 noparttest 96 96
 v200cstest 1933 1933
-latecalltest 18 18
+latecalltest 19 19
 partscachetest 53 53
 v200powertest 139 139
 v200crashtest 69 69
@@ -277,3 +277,4 @@ critsubjectsfixtest 75 75
 v200readingtest 1209 1209
 v200onbtest 385 385
 v200pridetest 297 297
+v200subjsearchtest 287 287

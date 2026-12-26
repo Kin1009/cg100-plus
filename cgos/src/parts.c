@@ -1,6 +1,7 @@
 /* V200CORE: opening and closing the parts (parts.h) */
 #include "parts.h"
 #include "unlz.h"
+#include "inflate.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -69,6 +70,43 @@ part_kept_t const *part_kept(part_keep_t const *k)
 #endif
     return &was[w].v;
 }
+char *part_texts(part_keep_t const *k, int *len)
+{
+    char *o = NULL;
+    int n = 0;
+#ifdef CG_LATE_TEST
+    late_test_peek(true);
+#endif
+    for(int pass = 0; pass < 2; pass++) {
+        if(pass && !(o = malloc((size_t)n + 1))) break;
+        n = 0;
+        for(int i = 0; i < k->n; i++) {
+            uint8_t const *a = (uint8_t const *)k->at + i * k->size;
+            bool deep = k->in[0].size, deeper = k->in[1].size;
+            for(int g = 0; g < (deep ? a[k->in[0].cnt] : 1); g++) {
+                uint8_t const *b = deep ? (uint8_t const *)in_row(a, k->in[0].ptr) + g * k->in[0].size : a;
+                for(int j = 0; j < (deeper ? b[k->in[1].cnt] : 1); j++) {
+                    uint8_t const *c = deeper ? (uint8_t const *)in_row(b, k->in[1].ptr) + j * k->in[1].size : b;
+                    #define PUT_(s) do { char const *s_ = (s); size_t l_ = strlen(s_); if(pass) memcpy(o + n, s_, l_); n += (int)l_; } while(0)
+                    #define END_(c) do { if(pass) o[n] = (c); n++; } while(0)
+                    char const *t = in_row(c, k->text[0]), *const *l = k->texts > 1 ? in_row(c, k->text[1]) : NULL;
+                    if(t) PUT_(t);
+                    END_(0);
+                    if(k->texts < 2) continue;
+                    for(int x = 0; l && l[x]; x++) { if(x) END_('\n'); PUT_(l[x]); }
+                    END_(0);
+                    #undef PUT_
+                    #undef END_
+                }
+            }
+        }
+    }
+#ifdef CG_LATE_TEST
+    late_test_peek(false);
+#endif
+    *len = o ? n : 0;
+    return o;
+}
 #endif
 
 #if defined CG_COLD && !defined M2_HOST
@@ -77,6 +115,13 @@ part_kept_t const *part_kept(part_keep_t const *k)
 #include "giac_run.h"
 #include <gint/kmalloc.h>
 
+char *part_texts(part_kept_t const *k, int *len)
+{
+    uint8_t const *z = k->raw;              /* (coldlink.py: how many packed bytes, the bytes) */
+    char *o = part_malloc((size_t)k->n + 1);
+    *len = o && zinflate_packed((uint8_t *)o, k->n, z + 4, z[0] << 24 | z[1] << 16 | z[2] << 8 | z[3]) == k->n ? k->n : 0;
+    return o;
+}
 extern part_t const part_list[];
 extern char const part_set[];           /* "CGSET:1a2b3c4d" */
 enum { PARTS_MAX = 24, PAGE = 4096, HEAD = 96, ROW = 32 };

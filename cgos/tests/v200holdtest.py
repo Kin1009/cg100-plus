@@ -118,6 +118,7 @@ LISTS = [
     ('calc-search', 'calc', 'SHIFT CATALOG', 'DIV COS DEL DEL'), ('catalog', 'calc', 'CATALOG', 'OK BACK TOOLS'),
     ('catalog-all', 'calc', 'CATALOG UP OK', 'OK BACK BACK UP OK'), ('settings', 'calc', 'SETTINGS', ''), ('tools', 'calc', 'TOOLS', ''),
     ('science-search', 'os', 'CATALOG 7 XTT MUL MUL', 'DEL MUL DEL DEL MUL MUL'),       # MASS: the sciences' rows under the others
+    ('subject-search', 'computing', 'CATALOG POW XTT DIV XTT', 'DEL XTT DEL DEL DIV XTT'),       # DATA: rows two places high (V200SUBJSEARCH)
 ]
 LOOKS = [('light', {}), ('dark', {'SIM_THEME': 'dark'}), ('french', {'SIM_LANG': 'fr'}), ('dark-spanish', {'SIM_THEME': 'dark', 'SIM_LANG': 'es'}), ('large', {'SIM_LARGE': '1'}), ('femboy', {'SIM_THEME': 'Femboy Dark'})]
 def walk(a):

@@ -853,7 +853,9 @@ static int home_pick(void)
         if(k == K_OK || k == K_EXE) {
             int it = cell_item(sel);
             if(IS_SUBJ(it)) {
+                catalog_home_exit = search_lit = -1;
                 subject_open(it - SUBJ_CELL);
+                if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
                 link_watch(true);
                 key_wait_release();
                 was = -1;
@@ -904,7 +906,9 @@ static int home_pick(void)
                 if(subj_cell(a - APP_COUNT) >= 0) sel = subj_cell(a - APP_COUNT);
                 keep_visible();
                 draw();
+                catalog_home_exit = search_lit = -1;
                 subject_open(a - APP_COUNT);
+                if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;
                 link_watch(true);
                 key_wait_release();
                 was = -1;

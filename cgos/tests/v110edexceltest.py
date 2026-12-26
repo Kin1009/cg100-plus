@@ -140,9 +140,9 @@ DB = dict(SIM_APP='calc')      # Calculate's CATALOG > Formulae (row B)
 FORM = 'CATALOG FRAC'
 words = lambda r: [t for t in r['texts'] if not t.isdigit()]         # (without the rows' numbers)
 r = run(FORM, 1, **DB)
-check('Formulae with Edexcel', words(r)[-8:] == ['Formulae: Edexcel', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
+check('Formulae with Edexcel', words(r)[-9:] == ['Formulae: Edexcel', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values', 'Statistical Tables', 'Statistics Help'], r['texts'])
 r = run(FORM, 0, **DB)
-check('Formulae with AQA', words(r)[-6:] == ['Formulae', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
+check('Formulae with AQA', words(r)[-7:] == ['Formulae', '[CATALOG]: Search', 'A-level: Booklet', 'A-level: Must Know', 'GCSE: Formulae', 'Unit Circle', 'Exact Values'], r['texts'])
 def pieces(keys, board):
     r = run(keys + ' DOWN' * 110, board, **DB)
     out = []
@@ -227,7 +227,7 @@ check('a table opened from the booklet, BACK: the booklet, where it was', 'Stati
 #--- 5. the words ----------------------------------------------------------------------------------------------------
 def all_text(keys, board, **env): return ' '.join(t for f in run(keys, board, **env)['frames'] for x, y, t in f)
 SWEEP = [('Formulae', FORM + ' EXE' + ' RIGHT' * 18 + ' BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE BACK DOWN EXE', DB),
-         ('Help', 'EXE SHIFT TOOLS OK' + ' PGDOWN PGDOWN PGDOWN RIGHT' * 13 + ' PGDOWN' * 20, {'SIM_HELP': '1'}), ('the types', ' '.join(['HOME', 'ALPHA', '7'] + ['PGDOWN'] * 54), {}),
+         ('Help', 'EXE SHIFT TOOLS OK' + ' PGDOWN PGDOWN PGDOWN RIGHT' * 13 + ' PGDOWN' * 20, {'SIM_HELP': '1'}), ('the types', ' '.join(['HOME', 'ALPHA', '7'] + ['PGDOWN'] * 90), {}),
          ('search', ' '.join(['HOME', 'CATALOG'] + word('formulae')), {})]
 for n, k, env in SWEEP:
     e, q = all_text(k, 1, **env), all_text(k, 0, **env)

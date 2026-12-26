@@ -39,7 +39,7 @@ typedef struct {
     struct { uint16_t ptr, cnt, size; } in[2];          /* a row that has a table of its own: where its address is, where its number of rows
                                                            (one byte), and the bytes of one of those; size 0: it has none */
     uint16_t texts, text[2];                            /* the texts to keep of each (inner) row, by where their addresses are */
-    uint16_t raw;                                       /* 1: the rows themselves too, their texts the kept ones */
+    uint16_t raw;                                       /* 1: the rows themselves too, their texts the kept ones; 2: PART_TEXTS, below */
 } part_keep_t;
 typedef struct { int32_t n; char const *const *text; void const *raw; } part_kept_t;     /* n rows, texts for each ("" for none) */
 
@@ -81,6 +81,16 @@ static inline void *part_malloc(size_t size)
 #define PART_THERE(name) part_there_(NULL, #name)
 #define PART_QUIET(name) (part_open_(NULL, #name) == PART_OK)
 #define PART_WHY(name) part_why(part_open_(NULL, #name))
+#endif
+/* V200SUBJSEARCH: long texts of a closed part (its notes), packed in the core until something looks inside them. In the part's file a PART_KEEP
+   with .raw = 2: its first text is a text, its second a table of lines that ends with 0. Here they are all of them, a row's behind the row's
+   before it, each with its 0 and the lines of one joined by newlines; free it. NULL: no memory */
+#if defined CG_COLD
+char *part_texts(part_kept_t const *k, int *len);
+#define PART_TEXTS(name, len) ({ extern part_kept_t const part_kept_##name; part_texts(&part_kept_##name, len); })
+#else
+char *part_texts(part_keep_t const *k, int *len);
+#define PART_TEXTS(name, len) ({ extern part_keep_t const part_keep_##name; part_texts(&part_keep_##name, len); })
 #endif
 #define PART_KEEP(name) extern part_keep_t const part_keep_##name; part_keep_t const part_keep_##name
 #if defined CG_COLD

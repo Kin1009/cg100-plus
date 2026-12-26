@@ -15,6 +15,8 @@
 #include "theme.h"
 #include "readtext.h"
 #include "undo.h"
+#include "subject.h"
+#include "sci.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -115,6 +117,7 @@ static bool enter_tool(cs_tool_t const *t)
 
 char const *cs_txt(int i) { return S->v[i]; }
 int cs_opt(int i) { return *choice(i); }
+char const *cs_page(void) { return T->page; }
 int cs_nlines(void) { return S->np; }
 char const *cs_line(int k) { return S->p[k]; }
 
@@ -789,19 +792,28 @@ static void draw_result(void)
     read_bar(&pg, rtop);
     rt_sign();
 }
-/* V200FONT: other letters: the line at the top stays there */
-static void show_again(void)
+/* the place in the text that is at the top (0: the title), and back to one */
+static int show_place(void)
 {
-    read_page_t pg = res_page();
+    read_page_t const pg = res_page();
     int const i = read_line(&pg, rtop);
-    uint32_t const at = (uint32_t)rt_hold(rtop && i < nd ? (int)dl[i].at + 1 : 0);      /* (0: the title) */
-    show_lines();
+    return rtop && i < nd ? (int)dl[i].at + 1 : 0;
+}
+static void show_from(uint32_t at)
+{
     if(!at) { rtop = 0; return; }
     int j = nd - 1;
     while(j > 0 && dl[j].at + 1 > at) j--;
-    pg = res_page();
+    read_page_t const pg = res_page();
     rtop = pg.stays ? j : j + 1;
     if(rtop > read_last(&pg)) rtop = read_last(&pg);
+}
+/* V200FONT: other letters: the line at the top stays there */
+static void show_again(void)
+{
+    uint32_t const at = (uint32_t)rt_hold(show_place());
+    show_lines();
+    show_from(at);
 }
 
 //--- Keys ---------------------------------------------------------------------------------------------
@@ -926,18 +938,21 @@ static void f_put(void const *d, int size)
 static undo_grid_t const f_undo = { f_snap, f_put, 1 };
 static void step(void) { if(!stepped) undo_grid_save(&f_undo); stepped = true; }
 
-static void form_tools(void)
+static bool find_here(bool result);
+static bool form_tools(void)               /* true: HOME */
 {
-    popitem_t it[4];
-    int act[4], n = 0, r = rows[line];
+    popitem_t it[5];
+    int act[5], n = 0, r = rows[line];
     if(T->example) { it[n] = (popitem_t){ "Example", NULL, 0 }; act[n++] = 0; }
     if(LINE(r)) {
         it[n] = (popitem_t){ "Insert Line", NULL, 0 }; act[n++] = 1;
         it[n] = (popitem_t){ "Delete Line", NULL, 0 }; act[n++] = 2;
     }
     it[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 3;
+    it[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 4;
     int p = popup_list("TOOLS", it, n, 0, draw_form);
-    if(p < 0 || (act[p] == 3 && !popup_clear_all(draw_form))) return;
+    if(p < 0 || (act[p] == 3 && !popup_clear_all(draw_form))) return false;
+    if(act[p] == 4) { draw_form(); return find_here(false); }
     stepped = false;
     step();
     stepped = false;
@@ -959,6 +974,7 @@ static void form_tools(void)
         line = top = 0;
         fresh = true;
     }
+    return false;
 }
 
 /* CRITSUBJECTSFIX: SHIFT 0 on a result: its answers, and the value of the one picked (calc.c, clip_value) */
@@ -972,11 +988,14 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
 }
 
 /* a tool's screens; true: HOME */
+static int go_line = -1;                /* V200SUBJSEARCH: the line of a page of facts to begin at */
 static bool run_form(void)
 {
     line = top = 0;
     fresh = true;
     bool result = !T->nf && execute(), home = false, locked = false;
+    if(result && go_line > 0 && go_line < nl) show_from(ln[go_line].at + 1);
+    go_line = -1;
     if(!T->nf && !result) return false;
     undo_grid_drop();
     stepped = false;
@@ -993,6 +1012,12 @@ static bool run_form(void)
         int mod = keypad_mod();
         if(k == K_SHIFT || k == K_ALPHA) { keypad_type(&(cursor_t){ NULL, 0 }, k); continue; }
         if(mod == MOD_SHIFT || mod == MOD_ALPHA) keypad_mod_clear();
+        int const r = result || line >= nrows ? -1 : rows[line];
+        if(k == K_CATALOG && (r < 0 || kind_of(r) == CF_CHOICE || kind_of(r) == CF_SHEET)) {      /* (no value is typed there) */
+            if(locked) cs_lock(locked = false);
+            if(find_here(result)) { home = true; break; }
+            continue;
+        }
         if(result) {
             if(k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN) { read_page_t const pg = res_page(); rtop = read_key(&pg, k, rtop); }
             else if(rt_tools(k, draw_result)) show_again();
@@ -1007,7 +1032,7 @@ static bool run_form(void)
         list_rows();
         int i = rows[line];
         if(k == K_BACK) break;
-        if(k == K_TOOLS) { form_tools(); continue; }
+        if(k == K_TOOLS) { if(locked) cs_lock(locked = false); if(form_tools()) { home = true; break; } continue; }
         if(k == K_UNDO || k == K_REDO) { undo_grid(&f_undo, k); locked = false; continue; }      /* (SHIFT let go of the letters' lock) */
         if(k == K_UP || k == K_DOWN || k == K_EXE || k == K_OK) stepped = false;
         if(k == K_UP || k == K_DOWN) { line = list_step(k, line, nrows); fresh = line < nrows && rows[line] < 100; continue; }
@@ -1079,8 +1104,49 @@ static bool run_form(void)
 //--- The lists ----------------------------------------------------------------------------------------
 
 static cs_topic_t const *lt;
+static bool list_find(void);
 static char const *topic_name(int i, bool list) { return list ? TOPIC(i)->list : TOPIC(i)->name; }
 static char const *tool_name(int i, bool list) { return list ? lt->t[i].list : lt->t[i].name; }
+
+/* V200SUBJSEARCH: a topic found by the search: its list, over the results */
+static bool topic_open(int g)
+{
+    int at = 0, top = 0;
+    while(1) {
+        cs_topic_t const *const t = lt = TOPIC(g);
+        menu_find = list_find;
+        int p = menu_list(t->name, tool_name, t->n, &at, &top);
+        if(p < 0) return p == -2;
+        if(enter_tool(&t->t[at]) && run_form()) return true;
+    }
+}
+/* CATALOG in the subject's lists and forms. What is found opens over this screen with the same variables, so they are put back; a result is
+   worked out again */
+static bool find_here(bool result)
+{
+    find_t *f = calloc(1, sizeof *f);
+    if(!f) return false;
+    f->subject = sub ? SJ_FURTHER : SJ_CS;
+    f->name = sub ? sub->title : subjects[SJ_CS].name;
+    f->first = sci_count() + NSJ + (sub ? cs_facts_first() + cs_facts.n : 0);      /* (as catalog.c numbers them) */
+    f->open = topic_open;
+    for(int i = 0; i < NTOPICS; i++) find_topic(f, TOPIC(i)->name, TOPIC(i)->n);
+    cs_subject_t const *sub0 = sub;
+    cs_topic_t const *lt0 = lt;
+    cs_tool_t const *T0 = T;
+    state_t *S0 = S;
+    int const line0 = line, top0 = top, at0 = result ? show_place() : 0, rx0 = rx;
+    bool const fresh0 = fresh;
+    lines_free();
+    bool home = find_in_subject(f);
+    free(f);
+    sub = sub0; lt = lt0; T = T0; S = S0;
+    if(result && !home) { execute(); show_from((uint32_t)at0); rx = rx0; }
+    line = line0; top = top0; fresh = fresh0;
+    stepped = false;
+    return home;
+}
+static bool list_find(void) { return find_here(false); }
 
 static bool run_subject(char const *title)
 {
@@ -1093,6 +1159,7 @@ static bool run_subject(char const *title)
     while(1) {
         if(!in) {
             deep = 0;
+            menu_find = list_find;
             int p = menu_list(title, topic_name, NTOPICS, &g, &gt);
             if(p < 0) return p == -2;
             at = top = 0;
@@ -1101,6 +1168,7 @@ static bool run_subject(char const *title)
             lt = TOPIC(g);
             if(in < 2) {
                 deep = 1;
+                menu_find = list_find;
                 int p = menu_list(lt->name, tool_name, lt->n, &at, &top);
                 if(p == -2) return true;
                 if(p < 0) break;
@@ -1113,15 +1181,22 @@ static bool run_subject(char const *title)
     }
 }
 
-bool cs_run(void) { LATE(cs); return run_subject("Computer Science"); }
+/* (each of these may be opened by a search over the other subject's screens: that is on show again after it) */
+static bool back_to(cs_subject_t const *was, bool home) { sub = was; return home; }
+bool cs_run(void)
+{
+    LATE(cs);
+    cs_subject_t const *was = sub;
+    sub = NULL;
+    return back_to(was, run_subject("Computer Science"));
+}
 bool cs_run_for(cs_subject_t const *s)
 {
     LATE(cs);
+    cs_subject_t const *was = sub;
     sub = s;
     db_resume = false;
-    bool home = run_subject(s->title);
-    sub = NULL;
-    return home;
+    return back_to(was, run_subject(s->title));
 }
 
 static cs_tool_t const *tool_at(int k)
@@ -1140,16 +1215,24 @@ void cs_num(char *t, int size, double v)
 }
 bool cs_open_tool(int i)
 {
+    return cs_open_at(i, -1);
+}
+bool cs_open_at(int i, int from)
+{
     LATE(cs);
-    return enter_tool(tool_at(i)) && run_form();
+    cs_subject_t const *was = sub;
+    sub = NULL;
+    go_line = from;
+    bool home = enter_tool(tool_at(i)) && run_form();
+    go_line = -1;
+    return back_to(was, home);
 }
 bool cs_open_for(cs_subject_t const *s, int i)
 {
     LATE(cs);
+    cs_subject_t const *was = sub;
     sub = s;
-    bool home = enter_tool(tool_at(i)) && run_form();
-    sub = NULL;
-    return home;
+    return back_to(was, enter_tool(tool_at(i)) && run_form());
 }
 
 bool cs_numbers(void (*behind)(void))

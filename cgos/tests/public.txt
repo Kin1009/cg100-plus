@@ -45,8 +45,8 @@ fix7mechtest 78 0 9
 fndisttest 1799 16 5 image
 fntest 1870 0 2
 gcsealgtest 54 0 4
-gcseboardtest 268 16 60 image
-gcsecardtest 121 0 20
+gcseboardtest 268 16 65 image
+gcsecardtest 121 0 23
 gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
@@ -64,9 +64,9 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 18 0 3
-latetest 2057 0 532
-lettertest 3264 542 236 image
+latecalltest 19 0 3
+latetest 2069 0 577
+lettertest 3264 542 233 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
@@ -171,8 +171,8 @@ v110audituitest 57 2 3 image
 v110colourtest 0 0 1 image emulator private
 v110conictest 112 0 25
 v110dailytest 81 0 4
-v110edexceltest 126 26 10 image
-v110filestest 37 2 6 image installer
+v110edexceltest 126 26 11 image
+v110filestest 37 2 5 image installer
 v110fixtest 98 0 4
 v110fmmechtest 195 0 15
 v110fmpuretest 154 0 12
@@ -238,7 +238,7 @@ v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
 v200geomboxtest 161 0 33
-v200holdtest 162 28 16 image counter
+v200holdtest 174 28 21 image counter
 v200hometiletest 127 0 160
 v200keyreptest 302 0 20
 v200kin173test 225 0 19
@@ -263,6 +263,8 @@ v200stoptest 230 17 11 image emulator
 v200subjtest 367 2 12 counter
 v200syruptest 86 0 2
 v200subjtest 367 2 13 counter
+v200subjsearchtest 287 0 14
+v200subjtest 367 2 12 counter
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4
