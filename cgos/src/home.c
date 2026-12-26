@@ -208,6 +208,11 @@ static void draw_badge(int x, int y, char c, bool selected)
 static void draw_solve(int x, int y, bool selected)
 {
     dsubimage(x, y, &img_home_solve, 0, selected ? CELL_H : 0, CELL_W, CELL_H, DIMAGE_NONE);
+    if(lang_cur) {      /* V200LANGTEXT: the picture's own name is English */
+        char const *t = TR("Question");
+        os_fill(x, y + 44, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
+        os_text_raw(x + (CELL_W - os_text_raw_width(OSF_NARROW, t)) / 2, y + 45, OSF_NARROW, OS_BLACK, t);
+    }
     draw_badge(x, y, 'M', selected);      /* (the picture itself has another one) */
     if(selected) lit_tile(x, y);
 }

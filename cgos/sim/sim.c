@@ -22,12 +22,53 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
+#include <stdint.h>
 #include <setjmp.h>
 #include <math.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
 #include "osfont.h"
+/* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
+char const *sim_own_dir(void)
+{
+    static char d[400];
+    if(!d[0]) {
+#ifdef __APPLE__
+        uint32_t n = sizeof d;
+        if(_NSGetExecutablePath(d, &n)) d[0] = 0;       /* (macOS has no /proc) */
+#else
+        ssize_t n = readlink("/proc/self/exe", d, sizeof d - 1);
+        d[n > 0 ? n : 0] = 0;
+#endif
+        char *s = strrchr(d, '/');
+        if(s) *s = 0;
+    }
+    return d;
+}
+/* unlz.S for the PC (lib/host/lzpack.c says how it is packed) */
+int unlz(uint8_t *out, uint8_t const *z, int n)
+{
+    uint8_t *o = out;
+    uint8_t const *e = z + n;
+    unsigned off = 0;
+    while(1) {
+        unsigned t = *z++, l = t >> 6, c = t & 7;
+        if(l == 3) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        while(l--) *o++ = *z++;
+        if(z >= e) return (int)(o - out);
+        if(c >= 4) { off = (z[0] | z[1] << 8) + ((c - 4) << 16) + 1; z += 2; }
+        else if(c) off = *z++ + ((c - 1) << 8) + 1;
+        l = t >> 3 & 7;
+        if(l == 7) { while(*z == 255) { l += 255; z++; } l += *z++; }
+        for(l += c >= 4 ? 3 : 2; l--; o++) *o = o[-(int)off];
+    }
+}
+
 /* V200LANG: SIM_LANGLOG=1: each text drawn, "LANG app x y font width-in-English width|English|as drawn" */
 void sim_lang_log(int x, int y, int font, char const *en, char const *t)
 {
@@ -40,9 +81,13 @@ void sim_lang_log(int x, int y, int font, char const *en, char const *t)
         fputc(k ? '\n' : '|', stderr);
     }
 }
-/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once */
+/* V200LANG: SIM_LANGMISS=<file>: each text drawn or measured that has no translation, once.
+   V200LANGTEXT: SIM_LANGTRACE=<words>: who asks for the first one with these words in it (addresses, for addr2line) */
+#include <execinfo.h>
 void sim_lang_miss(char const *s)
 {
+    char const *who = getenv("SIM_LANGTRACE");
+    if(who && strstr(s, who)) { void *b[24]; fprintf(stderr, "LANGTRACE %s\n", s); backtrace_symbols_fd(b, backtrace(b, 24), 2); unsetenv("SIM_LANGTRACE"); }
     static FILE *f; static int on = -1;
     static char *seen[8192]; static int n;
     if(on < 0) { char const *p = getenv("SIM_LANGMISS"); on = p != NULL; if(p) f = fopen(p, "a"); }
@@ -139,9 +184,51 @@ void sim_raw_log(int x, int y, int font, char const *str)
 }
 #ifdef SIM_WRAP_TEXT      /* (build.sh; the harnesses that compile sim.c themselves leave it out) */
 int __real_os_text(int x, int y, osfont_t font, uint16_t color, char const *str);
+/* V200LANGTEXT: SIM_FITLOG=<file>: each text that does not fit where it is drawn, once: "EDGE x y font px|English|as drawn"
+   (it runs past the screen's side by px), "INK ..." (drawn over px pixels that are there already: another text, a frame) or
+   "ROW ..." (a list's row that reaches its arrow, where the English one does not) */
+static void fit_log(int x, int y, osfont_t font, char const *en, char const *t)
+{
+    static FILE *f; static int on = -1;
+    static uint32_t seen[4096]; static int n;
+    if(on < 0) { char const *p = getenv("SIM_FITLOG"); on = p != NULL; if(p) f = fopen(p, "w"); }
+    if(!on || !f || !*t) return;
+    if(*t == LANG_MARK && strchr(t + 1, LANG_MARK)) t = strchr(t + 1, LANG_MARK) + 1;
+    int w = os_text_raw_width(font, t), end = x + w - (getenv("SIM_FULL") ? 396 : 390), ink = 0;
+    int h0 = 3, h1 = font == OSF_MATH ? 17 : 14;
+    int lx = x > 0 ? x : 0, rx = x + w - 2 < DWIDTH ? x + w - 2 : DWIDTH;
+    if(rx > lx && y + h0 >= 0 && y + h1 < DHEIGHT) {
+        uint16_t bg = gint_vram[(y + h0) * DWIDTH + lx];
+        int same = 0, all = 0;
+        for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) { all++; same += gint_vram[r * DWIDTH + c] == bg; }
+        if(same * 2 < all) { bg = gint_vram[(y + h0) * DWIDTH + rx - 1]; same = 0; for(int r = y + h0; r < y + h1; r++) for(int c = lx; c < rx; c++) same += gint_vram[r * DWIDTH + c] == bg; }
+        ink = all - same;
+    }
+    /* a list's row in the maths font: its arrow is at x 372 */
+    int row = font == OSF_MATH && x - OS_X >= 18 && x - OS_X <= 24 && x - OS_X + os_text_raw_width(font, en) <= 374 ? x - OS_X + w - 374 : 0;
+    for(int k = 0; k < 3; k++) {
+        int v = k == 2 ? row : k ? ink : end;
+        if(v <= (k ? 0 : 1)) continue;
+        uint32_t h = 2166136261u + (uint32_t)k;
+        for(char const *p = en; *p; p++) h = (h ^ (uint8_t)*p) * 16777619u;
+        int i = 0;
+        while(i < n && seen[i] != h) i++;
+        if(i < n || n >= 4096) continue;
+        seen[n++] = h;
+        fprintf(f, "%s %d %d %d %d", k == 2 ? "ROW" : k ? "INK" : "EDGE", x - OS_X, y - OS_Y, font, v);
+        for(int q = 0; q < 2; q++) {
+            fputc('|', f);
+            for(unsigned char const *p = (unsigned char const *)(q ? t : en); *p; p++) fprintf(f, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);
+        }
+        fputc('\n', f);
+        fflush(f);
+    }
+}
 int __wrap_os_text(int x, int y, osfont_t font, uint16_t color, char const *str)
 {
-    sim_raw_log(x, y, font, lang_cur ? lang_find(str) : str);
+    char const *shown = lang_cur ? lang_find(str) : str;
+    fit_log(x, y, font, str, shown);
+    sim_raw_log(x, y, font, shown);
     return __real_os_text(x, y, font, color, str);
 }
 /* V101SHEET: the Spreadsheet's cells in view (small maths font, drawn a glyph at a
@@ -2494,6 +2581,16 @@ int main(int argc, char **argv)
         return 0;
     }
     keys = argv + 1; nkeys = argc - 1;
+    if(getenv("SIM_TRFILE")) {              /* V200LANGTEXT: each text of a file (a zero after each) as it would be drawn, the same way to stdout */
+        FILE *f = fopen(getenv("SIM_TRFILE"), "rb");
+        char s[2048];
+        for(int c, n = 0; f && (c = fgetc(f)) != EOF; ) {
+            if(n < (int)sizeof s - 1) s[n++] = (char)c;
+            if(!c) { s[n - 1] = 0; fputs(TR(s), stdout); putchar(0); n = 0; }
+        }
+        return 0;
+    }
+    if(getenv("SIM_FITALL")) { extern void xq_fit_all(void) __attribute__((weak)); extern void catalog_fit_all(void) __attribute__((weak)); if(xq_fit_all) xq_fit_all(); if(catalog_fit_all) catalog_fit_all(); extern void sci_fit_all(void) __attribute__((weak)); extern void cs_fit_all(void) __attribute__((weak)); extern void learn_fit_all(void) __attribute__((weak)); if(sci_fit_all) sci_fit_all(); if(cs_fit_all) cs_fit_all(); if(learn_fit_all) learn_fit_all(); extern void help_fit_all(void) __attribute__((weak)); if(help_fit_all) help_fit_all(); extern void onb_fit_all(void) __attribute__((weak)); extern void cg_fit_all(void) __attribute__((weak)); if(onb_fit_all) onb_fit_all(); if(cg_fit_all) cg_fit_all(); return 0; }
     sim_argc = argc; sim_argv = argv;
 
     atexit(batlog_out);         /* BATLOG1 */

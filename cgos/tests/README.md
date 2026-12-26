@@ -81,11 +81,14 @@
 
 - v200langtest.py (V200LANG): the languages. Every case in the private references `ref/v200lang/cases.txt` ("fr|keys")
   is replayed with `SIM_LANG=fr` and compared with the real OS's frame in that language; then the user's own text (never
-  translated), sentences with numbers, search with and without accents, and `tools/langlist.py --new`: a text that is
-  new in the sources and not in `tools/langlist.txt` FAILS it (run `python3 tools/langlist.py` to list it).
+  translated), sentences with numbers, search with and without accents, and `tools/langpack.py --check`: a text in the sources that has no
+  translation in `lang/xx.tsv` and is not in `lang/same.txt` (stays English in every language) FAILS it.
   `SIM_LANG=en|fr|es|it|pt|nl`: CG100+ in that language; `SIM_OSLANG=..`: the language the OS is in;
   `SIM_LANGMISS=file`: every text drawn with no translation is added to the file.
 
+- v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the five languages (`lang/xx.tsv`): nothing cut on any form or search row, no text over
+  another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
+  characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs
@@ -345,7 +348,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   that menus, lists, forms and results have the same pixels with it on and off. The other suites have it off (run.sh, SIM_SMOOTHTEXT=0).
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
-- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Supporters (every name, scrolling, + off).
+- `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
 

@@ -578,6 +578,14 @@ static void val_text(int i, char *t, int size)       /* field i's value as a lin
         typed_text(S->txt[i], t, size);
     else num_text(val[i], 0, t, size);
 }
+/* V200LANGTEXT: field i as the Working writes it, its word in the language ("c(stock)"); in t: the lookup's own place is taken again soon */
+static char const *sh_of(int i, char *t, int size)
+{
+    char const *s = F->f[i].sh ? F->f[i].sh : F->f[i].name;
+    if(!lang_cur) return s;
+    snprintf(t, (size_t)size, "%s", TR(s));
+    return t;
+}
 static void tree(int n, bool num, int prec)
 {
     nd_t const *p = &nd[n];
@@ -585,8 +593,8 @@ static void tree(int n, bool num, int prec)
     if(p->op == 'n') { char t[24]; snprintf(t, sizeof t, "%.10g", p->v); tx(t); return; }
     if(p->op == 's') {
         int i = field_of(p->s);
-        if(!num) { tx(F->f[i].sh ? F->f[i].sh : F->f[i].name); return; }
-        char t[40];
+        char t[64];
+        if(!num) { tx(sh_of(i, t, sizeof t)); return; }
         val_text(i, t, sizeof t);
         bool wrap = (t[0] == '-' && prec > 0) || (prec > 2 && strstr(t, S_X));
         if(wrap) tx("(");
@@ -800,7 +808,8 @@ static void convert_line(int i)                         /* a typed value in the 
     sci_field_t const *f = &F->f[i];
     if((conv_done >> i & 1) || !shown(i) || !given(i)) return;
     conv_done |= 1u << i;
-    char const *sh = f->sh ? f->sh : f->name;
+    char st[64];
+    char const *sh = sh_of(i, st, sizeof st);
     char t[40];
     if((f->flags & SF_MR) && isalpha((unsigned char)S->txt[i][0] == '(' ? 'A' : (unsigned char)S->txt[i][0])) {
         sci_mol_t m;
@@ -876,6 +885,8 @@ static void step_lines(int k, bool final)
     tree(t, false, 0);
     bool once = strlen(sh) == strlen(F->f[u].name);     /* ("Theoretical mass: theoretical mass=": once) */
     for(char const *a = sh, *b1 = F->f[u].name; once && *a; a++, b1++) once = tolower((unsigned char)*a) == tolower((unsigned char)*b1);
+    char st[64];
+    sh = sh_of(u, st, sizeof st);
     if(once) sci_line("%s=%s", sh, tb);
     else sci_line("%s: %s=%s", F->f[u].name, sh, tb);
     tn = 0;
@@ -1585,7 +1596,7 @@ static bool page_maths(char const *s) { return !rt_smooth() || (ls == &sci_gcse 
 static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
     if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
-    return x + rt_text(FR_X + x, FR_Y + y + 1, c, TR(s), bold);
+    return x + rt_text(FR_X + x, FR_Y + y + 1, c, pg_rows ? TR(s) : s, bold);      /* (a note is in the language already) */
 }
 static int page_width(char const *s, bool bold) { return page_maths(s) ? maths_width(OSF_MENU, s) : rt_width(TR(s), bold); }
 
@@ -1667,6 +1678,8 @@ static bool read_page(char const *title, char const *const *page, char const *no
     bool keep = rr != NULL;
     rrow_t *rr0 = rr;
     int nrr0 = nrr, rtop0 = rtop, nrex0 = nrex;
+    char *own = lang_list(note);            /* V200LANGTEXT: whole, then wrapped */
+    if(own) note = own;
     int start = 0;                          /* where that line begins in a note */
     if(note) for(int k = from; k > 0 && note[start]; start++) k -= note[start] == '|';
     pg_top = page_set(title, page, note, start);
@@ -1705,6 +1718,7 @@ static bool read_page(char const *title, char const *const *page, char const *no
         else pg_top = read_key(&pg, k, pg_top);
     }
     note_free();
+    free(own);
     pg_title = pg_note = NULL;              /* (they are the subject's: tests/latetest.py) */
     pg_rows = NULL;
     if(keep) { rr = rr0; nrr = nrr0; rtop = rtop0; nrex = nrex0; }
@@ -2445,6 +2459,15 @@ static sci_group_t const *lg;
 static char const *group_name(int i, bool list) { return list ? ls->groups[i].list : ls->groups[i].name; }
 static char const *form_name(int i, bool list) { return list ? lg->forms[i].list : lg->forms[i].name; }
 #ifdef M2_HOST
+void sci_fit_all(void)
+{
+    LANG_OURS;
+    for(int k = 0; k < NSUBJ; k++) for(int g = 0; g < subj[k].s->ngroups; g++) {
+        sci_group_t const *p = &subj[k].s->groups[g];
+        menu_name_fit(p->name, p->list);
+        for(int j = 0; j < p->n; j++) menu_name_fit(p->forms[j].name, p->forms[j].list);
+    }
+}
 /* for tests/scitest.py: every form's fields, options and units, as the table has them */
 static void dump(void)
 {
@@ -2518,6 +2541,7 @@ static bool find_here(void)
 bool sci_run(sci_subject_t const *which)
 {
     LATE(sci);
+    LANG_OURS;
 #ifdef M2_HOST
     if(getenv("SIM_SCIDUMP")) dump();
 #endif
@@ -2562,6 +2586,7 @@ bool sci_open(int i) { LATE(sci); return sci_open_at(i, -1); }
 bool sci_open_at(int i, int from)
 {
     LATE(sci);
+    LANG_OURS;
     int s = 0, k = i;
     while(s < NSUBJ && k >= forms_of(s)->n) k -= forms_of(s++)->n;
     if(s == NSUBJ) return false;

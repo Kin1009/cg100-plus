@@ -34,6 +34,7 @@
 #include "readtext.h"
 #include "lines.h"
 #include <stdlib.h>
+#include <stdio.h>
 #include <math.h>
 #include <string.h>
 
@@ -762,28 +763,39 @@ static void draw_licence(void)
     for(int i = 0; i < (int)(sizeof licence_lines / sizeof *licence_lines); i++)
         os_text(FR_X + licence_lines[i].x, FR_Y + licence_lines[i].y, OSF_NARROW, OS_BLACK, licence_lines[i].s);
 }
-/* SYRUP: Version > TOOLS > Supporters: who boosts the Casio Unlocked server. ONE MORE: a line more here, at the end.
-   Nothing in CG100+ depends on being in it. More than fit: UP / DOWN scroll (the simulator: SIM_SUPPORTERS=n repeats them) */
-static char const *const supporters[] = {
-    LANG_RAW("OverheatedSyrup"),
+/* CONTRIBUTORS (Sayer, 26 Dec: "all named contributors and overheated syrup at the bottom, not just him"; it was Supporters, SYRUP):
+   Version > TOOLS > Contributors: who made CG100+ and what, as the README's Credits; then who is thanked. ONE MORE: a line more, above
+   the heading or at the end. Nothing in CG100+ depends on being in it. More than fit: UP / DOWN scroll (SIM_SUPPORTERS=n: that many rows) */
+static struct { char const *name, *what; } const contributors[] = {
+    { LANG_RAW("PointOfPressure"), "Maintainer" },
+    { LANG_RAW("Criftal"), "Subjects, GCSE, statistics" },
+    { LANG_RAW("Kin1009"), "Python 1.29, file tools" },
+    { LANG_RAW("bash-zip"), "Simulator" },
+    { NULL, "Thanks to" },          /* a heading */
+    { LANG_RAW("OverheatedSyrup"), "Server boost, early testing" },
 };
-#define SUP_Y 84                /* the first name's row; 24 px each */
+#define SUP_Y 54                /* the first row; 24 px each */
+#define SUP_N ((int)(sizeof contributors / sizeof *contributors))
 static int sup_top;
 static int sup_count(void)
 {
 #ifdef M2_HOST
     if(getenv("SIM_SUPPORTERS")) return atoi(getenv("SIM_SUPPORTERS"));
 #endif
-    return (int)(sizeof supporters / sizeof *supporters);
+    return SUP_N;
 }
 static int sup_vis(void) { return (FR_H - SUP_Y) / 24; }
-static void draw_supporters(void)
+static void draw_contributors(void)
 {
-    title("Supporters");
-    os_text(FR_X + 8, FR_Y + 52, OSF_MENU, OS_BLACK, "Thank you for boosting Casio Unlocked");
+    title("Contributors");
     int n = sup_count();
-    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end())
-        os_text(FR_X + 18, FR_Y + y, OSF_MATH, OS_BLACK, supporters[i % (int)(sizeof supporters / sizeof *supporters)]);
+    for(int i = sup_top, y = SUP_Y; i < n && page_row(y, 24, SUP_Y, TO_PAGE); i++, y += 24, page_row_end()) {
+        int const k = i % SUP_N, r = i / SUP_N;         /* (r: more than there are, for a test: each less its first letters, no two alike) */
+        char const *who = contributors[k].name ? contributors[k].name + r : NULL, *what = contributors[k].what + r;
+        if(!who) { os_text(FR_X + 8, FR_Y + y, OSF_MENU, OS_BLACK, what); continue; }
+        os_text(FR_X + 18, FR_Y + y, OSF_MENU, OS_BLACK, who);
+        os_text(FR_X + 178, FR_Y + y, OSF_NARROW, OS_BLACK, what);
+    }
     scrollbar(n, sup_vis(), sup_top);
 }
 static os_next_t text_page(void (*draw)(void))
@@ -794,8 +806,8 @@ static os_next_t text_page(void (*draw)(void))
         int k = key_wait();
         if(k == K_HOME) return GO_HOME;
         if(k == K_BACK || k == K_LEFT || k == K_EXE || k == K_OK) return GO_QUIT;
-        if(draw == draw_supporters && k == K_DOWN && sup_top < sup_count() - sup_vis()) sup_top++;
-        if(draw == draw_supporters && k == K_UP && sup_top > 0) sup_top--;
+        if(draw == draw_contributors && k == K_DOWN && sup_top < sup_count() - sup_vis()) sup_top++;
+        if(draw == draw_contributors && k == K_UP && sup_top > 0) sup_top--;
     }
 }
 
@@ -843,14 +855,14 @@ static os_next_t version_page(void)
             /* V1GIAC: the licence's notice (GPL-3 section 5(d)) as one more Tools item, with the extras only
                (Casio's own list stays one item). V101TLB: in both builds (CG100+ is GPL-3 without giac too),
                a page of its own with where the source is */
-            static popitem_t const t[5] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Supporters", NULL, 0 }, { "Exact Maths", NULL, 0 }, { "Self-test", NULL, 0 } };
+            static popitem_t const t[5] = { { "OS Update", NULL, 0 }, { "Licence", NULL, 0 }, { "Contributors", NULL, 0 }, { "Exact Maths", NULL, 0 }, { "Self-test", NULL, 0 } };
             int p = sys_list("Tools", t, !os_extras ? 1 : PART_THERE(test) ? 5 : 4, draw_version);
             if(p == 0) link_update(draw_version);       /* V200CABLE: Casio's own, as Link's */
             else if(p == 3) { if(exact_page() == GO_HOME) return GO_HOME; }
             else if(p == 4) { if(st_page()) return GO_HOME; }       /* V200SELFTEST */
             else if(p > 0) {
                 sup_top = 0;
-                if(text_page(p == 1 ? draw_licence : draw_supporters) == GO_HOME) return GO_HOME;
+                if(text_page(p == 1 ? draw_licence : draw_contributors) == GO_HOME) return GO_HOME;
             }
         }
     }
@@ -890,7 +902,17 @@ static void pick_language(int p)
 {
     /* V200LANG: an OS whose texts are not where they are known to be (lang.c) */
     if(!lang_known()) { if(p != 0) popup_message("English only: the texts of", "this OS version are not known", draw_language); }
-    else lang_choose(lang_order[p]);
+    else {
+        lang_choose(lang_order[p]);
+        /* V200LANGTEXT: without its file CG100+'s own texts stay English: said in the language, with what is missing */
+        static char const *const without[LANG_COUNT][2] = { { NULL, NULL },
+            { LANG_RAW("Textes de CG100+ en anglais"), LANG_RAW("(CGLANGFR.CGP manque)") },
+            { LANG_RAW("Textos de CG100+ en ingl\xe6\x0as"), LANG_RAW("(falta CGLANGES.CGP)") },
+            { LANG_RAW("Textos do CG100+ em ingl\xe6\x0bs"), LANG_RAW("(falta CGLANGPT.CGP)") },
+            { LANG_RAW("Testi di CG100+ in inglese"), LANG_RAW("(manca CGLANGIT.CGP)") },
+            { LANG_RAW("Teksten van CG100+ in Engels"), LANG_RAW("(CGLANGNL.CGP ontbreekt)") } };
+        if(lang_cur && os_extras && !lang_own_there()) popup_message(without[lang_cur][0], without[lang_cur][1], draw_language);
+    }
 }
 static void pick_country(int p) { country_choose(p); }
 
@@ -1112,7 +1134,9 @@ void sys_names_draw(char const name[2][UN_MAX + 1], int cur, bool open, int abc)
     char id[16] = "";
     website_id(id);
     char const *const label[4] = { "Password", "Username", "Organization", "ID" };
-    char const *const value[4] = { lock_exists() ? "On" : "None", name[0], name[1], id };
+    /* (in the languages: "None" of a password, which is a she in some; the names are what was typed: raw) */
+    char const *const pw = lock_exists() ? TR("On") : lang_cur ? TR("No password") : "None";
+    char const *const value[4] = { pw, name[0], name[1], id };
     title("Password & Username");
     for(int i = 0; i < 4; i++) {
         int y = 48 + 24 * i;
@@ -1125,8 +1149,8 @@ void sys_names_draw(char const name[2][UN_MAX + 1], int cur, bool open, int abc)
         os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, label[i]);
         int room = at_right(352) - 8 - os_text_width(OSF_MATH, label[i]) - 12;
         osfont_t f = OSF_MENU;
-        while(f == OSF_MENU && os_text_width(f, value[i]) > room) f = OSF_SMALL;
-        os_text_raw(FR_X + at_right(352) - os_text_width(f, value[i]), FR_Y + y + (f == OSF_MENU ? 3 : 7), f, fg, value[i]);
+        while(f == OSF_MENU && os_text_raw_width(f, value[i]) > room) f = OSF_SMALL;
+        os_text_raw(FR_X + at_right(352) - os_text_raw_width(f, value[i]), FR_Y + y + (f == OSF_MENU ? 3 : 7), f, fg, value[i]);
         if(!i) chevron(y, fg);
         else if(open && hl)
             for(int r = 0; r < 15; r++)
@@ -1240,6 +1264,18 @@ static cgrow_t const cg_all[] = {
     { NULL, PG_CG, CK_LINE, 0, 0, NULL },        /* what Advanced adds (advanced.c): only when it adds something */
 };
 #define CG_ALL (int)(sizeof cg_all / sizeof *cg_all)
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: a row's name against its switch or its chevron, in the language on show) */
+void cg_fit_all(void)
+{
+    for(int i = 0; i < CG_ALL; i++) if(cg_all[i].name) {
+        int w = 8 + os_text_width(OSF_MATH, cg_all[i].name), room = cg_all[i].kind == CK_TOG || cg_all[i].kind == CK_FULL ? 336 : 350;
+        if(w > room) fprintf(stderr, "FIT setting %d|%s|\n", w - room, cg_all[i].name);
+        w = cg_all[i].hint ? 8 + os_text_width(OSF_MENU, cg_all[i].hint) : 0;
+        if(w > 380) fprintf(stderr, "FIT setting's hint %d|%s|\n", w - 380, cg_all[i].hint);
+    }
+}
+#endif
 static char const *const cg_titles[] = { "Display Settings", "CG100+", "Power-off", "Cursor", "",
     "Look", "Movement", "Cursor", "Typing and Reading", "Extras" };
 _Static_assert(sizeof cg_titles / sizeof *cg_titles == PG_TOUR + SYS_TOUR_GROUPS, "a title for each group");
@@ -1663,7 +1699,7 @@ os_next_t sys_open(int page, int row)
     case SP_VERSION:
         if(row == 3) return exact_page();
         sup_top = 0;
-        return row ? text_page(row == 1 ? draw_licence : draw_supporters) : version_page();
+        return row ? text_page(row == 1 ? draw_licence : draw_contributors) : version_page();
     case SP_THEME:     return theme_page_at(row < 0 ? TP_PRIDE : row ? row - 1 : TP_NEW) ? GO_QUIT : GO_HOME;    /* (row: settings.c pride_open) */
     case SP_CURSOR:    return cg_page(PG_DISPLAY, SI_CARET);
     case SP_OFF:       return cg_page(PG_OFF, row);

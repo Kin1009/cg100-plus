@@ -153,6 +153,51 @@
     "CGMATHS.CGP"
    ],
    "storage": "15 MB"
+  },
+  "CGLANGFR.CGP": {
+   "version": "1",
+   "title": "Francais",
+   "about": "CG100+'s own words in French, for a calculator used in that language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "fr"
+  },
+  "CGLANGES.CGP": {
+   "version": "1",
+   "title": "Espanol",
+   "about": "CG100+'s own words in Spanish, for a calculator used in that language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "es"
+  },
+  "CGLANGPT.CGP": {
+   "version": "1",
+   "title": "Portugues",
+   "about": "CG100+'s own words in Portuguese, for a calculator used in that language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "pt"
+  },
+  "CGLANGIT.CGP": {
+   "version": "1",
+   "title": "Italiano",
+   "about": "CG100+'s own words in Italian, for a calculator used in that language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "it"
+  },
+  "CGLANGNL.CGP": {
+   "version": "1",
+   "title": "Nederlands",
+   "about": "CG100+'s own words in Dutch, for a calculator used in that language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "nl"
   }
  }
 }

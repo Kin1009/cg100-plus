@@ -152,14 +152,17 @@ with ThreadPoolExecutor(8) as ex:
     for w in ex.map(walk, jobs): check(*w)
 
 # 4. costs ------------------------------------------------------------------------------------------------
-STEP, SCROLL = 150000, 250000
+STEP, SCROLL, NEW = 150000, 250000, 85000
 for name, app, pre in [('question', 'os', QUEST), ('home-search', 'os', 'CATALOG'), ('calc-search', 'calc', 'SHIFT CATALOG'),
                        ('catalog', 'calc', 'CATALOG'), ('catalog-all', 'calc', 'CATALOG UP OK')]:
     for look, env in LOOKS[:5]:
-        n = len(pre.split()) + 1
-        c = [int(l.split()[2]) for l in run(app, pre + ' DOWN DOWN DOWN DOWN DOWN DOWN DOWN PGDOWN PGDOWN PGUP PGUP HOME', dict(env, SIM_COST='1'))[1] if l.startswith('COST ')][n:n + 11]
-        check('cost-%s-%s' % (name, look), len(c) == 11 and 0 < max(c[:4]) <= STEP and max(c[4:]) <= SCROLL,
-              'inside the window %d (at most %d), scrolling %d (at most %d)' % (max(c[:4] or [0]), STEP, max(c[4:] or [0]), SCROLL))
+        # in a language a row's words are unpacked the first time they are on show (V200LANGTEXT): that pass may cost NEW more,
+        # the same keys again 10,000 (its words are longer)
+        n, walk_, lang = len(pre.split()) + 1, ' DOWN DOWN DOWN DOWN DOWN DOWN DOWN PGDOWN PGDOWN PGUP PGUP', 'SIM_LANG' in env
+        c = [int(l.split()[2]) for l in run(app, pre + walk_ * (1 + lang) + ' HOME', dict(env, SIM_COST='1'))[1] if l.startswith('COST ')][n:n + 11 * (1 + lang)]
+        most = SCROLL + (NEW if lang else 0)
+        check('cost-%s-%s' % (name, look), len(c) == 11 * (1 + lang) and 0 < max(c[:4]) <= STEP and max(c[4:11]) <= most and (not lang or max(c[11:]) <= SCROLL + 10000),
+              'inside the window %d (at most %d), scrolling %d (at most %d), again %d' % (max(c[:4] or [0]), STEP, max(c[4:11] or [0]), most, max(c[11:] or [0])))
 
 # ... and what a theme's own colours cost on top (SIM_COST leaves them out): 1,400,000 and 1,900,000 before
 for look, env in LOOKS:

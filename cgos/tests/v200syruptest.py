@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""V200SYRUP: the theme Syrup and Version > TOOLS > Supporters.
+"""V200SYRUP: the theme Syrup and Version > TOOLS > Contributors (Supporters until 26 Dec).
 1. Syrup's palette: the last number (31), brown and golden: not black as Amber, not grey as Ember, the lit row a gold;
 2. its bars: dark maple to amber, all text on them at 4.5; the drip in the status bar's corner, the only thing over the
    frame, on the bar alone: no hearts, sparkles, heart cursor or splash line, and nothing where a screen has something there;
 3. chosen in the picker, saved, there after a restart;
-4. Supporters: the row, the page, every name in the source, scrolling when there are more, the ways out; none of it with
+4. Contributors: the row, the page, every name in the source, scrolling when there are more, the ways out; none of it with
    the + off, and Version itself the same with it on or off.
     tests/v200syruptest.py [-v]
 Prints 'passed N of M'."""
@@ -86,35 +86,37 @@ with tempfile.TemporaryDirectory() as st:
     im, _ = run('', SIM_STORE=st)
     check('a restart starts in Syrup', (im[120, 200] == rgb(P['bg'])).all(), im[120, 200])
 
-#--- 4. Supporters
+#--- 4. Contributors
 V = 'TAN DOWN OK'
 S = V + ' TOOLS DOWN DOWN EXE'
-names = re.findall(r'LANG_RAW\("([^"]+)"\)', SRC[SRC.index('supporters[] = {'):].split('};')[0])
-check('the list has OverheatedSyrup', 'OverheatedSyrup' in names, names)
+names = re.findall(r'LANG_RAW\("([^"]+)"\)', SRC[SRC.index('contributors[] = {'):].split('};')[0])
+ROWS = [(n or None, w) for n, w in re.findall(r'\{ (?:LANG_RAW\("([^"]+)"\)|NULL), "([^"]+)" \}', SRC[SRC.index('contributors[] = {'):].split('};')[0])]
+check('who made it, then the heading, OverheatedSyrup last', names[:4] == ['PointOfPressure', 'Criftal', 'Kin1009', 'bash-zip'] and names[-1] == 'OverheatedSyrup'
+      and ROWS[-2] == (None, 'Thanks to') and len(ROWS) == len(names) + 1, ROWS)
 t = run(V + ' TOOLS')[1]
-check('Tools: OS Update, Licence, Supporters', [x for x in t if x in ('OS Update', 'Licence', 'Supporters')] == ['OS Update', 'Licence', 'Supporters'], t)
+check('Tools: OS Update, Licence, Supporters', [x for x in t if x in ('OS Update', 'Licence', 'Contributors')] == ['OS Update', 'Licence', 'Contributors'], t)
 t = run(V + ' TOOLS', SIM_VANILLA='1')[1]
-check('+ off: OS Update alone', 'OS Update' in t and 'Licence' not in t and 'Supporters' not in t, t)
+check('+ off: OS Update alone', 'OS Update' in t and 'Licence' not in t and 'Contributors' not in t, t)
 check('Version is the same with the + on and off', (run(V)[0] == run(V, SIM_VANILLA='1')[0]).all())
 im, t = run(S)
-check('the page: title, the line, the names', t == ['Supporters', 'Thank you for boosting Casio Unlocked'] + names[:5], t)
-check('one name: no scroll bar, nothing at the right edge', (im[30:, -4:] == im[30, -1]).all())
+check('the page: title, the names and what they did', t == ['Contributors'] + [x for r in ROWS for x in r if x], t)
+check('they fit: no scroll bar, nothing at the right edge', (im[30:, -4:] == im[30, -1]).all())
 check('Licence is still the second row', 'Licence' in run(V + ' TOOLS DOWN EXE')[1])
 for k in ('BACK', 'LEFT', 'EXE', 'OK'):
     t = run(S + ' ' + k)[1]
-    check('%s: back to Version' % k, 'Version' in t and 'Supporters' not in t, t)
+    check('%s: back to Version' % k, 'Version' in t and 'Contributors' not in t, t)
 check('HOME: HOME', (run(S + ' HOME')[0][30:] == run(V + ' HOME')[0][30:]).all())
-check('DOWN with one name: nothing moves', (run(S + ' DOWN')[0] == im).all() if len(names) <= 5 else True)
-E = dict(SIM_SUPPORTERS='9')
+check('DOWN when they fit: nothing moves', (run(S + ' DOWN')[0] == im).all())
+E = dict(SIM_SUPPORTERS='10')
 F = [run(S + ' DOWN' * k, **E)[0] for k in range(7)]
-check('nine names: a scroll bar', (F[0][30:, -4:] != F[0][30, 0]).any())
+check('ten rows: a scroll bar', (F[0][30:, -4:] != F[0][30, 0]).any())
 check('... DOWN scrolls to the last and stops there', (F[3] != F[4]).any() and (F[4] == F[5]).all() and (F[5] == F[6]).all())
-check('... the last page is five whole names, the end bare', (F[4][204:, :300] == F[4][204, 0]).all())
+check('... the last page is whole rows, the end bare', (F[4][204:, :300] == F[4][204, 0]).all())
 check('... UP scrolls back', (run(S + ' DOWN' * 6 + ' UP' * 6, **E)[0] == F[0]).all())
 check('... opened again: from the top', (run(S + ' DOWN DOWN BACK TOOLS DOWN DOWN EXE', **E)[0] == F[0]).all())
 for l in ('es', 'fr', 'it', 'pt', 'nl'):
     im, t = run(S, SIM_LANG=l)
-    check('%s: the page opens, the names as they are, inside the screen' % l, all(n in t for n in names[:5]) and (im[30:, -4:] == im[30, -1]).all(), t)
+    check('%s: the page opens, the names as they are, inside the screen' % l, all(n in t for n in names) and (im[30:, -4:] == im[30, -1]).all(), t)
 for l in ('light', 'syrup'):
     im = run(S, SIM_THEME=l, SIM_LARGE='1')[0]
     check('Large Text, %s: inside the screen' % l, (im[30:, -4:] == im[30, -1]).all())

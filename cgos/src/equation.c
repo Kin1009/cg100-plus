@@ -294,7 +294,7 @@ static void show_root(value_t re, value_t im, bool decimal, expr_t *out)
 static char const *const type_names[3] = { "Simultaneous", "Polynomial", "Solver" };
 
 /* The second tab's name, written over the one in the picture */
-static void tab_name(char const *name)
+void eq_tab_name(char const *name)
 {
     int w0 = os_text_raw_width(OSF_MENU, "Unknowns"), w = os_text_width(OSF_MENU, name);
     int wide = lang_cur ? os_text_width(OSF_MENU, "Unknowns") + 1 : w0, x = 233 + (w0 - wide) / 2;      /* V200LANG */
@@ -331,7 +331,7 @@ static void draw_type(void)
     }
     eq_tab_bar(TB_TYPE);
     /* the second tab's name follows the item lit (only "Unknowns" was captured) */
-    if(tsel != TYPE_SIMUL) tab_name(tsel == TYPE_POLY ? "Degree" : "Setup");
+    if(tsel != TYPE_SIMUL) eq_tab_name(tsel == TYPE_POLY ? "Degree" : "Setup");
 }
 
 //--- Unknowns / Degree -----------------------------------------------------------------
@@ -376,7 +376,7 @@ static void draw_number(void)
         snprintf(s, sizeof s, "%d", cur);
         eq_put(342, 72, OSF_MATH, OS_BLACK, s);
     }
-    for(int i = ntop, y = 96; i < NUMBERS && page_row(y, 24, 96, TO_TABS); i++, y += 24, page_row_end()) {
+    for(int i = ntop, y = 96; i < nn && page_row(y, 24, 96, TO_TABS); i++, y += 24, page_row_end()) {
         bool s = (i == nsel);
         uint16_t fg = s ? OS_WHITE : OS_BLACK;
         if(s) { eq_bar(0, y, list_end(true), y + 23, OS_BLACK); eq_sel(0, y, list_end(true), y + 23); }     /* V101FIX */
@@ -400,7 +400,7 @@ static void draw_number(void)
     eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
     eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     eq_tab_bar(type == TYPE_SIMUL ? TB_UNKNOWNS : TB_DEGREE);
-    if(any_pick) tab_name("Setup");
+    if(any_pick) eq_tab_name("Setup");
 }
 
 static void clear_table(table_t *t)

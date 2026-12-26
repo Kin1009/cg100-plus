@@ -973,7 +973,7 @@ static void graph_tools(void)
     static popitem_t const tools[7] = { { "View Window", NULL, 0 },
         { "Graph Solve", NULL, POP_CHEVRON }, { "Trace", NULL, 0 }, { "Modify", NULL, 0 },
         { "Zoom", NULL, POP_CHEVRON }, { "Sketch", NULL, POP_CHEVRON }, { "Pan", NULL, 0 } };
-    static popitem_t const gs[10] = { { "Root", NULL, 0 }, { "Maximum Value", NULL, 0 },
+    popitem_t gs[10] = { { "Root", NULL, 0 }, { "Maximum Value", NULL, 0 },
         { "Minimum Value", NULL, 0 }, { "Intersection", NULL, 0 }, { "\xe6\xbb" "d\x90", NULL, POP_CHEVRON },
         { "y-Intercept", NULL, 0 }, { "x-Cal", NULL, 0 }, { "y-Cal", NULL, 0 },
         { "Range", NULL, 0 },           /* HOMES4 (CG100+ extras): x_eqx.c */
@@ -997,6 +997,7 @@ static void graph_tools(void)
             if(gt_vw_preset) gt_tab = 0;     /* a preset drops the graph (measured) */
         }
         if(t == 1) {
+            if(lang_cur) gs[8].label = "Range of f";      /* V200LANGTEXT: the OS's word for "Range" is an interval's */
             int s = popup_list("Tools > Graph Solve", gs, os_extras ? 10 : 8, 0, gt_behind_graph);
             if(s < 0) continue;
             if(no_y_graph(s == 4 || s == 9)) return;

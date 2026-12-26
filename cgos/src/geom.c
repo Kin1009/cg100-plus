@@ -25,6 +25,7 @@
 #include "apps.h"
 #include "settings.h"
 #include "osfont.h"
+#include "lang.h"
 #include "math2d.h"
 #include "theme.h"
 #include "lines.h"

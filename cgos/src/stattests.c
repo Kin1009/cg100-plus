@@ -585,10 +585,10 @@ static void conclusion(int kd, double p, double z)
     /* G9: in context (the R1 mark). CRITDATAFIX: the 2-sample, F, chi-squared tests and ANOVA too: "No evidence for H1" loses it */
     int what = kd == SK_Z1 || kd == SK_T1 ? TC_MEAN : kd == SK_P1 ? TC_PROP : kd == SK_LR ? TC_CORR
         : kd == SK_Z2 || kd == SK_T2 ? TC_2MEAN : kd == SK_P2 ? TC_2PROP : kd == SK_F ? TC_2SD : kd == SK_TW ? TC_ASSOC : kd == SK_ANOVA ? anova_x ? TC_INTER : TC_ANOVA : TC_FIT;
-    char c[TC_MAX], ln[6][TC_W];
+    char c[TC_MAX], ln[8][TC_W];
     test_conclusion(c, sizeof c, p <= tlevel, what, rel_char(), tlevel);
     /* 21 of the results font's 18 px cells fit left of the scroll bar */
-    for(int i = 0, n = test_lines(c, 21, ln, 6); i < n; i++) stat_line("", 0, ln[i]);
+    for(int i = 0, n = test_lines(TR(c), 21, ln, 8); i < n; i++) stat_line("", 0, ln[i]);
 }
 
 /* writes v to a list; false: no memory */

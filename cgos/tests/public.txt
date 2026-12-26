@@ -222,7 +222,6 @@ v200binomtest 734 1 12 image
 v200boottest 0 0 0 emulator loader
 v200caretemutest 0 1 0 emulator
 v200carettest 327 0 114
-v200carettest 307 0 102
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 53 0 3 emulator
@@ -234,7 +233,7 @@ v200edgestest 669 86 224 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
 v200fmoptstest 156 0 13
-v200fonttest 169 0 23
+v200fonttest 189 0 24
 v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
@@ -245,7 +244,8 @@ v200keyreptest 302 0 20
 v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
 v200kinfixtest 132 0 5 image
-v200langtest 16 11 7 image
+v200langtest 12 16 22 image
+v200langtexttest 43 118 77 image
 v200notefindtest 48 0 5
 v200onbtest 385 0 23
 v200paperstest 97 0 6
@@ -261,11 +261,9 @@ v200selftestemu 0 1 0 image
 v200smoothtest 346 8 10 image
 v200snaptest 26 26 7 image emulator
 v200stoptest 230 17 11 image emulator
-v200subjtest 367 2 12 counter
-v200syruptest 86 0 2
-v200subjtest 367 2 13 counter
 v200subjsearchtest 287 0 14
 v200subjtest 367 2 12 counter
+v200syruptest 86 0 2
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4

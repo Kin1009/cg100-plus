@@ -1,0 +1,1284 @@
+  =%s-%s=%s J K⁻¹ mol⁻¹
+  =%s-(%s)=%s kJ mol⁻¹
+ %d min
+ - P sin α
+ = 2cos nθ
+ Animations
+ and not
+ and not | and not | and not | and not | and not
+ cos %s°
+ cos θ sin θ
+ cos²θ
+ cot θ
+ cot θ=μ×
+ cot θ≤μ×
+ gra
+ import *
+ rad
+ rad (%s°)
+ rad)
+ sin A÷2
+ sin θ
+ tan θ
+ tan θ−
+# Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
+#Big Data
+#Von Neumann, Harvard
+#WebSocket
+%d %s a part that isn't installed.\n
+%d MOD %d = %d
+%d min
+%d min %d s\nCG100+ %s %s\nOS %s\n--\n
+%d mod 10 = %d; (10 - %d) mod 10 = %d
+%d mod 11 = %d; (11 - %d) mod 11 = %d%s
+%d of %d screens are as expected.\n
+%dRatio %s
+%dd=⑥0
+%s = %sd
+%s = %sd: ⑥0 = ⑥1
+%s = %s° (%s rad)
+%s = cos(⑥0%s) = ⑥1
+%s = ⑥1×⑥2 cos %s
+%s = ⑥1×⑥2 cos %s+⑥3×⑥4 cos %s
+%s Mbit/s
+%s \xe6\xb2 %s (mod %s)
+%s \xe6\xb2 %s \xe6\xb2 %s (mod %s)
+%s after %d of %d checks.\n
+%s cos %s°
+%s evidence to suggest\n%s correlation between\n___ and ___
+%s mod %s = %s
+%s sin %s
+%s θ=%s: sin θ=%s, cos θ=%s
+%s*%s = ⑥0 (mod %d)
+%s: %sd - %sd + %sd = 2
+%s: v = %sd, e = %sd, f = %sd
+%s=%d, MOD %d = %d
+%s=%s×%s^x: x=log(%s÷%s)÷log %s=%s
+%s=%s×%s×sin %s÷2
+%s=2×%s÷(%s sin %s°)=%s
+%s=⑥0° (⑥1 rad)
+%s\nAlready Exists\nOverwrite OK?
+%s\xbb%sd
+%sd - %sd + f = 2
+%sd - e + %sd = 2
+%sd%s %s %dθ
+%sd%s %s θ
+%sd/%d
+%sd/%sd
+%sd\xbb%sd
+%sd°%sd'%sd
+%sd×%s=%sd
+%sy = %sd
+%s²+%s²=%s²+2%s cos %s=%s
+%s²=%s²+%s²-2×%s×%s×cos %s°=%s
+%s×⑥0 cos %s
+%s×⑥0 sin %s
+%s⑥0×g×⑥4×sin %s
+(CGLANGFR.CGP manque)
+(CGLANGNL.CGP ontbreekt)
+(cosh²x-sinh²x = 1)
+(falta CGLANGES.CGP)
+(falta CGLANGPT.CGP)
+(manca CGLANGIT.CGP)
+(mod %s)
+(n-1) log ⑥1 = log ⑥3
+* SHELL Initialized *
++%dd
++T cos θ
+,theta
+-P sin θ
+-cosech² x
+.  AND Price < 10
+.  Added DATE )
+.  Price DECIMAL(6,2)
+.  VALUES (7, 'Pen')
+.CREATE TABLE Product (|.  ID INT PRIMARY KEY,|.  Name VARCHAR(30)
+.DELETE FROM Product WHERE ID = 7
+.FROM Product, Sale
+.INSERT INTO Product (ID, Name)
+.ORDER BY Price DESC
+.SELECT Name, Price
+.UPDATE Product SET Price = 2
+.WHERE Product.ID = Sale.ID
+/%sd
+0123456789NormFixSc/Ea+bI<Tt
+0=(U sin θ)²−2
+1 Rsin(x+a) 2 Rsin(x-a) 3 Rcos(x+a) 4 Rcos(x-a)
+1 dV/dT 2 VdV/dx 3 x'' 4 d(V²)/dx
+1+sinh²u=cosh²u
+1+tan²u=sec²u
+1-cos²u=sin²u
+1-sin²u=cos²u
+15 Min
+1st time: v
+1÷cos²θ=1+tan²θ
+2 Min
+2 sin %s cos(%s) = sin(2%s)%ssin %s
+2 sin θ cos θ = sin 2θ
+2 sin θ cos θ=sin 2θ
+2 sin θ cos(θ+α) = sin(2θ+α)-sin α
+2 sin θ cos(θ-α) = sin(2θ-α)+sin α
+2nd time: v
+30 Min
+5 Min
+<digit>::=0
+= %s × %d = %s bit/s
+= 2-2cos ⑥0 (cos²+sin² = 1)
+= cos ⑥0 cos(-⑥1) - sin ⑥0 sin(-⑥1)
+= sin ⑥0 cos(-⑥1) + cos ⑥0 sin(-⑥1)
+= ⑥0 cos ⑥2 + ⑥1 sin ⑥2
+= ⑥0 cos ⑥2 - ⑥1 sin ⑥2
+= ⑥0 sin ⑥2 + ⑥1 cos ⑥2
+= ⑥0 sin ⑥2 - ⑥1 cos ⑥2
+= ⑥0Var(X) = ⑥0×⑥1 = ⑥2
+=%sd×%s
+=cos %s×(cos %s-1)÷h-sin %s×sin %s÷h
+=sin %s×(cos %s-1)÷h+cos %s×sin %s÷h
+?r?theta
+A after: v
+A and B: %s, P(%s)=%s
+A and B: whole numbers
+A before: u
+A probability: 0 to 1
+AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
+AB = r÷tan %s+r÷tan %s, r = ⑥0
+ABCri
+Abc
+About: a number
+Abs
+Absolute error = %s
+Absolute error = |%s - %s| = %s
+AcNerC
+Acceleration = gradient
+Across: %s = %s sin %s = ⑥0
+Across: %s = 0
+Across: %s = T = ⑥0
+Across: %s = T cos(%s-%s) = ⑥0
+Across: %s m/s. Up: %s m/s
+Across: %s×%s=%s m
+Activity: its letter
+Actual significance level: %s
+Acute angle: 180°-%s°
+Add them: ⑥0
+Add-in
+After: 2nd part
+After: v
+After: v = \x070, v.w = ⑥0
+Aijf
+All %d screens are as expected.\n
+All the groups: %s
+All three: %s
+Amount invested=%s-%s=%s
+Amount invested=①%s②%s②×100=%s
+Amplitude a = ⑥0
+Angle ABC=180-θ
+Angle between the tangents = %s°
+Angle α
+Angle θ
+Angle=%s
+Angle=%s°
+Angular speed = v÷r = ⑥0
+Another term: n
+Any order: %s
+ApabC
+Arc = rθ = ⑥0
+Arc = rθ = ⑥0×⑥1 = ⑥2
+Arcs: %s
+Area = %s
+Area = ab sin C÷2
+Area = ⑥0
+Area = ⑥0 + 2×(⑥1) = ⑥2
+Area = ⑥0 + ⑥1 = ⑥2
+Area = ⑥0×⑥1 = ⑥2
+Area = ⑥I(
+Area on drawing=%s÷%s=%s cm²
+Area: 1/2 ab sin C
+Area=%s
+Area=%s×%s=%s
+Area=%s×%s=%s m²
+Area=(1/2)ab sin C
+Area=1÷2×%s sin %s
+Area=1÷2×%s sin %s, so %s=%s
+Area=∫y (dx/dt) dt, y dx/dt
+At least one: b²-4ac≥0
+At rest: 0
+At rest: F≤μR
+At rest: t
+At that height: %s=%st-%st④2②, t=①%s\xe5\xbe%s②%s②
+At the start: %s=0
+At the start: t
+Average speed=%s÷%s=%s m/s
+B after: v
+B before: u
+Base
+Bearing (i east, j north): %s°
+Bearing of A from C: %s=%s°
+Bearing of B from C: %s180=%s°
+Bearing=%s°
+Before: 2nd part
+Before: u
+Before: u = \x070, u.w = ⑥0
+Behind, m₂: T−%s=%sa
+Behind, m₂: −%s=%sa
+Best fit: %s
+Bias = E(M)-⑥0 = ⑥1
+Bias = E(T)-⑥0 = ⑥1
+Big Data
+Bin holds: a number
+Binary: %s
+Bits for a Run: 1 to 32
+Bits for a Value: 1 to 64
+Bits: 1 to 16
+Bits: 1 to 32
+Bits: 2 to 16
+Bits: 2 to 32
+Bottom = ⑥0
+Bottom = ⑥0+
+Bottom: power
+Bottom: ⑥0→0
+C = cos\xe5\xca(⑥0) = ⑥1%s
+CG100+ ended
+Called With: numbers
+Capt%d
+Capt\\Capt%d.bmp
+Casio
+Casio Unlocked
+Cayley-Hamilton
+Centre: x
+Centre: y
+Change: no such activity
+Change=%s-%s=%s
+Check: %s %s %s = %s
+Check: %s × %s = %s
+Check: %s×%s + %s×(%s) = %s
+Chord = ⑥0
+Code: 0 to 65535
+Colours = 2^%s = %s
+Colours: 2^%s = %s
+Comment: Compare
+Comment: Correlation
+Comment: Remove a Value
+Compared: EF
+Complementary function: ⑥0
+Complete the square: ⑥0
+Conditional: P(A
+Conditional: P(A given B)
+Consecutive: %s=%s+1
+Corner: x
+Corner: ⑥0
+Cosine rule: %s④2②=%s④2②+%s④2②-2×%s×%s×cos %s°=%s
+Cost: %s
+Cost=%s×%s=%s
+Critical region: %s
+Critical value: %s
+Critical value: 0 to 1
+Critical value=%s
+Cumulative Binomial
+D-R%smg sin %s = ma
+DA12MNqrC
+DA12ldFGC
+DAMXNqyrPC
+DAXNyrC
+DAldFGC
+DAldFGPC
+DAumxnC
+DAusLfC
+DAusmnC
+Data: %s
+Data: whole numbers
+Degrees of freedom: (%d-1)×(%d-1) = %d
+Degrees of freedom: n1+n2-2
+Degrees of freedom=%d-1
+Degrees of freedom=%d-2
+Degrees of freedom=%s+%s-2
+Degrees of freedom=%s-%d=%s
+Degrees of freedom=(%d-1)×(%d-1)
+Delete: lower
+Denary: %s
+Dh12MNqr
+Dh12ldFG
+DhMXNqyrP
+DhldFGP
+Dhmxn
+DhsLf
+Dhsmn
+Diagram: %s
+Difference d=⑥0
+Difference in y=%s-%s=%s
+Difference of two squares: %s(%s④2②-%s④2②)
+Difference of two squares: %s④2②-%s④2②
+Difference: %s-%s=%s
+Difference=%s
+Difference=t-t₀
+Differences: %s
+Different Signals: 2, 4, 8, 16
+Different Values: 1 or more
+Differentiate again: d²y/dx²
+Differentiate: ⑥0
+Dijkstra, Floyd
+Directrix: x = ⑥0
+Discriminant = ⑥0
+Discriminant ⑥0
+Distance across = ⑥0 sin %s×t = ⑥1
+Distance: a whole number
+Divide By: 2 or more
+Divide: %s÷%s=e^(%sx-%s x)
+Divide: e^(-%sk)=%s÷%s
+Divided by: e.g. 9, 11 or 12
+Divisible by: 4,6 or 2,3,5
+Divisible by: a whole number
+Domain: %s
+Domain: all real x
+E(1 mol)
+E(Y) = aE(X)+b = ⑥0, Var(Y) = a²Var(X) = ⑥1
+Each term is the two before it added: %s
+Each year=[PV-FV
+Edexcel
+Edexcel: GCSE
+Edges: AB4,AC2,BD
+Edges: a whole number
+Elements: 1,3,7,9
+Elements: E,A,B,C
+Energy lost = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Equal: %s = %s, so p = %s
+Equal: %s = %s, so q = %s
+Equations: in z, w, z*, w*
+Español
+Estimate = %s (4 s.f.)
+Estimate=%s=%s
+Even: P
+Everyone: %s
+Everything on one side: %s=0
+Exact value: %s
+Exact values: numbers
+Exam Aid
+Express: in θ, e.g. sin(θ)⁵
+Express: sin(θ)⁵, or sin(5θ)
+F = μR = μmg = ⑥0
+Femboy
+Fibonacci\t1, 1, 2, 3, 5, 8, 13
+File "%s", line 
+Fill in: Atoms of M in it
+Find: from
+First fall: t = u÷g = ⑥0
+First n: 1 to 64
+First term a=⑥0
+First: %s
+For large x: y→0
+Formulae: Edexcel
+Formulae: GCSE
+Français
+Friction = μR = ⑥0
+Friction F=μR
+Friction F=μR: R=%s N on m₁, %s N on m₂
+Friction F=μR=%s×%s
+Friction F=μR=μm₁g
+From and To: numbers
+From r: a whole number
+From rest: 0
+From x = %s, y = %s:
+From: a letter
+Front, m₁: −%s−T=%sa
+Gay
+Gbit/s
+General solution: CF+PI
+General solution: Y
+General solution: x
+Genotypes: %s
+Given: %s
+Given: from
+Going up: t
+Gradient = -1÷(⑥0) = ⑥1
+Gradient = lim (h→0) (⑥0) = ⑥1
+Gradient of 1st line=①%s-%s②%s-%s②=%s
+Gradient=(%s y₂-%s y₁)÷(%sx₂-%sx₁)=%s
+Gradient=(cos %s cos %s-sin %s sin %s-cos %s)÷h
+Gradient=(sin %s cos %s+cos %s sin %s-sin %s)÷h
+Greatest = U²÷(g(1+sin α)) = ⑥0
+Greatest = U²÷(g(1-sin α)) = ⑥0
+Greatest = ⑥0
+Greatest = ⑥0, so %s = %s
+Greatest range = U²÷(g(1+sin α)) = ⑥0
+Greatest range = U²÷(g(1-sin α)) = ⑥0
+Greatest speed = aω = ⑥0
+Greatest |z| = ⑥0+⑥1 = ⑥2
+Greatest: %s + %s = ⑥0, so %s = %s
+Greatest: %s+%s-%s
+Hardy-Weinberg
+Height = ⑥0
+Height above the lowest point = r+r×⑥0 = ⑥1
+Height above the lowest point = r-r×⑥0 = ⑥1
+Height: %s+%s×%s−%s×%s²=%s m
+Highest: x
+How many: %s
+How many=%s
+If that is n: from
+Image: a rhombus
+Impulse = Ft = (\x070)×⑥0 = \x071
+Impulse = Ft = ⑥1×⑥0 = ⑥2
+Impulse = Ft: F = ⑥0÷⑥1 = ⑥2
+Impulse = m(v-u) = \x070
+Impulse = m(v-u) = ⑥0×⑥1 = ⑥2
+Impulse: on B, in N s
+Inflection: %s, %s
+Init All Atomic\n     Weight Data?
+Inputs: at most 20
+Int/
+Integral = ⑥0
+Integral = ⑥0 + c
+Integral: Substitution
+Intercept=%s
+Interest=%s-%s=%s
+Interest=%s×%s=%s
+Interest=P×[r
+Interquartile range=%s-%s=%s
+Intersection=Intsect
+Italiano
+Its length = ⑥0
+Its new duration: a number
+Its value: %s=0
+Iₙ = ∫⑥0 dx-∫⑥0sech² dx
+Iₙ = ∫⑥0sec² dx-∫⑥0 dx
+J K⁻¹ mol⁻¹
+J mol⁻¹
+Keys: whole numbers
+LMNOPQRSTUVWXYZabcdefghijkl
+Large Data Set
+Least Var(X)=0
+Least |z| = ⑥0-⑥1 = ⑥2
+Least |z| = ⑥1-⑥0 = ⑥2
+Least |z|=0
+Least: %s+%s-%s
+Least: P(A)+P(B)-1, or 0
+Least=%s
+Left side = (⑥0)+⑥1(⑥2)
+Left side = ⑥0
+Length AB = ⑥0
+Length on drawing=%s÷%s=%s cm
+Lft-Rgt=0
+Limit: %s
+Limit=%s (%s)
+List%d
+Lower bound: %s
+Lower bounds: 15,19
+Lower limit: %s=
+Maclaurin
+Map, Filter, Fold
+Mass of C=%s×12.0=%s g
+Mass of one ion=Mr/1000/L
+Mass: in kg, e.g. 2
+Mat %s
+Mat_%s
+Mat_Ans
+Max P(A∩B)
+Max P(A∪B)
+Max=%s at %s=%s
+Mbit s⁻¹
+Mbit/s
+Mean = (1/(b-a))∫f(x)dx
+Mean = 1÷p = 1÷%1 = %2
+Mean = 1÷λ, so λ = 1÷%s = %s
+Mean = np = %1×%2 = %3
+Mean = np = %s×%s = %s
+Mean = Σxf÷Σf = %s÷%s = %s
+Mean = λ = %1
+Mean = μ = %1
+Mean = ⑥0÷⑥1 = ⑥2
+Mean: 1\xf7λ
+Mean: 1st %s
+Mean=%s
+Mean=(∫f dx)/(b-a)
+Mean=1÷λ, SD=1÷λ
+Mean=np=%s×%s=%s
+Median=%s
+Meet at x = ⑥0
+MicroPython v1.29.0
+MicroPython v1.9.4
+Middle: %s
+Min P(A∩B)
+Min P(A∪B)
+Min( Max(
+Min=%s at %s=%s
+Mode = ⑥0
+Mode=%s
+Model: ⑥0
+Mono
+Mpc
+Multiplied out: %s = %s
+Multiplied: %s=%s
+Multiply: %s=%s
+My files
+My files: %s
+My files\\POWEROFF.CGA
+My files\\STARTUP.CGA
+Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
+Nederlands
+Neither: 1-%s = %s
+Neutrons=A-Z=%s-%s=%s
+New amount=%s×%s=%s
+New root: in A, e.g. 2A-1
+New time=%d h %d min
+New variable: in x, e.g. 3x-2
+Newton-Raphson
+No points: b²-4ac<0
+No real roots: b²-4ac<0
+No real roots: no stationary points
+Node limits: D20,E15
+None: P(0)
+Not all the same: 1-%s = %s
+Not associative: not a group
+Not both: P((%s∩%s)') = 1-%s = %s
+Not in the histogram: %s-%s=%s
+Not independent: P(A)×P(B)≠P(A∩B)
+Not true: %s
+Not true: %s=%d
+Not true: %s=%s
+Null hypothesis: %s
+Number: %s=%s
+Number: a whole number
+Numbers: 7,3,12
+O(log n)
+O(n log n)
+Odd: P
+Operand Bits: 0 to 64
+Outlier: %s
+Output: %s
+Outside the opposite corner: 180-%s=%s°
+Outside: %s-%s = %s
+Outside: 1-%s = %s
+Outside=%s
+OverheatedSyrup
+Bi
+Trans
+bash-zip
+Kin1009
+Criftal
+PointOfPressure
+P - mg sin θ
+P = Fv cos %s = ⑥0×⑥1 cos %s = ⑥2
+P cos α - mg sin θ
+P cos α−F = ma
+P cos α−F−mg sin θ = ma
+P(Type II): 0 to 1
+P(Type II)=%s
+P(at least one A)=1-%s=%s
+P(at least one)=1-(1-p)^n > t
+P(exactly one)=%s+%s=%s
+P(none) = (1-%s)^%s = %s
+P+F−mg sin θ = ma
+Particular solution: ⑥0
+Path: y
+Percentage: %s×100=%s %
+Percentile: 1 to 99
+Period = 2π÷ω = ⑥0
+Picked: 2 to 8
+Point: (1,2) or (1,2,3)
+Point: x
+Point: x,y
+Point: y
+Points: (0,0),(1,0),(1,1)
+Points: (x,y)
+Português
+Positive: an increase
+Power of x: a whole number
+Power: %s
+Power: in W (18 kW: 18000)
+Power=%s
+Pqdx
+Probability: 0 to 1
+Probability: Multiply
+Probability: top
+Pt-Rd-(change in PE) = ①1②2③mv²-①1②2③mu²
+Put it in: ⑥0
+Put it in: ⑥0 = 0
+Put it in: ⑥0 = ⑥1
+Put x = ⑥0 in ⑥1
+P−F−mg sin θ = ma
+QDHPqpd
+QDPqprdg
+Quotient
+Quotient rule: u
+Quotient rule: u=1, v=cos(@)
+Quotient rule: u=1, v=sin(@)
+Quotient rule: u=cos(@), v=sin(@)
+Quotient rule: u=sin(@), v=cos(@)
+R + P sin α = ⑥0
+R = %s cos %s = %s N
+R = mg cos %s = ⑥0
+R = mg cos %s-P sin %s = ⑥0
+R = mg cos θ%s = %s N
+R cos(x+α)
+R cos(x+α)=R cosα cos x-R sinα sin x
+R cos(x-α)
+R cos(x-α)=R cosα cos x+R sinα sin x
+R cosα
+R sin(x+α)
+R sin(x+α)=R cosα sin x+R sinα cos x
+R sin(x-α)
+R sin(x-α)=R cosα sin x-R sinα cos x
+R sinα
+R=mg cos θ, F=mg sin θ
+RSS = Syy(1-r²) = %s(1-%s²) = %s
+RSS = Syy(1-r²): r² = 1-%s÷%s = %s
+RSS = Syy-Sxy²÷Sxx = %s-%s²÷%s = %s
+Rad
+Radius = ⑥0
+Range: %s
+Range: %s to %s
+Range: e is from 0 to 1
+Range=%s-%s=%s
+Rate: its value
+Ratio r=⑥0
+Ratio: 1st angle
+Real area=%s×%s=%s %s
+Real length=%s×%s=%s %s
+Real roots: b²-4ac ≥ 0
+Real value: a number
+Rejected: %s < 0
+Rejected: %s = 0
+Rejected: %s > 1
+Relative error = %s ÷ %s = %s
+Relative error = %s ÷ %s = %s (%s%)
+Reset OK?\nInitialize All
+Reset OK?\nMain Memory
+Reset OK?\nMain Memory\nStorage Memory
+Reset OK?\nSettings
+Reset OK?\nStorage Memory
+Residual=%s
+Right side = ⑥0
+Rod's weight: in N
+R×cos (θ-(3π)\xbb2)=P
+R×cos (θ-π)=P
+R×cos (θ-π\xbb2)=P
+R×cos θ=P
+SI_SUBJ has no number left
+Salary=%s+%s=%s
+Sample mean: a number
+Sampling: Design
+Sampling: Simple Random
+Sampling: Stratified
+Sampling: Systematic
+Scale 1 : n, n is
+Screen Receiver (Beta)
+Segment = ⑥0 - ⑥1
+Segment = ⑥0 - ⑥1 = ⑥2
+Segment=%s
+Segment=(1/2)r²(θ-sin θ)
+Selftest %d\n
+Shorten one by: a number
+Show: %s
+Side = ⑥0 sin ⑥1%s
+Side = ⑥0×sin ⑥1 = ⑥2
+Sides: 3 to 12
+Slant height: Pythagoras
+Slope angle: 0 to 90°
+Small angles: %s=0
+Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1
+Solarized Dark
+Solarized Light
+Spearman, rs
+Specific charge=①Q②m②=①%s②%s②=%s C kg⁻¹
+Speed away = e×⑥0 = ⑥1
+Speed=√(%s+%s)=%s m/s
+Speed=√(%s²+%s)=%s m/s
+Speed=√(%s²+%s²)=%s m/s
+Standard deviation = σ = %1
+Standard error = %s÷√n = %s÷√%s = %s
+Start: %s
+StatGraph%d
+Stationary points: %s=0
+Steps: 1 to 30
+Steps: a whole number
+Stopped by the USB cable
+Stopped with AC
+Substitution: U
+Subtract: %s = (%s+%s)×%s÷√n
+Subtract: %s=%sσ
+Sum = F(n+1)-F(⑥0)
+Sum = ⑥0+⑥1
+Sum Sₙ: n
+Sum Sₙ: n: a whole number
+Sum of interior angles=180(n-2)
+Sum passes: a number
+Sum to infinity = ⑥0
+Sum to infinity: a/(1-r)
+Sum( CellSum(
+Sum: %s=%s
+Surface area=%sk④2②=%s, k④2②=%s, k=%s
+Sxx
+Sxx = Sxy÷b = %s÷%s = %s
+Sxx = Σ(x-\xc2)² or Σx² - (Σx)² ÷ n
+Sxx = Σx²-(Σx)²÷n = %s-%s²÷%s = %s
+Sxx=%s
+Sxy
+Sxy = b×Sxx = %s×%s = %s
+Sxy = Σxy-ΣxΣy÷n = %s-%s×%s÷%s = %s
+Sxy=%s
+Sxy² = Sxx(Syy-RSS): Sxy = %s
+Syy
+Syy = Σy²-(Σy)²÷n = %s-%s²÷%s = %s
+Syy=%s
+T = ⑥0 cos %s+⑥1×⑥2×sin %s
+T cos %s = mg: cos %s = ⑥0
+Table Size: 1 to 50
+Tangent: %s
+Tape: %s
+Teksten van CG100+ in Engels
+Term = ⑥0
+Terms: %s, %s
+Terms: a whole number
+Terms: ⑥0, ⑥1, ⑥2
+Testi di CG100+ in inglese
+Textes de CG100+ en anglais
+Textos de CG100+ en inglés
+Textos do CG100+ em inglês
+The line y = ⑥0
+The number: 1 to 200
+The number: a whole number
+The one left=1-%s=%s
+The other one=%d×%s-(%s)=%s
+The rest: %s-%s=%s
+The rest: 100-%s=%s %
+The rest: 360-%s=%s °
+Then n=: 0 to 12
+Then: %s
+Theoretical mass=%s×%s=%s g
+Thumbs.db
+Times it happened=%s×%s=%s
+Together: %s
+Together: %s=%s=%s
+Top = %s
+Top = ⑥0+
+Top: power
+Top: ⑥0→0
+Total = ⑥0×⑥1 + ⑥2 = ⑥3
+Total = ⑥1 + ⑥2 = ⑥3
+Total force at A = ⑤F²+R²③ = ⑥0
+Total gas after=%s=%s %s
+Total volume=%s+%s=%s dm³
+Total: %s
+Total: %s=%s
+Total: a number
+Total=%s
+Total=%s+%s
+Total=%s+%s=%s
+Total=%s=%s
+Total=%s×%s=%s
+Total=%s÷%s=%s
+Triangle: |AB|
+True: %s is %s
+Two different real roots: b²-4ac > 0
+Two points: b²-4ac>0
+Two real roots: b²-4ac>0
+T₁=(cos %s°÷cos %s°)T₂=%sT₂
+T₁cos %s°=T₂cos %s°
+T₁sin %s°+T₂sin %s°=mg
+U cos θ=⑥0
+U sin θ=⑥0
+Unicode U+%s
+Unsigned: 0 to %s
+Up to power: 1 to 12
+Up to power: a whole number
+Upper bound: %s
+Upper bounds: 48,51
+Upper limit: %s=
+U² sin θ cos θ
+U² sin²θ=⑥0
+V/div
+Value = %s
+Value in base year=①%s②%s②×100=%s
+Value: %s
+Value: a number
+Values at t: a number
+Var
+Var(%s) = 
+Var(%s) = G''(1)+G'(1)-(G'(1))²
+Var(M) = E(M²)-E(M)² = ⑥0
+Var(T) = ⑥0
+Var(T) = ⑥0×⑥1 = ⑥2
+Var(T₁) = ⑥0, Var(T²) = ⑥1
+Var(X) = (1-p)÷p² = %s
+Var(X) = E(X²)-E(X)² = ⑥0
+Var(X) = E(X²)-E(X)² = ⑥0-(⑥1)² = ⑥2
+Var(X) = r(1-p)÷p² = %s
+Var(X) = ⑥0 = ⑥1
+Var(X) = ⑥0+(⑥1)(⑥2)²
+Var(X) = ⑥0-(⑥1)²
+Var(Y) = Var(X₁)+Var(X₂)+...+Var(X%s)
+Var(Y) = ⑥0-(⑥1)² = ⑥2
+Var(aX+b) = a²Var(X) = (⑥0)²×⑥1 = ⑥2
+Var(mean) = Var(X)÷⑥0 = ⑥1
+Variance = %s
+Variance = (1-p)÷p² = %1÷%2² = %3
+Variance = np(1-p) = %1×%2×%3 = %4
+Variance = Σ(x-\xc2)²÷n = %s÷%s = %s
+Variance = Σx²÷n-\xc2²
+Variance = σ² = %1² = %2
+Variance=%s
+Variance=1÷λ²
+Vct%s
+Vectors: Point on a Line
+Vectors: Points A, B, C, D
+Velocity = ⑥0÷⑥1×(\x070) = \x071
+Velocity after = \x070
+Vertically: %s cos %s = mg
+Vertically: %s cos θ = mg
+Vertically: T cos %s = mg
+Vertically: T cos %s+R sin %s = ⑥0
+Vertically: T cos %s-S cos %s = mg
+Vertically: T cos %s-T cos %s = mg
+Vin
+Volume of base=①%s②%s②=%s dm³=%s cm³
+Volumes: %s-%s=%s
+Vout
+Vout'
+Vpp
+W=Fs cos θ, P=Fv
+Wanted near point: %s
+What was drawn is in Database, My files.\n
+When x = ⑥0: dy/dx = ⑥1 = ⑥2
+When x = ⑥0: d²y/dx² = ⑥1
+Width = 2×%s×%s÷√n ≤ %s
+Width: a number
+Work against resistance = ∫(⑥0)dx, ⑥1 to ⑥2, = ⑥3
+Work against resistance = ⑥0-⑥1 = ⑥2
+Work done = F×d = ⑥0
+Work done against friction = Fd = ⑥0
+Work done by it = Pd = ⑥0
+Work done by it = Pd cos α = ⑥0
+Working: %s
+Xst
+X~Geo(%s): %s×P(X=x)
+Year 1=%s×[%s
+Yst
+Zst
+[%s]\nAlready Exists\nOverwrite OK?
+\xc2 = Σx ÷ n,  σ = √(Sxx ÷ n)
+`ang
+a and b: numbers
+a sin x+b cos x
+a title for each group
+a(max)
+aaB-
+abC
+abY1
+abc.Z9 _-.txtmdcsvpngjpegbmppdf
+abcdefghijklmnopqrstuvwxyz "
+accent=64,192,240
+amax÷vmax = ω = ⑥0
+arcosh k = ln(k+√(k²-1))
+arcosh x=ln(x+√(x²-1))
+arg(%s) = ⑥0
+arg(z-A)-arg(z-B) = ⑥0
+arsinh k = ln(k+√(k²+1))
+arsinh x=ln(x+√(x²+1))
+artanh x=(1/2)ln((1+x)/(1-x))
+atom economy percentage desired product waste sustainable
+b = Sxy÷Sxx = %s÷%s = %s
+b = r√(Syy÷Sxx) = %s×√(%s÷%s) = %s
+background=#081828
+battery %d, then %d; state %d\n
+bit s⁻¹
+bit/s
+brightness magnitude ratio brighter dimmer star intensity
+c(base)
+cdZ2
+cg-start
+cg-wake
+check needs
+check: result, screens, time, KB free before and after, errors, first wrong screen and its sum\n
+checks need
+circle circumference area radius diameter perimeter semicircle
+circle tangent equation radius centre origin x²+y² point on crosses axis gradient at
+cm³ min⁻¹
+cos %s
+cos %s=
+cos %s°
+cos 2θ = cos²θ-sin²θ
+cos 2θ = ⑥0, sin 2θ = ⑥1
+cos A cos B+sin A sin B = cos(A-B)
+cos A cos B-sin A sin B = cos(A+B)
+cos ABC
+cos ABC=-cosθ
+cos \xce = %s, \xce = %s°
+cos t
+cos α = ⑥0
+cos θ
+cos θ = g÷(lω²) = ⑥0
+cos θ = ⑥0
+cos θ = ⑥0, R = ⑥1
+cos θ = ⑥0, T = mg÷cos θ = ⑥1
+cos θ = ⑥0, sin θ = ⑥1
+cos ωt = -⑥0: ωt = ⑥1, t = ⑥2
+cos ⑥0 = 1-2sin² ⑥1
+cos ⑥0θ = ⑥1
+cos(%s+%s)=cos %s cos %s-sin %s sin %s
+cos(-⑥0) = cos ⑥0, sin(-⑥0) = -sin ⑥0
+cos(⑥0+⑥1) = cos ⑥0 cos ⑥1 - sin ⑥0 sin ⑥1
+cos\xe5\xca
+cosec x = 1÷sin x
+cosec()  1÷sin x
+cosec=1/sin
+cosech()  1÷sinh x
+cosech²x = coth²x-1
+cosec²=1+cot²
+cosh 2u=1+2sinh²u=2cosh²u-1
+cosh 2x = cosh²x+sinh²x
+cosh u = ①1②2③(e④u③+e④-u③), sinh u = ①1②2③(e④u③-e④-u③)
+cosh x
+cosh x = (e^x+e^-x)/2, sinh x = (e^x-e^-x)/2
+cosh x = ⑥0
+cosh² = 1+sinh²
+cosh²u-1=sinh²u
+cosh²x = 1+sinh²x
+cosh²x-sinh²x = 1
+cosh²y = 1+sinh²y = 1+x²
+cos² = 1-sin²
+cos²(⑥0) = 1 - sin²(⑥0) = ⑥1
+cos²=1-sin²
+cos²y = 1-sin²y = 1-x²
+cot x = 1÷tan x
+cot θ
+cot()  1÷tan x
+cot(⑥0) = cos(⑥0)÷sin(⑥0) = ⑥1
+cot(⑥0) = ⑥1
+cot=1/tan
+coth()  1÷tanh x
+cot²=cosec²-1
+counters sweets ages age years old money cost total altogether in total each twice as many more than less than mean form equation ratio 1:n 1:p work out value p number has
+ctual sig
+c² = a² + b² - 2ab cos C
+c² = ⑥0² + ⑥1² - 2×⑥0×⑥1×cos ⑥2%s
+dY%ddX
+ddf
+de Broglie
+det
+det %s = ⑥0(⑥1)-⑥2(⑥3)+⑥4(⑥5)
+det %s = ⑥0×⑥1-⑥2×⑥3 = ⑥4
+det %s=
+det = #
+det = ⑥0
+det M
+det#
+det(M-λI) = 0
+distance=|AP×d|/
+dm³ min⁻¹
+dm³ mol⁻¹
+dsolvec(a, b, c[, f][, L=0][, Y=1][, D=0])
+dsolvesys(p, q, r, s[, x(0), y(0)]): x'=px+qy, y'=rx+sy
+du/d@=-sin(@), dv/d@=cos(@)
+du/d@=0, dv/d@=-sin(@)
+du/d@=0, dv/d@=cos(@)
+du/d@=cos(@), dv/d@=-sin(@)
+effective biological physical half life tracer
+entropy change absolute s standard entropy
+eulerian semi-eulerian hamiltonian planar graph simple-connected kuratowski ore theorem bipartite complement adjacency matrix degree vertex vertices edges faces simple connected tree k5 k3,3 subdivision
+f'(x) = lim (h→0) (⑥0) = ⑥1
+fill in nth term: n
+fog
+from %s
+function functions f(x) g(x) fg gf fg(x) gf(x) composite inverse f-1 f⁻¹ solve show that
+g dm⁻³, ppm, %
+g min⁻¹
+g mol⁻¹
+gas volume molar 24 room temperature rtp
+giac: %s
+github.com/PointOfPressure/cg100-plus
+github.com/PointOfPressure/gint-cu
+github.com/PointOfPressure/khicas-cg100
+gold nuclear radius nucleus density nucleon number
+grad g
+gradient = ⑥0
+handshaking lemma complete graph kn km,n k6 bipartite tree degree sequence number of edges hamiltonian cycles
+hcNer
+hess law enthalpy change combustion cycle reaction
+hs_board_rows: codes
+hs_board_words: the lines' boards
+https://wes.casio.com/calc/cg/?q
+i part=p
+icbi @%0
+impulses s⁻¹
+integrate( parea( ∫(
+j part=q
+kJ K⁻¹ mol⁻¹
+kJ mol⁻¹
+kbit s⁻¹
+kbit/s
+keV
+kg min⁻¹
+kg mol⁻¹
+km s⁻¹ Mpc⁻¹
+kw ionic product water neutral ph temperature
+log
+log b=(log y2-log y1)/(x2-x1), b
+log b=log %s÷%s=%s
+log\xe5\x25s
+m/min
+max
+mg sin %s
+mg sin θ
+mg sin θ - P
+mg sin θ - P cos α
+mg sin θ=μmg cos θ
+min⁻¹
+mm min⁻¹
+mmol dm⁻³
+mmol g⁻¹
+mmol g⁻¹ s⁻¹
+mmol kg⁻¹
+mmol kg⁻¹ min⁻¹
+mmol kg⁻¹ s⁻¹
+mod %s: x \xe6\xb2 %s
+mod n
+mol cm⁻³
+mol dm⁻³
+mol dm⁻³ s⁻¹
+mol kg⁻¹
+mol² dm⁻⁶
+mol⁻² dm⁶ s⁻¹
+mol⁻¹
+mol⁻¹ dm³ s⁻¹
+moment inertia point masses sum axis
+msnMSN
+n = Σf = %s, Σfx = %s, Σfx² = %s
+n > log(1-t)/log(1-p)
+n log ⑥1 = log ⑥3
+n=%s: %s=%sd(%s)%s
+n=%sd: %s=%s
+n=(log y2-log y1)/(log x2-log x1)
+name=%s\n
+name=Ocean
+ndf
+not |not |not | and | and
+nth term: n: a whole number
+nth term=%s
+nth term=⑥0+⑥1(n-1)=⑥2
+ocbi @%0
+ocbp @%0
+off-black
+off-crt
+off-still
+oz%sKTC
+p-value=%s
+p-value=2×%s=%s
+pH=-log[H⁺]=%s
+passes through point points find value of k a b c p r w exponential graph sketch y=ab④x② k④x② x²+c equation form constants lies on check substitute
+ph hydrogen ion concentration convert oh hydroxide
+pressure force area depth liquid column
+primary=#103050
+probability tree diagram branch branches independent events first second both happen at least one neither exactly one win wins lose late rain given that conditional complete the tree replaces passes fails
+pyramid volume height base square surface area
+r = AB tan %s = ⑥0 tan %s
+r = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s
+r = l sin %s = ⑥0
+r = v²÷(g tan θ) = ⑥0
+r cos θ = x, r sin θ = y, r² = x²+y²
+rad s⁻²
+rad s⁻¹
+rad/s
+rate=%s
+represent represents meaning interpret what does mean gradient intercept distance-time velocity-time speed-time graph constant k roots straight line cost fixed charge read
+ritical region
+rmdVQ
+rqPt
+sample random biased bias unbiased representative reason why not useful survey fair estimate best estimate reliable better trials criticise criticism assumption larger improve claim whole number wrong must be unreliable
+sec x = 1÷cos x
+sec()  1÷cos x
+sec=1/cos
+sech()  1÷cosh x
+sech² x
+sech²x = 1-tanh²x
+sech²y
+sech²y = 1-tanh²y = 1-x²
+secondary=#0a2038
+sec²(⑥0) = 1 + tan²(⑥0) = ⑥1
+sec²=1+tan²
+sec²y
+sec²y = 1 + tan²y = ⑥0
+sec²y = 1+tan²y = 1+x²
+show solution between root change of sign rearranged rearrange arranged give form iteration equation has a
+signchange(f, a, b)
+simplify( Lower tLow Normal
+sin %s
+sin %s = tan %s cos %s = ⑥0
+sin %s=2×%s÷(%s×%s)=%s
+sin %s°
+sin 2θ = 2 sin θ cos θ
+sin 2θ=⑥0
+sin 2⑥0 = 2sin ⑥0 cos ⑥0
+sin A = √(1−cos²A) = ⑥0
+sin t
+sin y
+sin α = ⑥0
+sin θ
+sin θ = r÷l = ⑥0
+sin θ = ⑥0
+sin θ=%s
+sin ωt = -⑥0: ωt = ⑥1, t = ⑥2
+sin ⑥0%s = ⑥1
+sin ⑥0θ = ⑥1
+sin(%s+%s)=sin %s cos %s+cos %s sin %s
+sin(2θ+α) = ⑥0
+sin(2θ-α) = ⑥0
+sin(⑥0+⑥1) = sin ⑥0 cos ⑥1 + cos ⑥0 sin ⑥1
+sin(⑥1) = 2 sin(⑥0) cos(⑥0)
+sin\xe5\xca
+sinh 2x = 2 sinh x cosh x
+sinh x
+sinh x = ⑥0
+sinh y
+sinh² = cosh²-1
+sinh²x = cosh²x-1
+sinh²y = cosh²y-1 = x²-1
+sin² = 1-cos²
+sin²(⑥0) = 1 - cos²(⑥0) = ⑥1
+sin²+cos²=1
+sin²=1-cos²
+sin²x + cos²x = 1
+sin²y = 1-cos²y = 1-x²
+sin²θ = 1-cos²θ
+sin²θ=⑥0
+specific charge nucleus ion mass ratio particle
+speed angular impulse momentum change torque time
+start-anim
+suamF
+svamF
+t = tan(x/2)
+tLow
+tan %s
+tan = sin/cos
+tan = ⑥0÷⑥1
+tan t
+tan y
+tan α
+tan α = U²÷(gx) = ⑥0
+tan α = ⑥0
+tan α = ⑥0 ÷ ⑥1
+tan α = ⑥0, α = ⑥1
+tan α = ⑥0, α = ⑥1°
+tan α = ⑥0÷⑥1 = ⑥2
+tan θ
+tan θ = r÷AB = ⑥0
+tan θ = ⑥0
+tan θ > ⑥0, θ > ⑥1°
+tan θ=%s
+tan θ=%s or %s
+tan θ=⑥0
+tan θ=⑥0, t=tan ⑥1
+tan=sin
+tan\xe5\xca
+tanh x
+tanh x = ①e^(2x)-1②e^(2x)+1③ = 1-①2②e^(2x)+1③
+tanh y
+tanh² = 1-sech²
+tan² = sec²-1
+tan²%s = sec²%s - 1
+tan²=sec²-1
+tan²α-⑥0 tan α+⑥1 = 0
+tan²θ
+tanα
+tanθ=%s÷%s, θ=%s°
+tanθ=%s÷%s, θ=%s° %s %si
+text=#e0f0ff
+the mark's room
+the mark's rows
+thermistor constant resistance temperature exponential ntc initial
+transf(f, g)
+u.v = ⑥0, cos θ = u.v÷(|u|
+v - %sd + %sd = 2
+vnwmsMcugAOh
+vplane(P, Q, R)
+x = %s + %sk: %s + %sk \xe6\xb2 %s (mod %s)
+x = %sd
+x = A cos ωt = ⑥0cos(⑥1t)
+x = A sin ωt = ⑥0sin(⑥1t)
+x = a cos ωt = ⑥0
+x = a sin ωt = ⑥0
+x \xe6\xb2 %s (mod %s)
+x tends to: a number
+x-axis: (⑥0, 0)
+x1InvN
+x2InvN
+x<0, y<0: arg = -π+α
+x<0, y>0: arg = π-α
+x=A cos ωt, a=-ω²x
+x=r cos θ, y=r sin θ
+x>0, y<0: arg = -α
+x→\x7f\x53: tanh x→1. x→-\x7f\x53: tanh x→-1
+y when x=0
+y-axis: (0, ⑥0)
+y=Ax^k: log y, log x
+y=a+b cos(kt+α)
+y=a+b sin(kt+α)
+y=ab^x: log y=log a+x log b
+y=ax^n: log y=log a+n log x
+y=cosec(u), dy/du=-cosec(u)cot(u)
+y=cot(u), dy/du=-cosec²(u)
+y=sec(u), dy/du=sec(u)tan(u)
+y=tan(u), dy/du=sec²(u)
+y=x tan α-
+y=|%s sin(%st%s)%s|
+y=|b sin(kt+α)|
+zLow
+{H} = {R} - {R} cos {T}
+{H} = {S} sin {T}
+{I} = {N}({Q} - {W} cos {B})
+{M}{U} cos {A} + {N}{W} cos {B} = {M}{P} + {N}{Q}
+{P} = {U} cos {A}
+{P} sin {C} = {U} sin {A} cos {C}
+{Q} - {P} = {E}({U} cos {A} - {W} cos {B})
+{Q} = {U} sin {A}
+{Q} sin {D} = {W} sin {B} cos {D}
+{R} = {U} cos {T} × {C}
+{V} cos {B} = {P}
+{V} cos {C} = {P}
+{X} cos {D} = {Q}
+| or | or | or |neither  nor |neither  nor |neither  nor
+|w-1|² = (cos ⑥0-1)²+sin² ⑥0
+|w-1|² = 4sin² ⑥0, |w-1| = 2sin ⑥0
+|zw| = ⑥0×⑥1 = ⑥2, arg = ⑥3+⑥4 = ⑥5
+° (%s rad)
+ΔVout
+ΔlatH
+ΔsolH
+Σxy
+Σx²=%s, Σy²=%s, Σxy=%s
+θ (rad)
+μmol
+μmol g⁻¹
+μmol g⁻¹ s⁻¹
+μmol m⁻² s⁻¹
+μ≥tan θ
+π rad
+ω² ≤ g tan α÷r = ⑥0
+①1②cosh x③
+①sinh x②cosh x③
+⑥0 = 0 (mod ⑥1)
+⑥0 = U cos θ×⑥1
+⑥0 = cos ⑥1 cos ⑥2 + sin ⑥1 sin ⑥2
+⑥0 = cos ⑥1 cos ⑥2 - sin ⑥1 sin ⑥2
+⑥0 = sin ⑥1 cos ⑥2 + cos ⑥1 sin ⑥2
+⑥0 = sin ⑥1 cos ⑥2 - cos ⑥1 sin ⑥2
+⑥0 = ⑥1, Var(X) = ⑥2
+⑥0 > 0, tan θ < ⑥1, θ < ⑥2°
+⑥0 cos(α-⑥1°) = ⑥2
+⑥0 has no solution: ⑥1>0
+⑥0 has no solution: ⑥1≥0
+⑥0 sin ⑥1
+⑥0(cos α+⑥1 sin α) = ⑥2
+⑥0(sin²t+cos²t) = ⑥0
+⑥0-⑥1%s⑥2×⑥3×sin %s = ⑥2×⑥4
+⑥0cos θ = ⑥1g
+⑥0sin²%s+⑥1cos²%s=⑥2cos %s
+⑥0tan²α-⑥1tan α+⑥2 = 0
+⑥0×⑥1 cos α = ⑥2
+⑥3×cos %s×⑥4
+My Files
+My Files: %s
+eActivity
+Capt\\*.bmp
+Capt\\%s
+Phi_0
+R_inf
+My files  eActivity
+ALPHA: abc

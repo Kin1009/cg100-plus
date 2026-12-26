@@ -19,6 +19,7 @@
 #include "giac_run.h"
 #include "batlog.h"                     /* os_rtc_s() */
 #include "osfont.h"
+#include "lang.h"
 #include "memroom.h"
 #include "parts.h"
 #include "stall.h"
@@ -390,29 +391,62 @@ bool elog_crash(elog_crash_t const *c, char const *name, uint32_t const *stack, 
     return true;
 }
 
+/* V200LANGTEXT: the crash screen's words: here and not in the language's file, which is on the heap: what crashed may have
+   written over it (the names of the errors stay English: they are for us) */
+static char const *const crash_words[6][5] = {
+    { "CG100+ stopped because of an error", "Saved to CG100P.LOG. Casio Unlocked", "sends it to us next time you plug in.", "AC: leave CG100+",
+      "RESTART (on the back): full restart" },
+    { "CG100+ s'est arr\xe6\x0bt\xe6\n \xe6\x01 cause d'une erreur",
+      "Enregistr\xe6\n dans CG100P.LOG. Casio Unlocked",
+      "nous l'enverra au prochain branchement.",
+      "AC : quitter CG100+",
+      "RESTART (au dos) : red\xe6\nmarrage complet" },
+    { "CG100+ se ha detenido por un error",
+      "Guardado en CG100P.LOG. Casio Unlocked",
+      "nos lo enviar\xe6\x02 cuando la conecte.",
+      "AC: salir de CG100+",
+      "RESTART (detr\xe6\x02s): reinicio completo" },
+    { "O CG100+ parou devido a um erro",
+      "Guardado em CG100P.LOG. O Casio Unlocked",
+      "envia-no-lo quando a ligar ao PC.",
+      "AC: sair do CG100+",
+      "RESTART (atr\xe6\x02s): rein\xe6\x0e" "cio completo" },
+    { "CG100+ si \xe6\x09 fermato per un errore",
+      "Salvato in CG100P.LOG. Casio Unlocked",
+      "ce lo invier\xe6\x01 al prossimo collegamento.",
+      "AC: esci da CG100+",
+      "RESTART (sul retro): riavvio completo" },
+    { "CG100+ is gestopt door een fout",
+      "Opgeslagen in CG100P.LOG. Casio Unlocked",
+      "stuurt het ons zodra u hem aansluit.",
+      "AC: CG100+ afsluiten",
+      "RESTART (achterkant): alles herstarten" },
+};
+
 void elog_crash_screen(elog_crash_t const *c, char const *name, bool saved)
 {
     char t[96];
+    char const *const *w = crash_words[lang_cur >= 0 && lang_cur < 6 ? lang_cur : 0];
     for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = OS_WHITE;
     drect(0, 0, DWIDTH - 1, 26, OS_BLACK);
-    os_text(10, 5, OSF_MENU, OS_WHITE, "CG100+ stopped because of an error");
+    os_text_raw(10, 5, OSF_MENU, OS_WHITE, w[0]);
     int y = 36;
     if(saved) {
-        os_text(10, y, OSF_MENU, OS_BLACK, "Saved to CG100P.LOG. Casio Unlocked");
-        os_text(10, y + 18, OSF_MENU, OS_BLACK, "sends it to us next time you plug in.");
+        os_text_raw(10, y, OSF_MENU, OS_BLACK, w[1]);
+        os_text_raw(10, y + 18, OSF_MENU, OS_BLACK, w[2]);
         y += 44;
     }
-    os_text(10, y, OSF_MENU, OS_BLACK, "AC: leave CG100+");
-    os_text(10, y + 18, OSF_MENU, OS_BLACK, "RESTART (on the back): full restart");
+    os_text_raw(10, y, OSF_MENU, OS_BLACK, w[3]);
+    os_text_raw(10, y + 18, OSF_MENU, OS_BLACK, w[4]);
     y += 46;
     drect(10, y - 5, DWIDTH - 11, y - 5, 0xC618);
     snprintf(t, sizeof t, "%s (%03X) in %s", name, (unsigned)c->code, app_now ? app_now : "HOME");
-    os_text(10, y, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y, OSF_SMALL, OS_BLACK, t);
     snprintf(t, sizeof t, "PC %08X  PR %08X  TEA %08X", (unsigned)c->pc, (unsigned)c->pr, (unsigned)c->tea);
-    os_text(10, y + 13, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y + 13, OSF_SMALL, OS_BLACK, t);
     snprintf(t, sizeof t, "SR %08X  SP %08X", (unsigned)c->sr, (unsigned)c->sp);
-    os_text(10, y + 26, OSF_SMALL, OS_BLACK, t);
-    os_text(10, y + 39, OSF_SMALL, OS_BLACK, cg_build_id + 8);
+    os_text_raw(10, y + 26, OSF_SMALL, OS_BLACK, t);
+    os_text_raw(10, y + 39, OSF_SMALL, OS_BLACK, cg_build_id + 8);
     y += 52;
     if(!area()) return;
     char *tail = tail_buf(area());
@@ -421,7 +455,7 @@ void elog_crash_screen(elog_crash_t const *c, char const *name, bool saved)
     for(int i = 0; i <= n && y <= DHEIGHT - 14; i++)
         if(tail[i] == '\n' || !tail[i]) {
             tail[i] = 0;
-            if(*l) { os_text(10, y, OSF_SMALL, 0x7BEF, l); y += 13; }
+            if(*l) { os_text_raw(10, y, OSF_SMALL, 0x7BEF, l); y += 13; }
             l = tail + i + 1;
         }
 }

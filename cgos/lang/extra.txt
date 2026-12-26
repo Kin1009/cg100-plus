@@ -1,0 +1,1455 @@
+# Texts CG100+ puts together from pieces, for tools/langlist.py: one a line
+Quotient rule
+Length %s
+Gradient of both
+Distance from %s
+Midpoint
+prime
+%s, prime
+Start amount
+reflex
+%s, obtuse
+%s, acute
+%s, reflex
+%s, tangent at %s
+%s years
+Part 1
+Part 2
+Part 1 (circle)
+Part 2 (circle)
+Part 1 (area)
+Part 2 (area)
+circle
+area
+Integration (+ constant)
+Values
+at %s
+(Line)
+(days)
+(empty)
+Find %s
+1st higher
+Two equations for %s and %s
+H0: median = %s
+H1: median ≠ %s
+%s (acute)
+%s (obtuse)
+C acute
+C obtuse
+Max volume
+Min area
+Conditional
+At rest
+(about a standard deviation or more)
+half = %s
+tangent at %s
+0 (in %s now)
+%s (in %s now)
+degrees
+radians
+gradians
+1 failure, then a success
+%s failures, then a success
+%s% decrease
+%s% increase
+2+ picks without replacement
+%s above i
+%s below i
+%s: mass %s at (%s)
+%s triangles, each %s
+= [%s] from %s to %s
+[%s] from %s to %s
+A, B: any constants
+A=%s (stored)
+About 95% is within 2σ: %s to %s
+Angle between the tangents
+Angle with -i: %s above
+Angle with -i: %s below
+B(%s, %s): mean np = %s, variance np(1-p) = %s
+Back at that height
+Backlight %s, dimmed %s of the time
+CPU awake: no data yet
+Bearing (i east, j north)
+Behind, m₂
+Front, m₁
+Rising, m₂
+Falling, m₁
+Changes its bend (inflection) at μ-σ=%s and μ+σ=%s
+Check P(X<x₁), P(X<x₂)
+Needs σ>0: check P(X<x₁), P(X<x₂)
+P(X>x₂) must be between 0 and 1
+Each hour off: not enough data yet
+Each hour on: not enough data yet
+Each hour off: reading up %s
+Each hour on: reading down %s
+In one
+Its direction is at right angles to the radius: %s to the horizontal
+Line 1 gradient
+Line 2 gradient
+Line 1 meets the x-axis at
+Line 1 meets the y-axis at
+Line 2 meets the x-axis at
+Line 2 meets the y-axis at
+Meets the x-axis at
+Meets the y-axis at
+Multiple of %s
+N even, N = 2M: %s
+N odd, N = 2M + 1: %s
+No readings yet: one is taken every 5 minutes while on
+No readings: this OS's battery reading is not known
+%s: %s in front of
+On all 5
+On the line too
+Positive x-axis
+Proportional, increasing (K>0): dN/dT=KN
+Proportional, decreasing (K>0): dN/dT=−KN
+Perimeter
+Size of %s
+So angle ABC = 90°, and the angle in a semicircle is 90°
+So the point is outside the circle
+Speeding up steadily
+Sum Sₙ doesn't fit\nthe series
+Tries
+The range is for %s < x < %s
+The y-direction makes %s with the vertical, the x-direction %s
+T₁ is %s% more than T₂
+T₁ is %s% less than T₂
+Use sec²=1+tan²
+Use tan²=sec²-1, sec=1/cos
+Use cosec²=1+cot², cot=1/tan
+Use cot²=cosec²-1, cosec=1/sin
+With a letter, type\n3 terms
+X is %s to %s: %s values, each %s
+[%s] = LT①-1③   (speed)
+speed
+mass
+force
+time
+mean
+its total
+their sum
+P(X only)
+P(Y only)
+P(Z only)
+P(none)
+Var(mean)
+E(mean)
+against distance from (%s)
+as the derivative of %s
+dy/dx = 0 at no point of the curve: no stationary points
+f(%s)=0 for every %s, so (%s) is a factor for all values of %s
+x acute, so sin x > 0
+sin(half the angle)
+fog
+to the ceiling
+%s to the ceiling
+%s to the horizontal
+z-direction with vertical
+y-direction with vertical
+x-direction with vertical
+that mean 1 is less than mean 2
+that mean 1 is greater than mean 2
+that proportion 1 is less than proportion 2
+that proportion 1 is greater than proportion 2
+that standard deviation 1 is less than standard deviation 2
+that standard deviation 1 is greater than standard deviation 2
+3 nested loops
+8 bits
+16 bits
+32 bits
+the rows
+the columns
+0 or more
+any numbers
+own names
+x and y
+2nd value measured
+per 10 years
+amino acids
+pairs in a turn
+length of a turn
+dilution factor
+less the one before
+or the change
+mass or area
+rate for each
+image size
+actual size
+uncertainty of image
+uncertainty of size
+bar measured
+stage division
+stage divisions
+eyepiece divisions
+1 eyepiece division
+eyepiece divisions of it
+cells in mitosis
+total cells
+mitotic index
+cell cycle
+whole volume
+in this unit
+or radius
+whole area
+heart rate
+stroke volume
+cardiac output
+full volume
+breathing rate
+tidal volume
+ventilation rate
+or its radius
+then divide by
+mass burned
+energy in 1 g
+and per
+refractory period
+body mass
+mass of drug
+number of aa
+number dominant
+all a
+all b
+all f
+all others
+with it
+a shows
+and of another
+marked first
+caught second
+marked in second
+per ha
+area of each
+division time
+1st division takes
+1st division
+total volume
+volume of one
+base pairs in each
+base pairs in all
+each produces
+this value
+time for one
+its whole
+number from each
+mass of one
+length of one
+total mass
+total length
+known reading
+known amount
+other reading
+x of point 1
+y of point 1
+x of point 2
+y of point 2
+x of another point
+y of another point
+molar volume
+theoretical mass
+actual mass
+1 in equation
+2 in equation
+3 in equation
+or its concentration
+and its volume
+out of a flask of
+from a flask of
+or moles burned
+or its mass
+and its moles
+gas after
+or mass / g
+step 1
+step 2
+step 3
+step 4
+or ratio
+or its volume
+or volume of solution
+and its concentration
+other step
+1st ionisation energy
+2nd ionisation energy
+3rd ionisation energy
+metal ions
+or bond dissociation
+1st electron affinity
+2nd electron affinity
++ ions in formula
+- ions in formula
+k at temperature 1
+k at temperature 2
+ln k at point 1
+ln k at point 2
+to the power
+1st shape
+2nd shape
+a square number
+2nd line
+1st point
+2nd point
+common to both triangles
+both are radii
+tangents from a point to a circle are equal
+opposite sides of a parallelogram are equal
+the midpoint cuts the line in half
+sides of a regular shape are equal
+vertically opposite angles are equal
+alternate angles are equal
+corresponding angles are equal
+base angles of an isosceles triangle are equal
+angles in the same segment are equal
+opposite angles of a parallelogram are equal
+n-2 triangles
+    are equal
+to 2nd angle
+    between a tangent and a chord is equal
+6 equal faces
+12 equal edges
+4 edges of each length
+quarter circle
+straight sides
+1 cm represents
+a / ratio
+b / ratio
+3rd column is
+2nd number
+   and at
+tax-free part
+1st changes by
+2nd changes by
+or its number
+y for that x
+or new y
+or new time
+population density
+1st power
+2nd power
+3rd power
+or 1st number
++ x lots
++ x lots in total
+given that
+exactly one
+all three
+exactly two
+at least two
+at least one
+column 1
+column 2
+column 3
+row 1
+row 2
+row 3
+the same
+y goes as x to power
+x at first
+x then
+x then / x first
+y at first
+y then
+y then / y first
+specific charge
+or this much later
+phase difference
+node to node
+path difference
+and its wavelength
+n of where it starts
+n of the other side
+and friction torque
+safety factor
+in time
+or change of it
+rms speed
+or this far from 2
+charges it in time
+rms emf
+rms voltage
+rms current
+far point
+near point
+or change of volume
+calorific value
+flow rate
+or turns of the crank
+turns in a cycle
+or efficiency as engine
+max efficiency
+per minute
+duty cycle
+all real x except 0
+all real values except 0
+sign and magnitude
+i and j
+never ending in
+always ending in
+difference of two squares
+y goes to 0
+y stays finite
+dx/dt and dy/dt
+nothing
+multiply
+of the sample
+not said
+t test
+not given
+nearly straight
+not straight
+all equally likely
+proportions typed
+expected typed
+that value or more
+that value only
+separate items
+smaller one
+larger one
+has n tries
+has probability p
+a wall
+parallel to pi+qj
+in the direction pi+qj
+perpendicular to pi+qj
+has an inverse
+hollow hemisphere
+hollow cylinder
+saddle point
+not a point
+2nd series a
+2nd series d
+n from
+u min
+speed it is projected at
+angle of projection above the horizontal
+height it starts above the ground
+greatest height above the ground
+speed as it lands
+coefficient of friction
+normal reaction from the surface
+kinetic energy lost
+speed of separation after
+speed at the start
+speed at the end
+distance moved
+pulling force
+power of the engine
+driving force of the engine
+resistance to the motion
+radius of the circle
+time for one revolution
+modulus of elasticity
+natural length
+extension beyond the natural length
+elastic potential energy stored
+displacement from the centre
+speed at x
+first term
+common difference
+how many terms the sum has
+common difference of the second series
+common ratio
+the nth term
+sum of the first n terms
+area of the triangle
+arc length
+area of the sector
+length of the chord
+perimeter of the sector
+speed before
+speed after
+angle the direction of motion turns through
+impulse from the wall
+speed after moving d up the slope
+angle of the slope
+distance moved up the slope
+any other constant resistance
+height gained
+speed after moving d down the slope
+distance moved down the slope
+height lost
+speed at the lowest point
+height above the lowest point
+speed at that point
+radius of the sphere
+speed at the top
+angle from the upward vertical
+height below the top
+must be 0 or more
+must be between 0 and 1
+must be 0 to 1
+x-axis fixed
+y-axis fixed
+parallel to x-axis
+parallel to y-axis
+x never reaches 0
+y never reaches 0
+velocity v
+acceleration a
+exactly
+even
+odd
+higher
+longer
+faster
+taller
+heavier
+greater
+older
+shorter
+slower
+lighter
+smaller
+younger
+values
+speeds
+lengths
+heights
+distances
+masses
+scores
+amounts
+ages
+prices
+temperatures
+first
+second
+third
+last
+next
+to
+at
+below
+above
+up
+down
+Up
+Down
+left
+right
+top
+bottom
+north
+south
+east
+west
+clockwise
+anticlockwise
+number
+total
+none
+neither
+no
+yes
+(none)
+(no)
+(at rest)
+(choose)
+(optional)
+(offspring)
+(units)
+(other)
+(found)
+(parts)
+(any)
+(rectangle)
+(nearest)
+(unit)
+(exact)
+(as typed)
+(nothing)
+(anyone)
+(as k)
+(in x)
+(each)
+(cyclotron)
+(rms)
+(max)
+(min)
+(seen)
+(in it)
+(denary)
+(value)
+(uniform)
+(smooth)
+(half-way)
+(x-axis)
+(all)
+(slope only)
+(extrapolation)
+(interpolation)
+(displacement)
+(right-angled)
+increased
+decreased
+changed
+increasing
+decreasing
+increase
+decrease
+maximum
+minimum
+median
+acute
+obtuse
+exact
+found
+constant
+logarithmic
+linear
+linearithmic
+exponential
+merge sort
+intractable
+bits
+bytes
+halt
+stay
+undefined
+rows
+simple
+planar
+node
+nodes
+arc
+arcs
+column
+branch
+branches
+greatest
+chance
+decision
+longest
+shortest
+activity
+activities
+pivot
+year
+years
+payment
+day
+days
+week
+weeks
+hours
+minutes
+uncertainty
+readings
+result
+solvent
+unit
+tonnes
+hidden
+son
+daughter
+difference
+association
+correlation
+side
+density
+population
+significant
+reject
+accept
+copies
+cuts
+fragments
+generation
+row total
+column total
+mean of d
+introns
+length
+part
+whole
+original
+new
+ones
+thousands
+millions
+control
+radius
+units
+dilution
+change
+magnification
+cells
+energy
+both
+one
+bases
+kilobases
+combinations
+overlap
+available
+transferred
+lost
+rise
+fall
+heat
+distance
+frequency
+dose
+amount
+dominant
+codominant
+charge
+calorimeter
+bonds
+bond
+times
+moles
+reversed
+burette
+sample
+water
+equivalence
+wavelength
+added
+ions
+chains
+atoms
+gas
+other
+overall
+reactant
+product
+sum of mass
+abundance
+open
+filled
+solid
+dashed
+parallel
+perpendicular
+geometric
+cubic
+underestimate
+overestimate
+trapezium
+rectangle
+triangle
+semicircle
+sector
+square
+circular
+litres
+miles
+mile
+edges
+height
+depth
+width
+area of base
+scale
+turned
+given
+congruent
+isosceles
+equilateral
+scalene
+pressure
+trials
+separate
+efficiency
+sphere
+cuboid
+stress
+breaking
+strain
+series
+temperature
+another
+discharging
+charging
+divisions
+shift
+phase
+accepted
+loss
+decayed
+corrected
+resolution
+adiabatic
+isothermal
+turns
+cylinders
+thermal
+mechanical
+electron
+proton
+inverting
+summing
+gain
+bandwidth
+peak
+levels
+channels
+bit rate
+band
+worst
+intercept
+fit
+waves
+driving
+braking
+average
+friction
+horizontally
+true
+false
+space
+unsigned
+line
+curve
+binomial
+continuous
+find it
+why take a sample
+bias
+not a random variable
+effect size
+why pairs
+what the interval says
+the significance level
+simulation
+is the model suitable
+singular
+estimate
+there
+in radians
+gained
+acceleration
+stiffness
+its centre
+explain
+cylinder
+cone
+hemisphere
+less
+standard error
+term
+exceeds
+tension
+amplitude
+standard deviation
+always
+never
+topples
+slides
+is in it
+many
+differences
+sufficient
+insufficient
+fewer
+uniform
+each probability
+low
+reliable
+moderately
+they meet
+pentagon
+hexagon
+heptagon
+octagon
+Whole circles
+A and not B
+A or B
+neither A nor B
+A and not C
+A or C
+neither A nor C
+B and not A
+B and A
+B or A
+neither B nor A
+B and not C
+B or C
+neither B nor C
+C and not A
+C and A
+C or A
+neither C nor A
+C and not B
+C and B
+C or B
+neither C nor B
+1st
+2nd
+3rd
+not 1st
+not 2nd
+not 3rd
+1st and not 2nd
+1st or 2nd
+neither 1st nor 2nd
+1st and not 3rd
+1st or 3rd
+neither 1st nor 3rd
+2nd and not 1st
+2nd and 1st
+2nd or 1st
+neither 2nd nor 1st
+2nd and not 3rd
+2nd or 3rd
+neither 2nd nor 3rd
+3rd and not 1st
+3rd and 1st
+3rd or 1st
+neither 3rd nor 1st
+3rd and not 2nd
+3rd and 2nd
+3rd or 2nd
+neither 3rd nor 2nd
+(mass)
+(force)
+(speed)
+(time)
+(Start, Target)
+Find Arc, Sector, Segment, Chord, Perimeter
+Convert Rates
+Cost and Profit
+Days and Dates
+Save as CSV
+Open a CSV
+Circle, Inequality
+GCSE Formulae
+Integration
+Calculate TOOLS
+Equation TOOLS
+Slope
+Sliders
+Maximum at x = %s
+Minimum at x = %s
+Maximum at T = %s
+Minimum at T = %s
+Midpoint (%s)
+x in radians
+or less
+%s, tangent at x=%s
+%s, tangent at t=%s
+the last one
+dark mode
+light mode
+night mode
+cursor shape
+initialize all
+after a long time (a hot drink: the room's\ntemperature)
+No readings: this OS's\nbattery reading is not known
+No readings yet: one is taken\nevery 5 minutes while on
+CPU awake %s of the time on
+Backlight is now %s,
+Sufficient evidence at the %s% level to suggest %s
+Insufficient evidence at the %s% level to suggest %s
+that the proportion of ___ has changed
+that the proportion of ___ has decreased
+that the proportion of ___ has increased
+that the mean ___ has changed
+that the mean ___ has decreased
+that the mean ___ has increased
+a correlation between ___ and ___
+a negative correlation between ___ and ___
+a positive correlation between ___ and ___
+changed (%s)
+increased (%s)
+decreased (%s)
+, tangent at x=%s
+, normal at x=%s
+, tangent at %s=%s
+, normal at %s=%s
+Working: Normal Line
+Working: Tangent Line
+success
+AB=k×direction
+Pt-Rd-(change in PE)
+r to: the number on top of the Σ
+Ranks by size, 1 the smallest
+Proportional, increasing (%s>0):
+Proportional, decreasing (%s>0):
+Inversely proportional, increasing (%s>0):
+Inversely proportional, decreasing (%s>0):
+greater than or equal
+less than or equal
+n even, n = 2m: %s
+n odd, n = 2m + 1: %s
+P(%s) = its total = %s
+P(%s=%s) = their sum = %s
+%s: root in %s≤x≤%s
+(by parts, or a substitution) plus %s
+t = %s: x = %s (positive)
+    calculator and a computer.
+Sufficient evidence to suggest\na negative correlation between\n___ and ___
+Sufficient evidence to suggest\na positive correlation between\n___ and ___
+Sufficient evidence to suggest\na correlation between\n___ and ___
+Insufficient evidence to suggest\na negative correlation between\n___ and ___
+Insufficient evidence to suggest\na positive correlation between\n___ and ___
+Insufficient evidence to suggest\na correlation between\n___ and ___
+[%s] = %s   (mass)
+It is
+It is a
+X is
+SD is
+G is at
+a is
+s is
+v is
+n to
+r to
+up to
+1st (A)
+2nd (B)
+3rd (C)
+No.
+To
+At
+Do
+Is
+(if no x)
+Wed Thu Fri Sat Sun Mon Tue
+Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+Third event
+Standard
+Circle: Equation
+Parametric: Cartesian
+Confidence Interval
+At A
+At B
+At C
+At D
+a random sample
+an outlier on a scatter diagram
+why not a test on r
+why the interval is valid
+Along \x7f\x50 (a floor)
+95% of intervals
+Draw
+View
+File
+Cumulative Binomial
+Circle
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).
+Function tab
+3D Line
+3D Plane
+3D Sphere
+3D Cylinder
+3D Cone
+2nd series
+A sample from it
+constant acceleration
+Further: Limit, l'Hôpital
+Phys.
+Chem.
+Bio.
+Critical region X≤%s%s
+close
+As x increases, y tends to increase
+As x increases, y tends to decrease
+Strong positive correlation
+Strong negative correlation
+Moderate positive correlation
+Moderate negative correlation
+Weak positive correlation
+Weak negative correlation
+Little or no correlation
+The mean falls: %s was above the mean
+The mean rises: %s was below the mean
+The mean stays the same: %s was at the mean
+s falls: %s was further from the mean than s
+s rises: %s was closer from the mean than s
+there is negative correlation between ___ and ___
+there is positive correlation between ___ and ___
+there is correlation between ___ and ___
+there is negative association between ___ and ___
+there is positive association between ___ and ___
+there is association between ___ and ___
+the median ___ is less than %s
+the median ___ is greater than %s
+the median ___ is not %s
+%s is not even, so the statement is false
+%s is not odd, so the statement is false
+%s is not a multiple of %s, so the statement is false
+%s is not more than %s, so the statement is false
+%s is not less than %s, so the statement is false
+%s is not at least %s, so the statement is false
+%s is not at most %s, so the statement is false
+To find %s and %s:
+Check: Lft=%s, Rgt=%s, so Lft=Rgt
+Not Normal: too few of them for the Central Limit Theorem.
+(separate, independent items: variances are added)
+Or in x: %s
+Or in x: 
+From the first: y = %s
+Critical region: %s or %s
+P(From≤X≤To)
+P(From≤X<To)
+P(From<X≤To)
+P(From<X<To)
+There is sufficient evidence at the %s% level to suggest that %s
+There is insufficient evidence at the %s% level to suggest that %s
+There is sufficient evidence at the %s% level to suggest that there is %s
+There is insufficient evidence at the %s% level to suggest that there is %s
+negative correlation between ___ and ___
+positive correlation between ___ and ___
+correlation between ___ and ___
+negative association between ___ and ___
+positive association between ___ and ___
+association between ___ and ___
+an association between ___ and ___
+the mean of ___ is less than that of ___
+the mean of ___ is greater than that of ___
+the mean of ___ is different from that of ___
+the median of ___ is less than that of ___
+the median of ___ is greater than that of ___
+the median of ___ is different from that of ___
+the variance of ___ is less than that of ___
+the variance of ___ is greater than that of ___
+the variance of ___ is less than %s
+the variance of ___ is greater than %s
+the variance of ___ is different from %s
+the mean ___ is less than %s
+the mean ___ exceeds %s
+the mean ___ is different from %s
+the mean of ___ less the mean of ___ is less than %s
+the mean of ___ less the mean of ___ is more than %s
+the mean of ___ less the mean of ___ is not %s
+___ has decreased
+___ has increased
+the given model does not fit ___
+the uniform model does not fit ___
+the binomial model does not fit ___
+the Poisson model does not fit ___
+the geometric model does not fit ___
+the binomial model fits
+the Poisson model fits
+the geometric model fits
+Largest: row %d, column %d, %s. Observed %s is more than expected %s, so ___ is more likely there than if there were no association.
+Largest: row %d, column %d, %s. Observed %s is fewer than expected %s, so ___ is less likely there than if there were no association.
+On average, ___ is lower in the first group than in the other: mean %s < %s.
+On average, ___ is higher in the first group than in the other: mean %s > %s.
+___ varies less in the first group than in the other: SD %s < %s.
+___ varies more in the first group than in the other: SD %s > %s.
+H0: no association
+H1: an association
+H1: a negative association
+H1: a positive association
+Perimeter=%s (one sector)
+Start using CG100+
+These pages are in English, as in the exam
+Mask/Bits
+There are more files than this list shows
+This note is empty
+Convert PDFs on a PC with Casio Unlocked
+%d row%s, %d column%s
+Mantissa: its point goes
+after the first digit
+In %d-bit two's complement it does not fit: that ends at %sd
+Kept in %d bits: %s, overflow
+The carry out of the left bit is the sum's first digit. In %d bits it is lost: overflow
+About 68% lie within μ\xe5\xbeσ, 95% within μ\xe5\xbe2σ
+%d rows, %d column
+%d row, %d columns
+%d row, %d column
+LEFT/RIGHT: p, n
+First Law, W=pΔV
+Gradient, F against ΔL
+compares %d screens. It takes about %d minutes.
+All %d screens are as expected.
+%d of %d screens are as expected.
+Stopped with AC after %d of %d checks.
+Stopped by the USB cable after %d of %d checks.
+CG100+ ended after %d of %d checks.
+%d check needs a part that isn't installed.
+%d checks need a part that isn't installed.
+What was drawn is in Database, My files
+Perpendicular Line
+Probability: Both
+Search a List (list)
+Big-O, Complexity (list)
+Are They Equal? (list)
+Storage, Devices (list)
+Programming, OOP (list)
+Networks, Internet (list)
+IP Address, Subnet (list)
+Assembly Language (list)
+Finite State Machine (list)
+Regular Expression (list)
+Value of a Cut (list)
+Expected Pay-off (list)
+Kn, Trees, Degrees (list)
+Simplex Algorithm (list)
+Read a Tableau (list)
+Bin Packing (list)
+Decision Tree, EMV (list)
+Route Inspection (list)
+Workers, Histogram (list)
+Dilution, Stock (list)
+Serial Dilution (list)
+Mass in a Solution (list)
+pH of a Solution (list)
+DNA to Amino Acids (list)
+Counting Cells (list)
+Ejection Fraction (list)
+Index of Diversity (list)
+Speed (Impulse) (list)
+Refractory Period (list)
+Dose for Body Mass (list)
+Allele Frequencies (list)
+Genetic Cross (list)
+Sex-Linked Cross (list)
+Blood Group Cross (list)
+Mark and Recapture (list)
+Quadrats, Density (list)
+Population Growth (list)
+PCR: Copies of DNA (list)
+t-Test, Unpaired (list)
+t-Test, Paired (list)
+Spearman's Rank (list)
+Percentage Change (list)
+Share in a Ratio (list)
+Convert a Unit (list)
+Back Titration (list)
+Mean Titre (list)
+Bond Enthalpies (list)
+Born-Haber Cycle (list)
+Entropy Change (list)
+Gibbs Free Energy (list)
+Gibbs from a Table (list)
+Rate Equation (list)
+Orders from Rates (list)
+Rate from a Graph (list)
+Arrhenius Equation (list)
+ln k Graph: Data (list)
+Kw of Pure Water (list)
+Weak Acid: Ka, pH (list)
+Strong Acid + Base (list)
+Titration Curve (list)
+Oxidation State (list)
+Expand Brackets (list)
+Change the Subject (list)
+Solve an Equation (list)
+Two Equations (list)
+Algebraic Proof (list)
+Root and Rearrange (list)
+Circle, Tangent (list)
+Quadratic Graph (list)
+Move a Graph (list)
+Repeated % Change (list)
+Income Tax (list)
+Simplify a Ratio (list)
+Combine Two Ratios (list)
+Map Scale (list)
+Direct and Inverse (list)
+Workers and Time (list)
+Population Density (list)
+Two Speeds, Ratios (list)
+Error Interval (list)
+Standard Form (list)
+Put in Order (list)
+Recurring Decimal (list)
+Powers of One Base (list)
+Convert Units (list)
+Tree Diagram (list)
+Probability Table (list)
+Relative Frequency (list)
+Two-Way Table (list)
+Averages and Range (list)
+Combined Mean (list)
+Stratified Sample (list)
+Mean of Readings (list)
+Area Under a Graph (list)
+Change, %, Ratio (list)
+Stationary Waves (list)
+Two Sources: Path (list)
+Projectile Motion (list)
+Young Modulus (list)
+Two Wires, One Bar (list)
+Resistivity (list)
+Resistors Together (list)
+Potential Divider (list)
+EMF: Two Readings (list)
+Circular Motion (list)
+Banked, Vertical (list)
+Heating, Melting (list)
+Speed of Molecules (list)
+Moving in a Field (list)
+Orbits, Satellites (list)
+Zero Field Point (list)
+Point Charges (list)
+Capacitor: Q, V, E (list)
+Plate Capacitor (list)
+Force on a Wire (list)
+Charge in a Field (list)
+Velocity Selector (list)
+Flux and Linkage (list)
+Power Lines (list)
+Inverse Square Law (list)
+Two Stars Compared (list)
+Doppler, Red Shift (list)
+Lens Equation (list)
+Glasses for an Eye (list)
+Sound Level in dB (list)
+X-ray Absorption (list)
+Rotational Energy (list)
+Angular Impulse (list)
+Joined Flywheels (list)
+Engine Power (list)
+Heat Engine, COP (list)
+Electron's e/m (list)
+Speed of Light (list)
+Pulses: Rate, Duty (list)
+Digital Sampling (list)
+3-D: Line and Base (list)
+Angle Reasons (list)
+Area of a Shape (list)
+Atomic Structure (list)
+Circle Theorems (list)
+Congruence Proof (list)
+Congruent, Similar (list)
+Data Structures (list)
+Describe the Move (list)
+Edges in a Ratio (list)
+Energy Transfers (list)
+Equations, Proof (list)
+Facts to Learn (list)
+File Size, Units (list)
+First Law, W=pΔV (list)
+Frustum (list)
+Inequality Signs (list)
+Infrared Table (list)
+Joined Shapes (list)
+Line at Right Angles (list)
+Linear Programming (list)
+Momentum, Collisions (list)
+Moves and Vectors (list)
+Network Flows (list)
+Networks, Ciphers (list)
+Plans, Elevations (list)
+Prism, Cuboid (list)
+Proton NMR Table (list)
+Ratio on a Line (list)
+Regular Polygon (list)
+Samples, Estimates (list)
+Scale Drawing, Map (list)
+Scatter Graphs (list)
+Shifts and Masks (list)
+Similar Shapes (list)
+Special Sequences (list)
+Statistical Tests (list)
+What Graphs Mean (list)
+Words to Algebra (list)
+ΔG Against T Graph (list)
+Area: 1/2 ab sin C (list)
+Circle: Area (list)
+Pie Chart (list)
+Calorimetry q=mcΔT (list)
+Gene Technology (list)
+Numbers and Bounds (list)
+Percentage Points (list)
+Sphere, Hemisphere (list)
+Statistical Tables (list)
+Statistics Help (list)
+Trace Tables (list)
+Two Solids Joined (list)
+modulus
+Weight (ours)
+Period (ours)
+Frequency (ours)
+Range (ours)
+Side (ours)
+Perimeter (ours)
+Broken (ours)
+High (ours)
+Order (ours)
+Argument (ours)
+Equation (ours)
+Input (ours)
+a(max)
+c(acid)
+c(added)
+c(base)
+c(before)
+c(end)
+c(ion)
+c(original)
+c(rms)
+c(salt)
+c(sample)
+c(start)
+c(stock)
+c(wanted)
+Ek(max)
+E(left)
+E(right)
+E(turn)
+f(met)
+f(seen)
+H(benzene)
+H(cyclohexene)
+I(rms)
+k(each)
+m(added)
+m(alkali)
+m(nucleon)
+m(other)
+m(pure)
+Mr(added)
+Mr(alkali)
+Mr(dry)
+Mr(empirical)
+Mr(other)
+Mr(product)
+Mr(rest)
+Mr(salt)
+m(salt)
+m(sample)
+m(whole)
+n(added)
+n(all)
+N(back)
+n(burette)
+n(flask)
+n(ion)
+n(left)
+n(link)
+n(other)
+n(product)
+n(reacted)
+n(salt)
+n(sample)
+N(start)
+p(along)
+P(area)
+P(brake)
+P(fric)
+P(lost)
+P(out)
+r(each)
+R(true)
+s(top)
+t(back)
+T(end)
+t(off)
+T(start)
+t(top)
+V(acid)
+V(added)
+V(flask)
+V(gap)
+V(lines)
+V(moved)
+V(original)
+V(product)
+V(rms)
+V(salt)
+V(sample)
+V(start)
+V(stock)
+V(titrated)
+V(total)
+V(tube)
+V(used)
+V(water)
+c(stock)×V(stock)=c(wanted)×V(total).

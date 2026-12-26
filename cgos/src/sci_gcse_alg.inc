@@ -1768,7 +1768,7 @@ static bool reg_calc(void)
             }
             else sci_line(x ? "upright, through (%s, 0)" : "level, through (0, %s)", sci_n(z / (x ? x : y), -5));
             bool le = r == R_LT || r == R_LE;
-            if(y) sci_line("Keep the side %s it", (y > 0) == le ? "below" : "above"); else sci_line("Keep the side to the %s of it", (x > 0) == le ? "left" : "right");
+            if(y) sci_line((y > 0) == le ? "Keep the side below it" : "Keep the side above it"); else sci_line((x > 0) == le ? "Keep the side to the left of it" : "Keep the side to the right of it");
             rg[nrg].a = le ? x : -x; rg[nrg].b = le ? y : -y; rg[nrg].c = le ? z : -z; rg[nrg++].dash = dash;
         }
     }
@@ -3228,7 +3228,7 @@ static bool line_calc(void)
             if(c_is(z, -1)) { sci_line("The gradients multiply to -1: at right angles"); say = "at right angles"; }
             else sci_line("The gradients are not equal and do not multiply to -1");
             double a = al_val(l.m), b = al_val(o.m);
-            al_ln("%t%s%t: the %s line has the greater gradient", l.m, a > b ? ">" : "<", o.m, a > b ? "1st" : "2nd");
+            al_ln(a > b ? "%t>%t: the 1st line has the greater gradient" : "%t<%t: the 2nd line has the greater gradient", l.m, o.m);
             sci_ans_text("Greater gradient", a > b ? "1st line" : "2nd line");
         }
         sci_ans_text("The two lines are", say);
@@ -3304,7 +3304,7 @@ static bool circ_calc(void)
     al_ln("%s: %b\4""2\2+%b\4""2\2=%t", al_pt(p[0][0], p[0][1]), p[0][0], p[0][1], cas_expand(s2));
     if(!al_zero(d)) {
         bool in = al_neg(d);
-        al_ln("%s than %t: %s the circle", in ? "Less" : "More", r2, in ? "inside" : "outside");
+        al_ln(in ? "Less than %t: inside the circle" : "More than %t: outside the circle", r2);
         sci_ans_text("The point is", in ? "inside the circle" : "outside the circle");
         return nx ? g_fail("Point on the circle\0" "It is not on the circle: no tangent there") : true;
     }
@@ -3524,10 +3524,10 @@ static sci_field_t const mov_f[] = {
 static void mv_do(int s, int t, cx a, cx b, bool both)
 {
     bool tr = !is0(a) || !is0(b);
-    if(!is0(a)) al_ln("x%s%t in place of x: %t to the %s", al_neg(a) ? "" : "+", a, al_neg(a) ? c_neg(a) : a, al_neg(a) ? "right" : "left");
+    if(!is0(a)) al_ln(al_neg(a) ? "x%t in place of x: %t to the right" : "x+%t in place of x: %t to the left", a, al_neg(a) ? c_neg(a) : a);
     if(t < 0) sci_line("-x in place of x: reflection in the y-axis");
     if(s < 0) sci_line("- in front of f: reflection in the x-axis");
-    if(!is0(b)) al_ln("%s%t after it: %t %s", al_neg(b) ? "" : "+", b, al_neg(b) ? c_neg(b) : b, al_neg(b) ? "down" : "up");
+    if(!is0(b)) al_ln(al_neg(b) ? "%t after it: %t down" : "+%t after it: %t up", b, al_neg(b) ? c_neg(b) : b);
     if(t < 0) sci_ans_text("Reflection in the", "y-axis");
     if(s < 0) sci_ans_text("Reflection in the", "x-axis");
     if(tr) {

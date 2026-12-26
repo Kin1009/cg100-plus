@@ -736,6 +736,18 @@ void menu_number(int y, int h, int i, bool lit)
 }
 /* V200READING: a row's words (os.h, menu_list): the name, the shorter one, or the name on two small lines, broken at the space nearest its
    middle, as the OS breaks "Fundamental / Physical Constants" in a row twice as high */
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: a name that none of its forms gets on one line, in the language on show) */
+void menu_name_fit(char const *full, char const *list)
+{
+    int const room = 18 * 18;       /* (with Menu Numbers on) */
+    char const *s = lang_short(full);
+    int w = s ? os_text_raw_width(OSF_MATH, s) : 999, f = os_text_width(OSF_MATH, full);
+    if(list && f > room) f = os_text_width(OSF_MATH, list);
+    if(w < f) f = w;
+    if(f > room) fprintf(stderr, "FIT row %d|%s|\n", f - room, full);
+}
+#endif
 static void menu_words(int y, bool lit, char const *full, char const *list)
 {
     uint16_t c = lit ? OS_WHITE : OS_BLACK;
@@ -744,10 +756,12 @@ static void menu_words(int y, bool lit, char const *full, char const *list)
 #ifdef M2_HOST
     if(getenv("SIM_LONGNAME") && lit) { full = getenv("SIM_LONGNAME"); list = NULL; }     /* (v200readingtest: no name of ours is that long) */
 #endif
+    char const *const name = full;
     if(list && os_text_width(OSF_MATH, full) > room) full = list;
     if(os_text_width(OSF_MATH, full) <= room) { os_text(x, y, OSF_MATH, c, full); return; }
-    if(os_text_raw_width(OSF_MATH, full) <= room) { os_text_raw(x, y, OSF_MATH, c, full); return; }      /* (only the OS's words for it in this language are too long: English, as the names around it) */
-    char const *s = TR(full);
+    char const *s = lang_short(name);       /* (V200LANGTEXT: the name fits in English, its translation doesn't) */
+    if(s && os_text_raw_width(OSF_MATH, s) <= room) { os_text_raw(x, y, OSF_MATH, c, s); return; }
+    s = TR(full);
     char a[64];
     int n = (int)strlen(s), cut = 0;
     if(n > (int)sizeof a - 1) n = sizeof a - 1;
@@ -1323,7 +1337,9 @@ static int message_lines(char const *l1, char const *l2, char const *l3, wline_t
     if(lang_cur && l[1]) {
         char all[192];
         snprintf(all, sizeof all, "%s\n%s%s%s", l1, l[1], l3 ? "\n" : "", l3 ? l3 : "");
-        char const *t = lang_own(all, lang_cur);
+        bool os = true;
+        for(int i = 0; i < 3; i++) if(l[i] && *l[i] && !lang_os_word(l[i])) os = false;
+        char const *t = os ? NULL : lang_own(all, lang_cur);
         if(t) return wrap_text(t, 72, out, 0);
     }
     if(lang_cur && !l3) {

@@ -144,12 +144,16 @@ static void page_free(void)
     ln = NULL;
 }
 
+/* V200LANGTEXT: the sheets are the British exam's: a line under the title says so in the language */
+static char const in_english[] = "These pages are in English, as in the exam";
 static void page_build(char const *s)
 {
     int cap = 0, row = 0;
     if(words) rt_page();
     wv_read = words && rt_smooth();
     bool lw = m2_lower;
+    int lang = lang_cur;
+    lang_cur = LANG_EN;                     /* (its words are the paper's: measured and drawn as they are) */
     m2_lower = false;                       /* (sin A, not sin a: the documents' capitals) */
     for(; *s; s += strlen(s) + 1, row++) {
         if(nln + 8 > cap) {
@@ -158,7 +162,10 @@ static void page_build(char const *s)
             if(!p) break;
             ln = p;
         }
-        if(!nln) ln[nln++] = (ln_t){ .row = -1, .h = 24, .kind = '#' };
+        if(!nln) {
+            ln[nln++] = (ln_t){ .row = -1, .h = 24, .kind = '#' };
+            if(lang) ln[nln++] = (ln_t){ .head = in_english, .row = row++, .h = wv_read ? rt_high() + 3 : 22, .kind = '#' };
+        }
         if(*s == '#') { ln[nln++] = (ln_t){ .head = s + 1, .row = row, .h = wv_read ? rt_high() + 3 : 22, .kind = '#' }; continue; }
         char const *end = s + strlen(s), *tab = memchr(s, '\t', end - s);
         if(nex + 2 > (int)(sizeof ex / sizeof *ex)) break;
@@ -176,6 +183,7 @@ static void page_build(char const *s)
     }
     wv_read = false;
     m2_lower = lw;
+    lang_cur = lang;
 }
 
 static int row_end(int i) { int r = ln[i].row; while(i < nln && ln[i].row == r) i++; return i; }
@@ -203,11 +211,18 @@ static void page_draw(void)
     m2_lower = false;
     m2_clip_get(&c0, &c1, &c2, &c3);
     m2_clip(BODY - 1, FR_H - 1);
+    int lang = lang_cur;
+    lang_cur = LANG_EN;
     for(int i = top; i < nln && (i < end || page_row(y, ln[i].h, LINE_Y, TO_PAGE)); page_row_end(), y += ln[i++].h) {
         ln_t const *l = &ln[i];
-        if(l->row < 0) { os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); continue; }
-        if(l->kind == '#' && wv_read) { rt_text(FR_X + 4, FR_Y + y + 1, 0x001f, TR(l->head), true); continue; }
-        if(l->kind == '#') { os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head); continue; }
+        if(l->row < 0) { lang_cur = lang; os_text(FR_X, FR_Y + y, OSF_MATH, 0x001f, page_title); lang_cur = LANG_EN; continue; }
+        if(l->kind == '#') {
+            if(l->head == in_english) lang_cur = lang;
+            if(wv_read) rt_text(FR_X + 4, FR_Y + y + 1, 0x001f, TR(l->head), true);
+            else os_text(FR_X + 4, FR_Y + y + 2, OSF_MENU, 0x001f, l->head);
+            lang_cur = LANG_EN;
+            continue;
+        }
         bool lit = i >= sel && i < e;
         uint16_t fg = lit ? OS_WHITE : OS_BLACK;
         if(lit) {
@@ -222,6 +237,7 @@ static void page_draw(void)
     }
     m2_clip(c0, c1);
     m2_lower = lw;
+    lang_cur = lang;
     if(sb) {                                /* the scrollbar, as the Working viewer's */
         int track = FR_H - BODY - 2, t0 = BODY + track * top / nln, len = track * (end - top) / nln, x = FR_X + LIST_SB_X;
         if(len < 4) len = 4;
@@ -266,7 +282,7 @@ static bool page_run(int sheet, char const *title)
     while(nln) {
         /* the lit row in view, with its heading when it is the first under it, and the title over the first of those */
         int s0 = sel > 0 && ln[sel - 1].kind == '#' ? sel - 1 : sel;
-        if(s0 == 1) s0 = 0;
+        if(s0 == 1 + (lang_cur != LANG_EN)) s0 = 0;
         if(s0 < top) top = s0;
         while(top < sel && fits_to(top) < row_end(sel)) top++;
         page_title = title;
@@ -752,6 +768,14 @@ static char const *run_name(int i, bool list)
     }
     return run_names[i];
 }
+#ifdef M2_HOST
+void learn_fit_all(void)
+{
+    char const *const *const t[] = { items, word_names, stat_names };
+    int const n[] = { 7, 2, 4 };
+    for(int k = 0; k < 3; k++) for(int i = 0; i < n[k]; i++) { run_names = t[k]; menu_name_fit(run_name(i, false), run_name(i, true)); }
+}
+#endif
 static bool list_run(char const *title, char const *const *names, int n, bool (*open)(int))
 {
     int at = list_at, top = 0;

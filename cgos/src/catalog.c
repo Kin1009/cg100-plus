@@ -33,11 +33,10 @@
 #include "x_eqx.h"
 #include "x_solve.h"
 #include "qpics_draw.h"
-#include "database.h"     /* V1CONST: Catalog > Sci Constants */
+#include "database.h"     /* V1CONST: Catalog > Sci Constants; V110LEARN: Formulae */
 #include "apps.h"          /* NOV0FIX2: recur_run */
 #include "popup_panel.h"
 #include "onboard.h"         /* V1ONB: the welcome tour */
-#include "database.h"        /* V110LEARN: Formulae */
 #include "homesearch.h"      /* V110SEARCH: HOME's own rows */
 #include "cudb.h"            /* V200CHARS: a title in plain letters */
 #include "country.h"         /* V200COUNTRY: the lists' order */
@@ -297,10 +296,10 @@ static void signature(int h, char *out, int size, int arg, int *a0, int *a1, int
     while(*s && n < size - 8) { out[n++] = *s; if(*s++ == '(') break; }
     for(int i = 0; i < na && n < size - 8; i++) {
         char const *sep = !i ? "" : words ? ", " : ",";
-        if(words && a[i].opt && !opt) { sep = !i ? "if you like: " : words > 1 ? ", then, if you like: " : ", if you like: "; opt = true; }
+        if(words && a[i].opt && !opt) { sep = TR(!i ? "if you like: " : words > 1 ? ", then, if you like: " : ", if you like: "); opt = true; }
         while(*sep && n < size - 8) out[n++] = *sep++;
         if(i == arg) o0 = n;
-        for(char const *p = a[i].name; *p && n < size - 8; ) out[n++] = *p++;
+        for(char const *p = TR(a[i].name); *p && n < size - 8; ) out[n++] = *p++;
         if(i == arg) o1 = n;
     }
     if(more && n < size - 8) { char const *m = words ? ", ..." : ",..."; while(*m) out[n++] = *m++; }
@@ -326,6 +325,7 @@ static void note_text(char const *n, char *out, int size)
     if(!strcmp(n, "@F")) snprintf(out, size, "0 (in %s now)", unit[u]);
     else if(!strcmp(n, "@T")) snprintf(out, size, "%s (in %s now)", turn[u], unit[u]);
     else snprintf(out, size, "%s", n);
+    if(lang_cur) { char const *t = TR(out); if(t != out) snprintf(out, size, "%s", t); }
 }
 
 /* UX6: the font a hint row fits in: the menu font, else the condensed one (plain
@@ -436,14 +436,14 @@ void cat_hint_draw(int h, int arg, int x0, int y0, int w)
     char const *name = item_name(cat_help_item[h]);
     if(arg < na) {
         cat_arg_t const *g = &a[arg];
-        char const *type = cat_type_text(g->type);
+        char const *type = TR(cat_type_text(g->type)), *what = TR(g->name);
         bool list = g->type == 'p' || g->type == 'c' || g->type == 'l' || g->type == 'm';
         note_text(g->note, note, sizeof note);
-        if(list && note[0]) snprintf(t, sizeof t, "%s: %s%s", g->name, note, strchr(type, ','));
+        if(list && note[0]) snprintf(t, sizeof t, "%s: %s%s", what, note, strchr(type, ',') ? strchr(type, ',') : "");
         else {
-            snprintf(t, sizeof t, "%s: %s%s", g->name, note[0] ? note : type, g->opt ? " (can leave out)" : "");
+            snprintf(t, sizeof t, "%s: %s%s", what, note[0] ? note : type, g->opt ? TR(" (can leave out)") : "");
             if(g->opt && hint_font(t, w - 6) < 0)        /* no room for the words: the first row says it */
-                snprintf(t, sizeof t, "%s: %s", g->name, note[0] ? note : type);
+                snprintf(t, sizeof t, "%s: %s", what, note[0] ? note : type);
         }
     }
     else if(more) snprintf(t, sizeof t, "%s", name ? name : "");
@@ -1086,11 +1086,12 @@ static int stem_len(char const *w, int n)
    5 letters or more (sign is not significance, sec not second or intersect) */
 /* OPT1: the query's words, split and checked against the filler list once per query (words_score was
    asked for every item and screen, and split the query twice each time). V110FMMECH: and each one's length and stem */
-static struct { char q[80]; int n; char w[40][32]; int8_t len[40], stem[40]; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
+/* V200LANGTEXT: after the n words, up to na: the English ones CG100+ looks for where a word of another language was typed (of: which) */
+static struct { char q[80]; int n, na; char w[44][32]; int8_t len[44], stem[44], of[4]; uint8_t lang; uint32_t gen; } wq;      /* (zero: the query "", which has no words) */
 static int find_in(char const *s, int n, char const *q, bool kw)
 {
     uintptr_t at = ((uintptr_t)q - (uintptr_t)wq.w) / 32;
-    bool own = at < (uintptr_t)wq.n;      /* one of those words (never the inside of one) */
+    bool own = at < (uintptr_t)wq.na;     /* one of those words (never the inside of one) */
     int ql = own ? wq.len[at] : (int)strlen(q), qs = own ? wq.stem[at] : stem_len(q, ql), best = 0;
     int q0 = ql && qs ? q[0] | 32 : -1;     /* V110FMMECH: most words fail at their first letter: nothing more of them is looked at */
     for(int i = 0; i < n && best < 2; ) {      /* (3 is only for the first word, so nothing after a 2 is better) */
@@ -1133,7 +1134,7 @@ static bool stop_word(char const *w)
 #define MISSES 6
 static void words_split(char const *q)
 {
-    if(!strcmp(wq.q, q)) return;
+    if(!strcmp(wq.q, q) && wq.lang == lang_cur) return;
     int named = 0, k = 0;
     static char w[40][32];
     static bool stop[40];
@@ -1157,6 +1158,14 @@ static void words_split(char const *q)
             wq.stem[wq.n] = (int8_t)stem_len(w[j], wq.len[wq.n]);
             wq.n++;
         }
+    wq.na = wq.n;
+    wq.lang = lang_cur;
+    if(lang_cur && os_extras) for(int j = 0; j < wq.n; j++) for(int m = lang_search(wq.w[j], &wq.w[wq.na], wq.n + 4 - wq.na); m > 0; m--) {
+        wq.of[wq.na - wq.n] = (int8_t)j;
+        wq.len[wq.na] = (int8_t)strlen(wq.w[wq.na]);
+        wq.stem[wq.na] = (int8_t)stem_len(wq.w[wq.na], wq.len[wq.na]);
+        wq.na++;
+    }
     snprintf(wq.q, sizeof wq.q, "%s", q);
 }
 static __attribute__((noinline)) int lang_score(int (*one)(int, char const *), int i, char const *q);
@@ -1170,7 +1179,7 @@ static uint8_t *kept_score(kept_t *m, int i, char const *q)
     static uint8_t none;
     if(i > 255) { none = 0; return &none; }
     uintptr_t n0 = ((uintptr_t)q - (uintptr_t)wq.w) / 32;       /* (one of the search's words, nearly always) */
-    bool own = n0 < 8 && n0 < (uintptr_t)wq.n;
+    bool own = n0 < 8 && n0 < (uintptr_t)wq.na;
     if(m->gen != wq.gen) { m->gen = wq.gen; memset(m->of, -1, sizeof m->of); }
     if(own && m->of[n0] >= 0) return &m->s[m->of[n0]][i];
     if(strlen(q) > 31) { none = 0; return &none; }
@@ -1197,6 +1206,7 @@ static int split_score(int (*one)(int, char const *), int i)       /* (words_spl
         all++;
         int s = one(i, wq.w[j]);
         if(lang_cur && s) { int v = lang_score(one, i, wq.w[j]); if(v < s) s = v; }      /* V200LANG */
+        for(int k = wq.n; k < wq.na && s; k++) if(wq.of[k - wq.n] == j) { int v = one(i, wq.w[k]); if(v < s) s = v; }
         if(s == 255) continue;
         hit++;
         words_hit |= 1u << (j & 31);
@@ -3565,7 +3575,7 @@ static char const *lang_row(int item, char const *t)
     char const *gap = strstr(t, "  "), *r;
     while(gap && gap[2] == ' ') gap++;      /* ("Mat " and its name) */
     size_t n = gap ? (size_t)(gap - t) : strlen(t), k = n;
-    bool cmd = item < HROW0, own = item >= FILE0 && item < ADDIN0 + 16 && item != INSIDE && item != EVERYWHERE && !(item >= NOTE0 && item < TOPIC0 + FIND_TOPICS);      /* (OTHERS too: it is in the language already) */
+    bool cmd = item < SCI0, own = item >= FILE0 && item < ADDIN0 + 16 && item != INSIDE && item != EVERYWHERE && !(item >= NOTE0 && item < TOPIC0 + FIND_TOPICS);      /* (OTHERS too: it is in the language already) */
     if(n >= sizeof a) return t;
     if(item >= ELEM0 && item < ELEM0 + 119) { char const *b = strstr(t, " ("); if(b && b < t + n) k = (size_t)(b - t); }
     memcpy(a, t, k); a[k] = 0;
@@ -3735,9 +3745,24 @@ static char const *search_text(int i, int item, int n)
         char const *c = item >= SOLVE0 + XS_FZ && item < SOLVE0 + XS_NAPPROX ? strstr(w, ": ") : NULL;
         if(os_text_width(OSF_MENU, w) > room) w = c ? c + 2 : lang_row(item, xq_solve_title(item - SOLVE0));
     }
+    /* V200LANGTEXT: "Name  Where" too wide in a language: the name alone, before anything of it is cut */
+    char const *place = lang_cur && !(item >= SCI0 && item < HROW0) && os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
+    char alone[112];
+    char const *on = lang_cur && FURTHER(item) && os_text_width(OSF_MENU, w) > room ? strstr(w, ": ") : NULL;     /* (... a Further type's as with its picture) */
+    if(on) w = on + 2;
+    else if(place && place - w < (int)sizeof alone) { memcpy(alone, w, (size_t)(place - w)); alone[place - w] = 0; w = alone; }
     /* V200SUBJ: a science's row always says whose it is: two subjects have the same words. Its name is cut instead */
     char const *gap = item >= SCI0 && item < HROW0 && os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
     static char tw[176], cw[176];
+    if(gap && lang_cur) for(int s = 0; s < NSJ; s++) {         /* V200LANGTEXT: the translated name of GCSE Maths is GCSE too; a science, its short name, where there is no room */
+        char const *b = s == SJ_BIO ? "Bio." : s == SJ_CHEM ? "Chem." : s == SJ_PHYS ? "Phys." : s == SJ_GCSE ? "GCSE" : s == SJ_CS ? "CS" : NULL;
+        if(!b || strcmp(gap + 2, TR(subjects[s].name))) continue;
+        snprintf(cw, sizeof cw, "%s", w);
+        snprintf(cw + (gap + 2 - w), sizeof cw - (size_t)(gap + 2 - w), "%s", TR(b));
+        w = cw;
+        gap = os_text_width(OSF_MENU, w) > room ? strstr(w, "  ") : NULL;
+        break;
+    }
     int whose = !gap ? NSJ : !strcmp(gap + 2, subjects[SJ_CS].name) ? SJ_CS : !strcmp(gap + 2, subjects[SJ_GCSE].name) ? SJ_GCSE : NSJ;
     if(whose < NSJ) {                       /* (the subject's shorter names first, before anything is cut) */
         size_t at = (size_t)(gap + 2 - w);
@@ -3764,6 +3789,37 @@ static char const *search_text(int i, int item, int n)
     srow[i % POP_ROWS].i = i;
     return o;
 }
+#ifdef M2_HOST
+/* every row a search can list whose name is cut in the language on show (SIM_FITALL; tests/v200langtexttest.py) */
+void catalog_fit_all(void)
+{
+    /* the empty search's line: its box is 326 px */
+    for(int k = 0; k < 2; k++) {
+        solve_pick = k;
+        int w = os_text_width(OSF_MENU, k ? "Question: " : "Search: ") + os_text_width(OSF_MENU, k ? "type its words" : "type a name or a word");
+        if(w > 306) fprintf(stderr, "FIT prompt %d|%d|\n", w - 306, k);
+    }
+    solve_pick = true;                      /* and Question's own list, its names beside a picture */
+    for(int k = 0; k < XS_N; k++) {
+        srow[0].i = -1;
+        if(strstr(search_text(0, SOLVE0 + k, 9), DOTS)) fprintf(stderr, "FIT question 1|%s|\n", xq_solve_name(k));
+    }
+    solve_pick = false;
+    int from[] = { 0, SCI0, SCI0 + SCISUB, HROW0, SOLVE0, SETROW0, SCREEN0 };
+    int n[] = { CAT_ITEMS, sci_count(), 0, hs_nrows, XS_N, settings_search_count(), SCREENS_ALL };
+    for(int k = 0; k < 7; k++) for(int i = 0; i < n[k]; i++) {
+        if(!k && !item_name(i)) continue;
+        srow[0].i = -1;
+        char const *s = search_text(0, from[k] + i, 9);
+        size_t l = strlen(s);
+        if(!strstr(s, DOTS) || l < 3) continue;
+        fprintf(stderr, "FIT search 1|%d.%d %s|", k, i, k == 0 ? item_name(i) : k == 1 ? sci_name(i, NULL) : k == 3 ? hs_rows[i].label : k == 4 ? xq_solve_name(i) : k == 5 ? settings_search_label(i) : screens[i].label);
+        for(; *s; s++) fprintf(stderr, *s >= 0x20 && *s < 0x7f && *s != '\\' ? "%c" : "\\x%02x", (uint8_t)*s);
+        fputc('\n', stderr);
+    }
+    srow[0].i = -1;
+}
+#endif
 /* row i of the list, k-th on show; its place is white */
 static uint16_t const *found_;              /* the list drawn */
 static void search_row(int i, int k, int item, int n, bool lit)

@@ -1,0 +1,410 @@
+1 = P(A) + P(A')
+1-Variable: frequencies in List 2
+2+ picks without replacement
+2nd-Order DE
+2nd-Order DE (Any)
+3D Cone
+3D Cylinder
+3D Line
+3D Plane
+3D Sphere
+= P(A) + P(A')
+=, ≠: Normal TOOLS
+Angle Between Vectors
+Animation Speed
+Answer Form
+Arc and Sector
+Area Between
+Arithmetic Series
+Assumptions, Comment on a Model
+Assumptions, Comments
+At least 1 = 1 - P(none); same type
+Atomic mass constant
+Battery Warning
+Behind Menus
+Binomial Distribution
+Binomial Expansion
+Binomial Hypothesis Test
+Binomial Test
+Binomial: One Coefficient, Find k
+Blink
+Bonds
+Box plot
+Box plot: min, Q1, Med, Q3, max
+By Parts
+By Substitution
+CG100+
+CG100+ Help
+Circle Through 3 Points
+Circle, Inequality
+Circle: Centre, Radius
+Circle: Centre, Radius, Points
+Colour-blind Safe
+Combine Logs
+Compare two groups
+Complete Square
+Composite gf(x)
+Conditional
+Conditional Probability
+Conditional: P(A given B)
+Conductance quantum
+Connected Particles: Pulley
+Connected Rates of Change
+Constant Acceleration
+Continuous pdf E, Var
+Convert Rates
+Copy an Answer
+Correlation Hypothesis Test
+Correlation r (pmcc)
+Cosine Rule: 3 Sides
+Cosine Rule: Side
+Cost and Profit
+Counter-Example
+Coupled DEs
+Curve on a Histogram
+Days and Dates
+Differential Equation
+Discrete
+Discrete Table E, Var
+Discriminant: How Many Roots
+Divide AB in m:n
+Domain and Range
+Electric constant
+Electron magnetic moment
+Electron mass
+Elementary charge
+Equation with Logs
+Error Reasons
+Exact ln and e
+Exact sin, cos, tan
+Exam Board
+Exit CG100+
+Expand
+Expansions
+Expected Profit
+Exponential Model
+Factor Theorem
+Factorize
+Fine-structure constant
+First Principles
+Fixed-Point Iteration
+Forces as Vectors: F=ma
+Forces on a Slope
+Forces on a Slope, or Flat
+Form DE: Forces (F=ma)
+Form DE: Linked Rates
+Form DE: Proportional
+Form DE: Tank
+Formula Solver
+Free Body
+Full Screen
+Function: Domain, Range, Inverse
+Functions f and g
+Further: 3D Lines and Planes
+Further: Another Collision
+Further: Arc Length, Surface
+Further: Argand Diagram, Loci
+Further: Association, χ² Test
+Further: Binary Operation a*b
+Further: Blocks, String and Pulley
+Further: Bounce, Wall or Floor
+Further: Cayley-Hamilton Theorem
+Further: Centre of Mass, Curve
+Further: Centre of Mass, Parts
+Further: Collision in a Line
+Further: Complex Equation
+Further: Complex Numbers
+Further: Confidence Interval
+Further: Congruences, mod n
+Further: Conic from its Focus
+Further: Conics, Asymptotes
+Further: Counting, Arrangements
+Further: DE by a Substitution
+Further: Difference of Two Means
+Further: Differential Equation
+Further: Dimensions
+Further: Direction Cosines
+Further: Discrete X: E, Var
+Further: Discrete, Decision
+Further: Divisibility, Digits
+Further: Eigenvalues, M=UDU\xe5\xca
+Further: Estimate from a Line
+Further: Estimators, Bias
+Further: Euclid's Algorithm, HCF
+Further: Euler's Method
+Further: Explain, Comment
+Further: Explain, Mechanics
+Further: Exponential Distribution
+Further: Factorise a Determinant
+Further: First or rth Success
+Further: Forces and a Couple
+Further: Forces at a Point
+Further: Generating Function
+Further: Goodness of Fit, χ²
+Further: Groups, Cayley Table
+Further: Horizontal Circle
+Further: Hyperbolic Equation
+Further: Impulse and Momentum
+Further: Induction, Derivative
+Further: Induction, Divisible
+Further: Induction, Matrix
+Further: Induction, Sequence
+Further: Induction, Sum
+Further: Inequality, |f(x)|
+Further: Integral, Mean, Volume
+Further: Leibnitz's Theorem
+Further: Limit, l'Hôpital
+Further: Maclaurin Series
+Further: Matrices
+Further: Midpoint, Trapezium
+Further: Motion with Vectors
+Further: Number Bases
+Further: Oblique Collision
+Further: Poisson Distribution
+Further: Polar Curve
+Further: Polynomial by Points
+Further: Power, P=Fv
+Further: Projectile on a Slope
+Further: Projectile, Trajectory
+Further: RSS, Line from Sxx
+Further: Rank-Sum, Sign Test
+Further: Ratio of Differences
+Further: Rational Function
+Further: Recurrence Relation
+Further: Reduction Formula Iₙ
+Further: Regular Polygon
+Further: Relative Error
+Further: Remainders, Fermat
+Further: Rod or Prism, Rough Wall
+Further: Rod, Peg or Hinge
+Further: Root by Iteration
+Further: Roots of Polynomials
+Further: Series C+\x7f\x50S
+Further: Series Solution of a DE
+Further: Several People, Tries
+Further: Simple Harmonic Motion
+Further: Simpson's Rule
+Further: Simulation, Estimate P
+Further: Slide or Topple
+Further: Spearman's Rank Test
+Further: Springs and Damping
+Further: Springs, Elastic Strings
+Further: Sum of a Series
+Further: Surface z=f(x,y)
+Further: Taylor Series
+Further: Test, Type I and II
+Further: Three Planes
+Further: Total of Normal Values
+Further: Transformation to Matrix
+Further: Two Meet in the Air
+Further: Uniform Distribution
+Further: Variable Force
+Further: Variance, F Test
+Further: Vector Product u×v
+Further: Vertical Circle
+Further: Work and Energy
+Further: de Moivre, sin 5θ
+Further: dx/dt and dy/dt
+Further: dy/dx by Differences
+Further: pdf f(x), cdf F(x)
+Further: r and Regression Line
+Further: sinh, cosh, tanh
+Further: t Test, Wilcoxon Test
+Further: t=tan(x/2) Substitution
+Further: w=f(z), w-Plane
+Geometric Series
+Gradient from First Principles
+Graph Lines
+Gravitational constant
+Greater Than (>)
+Greater or Equal (≥)
+Half ab sin C
+Hanging from Two Strings
+Harmonic Form: Rcos, Rsin
+Histogram: frequency density
+Histogram: number from a to b
+Identity Check
+Image of a Point
+Impedance of vacuum
+Implicit Curve
+Implicit dy/dx
+Independent events
+Inequalities Drawn
+Integral from Given Integrals
+Integral ∫
+Integration by Parts
+Integration by Substitution
+Inverse (Letters)
+Inverse Function
+Josephson constant (1990)
+Key Points
+Key Repeat
+Ladder: Rod on Rough Ground
+Large Data Set
+Large Data Set: Cars
+Large Text
+Largest or Smallest: Area, Volume
+Least n (At Least One)
+Less Than (<)
+Less or Equal (≤)
+Limit
+Linearise a Model
+Lines Meet?
+Lines and Points
+Link
+Loan Payments
+Logs in Terms of a and b
+Lowercase Letters
+Magnetic constant
+Magnetic flux quantum
+Magnitude, Unit Vector
+Mean Value of f
+Mean, SD from sums
+Mean, SD, Outliers, Compare
+Mean, SD, quartiles
+Menu Numbers
+Model: Find Its Constants
+Model: a Formula Given
+Molar gas constant
+Molar volume of ideal gas
+Moments
+Motion with Vectors i, j
+Muon magnetic moment
+Muon mass
+Mutually exclusive
+My Subjects
+My files
+Name a Transformation
+Neutron magnetic moment
+Neutron mass
+Newton-Raphson
+No Match
+Normal Approximation
+Normal Distribution
+Normal Hypothesis Test
+Normal: Find x, P, μ or σ
+Normal: Find μ and σ
+Nuclear magneton
+Old Calculations
+Open a CSV
+Opening Animations
+P(A given B)
+Parallel Vectors: Find k
+Parallelogram Corner
+Parametric Area
+Parametric Curve
+Parametric dy/dx
+Parametric to Cartesian
+Partial Fractions
+Percentage Error
+Picked at Random: Two or More
+Plane Through 3 Points
+Point With Gradient k
+Point on a Line
+Point to Line Distance
+Points A, B, C, D
+Points: Parallel, Which Shape?
+Poly Divide
+Population (census: all of it)
+Power Mode
+Power-off
+Probability from counts (table)
+Projectiles
+Proof, Counter Example
+Proof: Odd, Even
+Proof: Sums, No Solutions
+Proton magnetic moment
+Proton mass
+Quadratic: Vertex
+Question
+Question on HOME
+R Form
+R sin(x+α), Max and Min
+RMS Value of f
+Range of k: Meets, Roots
+Rationalise
+Recent Apps
+Reduced Planck constant
+Root: Sign Change, Iteration
+Same P(S and X=x) for Every x
+Sampling methods
+Save as CSV
+Search
+Selector Animation
+Sequence Behaviour
+Sequence u(n+1): Find k
+Sequence: Terms in k
+Sequence: p and q, Limit, Sum Sₙ
+Series Sum
+Series: Known Results
+Shape
+Show That
+Show Working
+Sign Change
+Simultaneous (Curves)
+Simultaneous Equations
+Sine or Cosine Model
+Sliders
+Small Angles
+Smooth Cursor
+Solve Exact
+Solve a Question
+Solve dy/dx
+Solve in z and z*
+Speed of light
+Speed-Time Graph: Stages
+Standard gravity
+Start in CG100+
+Start-up
+Stationary Points
+Tangent and Normal
+Tangent to y=f(x)
+Tangent: parametric curve
+Tau mass
+Theme
+Transformations of a Graph
+Trapezium Rule
+Triangle From Vectors
+Triangle: Sine, Cosine Rule
+Trig Equation
+Trig Expand
+Trig Solve
+Two Normals Both, Assumption
+Two-Way Table
+Two-Way Table, Venn
+Two-Way Table: Probability
+Undo, Redo
+Unlimited Integers
+Variable Acceleration
+Vectors
+Vectors: Point on a Line
+Vectors: Points A, B, C
+Vectors: Points A, B, C, D
+Velocity-Time Graph
+Venn Diagram
+Venn Diagram: Three Sets
+Verify Identity
+Von Klitzing constant
+Von Klitzing constant (1990)
+Welcome Tour
+When plugged in
+cosec()
+cosech()
+cot()
+coth()
+dy/dx: Differentiate
+greater than
+greater than or equal
+less than
+modulus
+r-th Success on Trial n
+sec()
+sech()
+sum
+type a name or a word
+type its words
+χ² Goodness of Fit Test
+∞a+b\x7f\x50
+∞r\x7f\x54θ
+∩ ∪ ' |
+∪: P(A or B), neither

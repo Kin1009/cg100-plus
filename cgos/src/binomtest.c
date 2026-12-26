@@ -71,11 +71,12 @@ void test_conclusion(char *out, int size, bool reject, int what, char rel, doubl
     int k = snprintf(out, size, "%s evidence at the %s%% level to suggest ", reject ? "Sufficient" : "Insufficient", pc);
     if(k < 0 || k >= size) return;
     if(what >= TC_2MEAN) {
-        static char const *const pair[3] = { "means", "proportions", "standard deviations" }, *const one[3] = { "mean", "proportion", "standard deviation" };
-        static char const *const rest[4] = { "the model does not fit", "there is an association", "the means are not all equal", "A and B interact" };
-        if(what >= TC_FIT) snprintf(out + k, size - k, "that %s", rest[what - TC_FIT]);
-        else if(!v) snprintf(out + k, size - k, "that the two %s are different", pair[what - TC_2MEAN]);
-        else snprintf(out + k, size - k, "that %s 1 is %s than %s 2", one[what - TC_2MEAN], v == 1 ? "less" : "greater", one[what - TC_2MEAN]);
+        static char const *const end[7][3] = {      /* whole, so that they can be translated */
+            { "that the two means are different", "that mean 1 is less than mean 2", "that mean 1 is greater than mean 2" },
+            { "that the two proportions are different", "that proportion 1 is less than proportion 2", "that proportion 1 is greater than proportion 2" },
+            { "that the two standard deviations are different", "that standard deviation 1 is less than standard deviation 2", "that standard deviation 1 is greater than standard deviation 2" },
+            { "that the model does not fit" }, { "that there is an association" }, { "that the means are not all equal" }, { "that A and B interact" } };
+        snprintf(out + k, size - k, "%s", end[what - TC_2MEAN][what < TC_FIT ? v : 0]);
         return;
     }
     if(what == TC_CORR)         /* AQA's pmcc test: no "has", the correlation is the claim */

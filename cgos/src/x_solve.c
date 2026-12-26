@@ -7,6 +7,7 @@
    worse than none. */
 #include "txtadd.h"
 #include "x_solve_in.h"
+#include "lang.h"
 #include <stdarg.h>
 #include "x_alg.h"
 #include "x_formula.h"
@@ -25,6 +26,17 @@
 #include <stdlib.h>
 #include <string.h>
 #include "shortcall.h"
+
+/* a sentence over several Working rows: one text, so that a translation breaks where it likes */
+static void broken_lines(char const *s)
+{
+    char t[200];
+    snprintf(t, sizeof t, "%s", TR(s));
+    for(char *p = t, *nl; p; p = nl) {
+        if((nl = (char *)lang_break(p))) *nl++ = 0;
+        line(p, false);
+    }
+}
 
 
 /* shorter calls (x_fbase.h) */
@@ -1991,9 +2003,9 @@ region:
     part++;
     head("Conclusion");
     line(reject ? "Reject H0." : "Do not reject H0.", false);
-    char cc[TC_MAX], L[4][TC_W];
+    char cc[TC_MAX], L[5][TC_W];
     test_conclusion(cc, sizeof cc, reject, TC_MEAN, h == 0 ? '<' : h == 1 ? '>' : '=', lv);
-    int nl = test_lines(cc, 40, L, 4);
+    int nl = test_lines(TR(cc), 40, L, 5);
     for(int i = 0; i < nl; i++) line(L[i], false);
     ctx_hint("working hours");
     sig_line(lv, reject);
@@ -3967,8 +3979,7 @@ static bool t_modelc(A, uint8_t const *ch)
     if(k > 0) {
         snprintf(t, sizeof t, "What %s means", cs); line(t, true);
         sy("y gets closer and closer to %s: its value", cs);
-        line("after a long time (a hot drink: the room's", false);
-        line("temperature)", false);
+        broken_lines("after a long time (a hot drink: the room's\ntemperature)");
     }
     model_limits(0);
     return true;
@@ -4489,9 +4500,8 @@ static bool t_corr(A, uint8_t const *ch)
     answer_text(tb);
     part_head("Conclusion");
     line(reject ? "Reject H0." : "Do not reject H0.", false);
-    sy("%s evidence to suggest", reject ? "Sufficient" : "Insufficient");
-    sy("%s correlation between", h == 0 ? "a negative" : h == 1 ? "a positive" : "a");
-    line("___ and ___", false);
+    snprintf(tb, sizeof tb, "%s evidence to suggest\n%s correlation between\n___ and ___", reject ? "Sufficient" : "Insufficient", h == 0 ? "a negative" : h == 1 ? "a positive" : "a");
+    broken_lines(tb);
     ctx_hint("height and mass");
     sig_line(lv, reject);
     snprintf(t, sizeof t, "(%c) %s", part, reject ? "Reject H0" : "Do not reject H0");

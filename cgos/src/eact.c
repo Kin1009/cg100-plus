@@ -1989,7 +1989,7 @@ static void draw_card(int at, int x, int y, bool on)
     }
     else cudb_icon(5, x + 51, y + 9, false);
     if(at < 10) card_number(x + 6, y + 7, at, OS_BLACK, bg, 0, last);
-    card_text(x + 8, y + 36, 104, OS_BLACK, true, e ? e->title : TR(i == -1 ? "New Page" : "My Files"), 0, last);
+    card_text(x + 8, y + 36, 104, OS_BLACK, true, e ? e->title : i == -1 ? (lang_short("New Page") ? lang_short("New Page") : TR("New Page")) : TR("My Files"), 0, last);
     if(!e) snprintf(t, sizeof t, "%s", i == -1 ? "" : "PC, notes");
     else if(e->bad) snprintf(t, sizeof t, "Damaged");
     else if(!e->seen || e->lines < 0) snprintf(t, sizeof t, "%d KB", (int)((e->size + 1023) / 1024));

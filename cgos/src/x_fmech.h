@@ -739,7 +739,7 @@ static bool t_mdim(A)
             int q = c_kind(s);
             said[q] = true; nsaid++;
             for(int j = 0; j < 3; j++) dim_of[q][j] = d[j];
-            snprintf(t, sizeof t, "[" R0 "] = %s   (%s)", u, dkind[k].nm);
+            snprintf(t, sizeof t, "[" R0 "] = %s   (%s)", u, TR(dkind[k].nm));
             fw(t, s);
             if(!a[0][0]) { snprintf(t, sizeof t, "[" R0 "] = %s", u); fa(plab(""), t, s); }
         }

@@ -1778,9 +1778,9 @@ static char const *binom_run(void)
     add_text(t);
     add_text(b.reject ? "Reject H\xe5\xd0" : "Do not reject H\xe5\xd0");
     /* G9: in context, as the 1-Proportion test's (stattests.c conclusion()): 21 cells a line */
-    char c[TC_MAX], ln[6][TC_W];
+    char c[TC_MAX], ln[8][TC_W];
     test_conclusion(c, sizeof c, b.reject, TC_PROP, tdata_tail == 1 ? '<' : tdata_tail == 2 ? '>' : '\x11', tlevel);
-    for(int i = 0, k = test_lines(c, 21, ln, 6); i < k; i++) add_text(ln[i]);
+    for(int i = 0, k = test_lines(TR(c), 21, ln, 8); i < k; i++) add_text(ln[i]);
     add("x", x);
     add("n", n);
     /* G10: both hypotheses (the B1), last, as the Z/t tests write theirs (stattests.c hyp_lines) */

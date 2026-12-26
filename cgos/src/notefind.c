@@ -278,6 +278,14 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
     #define DOTS_ "\xe5\x94"
     char t[420];
     char const *s = h->s, *e = h->s + h->len;
+    char own[420];
+    if(lang_cur && h->len < sizeof own) {   /* V200LANGTEXT: the line as its page has it; what was searched is the English */
+        memcpy(own, s, h->len);
+        own[h->len] = 0;
+        s = TR(own);
+        if(s == own && (*own == '#' || *own == '.')) s = TR(own + 1);
+        e = s + strlen(s);
+    }
     o_ = t;
     o_end = t + sizeof t - 1;
     if(h->src == NS_CS) signs(s, e);

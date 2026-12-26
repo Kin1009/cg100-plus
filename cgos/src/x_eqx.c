@@ -2366,6 +2366,23 @@ static char const *solve_tag(field_t const *f, int x)
     return f->tag;
 }
 
+/* A row's grey hint. V200LANGTEXT: in a language it is often longer: without its "empty: " then, or not at all where that is
+   too long as well (TOOLS > Input Descriptions says it): never cut */
+static void put_hint(int x, int y, bool lit, char const *g)
+{
+    uint16_t c = lit ? OS_WHITE : 0x8410;
+    int room = at_right(lit ? 360 : 382) - x;
+    if(lang_cur && os_text_width(OSF_MENU, g) > room) {
+        char const *t = TR(g), *in = *t == '(' ? strstr(t, ": ") : NULL;
+        char s[80];
+        if(!in || strlen(in) > sizeof s - 2) return;
+        snprintf(s, sizeof s, "(%s", in + 2);
+        if(os_text_raw_width(OSF_MENU, s) <= room) os_text_raw(x, y, OSF_MENU, c, s);
+        return;
+    }
+    os_text(x, y, OSF_MENU, c, g);
+}
+
 /* F_CHOICE: option k of tag */
 static void choice_text(field_t const *f, int k, char *out, int size)
 {
@@ -2598,7 +2615,7 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
 {
     if(which == X_DTABLE) { draw_table(edit, cur); return; }
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     row_edit = edit;
     int nf = form->nf, edit_x = 0, edit_y = 0, edit_top = 0, edit_rh = 24;
     if(row_y(line) < off) off = row_y(line);
@@ -2657,14 +2674,14 @@ static void draw_setup_with(expr_t const *edit, cursor_t const *cur)
         else if(default_shown(f)) eq_put(x, y, OSF_MATH, fg, default_shown(f));
         else if(solve_ph(f)) {                      /* V1SOLVE */
             char const *g = xs_field_tag(solve_t, (int)(f - form->f), ch[X_SOLVE]);     /* V110MATHS2 */
-            os_text(x + 4, y + 4, OSF_MENU, lit ? fg : 0x8410, g ? g : solve_tag(f, x + 4));      /* (clear of the =) */
+            put_hint(x + 4, y + 4, lit, g ? g : solve_tag(f, x + 4));      /* (clear of the =) */
         }
         else if(must_ph(f)) {                       /* V200FMOPTS: a row that the choice above needs, or makes idle */
             char const *g = xs_field_tag(solve_t, (int)(f - form->f), ch[X_SOLVE]);
-            if(g) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, g); else eq_put(x, y, OSF_MATH, fg, "?");
+            if(g) put_hint(x, y + 4, lit, g); else eq_put(x, y, OSF_MATH, fg, "?");
         }
-        else if(f->def == D_ALLX) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, "(empty: all real x)");      /* PFIX2 */
-        else if(which == X_AREA && ch[X_AREA][3] == 1 && (i == 1 || i == 2)) os_text(x, y + 4, OSF_MENU, lit ? fg : 0x8410, "(empty: where they meet)");     /* NOV4FIX1 */
+        else if(f->def == D_ALLX) put_hint(x, y + 4, lit, "(empty: all real x)");      /* PFIX2 */
+        else if(which == X_AREA && ch[X_AREA][3] == 1 && (i == 1 || i == 2)) put_hint(x, y + 4, lit, "(empty: where they meet)");     /* NOV4FIX1 */
         else if(!f->optional) eq_put(x, y, OSF_MATH, fg, "?");
         put_unit(y, fg, unit_of(f));
         if(lit) pencil_at(y);
@@ -2856,13 +2873,13 @@ static bool enter(int first)
 
 //--- Input Descriptions -------------------------------------------------------------------
 
-static char (*desc_text)[48];
+static char (*desc_text)[80];
 static char const *desc_line(int i) { return desc_text[i]; }
 /* Distribution's panel (popup_lines) */
 static void descriptions(void)
 {
-    enum { DLINES = 68 };                   /* (16 fields: a space, a name and two lines each) */
-    char (*text)[48] = malloc(DLINES * sizeof *text);
+    enum { DLINES = 84, DWIDE = 80 };       /* (16 fields: a space, a name and two lines each; a translation: three) */
+    char (*text)[DWIDE] = malloc(DLINES * sizeof *text);
     if(!text) return;
     bool fur = which == X_SOLVE && solve_t >= XS_FZ && solve_t <= XS_MSAY;     /* V110FMMECH: each one under its field's name, from the field it is on */
     int n = 0, top = 0;
@@ -2881,13 +2898,11 @@ static void descriptions(void)
             if(strncmp(d, text[n], k) || d[k] != ':') { strcpy(text[n] + k, ":"); n++; }
         }
         while(*d && n < DLINES) {
-            char const *nl = lang_break(d);
-            size_t len = nl ? (size_t)(nl - d) : strlen(d);
-            if(len > 47) len = 47;
-            memcpy(text[n], d, len);
+            char const *at = d;
+            int len = lang_line(at, OSF_MENU, 304, &d);     /* (V200LANGTEXT: a translation is cut where it fits) */
+            if(len > DWIDE - 1) len = DWIDE - 1;
+            memcpy(text[n], at, (size_t)len);
             text[n++][len] = 0;
-            d += len + (nl ? 1 : 0);
-            if(!nl) break;
         }
     }
     desc_text = text;
@@ -5200,6 +5215,7 @@ done:
 static int put_label(int x, int y, char const *s, uint16_t fg)
 {
     char part[40];
+    s = lang_fit(s, OSF_MATH, 270);
     while(*s) {
         int n = 0, sub = 0;
         while(s[n]) {
@@ -5254,6 +5270,7 @@ static int label_w(char const *s)
 {
     int w = 0;
     char part[40];
+    s = lang_fit(s, OSF_MATH, 270);
     while(*s) {
         int n = 0, sub = 0;
         while(s[n]) {
@@ -5467,7 +5484,7 @@ static void draw_result_(void)
     read_page_t const pg = res_page();
     int const last = read_last(&pg);
     if(res_first > last) res_first = last;
-    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     int const y0 = read_y(&pg, res_first);
     int top = y0, bottom = VALUE_Y + WINDOW;
     res_shown = 0;
@@ -5543,7 +5560,7 @@ static int t_top;
 static void draw_table(expr_t const *edit, cursor_t const *cur)
 {
     xblank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, form->title);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
     eq_put(18, VALUE_Y + 3, OSF_MENU, EQ_BLUE, "x");
     eq_put(COL1 + 12, VALUE_Y + 3, OSF_MENU, EQ_BLUE, "P(X=x)");
     eq_bar(0, VALUE_Y + 23, at_right(378), VALUE_Y + 23, OS_BLACK);
@@ -6351,6 +6368,7 @@ bool xq_gt(int tool, int f, void (*behind)(void))
         tform = forms[w];
         memcpy(tf, tform.f, sizeof(field_t) * tform.nf);
         tform.f = tf;
+        if(lang_cur && w == X_RANGE) tform.title = "Range of f";        /* V200LANGTEXT: the OS's word for "Range" is an interval's */
         for(int i = 0; i < (w == X_TRANSF || w == X_COMPOSE ? 2 : 1); i++) tf[i].tag = ttag;
         int n = choice_count(&tform.f[0]);
         ch[w][0] = at;
@@ -6372,3 +6390,41 @@ bool xq_gt(int tool, int f, void (*behind)(void))
     return run_form(w);
 }
 
+
+#ifdef SIM_WRAP_TEXT
+/* V200LANGTEXT: every form's title, labels and choices that do not fit in the language, whatever a screen test opens
+   (tests/v200langtexttest.py; SIM_FITALL=1): "FIT what px|English|as drawn" */
+static void fit_say(char const *what, int over, char const *en)
+{
+    if(over <= 0) return;
+    fprintf(stderr, "FIT %s %d|", what, over);
+    for(int k = 0; k < 2; k++) {
+        for(unsigned char const *p = (unsigned char const *)(k ? TR(en) : en); *p; p++) fprintf(stderr, *p >= 0x20 && *p < 0x7f && *p != '\\' && *p != '|' ? "%c" : "\\x%02x", *p);
+        fputc(k ? '\n' : '|', stderr);
+    }
+}
+static int wide(osfont_t f, char const *en, bool tr) { return tr ? os_text_width(f, f == OSF_MATH ? lang_fit(en, f, 270) : en) : os_text_raw_width(f, en); }
+void xq_fit_all(void)
+{
+    for(int w = 0; w < X_COUNT; w++) for(int t = 0; t < (w == X_SOLVE ? XS_N : 1); t++) {
+        which = w; solve_t = t;
+        form = w == X_SOLVE ? sform(t) : &forms[w];
+        if(!form || !form->title || !form->f) continue;
+        fit_say("title", wide(OSF_MATH, form->title, true) - 382, form->title);
+        for(int i = 0; i < form->nf; i++) {
+            field_t const *f = &form->f[i];
+            if(!f->name) continue;
+            if(f->kind == F_HEAD) { fit_say("head", wide(OSF_MENU, f->name, true) - 372, f->name); continue; }
+            char const *n = fname(f);
+            int le = wide(OSF_MATH, n, false), lt = wide(OSF_MATH, n, true);
+            if(f->kind != F_CHOICE || !f->tag) { fit_say("label", lt > le ? lt - 288 : 0, n); continue; }
+            for(int k = 0; k < choice_count(f); k++) {
+                char c[60];
+                choice_text(f, k, c, sizeof c);
+                int e = 24 + le + wide(OSF_MENU, c, false), l = 24 + lt + wide(OSF_MENU, c, true), max = e > 360 ? e : 360;
+                if(l > max) { fit_say("choice", l - max, c); fit_say("of", lt, n); }
+            }
+        }
+    }
+}
+#endif

@@ -158,8 +158,8 @@ static void b_live(void)
     b_num(hypot(X - x, Y - y), a, sizeof a);
     if(tool == T_LINE || tool == T_RAY) { if(X == x) return; b_num((Y - y) / (X - x), a, sizeof a); }
     if(tool >= T_TRI && tool <= T_SQ) { b_num(fabs(X - x), a, sizeof a); b_num(fabs(Y - y), b, sizeof b); snprintf(t, sizeof t, "%s \xA9 %s", a, b); }
-    else snprintf(t, sizeof t, "%s %s", tool == T_LINE || tool == T_RAY ? "Slope" : tool == T_CIRC || tool == T_ARC || tool == T_NGON ? "Radius"
-        : tool == T_SEMI ? "Diameter" : "Length", a);
+    else snprintf(t, sizeof t, "%s %s", TR(tool == T_LINE || tool == T_RAY ? "Slope" : tool == T_CIRC || tool == T_ARC || tool == T_NGON ? "Radius"
+        : tool == T_SEMI ? "Diameter" : "Length"), a);
     b_bubble(mx + 18, my - 6, t);
 }
 
@@ -389,7 +389,7 @@ static void b_card(int i, bool on)
     card_frame(x, y, x + 69, y + 42, on, 0, FR_H - 1);
     if(c->icon >= 0) b_icon(c->icon, x + 26, y + 5, true, on);
     card_number(x + 4, y + 4, i, OS_BLACK, on ? CARD_FILL : OS_WHITE, 0, FR_H - 1);
-    card_say(x + 35, y + (c->icon >= 0 ? 28 : 23), OSF_SMALL, OS_BLACK, 1, c->name);
+    card_say(x + 35, y + (c->icon >= 0 ? 28 : 23), OSF_SMALL, OS_BLACK, 1, lang_fit(c->name, OSF_SMALL, 62));
 }
 static void b_tools_draw(void)
 {
@@ -399,9 +399,10 @@ static void b_tools_draw(void)
     theme_popup_rect(FR_X + x0, FR_Y + y0, FR_X + x0 + 375, FR_Y + y0 + 164);
     card_box(x0, y0, x0 + 375, y0 + 164, 7, 2, OS_BLACK, OS_WHITE);
     for(int i = 0; i < 5; i++) {
-        int w = os_text_width(OSF_MENU, name[i]) + 20;
+        char const *nm = lang_fit(name[i], OSF_MENU, 40);       /* in a language: the short word, so all five are on the row */
+        int w = os_text_width(OSF_MENU, nm) + (lang_cur ? 14 : 20);
         if(i == b_tab) card_box(x, y0 + 5, x + w, y0 + 23, 4, 1, card_lit(), card_lit());
-        card_say(x + w / 2 + 1, y0 + 5, OSF_MENU, i == b_tab ? card_lit_ink() : OS_BLACK, 1, name[i]);
+        card_say(x + w / 2 + 1, y0 + 5, OSF_MENU, i == b_tab ? card_lit_ink() : OS_BLACK, 1, nm);
         x += w + 6;
     }
     for(int i = 0; i < b_tabs[b_tab].n; i++) b_card(i, i == b_at[b_tab]);

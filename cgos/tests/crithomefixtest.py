@@ -95,7 +95,7 @@ for page, row in (('Display Settings', 'Cursor'), ('Display Settings', 'Power-of
 check('search NEW THEME: its row is first, OK opens Theme with it lit', first(run(typed('new theme'))[1]) == 'New Theme'
       and (pic(run(typed('new theme') + ' OK')[0])[40:] == pic(run(sub('Display Settings', 'Theme') + ' UP')[0])[40:]).all())
 tools = [t for x, y, t in rows(run('TAN DOWN OK TOOLS')[1]) if x > 40 and y > 40]
-for r in ('Licence', 'Supporters', 'Exact Maths'): check('Version > TOOLS has %s' % r, any(r in t for t in tools), tools); jobs.append((r, None, None))
+for r in ('Licence', 'Contributors', 'Exact Maths'): check('Version > TOOLS has %s' % r, any(r in t for t in tools), tools); jobs.append((r, None, None))
 LINK = [r for r in walk('LEFT OK') if r not in ('Link', 'Not connected')]
 check('Link: its rows', len(LINK) >= 4, LINK)
 for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))

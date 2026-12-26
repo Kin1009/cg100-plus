@@ -64,7 +64,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_EXACTLOG]   = { "Exact ln and e", NULL, T_TOG },
     [SI_TABLEGRAPH] = { "Table with Graph", NULL, T_TOG },
     [SI_VWIN]       = { "Show V-Win Settings", NULL, T_TOG },
-    [SI_INEQ]       = { "Ineq Region Type", "Intersection\nUnion", T_LIST },
+    [SI_INEQ]       = { "Ineq Region Type", "Intersection=Intsect\nUnion", T_LIST },
     [SI_DERIV]      = { "Derivative", NULL, T_TOG },
     [SI_COORD]      = { "Coord", NULL, T_TOG },
     [SI_GRID]       = { "Grid", "On\nOff\nLine", T_LIST },
@@ -901,7 +901,7 @@ static srow_t const sys_rows[] = {
     { "Style", "Power-off Settings", "", W_CG, SP_OFF, SI_OFFANIM },
     { "Effect", "Power-off Settings", "", W_CG, SP_OFF, SI_OFFFX },
     { "Licence", "Version", "license", W_CG, SP_VERSION, 1 },
-    { "Supporters", "Version", "", W_CG, SP_VERSION, 2 },
+    { "Contributors", "Version", "credits supporters", W_CG, SP_VERSION, 2 },
     { "Exact Maths", "Version", "giac", W_CG, SP_VERSION, 3 },
     { "Self-test", "Version", "selftest faulty broken diagnostic diagnostics", W_CG, SP_TEST, 0 },   /* V200SELFTEST: here, or TEST lists it over the maths */
     /* Level stays after it: left out of search while the Advanced tube adds nothing (adv_count) */

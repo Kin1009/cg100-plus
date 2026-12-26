@@ -2449,6 +2449,7 @@ static void tools_menu(void)
 bool x_freebody(void)
 {
     LATE(formula);
+    LANG_OURS;
     bool result = false;
     lit = top = shift = 0;
     for(int i = 0; i < fb.nf; i++) if(fb.f[i].body) two = true;

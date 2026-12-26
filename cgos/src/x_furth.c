@@ -1,6 +1,7 @@
 /* CG100+: Further Maths' question types, a part of its own (CGFURTH.CGP): whoever doesn't take it neither installs it nor waits
    for it when Solve a Question is opened. The forms are with all the others (x_eqx.c), the helpers are x_solve.c's (x_fbase.h).
    What a type leaves behind (the reason it can't be done) is copied by x_solve.c: this part may be closed after. */
+#include "lang.h"
 #include "x_fbase.h"
 #include "x_alg.h"
 #include "x_formula.h"

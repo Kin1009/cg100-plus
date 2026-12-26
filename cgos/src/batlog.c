@@ -267,8 +267,6 @@ static void gline(int x0, int y0, int x1, int y1, uint16_t c)
     }
 }
 
-static char const *const months[12] = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
-
 /* "9 Dec 13:05" from the clock's seconds since 2000 */
 static void when(uint32_t t, char *out)
 {
@@ -288,7 +286,9 @@ static void when(uint32_t t, char *out)
         days -= n;
         m++;
     }
-    sprintf(out, "%d %s %02d:%02d", (int)days + 1, months[m], (int)(s / 3600), (int)(s / 60 % 60));
+    char mon[8];
+    lang_nth(mon, sizeof mon, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", m);
+    sprintf(out, "%d %s %02d:%02d", (int)days + 1, mon, (int)(s / 3600), (int)(s / 60 % 60));
 }
 
 /* one decimal, no %.*s or %f width tricks (the calculator's printf) */
@@ -325,6 +325,17 @@ static void say(int y, char const *s)
     os_text(FR_X + GX0 + 8, FR_Y + y, OSF_MENU, OS_BLACK, s);
 }
 
+/* two lines, as one text: a translation breaks where it likes */
+static void say2(char const *s)
+{
+    char t[120];
+    snprintf(t, sizeof t, "%s", TR(s));
+    char *nl = (char *)lang_break(t);
+    if(nl) *nl = 0;
+    say(GY0 + 12, t);
+    if(nl) say(GY0 + 32, nl + 1);
+}
+
 static void draw_page(void (*title)(char const *))
 {
     title("Battery Log");
@@ -348,13 +359,11 @@ static void draw_page(void (*title)(char const *))
     }
     char line[64], a[24], b[24];
     if(!os_batt_known()) {
-        say(GY0 + 12, "No readings: this OS's");
-        say(GY0 + 32, "battery reading is not known");
+        say2("No readings: this OS's\nbattery reading is not known");
         return;
     }
     if(!s.readings) {
-        say(GY0 + 12, "No readings yet: one is taken");
-        say(GY0 + 32, "every 5 minutes while on");
+        say2("No readings yet: one is taken\nevery 5 minutes while on");
     }
     else {
         uint32_t span = s.last_t > s.first_t ? s.last_t - s.first_t : 1;

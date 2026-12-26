@@ -15,6 +15,7 @@
 #include "giac_fb.h"
 #include "advanced.h"
 #include "parts.h"
+#include "lang.h"
 
 enum { OP_EXPAND, OP_DIFF, OP_SIMPLIFY, OP_FACTOR, OP_SOLVE, OP_TOGETHER, OP_VALUE, OP_INTEGRATE, OP_TRIGSOLVE, OP_SIMULT, OP_PARTFRAC, OP_SERIES, OP_BINOMIAL, OP_RFORM, OP_DSOLVE, OP_DSOLVE2, OP_BINOMTEST,
        OP_COMPSQ, OP_POLYDIV, OP_SUMSERIES, OP_NEWTON, OP_TRAP, OP_IMPLICIT, OP_PARAMDIFF, OP_VERIFY,
@@ -717,7 +718,7 @@ static bool args_check(int h, char const *name, char const *s)
         bool ans = false;
         for(int k = 0; k + 3 <= l; k++) if(!strncmp(t + k, "Ans", 3)) ans = true;
         if(ans) continue;                               /* its shape is known only when it runs */
-        if(l == 0) { snprintf(arg_reason, sizeof arg_reason, "%s: %s is missing\n(%s)", cmd, a[i].name, cat_type_text(a[i].type)); return false; }
+        if(l == 0) { snprintf(arg_reason, sizeof arg_reason, "%s: %s is missing\n(%s)", cmd, TR(a[i].name), TR(cat_type_text(a[i].type))); return false; }
         bool list = t[0] == '{' && t[l - 1] == '}', nested = list && t[1] == '{';
         d = 0;
         for(int k = 1; k < l - 1; k++) {
@@ -733,9 +734,9 @@ static bool args_check(int h, char const *name, char const *s)
         case 'm': ok = list && nested; break;
         case 'x': break;
         default:
-            if(list) { snprintf(arg_reason, sizeof arg_reason, "%s: %s is %s,\nnot a list in brackets", cmd, a[i].name, cat_type_text(a[i].type)); return false; }
+            if(list) { snprintf(arg_reason, sizeof arg_reason, "%s: %s is %s,\nnot a list in brackets", cmd, TR(a[i].name), TR(cat_type_text(a[i].type))); return false; }
         }
-        if(!ok) { snprintf(arg_reason, sizeof arg_reason, "%s: %s must be\n%s", cmd, a[i].name, cat_type_text(a[i].type)); return false; }
+        if(!ok) { snprintf(arg_reason, sizeof arg_reason, "%s: %s must be\n%s", cmd, TR(a[i].name), TR(cat_type_text(a[i].type))); return false; }
     }
     return true;
 }
@@ -1538,7 +1539,7 @@ static bool cas_line_(char const *ascii, expr_t *out, int *code)
                a label holds 71 characters, the rest goes in the row's text */
             char cc[TC_MAX], ln[2][TC_W];
             test_conclusion(cc, sizeof cc, br.reject, TC_PROP, tl == 1 ? '<' : tl == 2 ? '>' : '\x11', v[3]);
-            if(test_lines(cc, 71, ln, 2) == 2) cas_work_text(ln[0], ln[1], NULL, 0);
+            if(test_lines(TR(cc), 71, ln, 2) == 2) cas_work_text(ln[0], ln[1], NULL, 0);
             else cas_work(ln[0], 0);
             /* the answer line: p and the critical region */
             ev_num_text(br.p, 5, '-', a2, sizeof a2);
@@ -2455,7 +2456,7 @@ static void put_taught(cursor_t *c, int i)
 }
 static void put_taught_(cursor_t *c, int i)
 {
-    char const *t = cas_work_txt(i);
+    char const *t = TR(cas_work_txt(i));                    /* (V200LANGTEXT: the marks and their values stay in it) */
     char run[100];
     int n = 0, depth = 0;
     unsigned char last = 0;                                 /* the last thing put in that is not a space */
@@ -2580,7 +2581,7 @@ static void render_work_(void)
         }
         if(cas_work_txt(i)[0]) {                    /* UX4: "label: the taught line" */
             cursor_t c = { row, 0 };
-            m2_insert_string(&c, cas_work_label(i));
+            m2_insert_string(&c, TR(cas_work_label(i)));
             size_t ll = strlen(cas_work_label(i));
             if(ll) m2_insert_char(&c, ' ');
             put_taught(&c, i);
@@ -2590,7 +2591,7 @@ static void render_work_(void)
         if(cas_work_expr(i)) cas_show(cas_work_expr(i), row);
         int ew, u, d, lw;
         m2_measure(row, &ew, &u, &d);
-        char const *l = cas_work_label(i);
+        char const *l = TR(cas_work_label(i));
         size_t len = strlen(l);
         expr_t *lab = m2_new(NULL, 0, false);
         cursor_t lc = { lab, 0 };

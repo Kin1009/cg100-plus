@@ -35,6 +35,8 @@ A warm brown page (`381D0C`), cream text, a golden lit row (`E8A62C`) with dark 
 
 ## Supporters
 
+**Since 26 Dec it is Contributors** (Sayer): the people in the README's Credits and what each did, then "Thanks to" with OverheatedSyrup. The way there is the same.
+
 - The row is under Licence, with the + on. The page: the title, "Thank you for boosting Casio Unlocked", the names. BACK, LEFT, EXE and OK go back to Version.
 - The names are one list, `supporters[]` in `cgos/src/sysapp.c`: the next one is one more line at its end. Five fit; with more, UP and DOWN scroll and there is a scroll bar.
 - **Languages:** as CG100+'s other own pages, it is in English in every language until those texts are translated; its texts are in the translators' list (`cgos/tools/langlist.txt`).

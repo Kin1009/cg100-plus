@@ -49,7 +49,7 @@
    Fill the subject's own file (sci_bio.c, sci_phys.c have an empty one ready): groups of forms in a sci_subject_t.
    A subject in a new file: a pack and a part of its own (docs/ARCHITECTURE.md), its row in sci.c's subj[], and its row in the
    list of subjects (subject.h says how): its icon on HOME, My Subjects and the searches follow from that.
-   Then: tools/langlist.py (the new texts, for the translation job) and scitest's line in tests/baseline.txt.
+   Then: tools/langpack.py --check (a new text needs its line in lang/xx.tsv or lang/same.txt) and scitest's line in tests/baseline.txt.
 
    A WRONG ANSWER IS THE WORST OUTCOME: give every field its limits (SF_POS, SF_GE0, SF_PCT); the engine refuses a value or
    a result outside them. If something can't be worked out, sci_fail() in plain words. */

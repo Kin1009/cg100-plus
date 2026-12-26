@@ -63,11 +63,10 @@ static void c_money(double v, char *t, int size)
 }
 static void c_date(fdate_t d, char *t, int size)
 {
-    static char const mon[] = "JanFebMarAprMayJunJulAugSepOctNovDec", day[] = "WedThuFriSatSunMonTue";
-    char a[4] = "", b[4] = "";
+    char a[8], b[8];
     if(!d.y) { strcpy(t, "0"); return; }
-    memcpy(a, day + 3 * (fin_day(d) % 7), 3);
-    memcpy(b, mon + 3 * (d.m - 1), 3);
+    lang_nth(a, sizeof a, "Wed Thu Fri Sat Sun Mon Tue", (int)(fin_day(d) % 7));
+    lang_nth(b, sizeof b, "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec", d.m - 1);
     snprintf(t, size, "%s %d %s %d", a, d.d, b, d.y);
 }
 static void c_value(frow_t const *r, char *t, int size)
@@ -491,7 +490,7 @@ static void c_answer_draw(void)
             if(i == w || q->kind != R_NUM || !fin_v[q->v]) continue;
             char one[64];
             c_value(q, t, 24);
-            snprintf(one, sizeof one, "%s %s%s", c_row[mode][i], t, c_percent(q->v) ? "%" : "");
+            snprintf(one, sizeof one, "%s %s%s", TR(c_row[mode][i]), t, c_percent(q->v) ? "%" : "");
             card_say(14, y, OSF_MENU, OS_BLACK, 0, one);
             y += 20;
             if(y > 136) break;

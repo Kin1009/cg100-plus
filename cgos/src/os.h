@@ -409,6 +409,7 @@ int menu_num_key(int k, int n);
    row i's name; name(i, true): a shorter one for a row it is too long for, or NULL. A row whose names are both too long has two small lines */
 typedef char const *(*menu_name_t)(int i, bool list);
 int menu_list(char const *title, menu_name_t name, int n, int *at, int *top);
+void menu_name_fit(char const *full, char const *list);     /* (the simulator's) */
 /* V200SUBJSEARCH: set before menu_list, for that one list: what CATALOG opens there (catalog.h, find_in_subject); true: HOME */
 extern bool (*menu_find)(void);
 int popup_pick(int k, int n, bool alpha);       /* the row of n a list's number or letter key picks (alpha: after ALPHA), or -1 */

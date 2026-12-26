@@ -159,7 +159,7 @@ static bool t_p3table(A)
     for(int k = 0; k < 2; k++) {
         cx P = k ? PY : PX, cn = k ? Y : X;
         if(k) p3_sumtext(c, cb, nc, s1, sizeof s1); else p3_sumtext(r, ra, nr, s1, sizeof s1);
-        if(prob) sy("P(%s) = %s%s", N[k], strchr(s1, '+') ? "" : "its total = ", strchr(s1, '+') ? s1 : gg(p3_v(P)));
+        if(prob) sy(strchr(s1, '+') ? "P(%s) = %s" : "P(%s) = its total = %s", N[k], strchr(s1, '+') ? s1 : gg(p3_v(P)));
         else { snprintf(t, sizeof t, "P(%s)", N[k]); snprintf(s2, sizeof s2, "%s", gg(p3_v(cn))); p3_frac(t, s2, gg(tot), P); take(); }
         snprintf(t, sizeof t, "P(%s)=", N[k]); p3_ans(t, P, prob);
         snprintf(t, sizeof t, "P(%s')=", N[k]); p3_ans(t, cas_simplify(c_sub(ONE, P)), prob);

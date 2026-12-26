@@ -5,6 +5,7 @@
    Reached from Calculate's and HOME's TOOLS, SHIFT TOOLS in Calculate, System > CG100+ and the search.
    In a part: UP / DOWN a row, PGUP / PGDOWN a page, LEFT / RIGHT the part before / after. */
 #include "os.h"
+#include "lang.h"
 #include "osfont.h"
 #include "catalog.h"
 #include "help.h"
@@ -46,7 +47,6 @@ static void push(char const *t, int style)
 /* a line of words, cut where the screen ends; the rest goes on indented rows */
 static void add(char const *s, int style)
 {
-    s = TR(s);
     from++;
     char buf[84] = "";
     int n = 0, first = 1;
@@ -146,11 +146,20 @@ static char const *const *part_at(int i)
     return s;
 }
 static char const *part_name(int i, bool list) { return list ? NULL : *part_at(i) + 1; }
+#ifdef M2_HOST
+/* (SIM_FITALL, tests/v200langtexttest.py: the parts' names, in the language on show) */
+void help_fit_all(void)
+{
+    extern void menu_name_fit(char const *full, char const *list);
+    for(int i = 0; *part_at(i); i++) menu_name_fit(*part_at(i) + 1, NULL);
+}
+#endif
 
 /* body text: one row group per sentence, without its full stop (the menu font's is a wide cell) */
 static void body(char const *s)
 {
-    char part[200];
+    char part[200], own[640];
+    if(lang_cur) { snprintf(own, sizeof own, "%s", TR(s)); s = own; }      /* (whole: its sentences may come in another order) */
     while(*s) {
         int n = 0;
         while(s[n] && !(s[n] == '.' && (s[n + 1] == ' ' || !s[n + 1])) && n < (int)sizeof part - 1) n++;
@@ -168,7 +177,7 @@ static void build(void)
     rt_page();
     nrows = from = 0;
     char const *const *at = part_at(part);
-    add(*at + 1, H_HEAD);
+    add(TR(*at + 1), H_HEAD);       /* (add() takes words that are in the language already) */
     while(*++at && **at != '#') {
         char const *s = *at;
         if(!strcmp(s, "@EQ")) {
@@ -181,7 +190,7 @@ static void build(void)
             char sig[80], line[160];
             char const *name;
             for(int k = 0; cat_help_command(k, sig, sizeof sig, &name); k++) {
-                snprintf(line, sizeof line, "%s%s%s", sig, name ? "  " : "", name ? name : "");
+                snprintf(line, sizeof line, "%s%s%s", sig, name ? "  " : "", name ? TR(name) : "");
                 add(line, H_BODY);
             }
             continue;

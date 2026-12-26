@@ -15,6 +15,7 @@
 #include "x_solve.h"
 #include "logos.h"
 #include "qpics_draw.h"
+#include <stdio.h>
 #include <string.h>
 
 /* the large picture of each type + 1 (logos.h: the 56 drawn); 0: it has a small one only (qpics.h) */
@@ -45,7 +46,7 @@ static struct { char const *name; uint8_t n; uint8_t const *t; } const topics[] 
     T_("Probability", XS_COND, XS_P3TABLE, XS_P3PICK, XS_VENN, XS_P3VENN, XS_TABLE, XS_PROFIT, XS_JOINT, XS_FDRV),
     T_("Distributions, Tests", XS_NORMAL, XS_BDIST, XS_NAPPROX, XS_BOTH, XS_BTEST, XS_NTEST, XS_CORR),
     T_("Data and Histograms", XS_P3DATA, XS_P3LDS, XS_HIST, XS_HCURVE),
-    T_("Motion", XS_SUVAT, XS_VTGRAPH, XS_STAGES, XS_PROJ, XS_VARACC, XS_VMOVE),
+    T_("Motion, Projectiles", XS_SUVAT, XS_VTGRAPH, XS_STAGES, XS_PROJ, XS_VARACC, XS_VMOVE),
     T_("Forces and Moments", XS_FMA, XS_SLOPE, XS_CONNECT, XS_MOMENTS, XS_LADDER, XS_STRINGS, XS_ASSUME),
     T_("Further: Complex Numbers", XS_FZ, XS_FZEQ, XS_FLOCI, XS_FPGON, XS_FDM, XS_FWPL),
     T_("Further: Matrices, Planes", XS_FMAT, XS_FPLANES, XS_FVEC, XS_FCROSS, XS_FDIR, XS_FEIG, XS_FDET, XS_FTRM,
@@ -78,12 +79,30 @@ static qlist_t tops, types;
 static int topic_was = -1;              /* the one that types' lit row is of */
 static int topic = -1;                  /* the one that is open; -1: the topics are on the screen */
 
+/* a name without its "Further: ", in the language on show ("Verder: " there): the row that opened the topic said it */
+static char const *further_cut(char const *s)
+{
+    if(strncmp(s, "Further: ", 9)) return s;
+    if(lang_cur == LANG_EN) return s + 9;
+    static char cut[2][64];     /* (a row and the title) */
+    static int which;
+    char const *c = strchr(TR(s), ':');
+    if(!c) return TR(s);
+    while(*++c == ' ') {}
+    char *t = cut[which ^= 1];
+    snprintf(t, sizeof *cut, "%s", c);
+    /* a capital letter now begins it: a-z, or Casio's e6 xx, whose capital is e5 xx */
+    if(*t >= 'a' && *t <= 'z') *t -= 32;
+    else if((uint8_t)*t == 0xe6 && (uint8_t)t[1] < 0x20) *t = (char)0xe5;
+    return t;
+}
+
 /* a type's name in its topic. One that would run into its picture is cut at its colon ("Largest or Smallest: Area, Volume") */
 static char const *name_of(int k)
 {
     static char t[48];
     char const *s = xq_solve_name(k), *c;
-    if(topic >= 0 && !strncmp(topics[topic].name, "Further: ", 9) && !strncmp(s, "Further: ", 9)) s += 9;      /* (the row that opened it said so) */
+    s = topic >= 0 && !strncmp(topics[topic].name, "Further: ", 9) ? further_cut(s) : TR(s);
     c = strchr(s, ':');
     if(!c || c - s >= (int)sizeof t || 18 + os_text_width(OSF_MENU, s) <= at_right(293)) return s;
     memcpy(t, s, c - s);
@@ -131,8 +150,7 @@ static void draw(void)
     fill();
     qlist_t *l = topic >= 0 ? &types : &tops;
     eq_blank();
-    char const *title = topic >= 0 ? topics[topic].name : "Question";
-    if(!strncmp(title, "Further: ", 9)) title += 9;         /* (21 characters fit) */
+    char const *title = topic >= 0 ? further_cut(topics[topic].name) : "Question";       /* (21 characters fit) */
     eq_put(0, 24, OSF_MATH, EQ_BLUE, title);
     if(l->sel < l->top) l->top = l->sel;
     if(l->sel > l->top + 2) l->top = l->sel - 2;
@@ -154,10 +172,7 @@ static void draw(void)
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
     eq_tab_bar(TB_TYPE);
-    /* the second tab is the type's Setup (as the Solver's: "Setup" written over "Unknowns") */
-    int w0 = os_text_width(OSF_MENU, "Unknowns"), w = os_text_width(OSF_MENU, "Setup");
-    eq_bar(233, at_bottom(195), 233 + w0 - 1, at_bottom(212), OS_BLACK);
-    eq_put(233 + (w0 - w) / 2, at_bottom(195), OSF_MENU, OS_WHITE, "Setup");
+    eq_tab_name("Setup");       /* the second tab is the type's Setup, as the Solver's */
 }
 
 /* the letters' keys (A-Z with ALPHA): any of them starts the search by words */

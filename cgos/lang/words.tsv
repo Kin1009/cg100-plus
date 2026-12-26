@@ -1,0 +1,265 @@
+# Words people type in the search, in plain small letters without accents: what CG100+ looks for (its own key words are English), then fr, es, pt, it, nl.
+# The names on the screen are found without this list. tools/langpack.py puts it in each language's file.
+derivative differentiate	derivee deriver differentielle	derivada derivar	derivada derivar	derivata derivare	afgeleide differentieren
+gradient	pente gradient	pendiente gradiente	declive gradiente	pendenza gradiente	helling richtingscoefficient hellingsgetal
+slope	pente	pendiente	declive	pendenza	helling
+stationary turning	stationnaire extremum critique	estacionario extremo critico	estacionario extremo critico	stazionario estremo critico	stationair extremum
+max	maximum maximal	maximo	maximo	massimo	maximaal grootste
+min	minimum minimal	minimo	minimo	minimo	minimaal kleinste
+inflection	inflexion	inflexion	inflexao	flesso	buigpunt
+integral integrate	integrale integrer primitive	integral integrar primitiva antiderivada	integral integrar primitiva	integrale integrare primitiva	integraal integreren primitieve
+area	aire surface	area superficie	area superficie	area superficie	oppervlakte
+volume	volume	volumen	volume	volume	inhoud volume
+revolution	revolution rotation	revolucion	revolucao	rotazione rivoluzione	omwenteling
+limit	limite	limite	limite	limite	limiet
+tangent	tangente	tangente	tangente	tangente	raaklijn
+normal	normale	normal	normal	normale	normaal
+root solve	racine zero	raiz cero	raiz zero	radice zero	wortel nulpunt
+solve equation	resoudre equation	resolver ecuacion	resolver equacao	risolvere equazione	oplossen vergelijking
+simultaneous	systeme simultane	sistema simultanea	sistema simultanea	sistema	stelsel
+quadratic	second quadratique trinome parabole	cuadratica cuadrado parabola	quadratica parabola	quadratica secondo parabola	kwadratisch tweedegraads parabool
+cubic	cubique troisieme	cubica	cubica	cubica terzo	derdegraads
+polynomial	polynome	polinomio	polinomio	polinomio	veelterm polynoom
+discriminant	discriminant	discriminante	discriminante	discriminante	discriminant
+complete square	canonique	completar canonica	completar canonica	completamento	kwadraat afsplitsen
+factorise factor	factoriser facteur	factorizar factor	fatorizar fator decompor	scomporre fattore fattorizzare	ontbinden factor
+expand	developper developpement	desarrollar expandir	desenvolver expandir	sviluppare espandere	uitwerken haakjes
+simplify	simplifier reduire	simplificar	simplificar	semplificare	vereenvoudigen
+partial fraction	elements simples	parciales simples	parciais simples	semplici parziali	breuksplitsen partieelbreuken
+fraction	fraction	fraccion	fracao	frazione	breuk
+inequality	inequation inegalite	inecuacion desigualdad	inequacao desigualdade	disequazione disuguaglianza	ongelijkheid
+absolute modulus	absolue	absoluto	absoluto modulo	assoluto modulo	absolute
+logarithm log	logarithme	logaritmo	logaritmo	logaritmo	logaritme
+exponential	exponentielle	exponencial	exponencial	esponenziale	exponentieel
+growth	croissance	crecimiento	crescimento	crescita	groei
+decay	decroissance desintegration	decaimiento decrecimiento desintegracion	decaimento decrescimento desintegracao	decadimento	verval afname
+trig	trigonometrie trigonometrique	trigonometria trigonometrica	trigonometria trigonometrica	trigonometria trigonometrica	goniometrie goniometrisch
+sine	sinus	seno	seno	seno	sinus
+cosine	cosinus	coseno	cosseno	coseno	cosinus
+tan	tangente	tangente	tangente	tangente	tangens
+identity	identite	identidad	identidade	identita	identiteit
+triangle	triangle	triangulo	triangulo	triangolo	driehoek
+angle	angle	angulo	angulo	angolo	hoek
+arc	arc	arco	arco	arco	boog
+sector	secteur	sector	setor	settore	sector
+circle	cercle	circulo circunferencia	circulo circunferencia	cerchio circonferenza	cirkel
+centre	centre	centro	centro	centro	middelpunt
+radius	rayon	radio	raio	raggio	straal
+chord	corde	cuerda	corda	corda	koorde
+ellipse	ellipse	elipse	elipse	ellisse	ellips
+hyperbola	hyperbole	hiperbola	hiperbole	iperbole	hyperbool
+parabola	parabole	parabola	parabola	parabola	parabool
+midpoint	milieu	medio	medio	medio	midden
+distance	distance	distancia	distancia	distanza	afstand
+length	longueur	longitud	comprimento	lunghezza	lengte
+perimeter	perimetre	perimetro	perimetro	perimetro	omtrek
+height	hauteur	altura	altura	altezza	hoogte
+parallel	parallele	paralela	paralela	parallela	evenwijdig
+perpendicular	perpendiculaire	perpendicular	perpendicular	perpendicolare	loodrecht
+line	droite ligne	recta linea	reta linha	retta linea	lijn rechte
+plane	plan	plano	plano	piano	vlak
+sphere	sphere	esfera	esfera	sfera	bol
+cylinder	cylindre	cilindro	cilindro	cilindro	cilinder
+cone	cone	cono	cone	cono	kegel
+vector	vecteur	vector	vetor	vettore	vector
+scalar dot	scalaire	escalar	escalar	scalare	inproduct inwendig
+cross	vectoriel	vectorial	vetorial	vettoriale	uitproduct uitwendig
+matrix	matrice	matriz	matriz	matrice	matrix
+determinant	determinant	determinante	determinante	determinante	determinant
+eigenvalue	propre propres	autovalor autovector propio	proprio proprios	autovalore autovettore	eigenwaarde eigenvector
+inverse	inverse reciproque	inversa	inversa	inversa	inverse omgekeerde
+transformation	transformation	transformacion	transformacao	trasformazione	transformatie
+translation	translation	traslacion	translacao	traslazione	verschuiving translatie
+reflection	symetrie reflexion	simetria reflexion	simetria reflexao	simmetria riflessione	spiegeling
+rotation	rotation	rotacion giro	rotacao	rotazione	draaiing rotatie
+enlargement scale	agrandissement homothetie	homotecia ampliacion	homotetia ampliacao	omotetia ingrandimento	vergroting
+complex	complexe imaginaire	complejo imaginario	complexo imaginario	complesso immaginario	complex imaginair
+argument	argument	argumento	argumento	argomento	argument
+polar	polaire	polar	polar	polare	pool poolcoordinaten
+function	fonction	funcion	funcao	funzione	functie
+composite	composee	compuesta	composta	composta	samengesteld
+domain	definition domaine	dominio	dominio	dominio	domein
+range	image etendue	recorrido imagen rango	contradominio imagem amplitude	codominio immagine campo	bereik spreidingsbreedte
+asymptote	asymptote	asintota	assintota	asintoto	asymptoot
+graph	graphe graphique courbe	grafica grafico curva	grafico curva	grafico curva	grafiek kromme
+intersection intersect	intersection	interseccion corte	intersecao	intersezione	snijpunt doorsnede
+table	tableau	tabla	tabela	tabella	tabel
+parametric	parametrique	parametrica	parametrica	parametrica	parametervoorstelling parametrisch
+implicit	implicite	implicita	implicita	implicita	impliciet
+differential	differentielle	diferencial	diferencial	differenziale	differentiaalvergelijking
+sequence	suite	sucesion	sucessao	successione	rij
+series	serie	serie	serie	serie	reeks
+arithmetic	arithmetique	aritmetica	aritmetica	aritmetica	rekenkundig rekenkundige
+geometric	geometrique	geometrica	geometrica	geometrica	meetkundig meetkundige
+ratio	raison rapport	razon	razao	ragione rapporto	reden verhouding
+term	terme	termino	termo	termine	term
+sum	somme	suma	soma	somma	som
+product	produit	producto	produto	prodotto	product
+sigma	somme	sumatorio	somatorio	sommatoria	sommatie
+binomial	binome binomiale	binomio binomial	binomio binomial	binomio binomiale	binomium binomiaal binomiale
+coefficient	coefficient	coeficiente	coeficiente	coefficiente	coefficient
+factorial	factorielle	factorial	fatorial	fattoriale	faculteit
+permutation arrangement	permutation arrangement	permutacion variacion	permutacao arranjo	permutazione disposizione	permutatie variatie
+combination	combinaison	combinacion	combinacao	combinazione	combinatie
+recurrence recursion	recurrence	recurrencia recurrente	recorrencia	ricorrenza	recursie recursief
+iteration	iteration	iteracion	iteracao	iterazione	iteratie
+newton	newton	newton	newton	newton	newton
+trapezium	trapeze	trapecio	trapezio	trapezio	trapezium
+proof	preuve demonstration demontrer	demostracion prueba	demonstracao prova	dimostrazione	bewijs
+induction	recurrence	induccion	inducao	induzione	inductie
+prime	premier	primo	primo	primo	priemgetal
+divisor hcf gcd	pgcd diviseur	mcd divisor	mdc divisor	divisore	ggd deler
+multiple lcm	ppcm multiple	mcm multiplo	mmc multiplo	multiplo	kgv veelvoud
+percentage	pourcentage	porcentaje	percentagem	percentuale	percentage procent
+interest	interet	interes	juro	interesse	rente
+loan	emprunt pret	prestamo	emprestimo	prestito mutuo	lening
+mean	moyenne esperance	media promedio	media	media	gemiddelde
+average	moyenne	promedio	media	media	gemiddelde
+median	mediane	mediana	mediana	mediana	mediaan
+mode	mode	moda	moda	moda	modus
+quartile	quartile	cuartil	quartil	quartile	kwartiel
+interquartile	interquartile	intercuartilico	interquartis	interquartile	interkwartielafstand kwartielafstand
+percentile	centile percentile	percentil	percentil	percentile	percentiel
+variance	variance	varianza	variancia	varianza	variantie
+deviation	ecart	desviacion tipica	desvio	deviazione scarto	standaardafwijking standaarddeviatie afwijking
+skew	asymetrie	asimetria	assimetria	asimmetria	scheefheid
+outlier	aberrante	atipico	discrepante atipico	anomalo	uitschieter
+sample	echantillon	muestra	amostra	campione	steekproef
+population	population	poblacion	populacao	popolazione	populatie
+frequency	effectif frequence	frecuencia	frequencia	frequenza	frequentie
+cumulative	cumule cumulee	acumulada	acumulada	cumulata cumulativa	cumulatief
+histogram	histogramme	histograma	histograma	istogramma	histogram
+box	moustaches boite	cajas bigotes	bigodes caixa	scatola baffi	boxplot
+scatter	nuage dispersion	dispersion	dispersao	dispersione	spreidingsdiagram puntenwolk
+correlation	correlation	correlacion	correlacao	correlazione	correlatie
+regression	regression ajustement	regresion ajuste	regressao ajuste	regressione	regressie
+residual	residu	residuo	residuo	residuo	residu
+rank spearman	rang	rango	ordem	rango	rangcorrelatie
+probability	probabilite	probabilidad	probabilidade	probabilita	kans waarschijnlijkheid
+distribution	loi distribution repartition	distribucion	distribuicao	distribuzione	verdeling
+normal	gauss	gauss campana	gauss	gauss gaussiana	normale
+poisson	poisson	poisson	poisson	poisson	poisson
+uniform	uniforme	uniforme	uniforme	uniforme	uniform uniforme
+expected	esperance	esperanza esperado	esperado esperanca	atteso attesa	verwachtingswaarde verwacht
+random	aleatoire hasard	aleatorio azar	aleatorio acaso	casuale aleatoria	willekeurig toeval stochast
+independent	independant	independiente	independente	indipendente	onafhankelijk
+exclusive	incompatible exclusif	excluyente incompatible	exclusivo incompativel	incompatibile	uitsluiten disjunct
+conditional	conditionnelle	condicionada	condicionada	condizionata	voorwaardelijke
+bayes	bayes	bayes	bayes	bayes	bayes
+venn	venn	venn	venn	venn	venn
+tree	arbre	arbol	arvore	albero	boom boomdiagram
+hypothesis	hypothese	hipotesis	hipotese	ipotesi	hypothese
+test	test	prueba contraste	teste	test verifica	toets toetsen
+critical	critique	critico	critico	critico	kritiek kritieke
+significance	signification seuil	significacion	significancia	significativita	significantie
+confidence	confiance	confianza	confianca	confidenza fiducia	betrouwbaarheid betrouwbaarheidsinterval
+interval	intervalle	intervalo	intervalo	intervallo	interval
+degrees freedom	liberte	libertad	liberdade	liberta	vrijheidsgraden
+chi	khi	chi	qui	chi	chi
+goodness	adequation	bondad	aderencia	adattamento	aanpassing
+speed	vitesse	velocidad rapidez	velocidade rapidez	velocita	snelheid
+velocity	vitesse	velocidad	velocidade	velocita	snelheid
+acceleration	acceleration	aceleracion	aceleracao	accelerazione	versnelling
+displacement	deplacement	desplazamiento	deslocamento	spostamento	verplaatsing
+time	temps duree	tiempo	tempo	tempo	tijd
+force	force	fuerza	forca	forza	kracht
+weight	poids	peso	peso	peso	gewicht zwaartekracht
+mass	masse	masa	massa	massa	massa
+friction	frottement	rozamiento friccion	atrito	attrito	wrijving
+tension	tension	tension	tensao	tensione	spankracht
+moment	moment	momento	momento	momento	moment
+momentum	mouvement	momento cantidad	momento quantidade	moto	impuls
+impulse	impulsion	impulso	impulso	impulso	stoot
+collision	choc collision	choque colision	choque colisao	urto collisione	botsing
+projectile	projectile balistique	proyectil	projetil	proiettile	worp kogelbaan
+incline slope	incline	inclinado	inclinado	inclinato	hellend
+pulley connected	poulie	polea	roldana	carrucola	katrol
+spring elastic	ressort elastique	muelle resorte elastico	mola elastica	molla elastico	veer elastisch
+circular	circulaire	circular	circular	circolare	cirkelbeweging
+energy	energie	energia	energia	energia	energie
+kinetic	cinetique	cinetica	cinetica	cinetica	kinetische
+potential	potentielle	potencial	potencial	potenziale	potentiele
+work	travail	trabajo	trabalho	lavoro	arbeid
+power	puissance	potencia	potencia	potenza	vermogen macht
+pressure	pression	presion	pressao	pressione	druk
+density	densite volumique	densidad	densidade	densita	dichtheid
+temperature	temperature	temperatura	temperatura	temperatura	temperatuur
+heat	chaleur	calor	calor	calore	warmte
+wave wavelength	onde	onda	onda	onda	golf golflengte
+light	lumiere	luz	luz	luce	licht
+current	courant intensite	corriente intensidad	corrente intensidade	corrente	stroom stroomsterkte
+voltage	tension	voltaje tension	tensao	tensione	spanning
+resistance	resistance	resistencia	resistencia	resistenza	weerstand
+circuit	circuit	circuito	circuito	circuito	schakeling
+charge	charge	carga	carga	carica	lading
+capacitor capacitance	condensateur capacite	condensador capacidad	condensador capacidade	condensatore capacita	condensator capaciteit
+magnetic	magnetique	magnetico	magnetico	magnetico	magnetisch magneetveld
+nuclear	nucleaire	nuclear	nuclear	nucleare	kern nucleair
+half	demi	semivida	meia	dimezzamento	halveringstijd
+uncertainty	incertitude	incertidumbre	incerteza	incertezza	onzekerheid
+error	erreur	error	erro	errore	fout
+moles	mole moles	mol moles	mole moles	mole moli	mol
+concentration	concentration	concentracion	concentracao	concentrazione	concentratie
+titration	titrage dosage	valoracion titulacion	titulacao	titolazione	titratie
+acid	acide	acido	acido	acido	zuur
+equilibrium	equilibre	equilibrio	equilibrio	equilibrio	evenwicht
+rate	vitesse taux	velocidad tasa	taxa velocidade	velocita tasso	snelheid
+enthalpy	enthalpie	entalpia	entalpia	entalpia	enthalpie
+entropy	entropie	entropia	entropia	entropia	entropie
+yield	rendement	rendimiento	rendimento	resa	rendement opbrengst
+element	element	elemento	elemento	elemento	element
+periodic	periodique	periodica	periodica	periodica	periodiek
+constant	constante	constante	constante	costante	constante
+convert unit	conversion convertir unite	conversion convertir unidad	conversao converter unidade	conversione convertire unita	omrekenen eenheid
+magnification	grossissement	aumento	ampliacao	ingrandimento	vergroting
+gene genetics	genetique gene	genetica gen	genetica gene	genetica gene	genetica gen
+hardy	hardy	hardy	hardy	hardy	hardy
+diversity	diversite biodiversite	diversidad biodiversidad	diversidade biodiversidade	diversita biodiversita	diversiteit biodiversiteit
+binary	binaire	binario	binario	binario	binair
+hexadecimal	hexadecimal	hexadecimal	hexadecimal	esadecimale	hexadecimaal
+base	base	base	base	base	grondtal talstelsel
+logic boolean	logique booleen	logica booleano	logica booleano	logica booleana	logica booleaans
+sort	tri trier	ordenar ordenacion	ordenar ordenacao	ordinare ordinamento	sorteren
+graph network	reseau	red grafo	rede grafo	rete grafo	netwerk graaf
+shortest	court	corto minimo	curto	breve	kortste
+critical path	critique	critico camino	critico caminho	critico cammino	kritieke
+linear	lineaire affine	lineal	linear	lineare	lineair
+optimise	optimisation	optimizacion	otimizacao	ottimizzazione	optimaliseren
+game	jeu jeux	juego	jogo	gioco	spel
+language	langue	idioma lengua	idioma lingua	lingua	taal
+settings	reglages parametres configuration	ajustes configuracion	definicoes configuracao	impostazioni	instellingen
+brightness	luminosite contraste	brillo	brilho	luminosita	helderheid
+battery	pile batterie	pila bateria	pilha bateria	pila batteria	batterij
+dark theme	sombre theme	oscuro tema	escuro tema	scuro tema	donker thema
+animation	animation	animacion	animacao	animazione	animatie
+clock time	horloge heure	reloj hora	relogio hora	orologio ora	klok
+date	date	fecha	data	data	datum
+memory	memoire	memoria	memoria	memoria	geheugen
+reset delete	reinitialiser effacer supprimer	reiniciar borrar eliminar	repor apagar eliminar	ripristina cancellare eliminare	resetten wissen verwijderen
+off	eteindre extinction	apagar	desligar	spegnere	uitschakelen uitzetten
+file	fichier	archivo fichero	ficheiro	file	bestand
+picture image	photo image	foto imagen	foto imagem	foto immagine	foto afbeelding
+note	note	nota	nota apontamento	nota appunti	notitie
+help	aide	ayuda	ajuda	aiuto guida	hulp
+key	touche	tecla	tecla	tasto	toets
+letter	lettre	letra	letra	lettera	letter
+decimal	decimale	decimal	decimal	decimale	decimaal
+round	arrondir arrondi	redondear redondeo	arredondar arredondamento	arrotondare	afronden
+significant figure	significatif	significativa cifra	significativo algarismo	significativa cifra	significant cijfers
+surd	radical	radical	radical	radicale	wortelvorm
+power index	exposant	exponente	expoente	esponente	exponent macht
+square	carre	cuadrado	quadrado	quadrato	kwadraat vierkant
+random number	aleatoire	aleatorio	aleatorio	casuale	toevalsgetal
+list	liste	lista	lista	lista	lijst
+spreadsheet	tableur	hoja calculo	folha calculo	foglio calcolo	spreadsheet rekenblad
+geometry	geometrie	geometria	geometria	geometria	meetkunde
+computer	ordinateur informatique	ordenador informatica computadora	computador informatica	computer informatica	computer informatica
+physics	physique	fisica	fisica	fisica	natuurkunde
+chemistry	chimie	quimica	quimica	chimica	scheikunde
+biology	biologie	biologia	biologia	biologia	biologie
+exercise question	exercice question	ejercicio problema pregunta	exercicio problema questao	esercizio problema quesito	opgave vraag
+subject	matiere	asignatura materia	disciplina	materia	vak
+formula	formule	formula	formula	formula	formule
+working steps	etapes	pasos	passos	passaggi	stappen uitwerking
+credits	credits remerciements merci	creditos agradecimientos gracias	creditos agradecimentos obrigado	crediti ringraziamenti grazie	dankwoord bedankt
+rainbow	arc-en-ciel	arcoiris	arco-iris	arcobaleno	regenboog

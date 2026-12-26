@@ -232,6 +232,7 @@ try:
                         + [o for _, o in made if o] + rest + ['../sim/build/assets.o', pads[2], '-lm']).returncode
     check('the simulator with hidden packs builds', not any(r for r, _ in made) and not rc)
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
+    env['SIM_LANGDIR'] = os.path.abspath('../sim/build')        # (the languages' files lie beside the ordinary one)
     def shot(exe, runs, **more):        # (runs: keys, then keys after the next start, on the same storage)
         st = tempfile.mkdtemp(dir=tmp)
         got = []

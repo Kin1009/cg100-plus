@@ -678,15 +678,15 @@ static void tangent_tools(void)
         insert_shown(&c, gt_fn[ex.fi].e);
         m2_insert_string(&c, ", y=");
         insert_shown(&c, gt_fn[ex.fi].e2);
-        snprintf(t, sizeof t, ", %s at %c=%s", ex.normal ? "normal" : "tangent", m2_shown_letter('T'), a);
+        snprintf(t, sizeof t, ex.normal ? ", normal at %c=%s" : ", tangent at %c=%s", m2_shown_letter('T'), a);
     }
     else {
         if(ex.kind == 0) m2_insert_string(&c, "y=");
         insert_shown(&c, gt_fn[ex.fi].e);
-        snprintf(t, sizeof t, ", %s at x=%s", ex.normal ? "normal" : "tangent", a);
+        snprintf(t, sizeof t, ex.normal ? ", normal at x=%s" : ", tangent at x=%s", a);
     }
     m2_insert_string(&c, t);
-    snprintf(working_title, sizeof working_title, "Working: %s Line", ex.normal ? "Normal" : "Tangent");
+    strcpy(working_title, ex.normal ? "Working: Normal Line" : "Working: Tangent Line");
     working_view(q, ex_rows, ex_n);
     working_title[0] = 0;
     m2_free(q);

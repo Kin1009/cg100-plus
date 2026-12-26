@@ -10,6 +10,7 @@
 #include "osfont.h"
 #include "theme.h"
 #include "settings.h"
+#include "lang.h"
 #include "mytheme.h"
 #include <math.h>
 #include <stdio.h>
@@ -275,7 +276,7 @@ static void sample(int x, int y)
     txt(x + 74, y + 29, OSF_SMALL, raw_c(p->ink), "Menu");
     box(x + 72, y + 43, 58, 14, p->sel);
     txt(x + 76, y + 45, OSF_SMALL, raw_c(p->sel_ink), "Edit");
-    txt(x + 76, y + 60, OSF_SMALL, raw_c(p->ink), "Delete");
+    txt(x + 76, y + 60, OSF_SMALL, raw_c(p->ink), lang_fit("Delete", OSF_SMALL, 52));
     box(x, y + SH - 14, SW, 14, b2);
     bool lit = theme_contrast(p->sel, b2) > theme_contrast(p->bg, b2);      /* (theme_set's active tab) */
     box(x + 4, y + SH - 14, 44, 12, lit ? p->sel : p->bg);

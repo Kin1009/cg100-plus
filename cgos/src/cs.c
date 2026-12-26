@@ -248,18 +248,20 @@ void cs_working(void) { put(L_BLUE | L_BOLD, TR("Working")); }
 /* "label" then the bits right-aligned so that column c of every row is the same bit */
 void cs_row(char const *lab, char const *bitsx, int width)
 {
-    char t[CS_LW + 1];
-    int k = 0, n = (int)strlen(bitsx), lw = 9;
+    char t[2 * CS_LW + 2];
+    int k = 0, n = (int)strlen(bitsx), lw = lang_cur && 12 + width <= CS_LW ? 12 : 9;       /* (words of a language are longer) */
+    lab = TR(lab);
     if(lw + width > CS_LW) {            /* too wide: the label on a line of its own, the bits from the left */
         if(lab[0]) cs_say("%s", lab);
         lab = "";
         lw = 0;
         if(width > CS_LW) width = CS_LW;
     }
-    for(; lab[k] && k < lw - 1; k++) t[k] = lab[k];
-    while(k < lw) t[k++] = ' ';
-    for(int i = n; i < width && k < CS_LW; i++) t[k++] = ' ';
-    for(int i = 0; i < n && k < CS_LW; i++) t[k++] = bitsx[i];
+    while(lab[k] && k < CS_LW - 1 && cells(lab, k + 1) < lw) { t[k] = lab[k]; k++; }
+    int c = cells(t, k), two = k - c;           /* two: bytes that are no cell of their own (an accent's first) */
+    while(k < lw + two) t[k++] = ' ';
+    for(int i = n; i < width && k < CS_LW + two; i++) t[k++] = ' ';
+    for(int i = 0; i < n && k < CS_LW + two; i++) t[k++] = bitsx[i];
     t[k] = 0;
     int const was = nl;
     put(L_BITS, t);
@@ -1148,8 +1150,20 @@ static bool find_here(bool result)
 }
 static bool list_find(void) { return find_here(false); }
 
+#ifdef M2_HOST
+void cs_fit_all(void)
+{
+    LANG_OURS;
+    for(int k = 0; k < 2; k++, sub = &dm_subject) for(int i = 0; i < NTOPICS; i++) {
+        menu_name_fit(TOPIC(i)->name, TOPIC(i)->list);
+        for(int j = 0; j < TOPIC(i)->n; j++) menu_name_fit(TOPIC(i)->t[j].name, TOPIC(i)->t[j].list);
+    }
+    sub = NULL;
+}
+#endif
 static bool run_subject(char const *title)
 {
+    LANG_OURS;
     static int g, gt, at, top, deep;     /* (gt, top: the lists' first rows on show) HOME left it in the topics, in a topic, in a tool */
     static bool was;                    /* ... of the other subject */
     int in = db_resume && was == !!sub ? deep : 0;
@@ -1220,6 +1234,7 @@ bool cs_open_tool(int i)
 bool cs_open_at(int i, int from)
 {
     LATE(cs);
+    LANG_OURS;
     cs_subject_t const *was = sub;
     sub = NULL;
     go_line = from;
@@ -1230,6 +1245,7 @@ bool cs_open_at(int i, int from)
 bool cs_open_for(cs_subject_t const *s, int i)
 {
     LATE(cs);
+    LANG_OURS;
     cs_subject_t const *was = sub;
     sub = s;
     return back_to(was, enter_tool(tool_at(i)) && run_form());

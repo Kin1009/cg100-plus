@@ -5,6 +5,7 @@
    the Working viewer. Wording
    follows the AQA 7357 and OCR H645 mark schemes, including what they refuse:
    never "the data are Normal" (always the population), never "reduces bias" alone. */
+#include "lang.h"
 #include "os.h"
 #include "coldstr.h"
 #include "letters.h"
@@ -274,7 +275,14 @@ static void reset(void)
     nl = numbered = 0;
 }
 
-static void sets(int i, char const *s) { snprintf(slot[i - 1], sizeof slot[0], "%s", s); }
+static bool worded;             /* a slot has English words */
+static void sets(int i, char const *s)
+{
+    int k = 0;
+    for(char const *p = s; *p && k < 4; p++) k = *p >= 'a' && *p <= 'z' ? k + 1 : 0;
+    worded |= k > 3;
+    snprintf(slot[i - 1], sizeof slot[0], "%s", s);
+}
 
 /* a number as the screens show it (sig significant figures, the OS's minus) */
 static void setn(int i, double v, int sig)
@@ -293,25 +301,38 @@ static void add_raw(char const *s)
     lines[nl++] = c;
 }
 
-/* template id with the slots put in: "1. ..." numbered, # a heading, + and ~ plain rows */
-static void say(int id)
+/* t with the slots put in, from o on (words: each in the language too) */
+static void put_slots(char *out, int size, int o, char const *t, bool words)
 {
-    char out[200];
-    int o = 0;
-    char const *t = tpl[id];
-    if(*t == '#' || *t == '~') t++;
-    else if(*t == '+') { t++; o = snprintf(out, sizeof out, "   "); }
-    else o = snprintf(out, sizeof out, "%d. ", ++numbered);
-    for(; *t && o < (int)sizeof out - 1; t++) {
+    for(; *t && o < size - 1; t++) {
         if(*t == '%' && t[1] >= '1' && t[1] <= '6') {
             char const *s = slot[t[1] - '1'];
-            while(*s && o < (int)sizeof out - 1) out[o++] = *s++;
+            if(words) s = TR(s);
+            while(*s && o < size - 1) out[o++] = *s++;
             t++;
         }
         else if(*t == '%' && t[1] == '%') { out[o++] = '%'; t++; }
         else out[o++] = *t;
     }
     out[o] = 0;
+}
+
+/* template id with the slots put in: "1. ..." numbered, # a heading, + and ~ plain rows */
+static void say(int id)
+{
+    char out[300];
+    int o = 0;
+    char const *t = tpl[id], *w = NULL;
+    if(*t == '#' || *t == '~') t++;
+    else if(*t == '+') { t++; o = snprintf(out, sizeof out, "   "); }
+    else o = snprintf(out, sizeof out, "%d. ", ++numbered);
+    if(lang_cur && worded) {            /* V200LANGTEXT: a sentence with a word put in has a translation as a whole ("y tends to increase") */
+        put_slots(out, sizeof out, o, t, false);
+        w = lang_own(out + o, lang_cur);
+        if(w) snprintf(out + o, sizeof out - (size_t)o, "%s", w);
+    }
+    if(!w) put_slots(out, sizeof out, o, TR(t), lang_cur && worded);
+    worded = false;
     add_raw(out);
 }
 

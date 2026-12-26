@@ -1570,7 +1570,7 @@ static bool box_plot(void)
         for(int i = 0; i < 5; i++) if(isnan(bx[g][i])) { if(t[0]) strcat(t, ", "); strcat(t, box_n[i]); }
         if(t[0]) sci_check("%s can't be drawn yet: needs %s", n[1] ? g ? "The second" : "The first" : "It", t);
         else {
-            g_ln("%sdraw lines at %S, %S and %S for the box, whiskers to %S and %S", n[1] ? g ? "Second: " : "First: " : "To ", bx[g][1], bx[g][2], bx[g][3], bx[g][0], bx[g][4]);
+            g_ln(n[1] ? g ? "Second: draw lines at %S, %S and %S for the box, whiskers to %S and %S" : "First: draw lines at %S, %S and %S for the box, whiskers to %S and %S" : "To draw lines at %S, %S and %S for the box, whiskers to %S and %S", bx[g][1], bx[g][2], bx[g][3], bx[g][0], bx[g][4]);
             if(g || !n[1]) sci_check("TOOLS: Graph draws it");
         }
     }

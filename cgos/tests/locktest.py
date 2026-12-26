@@ -154,7 +154,9 @@ def screens(base):
     r = lock('PAUSE=5000 1', 'usb1', SIM_USB_AT='1000')
     case('start/no-usb-box', 'Locked' in r.err and 'Select Connection Mode' not in r.err, r.err)
     r = lock('1 2 3 4 5 6 PAUSE=5000 DOWN', 'usb2', SIM_USB_AT='1000')
-    case('start/no-usb-box-once-open', r.open() and 'Select Connection Mode' not in r.err, r.err)
+    # (once open it is HOME's own, as Casio's HOME has it: V200KINFIX. Never before)
+    before, _, after = r.err.partition('CHORD 1')
+    case('start/usb-box-only-once-open', r.open() and 'Select Connection Mode' in after and 'Select Connection Mode' not in before, r.err)
     r = lock('1 2 3 4 5 6', 'st1')
     case('start/opens', 'Checking...' in r.err and r.open() and 'LINK open' in r.err
          and 'CHORD 1' in r.err, r.last())
@@ -363,7 +365,7 @@ def screens(base):
         # with the + on it is explorer.c's list, which leaves every file of CG100+'s own alone (memfilestest.py)
         r = lock('NEXTTAB ' + 'DOWN ' * sorted(names, key=str.lower).index(f) + 'TOOLS 7', 'memx ' + f, app='memory')
         case('memory/' + f, r.rc == 0 and os.path.exists(os.path.join(base, 'memx ' + f, f))
-             and (r.has('Delete the password in', 'System first.') if f.startswith('CG100P.L') else r.has('Protected file')), r.last())
+             and (r.has('Delete the password in', 'System first.') if stays else r.has('Protected file')), r.last())
     # --- the last screen kept for a start at ON (keepscr.c; not in the simulator): never with a password
     kw = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../src/keywait.c')).read()
     case('off/no-picture-kept', kw.count('keep_screen(') == 1 and '!lock_exists()) keep_screen(' in kw

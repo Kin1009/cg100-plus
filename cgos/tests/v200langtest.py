@@ -8,12 +8,13 @@
 4. what the user typed or named is never translated;
 5. a pattern ("Row %d of %d") takes its numbers and names to their places, and a line feed in e acute is no line feed;
 6. search finds a name without its accents, in the language and in English;
-7. tools/langlist.txt lists every text that has no translation yet (a new one: run tools/langlist.py).
+7. every text of the sources has a translation, or a line in lang/same.txt.
 Prints 'passed N of M'."""
-import hashlib, os, re, shutil, subprocess, sys, tempfile
+import hashlib, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 from PIL import Image
+import scratch
 from ref_index import skip
 import io
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,30 +129,29 @@ with tempfile.TemporaryDirectory() as tmp:
     ppm, log = run('CATALOG 7 MINUS OK OK', SIM_STORE=st, SIM_LANG='fr')
     check('... opened: its title and what is in it', 'Settings' in texts(log) and 'Table' in texts(log), texts(log))
 
-    # 5. the pattern machine, with a table of its own
-    shutil.copy('../src/lang_own.c', tmp)
-    shutil.copy('../src/lang.h', tmp)
-    open(tmp + '/osfont.h', 'w').write('typedef int osfont_t;\n')
-    open(tmp + '/lang_own.inc', 'w').write(
-        '    { "%d files in %s", { "%s a %d", NULL, NULL, NULL, NULL } },\n'.replace('"%s a %d"', '"%d fichiers dans %s"') +
-        '    { "Row %d of %d", { "Ligne %d sur %d", "Fila %d de %d", NULL, NULL, NULL } },\n'
-        '    { "Undo", { "Annuler", NULL, NULL, NULL, NULL } },\n')
-    os.makedirs(tmp + '/gint', exist_ok=True)
-    open(tmp + '/gint/display.h', 'w').write('typedef struct { int x; } bopti_image_t;\n')
-    open(tmp + '/m.c', 'w').write('''#include "lang.h"
-#include <stdio.h>
-int main(int c, char **v) { for(int i = 2; i < c; i++) { char const *t = lang_own(v[i], v[1][0] - '0'); puts(t ? t : "-"); } return 0; }''')
-    r = subprocess.run(['gcc', '-std=gnu11', '-I', tmp, '-o', tmp + '/m', tmp + '/m.c', tmp + '/lang_own.c'], capture_output=True, text=True)
-    check('the pattern harness builds', r.returncode == 0, r.stderr[:300])
+    # 5. the pattern machine, with a table of its own (lang/xx.tsv's form), as the simulator reads it
+    sys.path.insert(0, os.path.abspath('../tools'))
+    import langpack
+    langpack.LANG = tmp + '/lang'; os.makedirs(langpack.LANG)
+    rows = [('%d files in %s', '%d fichiers dans %s'), ('Row %d of %d', 'Ligne %d sur %d'), ('Give %s to %s', '%2 reçoit %1'), ('Zebra is', 'Le zèbre est'),
+            ('Mine: %s', 'À moi : %r')]
+    open(langpack.LANG + '/fr.tsv', 'w', encoding='utf-8').write(''.join('%s\t%s\n' % r for r in rows))
+    open(langpack.LANG + '/words.tsv', 'w').write('')
+    open(tmp + '/' + langpack.name('fr'), 'wb').write(langpack.build('fr')[0])
 
-    def own(lang, *t):
-        return subprocess.run([tmp + '/m', str(lang)] + list(t), capture_output=True, text=True).stdout.split('\n')[:-1]
-    if r.returncode == 0:
-        check('a pattern\'s numbers', own(1, 'Row 12 of -3') == ['Ligne 12 sur -3'])
-        check('a pattern\'s name', own(1, '3 files in My files in all') == ['3 fichiers dans My files in all'])
-        check('no number: not the pattern', own(1, 'Row x of 3', 'Row 1 of ') == ['-', '-'])
-        check('a whole text', own(1, 'Undo', 'Undone') == ['Annuler', '-'])
-        check('no words yet: English', own(3, 'Row 1 of 2', 'Undo') == ['-', '-'])
+    def own(*t):
+        open(tmp + '/t.bin', 'wb').write(b''.join(langpack.casio(x) + b'\0' for x in t))
+        out, _ = run('EXE', SIM_LANG='fr', SIM_LANGDIR=tmp, SIM_TRFILE=tmp + '/t.bin')
+        return [langpack.readable(x) for x in out.split(b'\0')[:-1]]
+    check('a pattern\'s numbers', own('Row 12 of -3') == ['Ligne 12 sur -3'], own('Row 12 of -3'))
+    check('a pattern\'s name', own('3 files in Zorro in all') == ['3 fichiers dans Zorro in all'])
+    check('its numbers in another order', own('Give 5 to 7') == ['7 reçoit 5'])
+    check('a word of ours in it, and one that is the user\'s', own('Give Zebra is to 7', 'Mine: Zebra is') == ['7 reçoit Le zèbre est', 'À moi : Zebra is'])
+    check('no number: not the pattern', own('Row x of 3', 'Row 1 of ') == ['Row x of 3', 'Row 1 of '])
+    check('a whole text, with what is after it', own('Zebra is', 'Zebra is:', 'Zebra isnt') == ['Le zèbre est', 'Le zèbre est :', 'Zebra isnt'])
+    open(tmp + '/' + langpack.name('es'), 'wb').write(open(tmp + '/' + langpack.name('fr'), 'rb').read())
+    ppm, log = run('TAN DOWN DOWN OK OK DOWN OK', SIM_LANGDIR=tmp)
+    check('another language\'s file is not taken, and that is said', 'CGLANGES.CGP' in log, log[-300:])
 
 # 6. search
 KEY = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
@@ -172,7 +172,7 @@ for lang, word, english in (('fr', 'REGRESSION', 'REGRESSION'), ('es', 'MATRIZ',
     check('search, %s: %s finds what %s does' % (lang, word, english), a and set(a) & set(b[:12]), '%s %s' % (a[:6], b[:6]))
 check('search in English: a French word finds nothing new', found('en', 'IDIOMA') == found('en', 'IDIOMA', 'HOME CATALOG'))
 
-# 7. the list for the translators
-r = subprocess.run([sys.executable, '../tools/langlist.py', '--new'], capture_output=True, text=True)
-check('tools/langlist.txt has every text (tools/langlist.py)', r.returncode == 0 and 'NEW' not in r.stdout, (r.stdout + r.stderr)[:600])
+# 7. every text of the sources has its translation
+r = subprocess.run([sys.executable, '../tools/langpack.py', '--check'], capture_output=True, text=True)
+check('every text has a translation, or is in lang/same.txt (tools/langpack.py --check)', r.returncode == 0, (r.stdout + r.stderr)[:900])
 print('passed %d of %d' % (passed, total))

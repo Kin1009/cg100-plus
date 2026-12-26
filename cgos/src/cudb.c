@@ -398,7 +398,7 @@ static void draw_list(void)
     char const *w = in_capitals(word);     /* (a row of eActivity's list, eact.c) */
     if(word[0] && strlen(word) <= 11) snprintf(t, sizeof t, "My Files: %s", w);
     else snprintf(t, sizeof t, word[0] ? "My Files:" : "My Files");
-    os_text(pxx(0), pxy(24), OSF_MATH, BLUE, t);
+    os_text_raw(pxx(0), pxy(24), OSF_MATH, BLUE, t);        /* (the word is the user's; the name is the same in every language) */
     if(strlen(word) > 11) {                 /* V200NOTEFIND: more than the maths font has room for */
         char l[CUDB_WHAT + 4];
         snprintf(l, sizeof l, "%s", w);

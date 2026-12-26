@@ -140,8 +140,8 @@ static void line_row(int kind, int i, char *s)
         }
     }
     else if(kind == KIND_LIST) {
-        if(i == VARS_ANS) strcpy(s, "List Ans: ");
-        else snprintf(s, LINE_MAX, "List %d: ", i + 1);
+        if(i == VARS_ANS) strcpy(s, LANG_RAW("List Ans: "));
+        else snprintf(s, LINE_MAX, LANG_RAW("List %d: "), i + 1);    /* (the OS has it so in every language) */
         if(vars_list_len(i)) {
             append(s, "{");
             elements(s, vars_list_data(i), vars_list_len(i));

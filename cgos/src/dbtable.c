@@ -368,7 +368,7 @@ static void header(void)
     memcpy(sy, s, 4);
     sy[4] = 0;
     os_text(FR_X + 90 - os_text_width(OSF_MATH, sy) / 2, FR_Y + 43, OSF_MATH, OS_WHITE, sy);
-    os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, "No.");
+    os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, LANG_RAW("No."));
     snprintf(t, sizeof t, "%d", cur);
     os_text(FR_X + 134, FR_Y + 49, OSF_MENU, OS_WHITE, t);
     weight_text(cur, t, sizeof t);
