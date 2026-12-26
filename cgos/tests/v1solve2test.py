@@ -140,7 +140,7 @@ job('home pulley open', HOME_S + word('pulley') + ['EXE'])
 job('home pulley back', HOME_S + word('pulley') + ['EXE', 'BACK'])
 job('homes pulley back', ['HOME', 'CATALOG'] + word('pulley') + ['EXE', 'BACK'])
 # a row of HOME's search picked from Question's own search (V110MATHS1): question_pick gives -3, xq_solve opens it
-for n, w, k in (('app', 'statistics', []), ('table', 'periodic', []), ('setting', 'brightness', []), ('command', 'sin', ['DOWN'] * 6)):
+for n, w, k in (('app', 'statistics', []), ('table', 'periodic', []), ('setting', 'brightness', []), ('command', 'sin', ['DOWN'] * 9)):
     for t in ('', 'BACK', 'HOME'): job('pick %s %s' % (n, t), FIND + word(w) + k + ['EXE'] + t.split())
 job('setting from home', ['HOME', 'CATALOG'] + word('brightness') + ['EXE'])
 job('home vanilla', ['HOME'], vanilla=True)
@@ -206,7 +206,7 @@ for n, there, q in (('app', 'List 3', 'STATISTICS'), ('table', '[OK]:Detail', 'P
     r, b, h = (res['pick %s %s' % (n, t)] for t in ('', 'BACK', 'HOME'))
     check("Question's search: EXE on HOME's %s opens it" % n, r['rc'] == 0 and (r['frame'] == res['setting from home']['frame'] if n == 'setting' else there in r['texts']) and not any('Question: ' in t for t in r['texts']), r['texts'][-6:])
     check("Question's search: BACK from the %s is HOME's search, the word kept" % n, b['rc'] == 0 and 'Search: ' + q in b['texts'], b['texts'][-6:])
-    check("Question's search: HOME from the %s is HOME" % n, h['rc'] == 0 and any(w in ''.join(h['texts']) for w in ('Periodic Table', 'eActivity')) and not any('Search: ' in t for t in h['texts']), h['texts'][-6:])
+    check("Question's search: HOME from the %s is HOME" % n, h['rc'] == 0 and any(w in ''.join(h['texts']) for w in ('Periodic Table', 'eActivity', 'Science')) and not any('Search: ' in t for t in h['texts']), h['texts'][-6:])
 check('accuracy: 3 s.f. (b=20.6, not 20.62...)', 'b=20.6' in '\n'.join(res['tri']['texts']) and 'b=20.62' not in '\n'.join(res['tri']['texts']))
 check('result: a tall row that partly fits is drawn cut', any(t.startswith('(c)') for t in res['cond page']['texts']), res['cond page']['texts'])
 check('projectile: U and Across both: says so', any('Too Many' in t for t in res['proj both']['texts']), res['proj both']['texts'][:3])

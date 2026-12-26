@@ -61,7 +61,7 @@ for w in ('STATISTICS', 'BINOMIAL PROB', 'PYTHON', 'ANGLE', 'SPEED OF LIGHT'):
     check('%s: still found' % w, b['t'][:1] == a['t'][:1] and 'No Match' not in b['t'], j(b))
 r = run('HOME 1 CATALOG UP UP', MATHS)
 check('its Catalog menus go when nothing in them is left', 'Calculus' not in r['t'] and 'Calculus' in run('HOME 1 CATALOG UP UP')['t'], j(r))
-r = run('HOME 1 CATALOG UP UP OK', MATHS)
+r = run('HOME 1 CATALOG UP UP OK OK', MATHS)      # (Algebra > Trigonometry)
 check('... what is not of the symbolic maths stays', any(x.startswith('sec x') for x in r['t']) and not any(x.startswith(('expand', 'factor', 'simplify')) for x in r['t']), j(r))
 r = run('HOME 1 XTT SQUARE SHIFT LPAR 9 EXE', MATHS)
 check('an equation in Calculate: said', "Can't open A-level Maths:" in r['t'] and "It isn't installed" in r['t'], j(r))
@@ -77,7 +77,7 @@ check('... and the editor is as before', run('HOME POW 1 2 3', PYTHON)['img'] ==
 
 #--- Computer Science: its icon on HOME, the search, Base-N's TOOLS
 a, b = run('UP'), run('UP', CS)
-check('Computer Science not installed: not on HOME', 'Comp Science' in a['t'] and 'Comp Science' not in b['t'] and 'Physics' in b['t'], j(b))
+check('Computer Science not installed: not on HOME', 'Comp Science' in a['t'] and 'Comp Science' not in b['t'] and 'Science' in b['t'], j(b))
 for w, name in (('TURING', 'Turing Machine'), ('HASH TABLE', 'Hash Table'), ('COMPUTER SCIENCE', 'Computer Science'), ('STATE MACHINE', 'Finite State Machine')):
     a, b = run(find(w)), run(find(w), CS)
     check('%s: in the search with it, not without' % w, any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any((name in x or 'Computer Science' in x or 'Comp Science' in x) and not x.endswith('  My Subjects') for x in b['t'][1:]), j(b))       # (the subject itself is found: My Subjects says it isn't installed)
