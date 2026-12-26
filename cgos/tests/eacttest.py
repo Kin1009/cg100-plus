@@ -398,7 +398,45 @@ def t_cards():
     shutil.rmtree(st); shutil.rmtree(st2)
 
 
-tests = [t_cards, t_lang, t_text, t_calc, t_strips, t_lines, t_cut, t_damage, t_looks, t_files, t_undo, t_apart, t_addin, t_fuzz]
+def t_stop():
+    """AC (SIM_STOPAT: at the n-th look) stops a graph card, a calculation or a big picture; the page stays, with nothing half done on it"""
+    def last(r): return [l.split(' ', 3)[3] for l in r.stderr.decode('latin-1').split('\nKEY ')[-1].split('\n') if l.startswith('TEXT ')]
+    st = new()
+    run(st, *PAGE, 'TOOLS 6 XTT SQUARE EXE IDLE')
+    whole = run(st, 'EXE')
+    for at in ('1', '100', '380:1', '5:1:off'):
+        r = run(st, 'EXE', SIM_STOPAT=at)
+        t = last(r)
+        check('card stopped at ' + at, 'Break' in t and 'Trace' not in t and t[-1] == 'Test' and r.stdout != whole.stdout, t[-8:])
+        # the page takes keys as before, and its graph is there the next time
+        run(st, 'EXE DOWN', '~abc', 'IDLE', SIM_STOPAT=at)
+        s = show(st, 'TEST')
+        check('typed after it', s[1].startswith('[Graph&Table') and s[-1].lower() == 'abc', s)
+        run(st, 'EXE DOWN DEL DEL DEL DEL IDLE')
+    check('whole again', 'Trace' in last(run(st, 'EXE')), '')
+    # a calculation: Break under it, no answer, those after it not worked out; EXE again: the answer
+    st2 = new()
+    run(st2, *PAGE, 'NEXTTAB 2 PLUS 3 EXE IDLE', SIM_STOPAT='1')
+    s = show(st2, 'TEST')
+    check('calculation', s[:3] == ['title: Test', '= 2+3', '    (Break)'], s)
+    run(st2, 'EXE SHIFT UP EXE IDLE')
+    s = show(st2, 'TEST')
+    check('calculation again', s[:3] == ['title: Test', '= 2+3', '    -> 5'], s)
+    # a big picture: none added, nothing said
+    from PIL import Image
+    st3 = new()
+    os.mkdir(st3 + '/My files')
+    Image.effect_noise((800, 600), 60).convert('RGB').save(st3 + '/My files/b.jpg')
+    for at, there in (('1', False), ('8', False), ('100000', True)):
+        r = run(st3, *PAGE, 'TOOLS 3 EXE IDLE', SIM_STOPAT=at)
+        f = sorted(os.listdir(st3 + '/EACT'))
+        s = show(st3, f[-1][:-4])
+        check('picture stopped at ' + at, any('[picture' in x for x in s) == there and "Can't use" not in screen(r), s)
+        shutil.rmtree(st3 + '/EACT')
+    for d in (st, st2, st3): shutil.rmtree(d)
+
+
+tests = [t_cards, t_stop, t_lang, t_text, t_calc, t_strips, t_lines, t_cut, t_damage, t_looks, t_files, t_undo, t_apart, t_addin, t_fuzz]
 pick = [t for t in tests if not sys.argv[1:] or t.__name__[2:] in sys.argv[1:]]
 with ThreadPoolExecutor(4) as ex:
     for f in [ex.submit(t) for t in pick]:

@@ -638,11 +638,18 @@ static peek_t *peek_make(g4line_t const *l)
     window_t own = window_own();
     if(!vars_strip_look(strips[l->app].what, l->data, l->len)) { snprintf(p->v->why, sizeof p->v->why, "Memory ERROR"); return p; }
     int view = l->flags & 3;
+    work_begin();                       /* V200STOP: AC stops this card, not the page (inside it no app leaves itself) */
     if(l->app == 1) {
         window_get();
         if(view == LV_AUTO && gt_tab == 2) view = LV_TABLE;     /* (the tab its app was left on) */
     }
     look[l->app](p->v, view);
+    if(work_end()) {                    /* half a picture, or values not all there: none */
+        m2_free(p->v->e);
+        m2_free(p->v->res);
+        memset(p->v, 0, sizeof *p->v);
+        snprintf(p->v->why, sizeof p->v->why, "Break");
+    }
     if(p->v->kind == LIVE_PICTURE) {
         p->px = malloc((size_t)PIC_W * p->v->h * 2);
         if(!p->px) { p->v->kind = LIVE_NONE; snprintf(p->v->why, sizeof p->v->why, "Memory ERROR"); }

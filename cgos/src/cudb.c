@@ -1670,10 +1670,15 @@ uint8_t *cudb_picture(char const *path, uint32_t *len, char *why, int wsize)
     snprintf(why, wsize, "File damaged");
     if(size < 16 || file_read_part(path, 0, h, 16) != 16) return NULL;
     if(cimg_sniff(h, 16) != CK_CUI) {
-        pic_src_t s = { path, cg_ms(), 0 };
+        pic_src_t s = { path };
         cimg_src_t src = { pic_read, pic_tick, &s, (uint32_t)size };
         cimg_t img;
+        work_begin();
         int rc = cimg_decode(&src, DWIDTH, DHEIGHT, &img, why, wsize);
+        if(work_end()) {
+            if(rc == CI_OK) free(img.px);
+            rc = CI_STOPPED;
+        }
         if(rc == CI_STOPPED) why[0] = 0;
         if(rc == CI_MEMORY) snprintf(why, wsize, "Not enough memory");
         if(rc != CI_OK) return NULL;
