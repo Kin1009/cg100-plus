@@ -140,7 +140,7 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
         check('not installed: the search has none of their forms', len(with_) > 1 and not any('Chemistry' in r or 'Biology' in r or 'Physics' in r for r in without), '-> %s' % without)
         check('not installed: the maths is found as before', look(word('NORMAL'), **off) == look(word('NORMAL')))
         rows = lambda **e: [plain(m) for m in re.findall(r'TEXT \d+ \d+ (.*)', sim(['UP'], **e)[1])]
-        check('not installed: HOME has no icon for them', any('Physics' in r for r in rows()) and not any(s in r for r in rows(**off) for s in ('Chemistry', 'Biology', 'Physics')), '-> %s' % rows(**off))
+        check('not installed: HOME has no icon for them', 'Science' in rows() and not any(s in r.split('Comp ')[0] for r in rows(**off) for s in ('Science', 'Chemistry', 'Biology', 'Physics')), '-> %s' % rows(**off))
         check('not installed: its other rows open as before', sim(['SQRT', 'OK'], **off)[0].stdout == sim(['SQRT', 'OK'])[0].stdout)
         for w in ('KC', 'WORK FUNCTION'):
             r = look(word(w.replace(' ', '')) if ' ' not in w else ['CATALOG'] + ['DOT' if c == ' ' else LET[c] for c in w], **off)
