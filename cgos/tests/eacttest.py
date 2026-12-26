@@ -3,6 +3,7 @@
 tools/g4e.py; strips keep the person's own work apart; the power going at every write; full storage;
 damaged files; every theme and Full Screen draw. Run it after sim/build.sh, with CG100_OS set.
 EACT_ASAN=<a sim built with -fsanitize=address,undefined>: the fuzz test too."""
+import scratch
 import os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 for v in ('SIM_VANILLA', 'SIM_RAD', 'SIM_LOWER'): os.environ.pop(v, None)      # (run.sh's: eActivity is the extras')

@@ -36,8 +36,8 @@ bool qpic_draw(int t, int x, int y, bool lit)
 void qpic_draw_large(int t, int x, int y, bool lit)
 {
     uint8_t const *s = qpic(t);
-    if(!s || x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH || y + 2 * QPIC_H > DHEIGHT) return;
-    for(int r = 0; r < 2 * QPIC_H; r++)
+    if(!s || x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH) return;
+    for(int r = 0; r < 2 * QPIC_H && y + r < DHEIGHT; r++)
         for(int c = 0; c < 2 * QPIC_W; c++) {
             uint8_t b = s[r / 2 * (QPIC_W / 2) + c / 4];
             gint_vram[DWIDTH * (y + r) + x + c] = qpic_pal[lit][c & 2 ? b & 15 : b >> 4];

@@ -57,8 +57,8 @@ def same(a, b): return a.shape == b.shape and (a == b).all()
 
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
 def Q(words): return 'HOME CATALOG ' + ' '.join(LET[c] for c in words)         # HOME's search
-MY = 'SQRT DOWN DOWN OK '                                                       # HOME > Database > My files: Formulas, Note, Table
-FORMULAE = 'HOME SQRT DOWN DOWN DOWN EXE'
+MY = 'CATALOG 7 MINUS OK '                                                       # HOME's search > My Files: Formulas, Note, Table
+FORMULAE = 'HOME OK CATALOG FRAC'
 def example(tool): return Q(tool) + ' OK TOOLS OK UP OK'                        # a tool of Computer Science with its example, worked out
 CHEM = Q('CHEMISTRY') + ' EXE EXE EXE TOOLS 1'
 PAGES = {'a note': (MY + 'DOWN OK', {}), 'a table': (MY + 'DOWN DOWN OK', {}), 'Computer Science': (example('TRUTH TABLE'), {}),
@@ -239,7 +239,7 @@ if 'colours' in PARTS:
         J.append(('colours: a theme of one\'s own, %s: it is the one on the screen' % n, lambda n=n, five=five, want=want: (abs(sim(plain, SIM_THEME=n, THM=custom(n, five))[0][205, 200] - want).max() <= 8, want)))
         J.append(('colours: a theme of one\'s own, %s: words' % n, lambda n=n, five=five: mixed(plain, dict(SIM_THEME=n, THM=custom(n, five)), body)))
     lit = PAGES['Statistics in Words'][0]
-    for n in names: J.append(('colours: %s: a lit row' % n, lambda n=n: mixed(lit, dict(SIM_THEME=n, SIM_BOARD=1), (slice(71, 86), slice(2, 340)), 25 if n[:3] == 'Gay' else 0)))      # (its lit row changes colour from left to right)
+    for n in names: J.append(('colours: %s: a lit row' % n, lambda n=n: mixed(lit, dict(SIM_THEME=n, SIM_BOARD=1), (slice(71, 86), slice(2, 340)), 25 if 'Gay' in n else 0)))      # (its lit row changes colour from left to right)
     par(J)
 
 if 'apart' in PARTS:

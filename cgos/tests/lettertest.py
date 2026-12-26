@@ -312,9 +312,8 @@ def forms(src):
         out[n] += [(l.replace('" "', '').strip('" '), k) for l, k in re.findall(one, s[i:s.index('};', i)])]
     return out
 SRC = forms('../src/x_eqx.c')
-TYPES = re.findall(r'XS_\w+', re.sub(r'/\*.*?\*/', '', re.search(r'enum \{ XS_STAT.*?\};', open('../src/x_solve.h').read(), re.S)[0], flags=re.S))[:-1]
+from questpick import HID, TYPES, quest_keys, quest_topics
 EDX_ONLY = TYPES[TYPES.index('XS_NAPPROX'):]
-HID = ('XS_P3LDS', 'XS_FUNC', 'XS_DISC', 'XS_SHAPE')         # xs_hidden(): not in Edexcel's list
 NUMBER = ('F_NUM', 'F_ANGLE', 'F_WHOLE')
 
 REP = {b'\xe5\xc2': '²', b'\xe5\xc3': '³', b'\x87': '-', b'\xe6\x4b': 'μ', b'\xe6\x47': 'θ', b'\x9c': '°'}
@@ -358,9 +357,7 @@ def carried(s, L): return any(re.search(r'(?<![A-Za-z])g?%s(?![A-Za-z])' % L, t,
 
 LETTER = {'X_CIS': 'M', 'X_CISBIN': 'M', 'X_VPAR': 'M', 'X_FPROP': 'M', 'XS_P3MODEL': 'M'}
 def way(n, b=0):
-    w, i = FORMS[n][0], TYPES.index(n.split('/')[0]) if FORMS[n][0] == 'S' else 0
-    if b: i -= sum(t in HID for t in TYPES[:i])
-    return ['HOME', 'ALPHA', '7'] + ['DOWN'] * i + ['EXE'] if w == 'S' else w
+    return quest_keys(n.split('/')[0], b) if FORMS[n][0] == 'S' else FORMS[n][0]
 jobs = []       # (name, form, question, field, keys, board, store)
 for n, (w, qs) in FORMS.items():
     if ONLY and n not in ONLY or not qs: continue

@@ -7,6 +7,7 @@
 2. the screens, from what is drawn (SIM_TEXTLOG): the Any row (+ on only), its list of 2 to 6, Setup, Result,
    FORMAT, every message, AC, HOME and back, and the state saved while Any's list is shown.
 Prints 'passed N of M'."""
+import scratch
 import math, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))

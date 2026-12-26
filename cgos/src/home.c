@@ -88,7 +88,7 @@ static int link_n(void) { return os_extras ? 1 : 0; }
 static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 static int eact_n(void) { return os_extras && eact_index >= 0 ? 1 : 0; }  /* show only when EACT.g3a is installed */
 /* + on: Science after eActivity (badge P = K_4 + ALPHA): Biology, Chemistry and Physics (sci.c),
-   those of My Subjects, together */
+   those of My Subjects, together; with none of them taken (the tour was skipped, say) all three: Science is always there */
 #define SCI_AT (EACT_AT + eact_n())
 #define SCI_CELL (-4)
 static uint8_t scis;                      /* how many of them are taken (taken_update) */
@@ -141,7 +141,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
     uint8_t now[NSJ];
     int n = 0;
     int ns = 0;
-    for(int s = 0; s < NSJ; s++) if(subjects[s].cell && (look ? subject_on(s) : subject_taken(s))) {
+    for(int s = 0; s < NSJ; s++) if(subjects[s].cell && subject_shown(s) && (!look || subjects[s].there())) {
         if(is_science(s)) ns++;
         else now[n++] = (uint8_t)s;
     }
@@ -172,7 +172,7 @@ static int app_cell(int a)
 #define IS_SUBJ(it) ((it) <= SUBJ_CELL + NSJ - 1)
 static int subj_cell(int s)             /* -1: it has none. A science: the Science cell */
 {
-    if(is_science(s)) return scicell_n() && subject_on(s) ? SCI_AT : -1;
+    if(is_science(s)) return scicell_n() && subject_shown(s) && subjects[s].there() ? SCI_AT : -1;
     for(int i = 0; i < ntaken; i++) if(taken[i] == s) return SUBJ_AT + i;
     return -1;
 }
@@ -705,11 +705,11 @@ static void science_open(void)
 {
     static int at;
     if(!python_leave(draw_screen)) return;
-    bool in = subj_left >= 0 && is_science(subj_left) && subject_on(subj_left);
+    bool in = subj_left >= 0 && is_science(subj_left) && subject_shown(subj_left) && subjects[subj_left].there();
     while(1) {
         char const *names[NSJ];
         int s[NSJ], n = 0;
-        for(int i = 0; i < NSJ; i++) if(is_science(i) && subject_on(i)) { names[n] = TR(subjects[i].name); s[n++] = i; }
+        for(int i = 0; i < NSJ; i++) if(is_science(i) && subject_shown(i) && subjects[i].there()) { names[n] = TR(subjects[i].name); s[n++] = i; }
         if(!n) return;
         if(in) { for(int i = 0; i < n; i++) if(s[i] == subj_left) at = i; }
         else if(sci_list_pick(names, n, &at) < 0) return;

@@ -9,6 +9,7 @@
 5. Behind a popup: the tab bar keeps its colours, a lit row stays lit (dimmed).
 6. The panel is the whole frame mapped afresh, also when a row is lit and unlit (SIM_PANELCHECK).
 Prints 'passed N of M'."""
+import scratch
 import io, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image

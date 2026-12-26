@@ -12,13 +12,13 @@ void logo_draw(int k, int x, int y, bool lit)
 {
     if(k < 0 || k >= LOGO_COUNT) return;
     int w = logos[k].w, h = logos[k].h, n = logos[k].npal, size = 4 * n + w * h;
-    if(x < 0 || y < 0 || x + w > DWIDTH || y + h > DHEIGHT) return;
+    if(x < 0 || y < 0 || x + w > DWIDTH) return;
     uint8_t *d = malloc(size);
     if(!d) return;
     if(zinflate_packed(d, size, logos[k].z, logos[k].size) == size) {
         /* the normal palette's high bytes, its low bytes, the selected one's, then the pixels */
         uint8_t const *pal = d + (lit ? 2 * n : 0), *px = d + 4 * n;
-        for(int r = 0; r < h; r++) {
+        for(int r = 0; r < h && y + r < DHEIGHT; r++) {
             uint16_t *v = gint_vram + DWIDTH * (y + r) + x;
             for(int c = 0; c < w; c++, px++) v[c] = (uint16_t)(pal[*px] << 8 | pal[n + *px]);
         }

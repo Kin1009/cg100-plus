@@ -155,14 +155,15 @@ static void draw(void)
     if(l->sel < l->top) l->top = l->sel;
     if(l->sel > l->top + 2) l->top = l->sel - 2;
     if(l->top > l->n - 3) l->top = l->n > 3 ? l->n - 3 : 0;
-    for(int r = 0; r < 3 && l->top + r < l->n; r++) {
+    /* Full Screen has room for the next row's first lines, over the tabs: its picture's, its name is lower */
+    for(int r = 0; r < 3 + os_full_screen && l->top + r < l->n; r++) {
         int k = l->row[l->top + r], y = 48 + 48 * r, t = topic >= 0 ? k : first_of(k);
         bool s = l->top + r == l->sel;
         if(s) {
             eq_bar(0, y, list_end(l->n > 3), y + 47, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(l->n > 3), FR_Y + y + 47);
         }
-        eq_put(18, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, topic >= 0 ? name_of(k) : topics[k].name);
+        if(r < 3) eq_put(18, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, topic >= 0 ? name_of(k) : topics[k].name);
         if(pic[t]) logo_draw(LOGO_Q + pic[t] - 1, FR_X + at_right(295), FR_Y + y, s);
         else qpic_draw_large(t, FR_X + at_right(303), FR_Y + y + 2, s);
     }

@@ -12,6 +12,7 @@
 Prints 'passed N of M'."""
 import os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
+from questpick import quest_topics
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 SIM = os.environ.get('COST_SIM', '../sim/build/sim')
@@ -159,9 +160,10 @@ for n, ks in Q.items():
 
 # 3. the keys
 job('back to types', solve('stationary', '{x²}', 'EXE BACK'))
+job('back to topics', solve('stationary', '{x²}', 'EXE BACK BACK'))
 job('back to home', PICK + ['BACK'])
 job('home from setup', solve('stationary', 'HOME'))
-job('new type empty', solve('stationary', '{x²}', 'EXE BACK DOWN EXE'))
+job('new type empty', solve('stationary', '{x²}', 'EXE BACK UP EXE'))
 job('same type kept', solve('stationary', '{x²}', 'EXE BACK EXE'))
 job('empty field', solve('tangent', '{x²}', 'EXE NEXTTAB'))
 job('picker no match', FIND + word('qqq'))
@@ -192,13 +194,14 @@ NAMES = ['Stationary Points', 'Tangent and Normal', 'Area Between', 'Trig Equati
          'Binomial Distribution', 'Correlation Hypothesis Test',
          'Constant Acceleration', 'Forces on a Slope, or Flat', 'Moments', 'Projectiles',
          'Variable Acceleration', 'Forces as Vectors: F=ma', 'Connected Particles: Pulley']   # (V1SOLVE2: 13 types more)
-# the Type list as a full screen: "Question" in blue, three types at a time, a picture each
-is_types = lambda r: 'Question' in r['texts'] and bool(types3(r))
-types3 = lambda r: [t for k, x, y, t in sorted(r['shown'], key=lambda s: s[2]) if k == 'TEXT' and x == 18 and t in NAMES]
+# the list as a full screen: "Question" in blue, three topics at a time, a picture each; a topic has its types the same way
+TOPIC_NAMES = [n for n, _ in quest_topics(0)]
+is_types = lambda r: 'Question' in r['texts'] and bool(types3(r, TOPIC_NAMES))
+types3 = lambda r, names=NAMES: [t for k, x, y, t in sorted(r['shown'], key=lambda s: s[2]) if k == 'TEXT' and x == 18 and t in names]
 check('types: the title', 'Question' in res['picker']['texts'], res['picker']['texts'][:2])
 check('types: ALPHA and a letter: the search, that letter in it', any(t.startswith('Question: S') for t in res['word STATIONARY']['texts']), res['word STATIONARY']['texts'][:2])
-check('types: the first three in order', types3(res['picker']) == NAMES[:3], types3(res['picker']))
-check('types: UP wraps to the last', [t for k, x, y, t in sorted(res['picker end']['shown'], key=lambda s: s[2]) if k == 'TEXT' and x == 18][-1:] == ['Further: Discrete, Decision'], res['picker end']['texts'])
+check('types: the first three topics in order', types3(res['picker'], TOPIC_NAMES) == TOPIC_NAMES[:3], res['picker']['texts'])
+check('types: UP wraps to the last', [t for k, x, y, t in sorted(res['picker end']['shown'], key=lambda s: s[2]) if k == 'TEXT' and x == 18][-1:] == TOPIC_NAMES[-1:], res['picker end']['texts'])
 for w, t in TYPE_WORDS:
     r = rows(res['word ' + w])
     check('types: %s finds %s first' % (w, t), r[:1] == [t], r)
@@ -252,7 +255,8 @@ for n in Q:
     check(n + ': parts in order (a), (b) ...', [l[1] for l in hd] == [chr(ord('a') + i) for i in range(len(hd))] and hd, hd)
 
 # 3.
-check('BACK from a setup: the types', is_types(res['back to types']))
+check('BACK from a setup: the types of its topic', types3(res['back to types'])[:1] == ['Tangent and Normal'] and 'Stationary Points' in types3(res['back to types']), res['back to types']['texts'])
+check('BACK from them: the topics', is_types(res['back to topics']), res['back to topics']['texts'])
 check('BACK on the types: HOME', not is_types(res['back to home']) and res['back to home']['rc'] == 0)
 check('HOME from a setup: HOME', 'Stationary Points' not in res['home from setup']['texts'] and res['home from setup']['rc'] == 0)
 check('a new type starts empty', 'Tangent and Normal' in res['new type empty']['texts'] and '?' in res['new type empty']['texts'])

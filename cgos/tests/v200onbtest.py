@@ -18,7 +18,7 @@ import onbcfg
 import scratch           # noqa: F401
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
-SIM = '../sim/build/sim'
+SIM = os.environ.get('COST_SIM', '../sim/build/sim')
 V = '-v' in sys.argv
 PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['table', 'same', 'start', 'default', 'keys', 'live', 'help', 'lang']
 passed = total = 0
@@ -277,7 +277,9 @@ if 'help' in PARTS:
     check('help: on: SHIFT TOOLS opens it', title(on['shift']) == 'CG100+ Help', title(on['shift']))
     check('help: off: System has the switch alone', 'CG100+ Help' in words(off['sys']) and 'Open Help' not in words(off['sys']), words(off['sys']))
     check('help: on: System has the page too', 'CG100+ Help' in words(on['sys']) and 'Open Help' in words(on['sys']), words(on['sys']))
-    rows = lambda r: [t for t in words(r) if 'Search' not in t]
+    def rows(r):            # (HOME behind the box writes "Periodic Table" with letters: only what comes after the search's own line)
+        w = words(r)
+        return w[max([i for i, t in enumerate(w) if 'Search' in t], default=-1) + 1:]
     check('help: off: the search finds the switch, and nothing to open', rows(off['help'])[:1] == ['CG100+ Help  System > CG100+'] and not any(t.startswith('Open Help') for r in (off['help'], off['open']) for t in words(r)), (rows(off['help']), rows(off['open'])))
     check('help: on: the search opens it', rows(on['open'])[:1] == ['Open Help  System > CG100+'], rows(on['open']))
     r = sim('CATALOG SIN SQUARE RPAR 4 OK', SIM_ONBOARD=None)

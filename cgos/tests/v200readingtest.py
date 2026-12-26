@@ -12,6 +12,7 @@
 5. place   HOME and back: the page is where it was
 Prints 'passed N of M'."""
 import scratch
+from questpick import quest_keys
 import io, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
@@ -151,8 +152,8 @@ READ = {
     'Working': ('calc', 'XTT POW 4 RIGHT MINUS 5 XTT SQUARE PLUS 4 SHIFT LPAR 0 EXE TOOLS OK', {}, 216),
     'Circle: 3 Points': ('equation', 'DOWN DOWN DOWN DOWN DOWN OK OK 1 EXE 2 EXE 3 EXE 4 EXE 7 EXE 5 EXE OK', {}, 192),
     'Newton-Raphson': ('equation', 'DOWN DOWN DOWN DOWN DOWN DOWN OK DOWN OK XTT SQUARE MINUS 5 EXE DOWN 2 EXE 9 EXE OK', {}, 192),
-    'Stationary Points': ('os', 'HOME 0 OK XTT POW 3 RIGHT MINUS 3 XTT EXE DOWN DOWN OK', {}, 192),
-    'By Parts': ('os', 'HOME 0 DOWN DOWN DOWN DOWN DOWN DOWN DOWN OK XTT SQUARE EXP XTT EXE DOWN DOWN DOWN OK', {}, 192),
+    'Stationary Points': ('os', ' '.join(quest_keys('XS_STAT')) + ' XTT POW 3 RIGHT MINUS 3 XTT EXE DOWN DOWN OK', {}, 192),
+    'By Parts': ('os', ' '.join(quest_keys('XS_PARTS')) + ' XTT SQUARE EXP XTT EXE DOWN DOWN DOWN OK', {}, 192),
     'Chemistry, Notes': ('chemistry', 'DOWN UP DOWN DOWN DOWN DOWN DOWN DOWN EXE DOWN EXE TOOLS EXE', {}, 216), 'Chemistry, a result': ('chemistry', 'DOWN UP EXE EXE 2 EXE 4 0 EXE NEXTTAB', {}, 192),
     'GCSE, Notes': ('gcse', 'DOWN UP EXE EXE TOOLS EXE', dict(SIM_SUBJ='maths,gcse'), 216),
     'Discrete, a result': ('os', '0 ' + ' '.join(LET[c] for c in 'TRAVELLING SALESPERSON') + ' OK EXE 2 OK 3 3 EXE 5 EXE 4 EXE DOWN DOWN DOWN DOWN EXE', {}, 216),

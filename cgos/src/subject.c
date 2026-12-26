@@ -50,6 +50,11 @@ char const *board_name(int b) { return bd_name[b]; }
 
 bool subject_taken(int s) { return os_extras && set_v[SI_SUBJ + s] > SUBJ_NO; }
 bool subject_on(int s) { return subject_taken(s) && subjects[s].there(); }
+bool subject_shown(int s)
+{
+    bool sci = s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS;
+    return subject_taken(s) || (os_extras && sci && !(subject_taken(SJ_BIO) || subject_taken(SJ_CHEM) || subject_taken(SJ_PHYS)));
+}
 bool subject_maths(void) { return subject_taken(SJ_MATHS) || subject_taken(SJ_FURTHER); }
 static int first_board(int s) { int b = 0; while(!(subjects[s].boards >> b & 1)) b++; return b; }
 int subject_board(int s)

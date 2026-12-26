@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What this version adds must still be there after a merge: a merge can drop a line without a conflict.
 
-  every app on HOME by its letter or number, CATALOG where text is typed and nowhere else, the Science list,
+  every app on HOME by its letter or number, CATALOG where text is typed and nowhere else, the Science list (also when the tour was skipped),
   Question's topics, Simultaneous > Any, the password's row, the search on HOME; and with the + off none of it
 
     tests/ourstest.py [-v]          SIM_BIN=path: another simulator
@@ -30,6 +30,10 @@ CASES = [
     ('science/biology', 'HOME ALPHA 4 OK', {}, ['Biology'], ['Chemistry']),
     ('science/chemistry', 'HOME ALPHA 4 DOWN OK', {}, ['Chemistry'], ['Biology']),
     ('science/physics', 'HOME ALPHA 4 DOWN DOWN OK', {}, ['Physics'], ['Biology']),
+    # --- and Science is there whatever the welcome tour was told: skipped, or no science ticked, all three; else those ticked
+    ('science/tour skipped', 'BACK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
+    ('science/tour, nothing ticked', 'OK OK OK OK OK OK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
+    ('science/tour, biology ticked', 'OK OK OK OK OK UP UP UP UP UP OK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology'], ['Chemistry', 'Physics']),
     # --- CATALOG where text is typed
     ('catalog/calculate', 'HOME OK CATALOG', {}, ['Catalog', 'History (Pin', CATALOG], []),
     ('catalog/statistics', 'HOME 4 CATALOG', {}, ['Catalog', CATALOG], []),
