@@ -41,7 +41,10 @@ void __real_dupdate(void);
 void cg_panel_plain(void) { __real_dupdate(); }     /* Casio's colours, not the theme's */
 #endif
 
-/* Full Screen, while Screen Receiver is on: off, and back when it has ended, before HOME, an app or Link is drawn anew: never under a
+/* Whose program on the computer: Casio's, or ours, which is faster and shows all of the screen */
+static cg_usb_kind_t screen_kind = CG_USB_RECEIVER;
+
+/* Full Screen, while Screen Receiver is on for Casio's program: off, and back when it has ended, before HOME, an app or Link is drawn anew: never under a
    screen that is up */
 void link_full_back(void)
 {
@@ -52,21 +55,28 @@ void link_full_back(void)
 void link_full_toggle(void)
 {
     if(set_full_waits) set_full_waits = false;
-    else if(!os_full_screen && cg_screen_on()) set_full_waits = true;
+    else if(!os_full_screen && cg_screen_on() && screen_kind == CG_USB_RECEIVER) set_full_waits = true;
     else os_full_screen = !os_full_screen;
 }
 
 /* What was typed is in storage first. The first call of the OS with the calculator on the bus comes at once, while there is nothing to
    lose: on a real calculator that is the step to be sure of (docs/reports/REPORT-v200casiolink.md) */
+static bool screen_ask(void (*behind)(void))
+{
+    static char const *const whose[] = { "Official software", "Our software (faster)" };
+    int m = os_extras ? popup_ask("Screen Receiver", whose, 2, behind) : 0;
+    if(m >= 0) screen_kind = m ? CG_USB_VIEWER : CG_USB_RECEIVER;
+    return m >= 0;
+}
 static bool screen_start(void (*behind)(void))
 {
     os_save_now();
-    if(!cg_usb_session(CG_USB_RECEIVER)) {
+    if(!cg_usb_session(screen_kind)) {
         popup_message(cg_usb_cable() < 0 ? "Not on this OS version" : cg_usb_cable() ? "Not enough memory" : "Plug in the USB cable",
                       cg_usb_cable() < 0 ? "(02.00 and 02.20 only)" : NULL, behind);
         return false;
     }
-    if(os_full_screen) { set_full_waits = true; os_full_screen = false; }
+    if(os_full_screen && screen_kind == CG_USB_RECEIVER) { set_full_waits = true; os_full_screen = false; }
     file_size("CG100P.CFG");
     return true;
 }
@@ -169,7 +179,9 @@ void link_box(void (*behind)(void))
 {
     popup_ask_off = cable_gone;
     int m = popup_ask("Select Connection Mode", modes, 3, behind);
+    bool go = m != 2 || screen_ask(behind);
     popup_ask_off = NULL;
+    if(!go) return;
     if(m == 2) { if(screen_start(behind)) popup_message("Screen Receiver is on", "Stop it in Link", behind); }
     else if(m >= 0) casio_session(m ? CG_USB_UPDATE : CG_USB_FLASH, behind);
 }
@@ -246,6 +258,7 @@ bool link_run(int go)
     key_wait_release();
     int shown = -1;
     state_look(true);
+    if(waiting && lsel == ROW_SCREEN) waiting = !cg_screen_on() && screen_ask(link_draw);
     while(1) {
         if(set_full_waits && !cg_screen_on()) { link_full_back(); shown = -1; }
         if(waiting && say != SAY_OUT) {
@@ -274,6 +287,7 @@ bool link_run(int go)
         else if(lsel == ROW_SCREEN && cg_screen_on()) cg_screen_stop("Screen Receiver ended: Stop");
         else if(cg_usb_cable() < 0) popup_message("Not on this OS version", "(02.00 and 02.20 only)", link_draw);
         else if(lsel == ROW_RECV) { if(screen_recv_run()) return true; }
+        else if(lsel == ROW_SCREEN) waiting = screen_ask(link_draw);
         else waiting = true;                                    /* (at once with the cable in: above) */
         state_look(true);
     }

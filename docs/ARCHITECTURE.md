@@ -293,6 +293,20 @@ when, and makes the picture. `cgos/src/usblink.c` has the box and Link.
 5. **A program that is closed** is noticed after 3 s without a command. Then no pictures are made and the key wait sleeps. The next command begins from the beginning.
 6. **Full Screen waits** (`set_full_waits`): 384 x 216 is what Casio's program is known to take, so CG100+ is drawn in that size meanwhile. The saved setting is not touched.
 
+### Our own program
+
+Screen Receiver asks which program is on the computer: **1 Official software** is all of the above, **2 Our software (faster)** is `tools/screenview_pc.py`. It is the
+same owner of the cable (**screen**) and the same module, but another device: the numbers of our own link, and its messages.
+
+`lib/scrfast.c` is what is said, without any hardware, and `scrfast.h` lists it; `tests/v210viewtest.py` puts it and the computer's program on one wire. `scrusb.c` sends
+it, `cable.c` calls it in the key wait.
+
+1. **The calculator sends when it has something**: nobody asks for each 4096 bytes. A message is up to 16 KB and one is made while the last one goes out.
+2. **Only what changed goes**, pixel for pixel, never fewer colours: the pieces of Screen Receiver (Receive). Rows that moved are found by a number for each row, and moved
+   on the computer.
+3. **At most two pictures are on their way**, each answered with "got". What is drawn meanwhile is in the next.
+4. **All 396 x 224**: Full Screen does not wait.
+
 ## Screen Receiver (Receive)
 
 The other way: the computer's screen on the calculator, Link > Screen Receiver (Receive). Not Casio's: the computer runs `tools/screenrecv_pc.py`. It uses our own
@@ -301,7 +315,8 @@ link (**link** in the table above, opened for as long as the screen is there), s
 `cgos/src/recvproto.c` is the messages, without hardware, and `recvproto.h` lists them; `tests/v210recvtest.py` puts it and the computer's program on one wire.
 `cgos/src/screenrecv.c` is the screen and the panel. `lib/remote.c` gives it a message it does not know itself (`cg_remote_other()`, weak).
 
-1. **Only what changed is sent**: pixels, a repeated pixel, or "stays as it is". Only the rows of the panel that were touched are drawn.
+1. **Only what changed is sent**: pixels, a repeated pixel, or "stays as it is". What scrolled is moved on the calculator. When a lot
+   moves it goes as blocks of 4 x 4 pixels with four colours, and is put right once it is still. Only the rows of the panel that were touched are drawn.
 2. **At most two pictures are on their way**, each answered with "ready", and the next is always the newest: a slow moment costs pictures, never delay.
 3. **What went wrong is said**: a picture that made no sense, or that came before the screen was open, is answered with "again", and a whole one follows.
 4. **BACK is looked at while a picture is read**, so it ends at any time.

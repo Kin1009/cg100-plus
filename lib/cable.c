@@ -24,6 +24,7 @@ static bool g_open;             /* the module is on for our link, with or withou
 static bool g_want;             /* cg_remote_start: the add-in is up */
 static bool g_casio;            /* a session of Casio's */
 static scr_t *g_screen;         /* Screen Receiver is on */
+static fast_t *g_fast;          /* ... for our own program on the computer */
 static bool g_told;             /* "a computer answered" is noted, since the cable went in */
 static uint32_t g_check;        /* cg_ms() of the next look */
 static uint32_t g_since;        /* opened then */
@@ -92,7 +93,7 @@ extern void usb_pipe_init_transfers(void);
    call is 3 ms of waiting each time (v200powertest) */
 static void module_quiet(void)
 {
-    if(g_open || g_screen || !drv_usb.hpowered()) return;
+    if(g_open || cg_screen_on() || !drv_usb.hpowered()) return;
     SH7305_USB.SYSCFG.word = 0;
 }
 
@@ -122,7 +123,7 @@ static void link_close(char const *why)
 static bool link_open(void)
 {
     if(g_open) return true;
-    if(g_hold || g_casio || g_screen) return false;
+    if(g_hold || g_casio || cg_screen_on()) return false;
     cg_remote_opening();    /* (a file is read once: before, never while it is open) */
     cg_clock_os();          /* CLK1: the USB link only ever runs at the OS's clock */
     usb_interface_t const *interfaces[] = { &usb_ff_bulk, NULL };
@@ -172,9 +173,9 @@ void cg_remote_release(void)
 int cg_os_run(gint_call_t call)
 {
     cg_remote_hold();
-    if(g_screen) scr_usb_hold(true);
+    if(cg_screen_on()) scr_usb_hold(true);
     int r = gint_world_switch(call);
-    if(g_screen) scr_usb_hold(false);
+    if(cg_screen_on()) scr_usb_hold(false);
     module_quiet();
     cg_remote_release();
     return r;
@@ -190,10 +191,13 @@ static uint8_t screen_y;        /* its next row, 0: none begun */
 static uint32_t screen_wait;    /* the last key wait, or look without one */
 #define SLICE 8
 #define UNWAITED_MS 100
+#define UNWAITED_FAST_MS 50
+#define FAST_PATIENCE_MS 20
 
 static bool screen_due(void)
 {
     /* (nobody reads it, or everything is there: the wait sleeps, and Auto Power Off comes in its time) */
+    if(g_fast) return g_fast->watched && (screen_new || g_fast->again || g_fast->looking || g_fast->sending) && !fast_late(g_fast, cg_ms());
     scr_t const *s = g_screen;
     if(s->missed) return false;
     return s->state == SCR_READY ? screen_new || scr_wants(s) : s->state == SCR_CHECK && !s->out_n;
@@ -221,6 +225,38 @@ static void screen_send(void)
     scr_usb_unlock();
 }
 
+/* Our own program: a message is written while the last one goes out. A picture that is begun is finished first, whatever is drawn */
+static void fast_idle(uint32_t patience)
+{
+    uint32_t t = cg_ms();
+    if(!g_fast->watched) return;
+    do {
+        if(g_fast->sending) {
+            if(!fast_free(g_fast)) {
+                if(cg_ms() - t >= patience) return;     /* (it doesn't read just now) */
+                continue;
+            }
+            fast_make(g_fast, cg_ms());
+            scr_usb_lock();
+            g_fast->made++;
+            scr_usb_go();
+            scr_usb_unlock();
+            t = cg_ms();
+            continue;
+        }
+        if(screen_new || (g_fast->again && !g_fast->looking)) {
+            if(!fast_ready(g_fast)) return;
+            screen_new = false;
+            fast_look(g_fast);
+        }
+        if(!g_fast->looking) return;
+        for(int i = 0; i < SLICE; i++) {
+            cg_remote_row(fast_line(g_fast), g_fast->row);
+            fast_seen(g_fast);
+        }
+    } while(!key_fresh_down());
+}
+
 /* A plug bounces: out is out three times */
 static bool plug_out(void)
 {
@@ -235,9 +271,15 @@ static void screen_begin(void) { screen_new = false; screen_y = 0; }
 
 void cg_screen_drawn(void)
 {
-    if(!g_screen) return;
+    if(!cg_screen_on()) return;
     screen_new = true;          /* (a look that is half done starts again) */
     uint32_t now = cg_ms();
+    if(g_fast) {
+        if((int32_t)(now - screen_wait) < UNWAITED_FAST_MS || g_hold) return;
+        screen_wait = now;
+        fast_idle(FAST_PATIENCE_MS);
+        return;
+    }
     if((int32_t)(now - screen_wait) < UNWAITED_MS || !scr_room(g_screen) || g_hold) return;
     screen_wait = now;          /* a script that draws, an animation: ten times a second */
     screen_begin();
@@ -256,6 +298,7 @@ static void screen_idle(void)
             return;
         }
     }
+    if(g_fast) { fast_idle(FAST_PATIENCE_MS); return; }
     scr_usb_lock();
     scr_tick(g_screen, now);
     scr_usb_unlock();
@@ -290,7 +333,7 @@ void cg_remote_stop(void)
 /* BAT1: from cg_idle(), so only while the add-in waits for keys */
 void cg_remote_idle(void)
 {
-    if(g_screen) { screen_idle(); return; }
+    if(cg_screen_on()) { screen_idle(); return; }
     if(!g_want || g_hold || g_casio) return;
     if(!cg_link_wanted()) {
         if(g_open) link_close("link closed: Remote is off");
@@ -347,7 +390,7 @@ void cg_remote_idle(void)
    interrupt wakes it) */
 bool cg_remote_busy(void)
 {
-    if(g_screen) return screen_due();
+    if(cg_screen_on()) return screen_due();
     if(!g_open) return false;   /* (asked at every wake: not even the clock is read then) */
     uint32_t now = cg_ms();
     return (cg_link_recent(g_heard, g_heard_at, now, CG_LINK_BUSY_MS)
@@ -355,7 +398,7 @@ bool cg_remote_busy(void)
 }
 
 /* CLK1: the module is on for our link */
-bool cg_remote_open(void) { return g_open || g_screen; }
+bool cg_remote_open(void) { return g_open || cg_screen_on(); }
 bool cg_remote_connected(void) { return g_open && usb_is_open(); }
 /* V200KINFIX: somebody talks over the link (the rig, cg100-remote), or its replay has the calculator */
 bool cg_remote_used(void)
@@ -386,36 +429,39 @@ static void gap(void)
     if(g_closed_at && gone < CG_LINK_GAP_MS) sleep_us((uint64_t)(CG_LINK_GAP_MS - gone) * 1000);
 }
 
-bool cg_screen_on(void) { return g_screen != NULL; }
+bool cg_screen_on(void) { return g_screen || g_fast; }
 
-/* usbflash.c's cg_usb_session(CG_USB_RECEIVER). False: no cable, or not enough memory */
-bool cg_screen_start(void)
+/* usbflash.c's cg_usb_session(CG_USB_RECEIVER), or for our own program (CG_USB_VIEWER). False: no cable, or not enough memory */
+bool cg_screen_start(bool ours)
 {
-    if(g_screen) return true;
+    if(cg_screen_on() && ours == (g_fast != NULL)) return true;
+    cg_screen_stop("Screen Receiver ended: for the other program");
     if(g_casio || g_hold || cg_usb_cable() != 1) return false;
-    uint8_t *m = malloc((sizeof(scr_t) + 31) / 32 * 32 + SCR_ROOM);
+    size_t own = ((ours ? sizeof(fast_t) : sizeof(scr_t)) + 31) / 32 * 32;
+    uint8_t *m = malloc(own + (ours ? FAST_ROOM : SCR_ROOM));
     if(!m) return false;
     link_close("link closed: for Screen Receiver");
     gap();
     cg_clock_os();              /* CLK1: as for our link, and cg_remote_open() keeps it there */
-    scr_init((scr_t *)(void *)m, m + (sizeof(scr_t) + 31) / 32 * 32);
-    g_screen = (scr_t *)(void *)m;
+    if(ours) fast_init(g_fast = (fast_t *)(void *)m, m + own);
+    else scr_init(g_screen = (scr_t *)(void *)m, m + own);
     screen_new = true;
     screen_y = 0;
     g_check = cg_ms() + LOOK_MS;
-    scr_usb_open(g_screen);
-    cg_cable_note("Screen Receiver on");
+    scr_usb_open(g_screen, g_fast);
+    cg_cable_note(ours ? "Screen Receiver on, for our program" : "Screen Receiver on");
     return true;
 }
 
 void cg_screen_stop(char const *why)
 {
-    if(!g_screen) return;
+    if(!cg_screen_on()) return;
     cg_mark(CG_MARK_LINK);
     scr_usb_close();
     cg_mark(0);
-    free(g_screen);
+    free(g_fast ? (void *)g_fast : (void *)g_screen);
     g_screen = NULL;
+    g_fast = NULL;
     g_closed_at = cg_ms();
     cg_cable_note(why);
     g_heard = false;            /* (our link, if it is wanted, not at once) */
@@ -440,6 +486,7 @@ void cg_cable_casio(bool on)
 cg_cable_t cg_cable_state(void)
 {
     if(g_casio) return CG_CABLE_CASIO;
+    if(g_fast) return g_fast->watched && !fast_late(g_fast, cg_ms()) ? CG_CABLE_SHOWN : CG_CABLE_SCREEN;
     if(g_screen) return g_screen->state == SCR_READY && !g_screen->missed ? CG_CABLE_SHOWN : CG_CABLE_SCREEN;
     if(cg_usb_cable() == 0) return CG_CABLE_OUT;
     if(g_open) return usb_is_open() ? CG_CABLE_LINKED : CG_CABLE_ASKING;

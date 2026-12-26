@@ -43,10 +43,10 @@ int cg_remote_read(void *dst, uint32_t size);
 void cg_remote_send(char const *type, void const *data, int size);
 /* usbflash.c: a session begins (after a moment without any device) and ends */
 void cg_cable_casio(bool on);
-bool cg_screen_start(void);
+bool cg_screen_start(bool ours);
 
 /* V200CASIOLINK: Screen Receiver: what is on the calculator's screen goes to the computer, whatever app is used, until the cable goes out,
-   cg_screen_stop(), one of Casio's sessions, or the calculator goes off. Started by cg_usb_session(CG_USB_RECEIVER).
+   cg_screen_stop(), one of Casio's sessions, or the calculator goes off. Started by cg_usb_session(CG_USB_RECEIVER), or (CG_USB_VIEWER) for our own program.
    It goes on over a call of the OS (a file saved): the module is left alone there and a computer only waits. */
 bool cg_screen_on(void);
 void cg_screen_stop(char const *why);           /* why: for the notes; a constant text */

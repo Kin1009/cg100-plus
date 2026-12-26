@@ -65,7 +65,7 @@ void cg_remote_release(void);
    puts that file in My files as a drag would, and TEXTLOG says it ran) */
 int cg_usb_cable(void);
 /* V200CABLE (lib/usbflash.h, lib/cable.h) */
-typedef enum { CG_USB_FLASH, CG_USB_UPDATE, CG_USB_RECEIVER } cg_usb_kind_t;
+typedef enum { CG_USB_FLASH, CG_USB_UPDATE, CG_USB_RECEIVER, CG_USB_VIEWER } cg_usb_kind_t;
 bool cg_usb_session(cg_usb_kind_t kind);
 typedef enum { CG_CABLE_OUT, CG_CABLE_IN, CG_CABLE_ASKING, CG_CABLE_LINKED, CG_CABLE_CASIO, CG_CABLE_SCREEN, CG_CABLE_SHOWN } cg_cable_t;
 cg_cable_t cg_cable_state(void);
