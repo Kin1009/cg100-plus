@@ -3,7 +3,7 @@
 1. the palettes: numbers 32 to 41, after every older one (a saved theme keeps its number); every text pair at 4.5, the lit row, the
    icons' hues and the graph colours at 3; the colour-blind-safe graph colours at 2.5, as every theme's;
 2. the bars: one colour each, nothing blended (Kin, 26 Dec), the text at 4.5 on it; the flag's own stripes, whole, in order and
-   of the flag's colours alone, on three rows of the status bar's edge; the mark at the end is the only thing over the frame, on the
+   of the flag's colours alone, on two rows of the status bar's edge; the mark at the end is the only thing over the frame, on the
    bar alone, and gone with a screen's own things there;
 3. the section: one row over Syrup; OK, EXE and RIGHT open it, its themes in order, each shown at once; OK keeps, BACK and LEFT come back
    to its row with the theme as it was; it has the check, and the picker opens inside, with a theme of it in use;
@@ -83,7 +83,7 @@ for n in NEW:
 SCREENS = ['', 'OK 1 PLUS 2 EXE', 'TAN', '4 1 EXE 2 EXE NEXTTAB', 'SQRT OK', 'FRAC']
 lightf = dict(zip(SCREENS, par(lambda k: run(k)[0], SCREENS)))
 J = [(n, k) for n in NEW for k in SCREENS]
-MARK, EDGE = {}, (20, 21, 22)
+MARK, EDGE = {}, (21, 22)
 for (n, k), (a, b) in zip(J, par(lambda j: (run(j[1], SIM_THEME=j[0])[0], run(j[1], SIM_THEME=j[0], SIM_FBPLAIN='1')[0]), J)):
     d = (a != b).any(axis=-1)
     ys, xs = np.nonzero(d)

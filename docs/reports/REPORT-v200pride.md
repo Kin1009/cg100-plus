@@ -4,15 +4,15 @@
 themes: Trans, Lesbian, Bi, Nonbinary and Pride, each light and dark. **Nothing here has run on a real calculator yet**; the checks for one are at the end.
 
 Pictures: [the ten: HOME, Calculate, Question](../shots/v200pride/themes.png), [the section](../shots/v200pride/section.png),
-[more screens](../shots/v200pride/screens.png), [switching off](../shots/v200pride/power-off.png). The first one went to the private channel.
+[more screens](../shots/v200pride/screens.png), [switching off](../shots/v200pride/power-off.png). The first one went to the private channel. They show the bars as they were first.
 
 ## Later: plain bars (Kin, 26 Dec 2026)
 
-The blended bars turned muddy on the calculator's screen, so none of the ten has a gradient now. This part replaces what "The ten themes" below says of the bars.
+Kin found the blended bars ugly: neighbouring flag colours mix into brown and grey. None of the ten has a gradient now. This part replaces what "The ten themes" below says of the bars.
 
 - **Bars:** one colour each: Trans the flag's blue, Lesbian its deep rose, Bi its blue, Nonbinary its black, Pride a dark ink. The dark themes have a darker one.
-- **The flag:** its real colours, unblended, in three rows along the bottom of the status bar. The tab bar has none, as the open tab cut the flag into bits.
-- **The lit row** is another of the flag's colours (Pride: its violet). Pages are paler, or darker, so that text stands out.
+- **The flag:** its real colours, unblended, in two rows along the bottom of the status bar (a third would touch the bar's icons). The tab bar has none, as the open tab cut the flag into bits.
+- **The lit row** is another of the flag's colours: Trans a rose (dark: the pink), Lesbian a burnt orange (dark: the pink), Bi the magenta, Nonbinary the purple (dark: the yellow), Pride the violet (dark: the orange). Pages are paler, or darker, so that text stands out.
 - Femboy, Femboy (Gay) and Syrup keep their bars.
 - `v200pridetest.py` checks that each bar is one colour and that the flag is whole.
 
