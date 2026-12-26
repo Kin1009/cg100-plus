@@ -97,6 +97,9 @@ extern int (*cg_file_fake)(cg_file_call_t const *c);
 extern bool cg_keys_off;
 extern volatile uint32_t cg_key_looks;
 int file_write_exact(char const *name, void const *data, int size);
+int file_create(char const *name);
+int file_write_at(char const *name, int offset, void const *data, int size);
+bool cg_remote_busy(void);
 int file_size(char const *name);
 int file_delete(char const *name);
 int file_rename(char const *from, char const *to);      /* V1APPS2: as lib/cg.h's */

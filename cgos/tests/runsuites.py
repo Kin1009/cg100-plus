@@ -65,7 +65,7 @@ def main(a):
     TOP = tempfile.mkdtemp(prefix='cg100-run-')
     atexit.register(shutil.rmtree, TOP, True)
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): signal.signal(s, stopped)
-    ctypes.CDLL(None).prctl(1, signal.SIGTERM)                    # (whoever started this is stopped or killed: so is this)
+    if sys.platform == 'linux': ctypes.CDLL(None).prctl(1, signal.SIGTERM)       # (whoever started this is stopped or killed: so is this)
     jobs = int(os.environ.get('CG_HEAVY_JOBS') or 8)
     if a[:1] == ['-j']: jobs, a = int(a[1]), a[2:]
     k = a.index('--') if '--' in a else len(a)
