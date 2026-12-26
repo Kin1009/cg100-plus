@@ -149,7 +149,7 @@ def content(d):
     return c
 
 
-MY = ['ALPHA', '9', 'OK']       # HOME > eActivity > Open My Files (no EACT.g3a in the store)
+MY = ['CATALOG', '7', 'MINUS', 'DOT', 'EXP', 'COS', 'RPAR', 'SQUARE', 'MUL', 'EXE']      # HOME's search: MY FILES (no EACT.g3a in the store)
 
 OWN_CASES = {
     'my_list': MY,

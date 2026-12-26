@@ -127,7 +127,7 @@ def my_files_store():
 
 
 my_files_store()
-MY = ['ALPHA', '9', 'OK']
+MY = ['CATALOG', '7', 'MINUS', 'DOT', 'EXP', 'COS', 'RPAR', 'SQUARE', 'MUL', 'EXE']      # HOME's search: MY FILES (no EACT.g3a in the store)
 SC = ['OK', 'CATALOG', 'XTT']
 # name: (keys, extra env, store (None: none, '': empty, path), kinds)  kinds: pt = the table (no popup), pop = a popup is up
 S = {
