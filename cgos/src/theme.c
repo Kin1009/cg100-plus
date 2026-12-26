@@ -98,21 +98,21 @@ palette_t const palettes[] = {
        text, and a drip in the status bar's corner. extras = 5 (fbx): the gradient, none of Femboy's hearts */
     PALX("Syrup",           0x381D0C, 0xFFF0D8, 0x5E3410, 0xFFF4E0, 0xE8A62C, 0x2A1404, 0x9CC2FF, 0xCDB08C, 0x5E3614, 0x120802, 0x1C0D04, 0xFF8672, 0x86DC92, 0xF29CDC, 0x6CDCE8, 0xFFD028, 0xF2C860, 0xF09040, 0xFFE2A0, 5),
     /* V200PRIDE (Sayer, 25 Dec: "add a lgtbq themes section ... and then make a few more themes for that"): five flags, light and
-       dark (extras = 6 to 15, fbx: the bars in the flag's order, its own colours on their edge, its mark in the corner; bar = the
-       bars' mean). Trans: a baby-blue page, a rose lit row, the flag itself as the bars; dark: navy, a pastel pink lit row.
-       Lesbian: a peach page and deep plum; dark: wine, an orange lit row. Bi: lilac and royal blue; dark: royal blue, a magenta
-       lit row. Nonbinary: cream, a black lit row with yellow text; dark: charcoal, pale yellow text, a purple lit row. Pride: plain
-       white, a violet lit row; dark: near black, an orange one: the rainbow is the bars' alone */
-    PALX("Trans",           0xE4F5FE, 0x12284A, 0xD1C8DA, 0x0C2040, 0xB83C6A, 0xFFFFFF, 0x1F55B8, 0x4A6078, 0xFAD3DD, 0x12284A, 0x12284A, 0xC8283C, 0x1E7A44, 0xA8309A, 0x0C7898, 0x8A6E00, 0x1F86B8, 0xC8507C, 0x7A62C0, 6),
-    PALX("Trans Dark",      0x0A1B2E, 0xE8F6FF, 0x685772, 0xFFFFFF, 0xF5A9B8, 0x2A0F1C, 0x7FB8FF, 0x9DB2C6, 0x1C4460, 0x000000, 0x000000, 0xFF7A78, 0x6CE09A, 0xE48CF4, 0x5BDCF0, 0xFFDA6A, 0x5BCEFA, 0xF5A9B8, 0xC4B4FF, 7),
-    PALX("Lesbian",         0xFFEBDD, 0x4A0C30, 0xAD444A, 0xFFFFFF, 0xA30262, 0xFFFFFF, 0x2C50B8, 0x7A5260, 0xFFCDB0, 0x4A0C30, 0x4A0C30, 0xC81E1E, 0x2A7038, 0xA8309A, 0x107484, 0x866400, 0xB0407E, 0xCC4A10, 0xA06A00, 8),
-    PALX("Lesbian Dark",    0x380A24, 0xFFE6E0, 0x6D2E32, 0xFFFFFF, 0xFF8468, 0x2E0812, 0xBCB0FF, 0xD6A8B4, 0x64204A, 0x080104, 0x080104, 0xFF7466, 0x84DC94, 0xF08CE0, 0x6CDCEC, 0xFFD85E, 0xE884BC, 0xFF9A56, 0xFFD0A0, 9),
-    PALX("Bi",              0xECE6FA, 0x180F4C, 0x732A8C, 0xFFFFFF, 0x0038A8, 0xFFFFFF, 0x1440C0, 0x5A5480, 0xE6C4E6, 0x180F4C, 0x180F4C, 0xC42832, 0x207444, 0xB01A80, 0x0C7090, 0x806600, 0x7A3E9C, 0xD0207A, 0x2C62C4, 10),
-    PALX("Bi Dark",         0x001C5C, 0xE6ECFF, 0x491B5A, 0xFFFFFF, 0xD60270, 0xFFFFFF, 0x8CB4FF, 0xA4B0D8, 0x2A3A80, 0x00061C, 0x000414, 0xFF7070, 0x68E0A0, 0xF48CEC, 0x64DCF4, 0xFFDC70, 0xB890FF, 0xFF6CB0, 0x74A8FF, 11),
-    PALX("Nonbinary",       0xFFFDEA, 0x242424, 0xEAD8C4, 0x000000, 0x2C2C2C, 0xFCF434, 0x3450C0, 0x605C64, 0xE4D0F6, 0x242424, 0x242424, 0xC62A2A, 0x287838, 0xA8309E, 0x0E7488, 0x867000, 0x8644C0, 0xB06A00, 0x5C6470, 12),
-    PALX("Nonbinary Dark",  0x262626, 0xFFF8B4, 0x5D4D59, 0xFFFFFF, 0x9850D0, 0xFFFFFF, 0x9CBCFF, 0xBAB6A4, 0x4A3860, 0x080808, 0x080808, 0xFF8078, 0x86E096, 0xF094EC, 0x70DCEA, 0xFFE040, 0xB47CFF, 0xFF9A50, 0xFCF434, 13),
-    PALX("Pride",           0xFFFFFF, 0x20203A, 0x5F4E31, 0xFFFFFF, 0x732982, 0xFFFFFF, 0x24408E, 0x5C5C70, 0xD6E6FF, 0x20203A, 0x20203A, 0xD00A0A, 0x008026, 0xB02098, 0x0A7C96, 0x8C7000, 0x2A5CC8, 0xE03A10, 0x008A3A, 14),
-    PALX("Pride Dark",      0x0E0E12, 0xF4F4F6, 0x3D3425, 0xFFFFFF, 0xFF7F20, 0x140A00, 0x7CA8FF, 0xA6A6B0, 0x30244A, 0x000000, 0x000000, 0xFF6A5C, 0x50E07C, 0xE888F8, 0x50D4F0, 0xFFE03C, 0x6CA0FF, 0xFF8C3C, 0xFFE03C, 15),
+       dark (extras = 6 to 15, fbx). Kin, 26 Dec ("the gradient colors ... look at the pic"): no blends. Each bar is one colour of
+       the flag, or a dark one, with the flag itself in clean stripes along its edge (EDGE rows) and its mark in the corner; a
+       quiet page; the lit row is another of the flag's colours. Trans: the flag's blue, a rose lit row. Lesbian: its deep rose,
+       a burnt orange. Bi: its blue, its magenta. Nonbinary: its black, its purple; dark: its yellow. Pride: ink bars and a violet
+       lit row: the rainbow is the stripes' alone */
+    PALX("Trans",           0xF1FAFF, 0x12284A, 0x5BCEFA, 0x0C2040, 0xB83C6A, 0xFFFFFF, 0x1F55B8, 0x4A6078, 0xFAD3DD, 0x12284A, 0x12284A, 0xC8283C, 0x1E7A44, 0xA8309A, 0x0C7898, 0x8A6E00, 0x1F86B8, 0xC8507C, 0x7A62C0, 6),
+    PALX("Trans Dark",      0x0B1624, 0xE8F6FF, 0x1B3A56, 0xFFFFFF, 0xF5A9B8, 0x2A0F1C, 0x7FB8FF, 0x9DB2C6, 0x1C4460, 0x000000, 0x000000, 0xFF7A78, 0x6CE09A, 0xE48CF4, 0x5BDCF0, 0xFFDA6A, 0x5BCEFA, 0xF5A9B8, 0xC4B4FF, 7),
+    PALX("Lesbian",         0xFFF5EE, 0x3E0A28, 0xA30262, 0xFFFFFF, 0xC03C08, 0xFFFFFF, 0x2C50B8, 0x7A5260, 0xFFD6BC, 0x4A0C30, 0x4A0C30, 0xC81E1E, 0x2A7038, 0xA8309A, 0x107484, 0x866400, 0xB0407E, 0xCC4A10, 0xA06A00, 8),
+    PALX("Lesbian Dark",    0x200A16, 0xFFE6E0, 0x561038, 0xFFFFFF, 0xFF9A56, 0x2E0812, 0xBCB0FF, 0xD6A8B4, 0x5A1C40, 0x080104, 0x080104, 0xFF7466, 0x84DC94, 0xF08CE0, 0x6CDCEC, 0xFFD85E, 0xE884BC, 0xFF9A56, 0xFFD0A0, 9),
+    PALX("Bi",              0xF6F3FD, 0x180F4C, 0x0038A8, 0xFFFFFF, 0xC80268, 0xFFFFFF, 0x1440C0, 0x5A5480, 0xE8D0EE, 0x180F4C, 0x180F4C, 0xC42832, 0x207444, 0xB01A80, 0x0C7090, 0x806600, 0x7A3E9C, 0xD0207A, 0x2C62C4, 10),
+    PALX("Bi Dark",         0x0C1030, 0xE6ECFF, 0x1C2C78, 0xFFFFFF, 0xD60270, 0xFFFFFF, 0x8CB4FF, 0xA4B0D8, 0x2A3A80, 0x00061C, 0x000414, 0xFF7070, 0x68E0A0, 0xF48CEC, 0x64DCF4, 0xFFDC70, 0xB890FF, 0xFF6CB0, 0x74A8FF, 11),
+    PALX("Nonbinary",       0xFFFEF4, 0x242424, 0x2C2C2C, 0xFFFFFF, 0x8A48C4, 0xFFFFFF, 0x3450C0, 0x605C64, 0xE9DAF8, 0x242424, 0x242424, 0xC62A2A, 0x287838, 0xA8309E, 0x0E7488, 0x867000, 0x8644C0, 0xB06A00, 0x5C6470, 12),
+    PALX("Nonbinary Dark",  0x17161A, 0xFFFBDC, 0x38323F, 0xFFFFFF, 0xFCF434, 0x1A1A1A, 0x9CBCFF, 0xBAB6A4, 0x43345A, 0x080808, 0x080808, 0xFF8078, 0x86E096, 0xF094EC, 0x70DCEA, 0xFFE040, 0xB47CFF, 0xFF9A50, 0xFCF434, 13),
+    PALX("Pride",           0xFFFFFF, 0x20203A, 0x24263E, 0xFFFFFF, 0x732982, 0xFFFFFF, 0x24408E, 0x5C5C70, 0xD6E6FF, 0x20203A, 0x20203A, 0xD00A0A, 0x008026, 0xB02098, 0x0A7C96, 0x8C7000, 0x2A5CC8, 0xE03A10, 0x008A3A, 14),
+    PALX("Pride Dark",      0x0E0E12, 0xF4F4F6, 0x2A2A36, 0xFFFFFF, 0x9A44B6, 0xFFFFFF, 0x7CA8FF, 0xA6A6B0, 0x30244A, 0x000000, 0x000000, 0xFF6A5C, 0x50E07C, 0xE888F8, 0x50D4F0, 0xFFE03C, 0x6CA0FF, 0xFF8C3C, 0xFFE03C, 15),
 };
 int const theme_count = sizeof palettes / sizeof palettes[0];
 int theme_cur;
@@ -282,10 +282,9 @@ static uint16_t recolour(uint16_t c, uint16_t white, uint16_t black, bool lit)
    V103THEME2: 2 Femboy Dark; 3 Femboy (Gay), 4 Femboy (Gay) Dark): the bars' gradient from g0 at the left to g1 at the right
    (white text >= 4.5 all along), the hearts, the cursor (4.5 on the page), a popup's sparkle
    (0: a popup gets no heart nor sparkle). SYRUP: 5, no hearts (0: no sparkles, heart cursor or splash line either) but a drip */
-/* V200PRIDE: the bars go through n colours, evenly spaced, from the left end to the right one (one routine: grad_q); 6 to 15:
-   no hearts either, but a flag (flags) and its mark (marks) in up to two colours (m0, m1) */
-typedef struct { uint32_t g[6]; uint32_t heart, cursor, drip, spark, m0, m1; uint8_t n, flag; } fbx_t;
-#define G2(a, b, ...) { .g = { a, b }, .n = 2, __VA_ARGS__ }
+/* V200PRIDE: 6 to 15: no hearts either, but a flag (flags), its mark (marks) in up to two colours (m0, m1), and plain bars */
+typedef struct { uint32_t g[2]; uint32_t heart, cursor, drip, spark, m0, m1; uint8_t flag; } fbx_t;
+#define G2(a, b, ...) { .g = { a, b }, __VA_ARGS__ }
 #define FX(heart_, cursor_, drip_) .heart = heart_, .cursor = cursor_, .drip = drip_
 static fbx_t const fbx[] = {
     G2(0, 0, FX(0, 0, 0)),
@@ -294,16 +293,16 @@ static fbx_t const fbx[] = {
     G2(0x067A61, 0x5049CC, FX(0xB4F5D8, 0x067A61, 0)),     /* Femboy (Gay): teal to indigo, mint, teal */
     G2(0x067A61, 0x5049CC, FX(0xB4F5D8, 0x3EE0BC, 0), .spark = 0x7BADE2),     /* Femboy (Gay) Dark: the same bars, a lighter cursor, the flag's blue */
     G2(0x2A1206, 0x8A5210, FX(0, 0, 0xE8A62C)),            /* Syrup: dark maple to amber */
-    { .n = 5, .flag = 1, .g = { 0x5BCEFA, 0xF5A9B8, 0xFFFFFF, 0xF5A9B8, 0x5BCEFA }, .m0 = 0x0C2040 },              /* Trans: the flag's own */
-    { .n = 5, .flag = 1, .g = { 0x1A5C80, 0x8C4864, 0x6C7080, 0x8C4864, 0x1A5C80 }, .m0 = 0xFFD0DA },
-    { .n = 5, .flag = 2, .g = { 0xC82A00, 0xB05416, 0xA05C5C, 0xB04884, 0xA30262 }, .m0 = 0xFFC4E4, .m1 = 0xFF9A56 },
-    { .n = 5, .flag = 2, .g = { 0x7A1A02, 0x763A14, 0x664444, 0x6E2C54, 0x5C0238 }, .m0 = 0xF09CCC, .m1 = 0xFF9A56 },
-    { .n = 5, .flag = 3, .g = { 0xCC0268, 0xCC0268, 0x9B4F96, 0x0038A8, 0x0038A8 }, .m0 = 0xFF8CC4, .m1 = 0x9CC0FF },   /* Bi: 2 : 1 : 2 */
-    { .n = 5, .flag = 3, .g = { 0x800444, 0x800444, 0x5A3064, 0x062468, 0x062468 }, .m0 = 0xFF6CB0, .m1 = 0x7CA4FF },
-    { .n = 3, .flag = 4, .g = { 0xFCF434, 0xFFFFFF, 0xAC70DC }, .m0 = 0x000000 },     /* Nonbinary: the flag's black is the bars' text */
-    { .n = 4, .flag = 4, .g = { 0x6E6800, 0x686868, 0x6A3C94, 0x1C1C1C }, .m0 = 0xFCF434 },
-    { .n = 6, .flag = 5, .g = { 0xC80404, 0xA45000, 0x786800, 0x007824, 0x24408E, 0x732982 } },
-    { .n = 6, .flag = 5, .g = { 0x700606, 0x683400, 0x504600, 0x00481A, 0x1C3070, 0x4C1C58 } },
+    { .flag = 1, .m0 = 0x0C2040 },                         /* Trans */
+    { .flag = 1, .m0 = 0xFFD0DA },
+    { .flag = 2, .m0 = 0xFFC4E4, .m1 = 0xFF9A56 },         /* Lesbian */
+    { .flag = 2, .m0 = 0xF09CCC, .m1 = 0xFF9A56 },
+    { .flag = 3, .m0 = 0xFF8CC4, .m1 = 0x9CC0FF },         /* Bi */
+    { .flag = 3, .m0 = 0xFF6CB0, .m1 = 0x7CA4FF },
+    { .flag = 4, .m0 = 0xFCF434 },                         /* Nonbinary */
+    { .flag = 4, .m0 = 0xFCF434 },
+    { .flag = 5 },                                         /* Pride */
+    { .flag = 5 },
 };
 /* V200PRIDE: the flags' real colours, in stripes: on the bars' edge, and the sun of the power-off style Theme */
 static struct { uint8_t n; uint16_t c[6]; } const flags[] = {
@@ -326,10 +325,8 @@ static uint16_t fb_heart_c, fb_cursor_c;
 /* channel s (0 red) of the bars' colour at column k of d + 1, in quarters (0 .. 1020) */
 static int grad_q(fbx_t const *e, int s, int k, int d)
 {
-    int n = e->n - 1, i = d > 0 ? k * n / d : 0;
-    if(i >= n) i = n - 1;
-    int a = (e->g[i] >> (16 - 8 * s)) & 255, b = (e->g[i + 1] >> (16 - 8 * s)) & 255;
-    return a * 4 + (b - a) * 4 * (k * n - i * d) / (d > 0 ? d : 1);
+    int a = (e->g[0] >> (16 - 8 * s)) & 255, b = (e->g[1] >> (16 - 8 * s)) & 255;
+    return a * 4 + (b - a) * 4 * k / (d > 0 ? d : 1);
 }
 
 /* V103THEME2: the gradient at column k of d + 1, in 8-bit channels (x 4: a quarter step of
@@ -366,7 +363,7 @@ static uint16_t grad_shift(uint16_t v, uint16_t c, uint16_t g, uint16_t bar)
 uint16_t theme_card_bar(int t, int i, int w, int y)
 {
     palette_t const *p = theme_pal(t);
-    if(!p->extras || w < 2) return p->bar;
+    if(!p->extras || fbx[p->extras].flag || w < 2) return p->bar;
     return grad_at(&fbx[p->extras], i, w - 1, (i & 1) + 2 * (y & 1));
 }
 
@@ -867,8 +864,7 @@ void theme_set(int t)
     { int v[3]; rgb8(blk_bg, v); blk_bg = pack8(v[0] >> 1, v[1] >> 1, v[2] >> 1); }
     /* (3/16 of the ink over black: seen, yet a dimmed grey icon on the bar still reads next to it) */
     if(p->bar == p->bg) { int v[3]; rgb8(p->ink, v); bar_rule = pack8(v[0] * 3 / 16, v[1] * 3 / 16, v[2] * 3 / 16); }
-    /* V200PRIDE: bars in a flag's own pastels (dark text on them): a thin rule instead of the flag's edge */
-    else bar_rule = fbx[p->extras].flag && rlum(p->bar) > rlum(p->bar_ink) ? mix(p->bar_ink, p->bar, 4) : 0;
+    else bar_rule = 0;
     bar2 = p->bar; bar2_ink = p->bar_ink; bar2_rule = bar_rule;
     if(own >= 0) {
         /* V110MYTHEME: any bar may be close to the page: the rule tells them apart; the active tab is the page's or
@@ -1796,24 +1792,23 @@ static void fb_gradient(void)
     if(fb_grad_w == FR_W) return;
     fb_grad_w = FR_W;
     fbx_t const *e = &fbx[cur_pal->extras];
-    int d = FR_W - 1, i = -1, k0 = 0, k1 = 0;
-    /* (as grad_at, without a division a pixel: each channel in 16.16 quarters, stepped along from one colour to the next) */
+    int d = FR_W - 1;
+    /* (as grad_at, without a division a pixel: each channel in 16.16 quarters, stepped along) */
     int32_t v0[3], st[3];
+    for(int s = 0; s < 3; s++) {
+        int a = (e->g[0] >> (16 - 8 * s)) & 255, b = (e->g[1] >> (16 - 8 * s)) & 255;
+        v0[s] = a * 4 * 65536;
+        st[s] = (b - a) * 4 * 65536 / d;        /* (times, not a shift: b - a can be negative) */
+    }
     static uint8_t const bayer[4] = { 0, 2, 3, 1 };
     for(int x = 0; x < DWIDTH; x++) {
         int k = x - FR_X;
         k = k < 0 ? 0 : k > d ? d : k;
-        while(i < 0 || (k > k1 && i < e->n - 2)) {
-            i++;
-            k0 = k1; k1 = (i + 1) * d / (e->n - 1);
-            for(int s = 0; s < 3; s++) {
-                int a = (e->g[i] >> (16 - 8 * s)) & 255, b = (e->g[i + 1] >> (16 - 8 * s)) & 255;
-                v0[s] = a * 4 * 65536;
-                st[s] = (b - a) * 4 * 65536 / (k1 - k0);        /* (times, not a shift: b - a can be negative) */
-            }
+        if(e->flag) {
+            fb_grad[0][x] = fb_grad[1][x] = cur_pal->bar;
+            fb_grad[2][x] = flag_at(e->flag, k, d + 1);
+            continue;
         }
-        if(e->flag) fb_grad[2][x] = flag_at(e->flag, k, d + 1);
-        k -= k0;
         for(int ph = 0; ph < 2; ph++) {
             int t = bayer[(x & 1) + 2 * ph], o[3];
             for(int s = 0; s < 3; s++) {
@@ -2082,14 +2077,12 @@ static int seg_paint(seg_t *s, int n, int a, int b, int m)
     return k;
 }
 
+#define EDGE 3      /* rows of the flag on a bar's edge */
 static bool edge_row(int y)
 {
-    /* (the bottom one under tabs only: the Periodic Table's signs and Python's row of characters reach up to the bar's first rows) */
-    return fbx[cur_pal->extras].flag && !bar_rule && ((bar0_y1 >= 0 && (y == bar0_y1 || y == bar0_y1 - 1)) || (bar1_y1 >= 0 && tab_x0 >= 0 && (y == bar1_y0 || y == bar1_y0 + 1)));
+    /* (the status bar's only: along the bottom the open tab cuts the flag into bits) */
+    return fbx[cur_pal->extras].flag && y <= bar0_y1 && y > bar0_y1 - EDGE;
 }
-
-/* the bar under a black page (the Periodic Table's) at half its light: its grey signs keep their contrast on the brighter flags */
-static bool bar_deep(int y) { return blk_on && fbx[cur_pal->extras].flag && !bar_rule && y >= bar1_y0; }
 
 /* the bar's own black, and not beside a line or a letter that runs up to the edge */
 static inline bool bar_free(uint16_t const *src, int i, int a, int b)
@@ -2157,13 +2150,7 @@ again:
            moves with it as far as it is dark, so nothing on it is a patch of the bar's middle colour */
         if(s[k].m == 1 && p->extras) {
             uint16_t const *g = fb_grad[y & 1];
-            bool const deep = bar_deep(y);
-            bool w2 = wide && !(x0 & 1) && !deep;
-            for(; deep && i < e; i++) {
-                uint16_t const c = src[i], d = (uint16_t)(g[x0 + i] >> 1 & 0x7bef);
-                if(c == 0x0000) dst[i] = d;
-                else if(c != 0xffff) dst[i] = grad_shift(dst[i], c, d, p->bar);
-            }
+            bool w2 = wide && !(x0 & 1);
             for(; i < e; i++) {
                 /* (two black pixels at once: most of a bar) */
                 if(w2 && !(i & 1) && i + 1 < e && *(u32a const *)(src + i) == 0) {
@@ -2177,7 +2164,7 @@ again:
                 else if(c != 0xffff) dst[i] = grad_shift(dst[i], c, g[x0 + i], p->bar);
             }
         }
-        /* V200PRIDE: the flag, two rows of it, on a bar's edge next to the page */
+        /* V200PRIDE: the flag, EDGE rows of it, on a bar's edge next to the page */
         if(s[k].m == 1 && edge_row(y))
             for(i = s[k].a < a ? a : s[k].a; i < e; i++) if(bar_free(src, i, a, b)) dst[i] = fb_grad[2][x0 + i];
         /* V103THEME: a bar the page's colour (OLED) gets a thin rule on its edge next to the page */
@@ -2214,7 +2201,7 @@ static uint32_t row_context(int y)
     for(int k = 0; k < rawn; k++)
         if(y >= rawr[k][1] && y <= rawr[k][3]) { MIXH(rawr[k][0]); MIXH(rawr[k][2]); }
     if(fb_on()) {
-        MIXH(theme_fb_plain); MIXH(edge_row(y)); MIXH(bar_deep(y));
+        MIXH(theme_fb_plain); MIXH(edge_row(y));
         for(int k = 0; k < fb_n; k++)
             if(y >= fb_spr[k].y && y < fb_spr[k].y + fb_spr[k].h) {
                 MIXH(fb_spr[k].x); MIXH(y - fb_spr[k].y); MIXH(fb_spr[k].w); MIXH(fb_spr[k].c);

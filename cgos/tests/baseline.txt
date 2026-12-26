@@ -276,6 +276,6 @@ v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
 v200readingtest 1209 1209
 v200onbtest 385 385
-v200pridetest 297 297
+v200pridetest 417 417
 questtopictest 140 140
 v200subjsearchtest 287 287

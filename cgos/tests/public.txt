@@ -250,7 +250,7 @@ v200notefindtest 48 0 5
 v200onbtest 385 0 23
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
-v200pridetest 297 0 23
+v200pridetest 417 0 23
 v200qpicstest 412 0 12
 v200readingtest 1209 0 226
 v200realtest 0 45 0 image

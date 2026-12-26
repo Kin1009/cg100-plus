@@ -3,8 +3,18 @@
 **In short:** Display Settings > Theme has one new row, LGBTQ+, that opens a list of its own. In it are Femboy, Femboy Dark, Gay and Gay Dark, and ten new
 themes: Trans, Lesbian, Bi, Nonbinary and Pride, each light and dark. **Nothing here has run on a real calculator yet**; the checks for one are at the end.
 
-Pictures: [the ten: HOME, Calculate, a list](../shots/v200pride/themes.png), [the section and the search](../shots/v200pride/section.png),
+Pictures: [the ten: HOME, Calculate, Question](../shots/v200pride/themes.png), [the section](../shots/v200pride/section.png),
 [more screens](../shots/v200pride/screens.png), [switching off](../shots/v200pride/power-off.png). The first one went to the private channel.
+
+## Later: plain bars (Kin, 26 Dec 2026)
+
+The blended bars turned muddy on the calculator's screen, so none of the ten has a gradient now. This part replaces what "The ten themes" below says of the bars.
+
+- **Bars:** one colour each: Trans the flag's blue, Lesbian its deep rose, Bi its blue, Nonbinary its black, Pride a dark ink. The dark themes have a darker one.
+- **The flag:** its real colours, unblended, in three rows along the bottom of the status bar. The tab bar has none, as the open tab cut the flag into bits.
+- **The lit row** is another of the flag's colours (Pride: its violet). Pages are paler, or darker, so that text stands out.
+- Femboy, Femboy (Gay) and Syrup keep their bars.
+- `v200pridetest.py` checks that each bar is one colour and that the flag is whole.
 
 ## The section
 
@@ -49,7 +59,7 @@ has it only under tabs); the greyed-out sign on that page's bar was too faint on
 
 ## Checks
 
-- **New: tests/v200pridetest.py, 297 checks:** numbers, contrasts, the bars, marks and edges, the section key by key, search, 1.0.2's file, the power-off picture, nothing of it with the + off.
+- **New: tests/v200pridetest.py, 417 checks:** numbers, contrasts, the bars, marks and edges, the section key by key, search, 1.0.2's file, the power-off picture, nothing of it with the + off.
 - Text is 4.5:1 or better on the page, the lit row and every colour of the bars; the lit row, icons and graph colours 3:1. Each theme is at least 40 from every other by v103theme2test's measure.
 - The older theme suites go over the new themes too (themetest, theme2test, v103theme2test, v110polishtest, v200dimtest, v200carettest have more checks than before). Those that walked the old list
   were changed to the new one; opt1test has two new screens recorded, the theme list and the search after typing BI.
