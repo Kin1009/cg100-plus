@@ -70,3 +70,24 @@ v200realtest and v200screenemu (they need files that are not here; v200screenemu
 
 Four rows alike: USB Flash, OS Update, Screen Receiver, When plugged in, each with its number, what it is for and a picture. The computer's screen on the calculator is
 no row of its own any more: it is the third answer of Screen Receiver's question. HOME's box, for a cable that goes in, asks only for the first two.
+
+## All suites, 27 December 2026, on a Mac
+
+`public.py run` over all 232 suites in three parts: 118,063 checks passed, 22 suites below `public.txt`. The same 22 on 27e0e7e0, the version before this work with only the
+Mac support:
+
+- Two were this work's: opt1test and v110merge2test. `mkpacked.py` had not been run after `link_pics.png` changed, so the calculator's build drew the old pictures at the new
+  places. Fixed, and both run again: v110merge2test 56 of 56, opt1test's picture checks pass (its 12 others that fail, failed before).
+- Ten score the same there or lower: v1smalltest, v110polishtest, cqtest, theme2test, v1pwrtest, v110mergetest, groupstest, v101worktest, v101crashtest, v1giactest.
+- Ten give no score on this Mac with either version, so they say nothing about this work: recurtest, py129safetest, v200crashtest, v1fintest, py129test, py129libtest, latetest,
+  v200animtest, v110ontest, pycmptest. Run them on Linux.
+
+All suites were not run again after the fix, which changed only the packed pictures and their recorded sum.
+
+## The calculator's build in the emulator
+
+The CGOS.g3a of 104b5df9 (1,947,556 bytes), put into the emulator's storage with no other CG100+ there and opened from the launcher's ADD-INS list: it starts, Welcome and HOME
+show, Link has its four rows with the right pictures, Screen Receiver's question has its three answers, "Receive PC screen" and "Our software" open and close, no fault. The
+emulator has no computer at the other end of the cable, so no picture was sent.
+
+Mind the image: `15mb-control` has an older CG100+ built in, and TOOLS starts that one, not the file. Check the file's name and size on ADD-IN INFO (VARS).
