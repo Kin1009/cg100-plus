@@ -199,7 +199,7 @@ check('search: a word that finds a command is as before', srow(res['home station
 check('search: INTEGER is not INTEGRATE (whole words only)', not any('Integra' in t for t in srow(res['home positive integer'])), srow(res['home positive integer']))
 check('search: no word, still No Match', 'No Match' in res['home qqq']['texts'])
 check('search: EXE opens the type', 'Connected Particles' in res['home pulley open']['texts'] and 'Set-up:' in res['home pulley open']['texts'], res['home pulley open']['texts'][:4])
-check('search: BACK from it goes to the types', 'Question' in res['home pulley back']['texts'] and 'Connected Particles: Pulley' in res['home pulley back']['texts'], res['home pulley back']['texts'][:3])
+check('search: BACK from it goes to the types', 'Forces and Moments' in res['home pulley back']['texts'] and 'Connected Particles: Pulley' in res['home pulley back']['texts'], res['home pulley back']['texts'][:3])
 # V110SEARCH: HOME's own search opens the type alone: BACK goes back to HOME's list, as it was
 check('HOME search: BACK from it goes back to the search', 'Search: PULLEY' in res['homes pulley back']['texts'] and 'Connected Particles: Pulley' in res['homes pulley back']['texts'], res['homes pulley back']['texts'][:3])
 for n, there, q in (('app', 'List 3', 'STATISTICS'), ('table', '[OK]:Detail', 'PERIODIC'), ('setting', 'Backlight Level', 'BRIGHTNESS'), ('command', 'sin()', 'SIN')):

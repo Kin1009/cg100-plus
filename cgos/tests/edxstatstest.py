@@ -6,6 +6,7 @@ Each case is keys from HOME, its answers and its method lines, against Pearson's
 Prints 'passed N of M'."""
 import os, re, struct, subprocess, sys, tempfile
 from qnames import full
+from questpick import quest_keys, quest_topics
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -231,7 +232,7 @@ for q, w in (('venn', 'Venn Diagram'), ('venn diagram', 'Venn Diagram'), ('two w
         check('Edexcel finds its own: %s%s' % (q, ', HOME' if h else ''), t and t[0].startswith(w) and not t[0].startswith('Venn Diagram:'), t)
 check('AQA finds its own: venn', first('venn', 0)[0] == 'Venn Diagram: Three Sets')
 check('Large data set: the cars with AQA only', 'Cars' in first('large data set', 0)[0] and not any('Cars' in t for q in ('large data set', 'emissions', 'cars') for h in (False, True) for t in first(q, 1, h)))
-t = ' '.join(x for f in run(PICK + ['PGDOWN'] * 45, 1)['frames'] for _, _, x in f)
+t = ' '.join(x for _, ts in quest_topics(1) if len(ts) > 1 for f in run(quest_keys(ts[0], 1)[:-1] + ['PGDOWN'] * (len(ts) // 3 + 1), 1)['frames'] for _, _, x in f)      # (every topic's types)
 check('... and in its list', 'Two-Way Table, Venn' in t and 'Cars' not in t)
 #--- the estimate uses every one of the terms shown when the series has no constant: by hand 0.2/3-0.04/9+0.002/9
 a, w = every(PICK + word('binomial expansion') + ['EXE', 'FRAC'] + tok('6x') + ['DOWN'] + tok('(3+x)²') + ['EXE', '3', 'EXE'] + tok('0.1') + ['EXE'] * 5)

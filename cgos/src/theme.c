@@ -984,15 +984,20 @@ static int seln;
 static int16_t rawr[RAW_MAX][4];
 static int rawn;
 
-void theme_sel_rect(int x0, int y0, int x1, int y1)
+void theme_sel_pill(int x0, int y0, int x1, int y1)
 {
-    anim_lit(x0, y0, x1, y1);
     if(!theme_cur || seln >= SEL_MAX) return;
     selr[seln][0] = x0 < 0 ? 0 : x0;
     selr[seln][1] = y0 < 0 ? 0 : y0;
     selr[seln][2] = x1 > DWIDTH - 1 ? DWIDTH - 1 : x1;
     selr[seln][3] = y1 > DHEIGHT - 1 ? DHEIGHT - 1 : y1;
     seln++;
+}
+
+void theme_sel_rect(int x0, int y0, int x1, int y1)
+{
+    anim_lit(x0, y0, x1, y1);
+    theme_sel_pill(x0, y0, x1, y1);
 }
 
 void theme_raw_rect(int x0, int y0, int x1, int y1)

@@ -129,7 +129,8 @@ void theme_dirty(int y0, int y1);
    - black that stays the ink inside a lit row (the Black swatch) */
 uint16_t theme_dim_colour(void);
 void theme_sel_rect(int x0, int y0, int x1, int y1);
-#define theme_sel_pill theme_sel_rect   /* ... a button with round ends (its rows go from their first black pixel to their last) */
+void theme_sel_pill(int x0, int y0, int x1, int y1);      /* ... a button with round ends (its rows go from their first black pixel to
+   their last); the glide finds it by itself, as in the frames without the call */
 /* THEME2: a box drawn in its own colours, never mapped (the Theme picker's
    preview cards); forgotten with the lit rows (theme_sel_drop: os_clear) */
 void theme_raw_rect(int x0, int y0, int x1, int y1);

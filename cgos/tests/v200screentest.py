@@ -12,6 +12,7 @@ src: one owner of the cable; ours is stopped before every other use of it, and a
 import os, random, re, subprocess, sys, tempfile
 import scratch
 from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context         # (fork: a Mac starts each one anew, and runs this file again)
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 V = '-v' in sys.argv
@@ -296,7 +297,7 @@ def one(seed):
     return seed, not (R.bad or not R.pics or R.pics[-1] != pixels(k) or c.end()), len(R.pics), R.bad[:2]
 
 
-with ProcessPoolExecutor(8) as ex:
+with ProcessPoolExecutor(8, mp_context=get_context("fork")) as ex:
     res = list(ex.map(one, range(60)))
 bad, sent = [x for x in res if not x[1]], sum(x[2] for x in res)
 check('random: 60 computers with a mind of their own: every picture whole, the last one is the screen (%d pictures)' % sent, not bad, bad[:3])
@@ -337,41 +338,41 @@ o, log = run('PAUSE=9000 3', SIM_USB_AT='3000')
 check('ui: ... 3: on, and said where to stop it', ons(log) == ['on'] and {'Screen Receiver is on', 'Stop it in Link'} <= set(texts(log)), (ons(log), texts(log)))
 o, log = run('PAUSE=9000 3 BACK', SIM_USB_AT='3000')
 check('ui: ... HOME as it was', ons(log) == ['on'] and o == home, ons(log))
-o, log = run('LEFT OK', **IN)
+o, log = run('ALPHA 8', **IN)
 check('ui: Link has it, called Beta', 'Screen Receiver (Beta)' in texts(log) and not ons(log), texts(log))
 for how in ('3', 'DOWN DOWN OK', 'DOWN DOWN EXE'):
-    o, log = run('LEFT OK ' + how, **IN)
+    o, log = run('ALPHA 8 ' + how, **IN)
     t = texts(log)
     check('ui: ... %s: on; it waits for the computer; its row stops it' % how, ons(log) == ['on'] and t[1] == 'Screen Receiver: waiting' and 'Stop Screen Receiver' in t, (ons(log), t))
-check('ui: ... a computer reads it: said', texts(run('LEFT OK 3', SIM_USB='2')[1])[1] == 'Screen Receiver: connected')
-o, log = run('LEFT OK 3 3', **IN)
-check('ui: ... Stop: off, and Link as it was', ons(log) == ['on', END + 'Stop'] and o == run('LEFT OK DOWN DOWN', **IN)[0], ons(log))
-o, log = run('LEFT OK 3 3 3', **IN)
+check('ui: ... a computer reads it: said', texts(run('ALPHA 8 3', SIM_USB='2')[1])[1] == 'Screen Receiver: connected')
+o, log = run('ALPHA 8 3 3', **IN)
+check('ui: ... Stop: off, and Link as it was', ons(log) == ['on', END + 'Stop'] and o == run('ALPHA 8 DOWN DOWN', **IN)[0], ons(log))
+o, log = run('ALPHA 8 3 3 3', **IN)
 check('ui: ... and on again', ons(log) == ['on', END + 'Stop', 'on'], ons(log))
-o, log = run('LEFT OK 3')
+o, log = run('ALPHA 8 3')
 check('ui: no cable: asked for, nothing on', not ons(log) and 'Plug in the USB cable' in texts(log), texts(log))
-o, log = run('LEFT OK 3 PAUSE=9000', SIM_USB_AT='4000')
+o, log = run('ALPHA 8 3 PAUSE=9000', SIM_USB_AT='4000')
 check('ui: ... and on as the cable goes in', ons(log) == ['on'], ons(log))
-check('ui: ... BACK stops waiting', not ons(run('LEFT OK 3 BACK PAUSE=9000', SIM_USB_AT='6000')[1]))
-o, log = run('LEFT OK 3 PAUSE=9000', SIM_USB_AT='1,6000')
+check('ui: ... BACK stops waiting', not ons(run('ALPHA 8 3 BACK PAUSE=9000', SIM_USB_AT='6000')[1]))
+o, log = run('ALPHA 8 3 PAUSE=9000', SIM_USB_AT='1,6000')
 check('ui: the cable out: ended, Link says so', ons(log) == ['on', 'the cable is out'] and texts(log)[-6:] == ['Not connected', 'USB Flash', 'OS Update', 'Screen Receiver (Beta)', 'When plugged in', 'Ask'] and 'Plugged in' not in texts(log), (ons(log), texts(log)))
-o, log = run('LEFT OK 3 HOME 1 1 PLUS 2 EXE HOME 5 HOME TAN HOME', **IN)
+o, log = run('ALPHA 8 3 HOME 1 1 PLUS 2 EXE HOME 5 HOME TAN HOME', **IN)
 check('ui: apps opened and left, a sum: still on', ons(log) == ['on'], ons(log))
-o, log = run('LEFT OK 3 HOME PAUSE=9000', **IN)
+o, log = run('ALPHA 8 3 HOME PAUSE=9000', **IN)
 check('ui: HOME asks nothing while it is on', 'Select Connection Mode' not in log)
 for k, w in (('1', 'FLASH'), ('2', 'UPDATE')):
-    o, log = run('LEFT OK 3 ' + k, **IN)
+    o, log = run('ALPHA 8 3 ' + k, **IN)
     check('ui: %s of Casio\'s: ours ended before it' % w, ons(log) == ['on', "for Casio's screen", w], ons(log))
-o, log = run('LEFT OK 3', SIM_USB='-1')
+o, log = run('ALPHA 8 3', SIM_USB='-1')
 check('ui: an OS that is not known: said, nothing on', not ons(log) and 'Not on this OS version' in texts(log), texts(log))
-o, log = run('LEFT OK 2', SIM_USB='-1')
+o, log = run('ALPHA 8 2', SIM_USB='-1')
 check('ui: ... OS Update there: said the same way, not "leave CG100+"', not ons(log) and 'Not on this OS version' in texts(log), texts(log))
-check('ui: Full Screen, off on this calculator: nothing changes', run('LEFT OK 3 HOME', **IN)[0] == run('LEFT OK HOME', **IN)[0])
-check('ui: Full Screen, on: waits as long as it is on (the picture is 384 x 216)', middle(home) != middle(home_full) and middle(run('LEFT OK 3 HOME 1', SIM_FULL='1', **IN)[0]) == middle(run('LEFT OK HOME 1', **IN)[0]))
-check('ui: ... Stop: back', run('LEFT OK 3 3 HOME', SIM_FULL='1', **IN)[0] == run('LEFT OK HOME', SIM_FULL='1', **IN)[0])
-check('ui: ... the cable out: back', run('LEFT OK 3 HOME PAUSE=9000 1 HOME', SIM_FULL='1', SIM_USB_AT='1,6000')[0] == run('LEFT OK HOME 1 HOME', SIM_FULL='1')[0])
+check('ui: Full Screen, off on this calculator: nothing changes', run('ALPHA 8 3 HOME', **IN)[0] == run('ALPHA 8 HOME', **IN)[0])
+check('ui: Full Screen, on: waits as long as it is on (the picture is 384 x 216)', middle(home) != middle(home_full) and middle(run('ALPHA 8 3 HOME 1', SIM_FULL='1', **IN)[0]) == middle(run('ALPHA 8 HOME 1', **IN)[0]))
+check('ui: ... Stop: back', run('ALPHA 8 3 3 HOME', SIM_FULL='1', **IN)[0] == run('ALPHA 8 HOME', SIM_FULL='1', **IN)[0])
+check('ui: ... the cable out: back', run('ALPHA 8 3 HOME PAUSE=9000 1 HOME', SIM_FULL='1', SIM_USB_AT='1,6000')[0] == run('ALPHA 8 HOME 1 HOME', SIM_FULL='1')[0])
 with tempfile.TemporaryDirectory() as store:
-    run('LEFT OK 3 4 2 HOME', SIM_FULL='1', SIM_STORE=store, **IN)
+    run('ALPHA 8 3 4 2 HOME', SIM_FULL='1', SIM_STORE=store, **IN)
     cfg = open(store + '/CG100P.CFG', 'rb').read()
     check('ui: ... and what is saved meanwhile says on (a battery change does not turn it off)', cfg[6] == 1, cfg[:12].hex())
 

@@ -558,7 +558,7 @@ static void draw_sequences(void)
     bool hs = editing < 0 && fsel == -1;
     os_strip(23, hs ? &img_gt_header_sel : &img_gt_header, OS_SPLIT);
     drect(FR_X, FR_Y + 24, FR_X + 185, FR_Y + 46, hs ? OS_BLACK : OS_WHITE);
-    if(hs) theme_sel_pill(FR_X, FR_Y + 24, FR_X + FR_W - 1, FR_Y + 47);     /* (the whole header is lit) */
+    if(hs) theme_sel_rect(FR_X, FR_Y + 24, FR_X + FR_W - 1, FR_Y + 47);     /* (the whole header is lit) */
     /* "un+1(u1)": the type and, where it has one, its first term */
     char tn[64];
     int tl = snprintf(tn, sizeof tn, "%s", type_labels[rc_type]);
