@@ -295,7 +295,7 @@ when, and makes the picture. `cgos/src/usblink.c` has the box and Link.
 
 ### Our own program
 
-Screen Receiver asks which program is on the computer: **1 Official software** is all of the above, **2 Our software (faster)** is `tools/screenview_pc.py`. It is the
+Screen Receiver asks which program is on the computer: **1 Official software** is all of the above, **2 Our software (faster)** is `tools/screenview_pc.py` (3, in Link only, is the other way: the next section). It is the
 same owner of the cable (**screen**) and the same module, but another device: the numbers of our own link, and its messages.
 
 `lib/scrfast.c` is what is said, without any hardware, and `scrfast.h` lists it; `tests/v210viewtest.py` puts it and the computer's program on one wire. `scrusb.c` sends
@@ -309,7 +309,7 @@ it, `cable.c` calls it in the key wait.
 
 ## Screen Receiver (Receive)
 
-The other way: the computer's screen on the calculator, Link > Screen Receiver (Receive). Not Casio's: the computer runs `tools/screenrecv_pc.py`. It uses our own
+The other way: the computer's screen on the calculator, Link > Screen Receiver > 3 Receive PC screen. Not Casio's: the computer runs `tools/screenrecv_pc.py`. It uses our own
 link (**link** in the table above, opened for as long as the screen is there), so there is no new owner of the cable.
 
 `cgos/src/recvproto.c` is the messages, without hardware, and `recvproto.h` lists them; `tests/v210recvtest.py` puts it and the computer's program on one wire.

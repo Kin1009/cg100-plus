@@ -19,7 +19,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 22 image
-crithomefixtest 229 0 8
+crithomefixtest 231 0 8
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 74 1 3 image
@@ -249,7 +249,7 @@ v200powertest 0 1 0 image
 v200qpicstest 412 0 12
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
-v200screentest 102 0 87
+v200screentest 108 0 80
 v200selftest 417 0 11
 v200selftestemu 0 1 0 image
 v200smoothtest 346 8 10 image

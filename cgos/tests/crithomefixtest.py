@@ -69,7 +69,7 @@ EXCEPT = {
     ('Cursor', 'Shape'): "a maths word (the box plot's): found by CURSOR SHAPE",
 }
 VALUES = {'Language', 'Country', 'Capture Format', 'User Name'}     # their rows are what is chosen or typed
-ALIAS = {'Screen Receiver (Beta)': 'Screen Receiver', 'Screen Receiver (Receive)': 'Screen Receiver Receive'}
+ALIAS = {'Screen Receiver (Beta)': 'Screen Receiver'}
 SYS = walk('TAN')
 check('System: its pages', len(SYS) >= 11 and SYS[0] == 'Reset' and 'CG100+' in SYS, SYS)
 jobs = []           # (what is typed, the page's title, the row lit or None, the row's name in search)
@@ -96,8 +96,8 @@ check('search NEW THEME: its row is first, OK opens Theme with it lit', first(ru
       and (pic(run(typed('new theme') + ' OK')[0])[40:] == pic(run(sub('Display Settings', 'Theme') + ' UP')[0])[40:]).all())
 tools = [t for x, y, t in rows(run('TAN DOWN OK TOOLS')[1]) if x > 40 and y > 40]
 for r in ('Licence', 'Supporters', 'Exact Maths'): check('Version > TOOLS has %s' % r, any(r in t for t in tools), tools); jobs.append((r, None, None))
-LINK = [r for r in walk('LEFT OK') if r not in ('Link', 'Not connected')]
-check('Link: its rows', len(LINK) >= 4, LINK)
+LINK = [r for r in walk('LEFT OK') if r in ('USB Flash', 'OS Update', 'Screen Receiver (Beta)', 'When plugged in')]     # (not the small line under each)
+check('Link: its rows', len(LINK) == 4, LINK)
 for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))
 OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects', 'CG100+ Help': 'CG100+ Help'}     # these rows' own pages, at once
 def one(job):
@@ -109,8 +109,12 @@ for (word, page, row), f, t, l, log in pool.map(one, jobs):
     check('search %s: its row is first' % word.upper(), f == word or f == word.rstrip('+'), f)
     if word in OWN: check('... OK: it opens', OWN[word] in log.split('KEY OK')[-1], t)
     elif page is None: check('... OK: it opens', 'KEY OK' in log and t not in ('', 'System Manager'), t)
-    elif page == 'Link' and row in ('USB Flash', 'Screen Receiver (Beta)'): check('... OK: it starts, or asks for the cable', 'Plug in the USB cable' in log, t)
+    elif page == 'Link' and row == 'USB Flash': check('... OK: it starts, or asks for the cable', 'Plug in the USB cable' in log, t)
+    elif page == 'Link' and row.startswith('Screen Receiver'): check('... OK: it asks which', 'Official software' in log and 'Receive PC screen' in log, t)
     else: check('... OK: %s%s' % (page, ', the row lit' if row else ''), t == page and (row is None or l == row), (t, l))
+a = run(typed('receive'))[1], run(typed('receive') + ' OK 3')
+check('search RECEIVE: Screen Receiver, first', first(a[0]) == 'Screen Receiver', first(a[0]))
+check('... OK, 3: the computer\'s screen here', 'Shows the computer' in a[1][1].split('KEY 3')[-1], a[1][1][-300:])
 for words, row, page, on in (('dark mode', 'Theme', 'Display Settings', 'Theme'), ('light mode', 'Theme', 'Display Settings', 'Theme'), ('poweroff', 'Power-off', 'Display Settings', 'Power-off'),
         ('startup', 'Start-up', 'Display Settings', 'Start-up'), ('remote', 'When plugged in', 'Link', 'When plugged in'), ('cursor shape', 'Shape', 'Cursor', 'Shape'),
         ('initialize all', 'Reset', 'Reset', 'Settings'), ('power pro', 'Power Properties', 'Power Properties', None), ('update', 'OS Update', 'Link', 'OS Update')):

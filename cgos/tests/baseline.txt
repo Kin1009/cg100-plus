@@ -222,7 +222,7 @@ v200crashtest 69 69
 v200kinfixtest 140 140
 memfilestest 262 262
 v200usbtest 163 163
-v200screentest 102 102
+v200screentest 108 108
 v200screenemu 37 37
 v200stoptest 314 314
 v200g3dtest 203 203
@@ -253,7 +253,7 @@ v200keyreptest 302 302
 v200catbacktest 149 149
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 229 229
+crithomefixtest 231 231
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33

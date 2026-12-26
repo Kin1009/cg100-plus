@@ -1,4 +1,4 @@
-/* Link > Screen Receiver (Receive): the computer's screen on this one, sent by tools/screenrecv_pc.py (recvproto.h) */
+/* Link > Screen Receiver > Receive PC screen: the computer's screen on this one, sent by tools/screenrecv_pc.py (recvproto.h) */
 #ifndef SCREENRECV_H
 #define SCREENRECV_H
 

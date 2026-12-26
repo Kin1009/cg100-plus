@@ -430,6 +430,8 @@ def middle(ppm):
 
 
 END = 'Screen Receiver ended: '
+ROWS = ['USB Flash', 'Copy files to and from a computer', 'OS Update', "Install CASIO's OS from a computer", 'Screen Receiver (Beta)', 'Share a screen with a computer', 'When plugged in',
+        'What a cable does on HOME', 'Ask']
 home, home_full = run('')[0], run('', SIM_FULL='1')[0]
 o, log = run('PAUSE=9000', SIM_USB_AT='3000')
 t = texts(log)
@@ -455,7 +457,7 @@ o, log = run('LEFT OK 3 1 PAUSE=9000', SIM_USB_AT='4000')
 check('ui: ... and on as the cable goes in', ons(log) == ['on'], ons(log))
 check('ui: ... BACK stops waiting', not ons(run('LEFT OK 3 1 BACK PAUSE=9000', SIM_USB_AT='6000')[1]))
 o, log = run('LEFT OK 3 1 PAUSE=9000', SIM_USB_AT='1,6000')
-check('ui: the cable out: ended, Link says so', ons(log) == ['on', 'the cable is out'] and texts(log)[-7:] == ['Not connected', 'USB Flash', 'OS Update', 'Screen Receiver (Beta)', 'When plugged in', 'Ask', 'Screen Receiver (Receive)'] and 'Plugged in' not in texts(log), (ons(log), texts(log)))
+check('ui: the cable out: ended, Link says so', ons(log) == ['on', 'the cable is out'] and texts(log)[-10:] == ['Not connected'] + ROWS and 'Plugged in' not in texts(log), (ons(log), texts(log)))
 o, log = run('LEFT OK 3 1 HOME 1 1 PLUS 2 EXE HOME 5 HOME TAN HOME', **IN)
 check('ui: apps opened and left, a sum: still on', ons(log) == ['on'], ons(log))
 o, log = run('LEFT OK 3 1 HOME PAUSE=9000', **IN)
@@ -479,7 +481,13 @@ with tempfile.TemporaryDirectory() as store:
 # ---- ui: the choice, CASIO's program on the computer or ours
 o, log = run('LEFT OK 3', **IN)
 t = texts(log)
-check('choice: Screen Receiver asks which program, numbered, and starts nothing yet', not ons(log) and [w for w in t if 'oftware' in w] == ['Official software', 'Our software (faster)'], (ons(log), t))
+check('choice: Screen Receiver asks which program, or the other way, numbered, and starts nothing yet', not ons(log) and t[-4:] == ['Screen Receiver', 'Official software', 'Our software (faster)', 'Receive PC screen'], (ons(log), t))
+check('link: four rows, each with what it is for; Screen Receiver is one of them', texts(run('LEFT OK', **IN)[1]) == ['Link', 'Plugged in'] + ROWS, texts(run('LEFT OK', **IN)[1]))
+check('link: 5 is no row', run('LEFT OK 5', **IN)[0] == run('LEFT OK', **IN)[0])
+for how in ('3', 'UP OK', 'DOWN DOWN EXE'):
+    o, log = run('LEFT OK 3 ' + how, **IN)
+    check('choice: %s: Receive, and nothing of ours goes out' % how, not ons(log) and 'Waiting for the computer' in texts(log), (ons(log), texts(log)))
+check('choice: ... BACK: Link, that row lit; HOME: HOME', run('LEFT OK 3 3 BACK', **IN)[0] == run('LEFT OK DOWN DOWN', **IN)[0] and run('LEFT OK 3 3 HOME', **IN)[0] == run('LEFT OK HOME', **IN)[0])
 for how in ('2', 'DOWN OK', 'DOWN EXE'):
     o, log = run('LEFT OK 3 ' + how, **IN)
     check('choice: %s: ours; Link shows it and stops it' % how, ons(log) == ['on, ours'] and texts(log)[1] == 'Screen Receiver: waiting' and 'Stop Screen Receiver' in texts(log), (ons(log), texts(log)))
@@ -488,7 +496,7 @@ check('choice: ... Stop: off', ons(log) == ['on, ours', END + 'Stop'], ons(log))
 o, log = run('LEFT OK 3 BACK', **IN)
 check('choice: BACK: nothing starts, Link as it was', not ons(log) and o == run('LEFT OK DOWN DOWN', **IN)[0], ons(log))
 o, log = run('PAUSE=9000 3 2', SIM_USB_AT='3000')
-check('choice: in the box of a cable that goes in too', ons(log) == ['on, ours'], ons(log))
+check('choice: in the box of a cable that goes in too, without Receive', ons(log) == ['on, ours'] and 'Receive PC screen' not in log, ons(log))
 o, log = run('LEFT OK 3 2 PAUSE=9000', SIM_USB_AT='4000')
 check('choice: no cable yet: ours as it goes in', ons(log) == ['on, ours'], ons(log))
 check('choice: ours has all 396 x 224: Full Screen stays', middle(run('LEFT OK 3 2 HOME 1', SIM_FULL='1', **IN)[0]) == middle(run('LEFT OK HOME 1', SIM_FULL='1', **IN)[0]))

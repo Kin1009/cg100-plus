@@ -19,7 +19,7 @@ Not in the numbers: the real cable, the calculator's own work, drawing the windo
 | a new screen all the time | 5.0 |
 | before: any change, whole and in all colours | 3.9 at most |
 
-## PC to calculator: Link > Screen Receiver (Receive)
+## PC to calculator: Link > Screen Receiver > 3 Receive PC screen
 
 New: `cgos/src/recvproto.c`, `cgos/src/screenrecv.c`, `tools/screenrecv_pc.py`. Only changed pixels are sent, at most two pictures are on their way, and the
 newest always goes next, so it can drop pictures but not fall behind. How fast it really is depends on the calculator's USB, which is not known:
@@ -65,3 +65,8 @@ Not run: a real calculator, either way; CASIO's Windows app; the USB of `tools/s
 v200realtest and v200screenemu (they need files that are not here; v200screenemu's model of the computer, `usbemu.py`, doesn't know `TYPB1` and `1RC3` yet, so expect it to fail).
 
 `lib/scrfast.c`, `lib/scrfast.h`, `lib/scrusb.c`, `lib/scrusb.h`, `lib/usbflash.c`, `lib/usbflash.h`, `lib/cable.c`, `lib/cable.h`, `lib/remote.c`, `lib/scrproto.c` and `lib/scrproto.h` changed: cg100-sdk needs the same.
+
+## Link's list
+
+Four rows alike: USB Flash, OS Update, Screen Receiver, When plugged in, each with its number, what it is for and a picture. The computer's screen on the calculator is
+no row of its own any more: it is the third answer of Screen Receiver's question. HOME's box, for a cable that goes in, asks only for the first two.

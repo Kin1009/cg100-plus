@@ -7,7 +7,7 @@ light blue and amber). Three ideas; LINK picks the one that is used (Sayer may c
 then tools/mkpacked.py):
     a  a USB plug        b  the calculator and its cable        c  two ends, joined
     tools/mklink.py              writes assets/home_link.png: the cell, over the cell when lit; and assets/link_pics.png:
-                                 USB Flash, OS Update, Screen Receiver, Receive (84 x 28, plain then lit), the cable's three states (84 x 24)
+                                 USB Flash, OS Update, Screen Receiver (84 x 28, plain then lit), the cable's three states (84 x 24)
     tools/mklink.py DIR          ... and every idea's cell into DIR (link-a.png ...), for the previews"""
 import os, sys
 from PIL import Image
@@ -108,7 +108,7 @@ def calculator(p, x, y, w, h, screen):
             p.rect(kx, ky, kx + 1, ky + 1, 'N')
 
 
-ROW = 28                        # a row of Link's list (usblink.c's ROW_H)
+ROW = 28                        # the picture of a row of Link's list (usblink.c's PIC_H)
 
 
 def arrow(p, x, y, s=1):
@@ -144,12 +144,13 @@ def update():
     return p
 
 
-def screen(back=False):
-    """Screen Receiver: the calculator's screen on the computer's: an arrow from one to the other; back: the other way (Receive)"""
+def screen():
+    """Screen Receiver: a screen on the other one, either way: an arrow each way"""
     p = Pic(84, ROW)
-    calculator(p, 8, 2, 16, 24, 'O' if back else 'B')
-    arrow(p, *((31, 12, -1) if back else (44, 12, 1)))
-    p.box(53, 4, 76, 19, 'O' if back else 'B', 1)
+    calculator(p, 8, 2, 16, 24, 'B')
+    arrow(p, 44, 5)
+    arrow(p, 31, 18, -1)
+    p.box(53, 4, 76, 19, 'B', 1)
     p.rect(49, 22, 80, 24, 'N', 1)
     return p
 
@@ -206,7 +207,7 @@ def cell(pic, name=True):
 if __name__ == '__main__':
     out = os.path.join(HERE, '..', 'assets')
     cell(IDEAS[LINK]()).save(os.path.join(out, 'home_link.png'))
-    rows = [flash(), update(), screen(), screen(True)]
+    rows = [flash(), update(), screen()]
     picture([(p, lit) for p in rows for lit in (0, 1)] + [(state(n), 0) for n in range(3)]).save(os.path.join(out, 'link_pics.png'))
     if len(sys.argv) > 1:
         os.makedirs(sys.argv[1], exist_ok=True)

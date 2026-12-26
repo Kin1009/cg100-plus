@@ -1,4 +1,4 @@
-/* Link > Screen Receiver (Receive): the computer's screen on the calculator, Kin1009's idea and first version.
+/* Link > Screen Receiver > Receive PC screen: the computer's screen on the calculator, Kin1009's idea and first version.
    The messages are recvproto.c's; the cable stays lib/cable.c's (its link is wanted while this is up: usblink.c) and lib/remote.c
    goes on reading what comes, so the rig works here as anywhere: what it doesn't know it hands over (cg_remote_other).
 

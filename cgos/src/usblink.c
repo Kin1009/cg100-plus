@@ -61,12 +61,14 @@ void link_full_toggle(void)
 
 /* What was typed is in storage first. The first call of the OS with the calculator on the bus comes at once, while there is nothing to
    lose: on a real calculator that is the step to be sure of (docs/reports/REPORT-v200casiolink.md) */
-static bool screen_ask(void (*behind)(void))
+enum { ASK_OFFICIAL, ASK_OURS, ASK_RECV };
+/* n: 3 in Link, which has the way back too (the computer's screen here); 2 in the box of a cable that goes in */
+static int screen_ask(int n, void (*behind)(void))
 {
-    static char const *const whose[] = { "Official software", "Our software (faster)" };
-    int m = os_extras ? popup_ask("Screen Receiver", whose, 2, behind) : 0;
-    if(m >= 0) screen_kind = m ? CG_USB_VIEWER : CG_USB_RECEIVER;
-    return m >= 0;
+    static char const *const whose[] = { "Official software", "Our software (faster)", "Receive PC screen" };
+    int m = os_extras ? popup_ask("Screen Receiver", whose, n, behind) : 0;
+    if(m == ASK_OFFICIAL || m == ASK_OURS) screen_kind = m ? CG_USB_VIEWER : CG_USB_RECEIVER;
+    return m;
 }
 static bool screen_start(void (*behind)(void))
 {
@@ -179,7 +181,7 @@ void link_box(void (*behind)(void))
 {
     popup_ask_off = cable_gone;
     int m = popup_ask("Select Connection Mode", modes, 3, behind);
-    bool go = m != 2 || screen_ask(behind);
+    bool go = m != 2 || screen_ask(2, behind) >= 0;
     popup_ask_off = NULL;
     if(!go) return;
     if(m == 2) { if(screen_start(behind)) popup_message("Screen Receiver is on", "Stop it in Link", behind); }
@@ -194,9 +196,12 @@ void link_update(void (*behind)(void))
 
 //--- The screen ----------------------------------------------------------------------
 
-enum { ROW_FLASH, ROW_UPDATE, ROW_SCREEN, ROW_PLUG, ROW_RECV, NROWS };
-static char const *const row_name[NROWS] = { "USB Flash", "OS Update", "Screen Receiver (Beta)", "When plugged in", "Screen Receiver (Receive)" };
-#define ROW_H 28
+enum { ROW_FLASH, ROW_UPDATE, ROW_SCREEN, ROW_PLUG, NROWS };
+static char const *const row_name[NROWS] = { "USB Flash", "OS Update", "Screen Receiver (Beta)", "When plugged in" };
+static char const *const row_what[NROWS] = { "Copy files to and from a computer", "Install CASIO's OS from a computer",
+    "Share a screen with a computer", "What a cable does on HOME" };
+#define ROW_H 36
+#define PIC_H 28                /* a row's picture (tools/mklink.py) */
 static char const *const plug_name[] = { "Ask", "Nothing", "Remote" };
 static int lsel;
 static bool waiting;            /* the lit row was picked with no cable: it starts when the cable goes in */
@@ -214,8 +219,7 @@ static void state_look(bool start)
     say_next = s;
 }
 
-/* as Equation's Type list, its rows lower for five of them: the title, then rows of 28 px with a picture at the right; the
-   cable's state has the line between them */
+/* The title and the cable's state, then four rows alike: a number, a name, what it is for, and a picture at the right */
 static void link_draw(void)
 {
     static char const *const state_name[] = { "Not connected", "Plugged in", "Remote: not connected yet", "Remote: connected",
@@ -227,7 +231,7 @@ static void link_draw(void)
     os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, "Link");
     bool ask = waiting && say == SAY_OUT;
     os_text(FR_X + 18, FR_Y + 51, OSF_MENU, ask ? 0x001f : OS_BLACK, ask ? "Plug in the USB cable" : state_name[say]);
-    dsubimage(FR_X + at_right(295), FR_Y + 47, &img_link_pics, 0, 2 * ROW_H * (NROWS - 1) + 24 * state_pic[say], 84, 24, DIMAGE_NONE);
+    dsubimage(FR_X + at_right(295), FR_Y + 47, &img_link_pics, 0, 2 * PIC_H * ROW_PLUG + 24 * state_pic[say], 84, 24, DIMAGE_NONE);
     for(int r = 0; r < NROWS; r++) {
         int y = FR_Y + 72 + ROW_H * r;
         bool s = r == lsel;
@@ -235,10 +239,13 @@ static void link_draw(void)
             drect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1, OS_BLACK);
             theme_sel_rect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1);
         }
-        os_text(FR_X + 18, y + 5, OSF_MENU, s ? OS_WHITE : OS_BLACK, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
+        int ink = s ? OS_WHITE : OS_BLACK, x = FR_X + 42 + popup_num_dx();
+        if(!popup_num_dx()) popup_badge(FR_X + 9, y + 4, r, s);
+        os_text(x, y + 3, OSF_MENU, ink, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
+        os_text(x, y + 22, OSF_SMALL, ink, row_what[r]);
         char const *v = plug_name[plug_mode()];
-        if(r == ROW_PLUG) os_text(FR_X + at_right(368) - os_text_width(OSF_MENU, v), y + 5, OSF_MENU, s ? OS_WHITE : OS_BLACK, v);
-        else dsubimage(FR_X + at_right(295), y, &img_link_pics, 0, ROW_H * (2 * (r == ROW_RECV ? ROW_PLUG : r) + s), 84, ROW_H, DIMAGE_NONE);
+        if(r == ROW_PLUG) os_text(FR_X + at_right(368) - os_text_width(OSF_MENU, v), y + 9, OSF_MENU, ink, v);
+        else dsubimage(FR_X + at_right(295), y + (ROW_H - PIC_H) / 2, &img_link_pics, 0, PIC_H * (2 * r + s), 84, PIC_H, DIMAGE_NONE);
     }
 }
 
@@ -251,6 +258,17 @@ static void link_plug(void)
     calc_save_settings();
 }
 
+/* Screen Receiver's row. true: HOME was pressed. Else waiting says if the calculator's own screen goes out as soon as the cable is in */
+static bool screen_row(void)
+{
+    waiting = false;
+    if(cg_usb_cable() < 0) { popup_message("Not on this OS version", "(02.00 and 02.20 only)", link_draw); return false; }
+    int m = screen_ask(3, link_draw);
+    if(m == ASK_RECV) return screen_recv_run();
+    waiting = m >= 0;
+    return false;
+}
+
 bool link_run(int go)
 {
     waiting = go >= 0 && go < LINK_LIT;
@@ -258,7 +276,11 @@ bool link_run(int go)
     key_wait_release();
     int shown = -1;
     state_look(true);
-    if(waiting && lsel == ROW_SCREEN) waiting = !cg_screen_on() && screen_ask(link_draw);
+    if(waiting && lsel == ROW_SCREEN) {
+        waiting = false;
+        if(!cg_screen_on() && screen_row()) return true;
+        state_look(true);
+    }
     while(1) {
         if(set_full_waits && !cg_screen_on()) { link_full_back(); shown = -1; }
         if(waiting && say != SAY_OUT) {
@@ -276,7 +298,7 @@ bool link_run(int go)
         shown = -1;
         if(waiting && (k == K_BACK || k == K_AC)) { waiting = false; continue; }
         if(k == K_HOME || k == K_BACK) return k == K_HOME;
-        int n = k == K_1 ? 0 : k == K_2 ? 1 : k == K_3 ? 2 : k == K_4 ? 3 : k == K_5 ? 4 : -1;
+        int n = k == K_1 ? 0 : k == K_2 ? 1 : k == K_3 ? 2 : k == K_4 ? 3 : -1;
         if(k == K_UP || k == K_DOWN) lsel = list_step(k, lsel, NROWS);
         else if(n >= 0) lsel = n;
         if(k == K_UP || k == K_DOWN) waiting = false;
@@ -286,8 +308,7 @@ bool link_run(int go)
         else if(lsel == ROW_UPDATE) link_update(link_draw);     /* (it waits for the cable itself) */
         else if(lsel == ROW_SCREEN && cg_screen_on()) cg_screen_stop("Screen Receiver ended: Stop");
         else if(cg_usb_cable() < 0) popup_message("Not on this OS version", "(02.00 and 02.20 only)", link_draw);
-        else if(lsel == ROW_RECV) { if(screen_recv_run()) return true; }
-        else if(lsel == ROW_SCREEN) waiting = screen_ask(link_draw);
+        else if(lsel == ROW_SCREEN) { if(screen_row()) return true; }
         else waiting = true;                                    /* (at once with the cable in: above) */
         state_look(true);
     }

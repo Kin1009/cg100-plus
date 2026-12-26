@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The computer's screen on a CG100+ calculator: the computer's end of Link > Screen Receiver (Receive).
+"""The computer's screen on a CG100+ calculator: the computer's end of Link > Screen Receiver > 3 Receive PC screen.
 
     pip install pyusb mss pillow numpy        (and libusb: "brew install libusb", "apt install libusb-1.0-0", Windows: Zadig)
     python3 tools/screenrecv_pc.py            the main screen, until Ctrl+C or BACK on the calculator
@@ -225,7 +225,7 @@ class Usb:
                         self.back = [e for e in ends if e >= 0x80][0]
                         usb.util.claim_interface(dev, self.face)
                         return
-        raise SystemExit("No calculator found. On it, open Link, Screen Receiver (Receive), and plug in the cable.")
+        raise SystemExit("No calculator found. On it, open Link, Screen Receiver, 3 Receive PC screen, and plug in the cable.")
 
     def write(self, data):
         self.dev.write(self.out, data, timeout=5000)
@@ -290,7 +290,7 @@ class Link:
         self.send("srecv")
         data = self.wait_for("info")
         if data is None or len(data) < 8:
-            raise SystemExit("The calculator doesn't answer. On it, open Link, Screen Receiver (Receive).")
+            raise SystemExit("The calculator doesn't answer. On it, open Link, Screen Receiver, 3 Receive PC screen.")
         w, h, form, flags = struct.unpack_from("<HHHH", data)
         if (w, h, form) != (W, H, 0):
             raise SystemExit("The calculator wants pictures this program can't make (%d x %d, %d)" % (w, h, form))
@@ -575,7 +575,7 @@ def speed(link, flags):
 
 
 def main():
-    p = argparse.ArgumentParser(description="The computer's screen on a CG100+ calculator (Link, Screen Receiver (Receive))")
+    p = argparse.ArgumentParser(description="The computer's screen on a CG100+ calculator (Link, Screen Receiver, 3 Receive PC screen)")
     p.add_argument("--fps", type=float, default=30, help="pictures a second at most (30)")
     p.add_argument("--monitor", type=int, default=1, help="0 all, 1 the main one (1)")
     p.add_argument("--scale", choices=["fit", "fill", "stretch"], default="fit")
