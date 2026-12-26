@@ -182,37 +182,42 @@ int cg_os_run(gint_call_t call)
 
 //--- Screen Receiver -------------------------------------------------------------------
 
-/* The picture is made in the key wait, a few rows at a time with a look at the keys between them, from the rows as the panel has them
-   (theme and all), and compared with the one the computer has: only a changed one goes out, and only when the last one is there.
-   Rows are the middle SCR_W x SCR_H of the screen. */
-static bool screen_new;         /* something was drawn since the last picture was begun */
-static uint8_t screen_y;        /* the next row of it, 0: none begun */
-static uint32_t screen_wait;    /* the last key wait */
-static uint32_t screen_at;      /* the last thing drawn */
-#define SETTLED_MS 50           /* a cursor that glides, a list that moves: not in the middle of it, */
-#define MOVING_MS 400           /* ... unless it goes on and on */
+/* The key wait looks at the screen a few rows at a time, with a look at the keys between them: the rows as the panel has them (theme
+   and all), compared with those it saw last. What the computer doesn't have goes out in rectangles, one while the next is made, as
+   soon as there is room (scrproto.h). Rows are the middle SCR_W x SCR_H of the screen. */
+static bool screen_new;         /* something was drawn since the last look was begun */
+static uint8_t screen_y;        /* its next row, 0: none begun */
+static uint32_t screen_wait;    /* the last key wait, or look without one */
 #define SLICE 8
-#define UNWAITED_MS 500
+#define UNWAITED_MS 100
 
 static bool screen_due(void)
 {
     /* (nobody reads it, or everything is there: the wait sleeps, and Auto Power Off comes in its time) */
     scr_t const *s = g_screen;
     if(s->missed) return false;
-    return s->state == SCR_READY ? screen_new || s->whole || s->changed || s->pic : s->state == SCR_CHECK && !s->out_n;
+    return s->state == SCR_READY ? screen_new || scr_wants(s) : s->state == SCR_CHECK && !s->out_n;
 }
 
 static void screen_rows(int n)
 {
-    uint16_t row[DWIDTH];
+    static uint16_t row[DWIDTH] __attribute__((aligned(4)));    /* (scr_row takes it by words, from an even pixel) */
     for(; n && screen_y < SCR_H; n--, screen_y++) {
         cg_remote_row(row, screen_y + (DHEIGHT - SCR_H) / 2);
         scr_row(g_screen, screen_y, row + (DWIDTH - SCR_W) / 2);
     }
     if(screen_y < SCR_H) return;
     screen_y = 0;
+    scr_seen(g_screen, cg_ms());
+}
+
+/* What it found, one packet of it. The interrupt goes on with the last one while this one is made */
+static void screen_send(void)
+{
+    uint32_t now = cg_ms();
+    if(!scr_room(g_screen) || !scr_due(g_screen, now) || !scr_make(g_screen, now)) return;
     scr_usb_lock();
-    scr_send(g_screen, cg_ms());
+    scr_go(g_screen);
     scr_usb_unlock();
 }
 
@@ -231,12 +236,13 @@ static void screen_begin(void) { screen_new = false; screen_y = 0; }
 void cg_screen_drawn(void)
 {
     if(!g_screen) return;
-    screen_new = true;          /* (one that is half made starts again) */
-    uint32_t now = screen_at = cg_ms();
-    if((int32_t)(now - screen_wait) < UNWAITED_MS || !scr_room(g_screen, now) || g_hold) return;
-    screen_wait = now;          /* a script that draws, an animation: twice a second */
+    screen_new = true;          /* (a look that is half done starts again) */
+    uint32_t now = cg_ms();
+    if((int32_t)(now - screen_wait) < UNWAITED_MS || !scr_room(g_screen) || g_hold) return;
+    screen_wait = now;          /* a script that draws, an animation: ten times a second */
     screen_begin();
     screen_rows(SCR_H);
+    screen_send();
 }
 
 static void screen_idle(void)
@@ -253,14 +259,13 @@ static void screen_idle(void)
     scr_usb_lock();
     scr_tick(g_screen, now);
     scr_usb_unlock();
-    if(!scr_room(g_screen, now)) return;
-    if(screen_new && (int32_t)(now - screen_at) < SETTLED_MS && (int32_t)(now - g_screen->began) < MOVING_MS) return;
-    if(!screen_y) {
-        if(!screen_new && !g_screen->whole && !g_screen->changed) return;
-        screen_begin();
-    }
-    else if(screen_new) screen_begin();
-    do screen_rows(SLICE); while(screen_y && !key_fresh_down());
+    if(!scr_room(g_screen)) return;
+    if(screen_new) screen_begin();
+    else if(!screen_y) { screen_send(); return; }       /* the rest of the last look, or all the colours again */
+    do {
+        screen_rows(SLICE);
+        if(!screen_y) { screen_send(); return; }
+    } while(!key_fresh_down());
 }
 
 //--- Our link --------------------------------------------------------------------------
@@ -388,7 +393,7 @@ bool cg_screen_start(void)
 {
     if(g_screen) return true;
     if(g_casio || g_hold || cg_usb_cable() != 1) return false;
-    uint8_t *m = malloc((sizeof(scr_t) + 31) / 32 * 32 + SCR_PACKET + 2);
+    uint8_t *m = malloc((sizeof(scr_t) + 31) / 32 * 32 + SCR_ROOM);
     if(!m) return false;
     link_close("link closed: for Screen Receiver");
     gap();
