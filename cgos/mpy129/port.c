@@ -36,6 +36,7 @@ bool mpy129_running(void) { return heap != NULL; }
 bool mpy129_start(void)
 {
     if(heap) return true;
+    *mpy129_cwd = 0;
     LATE(pyplus);       /* the interpreter's own constants (coldstr.h) */
     pystack = malloc(PYSTACK);
     if(!pystack) return false;
