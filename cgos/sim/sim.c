@@ -33,6 +33,7 @@ static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
 #include "osfont.h"
+#include "lines.h"
 /* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
 char const *sim_own_dir(void)
 {
@@ -798,7 +799,7 @@ int cg_usb_cable(void)
     }
     return s ? atoi(s) == 2 ? 1 : atoi(s) : 0;
 }
-/* V200CASIOLINK: Screen Receiver: on until it is stopped or the cable is out. SIM_TEXTLOG: "USBSCREEN on", "USBSCREEN <why it ended>" */
+/* V200CASIOLINK: Screen Receiver: on until it is stopped or the cable is out. SIM_TEXTLOG: "USBSCREEN on", "USBSCREEN on, ours", "USBSCREEN <why it ended>" */
 static bool sim_screen;
 void cg_screen_stop(char const *why)
 {
@@ -821,10 +822,10 @@ cg_cable_t cg_cable_state(void)
 bool cg_usb_session(cg_usb_kind_t kind)
 {
     if(cg_usb_cable() < 0) return false;
-    if(kind == CG_USB_RECEIVER) {
+    if(kind == CG_USB_RECEIVER || kind == CG_USB_VIEWER) {
         if(cg_usb_cable() != 1) return false;
         sim_screen = true;
-        if(textlog) fprintf(stderr, "USBSCREEN on\n");
+        if(textlog) fprintf(stderr, kind == CG_USB_VIEWER ? "USBSCREEN on, ours\n" : "USBSCREEN on\n");
         return true;
     }
     cg_screen_stop("for Casio's screen");

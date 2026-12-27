@@ -15,12 +15,13 @@ int cg_usb_cable(void);
      CG_USB_UPDATE  0x800E9674, what System > OS Update runs: its screens, its wait for the computer
      CG_USB_RECEIVER  Screen Receiver: not Casio's code, which can only show Casio's own screens (docs/ARCHITECTURE.md), but ours that
                     speaks the same to the computer. Returns at once, and goes on until cg_screen_stop() or the cable goes (cable.h)
+     CG_USB_VIEWER  the same for our own program on the computer (tools/screenview_pc.py): faster, all 396 x 224 (scrfast.h)
    Before it, draw what its screens go over (the middle 384 x 216 of the screen, an empty page in Casio's colours) without
    showing it: it is put on the panel exactly where the OS draws. Returns when the session has ended or was left; the add-in
    then draws again and rereads its files. False at once, nothing done: another OS, or the rig replays keys (cg_files_sandbox).
    An add-in that runs from flash comes back only if its file is as it was (usbguard.S); else the calculator restarts: save
    what is unsaved before calling. */
-typedef enum { CG_USB_FLASH, CG_USB_UPDATE, CG_USB_RECEIVER } cg_usb_kind_t;
+typedef enum { CG_USB_FLASH, CG_USB_UPDATE, CG_USB_RECEIVER, CG_USB_VIEWER } cg_usb_kind_t;
 bool cg_usb_session(cg_usb_kind_t kind);
 /* Weak: dupdate(). An add-in that changes the colours on the way to the panel shows gint's screen as it is here */
 void cg_panel_plain(void);

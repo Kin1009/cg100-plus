@@ -185,7 +185,7 @@ v110idletest 0 54 0 image emulator
 v110implicittest 66 14 38 image
 v110keystest 54 1430 116 image
 v110learntest 116 5 16 image
-v110linktest 54 0 48
+v110linktest 57 0 278
 v110maths1test 118 0 8
 v110maths2test 119 0 9
 v110maths3test 80 0 7
@@ -257,7 +257,7 @@ v200qpicstest 412 0 12
 v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
-v200screentest 82 0 18
+v200screentest 108 0 80
 v200selftest 417 0 11
 v200selftestemu 0 1 0 image
 v200smoothtest 346 8 10 image
@@ -279,6 +279,9 @@ v210castest 0 1 0 image
 v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
+v210recvtest 235 0 13
+v210viewtest 108 0 23
+v211usbtest 320 0 25
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

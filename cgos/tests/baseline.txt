@@ -140,7 +140,7 @@ v110geomtest 78 78
 v101geom3test 25 25
 v101conictest 1059 1182
 v110conictest 112 112
-v110linktest 54 54
+v110linktest 57 57
 v110idletest 54 54
 v110ontest 25 25
 v110fixtest 98 98
@@ -229,7 +229,7 @@ v200crashtest 71 71
 v200kinfixtest 140 140
 memfilestest 273 273
 v200usbtest 163 163
-v200screentest 82 82
+v200screentest 108 108
 v200screenemu 37 37
 v200stoptest 314 314
 v200g3dtest 203 203
@@ -287,3 +287,6 @@ v200pridetest 417 417
 questtopictest 140 140
 v200subjsearchtest 287 287
 v201homekeystest 24 24
+v210recvtest 235 235
+v210viewtest 108 108
+v211usbtest 320 320
