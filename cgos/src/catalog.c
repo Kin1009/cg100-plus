@@ -84,7 +84,7 @@ static char const *row_name(uint16_t n)
 static int char_len(char const *s)
 {
     uint8_t c = (uint8_t)s[0];
-    return (c == 0x7f || (c >= 0xe5 && c <= 0xe7)) && s[1] ? 2 : 1;
+    return (c == 0x7f || (c >= 0xe5 && c <= 0xe9)) && s[1] ? 2 : 1;
 }
 
 static uint16_t char_code(char const *s)
@@ -4268,7 +4268,7 @@ static char const *home_key_text(int k)
     for(unsigned i = 0; i < sizeof key; i++) if(k == key[i]) return text[i];
     return NULL;
 }
-static bool lead_byte(unsigned char c) { return c == 0x7f || c == 0xe5 || c == 0xe6 || c == 0xe7 || c == 0xf7 || c == 0xf9; }
+static bool lead_byte(unsigned char c) { return c == 0x7f || c == 0xe5 || c == 0xe6 || c == 0xe7 || c == 0xe9 || c == 0xf7 || c == 0xf9; }
 
 /* PFIX4: a screen or a hint picked: true for HOME; *typed: what it gave is in Calculate's line
    (V110SEARCH: shared by HOME's search, where Calculate then opens) */

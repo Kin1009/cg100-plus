@@ -99,7 +99,7 @@ static int rich(int x, int y, char const *s, bool draw)
             continue;
         }
         int n = 0;              /* (V200LANGTEXT: over Casio's two-byte codes: an e with a grave ends in the byte of a tab) */
-        while(s[n] && s[n] != '[' && s[n] != '{' && s[n] != '\t') n += (((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe8) || s[n] == 0x7f) && s[n + 1] ? 2 : 1;
+        while(s[n] && s[n] != '[' && s[n] != '{' && s[n] != '\t') n += (((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe9) || s[n] == 0x7f) && s[n + 1] ? 2 : 1;
         if(!n) n = 1;                   /* a lone [ or { */
         if(n > (int)sizeof buf - 1) n = sizeof buf - 1;
         memcpy(buf, s, n);

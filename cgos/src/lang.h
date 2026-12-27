@@ -19,7 +19,8 @@
 #include <gint/display.h>
 #include "osfont.h"
 
-enum { LANG_EN, LANG_FR, LANG_ES, LANG_PT, LANG_IT, LANG_NL, LANG_COUNT };      /* the OS's own numbers */
+/* the OS's own numbers; after them, those the OS has not (V200VI: Vietnamese, all its words in CG100+'s own file) */
+enum { LANG_EN, LANG_FR, LANG_ES, LANG_PT, LANG_IT, LANG_NL, LANG_VI, LANG_COUNT, LANG_OS_COUNT = LANG_VI };
 
 extern uint8_t lang_cur;                /* the language on show */
 
