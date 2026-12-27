@@ -1223,6 +1223,7 @@ nth term=%s
 nth term=⑥0+⑥1(n-1)=⑥2
 ocbi @%0
 ocbp @%0
+ocbwb @%0
 off-black
 off-crt
 off-still

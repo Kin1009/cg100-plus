@@ -427,11 +427,11 @@ bool part_quiet_(late_t const *p, char const *name)
    there would not be that much, they go now, the one used least recently first */
 static void trim(void)
 {
-    #define FORMS_(i) (!strcmp(part_list[i].file, "CGMATHS.CGP") || !strcmp(part_list[i].file, "CGFURTH.CGP"))
-    uint32_t need = 176 * 1024;         /* (with Formulas, which it doesn't open: 256 KB of work, and some) */
+    #define FORMS_(i) (!strcmp(part_list[i].name, "solve") || !strcmp(part_list[i].name, "furth") || !strcmp(part_list[i].name, "cas"))
+    uint32_t need = 400 * 1024;         /* (256 KB of work, what lies between the blocks, and some for the screens) */
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) {
         if(open_[i].raw && busy(&part_list[i])) return;
-        if(FORMS_(i)) need += (uint32_t)part_list[i].len;
+        if(FORMS_(i)) need += (uint32_t)part_list[i].len + (open_[i].vars ? 0 : (uint32_t)(part_list[i].vars_end - part_list[i].vars) + 2 * PAGE);
     }
     while(1) {
         mem_area_t a;

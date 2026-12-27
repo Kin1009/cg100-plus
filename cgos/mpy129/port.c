@@ -27,6 +27,11 @@
 extern char *mpy129_heap;
 extern int mpy129_heap_n;
 extern uint8_t *mpy129_pystack;
+#ifndef __sh__          /* (the PC's test programs have the interpreter without py_run.c) */
+__attribute__((weak)) char *mpy129_heap;
+__attribute__((weak)) int mpy129_heap_n;
+__attribute__((weak)) uint8_t *mpy129_pystack;
+#endif
 #define heap mpy129_heap
 #define heap_n mpy129_heap_n
 #define pystack mpy129_pystack
