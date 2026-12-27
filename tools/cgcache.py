@@ -82,6 +82,7 @@ def seed(name, to):
     with lto_lock(fcntl.LOCK_SH):
         shutil.rmtree(to, ignore_errors=True)
         clone(kept, to)
+        if os.path.exists(kept + '.unit'): shutil.copy(kept + '.unit', os.path.dirname(to) + '/cold_unit.txt')      # (else coldlink.py links once more to find it)
 
 
 def save(name, frm):
@@ -96,6 +97,8 @@ def save(name, frm):
         clone(frm, new)
         if os.path.exists(kept): os.rename(kept, old)
         os.rename(new, kept)
+        unit = os.path.dirname(frm) + '/cold_unit.txt'
+        if os.path.exists(unit): shutil.copy(unit, kept + '.unit')
         shutil.rmtree(old, ignore_errors=True)
 
 

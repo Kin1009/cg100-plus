@@ -21,7 +21,7 @@ PARTS (V200CORE, docs/ARCHITECTURE.md): packs that are not in the add-in but in 
 addresses nothing else has. part_objects() renames the functions of a part that anything else names, and stubs() makes small functions
 with their old names in the add-in: they open the part (cgos/src/parts.c) and go on to it. write_parts() writes the files, parts/*.CGP,
 and parts/parts.json for whoever sends them."""
-import hashlib, importlib.util, json, os, re, shutil, struct, subprocess, sys, zlib
+import concurrent.futures, hashlib, importlib.util, json, os, re, shutil, struct, subprocess, sys, zlib
 dfl, cmd = sys.argv[1], sys.argv[2:]
 if '-o' not in cmd: sys.exit(subprocess.call(cmd))
 out = cmd[cmd.index('-o') + 1]
@@ -87,6 +87,29 @@ stub = {}       # {name of the part: its functions that others name}
 light = {}      # ... and those that other parts name
 reach = {}      # {name of the part: the parts it calls}
 kept_out = {}   # {name of the part: (bytes of its variables in the add-in's static RAM, of all)}
+def side_by_side(f, xs):
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as pool: return list(pool.map(f, xs))
+
+named_in = {}   # {object: its lines of gcc-nm}
+def nm(o):
+    """what is named in an object. All of the link that were not asked about yet, side by side: one program each was most of the link's time"""
+    if o not in named_in:
+        rest = list(dict.fromkeys([o] + [x for x in objs if x not in named_in]))
+        n = os.cpu_count() or 4
+        def ask(some):
+            if not some: return
+            lines = subprocess.check_output([gcc + '-nm'] + some, text=True).splitlines()
+            if len(some) == 1: got = {some[0]: lines}
+            else:                   # ("name:" before each one's)
+                got, x = {}, None
+                for l in lines:
+                    if l.endswith(':') and l[:-1] in some: x = got.setdefault(l[:-1], [])
+                    elif l: x.append(l)
+                if len(got) != len(some): sys.exit('coldlink: gcc-nm left out ' + ', '.join(set(some) - set(got)))
+            named_in.update(got)
+        side_by_side(ask, [rest[i::n] for i in range(n)])
+    return named_in[o]
+
 def part_objects():
     """the objects of each part copied to parts/obj with those functions renamed (_f to __pt_f), and the link command changed to them"""
     global cmd, objs
@@ -100,13 +123,15 @@ def part_objects():
             for o in hit: owner[o] = n
     makes, tables, uses, bss, there = {}, {}, set(), {}, {}
     for o in objs:
-        for l in subprocess.check_output([gcc + '-nm', o], text=True).splitlines():
+        for l in nm(o):
             s = l.split()
             if len(s) >= 2 and s[-2] in 'Uw': uses.add((s[-1], o))
             elif o in owner and len(s) >= 2 and s[-2] in 'TW': makes[s[-1]] = owner[o]
             elif o in owner and len(s) >= 2 and s[-2] in 'RV': tables[s[-1]] = owner[o]
             elif o in owner and len(s) >= 2 and s[-2] in 'BC': bss[s[-1]] = o
-        if o in owner: there[o] = {x[1]: int(x[2], 16) for x in (l.split() for l in subprocess.check_output([objcopy[:-4] + 'dump', '-h', o], text=True).splitlines()) if len(x) > 6 and x[1].startswith('.bss')}
+    def variables(o): return {x[1]: int(x[2], 16) for x in (l.split() for l in subprocess.check_output([objcopy[:-4] + 'dump', '-h', o], text=True).splitlines()) if len(x) > 6 and x[1].startswith('.bss')}
+    mine = [o for o in objs if o in owner]
+    there.update(zip(mine, side_by_side(variables, mine)))
     for s, o in sorted(uses):
         if s in tables and owner.get(o) != tables[s] and s[1:] not in read: sys.exit('coldlink: %s reads %s, which is in the part %s: only its functions can be used from outside' % (o, s, tables[s]))
         if s in makes and owner.get(o) != makes[s]: (light if o in owner else stub).setdefault(makes[s], set()).add(s)
@@ -121,12 +146,15 @@ def part_objects():
             shared[bss[s]].add('.bss.' + s[1:])
     for n in part_file: kept_out[n] = (sum(there[o][s] for o in owner if owner[o] == n for s in shared[o]), total[n])
     new, named = {}, {s: n for s, n in makes.items() if s in stub.get(n, ()) or s in light.get(n, ())}
-    for o, n in owner.items():
-        c = new[o] = 'parts/obj/' + o.lstrip('/')
+    for o in owner: new[o] = 'parts/obj/' + o.lstrip('/')
+    def renamed(on):
+        o, n = on
+        c = new[o]
         os.makedirs(os.path.dirname(c), exist_ok=True)
         # (its own functions _f are __pt_f from here on; those of other parts it calls by their light stubs, __pl_f)
         subprocess.check_call([objcopy] + [a for s in sorted(named) if named[s] == n or (s, o) in uses for a in ('--redefine-sym', '%s=__p%s%s' % (s, 't' if named[s] == n else 'l', s))]
             + [a for s in sorted(shared[o]) for a in ('--rename-section', '%s=.bss_shared.%s' % (s, s[5:] or 'all'))] + [o, c])
+    side_by_side(renamed, owner.items())
     out_cmd = []
     for i, c in enumerate(cmd):
         if c.startswith('@'):
@@ -417,7 +445,7 @@ def coded():
     if len([o for o in objs if pack(o)]) != len(files): sys.exit('coldlink: LATE_CODE: a file is not in the link')
     makes, uses = {}, []
     for o in objs:
-        for l in subprocess.check_output([gcc + '-nm', o], text=True).splitlines():
+        for l in nm(o):
             s = l.split()
             if pack(o) and s[-2] in 'TW': makes[s[-1]] = pack(o)
             if s[-2] in 'Uw': uses.append((s[-1], o))
@@ -432,7 +460,7 @@ def coded():
     print('coldlink: the code of %d file%s in a pack, %d functions others may name, all in the same pack' % (len(files), 's' * (len(files) > 1), len(makes)))
 coded()
 if part_file: part_objects()
-keep_list = sorted({l.split()[-1][11:] for o in objs if 'parts/obj/' in o for l in subprocess.check_output([gcc + '-nm', o], text=True).splitlines() if len(l.split()) == 3 and l.split()[-1].startswith('_part_keep_')})
+keep_list = sorted({l.split()[-1][11:] for o in objs if 'parts/obj/' in o for l in nm(o) if len(l.split()) == 3 and l.split()[-1].startswith('_part_keep_')})
 cmd += ['-Wl,-u,_part_keep_' + k for k in keep_list]
 if not lto and script is not None: sys.exit('coldlink: no link-time optimised files in cold.ld')
 empty = {n: (0, b'\0' * 4) for n in [''] + late}
