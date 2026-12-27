@@ -2756,3 +2756,141 @@ greater than	lớn hơn
 less than	nhỏ hơn
 greater than or equal	lớn hơn hoặc bằng
 modulus	giá trị tuyệt đối
+An equation stays true when you do the same to both sides. Taking this away leaves the letter with less around it	Làm như nhau ở hai vế thì phương trình vẫn đúng. Bớt số này đi, quanh ẩn còn ít thứ hơn
+An equation stays true when you do the same to both sides. Adding this cancels what was taken away	Làm như nhau ở hai vế thì phương trình vẫn đúng. Cộng số này để khử số đã bị trừ
+The same is taken from both sides, so the smaller side stays the smaller one	Trừ cùng một số ở hai vế, nên vế nhỏ hơn vẫn nhỏ hơn
+The same is added to both sides, so the smaller side stays the smaller one	Cộng cùng một số vào hai vế, nên vế nhỏ hơn vẫn nhỏ hơn
+Both sides are divided by the same positive number, so the smaller side stays the smaller one	Chia hai vế cho cùng một số dương, nên vế nhỏ hơn vẫn nhỏ hơn
+Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying	Chia hai vế cho cùng một số (khác 0) thì chúng vẫn bằng nhau. Việc này khử phép nhân
+Multiplying both sides by the same thing (not 0) keeps them equal. It gets rid of the fraction	Nhân hai vế với cùng một biểu thức (khác 0) thì vẫn bằng nhau. Cách này khử mẫu số
+The inverse times the matrix is the identity, so the unknowns are left alone. The order matters for matrices	Ma trận nghịch đảo nhân ma trận là ma trận đơn vị, nên còn lại các ẩn. Với ma trận, thứ tự quan trọng
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So the sign has to turn round	Chia cho số âm làm đảo thứ tự: 2 < 3 nhưng -2 > -3. Nên dấu phải đổi chiều
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So both signs turn round	Chia cho số âm làm đảo thứ tự: 2 < 3 nhưng -2 > -3. Nên cả hai dấu đổi chiều
+All three parts are divided by the same positive number, so their order stays the same	Cả ba phần được chia cho cùng một số dương, nên thứ tự giữ nguyên
+The same is added to all three parts, so their order stays the same	Cộng cùng một số vào cả ba phần, nên thứ tự giữ nguyên
+The same is taken from all three parts, so their order stays the same	Trừ cùng một số ở cả ba phần, nên thứ tự giữ nguyên
+A factor divides exactly, with nothing left over. The other bracket is what the division gives	Một nhân tử chia hết, không dư. Ngoặc còn lại là thương của phép chia
+The number in front multiplies every term in the bracket, not only the first one	Số đứng trước nhân với mọi hạng tử trong ngoặc, không chỉ số đầu tiên
+First every term in the bracket is multiplied, then the terms of the same kind are added together	Trước hết nhân vào mọi hạng tử trong ngoặc, rồi cộng các hạng tử cùng loại
+Terms with the same letter and power count the same thing, so they can be added: 2x + 3x = 5x	Các hạng tử cùng chữ và cùng số mũ đếm cùng một thứ, nên cộng được: 2x + 3x = 5x
+Taking the right side away from both sides leaves 0 there. A product that is 0 can be solved bracket by bracket	Trừ vế phải ở cả hai vế thì vế phải là 0. Tích bằng 0 giải được bằng cách xét từng ngoặc
+Taking the right side away from both sides leaves 0 there. Then it can be factorised or put in the formula	Trừ vế phải ở cả hai vế thì vế phải là 0. Khi đó phân tích thành nhân tử hoặc dùng công thức nghiệm
+A sum written as a product, with the same value for every x. Multiply the brackets out to check it	Một tổng viết thành tích, có cùng giá trị với mọi x. Nhân các ngoặc ra để kiểm tra
+Each pair has a common factor. The bracket left over is the same both times, so it can be taken out too	Mỗi cặp có một thừa số chung. Ngoặc còn lại giống nhau cả hai lần, nên cũng đặt ra ngoài được
+Two numbers that multiply to 0: at least one of them is 0. So each bracket gives an answer	Hai số nhân nhau bằng 0 thì ít nhất một số bằng 0. Vậy mỗi ngoặc cho một đáp án
+A square is 0 only when what is squared is 0. The answer counts as a repeated root	Bình phương bằng 0 chỉ khi số được bình phương bằng 0. Đáp án này là nghiệm kép
+If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Nếu không thừa số nào bằng 0 thì tích cũng khác 0. Nên xét riêng từng thừa số
+It is completing the square done once for all a, b and c. It works for every quadratic equation	Đó là cách bù bình phương làm một lần cho mọi a, b, c. Dùng được cho mọi phương trình bậc hai
+This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	Đây là biểu thức dưới căn trong công thức. Lớn hơn 0: hai nghiệm, bằng 0: nghiệm kép, nhỏ hơn 0: vô nghiệm thực
+b\xe5\xc2-4ac is under the root in the quadratic formula. Above 0: two roots, 0: one, below 0: no real roots	b\xe5\xc2-4ac nằm dưới căn trong công thức nghiệm. Lớn hơn 0: hai nghiệm, bằng 0: một, nhỏ hơn 0: vô nghiệm thực
+The formula needs the square root of this number. No real number has a negative square	Công thức cần căn bậc hai của số này. Không số thực nào có bình phương âm
+A positive number has two square roots, because (-3)\xe5\xc2 and 3\xe5\xc2 are both 9. So there are two answers	Số dương có hai căn bậc hai, vì (-3)\xe5\xc2 và 3\xe5\xc2 đều bằng 9. Nên có hai đáp án
+If two sides are equal, their squares are equal. It can bring in extra answers, so put each one in the equation	Hai vế bằng nhau thì bình phương bằng nhau. Việc này có thể sinh nghiệm thừa, nên thử lại từng nghiệm
+A log or a square root of a negative is no real number. So this value can't be put in the equation you started with	Log hay căn bậc hai của số âm không là số thực. Nên giá trị này không thay vào phương trình ban đầu được
+It solves the squared or rearranged equation, but not the one you started with. Put it in to see	Nó thỏa phương trình đã bình phương hay biến đổi, nhưng không thỏa phương trình đầu. Thay vào để thấy
+Something in the equation has no value here, such as a division by 0. So it can't be a solution	Có chỗ trong phương trình không có giá trị tại đây, ví dụ chia cho 0. Nên nó không là nghiệm
+Every term of the first bracket multiplies every term of the second one. None may be left out	Mỗi hạng tử của ngoặc thứ nhất nhân với mọi hạng tử của ngoặc thứ hai. Không được bỏ sót
+Three brackets are done two at a time. The order makes no difference to the result	Ba ngoặc được nhân từng hai một. Thứ tự không làm đổi kết quả
+What the first brackets gave is multiplied by the next one, every term by every term	Kết quả của các ngoặc đầu được nhân với ngoặc tiếp theo, mọi hạng tử với mọi hạng tử
+A square means the bracket times itself. (a+b)\xe5\xc2 is not a\xe5\xc2+b\xe5\xc2: the middle terms are needed	Bình phương là ngoặc nhân với chính nó. (a+b)\xe5\xc2 không phải a\xe5\xc2+b\xe5\xc2: cần cả hạng tử giữa
+A power means the bracket times itself that many times	Lũy thừa nghĩa là ngoặc nhân với chính nó bấy nhiêu lần
+With a number in front of x\xe5\xc2 they multiply to first times last. Then the middle term splits into pairs with one bracket	Khi có hệ số trước x\xe5\xc2, chúng nhân ra bằng đầu nhân cuối. Rồi hạng tử giữa tách thành hai, ghép với một ngoặc
+(x+p)(x+q) is x\xe5\xc2+(p+q)x+pq. So p and q add to the middle number and multiply to the last one	(x+p)(x+q) là x\xe5\xc2+(p+q)x+pq. Vậy p và q có tổng là số ở giữa và tích là số cuối
+The two parts add up to the middle term, so nothing has changed. Now it can be factorised in pairs	Hai phần cộng lại bằng hạng tử giữa, nên không có gì thay đổi. Giờ phân tích theo nhóm được
+(a-b)(a+b) is a\xe5\xc2-b\xe5\xc2, because the middle terms ab and -ab cancel	(a-b)(a+b) là a\xe5\xc2-b\xe5\xc2, vì hai hạng tử giữa ab và -ab triệt tiêu
+Every term can be divided by it, so it goes in front of a bracket. Multiply out to check	Mọi hạng tử đều chia hết cho nó, nên đặt nó ra trước ngoặc. Nhân ra để kiểm tra
+Every term can be divided by it, so it goes in front of a bracket	Mọi hạng tử đều chia hết cho nó, nên đặt nó ra trước ngoặc
+A number in front can be kept outside while you work on the rest. It multiplies the result at the end	Có thể để số đứng trước ở ngoài khi làm phần còn lại. Cuối cùng nó nhân vào kết quả
+The factor theorem: if x = a makes a polynomial 0, then x-a is a factor of it	Định lý nhân tử: nếu x = a làm đa thức bằng 0 thì x-a là một nhân tử của nó
+(x+h)\xe5\xc2 is x\xe5\xc2+2hx+h\xe5\xc2. So h is half the number in front of x, and h\xe5\xc2 has to be taken away again	(x+h)\xe5\xc2 là x\xe5\xc2+2hx+h\xe5\xc2. Vậy h là nửa hệ số của x, và phải trừ h\xe5\xc2 đi
+The x terms are written as one square, so x is in one place only. What was added is taken away again	Các hạng tử chứa x viết thành một bình phương, nên x chỉ ở một chỗ. Phần đã cộng được trừ lại
+A square is never below 0. The curve turns where the square is 0, and the number outside is its height there	Bình phương không bao giờ âm. Đường cong đổi chiều khi bình phương bằng 0, số bên ngoài là độ cao tại đó
+Top and bottom are divided by the same factor. That is allowed where the factor is not 0	Chia tử và mẫu cho cùng một nhân tử. Được phép khi nhân tử đó khác 0
+Multiplying top and bottom by the same thing is multiplying by 1, so the value stays the same	Nhân tử và mẫu với cùng một biểu thức là nhân với 1, nên giá trị không đổi
+Both sides are multiplied by the bottom, which is not 0. So they stay equal	Nhân hai vế với mẫu số, là số khác 0. Nên chúng vẫn bằng nhau
+Both sides are multiplied by the whole bottom. In each part its own bracket cancels	Nhân hai vế với cả mẫu chung. Ở mỗi phần, ngoặc của nó được rút gọn
+Both equations are true at the same time. So the value found in one can be used in the other	Cả hai phương trình cùng đúng. Nên giá trị tìm được ở phương trình này dùng được ở phương trình kia
+What is true for every x is true for this one. It is chosen so that all but one letter disappear	Điều đúng với mọi x thì đúng với giá trị này. Chọn nó để chỉ còn lại một chữ
+Two polynomials that are equal for every x have the same number in front of each power	Hai đa thức bằng nhau với mọi x thì có cùng hệ số ở mỗi bậc
+One fraction split into a sum of simpler ones with the same value. Put them over one bottom to check	Một phân thức tách thành tổng các phân thức đơn giản cùng giá trị. Quy đồng để kiểm tra
+Nothing is left over, so the bracket divides exactly: it is a factor	Không còn dư, nên ngoặc chia hết: nó là một nhân tử
+Equal things added to equal things are equal. The letter with opposite signs cancels	Cộng hai vế bằng nhau thì được hai vế bằng nhau. Ẩn có hệ số trái dấu triệt tiêu
+Equal things taken from equal things leave equal things. The letter with the same number in front cancels	Trừ hai vế bằng nhau thì được hai vế bằng nhau. Ẩn có cùng hệ số triệt tiêu
+Both equations are true at the same time, so what one says about a letter can be used in the other	Cả hai phương trình cùng đúng, nên điều một phương trình nói về một chữ dùng được trong phương trình kia
+A letter can be replaced by anything that is equal to it	Một chữ có thể được thay bằng bất cứ thứ gì bằng nó
+The same is done to both sides, so they stay equal. The letter you want ends up on its own	Làm như nhau ở hai vế nên vẫn bằng nhau. Chữ cần tìm cuối cùng đứng một mình
+The sign can only change where the two sides are equal or have no value. So one test in each part is enough	Dấu chỉ đổi khi hai vế bằng nhau hoặc không có giá trị. Nên mỗi khoảng chỉ cần thử một lần
+One number from this part was tried and fits. The sign does not change inside a part, so all of it fits	Một số trong khoảng này thử thấy đúng. Dấu không đổi trong khoảng, nên cả khoảng đều đúng
+One number from this part was tried and it is no solution. The sign stays the same inside a part, so none of it is	Một số trong khoảng này thử thấy không phải nghiệm. Dấu không đổi trong khoảng, nên cả khoảng đều không
+Equal positive numbers have equal logs. A log brings the unknown down from the power	Hai số dương bằng nhau thì log bằng nhau. Lấy log đưa ẩn từ số mũ xuống
+A law of logs: ln(a^n) is n ln(a). The power counts how many times ln(a) is added	Tính chất log: ln(a^n) bằng n ln(a). Số mũ đếm số lần cộng ln(a)
+A law of logs: log(a^n) is n log(a)	Tính chất log: log(a^n) bằng n log(a)
+Laws of logs: n log(a) is log(a^n), and log(a)+log(b) is log(ab)	Tính chất log: n log(a) là log(a^n), và log(a)+log(b) là log(ab)
+A law of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Tính chất log: log(a)+log(b) là log(ab), vì nhân thì cộng số mũ của cơ số
+A law of logs: log(a)-log(b) is log(a/b), because powers of the base are subtracted when you divide	Tính chất log: log(a)-log(b) là log(a/b), vì chia thì trừ số mũ của cơ số
+Laws of logs: a sum of logs is the log of the product, a difference is the log of the quotient	Tính chất log: tổng các log là log của tích, hiệu là log của thương
+Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Các số dương khác nhau có log khác nhau. Nên nếu log bằng nhau thì hai số bằng nhau
+The same base to two different powers gives different numbers. So the powers must be equal	Cùng cơ số với hai số mũ khác nhau cho hai số khác nhau. Nên hai số mũ phải bằng nhau
+Laws of logs: k log(a) is log(a^k), and log(a)+log(b) is log(ab)	Tính chất log: k log(a) là log(a^k), và log(a)+log(b) là log(ab)
+A log says which power of the base gives the number. So the number is the base to that power	Log cho biết cơ số phải mũ mấy để được số đó. Vậy số đó bằng cơ số mũ bấy nhiêu
+log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	log cơ số a của b là ln(b)/ln(a): cả hai hỏi a nhân mấy lần thì được b
+The matching root undoes a power. With an even power there are two, plus and minus	Căn tương ứng khử lũy thừa. Với số mũ chẵn có hai căn, dương và âm
+The matching root undoes a power. An odd power has exactly one real root	Căn tương ứng khử lũy thừa. Số mũ lẻ có đúng một căn thực
+First everything else is moved away from the power, the same on both sides. Then the power can be undone	Trước hết chuyển mọi thứ khác ra khỏi lũy thừa, làm như nhau ở hai vế. Rồi mới khử lũy thừa
+The same part appears more than once. One letter in its place makes the equation a simpler one	Cùng một phần xuất hiện nhiều lần. Đặt một chữ thay nó thì phương trình đơn giản hơn
+With U in place of the repeated part it is an ordinary quadratic. Afterwards U is put back	Đặt U thay phần lặp lại thì được phương trình bậc hai thường. Sau đó thay U trở lại
+Each value of U is put back to find x. U was only a short name	Thay từng giá trị của U trở lại để tìm x. U chỉ là tên viết tắt
+Every step can be read backwards too. So this value solves the equation, and nothing else does	Mỗi bước đều suy ngược được. Nên giá trị này thỏa phương trình, và không giá trị nào khác
+The gradient of a sum is the sum of the gradients. So each term can be done on its own	Đạo hàm của một tổng là tổng các đạo hàm. Nên làm riêng từng hạng tử
+Each term by the rule for its kind. A power: multiply by it, then make it 1 less. A plain number has gradient 0	Mỗi hạng tử theo quy tắc của loại đó. Lũy thừa: nhân với số mũ, rồi giảm mũ đi 1. Hằng số có đạo hàm 0
+A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Căn là lũy thừa phân số và 1/x là x mũ -1. Khi đó một quy tắc dùng cho tất cả
+The rule for powers: x^n has the gradient n x^(n-1). A number in front stays there	Quy tắc lũy thừa: đạo hàm của x^n là n x^(n-1). Hệ số phía trước giữ nguyên
+Both factors change with x. So: u times the change of v, plus v times the change of u	Cả hai thừa số đều đổi theo x. Nên: u nhân độ đổi của v, cộng v nhân độ đổi của u
+While x moves a little, u and v both change. Each change is multiplied by the other factor, then they are added	Khi x đổi một chút, u và v đều đổi. Mỗi độ đổi nhân với thừa số kia, rồi cộng lại
+For a fraction u/v. It is the product rule for u times 1/v, written over one bottom	Với phân thức u/v. Đó là quy tắc tích cho u nhân 1/v, viết trên một mẫu
+The quotient rule. The order on top matters: v du/dx comes first, u dv/dx is taken away	Quy tắc thương. Thứ tự ở tử quan trọng: v du/dx đứng trước, u dv/dx bị trừ
+A function inside another one. Differentiate the outside with the inside as u, then multiply by the change of u	Hàm lồng trong hàm. Đạo hàm hàm ngoài với phần trong là u, rồi nhân với đạo hàm của u
+How fast one thing changes with another, multiplied along the chain. Two of the rates give the third	Tốc độ đại lượng này đổi theo đại lượng kia, nhân dọc theo chuỗi. Hai tốc độ cho tốc độ thứ ba
+y changes dy/du times as fast as u, and u changes du/dx times as fast as x. So the rates are multiplied	y đổi nhanh gấp dy/du lần u, và u đổi gấp du/dx lần x. Nên nhân hai tốc độ
+The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	Đặt phần trong là u để hàm ngoài thành hàm đơn giản của u. Có thể đạo hàm riêng nó
+The second derivative is the gradient of the gradient. It says how the curve bends	Đạo hàm cấp hai là đạo hàm của đạo hàm. Nó cho biết đường cong uốn thế nào
+Differentiating a sum is done term by term, and integrating undoes it. So each term can be done on its own	Đạo hàm một tổng làm từng hạng tử, và tích phân là phép ngược lại. Nên làm riêng từng hạng tử
+Integrating undoes differentiating. Differentiate the right side and you get what was inside	Tích phân là phép ngược của đạo hàm. Đạo hàm vế phải sẽ được biểu thức bên trong
+It undoes the rule for differentiating a power. Differentiate the result to check it	Nó là quy tắc đạo hàm lũy thừa làm ngược lại. Đạo hàm kết quả để kiểm tra
+It is a derivative you know, read backwards. The formula booklet has a list of them	Đây là một đạo hàm đã biết, đọc ngược lại. Bảng công thức có danh sách các đạo hàm này
+It is in the list every course uses. It is proved once and then used	Nó nằm trong danh sách mà khóa học nào cũng dùng. Được chứng minh một lần rồi cứ thế dùng
+The product rule read backwards. u is chosen so that it gets simpler when it is differentiated	Quy tắc tích đọc ngược lại. Chọn u sao cho đạo hàm của nó đơn giản hơn
+The product rule read backwards: the integral of u dv/dx is uv minus the integral of v du/dx	Quy tắc tích đọc ngược: tích phân của u dv/dx bằng uv trừ tích phân của v du/dx
+It is simpler than the one before, because u has lost a power. So the same rule is used once more	Nó đơn giản hơn bước trước vì u đã giảm một bậc. Nên dùng lại quy tắc đó lần nữa
+Differentiating would multiply by this number, so integrating divides by it	Đạo hàm sẽ nhân với số này, nên tích phân thì chia cho nó
+Every x has to be written with U before integrating, and dx too	Mọi x phải được viết theo U trước khi tích phân, kể cả dx
+The chain rule read backwards. The inside becomes U, and dx is replaced by dU over the derivative of U	Quy tắc hàm hợp đọc ngược. Phần trong thành U, và dx thay bằng dU chia đạo hàm của U
+Everything with x is now written with U, dx too. The value of the integral stays the same	Mọi thứ chứa x giờ viết theo U, kể cả dx. Giá trị tích phân không đổi
+Both forms have the same value for every x. This one is easier to work with	Hai dạng có cùng giá trị với mọi x. Dạng này dễ làm việc hơn
+c stands for any number. It is there because the derivative of a number is 0, so any number could be added	c là một số bất kỳ. Có nó vì đạo hàm của hằng số bằng 0, nên cộng số nào cũng được
+A function whose derivative is what is under the integral sign. +c is left out: it would cancel	Một hàm có đạo hàm là biểu thức dưới dấu tích phân. Bỏ +c vì nó sẽ triệt tiêu
+The integral up to b less the one up to a leaves what lies between. A constant would cancel	Tích phân đến b trừ tích phân đến a còn lại phần nằm giữa. Hằng số sẽ triệt tiêu
+The integral up to the top number less the one up to the bottom number leaves what lies between	Tích phân đến cận trên trừ tích phân đến cận dưới còn lại phần ở giữa
+Added up for every r, everything between the first and the last cancels	Cộng theo mọi r, mọi thứ giữa số đầu và số cuối triệt tiêu
+The integral in U, by the usual rules. Then U is replaced by what it stands for	Tích phân theo U bằng quy tắc thường dùng. Rồi thay U bằng biểu thức mà nó đại diện
+Everything else has been moved to the other side, the same on both. Now the angle can be found	Mọi thứ khác đã chuyển sang vế kia, làm như nhau ở hai vế. Giờ tìm được góc
+The inverse key gives this one angle. The symmetry of the graph gives the others	Phím ngược cho một góc này. Tính đối xứng của đồ thị cho các góc còn lại
+A matrix has an inverse exactly when its determinant is not 0, because the inverse is divided by it	Ma trận có nghịch đảo đúng khi định thức khác 0, vì nghịch đảo phải chia cho định thức
+The rows can stand for equations, and the order of equations doesn't matter. This brings a good number to the front	Các hàng có thể coi là phương trình, mà thứ tự phương trình không quan trọng. Đổi để có số tiện lên đầu
+A row can be divided by a number (not 0), like an equation. It makes the first number of the row 1	Có thể chia một hàng cho một số (khác 0), như phương trình. Việc này làm số đầu hàng bằng 1
+Taking a multiple of one row from another is what elimination does with equations. It makes the column 0	Trừ một bội của hàng này khỏi hàng kia là phép khử trong hệ phương trình. Nó làm cột đó bằng 0
+Every row starts with a 1, further right each time, and the rest of that column is 0. Nothing is left to do	Mỗi hàng bắt đầu bằng 1, lệch dần sang phải, phần còn lại của cột đó là 0. Không còn gì phải làm
+Every row starts with a 1, further right each time, with only 0 below it. Nothing is left to do	Mỗi hàng bắt đầu bằng 1, lệch dần sang phải, bên dưới chỉ có 0. Không còn gì phải làm
+Divide by the smallest prime that goes in, again and again. The primes you divided by are the factors	Chia cho số nguyên tố nhỏ nhất chia hết, lặp lại. Các số nguyên tố đã chia chính là thừa số
+sin, cos and tan repeat, so there are more answers than the calculator key gives. The range says which count	sin, cos, tan tuần hoàn, nên còn đáp án khác ngoài số máy cho. Khoảng đề bài quyết định đáp án nào tính
+With only one of sin, cos and tan left, the equation can be solved like one in x	Khi chỉ còn một trong sin, cos, tan, giải phương trình như với x
+sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos, tan lặp lại mỗi giá trị ở các góc khác. Tính đối xứng của đồ thị chỉ ra chỗ nào
+Only answers in the range that was asked for count	Chỉ tính các đáp án trong khoảng đề yêu cầu
+The determinant of a 2 by 2 matrix. It is how many times bigger the matrix makes an area	Định thức của ma trận 2 x 2. Nó cho biết ma trận phóng diện tích lên bao nhiêu lần
+Each number of the top row times the determinant left without its row and column, with signs + - +	Mỗi số ở hàng trên nhân định thức còn lại khi bỏ hàng và cột của nó, với dấu + - +
+If it is 0 the matrix squashes the plane or space flat and has no inverse	Nếu bằng 0, ma trận ép mặt phẳng hay không gian dẹt lại và không có nghịch đảo
+Multiply this by the matrix: ad-bc comes out on the diagonal and 0 elsewhere. So it only has to be divided by ad-bc	Nhân cái này với ma trận: ad-bc nằm trên đường chéo, chỗ khác là 0. Nên chỉ cần chia cho ad-bc
+The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det leaves the identity	Ma trận nhân cái này cho det trên đường chéo, chỗ khác là 0. Chia cho det được ma trận đơn vị
+Cross out the row and column of a number. The determinant of what is left is its minor	Bỏ hàng và cột của một số. Định thức phần còn lại là định thức con của nó
+The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded	Dấu xen kẽ + - + như bàn cờ. Đó là dấu của mỗi số khi khai triển định thức
+With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere	Đổi hàng thành cột, ma trận nhân cái này có định thức trên đường chéo, chỗ khác là 0
