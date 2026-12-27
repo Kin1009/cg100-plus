@@ -85,7 +85,7 @@ static char const *from(view_t const *v, char const *s)
 {
     for(int k = 0; k < v->left && *s; k++) {
         unsigned char c = *s;
-        s += (c == 0x7F || (c >= 0xE5 && c <= 0xE7)) && s[1] ? 2 : 1;
+        s += (c == 0x7F || (c >= 0xE5 && c <= 0xE9)) && s[1] ? 2 : 1;
     }
     return s;
 }
