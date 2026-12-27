@@ -21,6 +21,8 @@
  sin θ
  tan θ
  tan θ−
+ what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will
+ what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each also very more most only same other such any all both
 # Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
 #Big Data
 #Von Neumann, Harvard
@@ -848,6 +850,7 @@ Vout
 Vout'
 Vpp
 W=Fs cos θ, P=Fv
+WARNING a matrix under a fraction's line: 1/16*[[1,2],[3,4]] puts it behind\n
 Wanted near point: %s
 What was drawn is in Database, My files.\n
 When x = ⑥0: dy/dx = ⑥1 = ⑥2
@@ -870,7 +873,10 @@ Zst
 \xc2 = Σx ÷ n,  σ = √(Sxx ÷ n)
 `ang
 a and b: numbers
+a line of code over 39 characters
 a sin x+b cos x
+a table's row is too low
+a text outside the drawing
 a title for each group
 a(max)
 aaB-
@@ -897,6 +903,7 @@ bit s⁻¹
 bit/s
 brightness magnitude ratio brighter dimmer star intensity
 c(base)
+can't work out
 cdZ2
 cg-start
 cg-wake
@@ -979,6 +986,7 @@ det(M-λI) = 0
 distance=|AP×d|/
 dm³ min⁻¹
 dm³ mol⁻¹
+drawing at byte %d
 dsolvec(a, b, c[, f][, L=0][, Y=1][, D=0])
 dsolvesys(p, q, r, s[, x(0), y(0)]): x'=px+qy, y'=rx+sy
 du/d@=-sin(@), dv/d@=cos(@)
@@ -1030,6 +1038,8 @@ log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
 log\xe5\x25s
 m/min
+maths in a table: a cell that is one formula, $...$
+maths outside the drawing
 max
 mg sin %s
 mg sin θ
@@ -1065,6 +1075,8 @@ n=(log y2-log y1)/(log x2-log x1)
 name=%s\n
 name=Ocean
 ndf
+no such node
+not known
 not |not |not | and | and
 nth term: n: a whole number
 nth term=%s
@@ -1074,6 +1086,7 @@ ocbp @%0
 off-black
 off-crt
 off-still
+only 64 points a line
 oz%sKTC
 p-value=%s
 p-value=2×%s=%s
@@ -1196,6 +1209,7 @@ tanα
 tanθ=%s÷%s, θ=%s°
 tanθ=%s÷%s, θ=%s° %s %si
 text=#e0f0ff
+the line is too long: its end is not drawn. Two lines, or fewer points
 the mark's room
 the mark's rows
 thermistor constant resistance temperature exponential ntc initial

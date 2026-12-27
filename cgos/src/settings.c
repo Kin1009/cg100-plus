@@ -10,6 +10,7 @@
 #include "parts.h"
 #include "board.h"
 #include "subject.h"
+#include "notes.h"
 #include "numfmt.h"
 #include "osfont.h"
 #include "badges.h"
@@ -36,7 +37,7 @@
     [SI_ANIM] = 1, [SI_SPEED] = 1, [SI_3DAXES] = 1, [SI_BOX] = 1, [SI_3DLABEL] = 1, \
     [SI_ANGLEUNIT] = 1, [SI_LENUNIT] = 8, [SI_GEO_GRID] = 1, [SI_GEO_AXES] = 1, [SI_POWERMODE] = 1, [SI_LOWER] = 1, \
     [SI_OFFANIM] = 1, [SI_BATTWARN] = 1, [SI_HOMEQ] = 1, [SI_MENUANIM] = 1, [SI_ANIMSPEED] = 1, \
-    [SI_CARET] = 2, [SI_CARETBLINK] = 1, [SI_KEYREP] = 1, [SI_SELANIM] = 1, [SI_SMOOTHTEXT] = 1, [SI_TEXTSIZE] = 1, \
+    [SI_CARET] = 2, [SI_CARETBLINK] = 1, [SI_KEYREP] = 1, [SI_SELANIM] = 1, [SI_SMOOTHTEXT] = 1, [SI_TEXTSIZE] = 1, [SI_NOTESHOME] = 1, \
     [SI_SUBJ ... SI_SUBJ_LAST] = SUBJ_NO, [SI_SUBJ + SJ_MATHS] = SUBJ_ON(BD_AQA) }
 uint8_t set_v[SI_COUNT] = FACTORY;
 static uint8_t const factory[SI_COUNT] = FACTORY;
@@ -144,6 +145,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_OLDEXE]     = { "Old Calculations", "Copy\nWork Out Again=Redo", T_LIST },     /* V200STOP */
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
     [SI_CASHOME]    = { "CAS (Experimental)", NULL, T_TOG },         /* V210CAS */
+    [SI_NOTESHOME]  = { "Notes on HOME", NULL, T_TOG },              /* V210NOTES */
     [SI_BACKPIC]    = { "Background", NULL, T_TOG },         /* BACKPIC: a row of its own (sysapp.c) */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
@@ -254,7 +256,9 @@ static void push(void)
    Version 0 ("CG12", 12 bytes) is still read. A damaged file is ignored. */
 #define CFG_VALUES 80
 #define CFG_MORE   28       /* V200STOP, V200CARET: the values past the 80th, in a block of their own after the rest */
-_Static_assert(SI_COUNT < CFG_VALUES + CFG_MORE, "CG100P.CFG is full");
+#define CFG_SECOND (CFG_VALUES + CFG_MORE - 1)      /* the values in the first two parts */
+#define CFG_THIRD  11       /* BACKPIC: and the ones after these, in a third part, the same way */
+_Static_assert(SI_COUNT <= CFG_SECOND + CFG_THIRD, "CG100P.CFG is full");
 typedef struct { uint32_t magic; uint8_t angle, bigint, format_menu, complex, full, reasons, backlight, exactlog; } cfg0_t;
 typedef struct {
     uint32_t magic;
@@ -267,6 +271,10 @@ typedef struct {
    of its settings stay when somebody goes back a version (a larger count was taken for a damaged file). n: how many values the
    second part has. A file with only the first part, or a damaged second one: these start as they come */
 typedef struct { cfg_t c; uint8_t v[CFG_MORE - 1], n; uint32_t sum; } cfg2_t;
+/* BACKPIC: the third part, past what an older CG100+ reads or writes. Only there once one of its values is not the one it comes
+   with; then it stays, as save.c never makes a file shorter */
+typedef struct { cfg2_t f; uint8_t v[CFG_THIRD], n; uint32_t sum; } cfg3_t;
+static bool cfg_third;
 #define CFG0_MAGIC 0x43473132u      /* "CG12" */
 #define CFG_MAGIC  0x43473133u      /* "CG13" */
 #define CFG_VERSION 1
@@ -283,6 +291,13 @@ static uint32_t checksum2(cfg2_t const *f)
 {
     uint32_t s = 0x5a;
     for(int i = 0; i < CFG_MORE; i++) s = s * 31 + (i < CFG_MORE - 1 ? f->v[i] : f->n);
+    return s;
+}
+
+static uint32_t checksum3(cfg3_t const *g)
+{
+    uint32_t s = 0x5a;
+    for(int i = 0; i <= CFG_THIRD; i++) s = s * 31 + (i < CFG_THIRD ? g->v[i] : g->n);
     return s;
 }
 
@@ -327,8 +342,10 @@ bool set_full_waits;
 static void cfg_write(void)
 {
     pull();
+    cfg3_t g;
     cfg2_t f;
     cfg_t c;
+    memset(&g, 0, sizeof g);
     memset(&f, 0, sizeof f);
     memset(&c, 0, sizeof c);
     c.magic = CFG_MAGIC;
@@ -338,14 +355,21 @@ static void cfg_write(void)
     c.backlight = (uint8_t)os_backlight;
     c.gridspace = set_gridspace;
     memcpy(c.v, set_v, c.count);
-    for(int i = CFG_VALUES; i < SI_COUNT; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_VALUES; i < SI_COUNT && i < CFG_SECOND; i++) f.v[f.n++] = set_v[i];
+    for(int i = CFG_SECOND; i < SI_COUNT; i++) {
+        g.v[g.n++] = set_v[i];
+        if(set_v[i] != factory[i]) cfg_third = true;
+    }
     c.sum = checksum(&c);
     f.c = c;
     f.sum = checksum2(&f);
-    uint8_t *p = malloc(SAVE_CAP(sizeof f));
+    g.f = f;
+    g.sum = checksum3(&g);
+    int size = cfg_third ? sizeof g : sizeof f;
+    uint8_t *p = malloc(SAVE_CAP(sizeof g));
     if(!p) return;
-    memcpy(p, &f, sizeof f);
-    save_begin(&cfg_file, p, sizeof f);
+    memcpy(p, &g, size);
+    save_begin(&cfg_file, p, size);
 }
 
 /* One piece: one storage call at most. True while there is more */
@@ -442,10 +466,13 @@ static bool index_form_on(void) { return os_extras && set_v[SI_ANSFORM] == 1; }
 bool settings_fresh;
 /* V200SNAP: whole, by its sum */
 /* V200STOP: the file; its second part, if that is whole, else none of it; gives the first part's length (else what was read) */
-static int cfg_read(char const *name, cfg2_t *f)
+static int cfg_read(char const *name, cfg3_t *g)
 {
-    int got = file_read(name, f, sizeof *f);
-    if(got != (int)sizeof *f || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = 0;
+    cfg2_t *f = &g->f;
+    int got = file_read(name, g, sizeof *g);
+    if(got > (int)sizeof *f) cfg_third = true;
+    if(got != (int)sizeof *g || g->sum != checksum3(g) || g->n > CFG_THIRD) g->n = 0;
+    if(got < (int)sizeof *f || f->sum != checksum2(f) || f->n > CFG_MORE - 1) f->n = 0;
     else if(f->c.count > CFG_VALUES) f->n = f->c.count - CFG_VALUES;        /* (as V200STOP wrote it: one count for both parts) */
     return got >= (int)sizeof f->c ? (int)sizeof f->c : got;
 }
@@ -466,14 +493,14 @@ void calc_load_settings(void)
     if(!settings_default_anim) set_v[SI_MENUANIM] = set_v[SI_SELANIM] = set_v[SI_CARET] = set_v[SI_CARETBLINK] = 0;
     set_gridspace = 100;
     push();
-    union { cfg0_t old; cfg_t c; cfg2_t f; } u;
-    int got = cfg_read("CG100P.CFG", &u.f);
+    union { cfg0_t old; cfg_t c; cfg2_t f; cfg3_t g; } u;
+    int got = cfg_read("CG100P.CFG", &u.g);
     if(!cfg_whole(&u.c, got) && !(got >= 4 && u.old.magic == CFG0_MAGIC)) {
         /* V200SNAP: the power went while it was written: its second copy is whole */
-        cfg2_t c2;
-        if(cfg_whole(&c2.c, cfg_read(cfg_file.copy, &c2))) {
-            u.f = c2;
-            got = sizeof c2.c;
+        cfg3_t c2;
+        if(cfg_whole(&c2.f.c, cfg_read(cfg_file.copy, &c2))) {
+            u.g = c2;
+            got = sizeof c2.f.c;
             cfg_file.torn = cfg_dirty = true;
         }
     }
@@ -508,8 +535,10 @@ void calc_load_settings(void)
     for(int i = 0; i < n; i++)
         if(c->v[i] >= count_opts(i) && !(i == SI_THEME && c->v[i] >= TH_CUSTOM && c->v[i] < TH_EDIT)) return;     /* (V110MYTHEME: a custom theme) */
     memcpy(set_v, c->v, n);
-    for(int i = CFG_VALUES; i < SI_COUNT && i - CFG_VALUES < u.f.n; i++)
+    for(int i = CFG_VALUES; i < SI_COUNT && i < CFG_SECOND && i - CFG_VALUES < u.f.n; i++)
         if(u.f.v[i - CFG_VALUES] < count_opts(i)) set_v[i] = u.f.v[i - CFG_VALUES];
+    for(int i = CFG_SECOND; i < SI_COUNT && i - CFG_SECOND < u.g.n; i++)
+        if(u.g.v[i - CFG_SECOND] < count_opts(i)) set_v[i] = u.g.v[i - CFG_SECOND];
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SELANIM) set_v[SI_SELANIM] = set_v[SI_MENUANIM] != 0;     /* V200HOMETILE: from before the two were apart */
     /* V200SUBJ: from before the list. A board of a later version: AQA, the other settings stay */
     if(c->count < CFG_VALUES || CFG_VALUES + u.f.n <= SI_SUBJ || !set_v[SI_SUBJ]) subject_carry(c->count > SI_BOARD ? set_v[SI_BOARD] : -1);
@@ -892,6 +921,7 @@ static srow_t const sys_rows[] = {
     { "Menu Numbers", "System > CG100+", "number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts", W_CG, SP_CG, SI_MENUNUM },   /* V200MENUNUM */
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
+    { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */
     { "CG100+", "System", "cg plus", W_CG, SP_CG, SI_COUNT },
 #define PAGE0 "Display Settings"        /* (settings_search_page) */
 #define NPAGE 13
@@ -979,7 +1009,7 @@ static srow_t const *sys_row(int i)
 {
     static srow_t const none = { "", "", "", W_CG, 0, 0 };
     srow_t const *r = &sys_rows[i - napp];
-    return r->a == SP_TEST && !PART_THERE(test) ? &none : r;
+    return (r->a == SP_TEST && !PART_THERE(test)) || (r->a == SP_CG && r->b == SI_NOTESHOME && !notes_home_can()) ? &none : r;
 }
 static int con_at(int i) { return i >= geo0 + ngeo && i < geo0 + ngeo + NCONIC ? i - geo0 - ngeo : -1; }
 static int con_app(int c) { return c < DYNA0 ? SA_CONIC : c < FIN0 ? SA_DYNA : c < G3D0 ? SA_FIN : SA_3D; }

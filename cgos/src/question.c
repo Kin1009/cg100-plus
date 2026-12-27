@@ -165,8 +165,8 @@ static void draw(void)
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(l->n > 3), FR_Y + y + 47);
         }
         if(r < 3) eq_put(18, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, topic >= 0 ? name_of(k) : topics[k].name);
-        if(pic[t]) logo_draw(LOGO_Q + pic[t] - 1, FR_X + at_right(295), FR_Y + y, s);
-        else qpic_draw_large(t, FR_X + at_right(303), FR_Y + y + 2, s);
+        if(!pic[t] || !logo_q_draw(pic[t] - 1, FR_X + at_right(295), FR_Y + y, s))
+            qpic_draw_large(t, FR_X + at_right(303), FR_Y + y + 2, s);
     }
     if(l->n > 3) {
         int y0 = 48 + 144 * l->top / l->n, y1 = 48 + 144 * (l->top + 3) / l->n - 1;

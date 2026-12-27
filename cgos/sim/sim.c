@@ -33,6 +33,7 @@ static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
 #include "osfont.h"
+#include "lines.h"
 /* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
 char const *sim_own_dir(void)
 {
@@ -799,7 +800,7 @@ int cg_usb_cable(void)
     }
     return s ? atoi(s) == 2 ? 1 : atoi(s) : 0;
 }
-/* V200CASIOLINK: Screen Receiver: on until it is stopped or the cable is out. SIM_TEXTLOG: "USBSCREEN on", "USBSCREEN <why it ended>" */
+/* V200CASIOLINK: Screen Receiver: on until it is stopped or the cable is out. SIM_TEXTLOG: "USBSCREEN on", "USBSCREEN on, ours", "USBSCREEN <why it ended>" */
 static bool sim_screen;
 void cg_screen_stop(char const *why)
 {
@@ -822,10 +823,10 @@ cg_cable_t cg_cable_state(void)
 bool cg_usb_session(cg_usb_kind_t kind)
 {
     if(cg_usb_cable() < 0) return false;
-    if(kind == CG_USB_RECEIVER) {
+    if(kind == CG_USB_RECEIVER || kind == CG_USB_VIEWER) {
         if(cg_usb_cable() != 1) return false;
         sim_screen = true;
-        if(textlog) fprintf(stderr, "USBSCREEN on\n");
+        if(textlog) fprintf(stderr, kind == CG_USB_VIEWER ? "USBSCREEN on, ours\n" : "USBSCREEN on\n");
         return true;
     }
     cg_screen_stop("for Casio's screen");
@@ -1346,6 +1347,8 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 }
 
 static void sim_work_log(void);
+static void dump(void);
+void sim_dump(void) { dump(); }        /* (V210NOTES: cudb.c) */
 static void sim_backbench(void);
 static void dump(void)
 {
@@ -2018,6 +2021,13 @@ static int sim_key(void)
 
 /* V110FMPURE: --solve's rows as text */
 #include "x_solve.h"
+#include "x_eqx.h"
+#include "sci.h"
+#include "cs.h"
+extern __typeof__(sci_chem) sci_chem __attribute__((weak)), sci_bio __attribute__((weak)), sci_phys __attribute__((weak)), sci_gcse __attribute__((weak));       /* (V210NOTES; the harnesses build without them) */
+extern __typeof__(cs_count) cs_count __attribute__((weak));
+extern __typeof__(cs_name) cs_name __attribute__((weak));
+extern __typeof__(xq_solve_name) xq_solve_name __attribute__((weak));
 #include "simdoc.h"
 static void solve_line(expr_t *e, bool blue)
 {
@@ -2185,6 +2195,7 @@ int main(int argc, char **argv)
     if(getenv("SIM_BACKPIC")) set_v[SI_BACKPIC] = atoi(getenv("SIM_BACKPIC"));
     back_load();
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
+    if(getenv("SIM_NOTESHOME")) set_v[SI_NOTESHOME] = atoi(getenv("SIM_NOTESHOME"));
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* V200FONT: SIM_SMOOTHTEXT=0: Casio's letters on the pages that are read (the suites': run.sh); SIM_TEXTSIZE=0, 1, 2: small, normal, large */
@@ -2690,7 +2701,7 @@ int main(int argc, char **argv)
             theme_splash();
             textlog = tl;
         }
-        if(resume >= APP_COUNT && resume < APP_COUNT + NSJ) { home_resume_subject(resume - APP_COUNT); resume = -1; }      /* V200SUBJ */
+        if(resume >= APP_COUNT && resume < OS_AT_EACT) { home_resume_subject(resume - APP_COUNT); resume = -1; }      /* V200SUBJ */
         while(1) {
             int a = resume >= 0 ? resume : home_run();
             if(resume >= 0) { home_select(resume); resume = -1; }
@@ -2721,6 +2732,25 @@ int main(int argc, char **argv)
         ELOG(elog_app, subjects[i].name);
         if(&os_cur_app) { os_cur_app = 11; os_cur_subject = i; }
         while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subjects[i].run(); if(os_home_clear) os_home_clear(); vars_app_leave(); }
+    }
+    /* V210NOTES: SIM_APP=note SIM_NOTE=<file> SIM_NOTETITLE=...: one note's text, as tools/notes.py makes it for a board (sim_note, cudb.c) */
+    extern void sim_note(void) __attribute__((weak));
+    if(!strcmp(want, "note") && sim_note) {
+        if(getenv("SIM_NOTE") && !strcmp(getenv("SIM_NOTE"), "-names")) {      /* what a link can go to */
+            sci_subject_t const *const all[] = { &sci_chem, &sci_bio, &sci_phys, &sci_gcse };
+            for(int s = 0; s < 4; s++) for(int g = 0; g < all[s]->ngroups; g++) for(int i = 0; i < all[s]->groups[g].n; i++) {
+                sci_form_t const *f = all[s]->groups[g].forms + i;          /* a form, the names of its rows behind it */
+                printf("form %s", f->name);
+                for(int k = 0; k < f->nf; k++) if(f->f[k].name && !(f->f[k].flags & SF_HIDE)) printf("\t%s", f->f[k].name);
+                printf("\n");
+            }
+            for(int i = 0; i < cs_count(); i++) printf("form %s\n", cs_name(i, NULL));
+            for(int i = 0; i < XS_N; i++) printf("solve %s\n", xq_solve_name(i));
+            return 0;
+        }
+        cost_start();
+        setjmp(restart);
+        while(1) sim_note();
     }
     for(int i = 0; i < APP_COUNT; i++)
         if(!strcmp(want, apps[i].sim)) app = i;

@@ -308,6 +308,13 @@ try:
     trips = [((t,), {}) for t in trips] + [((t,), {'SIM_LANG': 'fr'}) for t in trips[::9]] + [((a + ' PAUSE=3000', b + ' HOME ' + a), {}) for x, y in ((A, B), (B, A)) for a in x for b in y[:3]]
     for n in sciences:
         if n in MORE: trips += [((t,), e) for a in A + B for m, e in MORE[n] for t in ('%s HOME %s HOME %s' % (a, m, a), '%s HOME %s HOME %s' % (m, a, m))]
+    # the subjects' notes: a list, a topic, its drawing at work, a link from it to a form, the search; with a file made here
+    sys.path.insert(0, '../tools')
+    import contextlib, io, notes
+    with contextlib.redirect_stdout(io.StringIO()): notes.build(tmp + '/notes', ['../notes'], False)
+    O = W('PHYSICS') + ' OK OK OK'
+    for m in [W('PHYSICS') + ' OK OK', O + ' PGDOWN RIGHT RIGHT', O + ' TOOLS 1', O + ' CATALOG', O + ' UP OK 1 EXE', W('SHM') + ' DOWN OK', W('SHM') + ' OK 1 EXE TOOLS UP OK']:
+        trips += [((t,), {'SIM_NOTES': tmp + '/notes'}) for a in A[:3] + B[:3] for t in ('%s HOME %s HOME %s' % (a, m, a), '%s HOME %s HOME %s' % (m, a, m))]
     # GCSE Maths' names are indexed when it is ticked, which may be long after the start; and with it ticked, forms of every pack in turn
     if 'gcse' in sciences:
         G = [k for k, e in MORE['gcse']]

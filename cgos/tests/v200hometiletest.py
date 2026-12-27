@@ -367,7 +367,7 @@ if want('set'):
     r = L.run(ROW + ' OK IDLE', 0, store=st)
     d0 = open(st + '/CG100P.CFG', 'rb').read()
     n = SI.index('SI_SELANIM') + 1 - 80         # (the values up to it: a file of the version it came with)
-    check('switched on: it is in the file, whose second part has every value past the 80th', len(d0) == 128 and d0[123] == len(SI) - 80 and d0[96 + n - 1] == 1 and d0[12 + SI.index('SI_MENUANIM')] == 0, (len(d0), n))
+    check('switched on: it is in the file, whose second part has every value past the 80th', len(d0) == 128 and d0[123] == min(len(SI) - 80, 27) and d0[96 + n - 1] == 1 and d0[12 + SI.index('SI_MENUANIM')] == 0, (len(d0), n))
 
     def start(menu, more, sel=None, **env):
         """a start with a file: Menu Animations menu, more values in its second part"""

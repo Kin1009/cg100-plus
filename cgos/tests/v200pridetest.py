@@ -4,7 +4,8 @@
    icons' hues and the graph colours at 3; the colour-blind-safe graph colours at 2.5, as every theme's;
 2. the bars: one colour each, nothing blended (Kin, 26 Dec), the text at 4.5 on it; the flag's own stripes, whole, in order and
    of the flag's colours alone, on two rows of the status bar's edge; the mark at the end is the only thing over the frame, on the
-   bar alone, and gone with a screen's own things there;
+   bar alone, and gone with a screen's own things there. Nonbinary's two (Kin, 27 Dec: "flag stack") have no stripes on the edge: the
+   screen itself is the flag, top to bottom yellow, white, purple, black: the status bar, the page, the lit row, the bar at the bottom;
 3. the section: one row over Syrup; OK, EXE and RIGHT open it, its themes in order, each shown at once; OK keeps, BACK and LEFT come back
    to its row with the theme as it was; it has the check, and the picker opens inside, with a theme of it in use;
 4. HOME's search: every theme by name, the section by PRIDE, LGBT, LGBTQ, RAINBOW; BI, TRANS, GAY push no tool off the top;
@@ -102,13 +103,28 @@ for n in NEW:
     check(n + ': the bar is one colour, the palette\'s', len(cols) == 1 and (cols[0] == rgb(P[n]['bar'])).all(), cols[:6])
     check(n + ': text on the bar at 4.5', min(cr(c, ink) for c in cols) >= 4.45)
     F = [c8(c) for c in FLAGS[n.replace(' Dark', '')]]
+    if n.startswith('Nonbinary'): continue
     for k in SCREENS:
         im = MARK[n, k][0]
         want = np.array([F[min(x * len(F) // 384, len(F) - 1)] for x in range(384)])
         bad = [(y, int(x)) for y in EDGE for x in np.nonzero((im[y] != want).any(axis=-1))[0] if min(x * len(F) % 384, 384 - x * len(F) % 384) >= len(F)]
         check('%s / %s: the flag whole on the status bar\'s edge' % (n, k or 'HOME'), not bad, bad[:8])
         check('%s / %s: ... and only there' % (n, k or 'HOME'), (im[EDGE[0] - 1] == rgb(P[n]['bar'])).all(axis=-1).mean() > .6, im[EDGE[0] - 1, ::16][:4])      # (the bar's own signs are on that row too)
-check('ten looks: no two bars alike', len({tuple(MARK[n, ''][0][3, ::40].ravel()) for n in NEW}) == 10)
+check('ten looks: no two alike, bar and page', len({tuple(MARK[n, ''][0][3, ::40].ravel()) + tuple(MARK[n, ''][0][200, 380]) for n in NEW}) == 10)
+for n in ('Nonbinary', 'Nonbinary Dark'):       # (the flag stack)
+    for k in SCREENS:
+        im = MARK[n, k][0]
+        check('%s / %s: no stripes on the edge' % (n, k or 'HOME'), (im[22, :300] == rgb(P[n]['bar'])).all(axis=-1).mean() > .9, im[22, ::40])
+    im = MARK[n, '4 1 EXE 2 EXE NEXTTAB'][0]      # Statistics, its second tab: a tab bar at the bottom, a lit cell
+    first = {}
+    for c, name in ((rgb(P[n]['bar']), 'yellow'), (rgb(P[n]['bg']), 'the page'), (rgb(P[n]['sel']), 'purple')):
+        hit = np.nonzero(eq(im, c).sum(axis=1) >= 40)[0]
+        first[name] = int(hit[0]) if len(hit) else -1
+    low = im[204:].reshape(-1, 3)
+    v, c = np.unique(low, axis=0, return_counts=True)
+    dark = v[c.argmax()]
+    check(n + ': yellow, the page and purple are there, from the top down', 0 <= first['yellow'] < first['the page'], first)
+    check(n + ': the bar at the bottom is the flag\'s black, not the yellow; white on it at 4.5', cr(dark, [255] * 3) >= 4.5 and dark.max() < 0x50, dark)
 
 #--- 3. the section
 T = 'TAN DOWN DOWN DOWN DOWN OK DOWN OK '

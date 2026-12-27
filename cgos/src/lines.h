@@ -15,6 +15,8 @@ bool ln_smooth(void);
 /* a path in colour c, inside the box (frame coordinates, ends included), in a Line Style (GT_NORMAL ...). False: Casio's
    lines are wanted, or there is no memory: draw them. ln_begin_raw: on a page already in the theme's colours */
 bool ln_begin(int x0, int y0, int x1, int y1, uint16_t c, int style);
+/* V210NOTES: ... smooth whatever Graph Lines says, for what is CG100+'s own; width: 256ths of a pixel; dash: 0, 1 dashes, 2 dots */
+bool ln_begin_own(int x0, int y0, int x1, int y1, uint16_t c, int width, int dash);
 bool ln_begin_raw(uint16_t *to, int x0, int y0, int x1, int y1, uint16_t c, int width);      /* width: 256ths of a pixel */
 void ln_move(double x, double y);
 void ln_to(double x, double y);

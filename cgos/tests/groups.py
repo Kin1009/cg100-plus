@@ -20,7 +20,7 @@ def rules(path=os.path.join(HERE, 'groups.txt')):
 
 
 R = rules()
-SLOW = [k for k in R if k not in ('all', 'none', 'macros')]
+SLOW = [k for k in R if k not in ('all', 'none', 'macros', 'notes')]
 hit = lambda f, pats: any(fnmatch.fnmatchcase(f, p) for p in pats)
 
 
@@ -118,6 +118,9 @@ def pick(b=None, log=None):
     if files is None:
         if log: log('no commit to compare with: every suite')
         return split(suites() + SLOW)
+    if files and all(hit(f, R.get('notes', [])) for f in files):
+        if log: log("only the subjects' notes changed")
+        return split(['v210notestest'])
     want = set()
     for f in files:
         n, why = needs(f, b)

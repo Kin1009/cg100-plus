@@ -133,7 +133,8 @@ int cudb_hits(char const *b, int n, int type, cudb_query_t const *q, bool all, c
 
 //--- note / sheet: lines ----------------------------------------------------------
 
-enum { ML_TEXT, ML_H1, ML_H2, ML_BULLET, ML_NUMBER, ML_QUOTE, ML_RULE, ML_GAP, ML_MATH };
+enum { ML_TEXT, ML_H1, ML_H2, ML_BULLET, ML_NUMBER, ML_QUOTE, ML_RULE, ML_GAP, ML_MATH,
+       ML_TICK, ML_CROSS, ML_TERM, ML_LINK, ML_BLOCK };         /* V210NOTES: only in a subject's notes (docs/NOTES.md); a drawing (nfig.h) in any note */
 /* one source line (s, n bytes, no line end): its kind and where its text starts
    (*body: bytes into s; for ML_NUMBER the "1." is kept in the text) */
 int cudb_md_kind(char const *s, int n, bool sheet, int *body);
@@ -150,6 +151,11 @@ int cudb_runs(char const *s, int n, bool sheet, cudb_run_t *out, int max);
    (cudb.c then draws the text). Builds with math2d (cudb.c). */
 struct expr;
 struct expr *cudb_math(char const *s, int n);
+
+/* V210NOTES: a subject's note on this page (docs/NOTES.md). text: malloc'd, given back here; its lines for other boards are gone already.
+   at: the byte to open at, or -1: where p says it was left. A link's target ("form:Half-Life"), "HOME", "find" (CATALOG: the search over all of them), or NULL: BACK */
+typedef struct { int32_t y; int16_t lit; bool cover; } cudb_place_t;
+char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_place_t *p);
 
 //--- table ------------------------------------------------------------------------
 

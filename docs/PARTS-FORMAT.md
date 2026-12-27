@@ -90,6 +90,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 - needs: file names that must be there too.
 - subject, level, boards: whose part it is (the table above); not there for a part that is no subject's. level: "A-level" or "GCSE".
   Two parts may have the same subject.
+- A part that is still being made ("listed": false in cgos/parts-info.json; now CGNOTES.CGP) is built beside the others and is not in this file: don't send it.
 - A file name, a subject or a board the installer doesn't know is not an error: show its title and about.
 
 ## The list as it stands (built 24 Dec 22:55)

@@ -556,6 +556,24 @@ void m2_insert_grid(cursor_t *c, int rows, int cols)
     if(box->n) { c->e = box->it[0].a; c->pos = 0; }
 }
 
+/* V210NOTES */
+void m2_insert_note(cursor_t *c, int nd, expr_t const *a)
+{
+    int at = c->pos;
+    item_t *it = insert_item(c);
+    if(!it) return;
+    it->kind = IT_NOTE;
+    it->code = (uint16_t)nd;
+    it->a = m2_new(c->e, at, c->e->small || nd == ND_SUB || nd == ND_LIM);
+    cursor_t in = { it->a, 0 };
+    if(it->a && a) m2_insert_expr(&in, a);
+    c->pos = at + 1;
+}
+/* how far a subscript's line, or what stands under lim, is below the line; how wide lim is */
+static int note_low(item_t const *it, expr_t const *ce) { return it->code == ND_SUB ? (ce->small ? 5 : 9) : (ce->small ? 14 : 20); }
+static int lim_wide(expr_t const *ce) { return code_width('l', char_small(ce)) + code_width('i', char_small(ce)) + code_width('m', char_small(ce)); }
+static bool det_bars;                       /* the matrix drawn is a determinant's: no brackets */
+
 /* V110AUDITGRAPH: an item moved out of (or into) an exponent: its slots' size, as m2_insert_template gives them */
 static void resize(item_t *it, bool sm)
 {
@@ -650,7 +668,7 @@ static void grid_draw(item_t const *it, int x, int L, cursor_t const *c)
             vline(x + 5 + k, L - up, L + down);
             vline(x + W - 10 + k, L - up, L + down);
         }
-        for(int k = 0; k < 2; k++) {
+        for(int k = 0; k < 2 && !det_bars; k++) {
             hline(x + 8, x + 11, L - up + k);
             hline(x + 8, x + 11, L + down - k);
             hline(x + W - 14, x + W - 11, L - up + k);
@@ -1126,6 +1144,13 @@ static void measure_item_(item_t const *it, expr_t const *ce, int *w, int *up, i
         m2_measure(it->a, &aw, &au, &ad);
         *w = aw + 15; *up = au + 4; *down = ad;
         break;
+    case IT_NOTE: {
+        m2_measure(it->a, &aw, &au, &ad);
+        int const nd = it->code, low = nd == ND_SUB || nd == ND_LIM ? note_low(it, ce) : 0;
+        *w = nd == ND_LIM && lim_wide(ce) > aw ? lim_wide(ce) + 4 : aw + (nd == ND_LIM ? 4 : 0);
+        *up = nd == ND_SUB ? 0 : nd == ND_LIM || nd == ND_LINE || nd == ND_DET ? (nd == ND_LIM ? 0 : au) : au + 3;
+        *down = low ? low + ad - 1 : nd == ND_LINE ? ad + 2 : ad;
+        break; }
     case IT_SUM: {
         sumgeom_t g = sum_geom(it);
         m2_measure(it->a, &aw, &au, &ad);
@@ -1707,6 +1732,24 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
             }
             m2_draw(it->a, x + ABS_IN, L, c);
             break; }
+        case IT_NOTE: {
+            int aw, au, ad, nd = it->code;
+            m2_measure(it->a, &aw, &au, &ad);
+            if(nd == ND_BAR) { hline(x + 1, x + aw - 2, L - au - 2); hline(x + 1, x + aw - 2, L - au - 1); }
+            if(nd == ND_LINE) { hline(x + 1, x + aw - 2, L + ad + 1); hline(x + 1, x + aw - 2, L + ad); }
+            if(nd == ND_DOT || nd == ND_DOTS) for(int k = 0; k < (nd == ND_DOTS ? 2 : 1); k++) {
+                int const X = x + aw / 2 - 1 + (nd == ND_DOTS ? k * 7 - 4 : 0), one = it->a->n == 1 && it->a->it[0].kind == IT_CHAR ? it->a->it[0].code : 0;
+                int const Y = L - au + ((one >= 'a' && one <= 'z') || one == 0x90 ? e->small ? 0 : 1 : -3);      /* (over a small letter: nearer) */
+                for(int r = 0; r < 3; r++) hline(X, X + 2, Y + r);
+            }
+            if(nd == ND_LIM) {
+                int xx = x + (w - 4 - lim_wide(e)) / 2;
+                for(char const *q = "lim"; *q; q++) xx += glyph(xx, L, *q, char_small(e));
+            }
+            if(nd == ND_DET) det_bars = true;
+            m2_draw(it->a, nd == ND_LIM ? x + (w - 4 - aw) / 2 : x, nd == ND_SUB || nd == ND_LIM ? L + note_low(it, e) : L, c);
+            det_bars = false;
+            break; }
         case IT_SUM: {
             int aw, au, ad;
             sumgeom_t g = sum_geom(it);
@@ -1991,6 +2034,7 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             n = ascii_expr(it->a, out, n, size);
             n = put(out, n, size, ")");
             break;
+        case IT_NOTE: n = ascii_expr(it->a, out, n, size); break;
         case IT_POWB:
             n = put(out, n, size, "(");
             n = ascii_expr(it->a, out, n, size);

@@ -11,6 +11,7 @@
 #include "lang.h"
 #include "eqapp.h"
 #include "catalog.h"
+#include "notes.h"
 #include "database.h"
 #include "theme.h"
 #include "readtext.h"
@@ -941,20 +942,24 @@ static undo_grid_t const f_undo = { f_snap, f_put, 1 };
 static void step(void) { if(!stepped) undo_grid_save(&f_undo); stepped = true; }
 
 static bool find_here(bool result);
+static bool topic_here(note_hit_t *h);
 static bool form_tools(void)               /* true: HOME */
 {
-    popitem_t it[5];
-    int act[5], n = 0, r = rows[line];
+    popitem_t it[6];
+    int act[6], n = 0, r = rows[line];
+    note_hit_t topic;
     if(T->example) { it[n] = (popitem_t){ "Example", NULL, 0 }; act[n++] = 0; }
     if(LINE(r)) {
         it[n] = (popitem_t){ "Insert Line", NULL, 0 }; act[n++] = 1;
         it[n] = (popitem_t){ "Delete Line", NULL, 0 }; act[n++] = 2;
     }
     it[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 3;
+    if(notes_lead(false, T->name, &topic)) { it[n] = (popitem_t){ "Topic Notes", NULL, 0 }; act[n++] = 5; }
     it[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 4;
     int p = popup_list("TOOLS", it, n, 0, draw_form);
     if(p < 0 || (act[p] == 3 && !popup_clear_all(draw_form))) return false;
     if(act[p] == 4) { draw_form(); return find_here(false); }
+    if(act[p] == 5) return topic_here(&topic);
     stepped = false;
     step();
     stepped = false;
@@ -1124,6 +1129,23 @@ static bool topic_open(int g)
 }
 /* CATALOG in the subject's lists and forms. What is found opens over this screen with the same variables, so they are put back; a result is
    worked out again */
+static bool over_this(bool result, bool (*open)(void *), void *arg)
+{
+    cs_subject_t const *sub0 = sub;
+    cs_topic_t const *lt0 = lt;
+    cs_tool_t const *T0 = T;
+    state_t *S0 = S;
+    int const line0 = line, top0 = top, at0 = result ? show_place() : 0, rx0 = rx;
+    bool const fresh0 = fresh;
+    lines_free();
+    bool home = open(arg);
+    sub = sub0; lt = lt0; T = T0; S = S0;
+    if(result && !home) { execute(); show_from((uint32_t)at0); rx = rx0; }
+    line = line0; top = top0; fresh = fresh0;
+    stepped = false;
+    return home;
+}
+static bool open_find(void *f) { return find_in_subject(f); }
 static bool find_here(bool result)
 {
     find_t *f = calloc(1, sizeof *f);
@@ -1133,21 +1155,15 @@ static bool find_here(bool result)
     f->first = sci_count() + NSJ + (sub ? cs_facts_first() + cs_facts.n : 0);      /* (as catalog.c numbers them) */
     f->open = topic_open;
     for(int i = 0; i < NTOPICS; i++) find_topic(f, TOPIC(i)->name, TOPIC(i)->n);
-    cs_subject_t const *sub0 = sub;
-    cs_topic_t const *lt0 = lt;
-    cs_tool_t const *T0 = T;
-    state_t *S0 = S;
-    int const line0 = line, top0 = top, at0 = result ? show_place() : 0, rx0 = rx;
-    bool const fresh0 = fresh;
-    lines_free();
-    bool home = find_in_subject(f);
+    bool const home = over_this(result, open_find, f);
     free(f);
-    sub = sub0; lt = lt0; T = T0; S = S0;
-    if(result && !home) { execute(); show_from((uint32_t)at0); rx = rx0; }
-    line = line0; top = top0; fresh = fresh0;
-    stepped = false;
     return home;
 }
+/* V210NOTES: as in sci.c */
+static bool open_notes(void *s) { (void)s; return notes_run(SJ_CS); }
+static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
+static bool topic_here(note_hit_t *h) { return over_this(false, open_topic, h); }
+static char const *topic_row(int i, bool list) { return i ? topic_name(i - 1, list) : "Notes"; }
 static bool list_find(void) { return find_here(false); }
 
 #ifdef M2_HOST
@@ -1165,17 +1181,23 @@ static bool run_subject(char const *title)
 {
     LANG_OURS;
     static int g, gt, at, top, deep;     /* (gt, top: the lists' first rows on show) HOME left it in the topics, in a topic, in a tool */
+    static bool gn;                     /* V210NOTES: "Notes" is lit */
     static bool was;                    /* ... of the other subject */
     int in = db_resume && was == !!sub ? deep : 0;
     was = !!sub;
-    if(!db_resume) g = gt = at = top = 0;
+    if(!db_resume) g = gt = at = top = 0, gn = true;
     db_resume = false;
     while(1) {
         if(!in) {
             deep = 0;
             menu_find = list_find;
-            int p = menu_list(title, topic_name, NTOPICS, &g, &gt);
+            bool const notes = !sub && notes_there(SJ_CS);
+            int row = notes ? gn ? 0 : g + 1 : g;
+            int p = menu_list(title, notes ? topic_row : topic_name, NTOPICS + notes, &row, &gt);
+            gn = notes && !row;
+            if(!gn) g = row - notes;
             if(p < 0) return p == -2;
+            if(gn) { if(over_this(false, open_notes, NULL)) return true; continue; }
             at = top = 0;
         }
         while(1) {

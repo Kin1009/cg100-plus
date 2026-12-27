@@ -47,14 +47,17 @@ check('no CAS on HOME: S opens nothing', run('ALPHA MUL', SIM_CASHOME=0)[1] == h
 check('with + off nothing of it', run('ALPHA 7', SIM_VANILLA=1)[1] == run('SHIFT 7', SIM_VANILLA=1)[1] or run('ALPHA 7', SIM_VANILLA=1)[1] != by_key[0][1])
 
 # the badges: all different, white on black and black on white in the lit cell
+GREY = b'\x80\x80\x80'
 def badges(img):
     """black boxes of 12 x 13 with cut corners, found by their left and right edges: {(x, y): letter pixels}"""
     px = lambda x, y: img[3 * (W * y + x):3 * (W * y + x) + 3]
     o = {}
     for y in range(24, H - 13):
         for x in range(1, W - 12):
-            if all(px(x, y + r) == b'\0\0\0' == px(x + 11, y + r) for r in range(3, 10)) and px(x, y) != b'\0\0\0' != px(x + 11, y + 12) and all(px(x + i, y) == b'\0\0\0' for i in range(2, 9)):
-                o[x, y] = ''.join('.' if px(x + 2 + i, y + 2 + r) == b'\0\0\0' else '#' for r in range(9) for i in range(7))
+            k = px(x, y + 5)                # (grey: an app that can't be opened)
+            if k not in (b'\0\0\0', GREY): continue
+            if all(px(x, y + r) == k == px(x + 11, y + r) for r in range(3, 10)) and px(x, y) != k != px(x + 11, y + 12) and all(px(x + i, y) == k for i in range(2, 9)):
+                o[x, y] = ''.join('.' if px(x + 2 + i, y + 2 + r) == k else '#' for r in range(9) for i in range(7))
     return o
 b = badges(off[1])
 check('HOME\'s last page: a badge on every cell but the lit one, all different', len(b) == 10 and len(set(b.values())) == 10, (len(b), sorted(b)))

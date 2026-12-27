@@ -29,6 +29,7 @@ def sym(n):
     try: return A.sym(n, ELF)
     except KeyError: return min((not k.startswith(n + '.lto_priv'), v) for k, v in A._sym[ELF].items() if k.startswith(n + '.'))[1]      # (link-time optimised: name.lto_priv.0, before a function's own static name.2)
 FILE = {'python': 'CGPYTHON.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'apps': 'CGAPPS.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP'}
+UNLISTED = [f for f, i in json.load(open(os.path.join(CG, 'parts-info.json')))['parts'].items() if not i.get('listed', True)]     # being made: no installer is told of it
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     import onbcfg
     return onbcfg.settings().index(n)
@@ -39,7 +40,7 @@ j = json.load(open(DIR + '/parts.json'))
 core = open(G3A, 'rb').read()
 if not GIAC: check('the core is under what every loader copies to RAM', len(core) - 0x7000 <= 0x370000, len(core))
 check('the core has the mark once', re.findall(rb'CGSET:([0-9a-f]{8})', core) == [j['set'].encode()])
-check('every part has its file', sorted(p['file'] for p in j['parts']) == sorted(f for f in os.listdir(DIR) if f.endswith('.CGP')))
+check('every part has its file', sorted([p['file'] for p in j['parts']] + UNLISTED) == sorted(f for f in os.listdir(DIR) if f.endswith('.CGP')))
 packs = []                              # as in part_list: [(pack, file)]
 for p in j['parts']:
     b = data(p['file'])

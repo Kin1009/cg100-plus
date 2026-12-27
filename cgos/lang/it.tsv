@@ -3777,6 +3777,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: da ⑥0° a ⑥1°, ruota d
 B: hangs from the pulley	B: pende dalla carrucola
 B: the other one	B: l'altro
 BA.BC=0: right angle at B	BA.BC=0: angolo retto in B
+BACK ends it, at any time	BACK termina, in ogni momento
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, quindi BC e AD sono parallele
 BC and its length |BC|	BC e la sua lunghezza |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD codifica ogni cifra da sola (non l'intero numero in binario)
@@ -4950,6 +4951,7 @@ Connected Rates of Change	Tassi di variazione collegati
 Connected and every vertex has even degree, so it is Eulerian	Connesso e ogni vertice ha grado pari, quindi è euleriano
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Connesso con esattamente due vertici di grado dispari (%s), quindi è semieuleriano
 Connected%s	Connesso%s
+Connected: start the program	Connesso: avviare il programma
 Consecutive	Consecutivi
 Consecutive even	Pari consecutivi
 Consecutive odd	Dispari consecutivi
@@ -5022,6 +5024,7 @@ Coplanar when	Complanari quando
 Copy Colours From	Copia colori da
 Copy an Answer	Copia una risposta
 Copy and Edit	Copia e modifica
+Copy files to and from a computer	Copiare file con un computer
 Copy the lines below	Copiare le righe qui sotto
 Copy the proof below	Copiare la dimostrazione qui sotto
 Copy your animation, POWEROFF.CGA, to the My files folder first	Copiare prima la propria animazione, POWEROFF.CGA, nella cartella My files
@@ -8570,6 +8573,7 @@ Inside the group: %d!÷(%s) = %s	Dentro il gruppo: %d!÷(%s) = %s
 Inside the x values of the data: yes	Entro gli x dei dati: sì
 Inside, next to it	Dentro, accanto ad esso
 Inside: a bowl or track. Outside:\non top of a sphere	Dentro: una coppa o una pista. Fuori:\nin cima a una sfera
+Install CASIO's OS from a computer	Installare l'OS di CASIO da un computer
 Install CG100+ again to repair it	Reinstallare CG100+ per riparare
 Install CG100+ again with the	Reinstallare CG100+ con la versione
 Installed, and ready to use	Installato e pronto
@@ -11262,6 +11266,7 @@ Not close, so not a good model	Non vicino, quindi non è un buon modello
 Not closed	Non chiuso
 Not commutative	Non commutativo
 Not connected	Non connesso
+Not connected (cable)	Non collegato
 Not connected: %s can't be reached from %s	Non connesso: %s non è raggiungibile da %s
 Not cyclic	Non ciclico
 Not defined: the tangent is straight up	Non definita: la tangente è verticale
@@ -11410,6 +11415,22 @@ Not with exact values:\nleave this empty	Non con valori esatti:\nlasciare vuoto
 Note (.md)	Nota (.md)
 Notes	Note
 Notes in these letters	Note in questi caratteri
+%s: Notes	%s: note
+%s  %s notes	%s  Note %s
+  Notes	  Note
+Can't open this	Impossibile aprire
+Topic Notes	Note del tema
+Notes on HOME	Note su HOME
+Learn	Sapere
+Contents	Contenuto
+Show the Answers	Mostra le risposte
+Cover the Answers	Copri le risposte
+Search All Notes	Cerca nelle note
+Can't open this note	Impossibile aprire la nota
+Can't open the notes	Impossibile aprire le note
+Its file is damaged, or there is	Il suo file è danneggiato, o c'è
+Their file is damaged, or there is	Il loro file è danneggiato, o c'è
+Note	Nota
 Nothing	Nulla
 Nothing else	Nient'altro
 Nothing found from this formula	Nulla trovato con questa formula
@@ -11601,6 +11622,7 @@ Of those given only	Solo tra quelli dati
 Of: a number, or px+q	Di: un numero, o px+q
 Of: a value (ln 2), or x\n(empty: x)	Di: un valore (ln 2), o x\n(vuoto: x)
 Off for	Spento per
+Official software	Software ufficiale
 Offspring that live	Figli che vivono
 Offspring: %s	Figli: %s
 Old Calculations	Vecchi calcoli
@@ -11631,6 +11653,7 @@ On its row: LEFT and RIGHT	Sulla sua riga: SINISTRA e DESTRA
 On the 2nd line, %s=%s: %s=%s	Sulla seconda retta, %s=%s: %s=%s
 On the circle	Sulla circonferenza
 On the circle, centre O, radius ⑥0	Sul cerchio di centro O e raggio ⑥0
+On the computer, run	Sul computer, eseguire
 On the curve	Sulla curva
 On the curve: one angle	Sulla curva: un angolo
 On the edge of what it can reach	Al limite di ciò che può raggiungere
@@ -12040,6 +12063,7 @@ Other θ	Altro θ
 Other: a second group, to\ncompare the two, in sentences	Altra: un secondo gruppo, per\nconfrontare i due, a parole
 Other: x and y	Altra: x e y
 Otherwise it has an inverse	Altrimenti ha un'inversa
+Our software (faster)	Il nostro software (più veloce)
 Out of (trials)	Su (prove)
 Out of the bowl, not back into it	Fuori dalla ciotola, senza ricaderci
 Outcomes: %d×%d=%d	Esiti: %d×%d=%d
@@ -13323,6 +13347,8 @@ Rearrange as y = mx + c	Riscrivere come y = mx + c
 Rearrange to the printed form	Riordinare fino alla forma stampata
 Rearranged	Riordinata
 Rearranged to x is	Riordinata, x è
+Receive	Ricevi
+Receive PC screen	Ricevi schermo del PC
 Received	Ricevuto
 Received %s, worked out %s: %s	Ricevuto %s, calcolato %s: %s
 Received: the checksum sent	Ricevuto: il checksum inviato
@@ -14012,6 +14038,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Figura: quella 
 Shapes and Scale	Figure e scala
 Shapes with x	Figure con x
 Share %d	Quota %d
+Share a screen with a computer	Condividere uno schermo con un computer
 Share in a Ratio	Ripartire in un rapporto
 Share in a Ratio (list)	Ripartire
 Share into boxes	Distribuire in scatole
@@ -14072,6 +14099,7 @@ Shown	Dimostrato
 Shown (below)	Dimostrato (sotto)
 Shown if %s0	Dimostrato se %s0
 Shown: stationary there	Dimostrato: lì è stazionario
+Shows the computer's screen here	Mostra qui lo schermo del computer
 Shutter	Otturatore
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: il numero successivo torna indietro fino al suo posto. Al massimo n(n - 1)/2 = %d confronti
 Side	Lato
@@ -18141,6 +18169,7 @@ WHILE needs something true or false	WHILE richiede qualcosa di vero o falso
 WPA2 encryption, SSID broadcast off, MAC address allow list	Cifratura WPA2, SSID non trasmesso, lista di indirizzi MAC ammessi
 WPredecessors	WPrecedenti
 Waiting for the cable	In attesa del cavo
+Waiting for the computer	In attesa del computer
 Walk twice: %s	Da percorrere due volte: %s
 Wall along	Muro lungo
 Wanted	Voluti
@@ -18202,6 +18231,7 @@ What Graphs Mean (list)	Leggere i grafici
 What Is ≥0	Cosa è ≥0
 What P Means	Cosa significa P
 What a bond costs and what it earns	Quanto costa e rende un'obbligazione
+What a cable does on HOME	Cosa fa un cavo in HOME
 What a constant means	Cosa significa una costante
 What a thing is worth as it gets old	Quanto vale un bene invecchiando
 What do you study?	Che cosa si studia?

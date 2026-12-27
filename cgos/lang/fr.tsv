@@ -3733,6 +3733,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B : de ⑥0° à ⑥1°, elle 
 B: hangs from the pulley	B : pend de la poulie
 B: the other one	B : l'autre
 BA.BC=0: right angle at B	BA.BC=0 : angle droit en B
+BACK ends it, at any time	BACK y met fin, à tout moment
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, donc BC et AD sont parallèles
 BC and its length |BC|	BC et sa longueur |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD code chaque chiffre à part (pas le nombre entier en binaire)
@@ -4895,6 +4896,7 @@ Connected Rates of Change	Taux de variation liés
 Connected and every vertex has even degree, so it is Eulerian	Connexe et chaque sommet est de degré pair, donc il est eulérien
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Connexe avec exactement deux sommets de degré impair (%s), donc semi-eulérien
 Connected%s	Connexe%s
+Connected: start the program	Connecté : lancez le programme
 Consecutive	Consécutifs
 Consecutive even	Pairs consécutifs
 Consecutive odd	Impairs suivis
@@ -4963,6 +4965,7 @@ Coplanar when	Coplanaires quand
 Copy Colours From	Copier les couleurs de
 Copy an Answer	Copier une réponse
 Copy and Edit	Copier et modifier
+Copy files to and from a computer	Copier des fichiers avec un ordinateur
 Copy the lines below	Recopiez les lignes ci-dessous
 Copy the proof below	Recopiez la démonstration ci-dessous
 Copy your animation, POWEROFF.CGA, to the My files folder first	Copiez d'abord votre animation, POWEROFF.CGA, dans le dossier My files
@@ -8464,6 +8467,7 @@ Inside the group: %d!÷(%s) = %s	Dans le groupe : %d!÷(%s) = %s
 Inside the x values of the data: yes	Dans l'intervalle des x des données : oui
 Inside, next to it	À l'intérieur, à côté de lui
 Inside: a bowl or track. Outside:\non top of a sphere	Dedans : un bol ou une piste. Dehors :\nsur le haut d'une sphère
+Install CASIO's OS from a computer	Installer l'OS de CASIO par ordinateur
 Install CG100+ again to repair it	Réinstallez CG100+ pour réparer
 Install CG100+ again with the	Réinstallez CG100+ avec le dernier
 Installed, and ready to use	Installé et prêt
@@ -11143,6 +11147,7 @@ Not close, so not a good model	Pas proche, donc pas un bon modèle
 Not closed	Pas stable
 Not commutative	Pas commutatif
 Not connected	Pas connexe
+Not connected (cable)	Non connecté
 Not connected: %s can't be reached from %s	Pas connexe : %s ne peut être atteint depuis %s
 Not cyclic	Pas cyclique
 Not defined: the tangent is straight up	Non définie : la tangente est verticale
@@ -11289,6 +11294,22 @@ Not whole: the atoms of %s are not all in the same state	Pas entier : les atomes
 Not with a density that varies	Pas avec une masse volumique variable
 Not with exact values:\nleave this empty	Pas avec des valeurs exactes :\nlaissez ceci vide
 Notes in these letters	Notes avec ces lettres
+%s: Notes	%s : notes
+%s  %s notes	%s  Notes %s
+  Notes	  Notes
+Can't open this	Impossible à ouvrir
+Topic Notes	Notes du thème
+Notes on HOME	Notes sur HOME
+Learn	À savoir
+Contents	Sommaire
+Show the Answers	Montrer les réponses
+Cover the Answers	Cacher les réponses
+Search All Notes	Chercher dans les notes
+Can't open this note	Impossible d'ouvrir la note
+Can't open the notes	Impossible d'ouvrir les notes
+Its file is damaged, or there is	Son fichier est abîmé, ou il n'y a
+Their file is damaged, or there is	Leur fichier est abîmé, ou il n'y a
+Note	Note
 Nothing	Rien
 Nothing else	Rien d'autre
 Nothing found from this formula	Rien trouvé avec cette formule
@@ -11482,6 +11503,7 @@ Of those given only	Parmi ceux-là seulement
 Of: a number, or px+q	De : un nombre, ou px+q
 Of: a value (ln 2), or x\n(empty: x)	De : une valeur (ln 2), ou x\n(vide : x)
 Off for	À l'arrêt pendant
+Official software	Logiciel officiel
 Offspring that live	Descendants qui vivent
 Offspring: %s	Descendants : %s
 Old Calculations	Anciens calculs
@@ -11512,6 +11534,7 @@ On its row: LEFT and RIGHT	Sur sa ligne : GAUCHE et DROITE
 On the 2nd line, %s=%s: %s=%s	Sur la 2e droite, %s=%s : %s=%s
 On the circle	Sur le cercle
 On the circle, centre O, radius ⑥0	Sur le cercle de centre O, de rayon ⑥0
+On the computer, run	Sur l'ordinateur, lancez
 On the curve	Sur la courbe
 On the curve: one angle	Sur la courbe : un angle
 On the edge of what it can reach	À la limite de ce qu'il peut atteindre
@@ -11921,6 +11944,7 @@ Other θ	Autre θ
 Other: a second group, to\ncompare the two, in sentences	Autre : un deuxième groupe, pour\ncomparer les deux, en phrases
 Other: x and y	Autre : x et y
 Otherwise it has an inverse	Sinon elle a un inverse
+Our software (faster)	Notre logiciel (plus rapide)
 Out of (trials)	Sur (essais)
 Out of the bowl, not back into it	Hors du bol, sans y retomber
 Outcomes: %d×%d=%d	Issues : %d×%d=%d
@@ -13173,6 +13197,8 @@ Rearrange as y = mx + c	Mettre sous la forme y = mx + c
 Rearrange to the printed form	Réarranger vers la forme imprimée
 Rearranged	Réarrangé
 Rearranged to x is	Réarrangé en x, c'est
+Receive	Recevoir
+Receive PC screen	Recevoir l'écran du PC
 Received	Reçu
 Received %s, worked out %s: %s	Reçu %s, calculé %s : %s
 Received: the checksum sent	Reçu : la somme de contrôle envoyée
@@ -13856,6 +13882,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Forme : celle d
 Shapes and Scale	Figures et échelle
 Shapes with x	Figures avec x
 Share %d	Part %d
+Share a screen with a computer	Partager un écran avec un ordinateur
 Share in a Ratio	Partage selon un rapport
 Share in a Ratio (list)	Partage
 Share into boxes	Répartir en boîtes
@@ -13916,6 +13943,7 @@ Shown	Démontré
 Shown (below)	Démontré (ci-dessous)
 Shown if %s0	Démontré si %s0
 Shown: stationary there	Démontré : stationnaire là
+Shows the computer's screen here	Affiche ici l'écran de l'ordinateur
 Shutter	Obturateur
 Shuttle sort	Tri par insertion (shuttle)
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle : le nombre suivant recule jusqu'à sa place. Au plus n(n - 1)/2 = %d comparaisons
@@ -17957,6 +17985,7 @@ WHILE needs something true or false	WHILE a besoin de quelque chose de vrai ou f
 WPA2 encryption, SSID broadcast off, MAC address allow list	Chiffrement WPA2, SSID non diffusé, liste d'adresses MAC autorisées
 WPredecessors	WAntérieures
 Waiting for the cable	En attente du câble
+Waiting for the computer	En attente de l'ordinateur
 Walk twice: %s	À parcourir deux fois : %s
 Wall along	Mur selon
 Wanted	Voulus
@@ -18018,6 +18047,7 @@ What Graphs Mean (list)	Lire un graphique
 What Is ≥0	Ce qui est ≥0
 What P Means	Ce que veut dire P
 What a bond costs and what it earns	Ce que coûte et rapporte une obligation
+What a cable does on HOME	Effet d'un câble sur HOME
 What a constant means	Sens d'une constante
 What a thing is worth as it gets old	Ce que vaut un bien en vieillissant
 What do you study?	Qu'étudiez-vous ?
