@@ -40,6 +40,7 @@
 #include "settings.h"
 #include "theme.h"
 #include "memory.h"
+#include "memview.h"
 #include "explorer.h"
 #include "csvio.h"
 #include <stdio.h>
@@ -265,6 +266,23 @@ static int main_free(void)
 
 static bool is_group(int kind) { return kind == MK_LISTS || kind == MK_MATS || kind == MK_GEOM; }
 
+/* OK on an entry that is no group (with the + only): what it holds (memview.c); false: HOME was pressed there */
+static bool view_main(mitem_t const *m)
+{
+    static uint8_t const view[] = { [MK_ALPHA] = MV_ALPHA, [MK_SETUP] = MV_SETUP, [MK_LIST] = MV_LIST,
+        [MK_LFILE] = MV_LFILE, [MK_MAT] = MV_MAT, [MK_VCT] = MV_VCT, [MK_SYSTEM] = MV_SYSTEM, [MK_GFILE] = MV_GFILE };
+    int kind = m->kind == MK_APP ? MV_APP : view[m->kind], a = m->a, b = m->b;
+    if(m->kind == MK_APP) {
+        if(m->a & (MEM_YDATA | MEM_YSTAT)) kind = MV_FUNCS;
+        else a = m->a == MEM_DIST ? VA_APP_DIST : m->a == MEM_RECUR ? VA_APP_RECUR
+               : m->a == MEM_STAT ? VA_APP_STAT : m->a == MEM_NUMINEQ ? VA_APP_NUMINEQ
+               : VA_APPS;           /* (TABLE: CG100+ keeps nothing of its own) */
+    }
+    char s[24];
+    snprintf(s, sizeof s, "%d Bytes", m->size);
+    return memview_run(m->name, s, kind, a, b);
+}
+
 static void draw_main(void)
 {
     os_clear();
@@ -409,6 +427,8 @@ static int main_tab(void)
             in_group = mi[sel].kind;
             sel = top = 0;
         }
+        else if((k == K_OK || k == K_EXE) && mn && os_extras && !is_group(mi[sel].kind) && !view_main(&mi[sel]))
+            return GO_HOME;
         if(k == K_TOOLS) main_tools();
     }
 }
@@ -691,6 +711,7 @@ static void smem_tools(void)
 void mem_count_free(void) { count_free(); }
 uint32_t mem_free(void) { return smem_free; }
 void mem_status(void) { smem_status(); }
+void mem_status_line(char const *text) { status(text); }
 void mem_tabs(void)
 {
     assets_unpack_img(&img_mem_tabs_smem);

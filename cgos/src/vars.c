@@ -404,6 +404,16 @@ static void line_form(expr_t const *e, char *out, int size)
             for(int k = 0; k < 3; k++) { if(k) cat(out, size, "\xBB"); line_form(sl[k], out, size); }
         else if(it->kind == IT_POW && it->a->n == 1 && it->a->it[0].kind == IT_CHAR && it->a->it[0].code == '2')
             cat(out, size, "\xE5\xC2");
+        else if(it->kind == IT_GRID) {          /* (Memory's view of an answer: [[1,2][3,4]]) */
+            int cols = it->code & 0xff;
+            cat(out, size, "[");
+            for(int k = 0; cols && k < it->a->n; k++) {
+                if(!(k % cols)) cat(out, size, "[");
+                if(it->a->it[k].a) line_form(it->a->it[k].a, out, size);
+                cat(out, size, k % cols == cols - 1 ? "]" : ",");
+            }
+            cat(out, size, "]");
+        }
         else if(it->kind == IT_POWB) {
             line_form(it->a, out, size);
             cat(out, size, "^");
@@ -432,6 +442,11 @@ static void fn_text(int f, int part, char *out, int size, bool ascii)
     m2_free(e);
 }
 
+void vars_expr_text(expr_t const *e, char *out, int size)
+{
+    out[0] = 0;
+    if(e) line_form(e, out, size);
+}
 void vars_fn_text(int f, int part, char *out, int size) { fn_text(f, part, out, size, false); }
 void vars_fn_ascii(int f, int part, char *out, int size) { fn_text(f, part, out, size, true); }
 

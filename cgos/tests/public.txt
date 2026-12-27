@@ -73,7 +73,7 @@ leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
-memfilestest 262 0 12
+memfilestest 291 0 7
 menunumtest 608 0 61
 nb1test 57 0 2
 noexamtest 7 0 1
