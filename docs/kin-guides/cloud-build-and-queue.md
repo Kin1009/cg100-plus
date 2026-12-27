@@ -20,10 +20,14 @@ has run on a calculator. The queue has not been started.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,084,408 bytes, **12,744 left** of 2,097,152.
-- The fork's `main` (upstream 2.1 + light + Screen Receiver): about **1,500 left**. The Background PR adds about 3,300 more than that: **about 2,560 bytes over**, so it
-  is open but not merged. Something has to leave the core first (the core is already `-Os`). Candidates to look at: constants of `namefont.c` (11 KB), `probsim_anim_data.c`
-  (13 KB), `stattests.c` (7 KB) into packs (`src/coldstr.h`), then `latetest` must pass.
+- `casio-latest`: CGOS.g3a 2,041,328 bytes, **55,824 left** of 2,097,152.
+- The fork's `main` with Background pictures: 2,055,564 bytes, **41,588 left** (Hide Hidden Files, pull request 5, comes on top).
+- Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
+  - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
+  - The app's `x_run` stays in `apps.c` as `PART_READY(part, NULL) ? x_main() : GO_HOME`. What others use of it stays in the core: Prob Sim's generator (`probsim_rng.c`), and
+    the busy icon's rows, which every app draws (now in `busy.c`).
+  - A new part file also needs: `parts-info.json`, its title in `parts.c` (`part_ready_`), `partstest`, `noparttest`, `v200selftest`, the lists in `docs/ARCHITECTURE.md` and
+    `docs/PARTS-FORMAT.md`, and the same pack in `eactivity/CMakeLists.txt`. The installer reads `parts.json`, so it finds the file by itself.
 
 ## Test sets below their record on casio-latest (not fixed)
 

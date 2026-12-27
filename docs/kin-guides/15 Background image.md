@@ -57,3 +57,4 @@ CG100+ doesn't draw its own Exam Mode, so nothing turns the picture off there. A
 `cgos/tests/backpictest.py` (add `1/3`, `2/3`, `3/3` to run it in parts): 4993 of 4993 in all, in the simulator. It covers picking, Off, damaged files, Light, + off, the levels, and every theme with the hardest pictures.
 
 For the other results see `docs/reports/REPORT-background.md` in the project.
+- **On `main` it needed room too** (27 December): Prob Sim moved out of the core into `CGPROB.CGP`. Copy that file to the calculator with the others, or Prob Sim says that it isn't installed. The steps are in [cloud-build-and-queue](cloud-build-and-queue.md), "Room in the core".
