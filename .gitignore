@@ -16,3 +16,4 @@ cgos/parts-cmtest/
 cgos/sim/build-*/
 eactivity/parts.json
 cgos/notes/build/
+tools/screengrab_mac

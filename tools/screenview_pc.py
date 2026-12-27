@@ -78,6 +78,7 @@ class View:
         self.pic = np.zeros(PIXELS, np.uint16)
         self.shown = None               # the last whole picture
         self.pictures = self.bytes = 0
+        self.gap, self.at = 9.0, 0.0    # --count: the shortest time between two pictures, since it was last asked
         self.greeted = self.whole = False
 
     def lost(self):
@@ -109,6 +110,8 @@ class View:
             if flags & LAST:
                 self.shown = self.pic.copy()
                 self.pictures += 1
+                t = time.monotonic()
+                self.gap, self.at = min(self.gap, t - self.at), t
                 return message("got", struct.pack(">H", number))
         return b""
 
@@ -141,6 +144,10 @@ class Cable(threading.Thread):
                 if "missing" in self.says:
                     self.fatal = self.says
                     return
+                if self.says.startswith("Another program"):
+                    self.say(self.says)
+                    time.sleep(0.5)
+                    continue
                 self.say("No calculator yet. On it: Link, Screen Receiver, Our software. Then plug in the cable.")
                 time.sleep(0.5)
                 continue
@@ -252,8 +259,14 @@ def window(cable, scale, count):
         t = time.monotonic()
         if count and t - now["at"] >= 1:
             v = cable.view
-            print("%5.1f pictures a second, %7.1f KB a second" % ((v.pictures - now["pictures"]) / (t - now["at"]),
-                                                               (v.bytes - now["bytes"]) / 1024 / (t - now["at"])), flush=True)
+            n = v.pictures - now["pictures"]
+            if n:                       # (a screen that stays the same sends nothing)
+                gap, v.gap = v.gap, 9.0
+                print("%5.1f pictures a second, %7.1f KB a second%s" % (n / (t - now["at"]), (v.bytes - now["bytes"]) / 1024 / (t - now["at"]),
+                      ", %.0f ms between the two closest" % (1000 * gap) if gap < 1 else ""), flush=True)
+            elif now["pictures"] != now.get("told"):
+                now["told"] = now["pictures"]
+                print("The calculator's screen stays the same.", flush=True)
             now.update(at=t, pictures=v.pictures, bytes=v.bytes)
         root.after(8, look)
 

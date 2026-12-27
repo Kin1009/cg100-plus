@@ -354,7 +354,7 @@ link (**link** in the table above, opened for as long as the screen is there), s
 3. **What went wrong is said**: a picture that made no sense, or that came before the screen was open, is answered with "again", and a whole one follows.
 4. **BACK is looked at while a picture is read**, so it ends at any time.
 
-`tools/screenrecv_pc.py --speed` measures the cable and the calculator. Neither the speed nor the real cable has been tried on a calculator yet.
+`tools/screenrecv_pc.py --speed` measures the cable and the calculator. On a Mac `tools/screengrab_mac.swift` takes the pictures (macOS 13 and newer), built by the program the first time.
 
 ## The ways that were compared
 
