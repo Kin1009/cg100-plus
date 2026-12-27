@@ -4300,6 +4300,8 @@ CNTRB: the list each (O-E)²/E goes to	Bijdrage: de lijst waar elke (O-E)²/E in
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 van 0 of cilinderinhoud 0 klopt bij een elektrische auto, anders is het een fout
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: gemiddeld 171 g/km in 2002, 120 g/km in 2016: lager
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: gemiddeld 0.41 g/km in 2002, 0.31 g/km in 2016: lager
+Connected: start the program	Verbonden: start het programma
+Copy files to and from a computer	Bestanden kopiëren met een computer
 CO₂ formed	Gevormde CO₂
 CO₂ given out	Afgegeven CO₂
 CO₂, H₂O and O₂ are 0	CO₂, H₂O en O₂ zijn 0
@@ -8359,6 +8361,7 @@ I(rms)	I(eff)
 I, V, R and Power	I, U, R, vermogen
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	I/O-controller: tussen de processor en een apparaat. Die zet signalen om in een vorm die elk kan gebruiken, bewaart data tot die nodig is, en geeft één standaardmanier om aan te sluiten
 IF needs something true or false	IF heeft iets nodig dat waar of onwaar is
+Install CASIO's OS from a computer	CASIO's OS installeren via een computer
 INT needs a number	INT heeft een getal nodig
 IP Address	IP-adres
 IP Address, Subnet	IP-adres, subnet
@@ -11589,6 +11592,12 @@ Notes in these letters	Notities in deze letters
 %s  %s notes	%s  Notities %s
   Notes	  Notities
 Can't open this	Kan dit niet openen
+Official software	Officiële software
+On the computer, run	Start op de computer
+Our software (faster)	Onze software (sneller)
+Receive	Ontvangen
+Receive PC screen	Pc-scherm ontvangen
+Share a screen with a computer	Een scherm delen met een computer
 Topic Notes	Notities bij dit thema
 Notes on HOME	Notities op HOME
 Learn	Leren
@@ -18432,6 +18441,7 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W is geheel, dus tel 0.5 op:
 W+ (above)	W+ (erboven)
 W, or number +	W, of aantal +
 W- (below)	W- (eronder)
+What a cable does on HOME	Wat een kabel doet op HOME
 WHILE needs something true or false	WHILE heeft iets nodig dat waar of onwaar is
 WPA2 encryption, SSID broadcast off, MAC address allow list	WPA2-versleuteling, SSID niet uitzenden, lijst met toegestane MAC-adressen
 WPredecessors	WVoorgangers

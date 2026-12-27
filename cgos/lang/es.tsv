@@ -4341,6 +4341,8 @@ CNTRB: the list each (O-E)²/E goes to	CNTRB: la lista adonde va cada (O-E)²/E
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 de 0 o cilindrada 0 es correcto en un coche eléctrico, si no es un error
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: media 171 g/km en 2002, 120 g/km en 2016: menor
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: media 0.41 g/km en 2002, 0.31 g/km en 2016: menor
+Connected: start the program	Conectado: inicie el programa
+Copy files to and from a computer	Copiar archivos con un ordenador
 CO₂ formed	CO₂ formado
 CO₂ given out	CO₂ expulsado
 CO₂, H₂O and O₂ are 0	CO₂, H₂O y O₂ son 0
@@ -8420,6 +8422,7 @@ I(rms)	I(ef)
 I, V, R and Power	I, V, R, potencia
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Controlador de E/S: entre el procesador y un dispositivo. Convierte las señales a una forma que cada uno usa, guarda datos hasta que se piden, y da una forma estándar de conectar
 IF needs something true or false	IF necesita algo verdadero o falso
+Install CASIO's OS from a computer	Instalar el OS de CASIO desde un ordenador
 INT needs a number	INT necesita un número
 IP Address	Dirección IP
 IP Address, Subnet	Dirección IP, subred
@@ -11667,6 +11670,12 @@ Notes in these letters	Notas con estas letras
 %s  %s notes	%s  Notas %s
   Notes	  Notas
 Can't open this	No se puede abrir
+Official software	Software oficial
+On the computer, run	En el ordenador, ejecute
+Our software (faster)	Nuestro software (más rápido)
+Receive	Recibir
+Receive PC screen	Recibir pantalla del PC
+Share a screen with a computer	Compartir pantalla con un ordenador
 Topic Notes	Notas del tema
 Notes on HOME	Notas en HOME
 Learn	Saber
@@ -18547,6 +18556,7 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W es entero, así que sume 0
 W+ (above)	W+ (por encima)
 W, or number +	W, o n.° de +
 W- (below)	W- (por debajo)
+What a cable does on HOME	Qué hace un cable en HOME
 WHILE needs something true or false	WHILE necesita algo verdadero o falso
 WPA2 encryption, SSID broadcast off, MAC address allow list	Cifrado WPA2, difusión del SSID apagada, lista de direcciones MAC permitidas
 WPredecessors	WPrecedentes
