@@ -85,8 +85,8 @@ APPS = [
     ('Geometry', 'HOME COMMA'),
     ('Periodic Table', 'HOME SQRT'),
     ('HOME: its last row', 'HOME UP'),
-    ('Question', 'HOME ALPHA 7'),
-    ('Science', 'HOME ALPHA 4'),
+    ('Question', 'HOME ALPHA RPAR'),
+    ('Science', 'HOME ALPHA 8'),
     ('Catalog', 'HOME 1 CATALOG'),
 ]
 DARK = [('Femboy Dark: HOME', 'HOME TAN DOWN DOWN DOWN DOWN OK DOWN OK UP UP UP OK DOWN OK HOME')] + \

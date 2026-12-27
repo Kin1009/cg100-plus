@@ -100,7 +100,7 @@ for name, app, pre, key in STAY:
     b = run(app, pre + ' ' + key)[0]
     check('stays-' + name, rc == 0 and a == b and not repeats(log), '%s held 3 s: one press' % key)
 ENDS = [('question', 'os', QUEST), ('catalog-all', 'calc', 'CATALOG UP OK'), ('settings', 'calc', 'SETTINGS'), ('home-search', 'os', 'CATALOG'),
-        ('science-topics', 'os', 'ALPHA 4 OK'), ('science-form', 'os', 'ALPHA 4 OK OK OK')]
+        ('science-topics', 'os', 'ALPHA 9 OK'), ('science-form', 'os', 'ALPHA 9 OK OK OK')]
 for name, app, pre in ENDS:
     last = run(app, pre + ' UP')[0]            # (a fresh press goes round: the last row)
     first = run(app, pre + ' UP DOWN')[0]

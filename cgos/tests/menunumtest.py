@@ -51,7 +51,7 @@ MENUS = {
     'Formulae': ('os', FORMULAE, 5, 48, 24, {}, 0), 'Formulae, Edexcel': ('os', FORMULAE, 7, 48, 24, dict(SIM_BOARD=1), 0),
     'Conic Graphs': ('os', 'HOME 8', 3, 48, 48, {}, 3), 'Conic Graphs, Cartesian': ('os', 'HOME 8 EXE', 9, 48, 48, {}, 3), 'Conic Graphs, Polar': ('os', 'HOME 8 DOWN EXE', 15, 48, 48, {}, 3),
     'Prob Sim': ('os', 'HOME SIN', 6, 48, 48, {}, 3),
-    'Science': ('os', 'HOME ALPHA 4', 3, 48, 24, {}, 0),
+    'Science': ('os', 'HOME ALPHA 9', 3, 48, 24, {}, 0),
     'Chemistry': ('os', Q('CHEMISTRY') + ' EXE', 8, 48, 24, {}, 0), 'Amount of Substance': ('os', Q('CHEMISTRY') + ' EXE EXE', 21, 48, 24, {}, 0),
     'Biology': ('os', Q('BIOLOGY') + ' EXE', 10, 48, 24, {}, 0), 'Physics': ('os', Q('PHYSICS') + ' EXE', 17, 48, 24, {}, 0),
     'GCSE Maths': ('os', Q('GCSE MATHS') + ' EXE', 17, 48, 24, GCSE, 0), 'GCSE Algebra': ('os', Q('GCSE MATHS') + ' EXE DOWN DOWN DOWN DOWN DOWN EXE', 9, 48, 24, GCSE, 0),

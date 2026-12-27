@@ -120,11 +120,11 @@ for n, b in (('AQA', AQA), ('Edexcel', EDX), ('GCSE', GCSE)):
     check('%s: a histogram of unequal classes: %s' % (n, 'said' if g else 'nothing said'), (MSG in run(HIST, b)['all']) == g)
     r = run('UP', b)
     check('%s: GCSE Maths on HOME: %s' % (n, 'yes' if g else 'no'), ('GCSE Maths' in r['t']) == g, j(r))
-    r = run('ALPHA 4', b)
+    r = run('ALPHA 9', b)
     check('%s: Science has the three, and no other' % n, r['t'][-4:] == ['Science', 'Biology', 'Chemistry', 'Physics'], j(r))
     check('%s: HOME opens the Periodic Table itself' % n, 'My files' not in run('HOME SQRT DOWN DOWN', b)['all'] and run('HOME SQRT OK', b)['img'] != run('HOME SQRT', b)['img'])
     check('%s: ... and BACK goes HOME' % n, run('HOME SQRT BACK', b)['img'] == run('HOME SQRT HOME', b)['img'])
-OPENS = {'GCSE Maths': 'LEFT EXE', 'Chemistry': 'ALPHA 4 DOWN EXE', 'Biology': 'ALPHA 4 EXE', 'Physics': 'ALPHA 4 DOWN DOWN EXE'}       # (HOME's last cell; the sciences are in Science)
+OPENS = {'GCSE Maths': 'LEFT EXE', 'Chemistry': 'ALPHA 9 DOWN EXE', 'Biology': 'ALPHA 9 EXE', 'Physics': 'ALPHA 9 DOWN DOWN EXE'}       # (HOME's last cell; the sciences are in Science)
 check('GCSE Maths opens', run(OPENS['GCSE Maths'], GCSE)['t'][0] == 'GCSE Maths')
 for b in (AQA, EDX, GCSE):
     for w in ('Chemistry', 'Biology', 'Physics'): r = run(OPENS[w], b); check('board %d: %s opens from HOME' % (b, w), r['t'][0] == w, j(r))
@@ -168,7 +168,7 @@ r = sciences(board(GCSE) + ['CATALOG'] + word('volume') + ['HOME'] + board(AQA) 
 full = [x for x in r if x in (VOL[AQA], VOL[GCSE])]
 check('VOLUME, the board changed to GCSE, AQA, GCSE: each its own list', full[-1:] == [VOL[GCSE]] and VOL[AQA] in full and full.index(VOL[GCSE]) < full.index(VOL[AQA]), [len(x) for x in r])
 # (from HOME's first cell: Science's second row, and HOME's last cell)
-CHEM, MATHS = 'ALPHA 4 DOWN EXE EXE EXE', 'LEFT EXE EXE EXE DOWN'
+CHEM, MATHS = 'ALPHA 9 DOWN EXE EXE EXE', 'LEFT EXE EXE EXE DOWN'
 plain = lambda r: [x for x in r['t'] if x[0] not in '[\xe6']                # (without the lit row's own words)
 for n, at, b, other in (('a Chemistry form, by way of GCSE', CHEM, AQA, GCSE), ('a GCSE form, by way of AQA', MATHS, GCSE, AQA), ('a GCSE form, by way of Edexcel', MATHS, GCSE, EDX)):
     typed = run(board(b) + at.split() + ['7', 'EXE', 'UP'])
@@ -179,7 +179,7 @@ r = run(board(GCSE) + MATHS.split() + ['HOME'] + board(AQA) + ['UP'])
 check('a GCSE form left with HOME, then AQA: no GCSE Maths on HOME', 'Science' in r['t'] and 'GCSE Maths' not in r['t'], j(r))
 r = run(board(GCSE) + MATHS.split() + ['HOME'] + board(AQA) + ['HOME', 'EXE'])
 check('... and by Recent Apps: no GCSE form', r['rc'] == 0 and not any('GCSE Maths' in x for x in r['t']), j(r))
-r = run(CHEM + ' HOME ' + ROW[5:] + 'EXE EXE DOWN EXE BACK HOME ALPHA 4')        # (Science opens where it was left)
+r = run(CHEM + ' HOME ' + ROW[5:] + 'EXE EXE DOWN EXE BACK HOME ALPHA 9')        # (Science opens where it was left)
 check('AQA to Edexcel: Chemistry still where it was left, as before GCSE', r['img'] == run(CHEM)['img'], j(r))
 for w, n in (('kc', 'Kc'), ('histogram', 'Histogram')):  # a row picked in the search opens the form it names, with every board that lists it
     for b in (AQA, EDX, GCSE):

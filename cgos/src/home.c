@@ -72,23 +72,23 @@ static uint16_t *add_icon[MAX_ADDINS][2]; /* unselected, selected; NULL: none (a
 
 
 /* V101FIX (Sayer, 18 Dec 16:35: "Solve a Question is too hidden"): + on, its own cell after the last app,
-   where a student with a question starts (badge M = K_7 + ALPHA; every app keeps its badge). With + off
+   where a student with a question starts. With + off
    HOME is Casio's, cell for cell. A cell is an app, SOLVE_CELL, or an add-in. */
 /* The cells, in order (+ on): Casio's apps, Question, Link, eActivity, Science, the other subjects taken, the add-ins */
 #define SOLVE_AT APPS
 #define SOLVE_CELL (-1)
 static int solve_n(void) { return os_extras && set_v[SI_HOMEQ] == 1 ? 1 : 0; }    /* V102: Question on HOME */
-/* USB1: + on, the Link cell after Question (badge N = K_8 + ALPHA): usblink.c, USB as a screen */
+/* USB1: + on, the Link cell after Question: usblink.c, USB as a screen */
 #define LINK_AT (SOLVE_AT + solve_n())
 #define LINK_CELL (-2)
 static int link_n(void) { return os_extras ? 1 : 0; }
-/* + on: eActivity after Link (badge O = K_9 + ALPHA). EACT2: it is an add-in of its own (EACT.g3a, built
+/* + on: eActivity after Link. EACT2: it is an add-in of its own (EACT.g3a, built
    from ../eactivity), opened as the other add-ins are but from this cell: 35 KB less in CG100+ */
 #define EACT_AT (LINK_AT + link_n())
 #define EACT_CELL (-3)
 static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 static int eact_n(void) { return os_extras && eact_index >= 0 ? 1 : 0; }  /* show only when EACT.g3a is installed */
-/* + on: Science after eActivity (badge P = K_4 + ALPHA): Biology, Chemistry and Physics (sci.c),
+/* + on: Science after eActivity: Biology, Chemistry and Physics (sci.c),
    those of My Subjects, together; with none of them taken (the tour was skipped, say) all three: Science is always there */
 #define SCI_AT (EACT_AT + eact_n())
 #define SCI_CELL (-4)
@@ -102,8 +102,8 @@ bool cudb_run(void);     /* My Files, a row of eActivity's list: opened from her
 /* HOME has no input line, so it passes SHIFT and ALPHA on itself (+ on); home_alpha: the key just
    read came after ALPHA (or in A-LOCK) */
 static bool home_alpha;
-/* K_7 + ALPHA (or A-LOCK) types M: the Question badge. 0 alone opens it too: no app has that key */
-static bool solve_key(int k) { return solve_n() && k == (home_alpha ? K_7 : K_0); }
+/* 0 alone opens Question: no app has that key */
+static bool solve_key(int k) { return solve_n() && !home_alpha && k == K_0; }
 static void mod_off(void)
 {
     keypad_mod_clear();
@@ -221,12 +221,15 @@ static void draw_badge(int x, int y, char c, bool selected)
     os_text(x + 77 - os_text_width(OSF_BOLD, b) / 2, y + 4, OSF_BOLD, tile, b);
 }
 
-/* V201HOMEKEYS in ours: Q-Z go on by place in the cells after Science: the other subjects, CAS, the add-ins */
-#define ADD_KEYS 10
+/* V201HOMEKEYS in ours: the letters go on by place after Casio's apps, up to Z, whatever is in the cells: one that isn't
+   there (eActivity not in storage, Question switched off, no E-CON5 on OS 02.00) leaves no letter out. 0: past Z */
+#define LETTER_AT 20                    /* the cell of L, the last of Casio's letters */
+#define LETTERS 15                      /* L-Z */
+static int place_letter(int cell) { return cell < LETTER_AT + LETTERS ? 'L' + cell - LETTER_AT : 0; }
 static void draw_place(int x, int y, int cell, bool selected)
 {
-    int l = cell - SUBJ_AT;
-    if(l >= 0 && l < ADD_KEYS) draw_badge(x, y, 'Q' + l, selected);
+    int l = place_letter(cell);
+    if(l) draw_badge(x, y, l, selected);
 }
 
 static void draw_solve(int x, int y, bool selected)
@@ -237,7 +240,7 @@ static void draw_solve(int x, int y, bool selected)
         os_fill(x, y + 44, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
         os_text_raw(x + (CELL_W - os_text_raw_width(OSF_NARROW, t)) / 2, y + 45, OSF_NARROW, OS_BLACK, t);
     }
-    draw_badge(x, y, 'M', selected);      /* (the picture itself has another one) */
+    draw_place(x, y, SOLVE_AT, selected);      /* (the picture itself has another one) */
     if(selected) lit_tile(x, y);
 }
 
@@ -248,7 +251,7 @@ static void cell_text(int x, int y, bool selected, char const *t)
 }
 
 /* V200KINFIX: its icon (tools/mklink.py), drawn as Casio's: assets/home_link.png, unselected over selected */
-static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int letter, char const *name)
+static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int cell, char const *name)
 {
     assets_unpack_rest();
     if(selected) dsubimage(x, y, img, 0, CELL_H, CELL_W, CELL_H, DIMAGE_NONE);
@@ -256,13 +259,13 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int 
         os_fill(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
         dsubimage(x + 14, y + 8, img, 14, 8, 64, 32, DIMAGE_NONE);
     }
-    if(letter) draw_badge(x, y, letter, selected);
+    draw_place(x, y, cell, selected);
     if(selected) lit_tile(x, y);
     cell_text(x, y, false, name);
 }
-static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, 'N', "Link"); }
-static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, CAS_AT - SUBJ_AT < ADD_KEYS ? 'Q' + CAS_AT - SUBJ_AT : 0, "CAS"); }     /* tools/mkcas.py */
-static void draw_notes(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_notes, CELLS - 1 - SUBJ_AT < ADD_KEYS ? 'Q' + CELLS - 1 - SUBJ_AT : 0, "Notes"); }     /* tools/mknotes.py */
+static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, LINK_AT, "Link"); }
+static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, CAS_AT, "CAS"); }     /* tools/mkcas.py */
+static void draw_notes(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_notes, CELLS - 1, "Notes"); }     /* tools/mknotes.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -365,16 +368,13 @@ static bool addin_there(int k)
     return false;
 }
 
-/* ALPHA + these type Q-Z: the badges after Question's M, Link's N, eActivity's O and Science's P */
-static int const add_keys[ADD_KEYS] = {
-    K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0,
+/* ALPHA + these type L-Z: the badges of the cells from LETTER_AT on */
+static uint8_t const letter_keys[LETTERS] = {
+    K_RPAR, K_7, K_8, K_9, K_4, K_5, K_6, K_MUL, K_DIV, K_1, K_2, K_3, K_PLUS, K_MINUS, K_0,
 };
-static bool link_key(int k) { return k == K_8 && link_n() && home_alpha; }
-static bool eact_key(int k) { return k == K_9 && eact_n() && home_alpha; }
-static bool sci_key(int k) { return k == K_4 && scicell_n() && home_alpha; }
 
 /* eActivity's cell (a page with thick lines of text) and Science's (a flask): logos.h; the name in the narrow font */
-static void draw_logo_cell(int x, int y, bool selected, int logo, char badge, char const *name)
+static void draw_logo_cell(int x, int y, bool selected, int logo, int cell, char const *name)
 {
     drect(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
     if(selected) {
@@ -385,13 +385,13 @@ static void draw_logo_cell(int x, int y, bool selected, int logo, char badge, ch
         }
     }
     logo_draw(logo, x + 34, y + 8, selected);
-    draw_badge(x, y, badge, selected);
+    draw_place(x, y, cell, selected);
     if(selected) lit_tile(x, y);
     int w = os_text_width(OSF_NARROW, name);
     os_text(x + (CELL_W - w) / 2, y + 45, OSF_NARROW, OS_BLACK, name);
 }
-static void draw_eact(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_EACT, 'O', "eActivity"); }
-static void draw_sci(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_SCI, 'P', "Science"); }
+static void draw_eact(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_EACT, EACT_AT, "eActivity"); }
+static void draw_sci(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_SCI, SCI_AT, "Science"); }
 
 static void draw_addin(int k, int x, int y, bool selected)
 {
@@ -860,17 +860,15 @@ static int home_pick(void)
             home_alpha = m == MOD_ALPHA || m == MOD_ALOCK;
             keypad_mod_clear();
         }
-        /* ALPHA and a letter Q-Z: a subject, CAS or an add-in; with none there the key does nothing (not its number's app) */
+        /* ALPHA and a letter M-Z (L too, where it isn't one of Casio's apps'): the cell that has it; with none there the key does
+           nothing (not its number's app) */
         int add = -1;
-        if(home_alpha && ((k == K_7 && !solve_n()) || (k == K_8 && !link_n()) || (k == K_9 && !eact_n()) || (k == K_4 && !scicell_n()))) continue;
-        if(home_alpha && k != K_7 && k != K_8 && k != K_9 && k != K_4) {
-            for(int i = 0; i < ADD_KEYS; i++) if(k == add_keys[i]) add = i;
-            if(SUBJ_AT + add >= CELLS) continue;
-        }
+        for(int i = 0; i < LETTERS; i++) if(k == letter_keys[i] && (i ? home_alpha : APPS <= LETTER_AT)) add = i;
+        if(add >= 0 && (!os_extras || LETTER_AT + add >= CELLS)) continue;
         if(add >= 0) {
             int s0 = scroll;
             was = sel;
-            sel = SUBJ_AT + add;
+            sel = LETTER_AT + add;
             keep_visible();
             if(scroll == s0 && !OS_SLOW) cells(was);
             else draw();
@@ -878,16 +876,8 @@ static int home_pick(void)
             k = K_EXE;
         }
 
-        if((k == K_OK || k == K_EXE || link_key(k)) && cell_item(link_key(k) ? LINK_AT : sel) == LINK_CELL) {
+        if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             /* USB1: Link opens as an app would; HOME or BACK comes back here */
-            if(link_key(k)) {
-                int s0 = scroll;
-                was = sel;
-                sel = LINK_AT;
-                keep_visible();
-                if(scroll == s0 && !OS_SLOW) cells(was);
-                else draw();
-            }
             if(python_leave(draw_screen)) link_run(-1);
             link_watch(true);
             was = -1;
@@ -900,30 +890,14 @@ static int home_pick(void)
             was = -1;
             continue;
         }
-        if((k == K_OK || k == K_EXE || sci_key(k)) && cell_item(sci_key(k) ? SCI_AT : sel) == SCI_CELL) {
+        if((k == K_OK || k == K_EXE) && cell_item(sel) == SCI_CELL) {
             /* Science opens as an app would; HOME or BACK comes back here */
-            if(sci_key(k)) {
-                int s0 = scroll;
-                was = sel;
-                sel = SCI_AT;
-                keep_visible();
-                if(scroll == s0 && !OS_SLOW) cells(was);
-                else draw();
-            }
             science_open();
             was = -1;
             continue;
         }
-        if((k == K_OK || k == K_EXE || eact_key(k)) && cell_item(eact_key(k) ? EACT_AT : sel) == EACT_CELL) {
+        if((k == K_OK || k == K_EXE) && cell_item(sel) == EACT_CELL) {
             /* eActivity opens as an app would; HOME or BACK comes back here */
-            if(eact_key(k)) {
-                int s0 = scroll;
-                was = sel;
-                sel = EACT_AT;
-                keep_visible();
-                if(scroll == s0 && !OS_SLOW) cells(was);
-                else draw();
-            }
             int e = home_eact();
             if(e >= 0) return e;
             link_watch(true);

@@ -157,11 +157,11 @@ for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel'], ['AQA', 'Edexcel', 'O
 ALL = 'maths,further=all,biology,chemistry,physics,computing,gcse'
 check('all: the list\'s order', cells(run('HOME UP', SIM_SUBJ=ALL)) == icons(CELLS))
 check('none: Science alone', cells(run('HOME UP', SIM_SUBJ='none')) == icons([]))
-r = run('HOME ALPHA 4', SIM_SUBJ='none')
+r = run('HOME ALPHA 9', SIM_SUBJ='none')
 check('... with all three', r['t'][-3:] == CELLS[:3], r['t'])
 check('three', cells(run('HOME UP', SIM_SUBJ='maths,physics,biology,gcse')) == icons(['Biology', 'Physics', 'GCSE Maths']))
 for s in ('biology', 'chemistry,physics', 'physics,biology,gcse', 'biology,chemistry,physics'):
-    r = run('HOME ALPHA 4', SIM_SUBJ=s)
+    r = run('HOME ALPHA 9', SIM_SUBJ=s)
     t = r['t'][len(r['t']) - r['t'][::-1].index('Science'):] if 'Science' in r['t'] else []
     check('Science with %s: those only' % s, t == [c for c in CELLS[:3] if c.lower() in s], r['t'])
 FIRST = {'biology': 'Biology', 'chemistry': 'Chemistry', 'physics': 'Physics', 'computing': 'Computer Science', 'gcse': 'GCSE Maths'}

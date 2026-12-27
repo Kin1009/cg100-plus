@@ -15,7 +15,7 @@ from critcalcfixtest import check, flat
 STORE = tempfile.mkdtemp(prefix='csf')
 SUBJ = 'maths,further=all,biology,chemistry,physics,computing'
 S = lambda w: '{SHIFT CATALOG}"%s"' % w
-CS, DISC, PH, BIO, MF = '{LEFT}{OK}', '0{UP}{OK}', '{ALPHA 4}{UP}{OK}', '{ALPHA 4}{OK}', '{CATALOG 7 MINUS OK}'
+CS, DISC, PH, BIO, MF = '{LEFT}{OK}', '0{UP}{OK}', '{ALPHA 9}{UP}{OK}', '{ALPHA 9}{OK}', '{CATALOG 7 MINUS OK}'
 COPY, PASTE = '{SHIFT 0}', '{SHIFT 0};{HOME}1{SHIFT DOT};'
 UNDO, REDO = '{SHIFT BACK}', '{SHIFT OK}'
 OHM = PH + '61'                                     # Current, V, R, Power

@@ -27,14 +27,14 @@ CASES = [
     ('system', 'HOME ALPHA TAN', {}, ['System Manager', 'Version', 'Language'], []),
     ('question', 'HOME ALPHA 7', {}, ['Question', 'Algebra and Functions', 'Trigonometry'], []),
     ('link', 'HOME ALPHA 8', {}, ['Link', 'USB Flash', 'When plugged in'], []),
-    ('science', 'HOME ALPHA 4', {}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
-    ('science/biology', 'HOME ALPHA 4 OK', {}, ['Biology'], ['Chemistry']),
-    ('science/chemistry', 'HOME ALPHA 4 DOWN OK', {}, ['Chemistry'], ['Biology']),
-    ('science/physics', 'HOME ALPHA 4 DOWN DOWN OK', {}, ['Physics'], ['Biology']),
+    ('science', 'HOME ALPHA 9', {}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
+    ('science/biology', 'HOME ALPHA 9 OK', {}, ['Biology'], ['Chemistry']),
+    ('science/chemistry', 'HOME ALPHA 9 DOWN OK', {}, ['Chemistry'], ['Biology']),
+    ('science/physics', 'HOME ALPHA 9 DOWN DOWN OK', {}, ['Physics'], ['Biology']),
     # --- and Science is there whatever the welcome tour was told: skipped, or no science ticked, all three; else those ticked
-    ('science/tour skipped', 'BACK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
-    ('science/tour, nothing ticked', 'OK OK OK OK OK OK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
-    ('science/tour, biology ticked', 'OK OK OK OK OK UP UP UP UP UP OK HOME ALPHA 4', {'SIM_ONBOARD': '1'}, ['Science', 'Biology'], ['Chemistry', 'Physics']),
+    ('science/tour skipped', 'BACK HOME ALPHA 9', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
+    ('science/tour, nothing ticked', 'OK OK OK OK OK OK HOME ALPHA 9', {'SIM_ONBOARD': '1'}, ['Science', 'Biology', 'Chemistry', 'Physics'], []),
+    ('science/tour, biology ticked', 'OK OK OK OK OK UP UP UP UP UP OK HOME ALPHA 9', {'SIM_ONBOARD': '1'}, ['Science', 'Biology'], ['Chemistry', 'Physics']),
     # --- CATALOG where text is typed
     ('catalog/calculate', 'HOME OK CATALOG', {}, ['Catalog', 'History (Pin', CATALOG], []),
     ('catalog/statistics', 'HOME 4 CATALOG', {}, ['Catalog', CATALOG], []),
@@ -45,10 +45,10 @@ CASES = [
     ('catalog/python', 'HOME ALPHA POW CATALOG', {}, ['Catalog', 'Built-in', 'turtle'], []),
     ('catalog/base-n', 'HOME ALPHA SQUARE CATALOG', {}, ['Catalog', 'Logic Operation'], []),
     ('catalog/home', 'HOME CATALOG', {}, ['Search:'], []),
-    ('catalog/biology', 'HOME ALPHA 4 OK CATALOG', {}, ['Biology: type a name or a word'], []),
+    ('catalog/biology', 'HOME ALPHA 9 OK CATALOG', {}, ['Biology: type a name or a word'], []),
     # --- and not where there is nothing to type
     ('no-catalog/equation', 'HOME 2 CATALOG', {}, ['Simultaneous'], ['Catalog', CATALOG]),
-    ('no-catalog/science', 'HOME ALPHA 4 CATALOG', {}, ['Biology'], ['Catalog', CATALOG]),
+    ('no-catalog/science', 'HOME ALPHA 9 CATALOG', {}, ['Biology'], ['Catalog', CATALOG]),
     ('no-catalog/system', 'HOME ALPHA TAN CATALOG', {}, ['System Manager'], ['Catalog', CATALOG]),
     # --- ours inside CASIO's apps
     ('simultaneous/no Any', 'HOME 2 OK UP', {}, ['Unknowns'], ['Any']),
@@ -61,15 +61,29 @@ CASES = [
     ('vanilla/system', 'HOME ALPHA TAN', {'SIM_VANILLA': '1'}, [], ['Password/Username', 'CG100+']),
     ('vanilla/home', 'HOME CATALOG', {'SIM_VANILLA': '1'}, [], ['Search:']),
     ('vanilla/no-question', 'HOME ALPHA 7', {'SIM_VANILLA': '1'}, [], ['Algebra and Functions']),
-    ('vanilla/no-science', 'HOME ALPHA 4', {'SIM_VANILLA': '1'}, [], ['Biology']),
+    ('vanilla/no-science', 'HOME ALPHA 9', {'SIM_VANILLA': '1'}, [], ['Biology']),
 ]
 
 
 POWER = 'HOME ALPHA TAN DOWN DOWN DOWN DOWN DOWN OK UP'
 # --- the same on OS 02.00, with that image (CG100_OS_200)
+# --- HOME's letters: by place, L M N ... without a gap for a cell that isn't there
+EACT = tempfile.mkdtemp()
+open(EACT + '/EACT.g3a', 'wb').write(b'EAC' * 11000)
+LKEY = dict(zip('LMNOPQRS', ('RPAR', '7', '8', '9', '4', '5', '6', 'MUL')))
+OPENS = {'Question': ['Algebra and Functions'], 'Link': ['USB Flash', 'When plugged in'], 'Science': ['Biology', 'Chemistry']}
+def letters(name, env, order, first='M'):
+    """order: the cells from `first` on; None: a cell whose page isn't looked for here"""
+    return [('letters/%s/%s' % (name, c), 'HOME ALPHA ' + LKEY[chr(ord(first) + i)], env, OPENS[c], []) for i, c in enumerate(order) if c in OPENS]
+CASES += letters('no eActivity', {}, ['Question', 'Link', 'Science'])
+CASES += letters('eActivity', {'SIM_STORE': EACT}, ['Question', 'Link', 'eActivity', 'Science'])
+CASES += letters('no Question', {'SIM_HOMEQ': '0'}, ['Link', 'Science'])
+CASES += letters('no Question, eActivity', {'SIM_HOMEQ': '0', 'SIM_STORE': EACT}, ['Link', 'eActivity', 'Science'])
 OLD = {'SIM_OSVER': '02.00', 'CG100_OS': os.environ.get('CG100_OS_200', '')}
 if os.path.exists(OLD['CG100_OS']):
-    CASES += [('02.00 ' + n, k, dict(e, **OLD), w, x) for n, k, e, w, x in CASES if n in ('catalog/python', 'catalog/calculate', 'link', 'science', 'question')]
+    CASES += [('02.00 ' + n, k, dict(e, **OLD), w, x) for n, k, e, w, x in CASES if n in ('catalog/python', 'catalog/calculate')]
+    CASES += letters('02.00', OLD, ['Question', 'Link', 'Science'], 'L')
+    CASES += letters('02.00, eActivity', dict(OLD, SIM_STORE=EACT), ['Question', 'Link', 'eActivity', 'Science'], 'L')
 
 
 def run(c):
@@ -113,7 +127,7 @@ LOOKS = [
     ('grey/reset, left to the OS', lambda: grey('HOME ALPHA TAN OK', True)),
     ('grey/reset, + off', lambda: grey('HOME ALPHA TAN OK', False, SIM_VANILLA='1')),
     ('off and on/CAS', lambda: again('LEFT OK')),
-    ('off and on/a subject', lambda: again('ALPHA 4 OK')),
+    ('off and on/a subject', lambda: again('ALPHA 9 OK')),
 ]
 
 good = 0

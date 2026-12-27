@@ -34,7 +34,7 @@ def load():
     if FORMS: return FORMS
     f = None
     names = []
-    for l in sim('ALPHA 4 OK'.split(), SIM_SCIDUMP='1')[1].split('\n'):
+    for l in sim('ALPHA 9 OK'.split(), SIM_SCIDUMP='1')[1].split('\n'):
         t = l.split('\t')
         if t[0] == 'SCI':
             if t[1] not in names: names.append(t[1])
@@ -50,7 +50,7 @@ def form(name, subject=None):
     return c[0]
 
 # the sciences taken are the Science cell's list, in this order; GCSE Maths has a cell of its own, HOME's last, only when it is taken: sim() sets it
-HOME = {s: ['ALPHA', '4'] + ['DOWN'] * n + ['OK'] for n, s in enumerate(('Biology', 'Chemistry', 'Physics'))}
+HOME = {s: ['ALPHA', '9'] + ['DOWN'] * n + ['OK'] for n, s in enumerate(('Biology', 'Chemistry', 'Physics'))}
 HOME['GCSE Maths'] = ['LEFT', 'OK']
 GCSE = HOME['GCSE Maths']
 def path(f): return HOME[f['subject']] + ['DOWN'] * f['g'] + ['OK'] + ['DOWN'] * f['j'] + ['OK']

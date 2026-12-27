@@ -4,7 +4,7 @@
 
 ![Science, Chemistry, a result](../shots/casio/science.png)
 
-- **HOME > Science** (`ALPHA 4`, the letter P) has **Biology**, **Chemistry** and **Physics**: `main`'s apps in one place. Those you
+- **HOME > Science** (`ALPHA` and the letter on its cell: O, or P when eActivity is installed) has **Biology**, **Chemistry** and **Physics**: `main`'s apps in one place. Those you
   take (System > CG100+ > My Subjects) are listed.
 - Pick a topic, then a form. Fill in what the question gives and leave out what it asks for, then `NEXT TAB`: the answer
   with its unit, and the working below it.
