@@ -238,7 +238,7 @@ static struct { uint32_t mask; char const *module, *words; } const own[] = {
     { PW_HEAPQ, "heapq", "heapify() heappop() heappush(,)" },
     { PW_IO, "io", "BytesIO() .getvalue() .seek() StringIO()" },
     { PW_ITERTOOLS, "itertools", "accumulate() chain(,) combinations(,) count() cycle() groupby() islice(,) pairwise() permutations() product(,) repeat() takewhile(,) zip_longest(,)" },
-    { PW_JSON, "json", "dump(,) dumps() load() loads()" },
+    { PW_JSON, "json", "dump(,) dumps() JSONDecodeError load() loads()" },
     { PW_RE, "re", "compile() findall(,) .group() .groups() match(,) search(,) split(,) sub(,,)" },
     { PW_STATISTICS, "statistics", ".cdf() correlation(,) .inv_cdf() linear_regression(,) mean() median() mode() multimode() NormalDist(,) .pdf() pstdev() pvariance() quantiles() stdev() variance()" },
     { PW_STRING, "string", "ascii_letters ascii_lowercase ascii_uppercase capwords() digits punctuation" },

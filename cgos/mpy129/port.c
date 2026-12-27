@@ -254,6 +254,7 @@ std_obj_t const mp_sys_stdin_obj = { { &std_type } }, mp_sys_stdout_obj = { { &s
 /* a module of pylib/, "statistics.py"; a file of the user's with the name goes before it */
 static pylib_t const *own_module(char const *path)
 {
+    if(!strcmp(path, "ujson.py")) path++;
     int k = (int)strlen(path) - 3;
     if(k > 0 && !strcmp(path + k, ".py")) for(int i = 0; i < mpy129_pylib_n; i++)
         if((int)strlen(mpy129_pylib[i].name) == k && !memcmp(mpy129_pylib[i].name, path, k)) return mpy129_pylib + i;

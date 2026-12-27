@@ -74,7 +74,7 @@
 #define MICROPY_PY_CRYPTOLIB        (0)
 #define MICROPY_PY_BINASCII         (1)
 #define MICROPY_PY_BINASCII_CRC32   (0)
-#define MICROPY_PY_JSON             (1)
+#define MICROPY_PY_JSON             (0)         /* (modjson.c and pylib/json.py) */
 #define MICROPY_PY_RE               (1)
 #define MICROPY_PY_RE_MATCH_GROUPS  (1)
 #define MICROPY_PY_RE_MATCH_SPAN_START_END (1)
