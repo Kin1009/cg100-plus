@@ -230,6 +230,7 @@ static int os_level_of_fine(int f)
 
 bool backlight_init(void)
 {
+    int kept = ready ? saved_fine : 0;
     ready = false;
     dimmed = false;     /* PWR1: the live state is read again below (also after the OS's power-off) */
     if(gint[HWCALC] != HWCALC_FXCG100) return false;
@@ -267,6 +268,10 @@ bool backlight_init(void)
         if(fine[i].en2 == cur.en2 && fine[i].duty == cur.duty) { cur_fine = i; break; }
     saved_fine = cur_fine;
     ready = true;
+    /* DIMWAKE: dimmed or dark right now is not the level to come back to (every key
+       after it would "wake" the light to dim): the one before it, else the OS's, now */
+    if(cur_fine == 0 || cur_fine == (new_lcd ? 8 : 12))
+        backlight_set(kept ? kept : os_to_fine[user]);
     return true;
 }
 
@@ -277,6 +282,7 @@ void backlight_set(int level)
     if(level > BACKLIGHT_MAX) level = BACKLIGHT_MAX;
     apply(fine[level], os_level_of_fine(level));
     cur_fine = level;
+    if(level) saved_fine = level;
     dimmed = false;
 }
 

@@ -527,9 +527,9 @@ static void power_off(bool autooff)
     on_wait = 7;
     vars_resume = -1;           /* written with the next save: a normal start opens HOME */
     key_wait_release();         /* ON is held now: it must not count as a key */
-    dimmed = false;             /* os_hw_off put the backlight back */
     last = key_at = cg_ms();    /* V200SNAP: (last: nothing of our own for a second) */
     dim_at = key_at;
+    if(dimmed) { dimmed = false; os_hw_dim(false); }    /* DIMWAKE: the tick may have dimmed it since os_hw_off */
     shift_took = 0;
     on_note = true;             /* BATLOG1: the reading just after ON, and the minutes off: when the keys are quiet */
 #ifdef M2_HOST

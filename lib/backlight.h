@@ -23,7 +23,8 @@
 /* Returns false (and the other calls then do nothing) unless this is an fx-CG100 on
    OS 02.20.0000 whose OS RAM holds a sane level (1..5). LCD ID 0x32/0x52 = new display;
    anything else = old R61524, as the OS decides. Must be called once before the others. It reads the
-   state the OS left (OS level, duty, EN2) so that backlight_restore() can return to it. */
+   state the OS left (OS level, duty, EN2) so that backlight_restore() can return to it. A light that
+   is dimmed or off at the call comes back on. */
 bool backlight_init(void);
 
 /* Fine level 0..BACKLIGHT_MAX. The OS levels 1..5 are exact table entries
