@@ -295,3 +295,4 @@ v211usbtest 320 320
 v210notestest 157 157
 v210notesemutest 9 9
 backpictest 4993 4993
+mpytest 55 55

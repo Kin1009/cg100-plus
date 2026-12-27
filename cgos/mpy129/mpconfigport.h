@@ -24,7 +24,8 @@
 #define MICROPY_ENABLE_SCHEDULER    (0)
 #define MICROPY_ENABLE_SOURCE_LINE  (1)
 #define MICROPY_ENABLE_EXTERNAL_IMPORT (1)
-#define MICROPY_PERSISTENT_CODE_LOAD (0)
+#define MICROPY_PERSISTENT_CODE_LOAD (1)        /* (.mpy: mpyload.c, not py/persistentcode.c) */
+#define MICROPY_HAS_FILE_READER     (1)
 #define MICROPY_ALLOC_PATH_MAX      (256)
 #define MICROPY_ALLOC_PARSE_CHUNK_INIT (16)
 #define MICROPY_COMP_CONST          (0)         /* (const and any other name stay the script's own) */

@@ -192,6 +192,7 @@
 #define mp_emit_common_get_id_for_modification p29_mp_emit_common_get_id_for_modification
 #define mp_emit_common_id_op p29_mp_emit_common_id_op
 #define mp_emit_common_use_const_obj p29_mp_emit_common_use_const_obj
+#define mp_emit_common_use_qstr p29_mp_emit_common_use_qstr
 #define mp_emit_glue_assign_bytecode p29_mp_emit_glue_assign_bytecode
 #define mp_emit_glue_new_raw_code p29_mp_emit_glue_new_raw_code
 #define mp_encode_uint p29_mp_encode_uint
@@ -448,6 +449,7 @@
 #define mp_raise_msg_varg p29_mp_raise_msg_varg
 #define mp_raise_recursion_depth p29_mp_raise_recursion_depth
 #define mp_raise_type_arg p29_mp_raise_type_arg
+#define mp_raw_code_load_file p29_mp_raw_code_load_file
 #define mp_reader_new_mem p29_mp_reader_new_mem
 #define mp_reader_try_read_rom p29_mp_reader_try_read_rom
 #define mp_resume p29_mp_resume
@@ -549,6 +551,7 @@
 #define mp_type_bytearray p29_mp_type_bytearray
 #define mp_type_bytes p29_mp_type_bytes
 #define mp_type_bytesio p29_mp_type_bytesio
+#define mp_type_cell p29_mp_type_cell
 #define mp_type_classmethod p29_mp_type_classmethod
 #define mp_type_closure p29_mp_type_closure
 #define mp_type_code p29_mp_type_code

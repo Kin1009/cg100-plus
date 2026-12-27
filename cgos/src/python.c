@@ -674,8 +674,8 @@ static bool list_get(void)
     items = malloc(FILES * sizeof *items);
     n_files = 0;
     if(!f || !names || !shown || !items) { free(f); return false; }
-    int n = file_find("*.py", f, FILES);
-    for(int i = 0; i < n; i++) if(!f[i].folder) {
+    /* (MPYLOAD: CG100+'s own too: a script mpy-cross has compiled) */
+    for(int t = 0; t <= os_extras; t++) for(int i = 0, n = file_find(t ? "*.mpy" : "*.py", f, FILES); i < n && n_files < FILES; i++) if(!f[i].folder) {
         int j = n_files++;
         while(j > 0 && strcmp(names[j - 1] + 1, f[i].name) > 0) { memcpy(names[j], names[j - 1], sizeof *names); j--; }
         names[j][0] = 5;                            /* (the file's icon, popup.c) */
@@ -718,18 +718,25 @@ static int list_run(char const *title)
 }
 static char const *const ok_cancel[] = { "OK", "Cancel" };
 
+static bool run_script(char const *file, bool asked);
 static void open_list(void)
 {
+    char nm[FILE_NAME_MAX + 2] = "";
     file_sel = 0;
     if(list_get()) {
         int r = list_run("Load");
-        if(r >= 0) {
-            char nm[FILE_NAME_MAX + 1];
-            snprintf(nm, sizeof nm, "%s", names[r] + 1);
-            open_file(nm);
-        }
+        if(r >= 0) snprintf(nm, sizeof nm, "%s", names[r] + 1);
     }
     list_put();
+    char *dot = strrchr(nm, '.');
+    if(!dot) return;
+    if(!os_extras || (dot[1] | 32) != 'm') { open_file(nm); return; }
+    /* an .mpy has no text to show: it runs. An import takes NAME.py before NAME.mpy */
+    char py[FILE_NAME_MAX + 2];
+    snprintf(py, sizeof py, "%s", nm);
+    strcpy(strrchr(py, '.'), ".py");
+    if(file_size(py) >= 0) popup_message("The .py file goes first:", py, editor_behind);
+    else run_script(nm, true);
 }
 static void delete_list(void)
 {
@@ -788,7 +795,6 @@ static void delete_all(void)
     cur = top = hs = 0;
 }
 
-static bool run_script(bool import);
 static bool stay(void) { return popup_exit_key == K_BACK || popup_exit_key == K_LEFT; }     /* up one level */
 /* false: back to Tools */
 static bool file_menu(void)
@@ -826,8 +832,8 @@ static void editor_tools(void)
     }
     if(r == 0) strip_open();
     if(r == 2) jump();
-    if(r == 3) run_script(true);
-    if(r == 4) run_script(false);
+    if(r == 3) run_script(fname, false);
+    if(r == 4) run_script(NULL, false);
     if(r == 5) delete_all();
 }
 
@@ -1179,7 +1185,7 @@ static void editor(void)
         if(strchr(name, '(')) { char *p = strchr(name, '(') + 1; char post[40]; strcpy(post, p); *p = 0; type_word(name, post); }
         else type_word(name, "");
         return;
-    case K_NEXTTAB: case K_PREVTAB: run_script(true); return;
+    case K_NEXTTAB: case K_PREVTAB: run_script(fname, false); return;
     case K_FORMAT: if(!os_extras) dirty = true; return;         /* (measured: the OS then asks to save) */
     }
     char const *s = typed(k, false);
@@ -1360,10 +1366,10 @@ static void shell_line(char const *s)
     after(py_run_line(t));
 }
 
-/* The Shell from the Editor: Run (import), or Tools > Shell */
-static bool run_script(bool import)
+/* The Shell from the Editor: Run (import the file), or Tools > Shell (NULL). asked: its changes were asked about */
+static bool run_script(char const *file, bool asked)
 {
-    if(!ask_save(editor_behind, 3)) return false;
+    if(!asked && !ask_save(editor_behind, 3)) return false;
     if(!py_part(editor_behind)) return false;       /* V200CORE: the interpreter is a file of its own (parts.h) */
     tab = T_SHELL;
     strip = false;
@@ -1380,9 +1386,9 @@ static bool run_script(bool import)
     }
     running = false;
     after(PY_DONE);
-    if(import) {
+    if(file) {
         char t[FILE_NAME_MAX + 20];
-        snprintf(t, sizeof t, "from %s", fname);
+        snprintf(t, sizeof t, "from %s", file);
         char *dot = strrchr(t, '.');
         if(dot) *dot = 0;
         strcat(t, " import *");

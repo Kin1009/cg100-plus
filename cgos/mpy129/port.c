@@ -265,7 +265,13 @@ mp_import_stat_t mp_import_stat(char const *path)
     int size;
     mpy129_files_settle(path);
     int r = mpy_fs_stat(path, &size);
-    if(r != PYFS_FILE && r != PYFS_FOLDER && own_module(path)) return MP_IMPORT_STAT_FILE;
+    if(r != PYFS_FILE && r != PYFS_FOLDER && own_module(path)) {
+        /* (the user's NAME.mpy goes before it too; NAME.py is looked for first) */
+        char t[24];
+        snprintf(t, sizeof t, "%s", path);
+        strcpy(strrchr(t, '.'), ".mpy");
+        if(mpy_fs_stat(t, &size) != PYFS_FILE) return MP_IMPORT_STAT_FILE;
+    }
     return r == PYFS_FILE ? MP_IMPORT_STAT_FILE : r == PYFS_FOLDER ? MP_IMPORT_STAT_DIR : MP_IMPORT_STAT_NO_EXIST;
 }
 
