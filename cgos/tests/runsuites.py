@@ -9,6 +9,9 @@ there itself is written to out/<suite>.left and score.py fails it for that (test
 the seconds by the clock for the next run's order."""
 import atexit, ctypes, json, os, runpy, shutil, signal, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools'))
+try: import cgcache
+except ImportError: cgcache = None              # (tests/groupstest.py runs this file in a repository of its own)
 OUT = os.environ.get('SCORE_OUT', 'out')
 LIMIT = float(os.environ.get('SUITE_TIMEOUT') or 5400)
 lock, cost = threading.Lock(), {}
@@ -29,12 +32,19 @@ def patient():
 
 
 def one(n):
+    place = cgcache and cgcache.slot('suite', int(os.environ.get('CG_SUITES') or os.cpu_count()))       # (all runs on this computer together: tools/cgcache.py)
+    try: run(n)
+    finally:
+        if place is not None: os.close(place)
+
+
+def run(n):
     t0, tmp, note = time.time(), os.path.join(TOP, n), '%s/%s.left' % (OUT, n)
     os.makedirs(tmp, exist_ok=True)
     if os.path.exists(note): os.remove(note)
     with open('%s/%s.txt' % (OUT, n), 'wb') as f:
         p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--suite', n + '.py'], stdout=f, stderr=subprocess.STDOUT, start_new_session=True,
-                             env={**{k: v for k, v in os.environ.items() if k != 'SCORE_OUT'}, 'TMPDIR': tmp})
+                             env={**{k: v for k, v in os.environ.items() if k != 'SCORE_OUT'}, 'TMPDIR': tmp, 'CG_SLOT': '1'})
         with lock: going.add(p.pid)
         late = threading.Timer(LIMIT, lambda: os.killpg(p.pid, signal.SIGTERM))
         late.start()

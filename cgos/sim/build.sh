@@ -17,7 +17,8 @@ FILES=$(ls $SRC/*.c | grep -v -e '/main\.c$' -e '/packed_assets\.c$')
 # 2 min with four lanes running; an edit now recompiles only what it touches, and every worktree shares the cache).
 GCC=${SIM_CC:-gcc}        # (V200CRASH: SIM_CC=clang for its memory sanitizer)
 CC="$GCC"; CXX="g++"
-if command -v ccache >/dev/null 2>&1; then CC="ccache $GCC"; CXX="ccache g++"; export CCACHE_NOHASHDIR=1; fi
+if command -v ccache >/dev/null 2>&1; then CC="ccache $GCC"; CXX="ccache g++"; export CCACHE_NOHASHDIR=1
+    eval "$(python3 ../../tools/cgcache.py env)"; fi      # (the user's one ccache also when $HOME is another: tests/public.py)
 J=${SIM_JOBS:-12}
 WRAP="-Wl,--wrap=os_text -Wl,--wrap=m2_draw -Wl,--wrap=m2_draw_color"
 # macOS: its ld has no --wrap. The files that define the three compile them as __real_*, and the public names

@@ -79,7 +79,7 @@ def python_path():
 
 def suites_in(tests, names, tmp):
     """runs them in that tests folder; {suite: what came out}"""
-    env = {k: v for k, v in os.environ.items() if not k.startswith(('CG', 'SIM_', 'GIT_', 'SCORE_', 'PYTHON'))}
+    env = {k: v for k, v in os.environ.items() if not k.startswith(('CG', 'SIM_', 'GIT_', 'SCORE_', 'PYTHON')) or k in ('CG_SLOT', 'CG_SUITES', 'CG_CACHE')}
     for d in ('home', 't'): os.makedirs(tmp + '/' + d, exist_ok=True)
     out = tests + '/out-public'
     for d in (out, tests + '/out'): os.makedirs(d, exist_ok=True)       # (out/, as run.sh makes it: suites compile into it)

@@ -30,6 +30,8 @@ objcopy = gcc[:-3] + 'objcopy'
 spec = importlib.util.spec_from_file_location('deflate', dfl)
 sys.path.insert(0, os.path.dirname(dfl))
 deflate = importlib.util.module_from_spec(spec); spec.loader.exec_module(deflate)
+sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../tools'))
+import cgcache
 
 # V110G3D: the pattern *.ltrans.o takes the text of every link-time optimised file, gint's too; but gint's start compares
 # strings (the OS's version, the calculator's model) before the add-in's constructors can unpack anything. The unit with
@@ -305,19 +307,13 @@ def kept(names):
 ROOM = lambda zlen: (zlen >> 8) + 64      # parts.c unpacks a part in one block of its length and this many bytes, its packed bytes at the end
 def lzpack(raw):
     """a part's bytes packed (lib/host/lzpack.c, which describes the format): nearly as small as deflate, and unpacked in a fraction of the time.
-    What was packed before in this folder is taken again: it takes some seconds"""
-    if not os.path.exists('lzpack') or os.path.getmtime('lzpack') < os.path.getmtime(LZ):
-        subprocess.check_call(['gcc', '-O2', '-w', '-o', 'lzpack', LZ])
-        shutil.rmtree('lz', ignore_errors=True)
-    os.makedirs('lz', exist_ok=True)
-    name = 'lz/' + hashlib.sha256(raw).hexdigest()[:24]
-    if not os.path.exists(name):
+    What was packed before, in any checkout, is taken again (tools/cgcache.py): it takes some seconds"""
+    def make():
+        if not os.path.exists('lzpack') or os.path.getmtime('lzpack') < os.path.getmtime(LZ): subprocess.check_call(['gcc', '-O2', '-w', '-o', 'lzpack', LZ])
         with open('lz_in.bin', 'wb') as f: f.write(raw)
         subprocess.check_call(['./lzpack', 'lz_in.bin', 'lz_out.bin'])
-        for old in sorted(os.listdir('lz'), key=lambda x: os.path.getmtime('lz/' + x))[:-40]: os.remove('lz/' + old)
-        os.replace('lz_out.bin', name)
-    os.utime(name)
-    z = open(name, 'rb').read()
+        return open('lz_out.bin', 'rb').read()
+    z = cgcache.cached('lz', [raw, open(LZ, 'rb').read()], make)
     r = unlz(z, len(raw) + ROOM(len(z)) - len(z))
     if r is None: sys.exit('coldlink: a part would be unpacked over its own packed bytes')
     if r != raw: sys.exit('coldlink: lzpack: what it packed does not unpack')

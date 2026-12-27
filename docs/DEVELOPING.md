@@ -24,6 +24,12 @@ Rules and checks for changes: ../AGENTS.md. Hardware background: cgdoom-cg100's
 `build.sh` uses `$CG_TOOLCHAIN`, else `$CG100_TOOLCHAIN`, else `~/.local/share/cg100-toolchain`. ccache is used if it is
 installed: a rebuild after an edit then takes seconds.
 
+What every checkout on the computer shares is in `~/Library/Caches/cg100` (Linux: `~/.cache/cg100`; `tools/cgcache.py stat` lists it):
+packed blocks, and a copy of GCC's link-time cache (`build-cg/lto`) for each add-in's first link in a new folder. Everything in it is
+found by the hash of what goes in, or compared by GCC, so the add-in is the same with and without it; it can be deleted at any time,
+and `CG_NO_CACHE=1` does without. A build with a `$HOME` of its own uses the user's ccache too. All checkouts together make
+`CG_BUILDS` (2) add-ins and run `CG_SUITES` (one per CPU) suites at a time; more wait for their turn.
+
 **The toolchain by hand** (another system, or to change it): build
 [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100)'s with its `tools/build-toolchain.sh`, then in a
 [gint-cu](https://github.com/PointOfPressure/gint-cu) checkout, at the commit `tools/get-toolchain.sh` names,
