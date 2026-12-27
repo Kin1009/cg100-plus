@@ -104,6 +104,7 @@ J = {
     'dyna': (plain, P.DYNA + ['wait=40000', PICK, 'meter=dimmed:5000', 'press=1', 'wait=500', PICK, 'meter=lit:5000']),
     'dyna, + off': (plain, P.DYNA + [VANILLA, 'wait=40000', PICK, 'meter=dimmed:5000']),
     'cursor': (plain, P.keys('1', '1', 'PLUS') + ['press=2', 'wait=150', pic('cur1'), 'wait=40000', PICK, 'meter=dimmed:5000', pic('cur2'), 'press=3', 'wait=300', PICK]),
+    'held': (plain, P.keys('1', '1') + ['down=SHIFT', 'wait=40000', PICK, 'up=SHIFT', 'wait=36000', PICK]),       # (V202DIM: SHIFT does not repeat)
     'cursor, + off': (plain, P.keys('1', '1', 'PLUS', '2') + [VANILLA, 'wait=40000', PICK, 'meter=dimmed:5000']),
     'geometry': (plain, P.GEOM + ['wait=8700', pic('g1'), 'meter=blink:1000', pic('g2'), 'wait=1000', pic('g3'), 'wait=1000', pic('g4'),
                                   'press=RIGHT', 'wait=600', 'press=LEFT', 'wait=600', pic('g5')]),
@@ -133,6 +134,7 @@ check('... and takes its key as without the off', idle(R['script off']['after'])
 check('Dyna Graph stands still on a dimmed screen', B['dyna'] == [DIM, LIGHT] and R['dyna']['dimmed']['pixels'] == 0, (B['dyna'], R['dyna']))
 check('... and goes on at a key', R['dyna']['lit']['pixels'] > 88704, R['dyna']['lit'])
 check('with the + off it turns on, dimmed', B['dyna, + off'] == [DIM] and R['dyna, + off']['dimmed']['pixels'] > 88704, (B['dyna, + off'], R['dyna, + off']))
+check('a key held down keeps the light on; let go, it dims after 30 s', B['held'] == [LIGHT, DIM], B['held'])
 check('the cursor stays shown on a dimmed screen', B['cursor'] == [DIM, LIGHT] and R['cursor']['dimmed']['pixels'] == 0 and same('cur1', 'cur2'), B['cursor'])
 for c in ('fade', 'pulse'):
     check('a cursor with %s: whole and still on a dimmed screen, goes on at a key' % c, B[c] == [DIM, LIGHT] and R[c]['dimmed']['pixels'] == 0 and R[c]['lit']['pixels'] > 0

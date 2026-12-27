@@ -512,12 +512,14 @@ static void draw_cell(int i, int x, int y, bool selected)
     if(p != i) cell_part(p, x, y, selected, 74, 9, 7, 9);
     cell_name(i, x, y);
     /* V200KINFIX: + on, an app that is not built yet is grey (Kin1009's idea): Casio's own dimmed grey for its icon's lines, its
-       badge and its name, a light one for its colours; on the lit tile the grey is on the black */
+       badge and its name, a light one for its colours; on the lit tile the grey is on the black,
+       every other dot of the icon (a theme's grey there is nearly its white) */
     if(os_extras && !apps[i].run)
         for(int r = 5; r < CELL_H; r++)
-            for(uint16_t *v = gint_vram + DWIDTH * (y + r) + x, *e = v + CELL_W; v < e; v++) {
+            for(int c = 0; c < CELL_W; c++) {
+                uint16_t *v = gint_vram + DWIDTH * (y + r) + x + c;
                 int g = (*v >> 5 & 63) * 2 + (*v >> 11) + (*v & 31);
-                if(selected && r < 43) { if(g > 60) *v = 0x8410; }
+                if(selected && r < 43) { if(g > 60 && c > 8 && c < 83) *v = c < 70 && (r + c) & 1 ? OS_BLACK : 0x8410; }
                 else if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
             }
     if(selected) lit_tile(x, y);

@@ -337,11 +337,6 @@ static void draw_type(void)
 //--- Unknowns / Degree -----------------------------------------------------------------
 
 #define NUMBERS 5               /* 2 to 6 */
-/* CG100+ (+ on): Simultaneous has a last row, Any (equations of any kind, x_eqx.c), which asks its own 2 to 6 */
-#define ANY_ROW NUMBERS
-static bool any_pick;           /* Any's list is shown */
-static int any_num;             /* what was picked there; 0: nothing yet */
-static int nnumbers(void) { return os_extras && type == TYPE_SIMUL && !any_pick ? NUMBERS + 1 : NUMBERS; }
 
 /* A choice of the Degree list: a5 X^5 + a4 X^4 + dots + a0 = 0 (the OS's
    codes: its subscript 1 comes from another page than the other digits) */
@@ -363,44 +358,41 @@ static void degree_label(int n, char *out, int size)
 
 static void draw_number(void)
 {
-    int cur = any_pick ? any_num : tab[type].num, nn = nnumbers();
+    table_t const *t = &tab[type];
     if(nsel < ntop) ntop = nsel;
     if(nsel > ntop + 3) ntop = nsel - 3;
     eq_blank();
-    eq_put(0, 24, OSF_MATH, EQ_BLUE, any_pick ? "Simultaneous: Any" : type_names[type]);
+    eq_put(0, 24, OSF_MATH, EQ_BLUE, type_names[type]);
     eq_put(0, 48, OSF_MATH, OS_BLACK, type == TYPE_SIMUL ? "Number of Unknowns?" : "Degree of Polynomial?");
     eq_put(0, 72, OSF_MATH, OS_BLACK, type == TYPE_SIMUL ? "Current Number" : "Current Degree");
     eq_put(324, 72, OSF_MATH, OS_BLACK, ":");
-    if(cur) {
+    if(t->num) {
         char s[4];
-        snprintf(s, sizeof s, "%d", cur);
+        snprintf(s, sizeof s, "%d", t->num);
         eq_put(342, 72, OSF_MATH, OS_BLACK, s);
     }
-    for(int i = ntop, y = 96; i < nn && page_row(y, 24, 96, TO_TABS); i++, y += 24, page_row_end()) {
+    for(int i = ntop, y = 96; i < NUMBERS && page_row(y, 24, 96, TO_TABS); i++, y += 24, page_row_end()) {
         bool s = (i == nsel);
         uint16_t fg = s ? OS_WHITE : OS_BLACK;
         if(s) { eq_bar(0, y, list_end(true), y + 23, OS_BLACK); eq_sel(0, y, list_end(true), y + 23); }     /* V101FIX */
         char label[96];
-        if(type == TYPE_SIMUL && i == ANY_ROW) eq_put(18, y, OSF_MATH, fg, "Any");
-        else if(type == TYPE_SIMUL) {
+        if(type == TYPE_SIMUL) {
             snprintf(label, sizeof label, "%d", i + 2);
             eq_put(18, y, OSF_MATH, fg, label);
-            snprintf(label, any_pick ? 2 * (i + 2) : (int)sizeof label, any_pick ? "x,y,z,t,u,v" : "Unknowns");      /* (the first i + 2 letters) */
-            eq_put(54, y, OSF_MATH, fg, label);
+            eq_put(54, y, OSF_MATH, fg, "Unknowns");
         }
         else {
             degree_label(i + 2, label, sizeof label);
             eq_put(18, y, OSF_MATH, fg, label);
         }
     }
-    /* four of the five (six with Any) in view: 76 of the track's 96 rows (it
-       runs to the bottom) */
+    /* four of the five in view: 76 of the track's 96 rows (it runs to the
+       bottom) */
     int track = at_bottom(96);
-    int y0 = 96 + track * ntop / nn, y1 = y0 + track * 4 / nn - 1;
+    int y0 = 96 + track * ntop / NUMBERS, y1 = y0 + track * 4 / NUMBERS - 1;
     eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
     eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     eq_tab_bar(type == TYPE_SIMUL ? TB_UNKNOWNS : TB_DEGREE);
-    if(any_pick) eq_tab_name("Setup");
 }
 
 static void clear_table(table_t *t)
@@ -1314,7 +1306,6 @@ static void open_type(void)
     else {
         screen = SCR_NUMBER;
         nsel = ntop = 0;
-        any_pick = false;
     }
 }
 
@@ -1330,15 +1321,10 @@ static void key_type(int k)
 
 static void key_number(int k)
 {
-    if(k == K_UP) nsel = list_step(k, nsel, nnumbers());
-    if(k == K_DOWN) nsel = list_step(k, nsel, nnumbers());
-    if(k == K_BACK || k == K_PREVTAB) {
-        if(any_pick) { any_pick = false; nsel = ANY_ROW; }
-        else screen = SCR_TYPE;
-    }
+    if(k == K_UP) nsel = list_step(k, nsel, NUMBERS);
+    if(k == K_DOWN) nsel = list_step(k, nsel, NUMBERS);
+    if(k == K_BACK || k == K_PREVTAB) screen = SCR_TYPE;
     if(forward(k)) {
-        if(any_pick) { any_num = nsel + 2; go_home = xq_any(any_num); return; }
-        if(nsel == ANY_ROW) { any_pick = true; nsel = ntop = 0; return; }
         choose_number(nsel + 2);
         screen = SCR_EDITOR;
     }
@@ -1445,8 +1431,6 @@ os_next_t eq_run(void)
         clear_table(&tab[1]);
         eq_unpack();
     }
-    if(!os_extras) any_pick = false;                /* (the + may have been turned off since) */
-    if(nsel >= nnumbers()) nsel = ntop = 0;
     vars_app_hook(eq_pack);
     if(preset >= 0 && preset < 3) { tsel = preset; screen = SCR_TYPE; open_type(); }
     preset = -1;
@@ -1498,8 +1482,7 @@ static void eq_pack(void)
 {
     vpack_t w;
     vp_begin(&w, EQ_STATE);
-    vp_u8(&w, screen); vp_u8(&w, type); vp_u8(&w, tsel);
-    vp_u8(&w, any_pick ? ANY_ROW : nsel); vp_u8(&w, any_pick ? 0 : ntop);       /* Any's own list: Any lit in the first */
+    vp_u8(&w, screen); vp_u8(&w, type); vp_u8(&w, tsel); vp_u8(&w, nsel); vp_u8(&w, ntop);
     vp_u8(&w, res_sel); vp_u8(&w, res_top); vp_u8(&w, res_decimal);
     for(int t = 0; t < 2; t++) {
         table_t const *x = &tab[t];
@@ -1520,7 +1503,9 @@ static void eq_unpack(void)
     if(!t2) return;
     int s = vr_u8(&r), ty = vr_u8(&r), ts = vr_u8(&r), ns = vr_u8(&r), nt = vr_u8(&r);
     int rs = vr_u8(&r), rt = vr_u8(&r), rd = vr_u8(&r);
-    bool ok = s <= SCR_SOLVER && ty <= TYPE_SOLVER && ts <= TYPE_SOLVER && ns <= ANY_ROW && nt < NUMBERS
+    if(ns == NUMBERS) ns = nt = 0;          /* saved on Any's row, which is in Simultaneous (Curves) now */
+    if(nt >= NUMBERS) nt = 0;
+    bool ok = s <= SCR_SOLVER && ty <= TYPE_SOLVER && ts <= TYPE_SOLVER && ns < NUMBERS && nt < NUMBERS
            && (ty < 2 || s == SCR_SOLVER || s == SCR_TYPE);
     for(int t = 0; t < 2; t++) {
         table_t *x = &t2[t];

@@ -188,14 +188,19 @@ cx cas_solve_scaled(cx rel, int sym, bool *all);      /* one more letter, a posi
    of those. *status 1 = infinitely many, 2 = none (empty list). 0 = cannot. */
 cx cas_simult(cx const *eqs, int n, int *status);
 
-/* Part 10 (cas_any.c): n equations of any kind in the first n of x, Y, Z, T, U, V (cas_any_sym): the first point
-   that fits them all, in out[]. ANY_NOTEQ, ANY_LETTER: *bad is the equation. ANY_MEMORY: again after cas_reset()
-   with numbers set (Newton's method only). cas_any_stop: asked now and then, true gives ANY_STOPPED. */
+/* Part 10 (cas_any.c): n equations of any kind in at most n letters; every point that fits them all, *np of them
+   in out[], nearest 0 first. cas_any_sym: the letters, cas_any_n of them (x, Y, Z, then by the alphabet).
+   cas_any_more: ANY_MORE there are more, out[] has the first ANY_SHOWN; ANY_MAYBE there may be (they were looked for
+   by numbers). ANY_NOTEQ: *bad is the equation. ANY_LETTER: more letters than equations. ANY_MEMORY: again after
+   cas_reset() with numbers set (Newton's method only). cas_any_stop: asked now and then, true gives ANY_STOPPED. */
 #define ANY_MAX 6
+#define ANY_POINTS 32
+#define ANY_SHOWN 10
 enum { ANY_FOUND, ANY_NONE, ANY_INFINITE, ANY_NOTFOUND, ANY_NOTEQ, ANY_LETTER, ANY_MEMORY, ANY_STOPPED };
-extern int const cas_any_sym[ANY_MAX];
+enum { ANY_ALL, ANY_MAYBE, ANY_MORE };
+extern int cas_any_sym[ANY_MAX], cas_any_n, cas_any_more;
 extern bool (*cas_any_stop)(void);
-int cas_any(cx const *eqs, int n, cx *out, bool numbers, int *bad);
+int cas_any(cx const *eqs, int n, cx out[][ANY_MAX], int *np, bool numbers, int *bad);
 
 /* Part 7 (cas_series.c): Maclaurin terms up to sym^n; binomial expansion of
    c(a+b sym)^p up to sym^n (all terms for a whole p), *valid = |x|<.. or 0 */

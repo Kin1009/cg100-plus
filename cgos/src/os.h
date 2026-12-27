@@ -283,6 +283,7 @@ static inline void os_picture(int x, int y, bopti_image_t const *img, int left, 
 #define OS_WHITE 0xffff
 #define ICON_BLUE(lit) ((lit) ? 0x9e9f : 0x037d)      /* V110POLISH: the blue of Casio's icons (measured), on the page and on a lit row */
 #define OS_BLACK 0x0000
+#define OS_OFF_INK(lit) ((lit) ? 0xc618 : 0x8410)     /* a row that can't be used here (+ on only) */
 
 void popup_surface(int x, int y, int w, int h);       /* a panel drawn over the screen (popup coordinates): the theme's page */
 /* V103PERF: rows r0 .. r1 - 1 of a panel kept as two bits a pixel (popup_panel.h, err_assets.h; w columns), its row 0 at screen x, y: 0 leaves

@@ -2,7 +2,7 @@
 """What this version adds must still be there after a merge: a merge can drop a line without a conflict.
 
   every app on HOME by its letter or number, CATALOG where text is typed and nowhere else, the Science list (also when the tour was skipped),
-  Question's topics, Simultaneous > Any, the password's row, the search on HOME; and with the + off none of it
+  Question's topics, Simultaneous (Curves) with its six rows, what can't be used in grey, Python's CATALOG on OS 02.00 too, the password's row, the search on HOME; and with the + off none of it
 
     tests/ourstest.py [-v]          SIM_BIN=path: another simulator
 """
@@ -50,8 +50,8 @@ CASES = [
     ('no-catalog/science', 'HOME ALPHA 4 CATALOG', {}, ['Biology'], ['Catalog', CATALOG]),
     ('no-catalog/system', 'HOME ALPHA TAN CATALOG', {}, ['System Manager'], ['Catalog', CATALOG]),
     # --- ours inside CASIO's apps
-    ('simultaneous/any', 'HOME 2 OK UP', {}, ['Any'], []),
-    ('simultaneous/any-list', 'HOME 2 OK UP OK', {}, ['x,y,z'], []),
+    ('simultaneous/no Any', 'HOME 2 OK UP', {}, ['Unknowns'], ['Any']),
+    ('simultaneous/curves', 'HOME 2 DOWN DOWN DOWN DOWN OK', {}, ['Simultaneous Curves', 'Eq2:', 'Eq6:'], []),
     ('system/password', 'HOME ALPHA TAN' + ' DOWN' * 9, {}, ['Password/Username'], []),
     ('system/cg100+', 'HOME ALPHA TAN' + ' DOWN' * 10, {}, ['Password/Username', 'CG100+'], []),
     ('system/password-page', 'HOME ALPHA TAN' + ' DOWN' * 9 + ' OK', {}, ['Password & Username', 'None', 'Organization'], []),
@@ -64,6 +64,13 @@ CASES = [
 ]
 
 
+POWER = 'HOME ALPHA TAN DOWN DOWN DOWN DOWN DOWN OK UP'
+# --- the same on OS 02.00, with that image (CG100_OS_200)
+OLD = {'SIM_OSVER': '02.00', 'CG100_OS': os.environ.get('CG100_OS_200', '')}
+if os.path.exists(OLD['CG100_OS']):
+    CASES += [('02.00 ' + n, k, dict(e, **OLD), w, x) for n, k, e, w, x in CASES if n in ('catalog/python', 'catalog/calculate', 'link', 'science', 'question')]
+
+
 def run(c):
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     env.update(SIM_APP='os', SIM_TEXTLOG='1', **c[2])
@@ -71,6 +78,28 @@ def run(c):
     last = [s for s in re.split(r'^KEY .*\n', r.stderr.decode('latin-1'), flags=re.M) if 'TEXT' in s][-1:]
     return r.returncode, '\n'.join(re.findall(r'^TEXT \S+ \S+ (.*)$', ''.join(last), flags=re.M))
 
+
+def grey(keys, want, **env):
+    """grey ink in the list (on the lit row: light grey on its bar), Light theme"""
+    e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
+    e.update(SIM_APP='os', SIM_FULL='1', **env)
+    out = subprocess.run([SIM] + keys.split(), env=e, capture_output=True, timeout=120).stdout
+    at = out.index(b'P6')
+    w, h = map(int, out[at + 3:].split(b'\n')[0].split())
+    at = out.index(b'255\n', at) + 4
+    n = sum(tuple(c >> 3 for c in out[at + 3 * (y * w + x):at + 3 * (y * w + x) + 3]) in ((16, 16, 16), (24, 24, 24)) for y in range(48, h) for x in range(20, 280))
+    return (n > 60) == want, '%d grey dots' % n
+
+
+# + on, what can't be used is grey and the same screen without the reason is not
+LOOKS = [
+    ('grey/link, not on this OS', lambda: grey('HOME ALPHA 8', True, SIM_USB='-1')),
+    ('grey/link, no cable is no reason', lambda: grey('HOME ALPHA 8', False)),
+    ('grey/start in CG100+, old loader', lambda: grey(POWER, True, SIM_NOSTART='1')),
+    ('grey/start in CG100+, a good one', lambda: grey(POWER, False)),
+    ('grey/reset, left to the OS', lambda: grey('HOME ALPHA TAN OK', True)),
+    ('grey/reset, + off', lambda: grey('HOME ALPHA TAN OK', False, SIM_VANILLA='1')),
+]
 
 good = 0
 with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
@@ -81,5 +110,10 @@ with ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', '4'))) as ex:
         if not ok or VERB:
             print('%s %s%s' % ('ok  ' if ok else 'FAIL', c[0], '' if ok else ' rc %d missing %s, not wanted %s: %s'
                                % (rc, lost, extra, text.replace('\n', '|')[-500:])))
-print('passed %d of %d' % (good, len(CASES)))
-sys.exit(good != len(CASES))
+for name, look in LOOKS:
+    ok, why = look()
+    good += ok
+    if not ok or VERB: print('%s %s%s' % ('ok  ' if ok else 'FAIL', name, '' if ok else ': ' + why))
+total = len(CASES) + len(LOOKS)
+print('passed %d of %d' % (good, total))
+sys.exit(good != total)

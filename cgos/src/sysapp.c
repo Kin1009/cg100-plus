@@ -507,7 +507,7 @@ static void draw_power(void)
     title("Power Properties");
     for(int i = wtop, y = 48; i < wrows() && page_row(y, 48, 48, TO_PAGE); i++, y += 48, page_row_end()) {
         bool hl = i == wsel;
-        uint16_t fg = hl ? OS_WHITE : OS_BLACK;
+        uint16_t fg = i == 3 && oshook_start_no() ? OS_OFF_INK(hl) : hl ? OS_WHITE : OS_BLACK;
         int n, cur;
         char const *const *o = power_opts(i, &n, &cur);
         char const *v = o[cur];
@@ -1184,7 +1184,7 @@ static void draw_reset(void)
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23);
         }
         /* + on: what is left to the OS is grey, as an app that isn't there on HOME */
-        os_text(FR_X + 18, FR_Y + y, OSF_MATH, os_extras && i >= 2 ? (hl ? 0xc618 : 0x8410) : hl ? OS_WHITE : OS_BLACK, reset_names[i]);
+        os_text(FR_X + 18, FR_Y + y, OSF_MATH, os_extras && i >= 2 ? OS_OFF_INK(hl) : hl ? OS_WHITE : OS_BLACK, reset_names[i]);
     }
 }
 static os_next_t reset_page(void)

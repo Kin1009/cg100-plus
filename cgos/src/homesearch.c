@@ -69,7 +69,7 @@ hs_row_t const hs_rows[] = {
     { "Simultaneous  Equation", "linear unknowns", HS_EQN, 0, 0, 0 },
     { "Polynomial  Equation", "quadratic cubic quartic roots", HS_EQN, 0, 1, 0 },
     { "Solver  Equation", "rearrange subject", HS_EQN, 0, 2, 0 },
-    { "Simultaneous (Curves)  Equation", "intersection curve meet", HS_XEQ, 0, 1, 0 },
+    { "Simultaneous (Curves)  Equation", "intersection curve meet any system equations", HS_XEQ, 0, 1, 0 },
     { "Differential Equation  Equation", "separable separate variables", HS_XEQ, 0, 6, 0 },
 
     /* Statistics: the tests AQA asks for, and the regression line y = a + bx */

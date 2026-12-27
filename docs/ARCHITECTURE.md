@@ -174,6 +174,7 @@ was linked into a second build of CG100+, for calculators with the 15 MB storage
 `cgos/giac/giac.ld`. The two meet in one small header, `cgos/giac/giac_part.h`: a table of functions on each side (start, eval, halt; memory, clock, timer), and a
 mark in the file, `GIACRUN1`, that changes when the header does. So the core is the same bytes whether giac's library was there or not, a core built by GitHub works with
 a file built elsewhere, and an update of CG100+ needn't send 3 MB again.
+In this tree `./build.sh cgos` leaves the file out, also when giac's library is there; `CG_WITH_GIAC=1 ./build.sh cgos` builds it (docs/DEVELOPING.md).
 
 **Its pages are mapped for one call and no longer.** The OS moves files whenever storage is written, also by itself, and running a page that has moved would run
 whatever lies there now. There are too many writers to keep a list of (Python, the variables, My Files, the cable), so there is none. Before each sum

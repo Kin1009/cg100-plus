@@ -4,7 +4,7 @@
 
 - **eActivity**: a new add-in (`EACT.g3a` with its part `CGEACT.CGP`) for pages with text, calculations, live graphs, pictures and strips that open other apps.
 - **A password** for CG100+, asked at the start and after `ON`, with a recovery code.
-- **Simultaneous > Any**: 2 to 6 letters, any kind of equation.
+- **Simultaneous (Curves)**: 2 to 6 equations of any kind, and every solution (the first ten when there is no end of them).
 - **Question** in categories, with a picture for every type, and `TOOLS` and `SETTINGS` while typing.
 - **Prime Factorization in FORMAT** with the + on, for long whole numbers too.
 - **Science** on HOME: Biology, Chemistry and Physics from `main`, in one app. It lists the ones that are ticked, or all three while
@@ -71,7 +71,7 @@ linked with a `libsupc++.a` from GCC 14.1 (the compiler is 16.2), so please buil
 
 - **A real calculator**: nothing in this version. Please look first at: the password at power-on with a dark theme, sleep with a
   real cable, and eActivity's saves on real storage.
-- **Speed**: `costtest` needs instruction counts that macOS doesn't give, so it was not run. Any and long whole numbers can
+- **Speed**: `costtest` needs instruction counts that macOS doesn't give, so it was not run. Simultaneous (Curves) and long whole numbers can
   take a while; `AC` stops them.
 - **Off, idle and starting at power-on** were not run in the emulator.
 - **A popup glitch** seen earlier (a box drawn over an old one) was never reproduced in the simulator, so whether it is gone is not known.

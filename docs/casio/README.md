@@ -7,7 +7,7 @@ This folder describes what this branch adds to CG100+ and how to use it. Everyth
 |---|---|
 | This page | HOME, the first-start pages, themes, popups, power off |
 | [eactivity.md](eactivity.md) | eActivity: pages of text, calculations, pictures and strips; My files |
-| [maths.md](maths.md) | Simultaneous > Any, big integers, menus while typing, Question's Type list |
+| [maths.md](maths.md) | Simultaneous (Curves) with every solution, big integers, menus while typing, Question's Type list |
 | [system-link-password.md](system-link-password.md) | Password & Username, Link, CATALOG, Periodic Table |
 | [science-memory-python.md](science-memory-python.md) | Science, Memory's file explorer and editor, Python 1.29 |
 | [../g4e.md](../g4e.md) | the file format of an eActivity page |

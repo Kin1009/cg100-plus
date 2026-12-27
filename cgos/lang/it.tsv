@@ -6037,7 +6037,7 @@ Entropy S	Entropia S
 Entropy change ΔS	Variazione di entropia ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Eq1: un'equazione in x e Y,\nes. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Eq2: l'altra,\nes. x²+Y²=25
-Eq3: only for three letters;\nelse leave it empty	Eq3: solo con tre lettere;\naltrimenti lasciarla vuota
+Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	Eq3 a Eq6: per altre lettere\n(Z, T, U, V); se no lasciarle vuote
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Eq: la circonferenza, in x e Y,\nes. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Eq: l'equazione, in x o θ,\nes. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Eq: l'equazione, in x o θ,\nes. sin 2x=cos x
@@ -22510,8 +22510,6 @@ nothing can be read	non si può leggere nulla
 Storage full	Memoria piena
 Duplicate	Duplica
 Delete this page?	Eliminare questa pagina?
-Simultaneous: Any	Sistema: libero
-Any	Libero
 Delete the password in	Eliminare prima la
 System first	password in Sistema
 No graph is switched on	Nessun grafico attivato
@@ -22613,12 +22611,12 @@ Delete it first	Eliminarla prima
 Username	Nome utente
 Femboy (Gay)	Femboy (gay)
 Femboy (Gay) Dark	Femboy (gay) scuro
-Eq1: any equation in the letters\npicked, e.g. x²+Y²=25	Eq1: un'equazione con le lettere\nscelte, es. x²+Y²=25
-Eq2: any other one, e.g. xY=12\n(Y, Z, T, U, V: ALPHA)	Eq2: un'altra, es. xY=12\n(Y, Z, T, U, V: ALPHA)
 Infinitely Many	Infinite
 No point found that fits all	Nessun punto le soddisfa tutte
 Type an equation, with	Scrivere un'equazione, con
-Use only x, y, z, t, u, v	Usare solo x, y, z, t, u, v
+More letters than equations:\ntype another equation	Più lettere che equazioni:\nscrivere un'altra equazione
+More solutions	Altre soluzioni
+There may be more solutions	Possono esserci altre soluzioni
 Type the equation as printed	Scrivere l'equazione com'è stampata
 Motion, Projectiles	Moto, proiettili
 No password	Nessuna

@@ -1074,8 +1074,24 @@ int os_key_filter(int k)
     return k;
 }
 
+/* V202DIM (Sayer, 26 Dec: "im interacting with calc and its dimming"): a key held down is use of the calculator, also one that
+   does not repeat: the wait hears of it once, as it goes down. For HELD_MS after the last press at most: a key that something
+   leans on in a bag must not keep the calculator on */
+#define HELD_MS 300000
+static void held_counts(void)
+{
+#ifndef M2_HOST
+    uint8_t now[12];
+    uint32_t const t = cg_ms();
+    if((int)(t - key_at) < 5000 || (int)(t - last) >= HELD_MS) return;     /* (the keys are read only once it is quiet: while typing it costs nothing) */
+    keys_raw(now);
+    for(int r = 0; r < 12; r++) if(now[r]) { key_at = t; return; }
+#endif
+}
+
 int os_idle_next(void)
 {
+    held_counts();
     uint32_t now = cg_ms();
     int idle = (int)(now - key_at), dim = os_dim_ms(), off = os_off_ms(), left, calm = calm_left();
     if(!dimmed && dim > 0 && dim < off) left = dim - idle;
@@ -1140,6 +1156,7 @@ void os_idle_step(void)
 #ifndef M2_HOST
     cg_mark(0);
 #endif
+    held_counts();
     int idle = (int)(cg_ms() - key_at), dim = os_dim_ms(), off = os_off_ms();
     if(idle >= off) {
         /* V200BOOT: not while a computer talks to CG100+ over the cable: looked at again in a second */

@@ -12,8 +12,6 @@ char const *xq_type_name(int k);
 void xq_type_icon(int k, int x, int y, bool lit);
 /* type k chosen on the Type list (behind: that list). True: HOME */
 bool xq_run(int k, void (*behind)(void));
-/* Simultaneous > Any: the Setup for n (2 to 6) equations of any kind. True: HOME */
-bool xq_any(int n);
 
 /* HOMES2 (CG100+ extras only). Calculate > Vector tab > TOOLS > Lines & Planes: the five setups */
 bool xq_vectors(void (*behind)(void));

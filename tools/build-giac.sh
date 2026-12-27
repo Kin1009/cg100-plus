@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # V200GIAC: the giac part, cgos/CGGIAC.CGP: Bernard Parisse's giac as a file of its own that CG100+ runs in place from storage
-# (docs/ARCHITECTURE.md, "giac"). ./build.sh cgos calls this too; without giac's library it builds everything but this file.
+# (docs/ARCHITECTURE.md, "giac"). CG_WITH_GIAC=1 ./build.sh cgos calls this too; without that switch, or without giac's library, it builds everything but this file.
 #   tools/build-giac.sh
 # The file fits every CG100+ with the same mark (GIAC_PART_MARK, cgos/giac/giac_part.h): it changes only when giac or cgos/giac/ does.
 # It is GPL-3.0-or-later, as giac is, and so is CG100+ (NOTICE.md).

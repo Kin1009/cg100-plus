@@ -1,29 +1,27 @@
-# Maths: Simultaneous > Any, long whole numbers, TOOLS while typing, Question
+# Maths: Simultaneous (Curves), long whole numbers, TOOLS while typing, Question
 
 All of this is part of the + (CG100+'s own features). With the + off, the apps are CASIO's.
 
-## Simultaneous > Any
+## Simultaneous (Curves)
 
-CASIO's Simultaneous solves linear equations from a table. Any takes equations of any kind in 2 to 6 letters, and gives
-one point that fits them all.
+CASIO's Simultaneous solves linear equations from a table. Simultaneous (Curves), a row of its own in Equation, takes two
+to six equations of any kind in x, y, z, t, u and v, and shows every solution.
 
-1. Open Equation, choose Simultaneous and press OK.
-2. Press UP to go to Any, the last row, and press OK.
-3. Choose how many letters: 2 is x and y, 6 is x, y, z, t, u and v. Press OK.
-4. Type each equation and press EXE. The = is SHIFT (. The letters other than x are with ALPHA.
-5. Press EXE on Execute. FORMAT changes the answer between exact and decimal. AC stops a long search.
+1. Open Equation, choose Simultaneous (Curves) and press OK.
+2. Type each equation and press EXE. The = is SHIFT (. The letters other than x are with ALPHA.
+3. Leave the fields you don't need empty: EXE on an empty one goes to Execute. Press EXE there.
+4. FORMAT changes the answers between exact and decimal. AC stops a long search.
 
 | | |
 |---|---|
-| ![Any, the last row](../shots/casio/any-list.png) | ![How many letters](../shots/casio/any-letters.png) |
-| ![Two equations](../shots/casio/any-setup.png) | ![The answer](../shots/casio/any-result.png) |
+| ![Six equations at most](../shots/casio/curves-setup.png) | ![Every solution](../shots/casio/curves-two.png) |
+| ![sin x and cos x: the first](../shots/casio/curves-wave.png) | ![... and that there are more](../shots/casio/curves-more.png) |
 
-Limits:
-
-- It gives one point, not all of them: the one with x nearest 0, and the positive one of a pair. The circle and line
-  above also meet at x=-4, y=-3.
+- Solutions come with the smallest x first. When there is no end of them, as for y=sin x and y=cos x, you get the ten with
+  x nearest 0, the nearest first, then "More solutions". Angles follow the Deg, Rad or Gra setting.
+- "There may be more solutions" means that the search could not prove that it found them all.
 - "Not Found" means that the search found no point. It does not prove that there is none. "No Solution" does.
-- Every equation needs an =, and only the letters you chose.
+- Every equation needs an =, and there must be at least as many equations as letters.
 
 ## Long whole numbers
 
@@ -45,7 +43,7 @@ Statistics, Distribution, Recursion and Num Ineq:
 - TOOLS keeps what you typed, as EXE does, and then opens the app's Tools menu.
 - SETTINGS opens over the field. BACK returns to what you were typing.
 
-If what you typed has a mistake in it, TOOLS shows the error first, as EXE does. In the Setup fields of Any and of
+If what you typed has a mistake in it, TOOLS shows the error first, as EXE does. In the Setup fields of Simultaneous (Curves) and of
 Question, the two keys still do nothing while you type: press EXE first.
 
 | | |
@@ -79,7 +77,7 @@ These tests ran in the PC simulator:
 
 | test | what it checks | passed |
 |---|---|---|
-| `anytest.py` | answers against SymPy or bisection, every message and screen of Any | 84 of 84 |
+| `anytest.py` | every solution against SymPy or mpmath, every message and screen of Simultaneous (Curves) | 152 of 152 |
 | `v200kinbigtest.py` | random lines and prime factors against Python's own whole numbers and fractions | 7927 of 7927 |
 | `ux8test.py` | TOOLS, SETTINGS and CATALOG while typing | 121 of 121 |
 | `v1solve2test.py` | the types, their search, what it opens, and their answers | 92 of 92 |
@@ -88,4 +86,4 @@ These tests ran in the PC simulator:
 | `v1solvetest.py` | the first types and their answers | 128 of 128 |
 | `v110edexceltest.py` | 22 real Edexcel exam questions, typed key by key | all 22 agree with the mark schemes |
 
-**None of this has run on a real calculator in this version.** How long a hard Any search takes there is not known.
+**None of this has run on a real calculator in this version.** How long a hard search in Simultaneous (Curves) takes there is not known.
