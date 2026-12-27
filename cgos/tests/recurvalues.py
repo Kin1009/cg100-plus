@@ -12,7 +12,7 @@ def build():
     src = os.path.join(HERE, '..', 'src')
     sim = os.path.join(HERE, '..', 'sim')
     files = [f for f in glob.glob(src + '/*.c')
-             if os.path.basename(f) not in ('main.c', 'home.c', 'packed_assets.c', 'recur.c')]
+             if os.path.basename(f) not in ('main.c', 'home.c', 'packed_assets.c', 'recvproto.c', 'recur.c')]
     flags = ['gcc', '-w', '-O1', '-std=gnu11', '-DM2_HOST', '-I' + sim, '-I' + src]
     if sys.platform == 'darwin':            # (as sim/build.sh; clang stops at a call with no prototype, gcc -w doesn't)
         flags += ['-Wno-error=implicit-function-declaration', '-include', 'simhost.h', '-D_XOPEN_SOURCE=700', '-D_DARWIN_C_SOURCE']

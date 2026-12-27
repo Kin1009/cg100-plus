@@ -178,7 +178,7 @@ if want('lower'):
 # --- crash (AddressSanitizer build) ------------------------------------------------------------
 def asan_sim():
     d = tempfile.mkdtemp(prefix='v1asan')
-    src = sorted(f for f in os.listdir('../src') if f.endswith('.c') and f not in ('main.c', 'packed_assets.c'))
+    src = sorted(f for f in os.listdir('../src') if f.endswith('.c') and f not in ('main.c', 'packed_assets.c', 'recvproto.c'))
     flags = ['-w', '-O1', '-g', '-fsanitize=address,undefined', '-DM2_HOST', '-DSIM_COST_ON', '-I', '../sim', '-I', '../src',
              '-include', 'fxprintf.h', '-DSIM_WRAP_TEXT']
     mac = sys.platform == 'darwin'            # (as sim/build.sh: no --wrap there, the names are defined instead)
