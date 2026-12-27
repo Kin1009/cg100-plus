@@ -3747,6 +3747,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: van ⑥0° naar ⑥1°, dra
 B: hangs from the pulley	B: hangt aan de katrol
 B: the other one	B: de andere
 BA.BC=0: right angle at B	BA.BC=0: rechte hoek bij B
+BACK ends it, at any time	BACK stopt het, op elk moment
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, dus BC en AD zijn evenwijdig
 BC and its length |BC|	BC en de lengte |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD codeert elk cijfer apart (niet het hele getal binair)
@@ -4921,6 +4922,7 @@ Connected Rates of Change	Gekoppelde veranderingen
 Connected and every vertex has even degree, so it is Eulerian	Samenhangend en elke knoop heeft even graad, dus euleriaans
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Samenhangend met precies twee knopen van oneven graad (%s), dus semi-euleriaans
 Connected%s	Samenhangend%s
+Connected: start the program	Verbonden: start het programma
 Consecutive	Opeenvolgend
 Consecutive even	Opeenvolgend even
 Consecutive odd	Opeenvolgend oneven
@@ -4988,6 +4990,7 @@ Coplanar when	In één vlak als
 Copy Colours From	Kleuren kopiëren van
 Copy an Answer	Een antwoord kopiëren
 Copy and Edit	Kopiëren en bewerken
+Copy files to and from a computer	Bestanden kopiëren met een computer
 Copy the lines below	Schrijf de regels hieronder over
 Copy the proof below	Schrijf het bewijs hieronder over
 Copy your animation, POWEROFF.CGA, to the My files folder first	Kopieer eerst uw animatie, POWEROFF.CGA, naar de map My files
@@ -8508,6 +8511,7 @@ Inside the group: %d!÷(%s) = %s	Binnen de groep: %d!÷(%s) = %s
 Inside the x values of the data: yes	Binnen de x-waarden van de gegevens: ja
 Inside, next to it	Binnen, ernaast
 Inside: a bowl or track. Outside:\non top of a sphere	Binnen: een kom of baan. Buiten:\nboven op een bol
+Install CASIO's OS from a computer	CASIO's OS installeren via een computer
 Install CG100+ again to repair it	Installeer CG100+ opnieuw ter reparatie
 Install CG100+ again with the	Installeer CG100+ opnieuw met de
 Installed, and ready to use	Geïnstalleerd en klaar
@@ -11181,6 +11185,7 @@ Not close, so not a good model	Niet dichtbij, dus geen goed model
 Not closed	Niet gesloten
 Not commutative	Niet commutatief
 Not connected	Niet samenhangend
+Not connected (cable)	Niet verbonden
 Not connected: %s can't be reached from %s	Niet samenhangend: %s is niet te bereiken vanaf %s
 Not cyclic	Niet cyclisch
 Not defined: the tangent is straight up	Niet gedefinieerd: de raaklijn is verticaal
@@ -11520,6 +11525,7 @@ Of those given only	Alleen van die gegeven zijn
 Of: a number, or px+q	Van: een getal, of px+q
 Of: a value (ln 2), or x\n(empty: x)	Van: een waarde (ln 2), of x\n(leeg: x)
 Off for	Uit gedurende
+Official software	Officiële software
 Offspring that live	Levende nakomelingen
 Offspring: %s	Nakomelingen: %s
 Old Calculations	Oude berekeningen
@@ -11550,6 +11556,7 @@ On its row: LEFT and RIGHT	Op de rij: LINKS en RECHTS
 On the 2nd line, %s=%s: %s=%s	Op de 2e lijn, %s=%s: %s=%s
 On the circle	Op de cirkel
 On the circle, centre O, radius ⑥0	Op de cirkel met middelpunt O en straal ⑥0
+On the computer, run	Start op de computer
 On the curve	Op de kromme
 On the curve: one angle	Op de kromme: één hoek
 On the edge of what it can reach	Op de rand van het bereik
@@ -11958,6 +11965,7 @@ Other θ	Andere θ
 Other: a second group, to\ncompare the two, in sentences	Ander: een tweede groep, om de\ntwee in zinnen te vergelijken
 Other: x and y	Andere: x en y
 Otherwise it has an inverse	Anders heeft ze een inverse
+Our software (faster)	Onze software (sneller)
 Out of (trials)	Van (pogingen)
 Out of the bowl, not back into it	De kom uit, niet terug erin
 Outcomes: %d×%d=%d	Uitkomsten: %d×%d=%d
@@ -13230,6 +13238,8 @@ Rearrange as y = mx + c	Herschrijf als y = mx + c
 Rearrange to the printed form	Herschik tot de gedrukte vorm
 Rearranged	Herschreven
 Rearranged to x is	Herschreven is x
+Receive	Ontvangen
+Receive PC screen	Pc-scherm ontvangen
 Received	Ontvangen
 Received %s, worked out %s: %s	Ontvangen %s, berekend %s: %s
 Received: the checksum sent	Ontvangen: de verstuurde controlesom
@@ -13908,6 +13918,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Vorm: die uit d
 Shapes and Scale	Figuren en schaal
 Shapes with x	Figuren met x
 Share %d	Aandeel %d
+Share a screen with a computer	Een scherm delen met een computer
 Share in a Ratio	Verdelen in een verhouding
 Share in a Ratio (list)	Verdelen
 Share into boxes	Verdelen over dozen
@@ -13968,6 +13979,7 @@ Shown	Aangetoond
 Shown (below)	Aangetoond (hieronder)
 Shown if %s0	Aangetoond als %s0
 Shown: stationary there	Aangetoond: daar stationair
+Shows the computer's screen here	Toont hier het scherm van de computer
 Shutter	Sluiter
 Shuttle sort	Shuttlesort
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: het volgende getal schuift terug tot het op zijn plaats staat. Hoogstens n(n - 1)/2 = %d vergelijkingen
@@ -18005,6 +18017,7 @@ WHILE needs something true or false	WHILE heeft iets nodig dat waar of onwaar is
 WPA2 encryption, SSID broadcast off, MAC address allow list	WPA2-versleuteling, SSID niet uitzenden, lijst met toegestane MAC-adressen
 WPredecessors	WVoorgangers
 Waiting for the cable	Wacht op de kabel
+Waiting for the computer	Wacht op de computer
 Walk twice: %s	Twee keer lopen: %s
 Wall along	Muur langs
 Wanted	Gewenst
@@ -18065,6 +18078,7 @@ What Graphs Mean (list)	Grafieken lezen
 What Is ≥0	Wat is ≥0
 What P Means	Wat P betekent
 What a bond costs and what it earns	Wat een obligatie kost en opbrengt
+What a cable does on HOME	Wat een kabel doet op HOME
 What a constant means	Wat een constante betekent
 What a thing is worth as it gets old	Wat iets waard is naarmate het ouder wordt
 What do you study?	Wat studeert u?

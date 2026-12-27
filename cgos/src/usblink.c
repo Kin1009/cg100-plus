@@ -12,6 +12,7 @@
    The app was Kin1009's idea (PR #149, "USB1"); the pictures are tools/mklink.py's. */
 #include "os.h"
 #include "osfont.h"
+#include "lang.h"
 #include "theme.h"
 #include "settings.h"
 #include "usblink.h"
@@ -230,7 +231,11 @@ static void link_draw(void)
     os_status(&img_sys_status);
     os_text(FR_X, FR_Y + 24, OSF_MATH, 0x001f, "Link");
     bool ask = waiting && say == SAY_OUT;
-    os_text(FR_X + 18, FR_Y + 51, OSF_MENU, ask ? 0x001f : OS_BLACK, ask ? "Plug in the USB cable" : state_name[say]);
+    /* (a cable; "Not connected" alone is a graph's, "Pas connexe") */
+    char const *off = say == SAY_OUT && lang_cur ? lang_own("Not connected (cable)", lang_cur) : NULL;
+    if(ask) os_text(FR_X + 18, FR_Y + 51, OSF_MENU, 0x001f, "Plug in the USB cable");
+    else if(off) os_text_raw(FR_X + 18, FR_Y + 51, OSF_MENU, OS_BLACK, off);
+    else os_text(FR_X + 18, FR_Y + 51, OSF_MENU, OS_BLACK, state_name[say]);
     dsubimage(FR_X + at_right(295), FR_Y + 47, &img_link_pics, 0, 2 * PIC_H * ROW_PLUG + 24 * state_pic[say], 84, 24, DIMAGE_NONE);
     for(int r = 0; r < NROWS; r++) {
         int y = FR_Y + 72 + ROW_H * r;

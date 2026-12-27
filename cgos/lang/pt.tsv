@@ -3782,6 +3782,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: de ⑥0° a ⑥1°, roda �
 B: hangs from the pulley	B: pendurado da roldana
 B: the other one	B: o outro
 BA.BC=0: right angle at B	BA.BC=0: ângulo reto em B
+BACK ends it, at any time	BACK termina, em qualquer altura
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, logo BC e AD são paralelas
 BC and its length |BC|	BC e o seu comprimento |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD codifica cada dígito por si (não o número todo em binário)
@@ -4963,6 +4964,7 @@ Connected Rates of Change	Taxas de variação relacionadas
 Connected and every vertex has even degree, so it is Eulerian	Conexo e todos os vértices têm grau par, logo é euleriano
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Conexo com exatamente dois vértices de grau ímpar (%s), logo é semieuleriano
 Connected%s	Conexo%s
+Connected: start the program	Ligado: inicie o programa
 Consecutive	Consecutivos
 Consecutive even	Pares consecutivos
 Consecutive odd	Ímpares consecutivos
@@ -5035,6 +5037,7 @@ Coplanar when	Coplanares quando
 Copy Colours From	Copiar cores de
 Copy an Answer	Copiar uma resposta
 Copy and Edit	Copiar e editar
+Copy files to and from a computer	Copiar ficheiros com um computador
 Copy the lines below	Copie as linhas em baixo
 Copy the proof below	Copie a demonstração em baixo
 Copy your animation, POWEROFF.CGA, to the My files folder first	Copie primeiro a sua animação, POWEROFF.CGA, para a pasta My files
@@ -8576,6 +8579,7 @@ Inside the group: %d!÷(%s) = %s	Dentro do grupo: %d!÷(%s) = %s
 Inside the x values of the data: yes	Dentro dos x dos dados: sim
 Inside, next to it	Dentro, junto a ele
 Inside: a bowl or track. Outside:\non top of a sphere	Dentro: uma taça ou uma pista. Fora:\nem cima de uma esfera
+Install CASIO's OS from a computer	Instalar o OS da CASIO por computador
 Install CG100+ again to repair it	Reinstale o CG100+ para reparar
 Install CG100+ again with the	Instale de novo o CG100+ com o
 Installed, and ready to use	Instalado e pronto
@@ -11259,6 +11263,7 @@ Not close, so not a good model	Não está perto, logo não é um bom modelo
 Not closed	Não fechado
 Not commutative	Não comutativo
 Not connected	Não conexo
+Not connected (cable)	Não ligado
 Not connected: %s can't be reached from %s	Não conexo: não se chega a %s de %s
 Not cyclic	Não cíclico
 Not defined: the tangent is straight up	Não definido: a tangente é vertical
@@ -11600,6 +11605,7 @@ Of those given only	Só entre os dados
 Of: a number, or px+q	De: um número, ou px+q
 Of: a value (ln 2), or x\n(empty: x)	De: um valor (ln 2), ou x\n(vazio: x)
 Off for	Desligado durante
+Official software	Software oficial
 Offspring that live	Descendentes que vivem
 Offspring: %s	Descendência: %s
 Old Calculations	Cálculos antigos
@@ -11630,6 +11636,7 @@ On its row: LEFT and RIGHT	Na sua linha: ESQUERDA e DIREITA
 On the 2nd line, %s=%s: %s=%s	Na segunda reta, %s=%s: %s=%s
 On the circle	Na circunferência
 On the circle, centre O, radius ⑥0	No círculo de centro O e raio ⑥0
+On the computer, run	No computador, execute
 On the curve	Na curva
 On the curve: one angle	Na curva: um ângulo
 On the edge of what it can reach	No limite do que pode atingir
@@ -12038,6 +12045,7 @@ Other θ	Outro θ
 Other: a second group, to\ncompare the two, in sentences	Outra: um segundo grupo, para\ncomparar os dois, com frases
 Other: x and y	Outra: x e y
 Otherwise it has an inverse	Caso contrário tem inversa
+Our software (faster)	O nosso software (mais rápido)
 Out of (trials)	Em (tentativas)
 Out of the bowl, not back into it	Fora da taça, sem voltar a cair nela
 Outcomes: %d×%d=%d	Resultados: %d×%d=%d
@@ -13318,6 +13326,8 @@ Rearrange as y = mx + c	Reorganizar como y = mx + c
 Rearrange to the printed form	Reorganizar até à forma impressa
 Rearranged	Reorganizada
 Rearranged to x is	Reorganizada, x é
+Receive	Receber
+Receive PC screen	Receber o ecrã do PC
 Received	Recebido
 Received %s, worked out %s: %s	Recebido %s, calculado %s: %s
 Received: the checksum sent	Recebido: a soma enviada
@@ -14006,6 +14016,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Figura: a da qu
 Shapes and Scale	Figuras e escala
 Shapes with x	Figuras com x
 Share %d	Quinhão %d
+Share a screen with a computer	Partilhar um ecrã com um computador
 Share in a Ratio	Repartir numa razão
 Share in a Ratio (list)	Repartir
 Share into boxes	Repartir por caixas
@@ -14066,6 +14077,7 @@ Shown	Demonstrado
 Shown (below)	Demonstrado (em baixo)
 Shown if %s0	Demonstrado se %s0
 Shown: stationary there	Mostrado: aí é estacionário
+Shows the computer's screen here	Mostra aqui o ecrã do computador
 Shutter	Obturador
 Shuttle sort	Orden. inserção (shuttle)
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: o número seguinte recua até ao seu lugar. No máximo n(n - 1)/2 = %d comparações
@@ -18126,6 +18138,7 @@ WHILE needs something true or false	WHILE precisa de algo verdadeiro ou falso
 WPA2 encryption, SSID broadcast off, MAC address allow list	Cifra WPA2, difusão do SSID desligada, lista de endereços MAC permitidos
 WPredecessors	WPrecedentes
 Waiting for the cable	À espera do cabo
+Waiting for the computer	À espera do computador
 Walk twice: %s	Percorrer duas vezes: %s
 Wall along	Parede segundo
 Wanted	Pedidos
@@ -18187,6 +18200,7 @@ What Graphs Mean (list)	Ler gráficos
 What Is ≥0	O que é ≥0
 What P Means	O que quer dizer P
 What a bond costs and what it earns	Quanto custa e rende uma obrigação
+What a cable does on HOME	O que faz um cabo em HOME
 What a constant means	Sentido da constante
 What a thing is worth as it gets old	Quanto vale um bem com o tempo
 What do you study?	O que estuda?
