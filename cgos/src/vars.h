@@ -107,6 +107,9 @@ expr_t *vars_fn_expr(int f, int part);
 void vars_fn_text(int f, int part, char *out, int size);
 void vars_fn_ascii(int f, int part, char *out, int size);
 
+/* An expression in line form (Casio-coded), as the Variable menu shows functions */
+void vars_expr_text(expr_t const *e, char *out, int size);
+
 /* ---- Expressions to bytes and back (the function memory's own format,
    also for apps that keep expressions in files) ---- */
 int vars_pack_expr(expr_t const *e, uint8_t *out, int size);   /* bytes used, or -1 if it does not fit */

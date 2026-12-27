@@ -23,8 +23,10 @@
 #include <stddef.h>
 #include <string.h>
 #include "backpic.h"
+#include <stdio.h>
 #include <stdlib.h>
 #ifdef M2_HOST
+#include <stdio.h>
 #include <stdlib.h>
 #include <stdio.h>
 #endif
@@ -637,6 +639,27 @@ static char const *const colour_labels[POPUP_COLOURS] = { "\x03" "0Black", "\x03
 static char const *const x10_opts[3] = { "\xa9" "10\xe6\xe8 (Power)", "\xe6\xfb\xb5 (Sci Notation)",
     "\xe6\xf4\xe6\xf5\xe6\xe8 (Sci Notation)" };
 static char const *const x10_vals[3] = { "\xa9" "10\xe6\xe8", "\xe6\xfb\xb5", "\xe6\xf4\xe6\xf5\xe6\xe8" };
+
+static void display_name(char *out);
+
+/* A row of Settings as words, for Memory's SETUP page: false for a row with no value to tell */
+bool settings_text(int it, char const **label, char *out, int size)
+{
+    int v = set_v[it];
+    *label = defs[it].label;
+    if(defs[it].type == T_TOG) snprintf(out, size, "%s", v ? "On" : "Off");
+    else if(defs[it].type == T_LIST) option(defs[it].opts, v, true, out, size);
+    else if(defs[it].type == T_DISP) {
+        char t[24];
+        display_name(t);
+        snprintf(out, size, "%s", t);
+    }
+    else if(defs[it].type == T_FRAC) snprintf(out, size, "%s", v ? "a b/c" : "d/c");
+    else if(defs[it].type == T_X10) snprintf(out, size, "%s", x10_vals[v % 3]);
+    else if(defs[it].type == T_FMT) snprintf(out, size, "%s", v ? "Menu" : "Toggle");
+    else return false;
+    return true;
+}
 
 /* A choice list for item it: a check on the value; opens on the first row.
    Returns the option picked or -1 */

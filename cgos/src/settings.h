@@ -197,6 +197,7 @@ void settings_power_apply(void);
 /* APPS1: System > Reset > Settings: every app's Settings item and System's CSV Format back
    to the factory values (Display, Power, Battery, Capture Format and CG100+'s own stay), saved */
 void settings_reset_setup(void);
+bool settings_text(int item, char const **label, char *out, int size);      /* a row's label and value (memview.c) */
 static inline int set_get(int item) { return set_v[item]; }
 
 /* Getters for the apps (graph apps: Grid 0 On 1 Off 2 Line; Axes 0 On 1 Off 2 Scale) */
