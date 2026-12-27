@@ -4294,6 +4294,7 @@ CG100+ presses its own keys in every app, and	CG100+ drukt zelf op zijn toetsen 
 CG100+ subjects	CG100+-vakken
 CG100+'s settings are with Casio's own	CG100+-instellingen: bij die van Casio
 CG100P.THM is too big	CG100P.THM is te groot
+Choose another Theme to see it	Kies een ander thema om het te zien
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n in een tri-ester: de rest heeft de drie CH₃, en Aantal (CH₂)n is 3
 CMP and the branches change no register: nothing is written for them	CMP en de sprongen wijzigen geen register: er wordt niets voor genoteerd
 CNTRB: the list each (O-E)²/E goes to	Bijdrage: de lijst waar elke (O-E)²/E in komt
@@ -9738,6 +9739,7 @@ Levels are negative: -3.4 eV. Ionisation: the higher one is 0	Niveaus zijn negat
 Levels, how many	Niveaus, hoeveel
 Licence	Licentie
 Light	Licht
+Light has no background	Licht heeft geen achtergrond
 Light Intensity	Lichtsterkte
 Light damping (it oscillates)	Zwakke demping (het trilt)
 Light intensity is proportional to 1/distance²	Lichtintensiteit is evenredig met 1/afstand²
@@ -10717,6 +10719,7 @@ NDuration	NDuur
 NFlow	NStroom
 NLength	NLengte
 NLower	NOnder
+No pictures in My files	Geen afbeeldingen in My files
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: beide gelijk, X④Y+①X②④①Y②
 NOT needs True or False	NOT heeft Waar of Onwaar nodig
 NOT the printed form	NIET de gedrukte vorm
@@ -11588,6 +11591,9 @@ Notes in these letters	Notities in deze letters
 %s  %s notes	%s  Notities %s
   Notes	  Notities
 Can't open this	Kan dit niet openen
+Picture Level	Fotoniveau
+Soft	Zacht
+This picture is damaged	Deze afbeelding is beschadigd
 Topic Notes	Notities bij dit thema
 Notes on HOME	Notities op HOME
 Learn	Leren

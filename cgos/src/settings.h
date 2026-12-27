@@ -170,6 +170,9 @@ enum {
     /* V210NOTES: System > CG100+ > Notes on HOME (1 On, the default; 0 Off): the last icon on HOME (home.c). It and its row are only there with
        notes on the calculator. + on only. Appended: a file without it starts as a new one */
     SI_NOTESHOME,
+    /* BACKPIC: Display Settings > Background (bit 0: 0 Off, the default; 1 the picture in CG100P.BGP, backpic.c), and Picture Level
+       (the rest: 0 Medium, 1 Soft, 2 Strong, theme.h BACK_*). + on only, and not in Light. Appended: older files load as Off, Medium */
+    SI_BACKPIC,
     SI_COUNT
 };
 

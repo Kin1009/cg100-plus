@@ -54,7 +54,7 @@ def same(a, b): return a[0].shape == b[0].shape and (a[0] == b[0]).all()
 SI = onbcfg.settings()
 def values(store):
     b = open(os.path.join(store, 'CG100P.CFG'), 'rb').read()
-    v = list(b[12:92]) + list(b[96:123])
+    v = list(b[12:92]) + list(b[96:123]) + (list(b[128:139]) if len(b) == 144 else [0] * 11)       # (the third part: settings.c, cfg3_t)
     return {n: v[i] for i, n in enumerate(SI)}
 def cfg_sum(b):
     s = 0x5a
@@ -65,9 +65,10 @@ def patch(store, **new):
     b = bytearray(open(f, 'rb').read())
     for n, x in new.items():
         i = SI.index(n)
-        b[12 + i if i < 80 else 96 + i - 80] = x
+        b[12 + i if i < 80 else 96 + i - 80 if i < 107 else 128 + i - 107] = x
     b[92:96] = cfg_sum(b[:92])
-    if len(b) > 96: b[-4:] = cfg_sum(b[96:-4])
+    if len(b) > 96: b[124:128] = cfg_sum(b[96:124])
+    if len(b) > 128: b[140:144] = cfg_sum(b[128:140])
     open(f, 'wb').write(b)
 
 SRC = open('../src/sysapp.c').read()
@@ -91,9 +92,10 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_TEXTSIZE': 'not a row: [+] and [-] on Smooth Text, as on the pages it is for',
        'SI_CASHOME': 'a choice for those who have the part CAS; its app is found by search, and System > CG100+ has the row',
        'SI_WELCOME': 'no setting: which tour was seen', 'SI_SUBJASKED': 'no setting: the subjects were asked', 'SI_CASIOTIMES': "no setting: Casio's own values, kept",
+       'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet',
        'SI_OSSAVE': 'no setting: what is still to be saved'}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:

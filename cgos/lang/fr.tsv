@@ -4283,6 +4283,7 @@ CG100+ presses its own keys in every app, and	CG100+ appuie lui-même sur ses to
 CG100+ subjects	Matières de CG100+
 CG100+'s settings are with Casio's own	Réglages de CG100+ : avec ceux de Casio
 CG100P.THM is too big	CG100P.THM est trop gros
+Choose another Theme to see it	Choisissez un autre thème pour le voir
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n dans un triester : le reste contient les trois CH₃, et Nombre de (CH₂)n est 3
 CMP and the branches change no register: nothing is written for them	CMP et les branchements ne changent aucun registre : on n'écrit rien pour eux
 CNTRB: the list each (O-E)²/E goes to	CNTRB : la liste où va chaque (O-E)²/E
@@ -9700,6 +9701,7 @@ Levels	Niveaux
 Levels are negative: -3.4 eV. Ionisation: the higher one is 0	Les niveaux sont négatifs : -3.4 eV. Ionisation : le supérieur est 0
 Levels, how many	Niveaux, combien
 Light	Clair
+Light has no background	Clair n'a pas de fond
 Light Intensity	Intensité lumin.
 Light damping (it oscillates)	Amortissement faible (oscille)
 Light intensity is proportional to 1/distance²	L'intensité lumineuse est proportionnelle à 1/distance²
@@ -10681,6 +10683,7 @@ NDuration	NDurée
 NFlow	NFlot
 NLength	NLong.
 NLower	NInf.
+No pictures in My files	Aucune image dans My files
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR : les deux pareils, X④Y+①X②④①Y②
 NOT needs True or False	NOT a besoin de Vrai ou Faux
 NOT the printed form	PAS la forme imprimée
@@ -11548,6 +11551,9 @@ Notes in these letters	Notes avec ces lettres
 %s  %s notes	%s  Notes %s
   Notes	  Notes
 Can't open this	Impossible à ouvrir
+Picture Level	Niveau image
+Soft	Doux
+This picture is damaged	Cette image est endommagée
 Topic Notes	Notes du thème
 Notes on HOME	Notes sur HOME
 Learn	À savoir

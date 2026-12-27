@@ -4,6 +4,7 @@
 apps1test 62 50 7 image
 arrtest 2 20 1 image
 as2test 43 0 2
+backpictest 4993 0 900
 basen1test 104 101 10 image
 bat1test 103 7 3 image
 bat2test 86 18 94 image loader
@@ -52,7 +53,7 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
-groupstest 101 0 17
+groupstest 102 0 17
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -249,7 +250,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
 v200langtexttest 43 118 78 image
 v200notefindtest 48 0 5
-v200onbtest 391 0 26
+v200onbtest 394 0 26
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
