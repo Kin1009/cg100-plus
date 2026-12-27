@@ -90,9 +90,10 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_BOARD': 'My Subjects has it, on its own page of the tour', 'SI_OFFFX': 'on the page that the Power-off row opens',
        'SI_TEXTSIZE': 'not a row: [+] and [-] on Smooth Text, as on the pages it is for',
        'SI_WELCOME': 'no setting: which tour was seen', 'SI_SUBJASKED': 'no setting: the subjects were asked', 'SI_CASIOTIMES': "no setting: Casio's own values, kept",
+       'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet',
        'SI_OSSAVE': 'no setting: what is still to be saved'}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'CAS (Experimental)': 'as SI_CASHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:

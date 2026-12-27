@@ -1,7 +1,7 @@
 /* BACKPIC: a picture of one's own behind every screen (Kin, 27 Dec: "faint pic on every screen"). Display Settings > Background lists the
    pictures in My files (.png, .bmp, .jpg). The one picked is decoded once, cut to the panel's 396 x 224 and written, in its own colours, to
-   CG100P.BGP; from then on only that is read, at the start and after another theme was chosen, and theme_back (theme.c) fades it for the
-   theme. So a start costs one read, and the picture itself may be deleted from My files.
+   CG100P.BGP; from then on only that is read, at the start and after another theme was chosen, and theme_back (theme.c) fits it to the
+   theme, as strong as Picture Level says. So a start costs one read, and the picture itself may be deleted from My files.
    Not in Light, which is Casio's own look (nothing is mapped there), and not with the + off. No memory, or a file that isn't whole: no
    picture, nothing else. */
 #include "os.h"
@@ -20,6 +20,7 @@
 #define BP_BYTES (DWIDTH * DHEIGHT * 2)
 #define BP_PART  16384
 #define BP_LIST  60
+#define PIC_ON   (set_v[SI_BACKPIC] & 1)
 
 /* the file: this, then the picture. 64 bytes; the picture's name and size in My files, to know it again */
 typedef struct { uint32_t magic, sum, size; char name[52]; } bphead_t;
@@ -47,15 +48,15 @@ static void head_get(void)
 
 static void back_none(void)
 {
-    theme_back(NULL);
+    theme_back(NULL, 0);
     free(shown);
     shown = NULL;
 }
 
 void back_load(void)
 {
-    if(set_v[SI_BACKPIC] == 1 && os_extras) head_get();
-    if(set_v[SI_BACKPIC] != 1 || !os_extras || !theme_cur || !head.magic) { if(shown) back_none(); return; }
+    if(PIC_ON && os_extras) head_get();
+    if(!PIC_ON || !os_extras || !theme_cur || !head.magic) { if(shown) back_none(); return; }
     uint16_t *px = shown ? shown : malloc(BP_BYTES);
     if(!px) return;
     shown = px;
@@ -64,18 +65,44 @@ void back_load(void)
         int n = BP_BYTES - at < BP_PART ? BP_BYTES - at : BP_PART;
         ok = file_read_part(BP_FILE, (int)sizeof head + at, (uint8_t *)px + at, n) == n;
     }
-    if(ok && sum_of(px) == head.sum) theme_back(px);
+    if(ok && sum_of(px) == head.sum) theme_back(px, set_v[SI_BACKPIC] >> 1);
     else back_none();
 }
 
 char const *back_name(void)
 {
     static char s[2 * FILE_NAME_MAX + 2];
-    if(set_v[SI_BACKPIC] != 1) return "Off";
+    if(!PIC_ON) return "Off";
     head_get();
     if(!head.magic) return "Off";
     fx_shown(head.name, s, sizeof s);
     return s;
+}
+
+bool back_on(void) { head_get(); return PIC_ON && head.magic; }
+static void pic_set(bool on) { set_v[SI_BACKPIC] = (uint8_t)((set_v[SI_BACKPIC] & ~1) | on); }       /* (the strength stays) */
+
+/* the list's order; the setting's own is BACK_* */
+static uint8_t const strengths[BACK_STRENGTHS] = { BACK_SOFT, BACK_MEDIUM, BACK_STRONG };
+static char const *const strength_names[BACK_STRENGTHS] = { "Soft", "Medium", "Strong" };
+
+static int strength_now(void)
+{
+    int i = 0;
+    while(i < BACK_STRENGTHS - 1 && strengths[i] != set_v[SI_BACKPIC] >> 1) i++;
+    return i;
+}
+char const *back_strength(void) { return strength_names[strength_now()]; }
+
+void back_choose_strength(void (*behind)(void))
+{
+    char const *names[BACK_STRENGTHS];
+    memcpy(names, strength_names, sizeof names);
+    int const now = strength_now(), p = popup_choose_at("Picture Level:", names, BACK_STRENGTHS, now, behind);
+    if(p < 0 || p == now) return;
+    set_v[SI_BACKPIC] = (uint8_t)(strengths[p] << 1 | PIC_ON);
+    calc_save_settings();
+    back_load();
 }
 
 static void (*under)(void);
@@ -143,7 +170,7 @@ void back_choose(void (*behind)(void))
     popitem_t *it = calloc(BP_LIST + 2, sizeof *it);
     char (*t)[2 * FILE_NAME_MAX + 2] = malloc((BP_LIST + 1) * sizeof *t);
     int found = f && it && t ? df_find("My files\\*", f, 200) : -1, k = 0, first = 1;
-    bool const on = set_v[SI_BACKPIC] == 1 && head.magic;
+    bool const on = back_on();
     if(found < 0 && !(f && it && t)) {
         free(f); free(it); free(t);
         popup_message("Not enough memory", NULL, behind);
@@ -171,8 +198,8 @@ void back_choose(void (*behind)(void))
             ok = back_make(&f[r - first]);
             head_get();
         }
-        if(ok) set_v[SI_BACKPIC] = r > 0;
-        if(r >= first && !head.magic) set_v[SI_BACKPIC] = 0;    /* (the old one is gone too) */
+        if(ok) pic_set(r > 0);
+        if(r >= first && !head.magic) pic_set(false);    /* (the old one is gone too) */
         if(r >= 0) {
             calc_save_settings();
             back_load();

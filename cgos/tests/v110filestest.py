@@ -199,8 +199,8 @@ _, a = run(ASK)
 _, b = run(ASK, env={'SIM_LARGE': 1})
 check('Large Text: a question\'s choices too (Delete All?: Cancel 3 px higher)',
       at(a, 'Cancel') and at(b, 'Cancel') and at(b, 'Cancel')[0][1] == at(a, 'Cancel')[0][1] - 3, (at(a, 'Cancel'), at(b, 'Cancel')))
-_, a = run('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN DOWN OK OK')
-_, b = run('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN DOWN OK OK', env={'SIM_LARGE': 1})
+_, a = run('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN OK OK')
+_, b = run('TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN OK OK', env={'SIM_LARGE': 1})
 check('Large Text: a choice popup too (Power-off Style: Theme 3 px higher)',
       at(a, 'Theme') and at(b, 'Theme') and at(b, 'Theme')[0][1] == at(a, 'Theme')[0][1] - 3, (at(a, 'Theme'), at(b, 'Theme')))
 

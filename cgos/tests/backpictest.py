@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""BACKPIC: Display Settings > Background, a faint picture behind every screen (src/backpic.c, theme_back in src/theme.c).
-    tests/backpictest.py [-v]
+"""BACKPIC: Display Settings > Background, a picture of one's own behind every screen (src/backpic.c, theme_back in src/theme.c).
+    tests/backpictest.py [-v] [K/N]          (K/N: 1 to 5, and that part of 6)
 1. The row: Off for a new setup; no pictures in My files is said; the list has Off and the pictures, not the other files.
 2. Picking a .png and a .bmp: CG100P.BGP holds the picture's own pixels, cut to the middle of 396 x 224 (against Pillow's), the row
    shows its name, the screen shows it, a restart too, also with the file gone from My files. Off: the plain screen again.
 3. A picture that can't be opened: said, and the one before stays.
 4. CG100P.BGP cut short, changed or with a wrong start, or missing: the plain screen, no crash.
-5. Light, and the + off: frame for frame as without a picture. A theme chosen afterwards has it too.
-6. Every theme with the hardest pictures (black, white, squares of both, all colours) over the main screens: runs, and every frame passes the
-   simulator's readability check as in themetest 6 (text keeps 4.5 or Casio's own).
+5. Light, and the + off: frame for frame as without a picture. A theme chosen afterwards has it too. Picture Level: its row is there
+   while a picture is on; Medium first; each choice shows another screen, stays after a restart and after Off.
+6. Every theme and strength with the hardest pictures (black, white, squares of both, all colours) over the main screens: runs, and every frame passes the
+   simulator's readability check as in themetest 6, with the strength's own least contrasts (sim.c theme_check).
 Prints 'passed N of M'."""
 import scratch
 import io, os, re, shutil, struct, subprocess, sys
@@ -18,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 SIM = os.environ.get('THEME_SIM', '../sim/build/sim')
 VERB = '-v' in sys.argv
+PART, PARTS = next((tuple(map(int, a.split('/'))) for a in sys.argv[1:] if re.fullmatch(r'\d+/\d+', a)), (1, 1))
 W, H, HEAD = 396, 224, 64
 passed = total = 0
 def check(name, ok, info=''):
@@ -52,7 +54,8 @@ def summed(px):
     return a ^ (b << 7) & 0xffffffff
 def bgp(px, name=b'x.png'): return struct.pack('<III52s', 0x43474250, summed(px), 1, name) + struct.pack('<%dH' % len(px), *px)
 
-ROUTE = 'TAN DOWN DOWN DOWN DOWN OK DOWN DOWN'          # System > Display Settings > Background
+ROUTE = 'TAN DOWN DOWN DOWN DOWN OK UP'          # System > Display Settings > Background, its last row; with a picture on that is Picture Level
+ON = ROUTE + ' UP'                               # ... and this is Background
 colours = Image.new('RGB', (W, H))
 colours.putdata([(x * 255 // (W - 1), y * 255 // (H - 1), (x + y) * 5 & 255) for y in range(H) for x in range(W)])
 wide = Image.new('RGB', (W + 100, H), (255, 0, 0))      # (its sides are cut off)
@@ -86,14 +89,35 @@ for n, (name, downs) in enumerate((('a.png', 1), ('b.bmp', 2))):
     shutil.rmtree(os.path.join(st, 'My files'))
     check('%s: also with it gone from My files' % name, run(calc, SIM_STORE=st, SIM_THEME='1')[1] == a)
     check('%s: another theme has it too' % name, run(calc, SIM_STORE=st, SIM_THEME='4')[1] not in (a, run(calc, SIM_THEME='4')[1]))
-    rc, p, log = run(ROUTE + ' OK UP OK', SIM_STORE=st, SIM_THEME='1')
+    rc, p, log = run(ON + ' OK UP OK', SIM_STORE=st, SIM_THEME='1')
     check('%s: Off again' % name, rc == 0 and 'Off' in texts(log) and run(calc, SIM_STORE=st, SIM_THEME='1')[1] == plain, str(texts(log)))
     if not n: shown = a
+
+#  ... and how strong
+st = store('strength', FILES)
+rc, p, log = run(ROUTE, SIM_STORE=st, SIM_THEME='1')
+check('no picture: no Picture Level row', 'Picture Level' not in texts(log), str(texts(log)))
+run(ROUTE + ' OK DOWN OK', SIM_STORE=st, SIM_THEME='1')
+rc, p, log = run(ROUTE, SIM_STORE=st, SIM_THEME='1')            # (UP from the first row: the last, now the strength)
+check('a picture: Picture Level, Medium', 'Picture Level' in texts(log) and 'Medium' in texts(log), str(texts(log)))
+frames = {}
+for n, key, value in (('Strong', 'DOWN', 5), ('Soft', 'UP UP', 3), ('Medium', 'DOWN', 1)):
+    rc, p, log = run(ROUTE + ' OK %s OK' % key, SIM_STORE=st, SIM_THEME='1')
+    check('%s: the row shows it' % n, rc == 0 and n in texts(log), str(texts(log)))
+    frames[n] = run(calc, SIM_STORE=st, SIM_THEME='1')[1]
+    check('%s: the same as the setting %d' % (n, value), frames[n] == run(calc, SIM_STORE=st, SIM_THEME='1', SIM_BACKPIC=str(value))[1])
+check('Medium is what a new picture has', frames['Medium'] == shown)
+check('three different screens', len(set(frames.values())) == 3)
+run(ROUTE + ' OK DOWN OK', SIM_STORE=st, SIM_THEME='1')
+run(ON + ' OK UP OK', SIM_STORE=st, SIM_THEME='1')
+check('Off with Strong set: the plain screen', run(calc, SIM_STORE=st, SIM_THEME='1')[1] == plain)
+run(ROUTE + ' OK DOWN OK', SIM_STORE=st, SIM_THEME='1')
+check('...and on again: still Strong', run(calc, SIM_STORE=st, SIM_THEME='1')[1] == frames['Strong'])
 
 #--- 3. One that can't be opened
 st = store('bad', FILES)
 run(ROUTE + ' OK DOWN OK', SIM_STORE=st, SIM_THEME='1')
-rc, p, log = run(ROUTE + ' OK DOWN DOWN OK', SIM_STORE=st, SIM_THEME='1')
+rc, p, log = run(ON + ' OK DOWN DOWN OK', SIM_STORE=st, SIM_THEME='1')     # (from a.png, the one lit)
 check('a damaged picture: said', rc == 0 and any('picture' in x.lower() for x in texts(log)), str(texts(log)))
 check('...and the one before stays', run(calc, SIM_STORE=st, SIM_THEME='1')[1] == shown)
 
@@ -134,14 +158,14 @@ def same(a):
     y = run(keys, vanilla, SIM_STORE=store('same%d%d%s' % (vanilla, light, n)), **kw)
     return x[0] == y[0] == 0 and (x[1] == y[1] or n == 'Display Settings' and not vanilla)     # (its row shows the name)
 def hard(a):
-    t, pn, (sn, keys) = a
-    lg = scratch.path('log-%d-%s-%s' % (t, pn, sn))
-    rc = run(keys, SIM_STORE=ST[pn], SIM_BACKPIC='1', SIM_THEME=str(t), SIM_THEMECHECK='1', SIM_THEMELOG=lg)[0]
+    t, (v, vn), pn, (sn, keys) = a
+    lg = scratch.path('log-%d-%d-%s-%s' % (t, v, pn, sn))
+    rc = run(keys, SIM_STORE=ST[pn], SIM_BACKPIC=str(v), SIM_THEME=str(t), SIM_THEMECHECK='1', SIM_THEMELOG=lg)[0]
     bad = open(lg).read().strip() if os.path.exists(lg) else ''
-    return t, pn, sn, rc == 0 and not bad, bad[:200]
+    return t, vn, pn, sn, rc == 0 and not bad, bad[:200]
 with ThreadPoolExecutor(int(os.environ.get('CG_JOBS', 6))) as ex:
     js = [(s, v, l) for s in SCREENS for v, l in ((False, True), (True, False))]
     for (s, v, l), ok in zip(js, ex.map(same, js)): check('%s: as without a picture: %s' % ('the + off' if v else 'Light', s[0]), ok)
-    for t, pn, sn, ok, bad in ex.map(hard, [(t, n, s) for t in range(1, len(NAMES)) for n, _ in PICS for s in SCREENS]):
-        check('%s / %s / %s: readable' % (NAMES[t], pn, sn), ok, bad)
+    for t, vn, pn, sn, ok, bad in ex.map(hard, [(t, v, n, s) for t in range(1, len(NAMES)) for v in ((3, 'Soft'), (1, 'Medium'), (5, 'Strong')) for n, _ in PICS for s in SCREENS][PART - 1::PARTS]):
+        check('%s / %s / %s / %s: readable' % (NAMES[t], vn, pn, sn), ok, bad)
 print('passed %d of %d' % (passed, total))

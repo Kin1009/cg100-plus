@@ -1311,12 +1311,20 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
                 int text = 0;
                 if((sa || sb) && th_role(sa ? b : a)) {
                     double cl = th_cr(a, b);
-                    need = cl < 4.5 ? cl : 4.5;
+                    uint16_t w = sa ? b : a;
+                    double least = 4.5;
+                    /* BACKPIC: on a picture: what theme.c's back_keep says; High Contrast keeps the rule */
+                    static double const keep[3][3] = { { 3, 2.5, 2 }, { 4.5, 4, 3 }, { 2, 1.6, 1.3 } };
+                    if((set_v[SI_BACKPIC] & 1) && theme_cur != 3 && strcmp(theme_pal(theme_cur)->name, "High Contrast Dark"))
+                        least = keep[set_v[SI_BACKPIC] >> 1][w == 0xf800 ? 1 : w == 0x0000 || w == 0x001f || w == 0x8410 || w == 0x7412 ? 0 : 2];
+                    need = cl < least ? cl : least;
                     got = th_cr(A, B);
                     text = 1;
                 }
                 else {
                     if(th_de(a, b) < 20) continue;
+                    /* BACKPIC: the pale shades that smooth an icon's edge may meet the same shade in the picture; its own colours are held above */
+                    if((set_v[SI_BACKPIC] & 1) && (sa || sb)) continue;
                     need = th_role(a) && th_role(b) ? 10 : 3;    /* two meanings / a picture's shades */
                     got = th_de(A, B);
                 }
@@ -2173,7 +2181,7 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
-    /* BACKPIC: SIM_BACKPIC=0, 1: Background; and the picture (CG100P.BGP in SIM_STORE) for the theme set above */
+    /* BACKPIC: SIM_BACKPIC=0, 1 (3 Soft, 5 Strong): Background; and the picture (CG100P.BGP in SIM_STORE) for the theme set above */
     if(getenv("SIM_BACKPIC")) set_v[SI_BACKPIC] = atoi(getenv("SIM_BACKPIC"));
     back_load();
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */

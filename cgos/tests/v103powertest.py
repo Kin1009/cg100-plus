@@ -262,7 +262,7 @@ if not os.path.exists(NOHOOK) or open(NOHOOK, 'rb').read() != bytes(fb):
 nh, _ = installed('nohook', E.TOUR_START_ON, flash=NOHOOK)      # (V200ONB: On by itself only where it can work: Off here)
 EXIT = ['TOOLS', 'wait=500', 'EXE', 'wait=3000', 'HOME', 'wait=1500']
 SYSROW = lambda n: ['TAN', 'wait=400'] + ['DOWN', 'wait=300'] * n + ['OK', 'wait=600']
-PAGE = SYSROW(4) + ['DOWN', 'wait=300'] * 4       # Display Settings: Power-off (V200ANIM: a page; its first row is Style)
+PAGE = SYSROW(4) + ['DOWN', 'wait=300'] * 3       # Display Settings: Power-off (V200ANIM: a page; its first row is Style)
 STARTROW = SYSROW(5) + ['UP', 'wait=300']         # Power Properties: Start in CG100+
 # (the emulator's calculator has a User Name: 7 is Casio, 8 Off)
 FX = lambda n: PAGE + ['OK', 'wait=400', 'OK', 'wait=400', n, 'wait=800', 'HOME', 'wait=3500']

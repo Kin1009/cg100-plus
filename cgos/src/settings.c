@@ -216,7 +216,7 @@ static int option(char const *opts, int k, bool shrt, char *out, int size)
 static int count_opts(int item)
 {
     switch(defs[item].type) {
-    case T_TOG:    return 2;
+    case T_TOG:    return item == SI_BACKPIC ? 2 * BACK_STRENGTHS : 2;
     case T_DISP:   return SD_NORM2 + 1;
     case T_FRAC:   return 2;
     case T_X10:    return 3;
@@ -855,7 +855,7 @@ static srow_t const sys_rows[] = {
     { "Reset", "System", "factory default defaults clear restore", W_SYS, SP_RESET, 0 },
     /* CG100+'s own, on Casio's pages (sysapp.c) and in Calculate's Settings (l_calc) */
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },
-    { "Background", "Display Settings", "wallpaper picture photo image png bmp behind", W_CG, SP_DISPLAY, SI_BACKPIC },     /* BACKPIC */
+    { "Background", "Display Settings", "wallpaper picture photo image png bmp behind strength", W_CG, SP_DISPLAY, SI_BACKPIC },     /* BACKPIC */
     { "Full Screen", "Display Settings", "fullscreen border bigger frame", W_CG, SP_DISPLAY, CG_FULL },
     { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot", W_CG, SP_DISPLAY, SI_OFFANIM },
     { "Power Mode", "Power Properties", "speed fast faster slow slower battery saver clock performance", W_CG, SP_POWER, 2 },
