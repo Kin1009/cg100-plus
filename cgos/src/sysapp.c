@@ -1612,10 +1612,10 @@ static os_next_t cg_page(int page, int item)
             continue;
         }
         if(r->kind == CK_THEME) { if(!theme_page()) return GO_HOME; continue; }
-        if(r->kind == CK_BACKS) { back_choose_strength(draw_cg); continue; }
+        if(r->kind == CK_BACKS) { if(PART_READY(docs, draw_cg)) back_choose_strength(draw_cg); continue; }
         if(r->kind == CK_BACK) {            /* (Picture Level comes and goes with it) */
             int const top = cg_top;
-            back_choose(draw_cg);
+            if(PART_READY(docs, draw_cg)) back_choose(draw_cg);
             cg_rows_build(SI_BACKPIC);
             cg_top = top;
             cg_scroll();
