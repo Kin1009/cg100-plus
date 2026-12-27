@@ -211,7 +211,8 @@ every = [x for w in ('maths', 'python', 'sciences', 'maths') for x in OPEN[w] + 
 o = A.drv('load=' + state(), *every)
 v, n = peeks(o), len(packs)
 got = [opened(v[i:i + n]) for i in range(0, len(v), n)]
-check('two files open at once', len(got) == 4 and {'pyplus', 'chem'} <= got[2] and 'FAULT' not in o, (got, o[-300:]))
+# (V210PARTERR: Python's, the longest unused, may go when the search opens: trim, parts.c)
+check('two files open at once', len(got) == 4 and {'solve', 'chem'} <= got[2] and 'pyplus' in got[1] and 'FAULT' not in o, (got, o[-300:]))
 check('one after the other: each opens, closing what it needs the memory of', len(got) == 4 and 'solve' in got[0] and 'pyplus' in got[1] and 'solve' in got[3], got)
 
 #--- no memory: what is open and not in use is closed; too little even then is said, and all goes on once there is memory again
