@@ -265,6 +265,7 @@ v200uxtasktest 97 3 3 image
 v210cg50test 0 0 0 image loader emulator
 v210recvtest 235 0 13
 v210viewtest 108 0 23
+v211usbtest 320 0 25
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

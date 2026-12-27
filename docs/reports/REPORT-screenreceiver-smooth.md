@@ -91,3 +91,19 @@ show, Link has its four rows with the right pictures, Screen Receiver's question
 emulator has no computer at the other end of the cable, so no picture was sent.
 
 Mind the image: `15mb-control` has an older CG100+ built in, and TOOLS starts that one, not the file. Check the file's name and size on ADD-IN INFO (VARS).
+
+## On the real calculator, 27 December 2026 (fx-CG100, run by its owner)
+
+The version before this section. The cable: 1,000 bytes at 10,226 KB/s, 16,000 at 8,376, 177,000 at 7,326. Receive PC screen, pictures a second as streamed: every pixel new 40,
+one colour 57, scrolling text 72, video 160 x 90 140, typing 643. With the Mac's own screen it showed about 6 a second. Not known yet: whether the Mac took so few pictures or
+so little changed.
+
+**Our software never connected** ("waiting"), over the cable Receive had just used. The Mac's log: each USB request that came right after another got no answer. The likely
+cause is `control()` in `lib/scrusb.c`: a request that came just after CTRT was cleared sets CTRT and VALID again; control() cleared VALID, saw CTRT and left the request to its
+interrupt, which then found VALID 0 and did nothing. gint's driver, which Receive uses, always answers. Now the registers are read again there and then. Casio's program uses the
+same code. `v211usbtest.py` runs scrusb.c against a model of the module: the old one fails 20 of its 320 checks, this one none. **The mended version has not run on a real
+calculator**, so the cause is not proven.
+
+Also changed: the Mac makes its screen's picture small itself (CoreGraphics; mss is still there for other computers, and with `--mss`), two threads take pictures, blocks are
+packed in 6 ms instead of 14 to 18, and up to 60 pictures a second are tried. `--capture` measures the computer's part alone. `screenview_pc.py` says on the terminal what it is
+waiting for. The capture itself has not been run: only the making small, with a made-up picture (2.6 ms for 1440 x 900).

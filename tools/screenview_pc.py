@@ -123,6 +123,14 @@ class Cable(threading.Thread):
         super().__init__(daemon=True)
         self.device, self.open_cable = device, open_cable
         self.view, self.on, self.says, self.fatal = View(), True, "", None
+        self.told = None
+
+    def say(self, what):
+        """In the window, and on the terminal when it is something else"""
+        self.says = what
+        if what and what != self.told:
+            print(what, flush=True)
+        self.told = what
 
     def run(self):
         while self.on:
@@ -133,11 +141,11 @@ class Cable(threading.Thread):
                 if "missing" in self.says:
                     self.fatal = self.says
                     return
-                self.says = "On the calculator: Link, Screen Receiver, Our software. Then plug in the cable."
+                self.say("No calculator yet. On it: Link, Screen Receiver, Our software. Then plug in the cable.")
                 time.sleep(0.5)
                 continue
             except Exception as e:      # (it is just going in, or another program has it)
-                self.says = "The calculator can't be opened: %s" % e
+                self.say("The calculator is there but can't be opened: %s" % e)
                 time.sleep(0.5)
                 continue
             try:
@@ -146,7 +154,7 @@ class Cable(threading.Thread):
                 self.fatal = str(e)
                 return
             except Exception as e:
-                self.says = "The cable is out (%s)" % e
+                self.say("The cable is out (%s)" % e)
             finally:
                 self.view.lost()
                 try:
@@ -156,15 +164,27 @@ class Cable(threading.Thread):
             time.sleep(0.3)
 
     def _talk(self, cable):
-        said = None
+        said, since = None, time.monotonic()
+        try:                            # (its name may be refused)
+            name = cable.dev.product or ""
+        except Exception:
+            name = ""
+        if "on gint" in name:           # the link the other way has the same kind of cable
+            hint = "The calculator is on Receive PC screen. Leave it with BACK and choose Our software."
+        else:
+            hint = "Connected, but the calculator doesn't answer. Leave Screen Receiver with BACK and choose Our software again."
         while self.on:
             if not self.view.greeted and (said is None or time.monotonic() - said > HELLO):
-                self.says = "Waiting for the calculator: Link, Screen Receiver, Our software"
+                late = "on gint" in name or time.monotonic() - since > 3
+                self.say(hint if late else "Connected. Waiting for the calculator's first picture.")
                 cable.write(message("cgview"))
                 said = time.monotonic()
             answer = self.view.feed(cable.read())
             if answer:
-                self.says = ""
+                if self.told:
+                    print("The calculator's screen is coming.", flush=True)
+                self.say("")
+                since = time.monotonic()
                 cable.write(answer)
         cable.write(message("bye"))
 

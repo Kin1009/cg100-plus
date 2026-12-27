@@ -3,6 +3,7 @@
 
     pip install pyusb mss pillow numpy        (and libusb: "brew install libusb", "apt install libusb-1.0-0", Windows: Zadig)
     python3 tools/screenrecv_pc.py            the main screen, until Ctrl+C or BACK on the calculator
+    python3 tools/screenrecv_pc.py --capture  how fast this computer takes pictures of its screen (no calculator needed)
     python3 tools/screenrecv_pc.py --speed    how fast the cable and the calculator are: a table, also in screenrecv_speed.txt
 
 Only what changed is sent; what scrolled is moved on the calculator, not sent again; when a lot moves it goes as blocks of 4 x 4
@@ -27,6 +28,7 @@ WHOLE, BLOCKS = 1, 4            # "area"'s flags
 AREAS, SPEED, QUICK = 1 | 2, 4, 8       # "info"'s flags
 ON_THE_WAY = 2
 BW, BH = W // 4, H // 4
+AIM = 24000                     # microseconds a picture may take the calculator exactly: more goes as blocks (its panel alone takes 16000)
 STILL = 0.15                    # seconds without a change until a block is put right
 EVERY = 1.0                     # seconds: something is said at least this often
 
@@ -94,21 +96,26 @@ def third(a, b):
 def encode_blocks(new, which):
     """The blocks "which" says, as blocks of four colours: the pieces, and the pixels they give (n x 16)"""
     b = in_blocks(new)[which].astype(np.uint16)
-    c = np.stack([(b >> 11) * 8, (b >> 5 & 63) * 4, (b & 31) * 8], -1).astype(np.float32)
     # the two ends are the outermost pixels along the direction in which the colours differ most
-    d = c - c.mean(1, keepdims=True)
-    spread = np.einsum("bij,bik->bjk", d, d)
-    v = spread[np.arange(len(b)), np.einsum("bii->bi", spread).argmax(1)]
+    d = [((b >> 11) * 8).astype(np.float32), ((b >> 5 & 63) * 4).astype(np.float32), ((b & 31) * 8).astype(np.float32)]
+    d = [c - c.mean(1, keepdims=True) for c in d]
+    dot = lambda p, q: np.einsum("ij,ij->i", p, q)
+    rr, rg, rb, gg, gb, bb = (dot(d[j], d[k]) for j, k in ((0, 0), (0, 1), (0, 2), (1, 1), (1, 2), (2, 2)))
+    spread = ((rr, rg, rb), (rg, gg, gb), (rb, gb, bb))
+    widest = np.argmax((rr, gg, bb), 0)
+    v = [np.choose(widest, row) for row in spread]
     for _ in range(3):
-        v = np.einsum("bjk,bk->bj", spread, v)
-        v /= np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-6)
-    t = np.einsum("bij,bj->bi", d, v)
+        v = [x * v[0] + y * v[1] + z * v[2] for x, y, z in spread]
+        size = np.maximum(np.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]), 1e-6)
+        v = [x / size for x in v]
+    t = d[0] * v[0][:, None] + d[1] * v[1][:, None] + d[2] * v[2][:, None]
     i = np.arange(len(b))
-    c0, c1 = b[i, t.argmin(1)], b[i, t.argmax(1)]
+    lo, hi = t.argmin(1), t.argmax(1)
+    c0, c1 = b[i, lo], b[i, hi]
     colours = np.stack([c0, third(c0, c1), third(c1, c0), c1], 1)
-    t0 = t.min(1, keepdims=True)
-    index = np.rint((t - t0) * 3 / np.maximum(t.max(1, keepdims=True) - t0, 1e-6)).astype(np.uint32)
-    got = np.take_along_axis(colours, index.astype(np.int64), 1)
+    t0 = t[i, lo][:, None]
+    index = ((t - t0) * (3 / np.maximum(t[i, hi][:, None] - t0, 1e-6)) + 0.5).astype(np.uint8)
+    got = colours.reshape(-1)[index + (i * 4)[:, None]]
     one = (got == got[:, :1]).all(1)
     # a row for each block of the picture: a count if a piece starts there, then the block
     kind = np.full(BW * BH, 2)
@@ -121,8 +128,8 @@ def encode_blocks(new, which):
     there[:, 0] = starts
     words[which, 1] = np.where(one, got[:, 0], c0)
     words[which, 2] = c1
-    bits = (index << np.arange(30, -2, -2, dtype=np.uint32)).sum(1, dtype=np.uint32)
-    words[which, 3], words[which, 4] = bits >> 16, bits & 0xffff
+    four = index[:, ::4] << 6 | index[:, 1::4] << 4 | index[:, 2::4] << 2 | index[:, 3::4]
+    words[which, 3:] = four.reshape(-1).view(">u2").reshape(-1, 2)
     there[:, 1] = kind != 2
     there[:, 2:] = (kind == 0)[:, None]
     return words[there].astype(">u2").tobytes(), got.astype(">u2")
@@ -307,10 +314,18 @@ class Link:
 class Newest:
     """The last picture taken: the ones nobody was ready for are gone"""
     def __init__(self):
-        self.lock, self.pic = threading.Condition(), None
+        self.lock, self.pic, self.at = threading.Condition(), None, 0.0
+        self.taken, self.took, self.how = 0, 0.0, ""       # how many, the seconds they took, with what
 
-    def put(self, pic):
+    def put(self, pic, at=None):
+        """at: when it was taken. One that is older than the last (two threads take them) is of no use"""
         with self.lock:
+            if at is not None:
+                self.taken += 1
+                self.took += time.monotonic() - at
+                if at < self.at:
+                    return
+                self.at = at
             self.pic = pic
             self.lock.notify()
 
@@ -322,24 +337,139 @@ class Newest:
             return pic
 
 
-def take_pictures(newest, args, stop):
-    try:
+class MacScreen:
+    """macOS: the system makes the picture small itself, so its millions of pixels never pass through Python"""
+    how = "macOS itself"
+
+    def __init__(self, args):
+        import ctypes as c
+        self.c, self.scale = c, args.scale
+        self.cg = cg = c.CDLL("/System/Library/Frameworks/CoreGraphics.framework/CoreGraphics")
+        self.cf = cf = c.CDLL("/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation")
+
+        class Rect(c.Structure):
+            _fields_ = [(n, c.c_double) for n in "xywh"]
+        self.Rect, ptr, size, u32 = Rect, c.c_void_p, c.c_size_t, c.c_uint32
+        for f, back, takes in ((cg.CGGetActiveDisplayList, c.c_int32, [u32, ptr, ptr]), (cg.CGDisplayCreateImage, ptr, [u32]),
+                               (cg.CGImageGetWidth, size, [ptr]), (cg.CGImageGetHeight, size, [ptr]), (cg.CGImageGetColorSpace, ptr, [ptr]),
+                               (cg.CGBitmapContextCreate, ptr, [ptr, size, size, size, size, ptr, u32]),
+                               (cg.CGContextSetInterpolationQuality, None, [ptr, c.c_int32]),
+                               (cg.CGContextDrawImage, None, [ptr, Rect, ptr]), (cf.CFRelease, None, [ptr])):
+            f.restype, f.argtypes = back, takes
+        ids, n = (u32 * 32)(), u32()
+        if cg.CGGetActiveDisplayList(32, ids, c.byref(n)) or not 1 <= args.monitor <= n.value:
+            raise OSError("no such screen")
+        self.display = ids[args.monitor - 1]
+
+    def small(self, image):
+        w, h = self.cg.CGImageGetWidth(image), self.cg.CGImageGetHeight(image)
+        if not w or not h:
+            raise OSError("an empty picture")
+        k = (max if self.scale == "fill" else min)(W / w, H / h)
+        nw, nh = (W, H) if self.scale == "stretch" else (round(w * k), round(h * k))
+        out = np.zeros((H, W, 4), np.uint8)
+        # 2 << 12 | 6: blue, green, red, nothing. The picture's own colour space: its numbers stay as they are
+        ctx = self.cg.CGBitmapContextCreate(out.ctypes.data, W, H, 8, 4 * W, self.cg.CGImageGetColorSpace(image), 2 << 12 | 6)
+        if not ctx:
+            raise OSError("no room to draw in")
+        self.cg.CGContextSetInterpolationQuality(ctx, 4)
+        self.cg.CGContextDrawImage(ctx, self.Rect((W - nw) // 2, (H - nh) // 2, nw, nh), image)
+        self.cf.CFRelease(ctx)
+        return to_rgb565(out[:, :, 2::-1])
+
+    def __call__(self):
+        image = self.cg.CGDisplayCreateImage(self.display)
+        if not image:
+            raise OSError("no picture")
+        try:
+            return self.small(image)
+        finally:
+            self.cf.CFRelease(image)
+
+    def close(self):
+        pass
+
+
+class MssScreen:
+    how = "mss"
+
+    def __init__(self, args):
         import mss
         from PIL import Image
-        with mss.mss() as sct:
-            if not 0 <= args.monitor < len(sct.monitors):
-                raise ValueError("--monitor: 0 (all) to %d" % (len(sct.monitors) - 1))
-            due = time.monotonic()
+        self.Image, self.scale = Image, args.scale
+        self.sct = (getattr(mss, "MSS", None) or mss.mss)()
+        if not 0 <= args.monitor < len(self.sct.monitors):
+            raise ValueError("--monitor: 0 (all) to %d" % (len(self.sct.monitors) - 1))
+        self.monitor = self.sct.monitors[args.monitor]
+
+    def __call__(self):
+        shot = self.sct.grab(self.monitor)
+        return to_rgb565(np.asarray(shrink(self.Image.frombytes("RGB", shot.size, shot.bgra, "raw", "BGRX"), self.scale)))
+
+    def close(self):
+        self.sct.close()
+
+
+def open_screen(args):
+    if sys.platform == "darwin" and args.monitor and not args.mss:
+        try:
+            screen = MacScreen(args)
+            screen()
+            return screen
+        except Exception:               # (a macOS without it)
+            pass
+    return MssScreen(args)
+
+
+def take_pictures(newest, args, stop, turn=None):
+    """turn: [a lock, when the next is due], shared by the threads that take them"""
+    turn = turn or [threading.Lock(), 0.0]
+    try:
+        screen = open_screen(args)
+        newest.how = screen.how
+        try:
             while not stop.is_set():
-                shot = sct.grab(sct.monitors[args.monitor])
-                img = shrink(Image.frombytes("RGB", shot.size, shot.bgra, "raw", "BGRX"), args.scale)
-                newest.put(to_rgb565(np.asarray(img)))
-                due = max(due + 1 / args.fps, time.monotonic())
-                stop.wait(due - time.monotonic())
+                with turn[0]:
+                    at = max(turn[1], time.monotonic())
+                    turn[1] = at + 1 / args.fps
+                if stop.wait(at - time.monotonic()):
+                    break
+                at = time.monotonic()
+                newest.put(screen(), at)
+        finally:
+            screen.close()
     except ImportError as e:
         newest.put(SystemExit("%s is missing: pip install mss pillow" % e.name))
     except Exception as e:
         newest.put(SystemExit("Can't take pictures of the screen: %s" % e))
+
+
+def start_pictures(newest, args, stop):
+    """Two threads: while one waits for the system or makes its picture small, the other has begun"""
+    turn = [threading.Lock(), 0.0]
+    for _ in range(2):
+        threading.Thread(target=take_pictures, args=(newest, args, stop, turn), daemon=True).start()
+
+
+def capture(args, seconds=5):
+    """--capture: this computer's part alone. The pictures are looked at here and thrown away"""
+    print("Taking pictures of the screen for %d seconds each way. Move a window or play a video meanwhile." % seconds, flush=True)
+    for mss in ([False, True] if sys.platform == "darwin" and args.monitor and not args.mss else [True]):
+        args.mss = mss
+        newest, stop, last, new = Newest(), threading.Event(), None, 0
+        start_pictures(newest, args, stop)
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            pic = newest.get(0.05)
+            if isinstance(pic, BaseException):
+                raise pic
+            if pic is not None:
+                new += last is not None and not np.array_equal(pic, last)
+                last = pic
+        stop.set()
+        print("%-13s %5.1f pictures/s, %4.0f ms each, %5.1f of them a second were new"
+              % (newest.how, newest.taken / seconds, 1000 * newest.took / max(1, newest.taken), new / seconds), flush=True)
+        time.sleep(0.5)
 
 
 class Sender:
@@ -349,7 +479,7 @@ class Sender:
         self.there = None               # what the calculator has once all that was sent is shown
         self.meant = None               # the picture that stands for: not the same where blocks went
         self.changed = np.zeros(BW * BH)        # when each block did
-        self.most = 48 * 1024           # bytes of a picture: more goes as blocks
+        self.most = 96 * 1024           # bytes of a picture: more goes as blocks
         self.number = self.shown = self.bytes = 0
         self.waiting = []               # number, bytes, a new picture: on their way
         self.last = 0.0
@@ -366,8 +496,8 @@ class Sender:
                     self.waiting = self.waiting[[n for n, _, _ in self.waiting].index(number) + 1:]
                     if len(data) >= 12 and sent[number][0] > 8192 and not state:
                         us = sum(struct.unpack_from(">II", data, 4))
-                        # what takes it 40 ms, changing slowly: one slow picture says little
-                        self.most = min(200000, max(16384, 0.8 * self.most + 0.2 * sent[number][0] * 40000 / max(us, 1)))
+                        # what takes it AIM, changing slowly: one slow picture says little
+                        self.most = min(200000, max(16384, 0.8 * self.most + 0.2 * sent[number][0] * AIM / max(us, 1)))
                 if state:
                     self.there = None   # it needs a whole one
                 elif number in sent:
@@ -452,7 +582,7 @@ class Sender:
 
 def stream(link, flags, args, newest):
     s = Sender(link, flags)
-    held, told, shown, sent = None, time.monotonic(), 0, 0
+    held, told, shown, sent, taken, took = None, time.monotonic(), 0, 0, 0, 0.0
     while not s.over:
         s.answers(0.0 if s.free() else 0.05)
         if s.free():
@@ -469,9 +599,11 @@ def stream(link, flags, args, newest):
                 s.send(None)
         now = time.monotonic()
         if now - told >= 2:
-            print("\r%5.1f pictures/s %7.0f KB/s  " % ((s.shown - shown) / (now - told), (s.bytes - sent) / (now - told) / 1024),
+            n, secs = newest.taken - taken, newest.took - took
+            print("\r%5.1f pictures/s %7.0f KB/s   (this computer looks at its screen %.0f times/s, %.0f ms each)   "
+                  % ((s.shown - shown) / (now - told), (s.bytes - sent) / (now - told) / 1024, n / (now - told), 1000 * secs / max(n, 1)),
                   end="", flush=True)
-            told, shown, sent = now, s.shown, s.bytes
+            told, shown, sent, taken, took = now, s.shown, s.bytes, taken + n, took + secs
     print("\n" + s.over)
 
 
@@ -576,14 +708,18 @@ def speed(link, flags):
 
 def main():
     p = argparse.ArgumentParser(description="The computer's screen on a CG100+ calculator (Link, Screen Receiver, 3 Receive PC screen)")
-    p.add_argument("--fps", type=float, default=30, help="pictures a second at most (30)")
+    p.add_argument("--fps", type=float, default=60, help="pictures a second at most (60)")
     p.add_argument("--monitor", type=int, default=1, help="0 all, 1 the main one (1)")
     p.add_argument("--scale", choices=["fit", "fill", "stretch"], default="fit")
     p.add_argument("--device", help="bus:address, with several calculators")
+    p.add_argument("--mss", action="store_true", help="take the pictures with mss also on a Mac")
+    p.add_argument("--capture", action="store_true", help="only how fast this computer takes pictures of its screen: no calculator needed")
     p.add_argument("--speed", action="store_true", help="the speed test instead")
     args = p.parse_args()
     if args.fps <= 0:
         p.error("--fps must be above 0")
+    if args.capture:
+        return capture(args)
     link, stop = Link(Usb(args.device)), threading.Event()
     try:
         flags = link.hello()
@@ -594,7 +730,7 @@ def main():
             print("\nSaved in screenrecv_speed.txt")
         else:
             newest = Newest()
-            threading.Thread(target=take_pictures, args=(newest, args, stop), daemon=True).start()
+            start_pictures(newest, args, stop)
             print("The screen is on the calculator. Ctrl+C here or BACK there ends it.")
             stream(link, flags, args, newest)
     except KeyboardInterrupt:

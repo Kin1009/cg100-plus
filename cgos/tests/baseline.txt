@@ -268,3 +268,4 @@ v200eqfastemutest 118 118
 critsubjectsfixtest 75 75
 v210recvtest 235 235
 v210viewtest 108 108
+v211usbtest 320 320

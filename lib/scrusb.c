@@ -218,15 +218,29 @@ static void pipe_go(int p)
     USB.PIPECTR[p - 1].PID = BUF;
 }
 
+/* One flag, and only that one: a 1 written changes nothing. (A bit field would write the others as they were a moment ago) */
+static void clear(uint16_t bit)
+{
+    USB.INTSTS0.word = (uint16_t)~bit;
+    UNTIL(!(USB.INTSTS0.word & bit));
+}
+
 static void control(void)
 {
-    int req = USB.USBREQ.BREQUEST, type = USB.USBREQ.BMREQUEST;
-    int val = USB.USBVAL.word, ind = USB.USBINDX.word, len = USB.USBLENG.word;
+    int req, type, val, ind, len;
     uint8_t ans[64] __attribute__((aligned(4))) = { 0 };
     int n = -1;                                 /* no such request */
-    USB.INTSTS0.VALID = 0;
-    UNTIL(!USB.INTSTS0.VALID || USB.INTSTS0.CTRT);
-    if(USB.INTSTS0.CTRT) return;                /* the same again (its acknowledgement was lost), or the next: its interrupt follows */
+    /* The registers have the last request that came. One that comes meanwhile sets both flags again, so with CTRT set they are read again, here:
+       its interrupt can't be left to it, because VALID, by which that knows a request, may just have been cleared. (Left to it, each request
+       right after another was lost, and the computer never got through: a real calculator, 27 Dec) */
+    for(int again = 8; again; again--) {
+        if(USB.INTSTS0.CTRT) clear(0x0800);
+        req = USB.USBREQ.BREQUEST, type = USB.USBREQ.BMREQUEST;
+        val = USB.USBVAL.word, ind = USB.USBINDX.word, len = USB.USBLENG.word;
+        USB.INTSTS0.word = (uint16_t)~0x0008;
+        UNTIL(!USB.INTSTS0.VALID || USB.INTSTS0.CTRT);
+        if(!USB.INTSTS0.CTRT) break;
+    }
     if(type == 0x80 && req == 6) { n = (fast ? fast_descriptor : scr_descriptor)(val >> 8, val & 0xff, USB.DVSTCTR.RHST == 3, ans); if(!n) n = -1; }
     else if(type == 0x80 && req == 8) { ans[0] = configured; n = 1; }
     else if(type == 0x80 && req == 0) { ans[0] = 1; n = 2; }
@@ -252,8 +266,11 @@ static void control(void)
         if(n > len) n = len;
         USB.CFIFOSEL.word = 0x0920;
         UNTIL(USB.CFIFOSEL.ISEL);
-        USB.CFIFOCTR.word = 0x4000;             /* (an answer that was never fetched) */
-        UNTIL(USB.CFIFOCTR.FRDY);
+        for(int i = 0; i < 50 && !USB.CFIFOCTR.FRDY; i++) {}
+        if(!USB.CFIFOCTR.FRDY) {                /* an answer that was never fetched. Only then: gint's driver never clears it */
+            USB.CFIFOCTR.word = 0x4000;
+            UNTIL(USB.CFIFOCTR.FRDY);
+        }
         if(n) put(&USB.CFIFO, ans, n);
         USB.CFIFOCTR.word = 0x8000;
     }
@@ -263,12 +280,6 @@ static void control(void)
 }
 
 //--- The interrupt ---------------------------------------------------------------------
-
-static void clear(uint16_t bit)
-{
-    USB.INTSTS0.word = (uint16_t)~bit;
-    UNTIL(!(USB.INTSTS0.word & bit));
-}
 
 static void interrupt(void)
 {
