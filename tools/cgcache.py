@@ -166,15 +166,51 @@ def gate():
     subprocess.run, subprocess.call = wrap(subprocess.run), wrap(subprocess.call)
 
 
+INSIDE, ASKED = [], threading.Lock()
+
+
+def inside():
+    """whether this runs inside something that has a place: CG_SLOT says so, or, where a script on the way dropped it (selftest-sums.py,
+    groupstest.py), the numbers in the places' files: a process that has one is this one (from before an exec) or a parent. Asked once,
+    before this process takes a place of its own: runsuites.py takes several"""
+    with ASKED:
+        if not INSIDE: INSIDE.append(bool(os.environ.get('CG_SLOT')) or above())
+    return INSIDE[0]
+
+
+def above():
+    d, has = root() + '/slots', set()
+    try:
+        for n in os.listdir(d):
+            f = os.open(d + '/' + n, os.O_RDWR)
+            try:
+                t = os.read(f, 20).strip()
+                if not t.isdigit(): continue
+                try: fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)      # (nobody has it: the number is old)
+                except BlockingIOError: has.add(int(t))
+            finally: os.close(f)
+        if not has: return False
+        up = dict(map(int, l.split()) for l in subprocess.run(['ps', '-A', '-o', 'pid=,ppid='], stdout=subprocess.PIPE, text=True).stdout.splitlines())
+    except (OSError, ValueError): return False
+    p = os.getpid()
+    while p > 1:
+        if p in has: return True
+        p = up.get(p, 0)
+    return False
+
+
 def slot(kind, n):
     """one of n places, locked on a file (the lock goes when whoever has it ends, however it ends). A place inside a place is free, or a suite
     that builds would wait for itself (CG_SLOT, in the environment of whatever runs in one)"""
-    if os.environ.get('CG_SLOT') or n <= 0: return None
+    if n <= 0 or inside(): return None
     t, told = time.time(), False
     while True:
         try: f = free(kind, n)
         except OSError: return None
-        if f is not None: return f
+        if f is not None:
+            os.ftruncate(f, 0)
+            os.write(f, b'%d' % os.getpid())        # (for inside())
+            return f
         if not told and time.time() - t > 2:
             told = True
             print('waiting: %d at a time, and other checkouts have them (%s)' % (n, kind), file=sys.stderr, flush=True)
@@ -201,7 +237,9 @@ if __name__ == '__main__':
     if a[:1] == ['env']: print(env())
     elif a[:1] == ['stat']: stat()
     elif a[:1] == ['run'] and len(a) > 3:
-        have = [slot(a[1], int(a[2]))] if cpus() else []
+        have, nested = [], inside()
+        if nested: os.environ.setdefault('CG_CPU', '1')
+        elif cpus(): have.append(slot(a[1], int(a[2])))
         if cpus() and not os.environ.get('CG_CPU'):
             f = free('suite', 1) if suites() else None          # (while suites run, half: they have time limits)
             if f is not None: os.close(f)

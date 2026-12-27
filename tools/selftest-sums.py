@@ -50,7 +50,9 @@ def run_check(sim, i, **more):
 
 def make(app):
     sim = os.path.join(app, 'sim/build-st/sim')
-    r = subprocess.run([os.path.join(app, 'sim/build.sh')], env=env(SIM_OUT='build-st'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    # (it is part of the add-in's build: the same place and as many jobs, ../tools/cgcache.py)
+    place = {k: v for k, v in os.environ.items() if k in ('CG_SLOT', 'CG_CPU', 'SIM_JOBS')}
+    r = subprocess.run([os.path.join(app, 'sim/build.sh')], env=env(SIM_OUT='build-st', **place), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if r.returncode:
         sys.exit('selftest-sums.py: the simulator does not build\n' + r.stdout.decode(errors='replace')[-3000:])
     checks = wanted(app)

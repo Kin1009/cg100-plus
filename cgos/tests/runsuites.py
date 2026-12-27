@@ -33,7 +33,7 @@ def patient():
 
 def one(n):
     have = []           # (all runs on this computer together: tools/cgcache.py. The suite's own place among the CPUs, too)
-    if cgcache and not os.environ.get('CG_SLOT'):
+    if cgcache and not cgcache.inside():
         have.append(cgcache.slot('suite', cgcache.suites()))
         if cgcache.cpus() > 1: have += cgcache.cpu()
     try: run(n)
