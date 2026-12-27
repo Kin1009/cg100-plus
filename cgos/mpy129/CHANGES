@@ -27,10 +27,14 @@ so that a script written for Casio's Python prints the same here (tests/pycmptes
   lib/re1.5/         {n} {n,} {n,m} in a pattern; jumps of two bytes, so a long pattern is no longer "too complex"
   py/builtinimport.c numpy is asked for when no file and no module has the name (mpy129_extra() in port.c); numpy.linalg as a package's own
   py/runtime.c objlist.c modbuiltins.c   an array's side of 1 < a, 2 * a, [1, 2] + a, l += a and round(a); numpy's methods on plain numbers, while it is there
+  py/persistentcode.c  not here: it trusts the file. mpyload.c reads .mpy files instead, and checks every function's bytecode
+                     before anything runs. Only bytecode, of .mpy version 6 (mpy-cross 1.19 on)
+  py/modbuiltins.c objtype.c objcell.c obj.h   making a class looks before it writes to __class__'s cell, and super() before it
+                     uses its class (for bytecode that isn't from the compiler)
   AC stops what runs for long inside one call (mpy129_work() in port.c), and what is too deep for the scripts' stack is an
   error: py/compile.c objlist.c objstr.c mpprint.c mpz.c obj.c objtuple.c runtime.c, extmod/modre.c
 port.c (the start, a line run, the clock, the Shell as sys.stdout), modfiles.c (open(), os, os.path), modcasioplot.c,
-modnumworks.c (kandinsky and ion, as NumWorks' Python has them), modjson.c, mathmore.h, randmore.h, mpconfigport.h, mphalport.h,
+modnumworks.c (kandinsky and ion, as NumWorks' Python has them), modjson.c, mpyload.c, mathmore.h, randmore.h, mpconfigport.h, mphalport.h,
 modtime_cg.h, mpy129.h: CG100+'s own.
 pylib/: CG100+'s own modules written in Python: statistics, datetime, itertools, functools, string, fractions, json. pylib.c is
 made from them by cgos/tools/mkpylib.py (run it after a change).

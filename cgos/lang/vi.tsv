@@ -2894,3 +2894,4 @@ The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det
 Cross out the row and column of a number. The determinant of what is left is its minor	Bỏ hàng và cột của một số. Định thức phần còn lại là định thức con của nó
 The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded	Dấu xen kẽ + - + như bàn cờ. Đó là dấu của mỗi số khi khai triển định thức
 With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere	Đổi hàng thành cột, ma trận nhân cái này có định thức trên đường chéo, chỗ khác là 0
+The .py file goes first:	Tệp .py được chạy trước:

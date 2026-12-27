@@ -306,3 +306,4 @@ backpictest 4993 4993
 v210recvtest 239 239
 v210viewtest 108 108
 v211usbtest 320 320
+mpytest 55 55
