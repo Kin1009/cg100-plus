@@ -20,7 +20,7 @@ cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
   COLD conic.c help.c settings.c homesearch.c DEFLATE tools/deflate.py
   # all the constants of these files, tables too, deflated: each pack is unpacked the first time its app (or for the
   # science forms, HOME's search too) is opened (src/coldstr.h)
-  LATE sci=src/sci.c.obj,src/sci_mr.c.obj bio=src/sci_bio.c.obj chem=src/sci_chem.c.obj phys=src/sci_phys.c.obj gcse=src/sci_gcse.c.obj solve=src/x_solve.c.obj,src/x_fbase.c.obj,src/x_fdrv.c.obj,src/x_eqx.c.obj,src/cas_any.c.obj,src/x_alg.c.obj,src/x_mech.c.obj furth=src/x_furth.c.obj catalog=src/catalog.c.obj formula=src/x_formula.c.obj,src/x_freebody.c.obj cas=src/cas.c.obj,src/cas_alg.c.obj,src/cas_cmd.c.obj,src/cas_eqw.c.obj,src/cas_ineq.c.obj,src/cas_int.c.obj,src/cas_lines.c.obj,src/cas_ode.c.obj,src/cas_series.c.obj,src/cas_show.c.obj,src/cas_sim.c.obj,src/cas_tools.c.obj,src/cas_trig.c.obj,src/cas_wk1.c.obj,src/giac_fb.c.obj,src/shortcall.c.obj qbig=src/qpics_big.c.obj,src/logos_q.c.obj notes=src/x_statnotes.c.obj cs=src/cs.c.obj,src/cs_*.c.obj,src/x_basen.c.obj disc=src/dm.c.obj,src/dm_*.c.obj test=src/selftest.c.obj apps=src/geom.c.obj,src/fin.c.obj,src/finmath.c.obj,src/fin_work.c.obj,src/fin_art.c.obj,src/cards.c.obj docs=src/doc.c.obj,src/doc_text.c.obj,src/doc_calc.c.obj,src/doc_cas.c.obj,src/backpick.c.obj casapp=src/cw_*.c.obj rfs=src/rfont_s.c.obj rfn=src/rfont_n.c.obj rfl=src/rfont_l.c.obj python=mpy/*.c.obj ${CGOS_PYPLUS} nview=src/nfig.c.obj,src/notes.c.obj
+  LATE sci=src/sci.c.obj,src/sci_mr.c.obj bio=src/sci_bio.c.obj chem=src/sci_chem.c.obj phys=src/sci_phys.c.obj gcse=src/sci_gcse.c.obj solve=src/x_solve.c.obj,src/x_fbase.c.obj,src/x_fdrv.c.obj,src/x_eqx.c.obj,src/question.c.obj,src/qpics.c.obj,src/cas_any.c.obj,src/x_alg.c.obj,src/x_mech.c.obj furth=src/x_furth.c.obj catalog=src/catalog.c.obj formula=src/x_formula.c.obj,src/x_freebody.c.obj cas=src/cas.c.obj,src/cas_alg.c.obj,src/cas_cmd.c.obj,src/cas_eqw.c.obj,src/cas_ineq.c.obj,src/cas_int.c.obj,src/cas_lines.c.obj,src/cas_ode.c.obj,src/cas_series.c.obj,src/cas_show.c.obj,src/cas_sim.c.obj,src/cas_tools.c.obj,src/cas_trig.c.obj,src/cas_wk1.c.obj,src/giac_fb.c.obj,src/shortcall.c.obj qbig=src/qpics_big.c.obj,src/logos_q.c.obj notes=src/x_statnotes.c.obj cs=src/cs.c.obj,src/cs_*.c.obj,src/x_basen.c.obj disc=src/dm.c.obj,src/dm_*.c.obj test=src/selftest.c.obj apps=src/geom.c.obj,src/fin.c.obj,src/finmath.c.obj,src/fin_work.c.obj,src/fin_art.c.obj,src/cards.c.obj docs=src/doc.c.obj,src/doc_text.c.obj,src/doc_calc.c.obj,src/doc_cas.c.obj,src/backpick.c.obj casapp=src/cw_*.c.obj rfs=src/rfont_s.c.obj rfn=src/rfont_n.c.obj rfl=src/rfont_l.c.obj python=mpy/*.c.obj ${CGOS_PYPLUS} nview=src/nfig.c.obj,src/notes.c.obj
   # this one in memory of the heap; the others, that are no part, in static RAM (512 KiB for all: tests/latetest.py looks)
   HEAP catalog
   # (mpy/switch.S is not in one: both interpreters go through it)
@@ -63,7 +63,7 @@ foreach(f ${CGOS_OWN})
   get_filename_component(n "${f}" NAME_WE)
   if(NOT n MATCHES "^(g3d_draw|cudb_img|fxdraw|theme|inflate|keywait|boot)$")
     set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-move-loop-invariants -fno-tree-loop-im -fno-tree-dominator-opts -fno-caller-saves -fmerge-all-constants -fno-tree-sra -fno-reorder-blocks -fno-tree-pre -frename-registers -fno-tree-forwprop -fno-optimize-sibling-calls)
-    if(n MATCHES "^(sci.*|x_formula|x_freebody|x_solve|x_fbase|x_fdrv|x_furth|x_eqx|cas_any|x_alg|x_mech|x_statnotes|qpics_big|logos_q|catalog|cs|cs_.*|x_basen|dm|dm_.*|geom|fin|finmath|fin_work|fin_art|cards|rfont_.|doc|doc_.*|cw_.*|backpick|nfig|notes|selftest)$")          # (LATE, above)
+    if(n MATCHES "^(sci.*|x_formula|x_freebody|x_solve|x_fbase|x_fdrv|x_furth|x_eqx|question|qpics|cas_any|x_alg|x_mech|x_statnotes|qpics_big|logos_q|catalog|cs|cs_.*|x_basen|dm|dm_.*|geom|fin|finmath|fin_work|fin_art|cards|rfont_.|doc|doc_.*|cw_.*|backpick|nfig|notes|selftest)$")          # (LATE, above)
       set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants -fno-guess-branch-probability)
       if(NOT n MATCHES "^(x_formula|sci_chem|sci_bio|sci_phys)$")          # (1 KB less; x_formula: 0.1 KB more; the others: LATE_CODE, below)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-tree-fre)
@@ -74,7 +74,7 @@ foreach(f ${CGOS_OWN})
       if(NOT n MATCHES "^(x_freebody|catalog)$")  # (forms: 13 KB less; what they reckon with is in the cas, eval and distmath files)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-inline-small-functions)
       endif()
-      if(n MATCHES "^(x_solve|x_fbase|x_fdrv|x_furth|x_eqx|cas_any|x_mech|catalog)$")
+      if(n MATCHES "^(x_solve|x_fbase|x_fdrv|x_furth|x_eqx|question|cas_any|x_mech|catalog)$")
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-tree-sink -fno-tree-copy-prop)
       endif()
       if(n STREQUAL "x_alg")
@@ -85,7 +85,7 @@ foreach(f ${CGOS_OWN})
       endif()
       # V200SIZE: parts are packed, and code whose registers and order are not shuffled packs 10 to 14 % smaller for 0.4 % more of it. Forms:
       # both; Geometry and Financial, which draw while a key is held, and the symbolic maths (below) keep the order, which is there for speed
-      if(n MATCHES "^(x_formula|x_freebody|x_solve|x_eqx|cas_any|x_alg|x_mech|cs|cs_.*|x_basen|dm|dm_.*|backpick|doc|doc_.*|cw_.*|selftest)$")
+      if(n MATCHES "^(x_formula|x_freebody|x_solve|x_eqx|question|qpics|cas_any|x_alg|x_mech|cs|cs_.*|x_basen|dm|dm_.*|backpick|doc|doc_.*|cw_.*|selftest)$")
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-rename-registers -fno-schedule-insns2)
       elseif(n MATCHES "^(geom|fin|finmath|fin_work|fin_art|cards)$")
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-rename-registers)

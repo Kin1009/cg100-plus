@@ -8,6 +8,7 @@
    question's words, over every topic. The pictures are CG100+'s own (logos.h, in the order of XS_; qpics.h, the
    search's small ones, for the types that have no large one). */
 #include "os.h"
+#include "coldstr.h"
 #include "theme.h"
 #include "eqapp.h"
 #include "catalog.h"
@@ -188,6 +189,7 @@ static bool letter_key(int k)
 
 int question_pick(int last, bool inside)
 {
+    LATE(solve);
     if(last >= 0 && last < xs_shown()) go_to(last, inside);
     else topic = -1;
     key_wait_release();

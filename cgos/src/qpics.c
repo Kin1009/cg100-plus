@@ -1,11 +1,13 @@
 /* V200KINBIG: the pictures of Question's list, after Kin1009's idea and style, drawn smaller so that five rows stay on
    the screen (tools/mkqpics.py, which makes qpics.h). They are unpacked together when the list first draws one (QPIC_N
-   x 374 bytes of heap), and one is drawn only with its row: a list that moves copies the others. */
+   x 374 bytes of heap), and one is drawn only with its row: a list that moves copies the others.
+   In the part of Question itself (CGMATHS.CGP): only its lists and its search by words draw them. */
 #include <gint/display.h>
 #include <stdlib.h>
 #include "os.h"
 #include "inflate.h"
 #include "x_solve.h"
+#include "coldstr.h"
 #include "qpics.h"
 #include "qpics_draw.h"
 #include "parts.h"
@@ -26,6 +28,7 @@ static uint8_t const *qpic(int t)
 }
 bool qpic_draw(int t, int x, int y, bool lit)
 {
+    LATE(solve);
     uint8_t const *s = qpic(t);
     if(!s) return false;
     uint16_t const *pal = qpic_pal[lit];
@@ -36,6 +39,7 @@ bool qpic_draw(int t, int x, int y, bool lit)
 }
 void qpic_draw_large(int t, int x, int y, bool lit)
 {
+    LATE(solve);
     if(x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH) return;
     if(PART_IS_OPEN(qbig) && qbig_draw(t, x, y, qpic_pal[lit])) return;
     uint8_t const *s = qpic(t);         /* (without the part, or no memory: the small one doubled) */
@@ -46,4 +50,4 @@ void qpic_draw_large(int t, int x, int y, bool lit)
             gint_vram[DWIDTH * (y + r) + x + c] = qpic_pal[lit][c & 2 ? b & 15 : b >> 4];
         }
 }
-void qpic_free(void) { free(pics); pics = NULL; }
+void qpic_free(void) { LATE(solve); free(pics); pics = NULL; }
