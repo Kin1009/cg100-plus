@@ -38,7 +38,8 @@ bool cas_line(char const *ascii, struct expr *out, int *code)
     if(cas_is_command(ascii) || !strncmp(ascii, "giac(", 5) || (cas_ans_symbolic() && strstr(ascii, "Ans"))) {
         if(PART_QUIET(cas)) return cas_line_run(ascii, out, code);
         static char why[80];
-        snprintf(why, sizeof why, "Can't open A-level Maths:\n%s", PART_WHY(cas));
+        if(PART_STATE(cas) == PART_DAMAGED) snprintf(why, sizeof why, "A-level Maths is damaged:\n%s", PART_REPAIR);
+        else snprintf(why, sizeof why, "Can't open A-level Maths:\n%s", PART_WHY(cas));
         *code = EV_MATH;
         ev_reason = why;
         cas_reason_show = true;

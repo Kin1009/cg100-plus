@@ -211,8 +211,8 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 764 764
 roundhalftest 28939 28939
-partstest 423 423
-partsgiactest 291 291
+partstest 468 468
+partsgiactest 336 336
 noparttest 113 113
 v200cstest 1933 1933
 latecalltest 28 28

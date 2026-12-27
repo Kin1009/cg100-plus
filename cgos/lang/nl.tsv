@@ -562,6 +562,7 @@
 %s is at most 1: a + %s = %s, a = %s	%s is hoogstens 1: a + %s = %s, a = %s
 %s is below %s: nothing to pay	%s is onder %s: niets te betalen
 %s is between %s and %s	%s ligt tussen %s en %s
+%s is damaged	%s is beschadigd
 %s is in both: make its number the same	%s zit in beide: maak het getal gelijk
 %s is in it, %s is not	%s hoort erbij, %s niet
 %s is in it, %s is not: x can be as near to it as you like, %s ...	%s hoort erbij, %s niet: x kan er zo dicht bij komen als u wilt, %s ...
@@ -2017,6 +2018,8 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, dan de lijst
 >1, not possible	>1, niet mogelijk
 ? Find this	? Dit vinden
+A-level Maths is damaged:\n%s	A-level Maths is beschadigd\n%s
+Repair it with Casio Unlocked	Herstel het met Casio Unlocked
 [CATALOG]: Search	[CATALOG]: Zoeken
 A (reactant)	A (beginstof)
 A 0 for each: %s	Een 0 voor elk: %s

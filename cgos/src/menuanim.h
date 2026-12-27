@@ -46,6 +46,9 @@ bool anim_opens(void);                              /* Opening Animations: scree
 bool anim_glides(void);                             /* Selector Animation: the lit row, a list, a switch */
 void anim_forget(void);                             /* what the panel shows is not the last frame any more */
 void anim_free(void);                               /* the kept frame's memory given back (an off, a big calculation) */
+int anim_held(void);                                /* bytes that anim_give would give back */
+bool anim_at_home(void);                            /* HOME has been drawn for this frame */
+bool anim_give(void);                               /* ... to a part that finds no memory: no steps until HOME. false: nothing given */
 
 /* the display's (theme.c; the simulator's in sim.c). A box of the panel, its rows' pixels in order */
 void anim_begin(int x0, int y0, int x1, int y1);
@@ -58,6 +61,7 @@ void anim_show(void);
 void anim_ungroup(bool show);
 void anim_stay(int y0, int y1);                     /* a key cut the steps short: rows y0-y1 as the panel has them are kept for the next ones */
 void anim_step_free(void);
+int anim_step_held(void);                           /* bytes */
 void anim_note(int x0, int y, int n, uint16_t const *px);   /* pixels that went to the panel past anim_begin */
 /* ... and what animstep.c needs of the panel: the memory for a step's picture (NULL: none), its rows sent (y and rows: whole fours), a box sent
    as it is written */

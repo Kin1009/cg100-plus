@@ -11,7 +11,7 @@
 
 enum { PART_OK, PART_MISSING, PART_OTHER, PART_DAMAGED, PART_MEMORY };
 
-typedef struct { late_t const *pack; char const *file, *title; int32_t at, len, zlen; uint32_t sum, users; uint8_t *vars, *vars_end; } part_t;     /* (made by lib/coldlink.py) */
+typedef struct { late_t const *pack; char const *file, *title; int32_t at, len, zlen; uint32_t sum, users; uint8_t *vars, *vars_end; char const *name; } part_t;     /* (made by lib/coldlink.py) */
 
 int part_open_(late_t const *p, char const *name);      /* PART_OK, or why not */
 bool part_is_open_(late_t const *p);                    /* now, without a look at storage */
@@ -22,6 +22,9 @@ void part_forget_(late_t const *p);                     /* calls into it that ne
 /* PART_OPEN with a message when it can't: "Can't open Python", why. A stub does the same. false: it isn't open */
 bool part_ready_(late_t const *p, char const *name, void (*behind)(void));
 char const *part_why(int why);                          /* the message's second line */
+/* A damaged one: "A-level Maths is damaged", and what to do */
+#define PART_REPAIR "Repair it with Casio Unlocked"
+extern bool part_told;                                  /* it was said, and no key waited for since: what follows from it is not shown (parts.c) */
 /* For what is only an extra to something else (an exact form beside a decimal): opened if it can be, and nothing said if not */
 bool part_quiet_(late_t const *p, char const *name);
 int part_state_(late_t const *p, char const *name);     /* PART_OK, or why it wouldn't open */
@@ -73,7 +76,8 @@ static inline void *part_malloc(size_t size)
 #define PART_READY(name, behind) ({ extern late_t const late_##name; part_ready_(&late_##name, #name, behind); })
 #define PART_THERE(name) ({ extern late_t const late_##name; part_there_(&late_##name, #name); })
 #define PART_QUIET(name) ({ extern late_t const late_##name; part_quiet_(&late_##name, #name); })
-#define PART_WHY(name) ({ extern late_t const late_##name; part_why(part_state_(&late_##name, #name)); })
+#define PART_STATE(name) ({ extern late_t const late_##name; part_state_(&late_##name, #name); })
+#define PART_WHY(name) part_why(PART_STATE(name))
 #else
 #define PART_OPEN(name) part_open_(NULL, #name)
 #define PART_IS_OPEN(name) (part_open_(NULL, #name) == PART_OK)
@@ -82,7 +86,8 @@ static inline void *part_malloc(size_t size)
 #define PART_READY(name, behind) part_ready_(NULL, #name, behind)
 #define PART_THERE(name) part_there_(NULL, #name)
 #define PART_QUIET(name) (part_open_(NULL, #name) == PART_OK)
-#define PART_WHY(name) part_why(part_open_(NULL, #name))
+#define PART_STATE(name) part_open_(NULL, #name)
+#define PART_WHY(name) part_why(PART_STATE(name))
 #endif
 /* V200SUBJSEARCH: long texts of a closed part (its notes), packed in the core until something looks inside them. In the part's file a PART_KEEP
    with .raw = 2: its first text is a text, its second a table of lines that ends with 0. Here they are all of them, a row's behind the row's

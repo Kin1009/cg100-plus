@@ -221,4 +221,8 @@ int theme_behind_style(void);           /* the one in use, never BM_AUTO */
 /* a framed box with Casio's shadow (theme_popup_rect says it of a popup's panel) */
 void theme_shadow_rect(int x0, int y0, int x1, int y1);
 bool theme_panel_at(int x, int y, int w, int h);        /* (x, y) of a panel w x h with its shadow: on it, not past its round corners */
-uint16_t theme_untag_at(int i);         /* (the simulator: VRAM's pixel i in Casio's colours, his dots too) */
+uint16_t theme_untag_at(int i);         /* (the simulator: VRAM's pixel i in Casio's colours, his dots too) *//* V210PARTERR: the kept screen behind popups: its bytes if it can be given back now, and that done (parts.c) */
+int theme_held(void);
+bool theme_give(void);
+
+
