@@ -2,7 +2,7 @@
    only), below Casio's Simultaneous / Polynomial / Solver:
 
      Trig Solve               Eq:, From=, To= (in the angle unit)
-     Simultaneous (Curves)    Eq1:, Eq2:, Eq3: (any equations, exact)
+     Simultaneous (Curves)    Eq1: to Eq6: (equations of any kind, every solution)
      Circle                   Through 3 Points (x1..y3) / From its Equation
      Numerical Methods        Sign Change, Newton-Raphson, Fixed-Point
                               Iteration, Trapezium Rule
@@ -69,7 +69,7 @@ extern char working_title[48];
 #define S2 "\xe5\xd2"
 #define S3 "\xe5\xd3"
 #define MAXF 20      /* (18: Edexcel's Forces as Vectors) */
-#define MAXR 64                       /* NOV2FIX3: 64 (Lines and Points: answers and their lines) */
+#define MAXR 72                       /* 10 solutions of 6 letters and their titles (NOV2FIX3: Lines and Points: answers and their lines) */
 #define AL "\xe6\x40"                  /* alpha, beta, gamma, delta */
 #define BE "\xe6\x41"
 #define GA "\xe6\x42"
@@ -94,7 +94,7 @@ typedef struct {
     field_t const *f;           /* V110SLIDER: its own size (a field_t f[MAXF] in every form was 25 KB, mostly empty) */
 } form_t;
 
-enum { X_TRIG, X_SIMULT, X_ANY /* Simultaneous > Any */, X_CIRCLE3, X_CIRCLE, X_SIGN, X_NEWTON, X_FIXED, X_TRAP,
+enum { X_TRIG, X_SIMULT, X_CIRCLE3, X_CIRCLE, X_SIGN, X_NEWTON, X_FIXED, X_TRAP,
        /* HOMES2: Calculate > Vector tab > TOOLS > Lines & Planes */
        X_VANGLE, X_VMEET, X_VPLANE, X_VDIST, X_VTRI,
        X_VMAG, X_VAB, X_VDIV, X_VPAR, X_VPGRAM,          /* WK1: the AS vector questions, with their Working */
@@ -152,16 +152,11 @@ static form_t const forms[X_COUNT] = {
         { "Eq:", F_EQ, D_NONE, 0, "Eq: the equation, in x or " THETA ",\ne.g. sin 2x=cos x" },
         { "From=", F_ANGLE, D_FROM, 0, "From: where the range starts" },
         { "To=", F_ANGLE, D_TO, 0, "To: where the range ends\n(" DEG " in Degree, rad in Radian)" } } },
-    [X_SIMULT] = { "Simultaneous (Curves)", "Simultaneous Curves", 3, (field_t const[]){
+    [X_SIMULT] = { "Simultaneous (Curves)", "Simultaneous Curves", ANY_MAX, (field_t const[]){
         { "Eq1:", F_EQ, D_NONE, 0, "Eq1: an equation in x and Y,\ne.g. Y=2x+1" },
         { "Eq2:", F_EQ, D_NONE, 0, "Eq2: the other one,\ne.g. x" SQ "+Y" SQ "=25" },
-        { "Eq3:", F_EQ, D_NONE, 1, "Eq3: only for three letters;\nelse leave it empty" } } },
-    /* as many rows as letters picked (anyform) */
-    [X_ANY] = { "Any", "Simultaneous: Any", ANY_MAX, (field_t const[]){
-        { "Eq1:", F_EQ, D_NONE, 0, "Eq1: any equation in the letters\npicked, e.g. x" SQ "+Y" SQ "=25" },
-        { "Eq2:", F_EQ, D_NONE, 0, "Eq2: any other one, e.g. xY=12\n(Y, Z, T, U, V: ALPHA)" },
-        { "Eq3:", F_EQ, D_NONE, 0, NULL }, { "Eq4:", F_EQ, D_NONE, 0, NULL },
-        { "Eq5:", F_EQ, D_NONE, 0, NULL }, { "Eq6:", F_EQ, D_NONE, 0, NULL } } },
+        { "Eq3:", F_EQ, D_NONE, 1, "Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty" },
+        { "Eq4:", F_EQ, D_NONE, 1, NULL }, { "Eq5:", F_EQ, D_NONE, 1, NULL }, { "Eq6:", F_EQ, D_NONE, 1, NULL } } },
     [X_CIRCLE3] = { "Through 3 Points", "Circle: 3 Points", 6, (field_t const[]){
         { "x" S1 "=", F_NUM, D_NONE, 0, "x" S1 ", y" S1 ": the first point" },
         { "y" S1 "=", F_NUM, D_NONE, 0, NULL },
@@ -2273,8 +2268,6 @@ static bool carry_live;                 /* V1SOLVE2: a solution was found: a new
 static expr_t *carried[MAXF];           /* V1SOLVE2: the fields filled from it (blue while unchanged) */
 static form_t aform;                    /* NOV3FIX3: Area, with Line y= only when Line: is y= */
 static void area_rows(void);
-static form_t anyform;                  /* Any, with any_n rows */
-static int any_n = 2;
 static form_t tform;                    /* HOMES4: Transformation and Range, with the graphs as the options */
 static char transf_rev[620], transf_note[64];     /* UX7: Transformation the other way round */
 static bool transf_reversed, transf_trig;
@@ -2719,6 +2712,7 @@ static void next_line(void)         /* EXE: the next row to fill in, past Edexce
 {
     do line++; while(!selectable(line));
     if(which == X_SOLVE && line == more_at) line = form->nf;
+    if(which == X_SIMULT && line > 2 && !fv[line - 1]) line = form->nf;     /* an equation left empty: that was the last */
 }
 static bool is_vector_form(void) { return which >= X_VANGLE && which <= X_VPGRAM; }
 
@@ -3597,13 +3591,13 @@ static bool execute_(void)
     case X_PAREA: snprintf(cmd, sizeof cmd, "parea(%s,%s,%s,%s)", a[0], a[1], a[2], a[3]); break;
     case X_PDIFF: snprintf(cmd, sizeof cmd, "paramdiff(%s,%s)", a[0], a[1]); break;
     case X_VERIFY: snprintf(cmd, sizeof cmd, "verify(%s,%s)", a[0], a[1]); break;
-    case X_ANY: cmd[0] = 0; break;               /* no typed command (any_line) */
     case X_LINES: cmd[0] = 0; break;             /* NOV2FIX3: no typed command (lines_line) */
     case X_AREA: cmd[0] = 0; break;              /* NOV3FIX3: no typed command (area_line) */
     case X_TRIG: snprintf(cmd, sizeof cmd, "trigsolve(%s,%s,%s,%s)", a[0], letter, a[1], a[2]); break;
     case X_SIMULT:
-        if(a[2][0]) snprintf(cmd, sizeof cmd, "simult(%s,%s,%s)", a[0], a[1], a[2]);
-        else snprintf(cmd, sizeof cmd, "simult(%s,%s)", a[0], a[1]);
+        snprintf(cmd, sizeof cmd, "simult(%s", a[0]);
+        for(int i = 1; i < ANY_MAX; i++) if(a[i][0]) snprintf(cmd + strlen(cmd), sizeof cmd - strlen(cmd), ",%s", a[i]);
+        snprintf(cmd + strlen(cmd), sizeof cmd - strlen(cmd), ")");
         break;
     case X_CIRCLE3: snprintf(cmd, sizeof cmd, "circle3((%s,%s),(%s,%s),(%s,%s))", a[0], a[1], a[2], a[3], a[4], a[5]); break;
     case X_CIRCLE: x_to_X(a[0]); snprintf(cmd, sizeof cmd, "circle(%s)", a[0]); break;
@@ -4087,44 +4081,86 @@ static bool ac_down(void)
     return key_down(K_AC);
 #endif
 }
-static cx any_out[ANY_MAX];
+/* Simultaneous (Curves): every point of any equations (cas_any.c), where simult( can't say them all */
+static cx any_out[ANY_POINTS][ANY_MAX];
+static int any_np = -1;                 /* how many; 0: none, and why; -1: simult( answered */
 static char const *any_why[2];          /* the message when there is no point */
-static bool any_line(int *code)
+static void any_line(int *code)
 {
     static char const *const why[][2] = {
         [ANY_NONE] = { "No Solution", NULL }, [ANY_INFINITE] = { "Infinitely Many", "Solutions" },
         [ANY_NOTFOUND] = { "Not Found", "No point found that fits all" }, [ANY_NOTEQ] = { "Syntax ERROR", "Type an equation, with =" },
+        [ANY_LETTER] = { "Syntax ERROR", "More letters than equations:\ntype another equation" },
         [ANY_MEMORY] = { "Not enough memory", NULL }, [ANY_STOPPED] = { "Stopped (AC)", NULL } };
-    static char letters[] = "Use only x, y, z, t, u, v";
     cas_note[0] = 0;
     cas_area_note[0] = cas_area_note_dec[0] = 0;
     cas_last = 0;
     cas_work_reset();
     cas_work_rows = NULL;
     cas_work_nrows = 0;
+    any_np = 0;
     *code = EV_MATH;
-    int r = ANY_MEMORY, bad = -1;
+    int r = ANY_MEMORY, bad = -1, row[ANY_MAX], unit = cas_angle_unit;
     cas_any_stop = ac_down;
     for(int numbers = 0; numbers < 2 && r == ANY_MEMORY && cas_init(0, 0, 0); numbers++) {
         cx e[ANY_MAX];
+        int n = 0;
         cas_reset();
-        for(int i = 0; i < any_n && bad < 0; i++) {
-            e[i] = cas_parse(a[i]);
-            if(!e[i] || cas_error) bad = i;
+        for(int i = 0; i < ANY_MAX && bad < 0; i++) {
+            if(!a[i][0]) continue;
+            row[n] = i;
+            e[n] = cas_parse(a[i]);
+            if(!e[n] || cas_error) bad = n;
+            n++;
         }
-        if(bad >= 0) { any_why[0] = "Syntax ERROR"; any_why[1] = "Type the equation as printed"; line = bad; return true; }
-        r = cas_any(e, any_n, any_out, numbers, &bad);
+        if(bad >= 0) { any_why[0] = "Syntax ERROR"; any_why[1] = "Type the equation as printed"; line = row[bad]; return; }
+        cas_angle_unit = ev_angle == ANGLE_DEG ? 1 : ev_angle == ANGLE_GRA ? 2 : 0;
+        r = cas_any(e, n, any_out, &any_np, numbers, &bad);
+        cas_angle_unit = unit;
     }
-    if(bad >= 0) line = bad;
-    if(r == ANY_LETTER) {
-        static char t[sizeof letters];
-        snprintf(t, sizeof letters - 3 * (ANY_MAX - any_n), "%s", letters);     /* (its first any_n) */
-        any_why[0] = "Syntax ERROR";
-        any_why[1] = t;
+    if(bad >= 0) line = row[bad];
+    if(r != ANY_FOUND) { any_np = 0; memcpy(any_why, why[r], sizeof any_why); return; }
+    cas_last = c_int(1);
+    *code = EV_OK;
+}
+/* simult( first: its exact answers and their Working. sin, cos, tan: it finds the first angle only */
+static bool simult_line(char const *cmd, expr_t *out, int *code)
+{
+    static char const *const angle[] = { "sin", "cos", "tan", "sec", "cot" };
+    bool any = a[3][0] || a[4][0] || a[5][0];
+    any_np = -1;
+    for(int i = 0; i < 3; i++) for(int k = 0; k < 5; k++) if(strstr(a[i], angle[k])) any = true;
+    if(!any) {
+        bool ok = cas_line(cmd, out, code);
+        if(!ok || *code != EV_MATH) return ok;
     }
-    else if(r != ANY_FOUND) memcpy(any_why, why[r], sizeof any_why);
-    else { cas_last = c_int(1); *code = EV_OK; }
+    m2_clear(out);
+    any_line(code);
     return true;
+}
+/* any_out as rows: smallest x first, as simult('s (without an end: nearest 0 first) */
+static void any_rows(void)
+{
+    int n = cas_any_n, show_n = any_np, more = cas_any_more;
+    if(show_n > (MAXR - 2) / (n + 1)) { show_n = (MAXR - 2) / (n + 1); more = ANY_MORE; }
+    if(cas_any_more != ANY_MORE)
+        for(int i = 1; i < any_np; i++)
+            for(int j = i; j > 0; j--) {
+                double d = 0;
+                for(int k = 0; k < n && fabs(d) < 1e-9; k++) d = cas_eval(any_out[j][k], NULL) - cas_eval(any_out[j - 1][k], NULL);
+                if(!(d < 0)) break;
+                for(int k = 0; k < n; k++) { cx c = any_out[j][k]; any_out[j][k] = any_out[j - 1][k]; any_out[j - 1][k] = c; }
+            }
+    for(int s = 0; s < show_n; s++) {
+        char lab[24];
+        if(any_np > 1) { snprintf(lab, sizeof lab, "Solution %d", s + 1); add_text(lab, true); }
+        for(int i = 0; i < n; i++) {
+            cx e = any_out[s][i];
+            add_row("", c_rel(R_EQ, c_sym(cas_any_sym[i]), c_has_float(e) ? c_flt(cas_eval(e, NULL)) : cas_tidy(e)));
+        }
+    }
+    if(more) add_text(more == ANY_MORE ? "More solutions" : "There may be more solutions", true);
+    res_head = nrows;
 }
 static bool lines_line(int *code)
 {
@@ -4308,7 +4344,7 @@ static bool run_cmd(char const *cmd)
     cas_work_lower = os_extras && m2_lower && (which == X_SIMULT || de_small());      /* CRITCALCFIX: ... and y small, as it was typed (the others' letters are their own: L, M, dN/dT) */
     int ang = ev_angle;
     if(which == X_VANGLE) ev_angle = ANGLE_DEG;      /* EDXFIX5: its rows and its Working are in degrees (the command follows Angle) */
-    bool ok = which == X_ANY ? any_line(&code) : which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : cas_line(cmd, out, &code);
+    bool ok = which == X_SIMULT ? simult_line(cmd, out, &code) : which == X_LINES ? lines_line(&code) : which == X_AREA ? area_line(&code) : cas_line(cmd, out, &code);
     ev_angle = ang;
     transf_reversed = false;
     if(ok && code == EV_OK && which == X_TRANSF) {
@@ -4328,7 +4364,7 @@ static bool run_cmd(char const *cmd)
     cas_keep_ans = false;
     if(!ok || code != EV_OK) {
         m2_free(out);
-        if(which == X_ANY) { error(any_why[0], any_why[1]); return false; }
+        if(which == X_SIMULT && any_np >= 0) { error(any_why[0], any_why[1]); return false; }
         char const *why = ok ? ev_reason : NULL;
         /* a reason that names the typed command's arguments says nothing here */
         if(which == X_LINES) line = lines_bad;          /* NOV2FIX3: its own reasons, on the field */
@@ -4839,6 +4875,7 @@ static bool run_cmd(char const *cmd)
         }
         break; }
     case X_SIMULT: {
+        if(any_np > 0) { any_rows(); break; }
         /* one set {x=.., Y=..}, or a list of them */
         bool many = c_type(v) == C_LIST && c_n(v) && c_type(c_arg(v, 0)) == C_LIST;
         int ns = many ? c_n(v) : 1;
@@ -4885,11 +4922,6 @@ static bool run_cmd(char const *cmd)
             }
         }
         break; }
-    case X_ANY:
-        for(int i = 0; i < any_n; i++)
-            add_row("", c_rel(R_EQ, c_sym(cas_any_sym[i]), c_has_float(any_out[i]) ? c_flt(cas_eval(any_out[i], NULL)) : cas_tidy(any_out[i])));
-        res_head = nrows;
-        break;
     case X_AREA: add_value("Area=", v); break;    /* NOV3FIX3: the Working under it */
     case X_LINES: {
         /* NOV2FIX3: the answers (a line as its Working line), then every method line under them */
@@ -5815,8 +5847,7 @@ static void enter_form(int w)
 {
     which = w;
     if(w == X_AREA) area_rows();
-    if(w == X_ANY) { anyform = forms[X_ANY]; anyform.nf = any_n; }
-    form = w == X_SOLVE ? sform(solve_t) : w == X_ANY ? &anyform : w == X_AREA ? &aform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
+    form = w == X_SOLVE ? sform(solve_t) : w == X_AREA ? &aform : w == X_DE1F ? &fform : w == X_TRANSF || w == X_RANGE || w == X_INVERSE || w == X_COMPOSE ? &tform : &forms[w];
     more_at = w == X_SOLVE && more_of(solve_t) >= 0 && form->nf > sforms[solve_t].nf ? sforms[solve_t].nf : -1;
     fv = fx[w];
     shared_load();                          /* UX8 */
@@ -5984,12 +6015,6 @@ static bool run_form1(int w)
     }
 }
 
-bool xq_any(int n)
-{
-    LATE(solve);
-    any_n = n;
-    return run_form(X_ANY);
-}
 
 bool xq_run(int k, void (*behind)(void))
 {

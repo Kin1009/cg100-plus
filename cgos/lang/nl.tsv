@@ -5991,7 +5991,7 @@ Entropy S	Entropie S
 Entropy change ΔS	Entropieverandering ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Verg1: een vergelijking in x en Y,\nbijv. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Vgl2: de andere,\nbijv. x²+Y²=25
-Eq3: only for three letters;\nelse leave it empty	Verg3: alleen bij drie letters;\nlaat anders leeg
+Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	Verg3 tot Verg6: voor meer letters\n(Z, T, U, V); laat anders leeg
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Verg: de cirkel, in x en Y,\nbijv. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Verg: de vergelijking, in x of θ,\nbijv. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Verg: de vergelijking, in x of θ,\nbijv. sin 2x=cos x
@@ -22311,8 +22311,6 @@ nothing can be read	niets is leesbaar
 Storage full	Opslag vol
 Duplicate	Dupliceren
 Delete this page?	Deze pagina wissen?
-Simultaneous: Any	Stelsel: vrij
-Any	Vrij
 Delete the password in	Wis eerst het
 System first	wachtwoord in Systeem
 No graph is switched on	Geen grafiek ingeschakeld
@@ -22414,12 +22412,12 @@ Delete it first	Wis het eerst
 Username	Gebruikersnaam
 Femboy (Gay)	Femboy (gay)
 Femboy (Gay) Dark	Femboy (gay) donker
-Eq1: any equation in the letters\npicked, e.g. x²+Y²=25	Eq1: een vergelijking met de gekozen\nletters, bv. x²+Y²=25
-Eq2: any other one, e.g. xY=12\n(Y, Z, T, U, V: ALPHA)	Eq2: een andere, bv. xY=12\n(Y, Z, T, U, V: ALPHA)
 Infinitely Many	Oneindig veel
 No point found that fits all	Geen punt voldoet aan alle
 Type an equation, with	Typ een vergelijking, met
-Use only x, y, z, t, u, v	Alleen x, y, z, t, u, v
+More letters than equations:\ntype another equation	Meer letters dan vergelijkingen:\ntyp nog een vergelijking
+More solutions	Meer oplossingen
+There may be more solutions	Er kunnen meer oplossingen zijn
 Type the equation as printed	Typ de vergelijking zoals gedrukt
 Motion, Projectiles	Beweging, projectielen
 No password	Geen

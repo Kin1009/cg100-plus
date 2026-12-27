@@ -5953,7 +5953,7 @@ Entropy S	Entropie S
 Entropy change ΔS	Variation d'entropie ΔS
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Éq1 : une équation en x et Y,\npar ex. Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	Éq2 : l'autre équation,\npar ex. x²+Y²=25
-Eq3: only for three letters;\nelse leave it empty	Éq3 : seulement pour trois lettres ;\nsinon laissez vide
+Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	Éq3 à Éq6 : pour d'autres lettres\n(Z, T, U, V) ; sinon laissez vide
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Éq : le cercle, en x et Y,\npar ex. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Éq : l'équation, en x ou θ,\npar ex. 2sin²x-sin x-1=0
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	Éq : l'équation, en x ou θ,\npar ex. sin 2x=cos x
@@ -22272,8 +22272,6 @@ nothing can be read	rien n'est lisible
 Storage full	Mémoire pleine
 Duplicate	Dupliquer
 Delete this page?	Supprimer cette page ?
-Simultaneous: Any	Système : libre
-Any	Libre
 Delete the password in	Supprimez d'abord le mot
 System first	de passe dans Système
 No graph is switched on	Aucun graphe activé
@@ -22375,12 +22373,12 @@ Delete it first	Supprimez-le d'abord
 Username	Nom d'utilisateur
 Femboy (Gay)	Femboy (gay)
 Femboy (Gay) Dark	Femboy (gay) sombre
-Eq1: any equation in the letters\npicked, e.g. x²+Y²=25	Eq1 : une équation avec les lettres\nchoisies, ex. x²+Y²=25
-Eq2: any other one, e.g. xY=12\n(Y, Z, T, U, V: ALPHA)	Eq2 : une autre, ex. xY=12\n(Y, Z, T, U, V : ALPHA)
 Infinitely Many	Une infinité de
 No point found that fits all	Aucun point ne convient à toutes
 Type an equation, with	Tapez une équation, avec
-Use only x, y, z, t, u, v	Seulement x, y, z, t, u, v
+More letters than equations:\ntype another equation	Plus de lettres que d'équations :\ntapez une autre équation
+More solutions	Autres solutions
+There may be more solutions	Il peut y avoir d'autres solutions
 Type the equation as printed	Tapez l'équation comme imprimée
 Motion, Projectiles	Mouvement, projectiles
 No password	Aucun

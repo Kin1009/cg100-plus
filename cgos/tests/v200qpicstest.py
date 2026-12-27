@@ -94,7 +94,9 @@ own = set(re.findall(r'\[XS_(\w+)\] = \d+', re.search(r'pic\[XS_N\] = \{(.*?)\};
 # where the first row's picture is: looked for on one topic's screen, the same for every other row and topic
 check('a large picture for each type without a logo, and no other', set(BOF) == set(TYPES) - own, set(BOF) ^ (set(TYPES) - own))
 check('large ones: whole, no two alike', len(set(BIG)) == len(BIG) == len(BOF) + 1 and {len(b) for b in BIG} == {4 * SIZE})
-check('... drawn at that size, not doubled', not any(large(x, 0) == twice(OF[x], 0) for x in BOF))
+# (three are only upright boxes on whole pixels, a grid or bars: those are the same either way)
+same = {x for x in BOF if large(x, 0) == twice(OF[x], 0)}
+check('... drawn at that size, not doubled', same == {'P3TABLE', 'FGRP', 'FPOIS'}, same)
 i = next(i for i, (n, ts) in enumerate(T1) if len(ts) > 1 and ts[0] not in own)
 rc, im, log = run('DOWN ' * i + 'OK', SIM_BOARD='1')
 first = large(T1[i][1][0], 1)

@@ -218,11 +218,12 @@ static void link_draw(void)
     for(int r = 0; r < NROWS; r++) {
         int y = FR_Y + 72 + ROW_H * r;
         bool s = r == lsel;
+        uint16_t ink = r != ROW_PLUG && cg_usb_cable() < 0 ? OS_OFF_INK(s) : s ? OS_WHITE : OS_BLACK;    /* (grey: not on this OS version) */
         if(s) {
             drect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1, OS_BLACK);
             theme_sel_rect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1);
         }
-        os_text(FR_X + 18, y + 9, OSF_MENU, s ? OS_WHITE : OS_BLACK, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
+        os_text(FR_X + 18, y + 9, OSF_MENU, ink, r == ROW_SCREEN && say >= SAY_SCREEN ? "Stop Screen Receiver" : row_name[r]);
         char const *v = plug_name[plug_mode()];
         if(r == ROW_PLUG) os_text(FR_X + at_right(368) - os_text_width(OSF_MENU, v), y + 9, OSF_MENU, s ? OS_WHITE : OS_BLACK, v);
         else dsubimage(FR_X + at_right(295), y, &img_link_pics, 0, 96 * r + (s ? 48 : 0) + 6, 84, ROW_H, DIMAGE_NONE);

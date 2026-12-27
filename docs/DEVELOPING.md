@@ -31,9 +31,12 @@ installed: a rebuild after an edit then takes seconds.
 
 **With giac** (for calculators with 15 MB storage): in a
 [khicas-cg100](https://github.com/PointOfPressure/khicas-cg100) checkout next to this one, with the toolchain at
-`./toolchain` (a symlink is fine), `make VARIANT=light core`. Then `./build.sh cgos` here also makes `cgos/CGGIAC.CGP`,
-a part like the others (`tools/build-giac.sh` makes it alone). Without that library everything else is built.
-`CG_GIAC` points at another `giaccore`.
+`./toolchain` (a symlink is fine), `make VARIANT=light core`. Then turn it on here:
+
+    CG_WITH_GIAC=1 ./build.sh cgos
+
+That also makes `cgos/CGGIAC.CGP`, a part like the others (`tools/build-giac.sh` makes it alone). It is off by default: a
+plain `./build.sh cgos` leaves the file out, and CG100+ then uses its own CAS. `CG_GIAC` points at another `giaccore`.
 
 **Size.** CG100+ is a core, `CGOS.g3a`, and parts, files of their own beside it (`CG*.CGP`): [ARCHITECTURE.md](ARCHITECTURE.md) says how that works and
 how to add one. The core may be 2 MiB (2,097,152 bytes, `ROM_K` in `cgos/CMakeLists.txt`); the build stops above it, and prints the sizes of the core, the parts and

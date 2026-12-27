@@ -194,7 +194,7 @@ pycmptest 797 797
 py129libtest 93 93
 py129safetest 69 69
 v200kinbigtest 7927 7927
-v200qpicstest 579 579
+v200qpicstest 584 584
 v200binomtest 735 735
 loadertest 9 9
 wronganstest 137 137
@@ -206,8 +206,8 @@ edxhunttest 166 166
 edxfix2test 165 165
 solveidtest 132 132
 seriestest 372 372
-anytest 84 84
-ourstest 41 41
+anytest 152 152
+ourstest 47 47
 cntrytest 12 12
 eacttest 394 394
 locktest 154 154
@@ -227,7 +227,7 @@ v201cachetest 8 8
 v200powertest 181 181
 v200crashtest 71 71
 v200kinfixtest 140 140
-memfilestest 267 267
+memfilestest 273 273
 v200usbtest 163 163
 v200screentest 82 82
 v200screenemu 37 37
@@ -241,7 +241,7 @@ v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
 groupstest 93 93
-v200carettest 331 331
+v200carettest 333 333
 v200caretemutest 14 14
 v200dimtest 1520 1520
 menunumtest 608 608
