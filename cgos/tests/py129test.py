@@ -75,6 +75,9 @@ PROGRAMS = {
  'array and bytearray': 'from array import array\na=array("i",[1,2,3])\na.append(-4)\nb=bytearray(b"abc")\nb[1]=66\nprint(a, sum(a), b, bytes(b[1:]), memoryview(b)[2])',
  'heapq and binascii': 'import heapq, binascii\nh=[5,1,4]\nheapq.heapify(h)\nheapq.heappush(h,0)\nprint(heapq.heappop(h), heapq.heappop(h), binascii.hexlify(b"\\x01\\xfe"), binascii.unhexlify("0aff"))',
  'calendar': 'import time\nfor t in (0, 86399, 951782400, 1000000000, 1709164800, 1798027200, 4102444799): print(time.gmtime(t)[:8])',
+ 'time, written': 'import time\nfor t in (0, 86399, 951782400, 1000000000, 1798027200, 4102444799):\n  g=time.gmtime(t)\n  print(time.strftime("%a %A %b %B %d %e %H %I %M %S %p %j %y %Y|%c|%x|%X|%D|%T|%R|%F|%h|%%", g))\n  print(time.asctime(g), g.tm_year, g.tm_mon, g.tm_mday, g.tm_hour, g.tm_min, g.tm_sec, g.tm_wday, g.tm_yday, g[:6])',
+ 'time, going up': 'import time\na=time.monotonic(); b=time.perf_counter(); c=time.monotonic_ns()\ntime.sleep(0)\nprint(time.monotonic()>=a, time.perf_counter()>=b, time.monotonic_ns()>=c)\ntry: time.sleep(-1)\nexcept ValueError as e: print(e)\ntry: time.asctime((2026,13,1,0,0,0,0,1,0))\nexcept ValueError: print("out of range")',
+ 'os.path.split': 'import os\nfor p in ("a/b/c.txt", "/a", "a", "a/b/", "/", ""): print(os.path.split(p))',
  'StringIO': 'import io\nf=io.StringIO()\nprint("a",1,file=f,end="|")\nf.write("zz")\nprint(f.getvalue(), io.BytesIO(b"abc").read(2))',
  'recursion that ends': 'def f(n): return n and f(n-1)+1\nprint(f(150))',
  'sorting': 'import random\nrandom.seed(3)\nl=[random.randrange(1000) for i in range(500)]\nk=sorted(l)\nprint(all(k[i]<=k[i+1] for i in range(499)), sum(k)==sum(l))',
@@ -190,6 +193,15 @@ f=open("a.txt"); f.close(); t(f.read); t(f.close)
           'ENOENT\nEISDIR\n39\nENOTDIR\nEINVAL\nEEXIST\nEINVAL\nEINVAL\nENOENT\nEEXIST\nENOENT\nEINVAL\nEINVAL\nEINVAL\nEINVAL\nEISDIR\nENOENT\nENOTDIR\n'
           'not writable: open it with "w" or "a"\nnot readable: open it with "r"\n'
           "ValueError('I/O operation on closed file',)\nNone\n")
+    files('chdir: open and os go from there', TRY + 't(os.chdir,"D")\nt(os.getcwd)\nopen("a.txt","w").write("in D")\nt(os.listdir)\nt(os.path.abspath,"../x/./y")\nf=open("late.txt","w")\nt(os.chdir,"..")\nt(os.getcwd)\nf.write("late")\nt(os.chdir,"no")\nt(os.chdir,"n.txt")\nt(os.chdir,"D/E")\nt(os.chdir,"../../..")\nt(os.getcwd)', {'D/E/': None, 'n.txt': '1'}, {'D/': None, 'D/E/': None, 'D/a.txt': 'in D', 'D/late.txt': 'late', 'n.txt': '1'}, out="None\n/D\n['E', 'a.txt']\n/x/y\nNone\n/\nENOENT\nENOTDIR\nNone\nNone\n/\n")
+    r = Run('import os\nos.chdir("D")\nimport m\nopen("out.txt","w").write(str(m.v))', {'m.py': 'v=1', 'D/m.py': 'v=2'})
+    check('files: chdir leaves an import as it was', r.tree.get('D/out.txt') == b'1', r.tree)
+    files('walk, from the top', TRY + 'for d,ds,fs in os.walk("T"): o.write(d+" "+str(sorted(ds))+" "+str(sorted(fs))+"\\n")\nfor d,ds,fs in os.walk("T"):\n  o.write(d+"\\n")\n  if "a" in ds: ds.remove("a")\nt(lambda:list(os.walk("no")))', {'T/a/x': '1', 'T/b/': None, 'T/f': '2'}, out="T ['a', 'b'] ['f']\nT/a [] ['x']\nT/b [] []\nT\nT/b\n[]\n")
+    files('walk, from the bottom: a tree deleted', 'import os\nfor d,ds,fs in os.walk("T",topdown=False):\n  for f in fs: os.remove(os.path.join(d,f))\n  os.rmdir(d)', {'T/a/b/x': '1', 'T/y': '2', 'k': 'k'}, {'k': 'k'})
+    files('makedirs', TRY + 't(os.makedirs,"A/B/C")\nt(os.makedirs,"A/B")\nt(lambda:os.makedirs("A/B",exist_ok=True))\nt(os.makedirs,"f/x")\nt(os.makedirs,"f")\nt(os.makedirs,"P/Q/R/S")', {'f': '1'}, {'f': '1', 'A/': None, 'A/B/': None, 'A/B/C/': None, 'P/': None, 'P/Q/': None, 'P/Q/R/': None}, out='None\nEEXIST\nNone\nENOTDIR\nEEXIST\nEINVAL\n')
+    files('replace', TRY + 'f=open("b","w"); f.write("open")\nt(os.replace,"a","b")\nt(os.replace,"c","c")\nt(os.replace,"c","D/d")\nt(os.replace,"no","b")\nt(os.replace,"b","D")\nos.sync()', {'a': 'A', 'b': 'B', 'c': 'C', 'D/d': 'old'}, {'b': 'A', 'D/': None, 'D/d': 'C'}, out='None\nNone\nNone\nENOENT\nEISDIR\n')
+    files('... remove takes a half-written one along', 'import os\nos.remove("a")', {'a': '1', 'a.cgt': 'ha'}, {})
+    files('stat by name, sync', TRY + 's=os.stat("a")\nt(lambda:(s.st_size,s.st_mode==0x8000,s[6]))\nf=open("b","w"); f.write("12"); os.sync()\nt(lambda:os.stat("b").st_size)', {'a': 'abc'}, out='(3, True, 3)\n2\n')
     files('capitals: one file', TRY + 't(os.path.exists,"A.TXT")\nt(open,"A.TXT","x")', {'a.txt': '1'}, {'a.txt': '1'}, out='True\nEEXIST\n')
     files('three folders deep, no more', TRY + 'for p in ("A","A/B","A/B/C","A/B/C/D"): t(os.mkdir,p)\nopen("A/B/C/x.txt","w").write("x")\nt(open,"A/B/C/D/x","w")', want={'A/': None, 'A/B/': None, 'A/B/C/': None, 'A/B/C/x.txt': 'x'}, out='None\nNone\nNone\nEINVAL\nEINVAL\n')
     files('an import from a folder', 'from lib.m import v\nimport lib.m\nopen("out.txt","w").write(str(v))', {'lib/m.py': 'v=41+1\n'}, out='42')
@@ -226,6 +238,9 @@ for n in names:
         no((v, "rename"), os.rename, v, "z.bin")
         no((v, "over"), os.rename, "mine.txt", v)
         no((v, "mkdir"), os.mkdir, v)
+        no((v, "replace"), os.replace, "mine.txt", v)
+        no((v, "replaced"), os.replace, v, "z.bin")
+        no((v, "chdir"), os.chdir, v)
 o.write(repr(bad))
 '''
     def guard(n):
@@ -316,8 +331,8 @@ if part('off'):
     check('on: every module is there', len(MODS) == 22 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
     def words(keys, n):                 # the words of a Catalog list, all the way down
         return set(re.findall(r'TEXT \d+ \d+ (\S.*)\n', Run('', keys=keys + ' DOWN' * n).log))
-    OS, TIME = {'import os', 'from os import *', 'os.', 'listdir()', 'mkdir()', 'remove()', 'rename(,)', 'rmdir()'}, \
-               {'import time', 'from time import *', 'time.', 'time()', 'localtime()', 'sleep()', 'sleep_ms()', 'ticks_ms()', 'ticks_diff(,)'}
+    OS, TIME = {'import os', 'from os import *', 'os.', 'chdir()', 'getcwd()', 'listdir()', 'makedirs()', 'mkdir()', 'remove()', 'rename(,)', 'replace(,)', 'rmdir()', 'stat()', 'walk()'}, \
+               {'import time', 'from time import *', 'time.', 'time()', 'localtime()', 'strftime()', 'asctime()', 'ctime()', 'monotonic()', 'perf_counter()', 'sleep()', 'sleep_ms()', 'ticks_ms()', 'ticks_diff(,)'}
     FILE = {'open(,)', 'with open:', '.close()', '.read()', '.readline()', '.readlines()', '.write()'}
     o, t = words('CATALOG 9', 15), words('CATALOG 0', 8)
     check('on: os has its words and open()\'s', OS | FILE <= o and not o & TIME, o)

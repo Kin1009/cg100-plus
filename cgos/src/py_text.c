@@ -224,8 +224,8 @@ static char const *rd_str(uint32_t a) { return a >= 0x80000000u && a < 0x81ff000
 static struct { uint32_t mask; char const *module, *words; } const own[] = {
     { PW_MATH | PW_ALL, NULL, "cbrt() comb(,) degrees() dist(,) factorial() fsum() gcd(,) hypot(,) isclose(,) lcm(,) log10() log2() perm(,) prod() radians() trunc()" },
     { PW_RANDOM | PW_ALL, NULL, "choices() gauss(,) sample(,) shuffle()" },
-    { PW_OS | PW_ALL, "os", ".close() listdir() mkdir() open(,) path.exists() .read() .readline() .readlines() remove() rename(,) rmdir() .write()" },
-    { PW_TIME | PW_ALL, "time", "localtime() sleep() sleep_ms() ticks_diff(,) ticks_ms() time()" },
+    { PW_OS | PW_ALL, "os", ".close() chdir() getcwd() listdir() makedirs() mkdir() open(,) path.exists() .read() .readline() .readlines() remove() rename(,) replace(,) rmdir() stat() walk() .write()" },
+    { PW_TIME | PW_ALL, "time", "asctime() ctime() localtime() monotonic() perf_counter() sleep() sleep_ms() strftime() ticks_diff(,) ticks_ms() time()" },
     { PW_ARRAY, "array", "array(,)" },
     { PW_BINASCII, "binascii", "a2b_base64() b2a_base64() hexlify() unhexlify()" },
     { PW_CMATH, "cmath", "cos() exp() log() phase() polar() rect(,) sin() sqrt()" },

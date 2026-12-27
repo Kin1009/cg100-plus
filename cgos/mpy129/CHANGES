@@ -18,6 +18,8 @@ so that a script written for Casio's Python prints the same here (tests/pycmptes
   py/modmath.c       + mathmore.h: gcd, lcm, comb, perm, prod, fsum, hypot, dist, cbrt
   extmod/modrandom.c + randmore.h: shuffle, sample, choices, gauss, normalvariate
   extmod/modre.c     re.split() and findall()
+  extmod/modtime.c   localtime() has tm_year... by name too (modtime_cg.h), and sleep() of a negative number is an error
+  py/obj.c           mp_obj_get_array() takes a namedtuple too (mktime(localtime()))
   py/objlist.c       sort() is a stable merge sort: equal ones keep their order, and a list in order already is quick
   py/mpprint.c objstr.c  "{:,}" and "{:_}" of a decimal
   py/modbuiltins.c   round() asks an object's __round__ (Fraction)

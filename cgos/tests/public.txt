@@ -114,7 +114,7 @@ puttest 23 0 5
 pwr1test 14 2 1 image loader
 py129libtest 93 0 3
 py129safetest 69 0 4
-py129test 122 27 19 image
+py129test 133 27 19 image
 pycmptest 797 0 3
 questtopictest 140 0 20
 recurtest 2413 49 157 image

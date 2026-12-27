@@ -49,6 +49,7 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   A new two-byte lead (E9 here) has to be added wherever 0xE8 is listed, tests included (`v200charstest.py`, `cells()`). Not run on a calculator;
   Kin has not reviewed the words yet.
 - **Installer apps on OS 2.00 / 2.20 for the 875** is in the queue for the installer thread's side, not here.
+- **More Python os and time: done** (`cgos/mpy129/modfiles.c`, `modtime_cg.h`; the + only, so OS 02.00 has it through the Python 1.29 pack and 1.29 has it too). os: chdir (open and os follow it, import does not), a real getcwd, replace, makedirs, walk, sync, stat by name, path.abspath and path.split. time: strftime, asctime, ctime, monotonic(_ns), perf_counter(_ns), localtime() by name (tm_year...). Not possible: file times (the storage keeps none), time zones, free space (no call for it). Not run on a calculator.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)
