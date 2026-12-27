@@ -176,6 +176,9 @@ enum {
     SI_COUNT
 };
 
+/* SI_OSSAVE's fourth bit (no value left in CG100P.CFG): Memory's Tools > Hide Hidden Files is off (explorer.c) */
+#define OSSAVE_DOTFILES 8
+
 /* SI_DISPLAY values */
 #define SD_FIX   0
 #define SD_SCI   10
