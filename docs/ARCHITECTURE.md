@@ -15,7 +15,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGGCSE.CGP` | GCSE Maths: its question types | `CGMATHS.CGP` |
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
-| `CGAPPS.CGP` | The Geometry and Financial apps | |
+| `CGAPPS.CGP` | The Geometry and Financial apps, and the lists of Display Settings > Background and Picture Level (`backpick.c`) | |
 | `CGPROB.CGP` | The Prob Sim app (`probsim.c`, its pictures `probsim_anim_data.c`; Casio's generator, `probsim_rng.c`, is in the core) | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |

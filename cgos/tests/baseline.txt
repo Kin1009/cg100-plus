@@ -234,7 +234,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 101 101
+groupstest 102 102
 v200carettest 331 331
 v200caretemutest 14 14
 v200dimtest 1520 1520
@@ -277,7 +277,7 @@ v200readingtest 1209 1209
 costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
-v200onbtest 391 391
+v200onbtest 394 394
 v210workingtest 47 47
 v210whytest 1026 1026
 v210matrixtest 90 90
@@ -302,6 +302,7 @@ v210numpyemutest 24 24
 v210notestest 157 157
 v210notesemutest 9 9
 v210landtest 22 22
+backpictest 4993 4993
 v210recvtest 239 239
 v210viewtest 108 108
 v211usbtest 320 320

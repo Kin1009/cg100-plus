@@ -131,7 +131,7 @@
   },
   "CGAPPS.CGP": {
    "title": "Geometry, Financial",
-   "about": "The Geometry and Financial apps",
+   "about": "The Geometry and Financial apps. Also picks the background picture",
    "default": true,
    "required": false,
    "needs": []

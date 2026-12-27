@@ -4335,6 +4335,7 @@ CG100+ presses its own keys in every app, and	CG100+ pulsa sus propias teclas en
 CG100+ subjects	Asignaturas de CG100+
 CG100+'s settings are with Casio's own	Ajustes de CG100+: con los de Casio
 CG100P.THM is too big	CG100P.THM es demasiado grande
+Choose another Theme to see it	Elija otro tema para verlo
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n en un triéster: el resto tiene los tres CH₃, y Número de (CH₂)n es 3
 CMP and the branches change no register: nothing is written for them	CMP y los saltos no cambian registros: no se escribe nada para ellos
 CNTRB: the list each (O-E)²/E goes to	CNTRB: la lista adonde va cada (O-E)²/E
@@ -9809,6 +9810,7 @@ Levels are negative: -3.4 eV. Ionisation: the higher one is 0	Los niveles son ne
 Levels, how many	Niveles, cuántos
 Licence	Licencia
 Light	Claro
+Light has no background	Claro no tiene fondo
 Light Intensity	Intensidad luz
 Light damping (it oscillates)	Amortiguamiento débil (oscila)
 Light intensity is proportional to 1/distance²	La intensidad de luz es proporcional a 1/distancia²
@@ -10803,6 +10805,7 @@ NDuration	NDuración
 NFlow	NFlujo
 NLength	NLong.
 NLower	NInf.
+No pictures in My files	No hay imágenes en My files
 Not connected (cable)	No conectado
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: ambos iguales, X④Y+①X②④①Y②
 NOT needs True or False	NOT necesita Verdadero o Falso
@@ -11671,6 +11674,9 @@ Notes in these letters	Notas con estas letras
 %s  %s notes	%s  Notas %s
   Notes	  Notas
 Can't open this	No se puede abrir
+Picture Level	Nivel imagen
+Soft	Suave
+This picture is damaged	Esta imagen está dañada
 Official software	Software oficial
 On the computer, run	En el ordenador, ejecute
 Our software (faster)	Nuestro software (más rápido)

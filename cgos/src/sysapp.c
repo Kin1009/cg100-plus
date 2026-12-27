@@ -4,6 +4,7 @@
    is a black bar to x 378 with white text; 9 rows, so it scrolls, with a
    scrollbar at x 380-382). CG100+'s Full Screen sits in Display Settings. */
 #include "os.h"
+#include "backpic.h"
 #include "osfont.h"
 #include "sys_assets.h"
 #include "theme.h"
@@ -350,7 +351,7 @@ static void theme_keep(int t)
 /* The list is there with the theme t lit (TP_NEW: New Theme; TP_PRIDE: the section open; -1: the one in use). Returns 1: back to
    Display Settings, 0: HOME */
 static int pride_first(void) { return theme_pride(tp_cur) ? tp_cur : TH_FEMBOY; }
-static int theme_page_at(int at)
+static int theme_page_in(int at)
 {
     mytheme_load();
     if(theme_cur >= TH_CUSTOM) theme_set(theme_cur);    /* (its file may have changed) */
@@ -443,6 +444,13 @@ static int theme_page_at(int at)
     }
 }
 
+/* (moving through the themes shows them plain; the picture is back, fitted to the one in use, when the list is left) */
+static int theme_page_at(int at)
+{
+    int r = theme_page_in(at);
+    back_load();
+    return r;
+}
 static int theme_page(void) { return theme_page_at(-1); }
 void sys_preview(void) { draw_manager(); }      /* (mytheme.c) */
 
@@ -1173,7 +1181,7 @@ static os_next_t reset_page(void)
    them. Display Settings and CG100+ are drawn here: rows of 24 px as the System Manager's. A switch is
    Casio's toggle (OK flips it); a choice shows its value before the chevron and OK opens Casio's list
    popup (Theme: the picker). */
-enum { CK_PAGE, CK_LINE, CK_TOG, CK_LIST, CK_THEME, CK_FULL, CK_OFF };
+enum { CK_PAGE, CK_LINE, CK_TOG, CK_LIST, CK_THEME, CK_FULL, CK_OFF, CK_BACK, CK_BACKS };
 /* PG_POWER: Power Properties draws its own rows (above): these two are here for the tour. PG_TOUR + g: the tour's group g */
 enum { PG_DISPLAY, PG_CG, PG_OFF, PG_CURSOR, PG_POWER, PG_TOUR };
 /* V200ONB: the welcome tour's last page (onboard.c) opens these same rows in groups: tour is TG(group, place in it), hint its line there.
@@ -1198,6 +1206,8 @@ static cgrow_t const cg_all[] = {
     { "Selector Animation", PG_DISPLAY, CK_TOG, SI_SELANIM, TG(TG_MOVE, 2), "The lit bar glides from row to row" },   /* V200HOMETILE */
     { "Animation Speed", PG_DISPLAY, CK_LIST, SI_ANIMSPEED, TG(TG_MOVE, 3), "How long both of them take" },   /* V200ANIM: for both; only while one is on */
     { "Cursor", PG_DISPLAY, CK_OFF, SI_CARET, 0, NULL },                 /* V200CARET: a page of its own */
+    { "Background", PG_DISPLAY, CK_BACK, SI_BACKPIC, 0, NULL },          /* BACKPIC (backpic.c): a picture of one's own on every screen */
+    { "Picture Level", PG_DISPLAY, CK_BACKS, SI_BACKPIC, 0, NULL },        /* (while there is one) */
     { "Smooth Cursor", PG_CURSOR, CK_LIST, SI_CARET, TG(TG_CURSOR, 1), NULL },
     { "Blink", PG_CURSOR, CK_LIST, SI_CARETBLINK, TG(TG_CURSOR, 2), NULL },
     { "Shape", PG_CURSOR, CK_LIST, SI_CARETSHAPE, TG(TG_CURSOR, 3), NULL },
@@ -1289,6 +1299,8 @@ static bool cg_lit(int i) { return cg_rows[i]->kind != CK_LINE; }
 static char const *cg_value(cgrow_t const *r)
 {
     if(r->kind == CK_THEME) return theme_pal(theme_cur)->name;
+    if(r->kind == CK_BACK) return back_name();
+    if(r->kind == CK_BACKS) return back_strength();
     return r->kind == CK_LIST || r->kind == CK_OFF ? cg_list(r->item)->names[cg_now(r->item)] : NULL;
 }
 
@@ -1477,6 +1489,7 @@ static void cg_rows_build(int item)
            switch that changes nothing would only confuse */
         if(r->item == SI_LEVEL && r->kind == CK_LIST && !adv_count()) continue;
         if(r->item == SI_ANIMSPEED && !set_v[SI_MENUANIM] && !set_v[SI_SELANIM]) continue;     /* V200ANIM */
+        if(r->kind == CK_BACKS && !back_on()) continue;
         if(r->item == CG_HELP && r->kind == CK_PAGE && !set_v[SI_HELP]) continue;
         if(r->item == SI_NOTESHOME && r->kind == CK_TOG && !notes_home_can()) continue;
         if(r->item == SI_OFFFX && !off_pair(off_style(), FX_CRT)) continue; /* (Casio, Off: nothing of ours) */
@@ -1484,7 +1497,7 @@ static void cg_rows_build(int item)
     }
     cg_sel = 0;
     while(cg_sel < cg_n - 1 && !cg_lit(cg_sel)) cg_sel++;
-    for(int i = 0; i < cg_n; i++) if(cg_lit(i) && cg_rows[i]->item == item) cg_sel = i;
+    for(int i = 0; i < cg_n; i++) if(cg_lit(i) && cg_rows[i]->item == item && cg_rows[i]->kind != CK_BACKS) cg_sel = i;
 }
 
 /* a row that opens a page; true: HOME was pressed there */
@@ -1547,6 +1560,15 @@ static os_next_t cg_page(int page, int item)
             continue;
         }
         if(r->kind == CK_THEME) { if(!theme_page()) return GO_HOME; continue; }
+        if(r->kind == CK_BACKS) { if(PART_READY(apps, draw_cg)) back_choose_strength(draw_cg); continue; }
+        if(r->kind == CK_BACK) {            /* (Picture Level comes and goes with it) */
+            int const top = cg_top;
+            if(PART_READY(apps, draw_cg)) back_choose(draw_cg);
+            cg_rows_build(SI_BACKPIC);
+            cg_top = top;
+            cg_scroll();
+            continue;
+        }
         if(r->kind == CK_FULL || r->kind == CK_TOG) {
             if(k == K_RIGHT) continue;                       /* (a switch: OK, as Full Screen's was) */
             if(r->item == SI_BOOTSTART && set_v[SI_BOOTSTART] != 1 && sys_start_no(draw_cg)) continue;      /* V103POWER: it stays Off */
@@ -1557,7 +1579,7 @@ static os_next_t cg_page(int page, int item)
             if(r->item == SI_BOOTSTART) settings_files_later();     /* (and the start hook's entry) */
             else calc_save_settings();
             if(r->item == SI_HELP) { int const top = cg_top; cg_rows_build(SI_HELP); cg_top = top; cg_scroll(); }       /* (Open Help comes and goes) */
-            if(r->item == SI_GRAPHCOL) theme_graph_colours();     /* V110FILES */
+            if(r->item == SI_GRAPHCOL) { theme_graph_colours(); back_load(); }     /* V110FILES */
             if(r->item == SI_SELANIM) {                           /* V200HOMETILE (Animation Speed comes and goes with it) */
                 int top = cg_top;
                 cg_rows_build(SI_SELANIM);
