@@ -78,3 +78,10 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - The fork's `main` has newer upstream Python code than `casio-latest` (V210NUMPY: `time.monotonic` is already there). A small PR made by cherry-pick can conflict: regenerate `genhdr/` with `cgos/tools/mkmpy129.py`, don't merge it by hand.
 - `mp_obj_get_array()` took only real tuples and lists; it now takes `localtime()` and namedtuples too.
 - A test script in the Editor stops at 300 lines ("Invalid Data Size").
+
+## Python .mpy files (28 December 2026)
+
+- Make one on a computer: `pip install mpy-cross==1.29.0.post2`, then `mpy-cross mine.py`, no options. Any `mpy-cross` from 1.19 on makes version 6, which loads; native code is refused.
+- MicroPython's own `.mpy` loader trusts the file. Ours (`cgos/mpy129/mpyload.c`) checks the bytecode first. After an update of MicroPython, look for new opcodes and tell its `step()`, then run `mpytest.py`.
+- A sanitizer build of `pyharness129.c` prints nothing unless `ASAN_OPTIONS=detect_stack_use_after_return=0` is set. A test that only looks for errors then seems to pass, so look at one real output first.
+- When testing an `.mpy`, keep the `.py` of that name in another folder: the `.py` goes first, and the `.mpy` is never tried.
