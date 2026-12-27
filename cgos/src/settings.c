@@ -149,6 +149,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_BACKPIC]    = { "Background", NULL, T_TOG },         /* BACKPIC: a row of its own (sysapp.c) */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
+    [SI_DOTFILES]   = { "Hide Hidden Files", NULL, T_VALUE },   /* not a row (explorer.c) */
 };
 
 /* Each app's list, Casio's order (OS 02.20 frames) */

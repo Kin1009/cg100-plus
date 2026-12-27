@@ -3,8 +3,8 @@
 
    - The list is Casio's (folders first, the icon, the name, the size), with whole names. OK opens: a folder; a text in
      the editor (textedit.c); a drawing of Geometry's is loaded. A letter key goes to the next name that starts with it.
-   - TOOLS: Open, New File, New Folder, Copy, Move (then Paste Here in another folder), Rename, Delete, Detail, Sort.
-     DEL deletes too. Every delete asks.
+   - TOOLS: Open, New File, New Folder, Copy, Move (then Paste Here in another folder), Rename, Delete, Detail, Sort,
+     Hide Hidden Files (on: names that start with "." are not listed; kept). DEL deletes too. Every delete asks.
    - Care: CG100+'s own files and those that start it are only shown (fx_protected). A file is replaced only when the new
      one is written whole and read back (fx_save); a move deletes the original only after the copy was read back; a
      folder is copied or deleted only if everything in it can be. */
@@ -15,6 +15,7 @@
 #include "explorer.h"
 #include "cudb.h"
 #include "lock.h"
+#include "settings.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -44,6 +45,9 @@ static char held[FX_PATH + 1];          /* Copy, Move: the file or folder to pas
 static bool held_move, held_folder;
 
 static char const *const ok_cancel[2] = { "OK", "Cancel" };
+
+/* Names that start with "." are left out unless Tools > Hide Hidden Files is off */
+static bool hiding(void) { return !set_get(SI_DOTFILES); }
 
 //--- names -----------------------------------------------------------------------------
 
@@ -196,6 +200,7 @@ static int by_order(void const *a, void const *b)
     return c ? c : strcmp(x->name, y->name);
 }
 
+static bool dots(char const *n) { return !strcmp(n, ".") || !strcmp(n, ".."); }
 static void read_names(void)
 {
     char pat[FX_PATH + 3];
@@ -203,7 +208,8 @@ static void read_names(void)
     int n = file_find_all(pat, ent, LISTED), k = 0;
     more = n == LISTED;
     for(int i = 0; i < n; i++)
-        if(ent[i].name[0] != '@' && ent[i].name[0] != '.') ent[k++] = ent[i];      /* (the OS's own, and hidden ones) */
+        if(ent[i].name[0] != '@' && !dots(ent[i].name) && !(ent[i].name[0] == '.' && hiding()))     /* (the OS's own, and hidden ones) */
+            ent[k++] = ent[i];
     n_ent = k;
 }
 static void read_dir(void)
@@ -339,7 +345,6 @@ static void draw(void)
 //--- folders, everything in them ---------------------------------------------------------------
 
 typedef struct { int files, folders; uint32_t room; bool bad; } tree_t;     /* bad: something in it cannot be reached */
-static bool dots(char const *n) { return !strcmp(n, ".") || !strcmp(n, ".."); }
 static int list_in(char const *path, file_find_t **f)
 {
     char pat[FX_PATH + 3];
@@ -356,7 +361,7 @@ static void measure(char const *path, int level, int extra, int deeper, tree_t *
     for(int i = 0; i < n && !t->bad; i++) {
         char sub[FX_PATH + 1];
         if(dots(f[i].name)) continue;
-        if(f[i].cut || f[i].name[0] == '.' || f[i].name[0] == ' ' || !join(sub, path, f[i].name) || (int)strlen(sub) + extra > FX_PATH) { t->bad = true; break; }
+        if(f[i].cut || (f[i].name[0] == '.' && hiding()) || f[i].name[0] == ' ' || !join(sub, path, f[i].name) || (int)strlen(sub) + extra > FX_PATH) { t->bad = true; break; }
         t->room += (f[i].size + 4095) / 4096 * 4096;
         if(!f[i].folder) { t->files++; continue; }
         t->folders++;
@@ -662,16 +667,17 @@ static void open_one(void)
 
 static void tools(void)
 {
-    enum { T_PASTE, T_OPEN, T_FILE, T_FOLDER, T_COPY, T_MOVE, T_RENAME, T_DELETE, T_DETAIL, T_SORT, T_N };
+    enum { T_PASTE, T_OPEN, T_FILE, T_FOLDER, T_COPY, T_MOVE, T_RENAME, T_DELETE, T_DETAIL, T_SORT, T_HIDE, T_N };
     static char const *const name[T_N] = { "Paste Here", "Open", "New File", "New Folder", "Copy", "Move", "Rename",
-        "Delete", "Detail", "Sort" };
+        "Delete", "Detail", "Sort", "Hide Hidden Files" };
     popitem_t it[T_N];
     int id[T_N], n = 0;
     for(int i = 0; i < T_N; i++) {
         if(i == T_PASTE && !held[0]) continue;
-        if(!n_ent && i != T_PASTE && i != T_FILE && i != T_FOLDER) continue;
+        if(!n_ent && i != T_PASTE && i != T_FILE && i != T_FOLDER && i != T_HIDE) continue;
         id[n] = i;
-        it[n++] = (popitem_t){ name[i], NULL, i == T_FILE || i == T_SORT ? POP_CHEVRON : 0 };
+        it[n++] = (popitem_t){ name[i], NULL, i == T_FILE || i == T_SORT ? POP_CHEVRON
+            : i == T_HIDE ? hiding() ? POP_TOGGLE_ON : POP_TOGGLE_OFF : 0 };
     }
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
@@ -698,6 +704,14 @@ static void tools(void)
         strcpy(keep, ent[sel].name);
         int s = popup_choose("Sort", by, 3, sorted, draw);
         if(s >= 0) { sorted = s; qsort(ent, n_ent, sizeof *ent, by_order); light(keep); }
+        break; }
+    case T_HIDE: {
+        char keep[FILE_NAME_MAX + 1] = "";
+        if(n_ent) strcpy(keep, ent[sel].name);
+        set_v[SI_DOTFILES] = !set_v[SI_DOTFILES];
+        calc_save_settings();
+        sel = top = 0;
+        again(keep);
         break; }
     }
 }
