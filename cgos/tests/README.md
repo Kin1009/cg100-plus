@@ -109,6 +109,10 @@
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210usbscreenstest.py (V210USBSCREENS): the pages of USB Flash and OS Update in the simulator: each look, all six languages, the box at the end, + off
+- v210usbscreensemutest.py (V210USBSCREENS): the same pages on Casio's OS, 02.20 and 02.00: every picture on the panel from the choice to our screen is
+  one of them, to the pixel; the cable out at any moment, held keys, a low battery, a full storage; an unknown byte: Casio's pages. `v200usbtest.py`
+  keeps CG100+ on Casio's pages by such a byte (FILLER), so that the way out stays tested
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)

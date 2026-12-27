@@ -69,6 +69,10 @@ int cg_usb_cable(void);
 /* V200CABLE (lib/usbflash.h, lib/cable.h) */
 typedef enum { CG_USB_FLASH, CG_USB_UPDATE, CG_USB_RECEIVER, CG_USB_VIEWER } cg_usb_kind_t;
 bool cg_usb_session(cg_usb_kind_t kind);
+/* V210USBSCREENS: our pages in it. SIM_USB_OWN=<file>: each drawn, one after the other, 396 x 224 x 2 bytes; SIM_USB_SAID: how it ends */
+typedef enum { CG_PAGE_START, CG_PAGE_ON, CG_PAGE_SAVING, CG_PAGE_CASIO } cg_usb_page_t;
+uint16_t const *cg_usb_page(cg_usb_kind_t kind, cg_usb_page_t page);
+int cg_usb_said(void);
 typedef enum { CG_CABLE_OUT, CG_CABLE_IN, CG_CABLE_ASKING, CG_CABLE_LINKED, CG_CABLE_CASIO, CG_CABLE_SCREEN, CG_CABLE_SHOWN } cg_cable_t;
 cg_cable_t cg_cable_state(void);
 bool cg_remote_used(void);

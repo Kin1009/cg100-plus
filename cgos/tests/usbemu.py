@@ -75,6 +75,8 @@ func (e *Emulator) DeleteFile(name string) error {
 
 func (e *Emulator) PCLocked() uint32 { return e.cpu.pc }
 
+func (e *Emulator) PeekLocked(a uint32) uint32 { return e.mem.Read(a, 4) }
+
 // an OS function called while the OS waits for a key: the cable's event 0x756A posted, as its interrupt's handler does
 func (e *Emulator) OSCall(fn uint32, args ...uint32) error {
 	e.mu.Lock()

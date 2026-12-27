@@ -107,7 +107,9 @@ jobs = {
     'without': ours(PC + 'BACK wait=700 ' + LINK + 'wait=1200 HOME wait=900 ' + typing('without')),
     'with': ours(PC + 'BACK wait=700 ' + LINK + '3 wait=900 HOME wait=900 ' + typing('with') + SAID),
     # what a program that updates the OS sees and is told, from Casio's HOME, the box, System > Version > TOOLS. It only asks: nothing is written
-    'upd-casio': (E.FLASH, 'load=%s wait=500 pc=installer usb=0:1 wait=300 event=756A wait=2000 2 ' % CASIO + UPD + SAID),
+    # (V210USBSCREENS: Casio's busy sign, which reads the clock at every look, keeps the page from answering in the emulator. Our pages have no such sign;
+    # Casio's is put up with its own function that switches it off in place of 0x8007B4DE, PutDisp, and then it answers)
+    'upd-casio': (E.FLASH, 'load=%s wait=500 poke=800E9880:8005AECC pc=installer usb=0:1 wait=300 event=756A wait=2000 2 ' % CASIO + UPD + SAID),
     'upd-box': ours('pc=installer usb=0:1 wait=2000 2 ' + UPD + SAID),
     'upd-version': ours('pc=installer usb=0:1 wait=2000 BACK wait=700 TAN wait=1000 DOWN EXE wait=1000 panel=%s TOOLS wait=600 EXE ' % P('version') + UPD + 'panel=%s ' % P('version-9') + SAID),
     '200': (F200, 'load=%s wait=500 ' % S200 + PC + BOX + APPS + 'own=%s:%s pcshot=%s ' % (P('200'), usbemu.symbol('../build-cg/cgos', '_gint_vram'), P('200-pc')) + LINK.replace('CATALOG', 'HOME wait=900 CATALOG') + '3 wait=1000 mark=end ' + SAID),
@@ -174,7 +176,8 @@ b = bus('update')
 check('OS Update after it: the same; AC: Link again', b[:4] == ['on', 'choice', 'off', 'on'] and b[-2:] == ['off', 'end'] and 'FAULT' not in out['update'] and (pic('update-9')[:46] == pic('stop')[:46]).all(), b)
 told = {k: ([x for x in enumerated(k) if 'writes' not in x], [m.group(1) for m in re.finditer(r'^PC [\d.]+ ms (.*)$', out[k], re.M)]) for k in ('upd-casio', 'upd-box', 'upd-version')}
 check('OS Update from the box, and from System > Version > TOOLS: a computer sees and is told what it is from Casio\'s HOME',
-      told['upd-casio'] == told['upd-box'] == told['upd-version'] and len(told['upd-casio'][0]) >= 8 and len(told['upd-casio'][1]) >= 7, told)
+      told['upd-casio'] == told['upd-box'] == told['upd-version'] and len(told['upd-casio'][0]) >= 8 and len(told['upd-casio'][1]) >= 7
+      and all('0: ""' not in x for x in told['upd-casio'][1]) and any('02.20.0202' in x for x in told['upd-casio'][1]), told)
 check('... AC: Version again, as it was', (pic('version') == pic('version-9')).all() and pic('version').any() and not any('FAULT' in out[k] for k in told))
 b = bus('remote')
 check('Remote before it: our link off, then this, then our link again: never two', b[-9:] == ['screen', 'on', 'off', 'on', 'stop', 'off', 'wait', 'on', 'end'] and 'FAULT' not in out['remote'], b)

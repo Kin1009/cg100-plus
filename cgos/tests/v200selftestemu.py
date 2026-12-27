@@ -10,7 +10,7 @@ somebody who has files, variables, a history, a dark theme and another country (
             says after the crash that CG100+ ended in Spreadsheet
 5. full     that build with no room in the storage: the result is shown all the same, nothing of the user's is lost
 6. cable    put in during a run: it stops and says so
-7. OS 02.00 every screen as expected (V200SELFTEST found 288 names of the Catalog read from the wrong place there: osfont.c, os_rom)
+7. OS 02.00 twice, without Further Maths and without others (all of it is too much for its storage): no screen is wrong (V200SELFTEST found 288 names of the Catalog read from the wrong place there: osfont.c, os_rom)
 8. parts    without Physics, and with giac's file: what needs Physics is named as that, nothing is called wrong
     python3 tests/v200selftestemu.py [-v] [part ...]
 PRIVATE: the emulator's states are Casio's. Prints 'passed N of M'."""
@@ -149,12 +149,15 @@ if want('good') or want('AC') or want('battery') or want('cable'):
     good = ex.submit(lambda: drv(ME, START + steps + TO_LOG(tmp('good'))))
 
 
-def on_200():
-    out = tmp('200')
-    # (its storage is the 4.7 MB one, and all the parts fill it to the last sector: then Calculate can't keep its history, which is an error that
-    # the self-test tells. Those that are still being made stay out of it, as in an installer: parts-info.json, "listed")
+# (its storage is the 4.7 MB one, and all the parts don't fit in it: with too little left Calculate can't keep its history, an error that the
+# self-test tells. So twice, each time without other parts; those that are still being made stay out, as in an installer: parts-info.json, "listed")
+OUT_200 = {'200': {'CGFURTH.CGP'}, '200b': {'CGDOCS.CGP', 'CGCAS.CGP', 'CGGCSE.CGP'}}
+
+
+def on_200(name):
+    out = tmp(name)
     made = {f for f, i in json.load(open('../parts-info.json'))['parts'].items() if not i.get('listed', True)}
-    puts = ['put=%s:%s' % f for f in partfiles.of(G3A) if f[1] not in made]
+    puts = ['put=%s:%s' % f for f in partfiles.of(G3A) if f[1] not in made | OUT_200[name]]
     keys = 'boot wait=2000 put=%s:mpm.bin %s put=%s:CGOS.g3a launch=CGOS.g3a wait=2500 %s wait=1000 ' % (E.MPM, ' '.join(puts), G3A, ' '.join(E.TOUR_START_OFF))
     return usbemu.drv(usb.result(), W, F200, keys + START + 'wait=200000 own=%s.png:%s' % (out, usbemu.symbol('../build-cg/cgos', '_gint_vram')))      # (its display is black in the emulator)
 
@@ -167,7 +170,7 @@ def some_parts():
 
 less = ex.submit(some_parts) if want('parts') and os.path.exists(partfiles.GIAC_FILE) else None
 if want('parts') and not less: check('parts: giac has been built (tools/build-giac.sh)', False)
-old = ex.submit(on_200) if want('200') else None
+old = {n: ex.submit(on_200, n) for n in OUT_200} if want('200') else {}
 if bad_build:
     BAD = bad_build.result()
     check('the build with the faults is made', BAD)
@@ -270,16 +273,22 @@ if less:
     check('parts: giac was there', os.path.exists(d + '/CGGIAC.CGP') and not os.path.exists(d + '/CGPHYS.CGP'))
 
 # 7 -------------------------------------------------------------------------------------------------------------------------------------
-if old:
-    s = old.result()
-    d = tmp('200')
-    # the first line as the 02.20 run has it (that page is in another theme: only what is text counts)
-    ink = lambda x: np.abs(x.astype(int) - int(np.median(x))) > 90
-    a = ink(np.asarray(Image.open(d + '.png').convert('L').crop((10, 54, 300, 74)))) if os.path.exists(d + '.png') else None
-    g = np.asarray(Image.open(tmp('good') + '.png').convert('L')) if want('good') else None        # (the OS's 384 x 216 of the 396 x 224)
-    b = max((ink(g[y:y + 20, x:x + 290]) for x in range(9) for y in range(44, 60)), key=lambda q: (q == a).mean()) if want('good') and a is not None else None
-    check('02.00: all screens as expected', a is not None and a.sum() > 300 and (b is None or (a == b).mean() > 0.99), (s[-300:], a is not None and int(a.sum()), a is not None and b is not None and float((a == b).mean())))
-for n in ('good', '200', 'cable', 'cablein', 'cablein-back', 'fault', 'fault-crash', 'fault-after', 'full', 'full-crash', 'ac10'):
+def lines_200(png):
+    """its page: "253 of 261 screens are as expected.", "4 checks need a part that isn't installed.", the time, the build, the OS. A check with another
+    screen or an error has a line that begins with "- " there: (how many lines, which of them are such)"""
+    if not os.path.exists(png): return 0, []
+    a = np.asarray(Image.open(png).convert('L')).astype(int)
+    ink = np.abs(a - int(np.median(a[52:, 12:]))) > 90
+    text = [y for y in range(53, 216) if ink[y, 12:380].any()]
+    lines = [ink[y:y + 16, 12:24] for y in text if y - 1 not in text and ink[y:y + 16, 12:300].sum() > 100]
+    return len(lines), [i for i, l in enumerate(lines) if l.any(1).sum() < 5]
+
+
+for name, job in old.items():
+    s = job.result()
+    n, dash = lines_200(tmp(name) + '.png')
+    check('02.00, without %s: 5 lines, no wrong screen and no error among them' % ' '.join(sorted(OUT_200[name])), n == 5 and not dash, (s[-300:], n, dash))
+for n in ('good', '200', '200b', 'cable', 'cablein', 'cablein-back', 'fault', 'fault-crash', 'fault-after', 'full', 'full-crash', 'ac10'):
     if os.path.exists(tmp(n) + '.png'): shutil.copy(tmp(n) + '.png', W + '/%s.png' % n)
 print('v200selftestemu: passed %d of %d' % (passed, total))
 sys.exit(passed != total)

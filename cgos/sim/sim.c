@@ -819,6 +819,7 @@ cg_cable_t cg_cable_state(void)
     return cg_usb_cable() != 1 ? CG_CABLE_OUT : cg_remote_connected() ? CG_CABLE_LINKED : CG_CABLE_ASKING;
 }
 
+int cg_usb_said(void) { char const *s = getenv("SIM_USB_SAID"); return s ? (int)strtol(s, NULL, 0) : 0; }
 /* V200CABLE: the page it starts from as a frame of its own; the session is Casio's: only said */
 bool cg_usb_session(cg_usb_kind_t kind)
 {
@@ -836,6 +837,16 @@ bool cg_usb_session(cg_usb_kind_t kind)
         FILE *f = fopen(page, "wb");
         if(f) { fwrite(gint_vram, 2, DWIDTH * DHEIGHT, f); fclose(f); }
     }
+    /* V210USBSCREENS: our pages, in the calculator's order: the later ones are made first (SIM_USB_OWN=<file>: as they will be on the panel) */
+    char const *own = getenv("SIM_USB_OWN");
+    FILE *of = own ? fopen(own, "wb") : NULL;
+    static uint8_t const order[] = { CG_PAGE_ON, CG_PAGE_SAVING, CG_PAGE_START };
+    for(int i = kind == CG_USB_FLASH ? 0 : 2; i < 3; i++) {
+        uint16_t const *p = cg_usb_page(kind, order[i]);
+        if(p && i == 2) p = theme_ready_frame();
+        if(p && of) fwrite(p, 2, DWIDTH * DHEIGHT, of);
+    }
+    if(of) fclose(of);
     if(kind != CG_USB_FLASH) return true;
     char const *f = getenv("SIM_USB_FILE");
     char const *colon = f ? strrchr(f, ':') : NULL;

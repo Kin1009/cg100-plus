@@ -2579,6 +2579,7 @@ AC = ⑥0 AB: parallel, and both from A	AC = ⑥0 AB: evenwijdig, en beide vanui
 AC and its length |AC|	AC en de lengte |AC|
 AC stops a script. After an error, Editor opens at the line it is in	AC stopt een script. Na een fout opent Editor bij de regel met de fout
 AC, Oscilloscope	AC, oscilloscoop
+AC: cancel	AC: annuleren
 AC: leave CG100+	AC: CG100+ afsluiten
 AC: rms, Oscilloscope	Wisselstroom: rms, scoop
 AC=k AB, the same k in every part	AC=k AB, dezelfde k in elk deel
@@ -5876,6 +5877,7 @@ Eigenvectors: v1 first	Eigenvectoren: eerst v1
 Either	Of
 Either can be first: 2×⑥0×⑥1 = ⑥2	Elk van beide kan eerst: 2×⑥0×⑥1 = ⑥2
 Either or both: P(%s∪%s)	Eén of beide: P(%s∪%s)
+Eject it there when you are done	Werp het daar uit als u klaar bent
 Ejection Fraction	Ejectiefractie
 Ejection Fraction (list)	Ejectiefractie
 Ejection fraction, EF	Ejectiefractie, EF
@@ -7576,6 +7578,7 @@ Geometry, Financial	Meetkunde, Financieel
 Geostationary: 24 h, above the equator	Geostationair: 24 h, boven de evenaar
 Gets less steep\twider towards the top	Wordt minder steil\tbreder naar boven
 Gets steeper\tnarrower towards the top	Wordt steiler\tsmaller naar boven
+Getting the drive ready	Station wordt voorbereid
 Gibbs Free Energy	Vrije energie van Gibbs
 Gibbs Free Energy (list)	Gibbsenergie
 Gibbs change ΔG	Gibbsverandering ΔG
@@ -8786,6 +8789,7 @@ It is 1-λ+λg'(root) = %s	Het is 1-λ+λg'(wortel) = %s
 It is 2 more than a multiple of 4: a difference of two squares never is	Het is 2 meer dan een veelvoud van 4: een verschil van twee kwadraten is dat nooit
 It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	Dit is MicroPython 1.29, nieuwer dan dat van Casio. Scripts voor de Python van Casio werken als voorheen
 It is a	Het is
+It is a drive on the computer now	Het is nu een station op de computer
 It is a factor	Het is een factor
 It is a factor, so f=0	Het is een factor, dus f=0
 It is a particle: its size does not matter and it does not spin	Het is een puntmassa: de grootte telt niet en het tolt niet
@@ -9167,6 +9171,7 @@ KE gained = elastic energy lost - work against friction	Kin. en. gewonnen = elas
 KE of each particle	Ek van elk deeltje
 KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 met m in kg, v=d/t
 Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (het volume valt weg: mol volstaat)
+Keep the calculator on	Laat de rekenmachine aan
 Keep the one the question allows (a whole number, positive)	Houd wat de vraag toelaat (een geheel getal, positief)
 Keep the side above it	Houd de kant erboven
 Keep the side below it	Houd de kant eronder
@@ -14552,6 +14557,7 @@ Start speed	Beginsnelheid
 Start speed U	Beginsnelheid U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Beginsnelheid: ⑥0 cos %s erlangs, ⑥0 sin %s ervandaan
 Start t	Begin-t
+Start the update there	Start daar de update
 Start using CG100+	Start
 Start v	Begin-v
 Start v, Start s: to find c first	Begin-v, begin-s: om eerst c te vinden
@@ -16714,6 +16720,7 @@ This one needs types A and B in numbers	Hier zijn soort A en B in getallen nodig
 This rate does not give the letter	Deze snelheid geeft de letter niet
 This subject isn't installed	Dit vak is niet geïnstalleerd
 This substitution doesn't turn f into an integral in u alone	Deze substitutie geeft geen integraal in alleen u
+This takes a few seconds	Dit duurt enkele seconden
 This total does not fit	Dit totaal past niet
 This value must be a whole number	Deze waarde moet een geheel getal zijn
 This variable is empty: give it a dimension first	Deze variabele is leeg: geef eerst een dimensie op
@@ -17682,6 +17689,7 @@ Up: the column's bottom number	Verticaal: het onderste getal
 Up: the pulls hold the weight	Omhoog: de trekkrachten dragen het gewicht
 Up: the table's force = mg	Verticaal: de kracht van de tafel = mg
 Up: u=%s, a=−%s, s=%s at landing	Verticaal: u=%s, a=−%s, s=%s bij landing
+Updating the memory	Geheugen wordt bijgewerkt
 Upper %1 is %2σ above μ	Bovengrens %1 ligt %2σ boven μ
 Upper - lower	Boven - onder
 Upper T\xf7e	Bovenste T\xf7e
@@ -18037,7 +18045,7 @@ WHILE needs something true or false	WHILE heeft iets nodig dat waar of onwaar is
 WPA2 encryption, SSID broadcast off, MAC address allow list	WPA2-versleuteling, SSID niet uitzenden, lijst met toegestane MAC-adressen
 WPredecessors	WVoorgangers
 Waiting for the cable	Wacht op de kabel
-Waiting for the computer	Wacht op de computer
+Waiting for the computer	Wachten op de computer
 Walk twice: %s	Twee keer lopen: %s
 Wall along	Muur langs
 Wanted	Gewenst

@@ -269,9 +269,13 @@ The rules:
    (one in 10 s) plugged in a device that nobody answered. Now the bit is cleared before `usb_close()`, `cg_os_run()` checks it after every call,
    and the module's clock goes off at the next key wait.
 3. **The link opens only from a key wait**, never while CG100+ starts, restarts, saves or leaves; at least 100 ms after it was closed, so that a computer sees it go.
-4. **Casio's screens are Casio's whole screen.** Casio draws 384 x 216 from the panel's first row; CG100+'s frame is in the middle, 4 rows lower, or fills the glass, in
-   a theme. So the choice is CG100+'s own box, over the screen it belongs to; then an empty page is put up exactly where Casio draws, in Casio's
-   colours, and Casio's code goes on from it. Its pop-up is skipped: the function is copied to RAM with that one call answered.
+4. **A session's pages are CG100+'s, its work is Casio's.** (V210USBSCREENS) Casio's code draws as it goes. `own_make()` in `lib/usbflash.c` copies whole blocks of that code
+   to RAM (four for USB Flash, two for OS Update), and in the copies only the addresses of calls are others: what drew goes to `lib/usbpages.S`, which does nothing, puts a
+   finished page up with the OS's own push, or notes what Casio would have said. All that talks to the computer or writes the storage is called where it is. The pages are
+   made before the session (`cg_usb_page()`, in `cgos/src/usblink.c`): no code of ours runs from flash while a computer may write it. Every block, and the one OS function
+   called by a new address, is checked by its bytes first. A byte that isn't known, no memory, + off, an add-in without `cg_usb_page()`: Casio's own pages, as before: an
+   empty page is put up exactly where Casio draws (384 x 216 from the panel's first row), in Casio's colours, and Casio's code goes on from it. What stays Casio's always:
+   the page once a computer writes the OS.
 5. Every opening, closing, session and change of the cable is noted in RAM with its time: `cg100-remote log` prints it.
 
 A session is `cg_usb_session(kind)` (`lib/usbflash.h`); a new kind is a line in its table and a row in `cgos/src/usblink.c`.

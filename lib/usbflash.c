@@ -112,17 +112,19 @@ int cg_usb_cable(void)
     return in;
 }
 
-/* size bytes of RAM that needs no mapping, on a cache line: its address through the cache, 0 if there is none. Kept for good */
-static uint32_t physical(int size)
+/* size bytes of RAM that needs no mapping, on a cache line: its address through the cache, 0 if there is none. raw: what to kfree() */
+static uint32_t physical_raw(int size, void **raw)
 {
     static char const *const arenas[] = { "_ld1", "_ld2", "_ostk" };
     for(unsigned i = 0; i < sizeof arenas / sizeof *arenas; i++) {
         void *p = kmalloc_get_arena(arenas[i]) ? kmalloc(size + 64, arenas[i]) : NULL;
-        if((uintptr_t)p >> 29 == 4) return ((uint32_t)(uintptr_t)p + 31) & ~31u;
+        if((uintptr_t)p >> 29 == 4) { *raw = p; return ((uint32_t)(uintptr_t)p + 31) & ~31u; }
         if(p) kfree(p);
     }
     return 0;
 }
+/* ... kept for good */
+static uint32_t physical(int size) { void *raw; return physical_raw(size, &raw); }
 /* written: past the cache from here on */
 static uint32_t uncached(uint32_t at, int size)
 {
@@ -149,6 +151,135 @@ static uint32_t flash_only(usb_os_t const *o)
     *(uint32_t *)(void *)(d + o->popup) = run + DIALOG_LEN;
     *(uint32_t *)(void *)(d + o->chosen) = run + DIALOG_LEN + 4;
     return uncached(at, DIALOG_LEN + sizeof stub);
+}
+
+//--- The add-in's own pages (V210USBSCREENS, usbpages.S) --------------------------------
+
+/* Casio's code draws its pages as it goes: tips, "Preparing USB", "Updating Main Memory", "Complete!". An add-in that has pages of its own
+   (cg_usb_page) gets a session in which that code runs from copies in RAM, whole blocks of it, where only the addresses of what draws
+   are others: usbpages.S's, which do nothing, put a finished page up, or note what Casio would have said. Everything else, all that
+   talks to the computer or writes the storage, is called where it is, by the same addresses as ever. A block is copied only if all its
+   bytes are the known ones, and in those the words changed are the calls' addresses and nothing else (tests/v210usbscreenstest.py looks) */
+enum { B_ASK, B_SESSION, B_LOOP, B_FILES, BLOCKS };
+typedef struct { uint32_t at; uint16_t len; uint32_t fnv; } block_t;
+typedef struct {
+    block_t block[BLOCKS];              /* the two functions of usb_os[]; prepare, wait, save; the wait; the files of the main memory */
+    uint32_t putdisp, tips, popup, key;
+    uint32_t session, prepare, loop, page, save;
+    uint32_t inner;                     /* in B_FILES, called by its address: draws too */
+    uint32_t progress, complete, terminated, error, failed;
+} usb_pages_t;
+/* the OS's busy sign, the ring of dots at the right of its status bar: off (8 bytes, the same in both). It comes on by itself, at a step of
+   the key wait and of every look for AC. (What Casio calls before a long work, 02.20 0x8007E28A, is not it: that lets AC stop the work) */
+#define BUSY_OFF     0x8005AECCu
+#define BUSY_OFF_FNV 0xb576abe7u
+static usb_pages_t const usb_pages[] = {        /* as usb_os[] */
+    { { { 0x800E9310, 0x5F0, 0x02eed85e }, { 0x802A76C0, 0x610, 0x317bd073 }, { 0x802B6358, 0x3F4, 0x948d5526 }, { 0x802C3E9C, 0x634C, 0x0d97ec4e } },
+      0x8007B4DE, 0x802A2404, 0x80306764, 0x8022D6A2,
+      0x802A76C2, 0x802C4A70, 0x802B64C0, 0x802A2644, 0x802C65F2, 0x802C78A2,
+      0x802FEBD8, 0x801B50EC, 0x80304546, 0x801B4FD6, 0x802C9B64 },
+    { { { 0x800E7988, 0x584, 0xa192e585 }, { 0x802439FC, 0x610, 0x4fda3d08 }, { 0x80252690, 0x3F4, 0xb782b23c }, { 0x80260088, 0x6340, 0xa8bc9c51 } },
+      0x8007A2D4, 0x8023E740, 0x802A1C80, 0x801D2BBA,
+      0x802439FE, 0x80260C00, 0x802527F8, 0x8023E980, 0x802627D2, 0x80263A82,
+      0x8029A534, 0x8015BB04, 0x8029FDA6, 0x8015B9EE, 0x80265D44 },
+};
+extern char const cg_usbpages_code[], cg_usbpages_words[], cg_usbpages_end[];
+extern char const cg_up_nothing[], cg_up_one[], cg_up_key[], cg_up_progress[], cg_up_error[], cg_up_failed[], cg_up_complete[],
+    cg_up_terminated[], cg_up_loop[], cg_up_save[];
+typedef struct { uint32_t putdisp, busy_off, loop, save, on, saving, said; } words_t;
+
+__attribute__((weak)) uint16_t const *cg_usb_page(cg_usb_kind_t kind, cg_usb_page_t page) { (void)kind; (void)page; return NULL; }
+static int said;
+int cg_usb_said(void) { return said; }
+
+static void swap(uint32_t at, int len, uint32_t from, uint32_t to)
+{
+    for(uint32_t *p = (uint32_t *)(uintptr_t)at; len > 0; len -= 4, p++) if(*p == from) *p = to;
+}
+
+/* a page as usbpages.S reads it: the middle 384 columns, the first 216 rows, where the OS has its screen. NULL: count only */
+static int pack(uint16_t const *frame, uint16_t *out)
+{
+    int n = 0, run = 0;
+    uint16_t c = 0;
+    for(int y = 0; y < 216; y++) for(int x = 0; x < 384; x++) {
+        uint16_t p = frame[DWIDTH * y + (DWIDTH - 384) / 2 + x];
+        if(run && p == c && run < 0xFFFF) { run++; continue; }
+        if(run) { if(out) { out[n] = (uint16_t)run; out[n + 1] = c; } n += 2; }
+        c = p;
+        run = 1;
+    }
+    if(out) { out[n] = (uint16_t)run; out[n + 1] = c; }
+    return n + 2;
+}
+
+typedef struct { void *code, *page[2]; uint32_t ask; words_t *words; } own_t;
+static void own_free(own_t *w)
+{
+    for(int i = 0; i < 2; i++) if(w->page[i]) kfree(w->page[i]);
+    if(w->code) kfree(w->code);
+}
+/* false: Casio's pages (no pages here, a byte that isn't known, no memory) */
+static bool own_make(own_t *w, usb_os_t const *o, cg_usb_kind_t kind)
+{
+    usb_pages_t const *g = &usb_pages[o - usb_os];
+    int const stubs = (int)(cg_usbpages_end - cg_usbpages_code), blocks = kind == CG_USB_FLASH ? BLOCKS : B_LOOP;
+    uint32_t to[BLOCKS] = { 0 };
+    int size = (stubs + 31) & ~31;
+    *w = (own_t){ 0 };
+    if(fnv1a(BUSY_OFF, 8) != BUSY_OFF_FNV) return false;
+    for(int i = 0; i < blocks; i++) {
+        if(fnv1a(g->block[i].at, g->block[i].len) != g->block[i].fnv) return false;
+        size += (g->block[i].len + 31) & ~31;
+    }
+    uint32_t at = physical_raw(size, &w->code), s = at;
+    if(!at) return false;
+    memcpy((void *)(uintptr_t)s, cg_usbpages_code, stubs);
+    w->words = (words_t *)(uintptr_t)(s + (uint32_t)(cg_usbpages_words - cg_usbpages_code));
+    uint32_t a = s + (((uint32_t)stubs + 31) & ~31u);
+    for(int i = 0; i < blocks; i++) {
+        to[i] = a;
+        memcpy((void *)(uintptr_t)a, (void const *)(uintptr_t)g->block[i].at, g->block[i].len);
+        a += (g->block[i].len + 31u) & ~31u;
+    }
+#define STUB(NAME) (s + (uint32_t)(cg_up_##NAME - cg_usbpages_code))
+#define MOVED(I, F) (to[I] + ((F) - g->block[I].at))
+    struct { uint8_t block; uint32_t from, to; } const ch[] = {
+        { B_ASK, g->popup, STUB(one) }, { B_ASK, g->key, STUB(key) }, { B_ASK, g->tips, STUB(nothing) },
+        { B_ASK, g->putdisp, STUB(progress) }, { B_ASK, g->error, STUB(error) },
+        { B_ASK, g->complete, STUB(complete) }, { B_ASK, g->terminated, STUB(terminated) }, { B_ASK, g->session, MOVED(B_SESSION, g->session) },
+        { B_SESSION, g->putdisp, STUB(progress) },
+        /* USB Flash alone from here */
+        { B_SESSION, g->prepare, MOVED(B_FILES, g->prepare) }, { B_SESSION, g->loop, STUB(loop) }, { B_SESSION, g->save, STUB(save) },
+        { B_LOOP, g->page, STUB(nothing) }, { B_FILES, g->progress, STUB(progress) }, { B_FILES, g->error, STUB(error) },
+        { B_FILES, g->failed, STUB(failed) }, { B_FILES, g->inner, MOVED(B_FILES, g->inner) },
+    };
+    int const n = kind == CG_USB_FLASH ? (int)(sizeof ch / sizeof *ch) : 9;
+    for(int i = 0; i < n; i++) swap(to[ch[i].block], g->block[ch[i].block].len, ch[i].from, ch[i].to);
+    *w->words = (words_t){ g->putdisp, BUSY_OFF, 0, 0, 0, 0, 0 };
+    if(kind == CG_USB_FLASH) {
+        w->words->loop = MOVED(B_LOOP, g->loop);
+        w->words->save = MOVED(B_FILES, g->save);
+    }
+    w->ask = MOVED(B_ASK, kind == CG_USB_FLASH ? o->dialog : o->update);
+    /* the pages that come later, as they will be on the panel; then the one it starts from, which stays up until the first of them */
+    bool ok = true;
+    for(int i = 0; ok && i < (kind == CG_USB_FLASH ? 2 : 0); i++) {
+        uint16_t const *f = cg_usb_page(kind, i ? CG_PAGE_SAVING : CG_PAGE_ON);
+        int len = f ? pack(f, NULL) * 2 : 0;
+        uint32_t p = f ? physical_raw(len, &w->page[i]) : 0;
+        if(!(ok = p != 0)) break;
+        pack(f, (uint16_t *)(uintptr_t)p);
+        for(uint32_t l = p; l < p + (uint32_t)len + 32; l += 32) __asm__ volatile("ocbwb @%0" :: "r"(l) : "memory");
+        *(i ? &w->words->saving : &w->words->on) = p;
+    }
+    ok = ok && cg_usb_page(kind, CG_PAGE_START);
+    if(!ok) { cg_usb_page(kind, CG_PAGE_CASIO); own_free(w); return false; }
+    /* run through the cache, as the parts of an add-in: written back, and nothing older in the instruction cache */
+    for(uint32_t l = at; l < at + (uint32_t)size; l += 32) __asm__ volatile("ocbwb @%0" :: "r"(l) : "memory");
+    __asm__ volatile("synco" ::: "memory");
+    for(uint32_t l = at; l < at + (uint32_t)size; l += 32) __asm__ volatile("icbi @%0" :: "r"(l) : "memory");
+    return true;
 }
 
 //--- An add-in that runs from flash (usbguard.S) ---------------------------------------
@@ -213,11 +344,14 @@ bool cg_usb_session(cg_usb_kind_t kind)
     static char const *const began[] = { "Casio: USB Flash", "Casio: OS Update" }, *const ended[] = { "USB Flash ended", "OS Update ended" };
     if(cg_files_sandbox || !o || (kind != CG_USB_FLASH && kind != CG_USB_UPDATE && kind != CG_USB_RECEIVER && kind != CG_USB_VIEWER)) return false;
     if(kind == CG_USB_RECEIVER || kind == CG_USB_VIEWER) return cg_screen_start(kind == CG_USB_VIEWER);       /* none of Casio's code: it goes on beside the add-in */
-    uint32_t f = kind == CG_USB_FLASH ? flash_only(o) : o->update, run = 0;
+    own_t w;
+    bool const own = own_make(&w, o, kind);         /* V210USBSCREENS: with the add-in's pages, or Casio's */
+    uint32_t f = own ? w.ask : kind == CG_USB_FLASH ? flash_only(o) : o->update, run = 0;
     int arg = kind == CG_USB_FLASH ? 0 : 4;
+    said = 0;
     if(!f) return false;
-    page_to_os();           /* (first: an add-in in flash then reads its whole file, up to a second) */
-    if(cg_flash_mode() && !(run = guard_make(o, (int (*)(int))(uintptr_t)f, arg))) return false;
+    if(!own) page_to_os();  /* (first: an add-in in flash then reads its whole file, up to a second) */
+    if(cg_flash_mode() && !(run = guard_make(o, (int (*)(int))(uintptr_t)f, arg))) { if(own) own_free(&w); return false; }
     /* no key held into it: the OS takes a key still down as pressed (02.20 0x8C0788C0) */
     key_wait_release();
     /* and a key held during an earlier file call (OK, opening My files: the
@@ -230,6 +364,10 @@ bool cg_usb_session(cg_usb_kind_t kind)
     if(run) cg_os_run(GINT_CALL((void *)(uintptr_t)run,
         (void *)(uintptr_t)(((run - 80 - sizeof(guard_t)) & 0x1FFFFFFFu) | 0xA0000000u)));
     else cg_os_run(GINT_CALL((void *)(uintptr_t)f, arg));
+    if(own) {
+        said = (int)w.words->said;
+        own_free(&w);
+    }
     cg_cable_note(ended[kind]);
     cg_cable_casio(false);
     return true;

@@ -53,7 +53,7 @@ gcsestattest 61 4 4 image
 giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 39 51 0 image private
-groupstest 88 0 13
+groupstest 97 0 16
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -270,7 +270,7 @@ v200syruptest 86 0 2
 v200teartest 0 235 0 image
 v200timetest 90 0 4
 v200triangletest 76 0 4
-v200usbtest 0 158 0 emulator
+v200usbtest 0 163 0 emulator
 v200uxsearchtest 21 0 65
 v200uxtasktest 97 3 3 image
 v201cachetest 0 8 0 emulator loader
@@ -286,6 +286,8 @@ v211usbtest 320 0 25
 v210doctest 87 0 6
 v210notesemutest 0 0 0 image
 v210notestest 118 0 6
+v210usbscreensemutest 0 77 0 image
+v210usbscreenstest 49 5 1 image
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

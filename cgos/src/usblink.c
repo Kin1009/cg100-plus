@@ -10,6 +10,7 @@
    take, so Full Screen waits as long as it is on (set_full_waits): the computer gets all of the screen, not its middle.
 
    The app was Kin1009's idea (PR #149, "USB1"); the pictures are tools/mklink.py's. */
+#include <stdio.h>
 #include "os.h"
 #include "osfont.h"
 #include "lang.h"
@@ -99,8 +100,67 @@ static int cable_look(bool start)
 }
 static bool cable_gone(void) { return cable_look(false) == 0; }
 
-/* Casio's screens are 384 x 216 with its status bar: ours of the screen it opens from, and nothing under it. Not shown
-   from here: lib/usbflash.c puts it where Casio's is */
+//--- The pages of a session (V210USBSCREENS) ----------------------------------------------
+
+/* What is on the screen while Casio's code runs: these, in Casio's place (lib/usbflash.c). Link's look: its title, its picture, and what to
+   do. Every line is short enough for one row in every language. The status bar and the rest are the same on all of them: the OS puts the later
+   ones up, the middle 384 x 216 of the screen */
+static void usb_page_draw(cg_usb_kind_t kind, int page)
+{
+    static char const *const flash[][2] = {
+        { "Getting the drive ready", "This takes a few seconds" },
+        { "It is a drive on the computer now", "Eject it there when you are done" },
+        { "Updating the memory", "Keep the calculator on" },
+    }, *const update[2] = { "Waiting for the computer", "Start the update there" };
+    char const *const *t = kind == CG_USB_FLASH ? flash[page] : update;
+    assets_unpack_img(&img_link_pics);
+    os_clear();
+    os_status(&img_sys_status);
+    char const *title = kind == CG_USB_FLASH ? "USB Flash" : "OS Update";       /* (Portuguese: Atualizar sistema operativo) */
+    os_text(FR_X, FR_Y + 24, os_text_width(OSF_MATH, title) > OS_W ? OSF_LARGE : OSF_MATH, 0x001f, title);
+    dsubimage((DWIDTH - 84) / 2, FR_Y + 66, &img_link_pics, 0, (kind == CG_USB_FLASH ? 0 : 96) + 6, 84, 36, DIMAGE_NONE);
+    for(int i = 0; i < 2; i++) os_text((DWIDTH - os_text_width(OSF_MENU, t[i])) / 2, FR_Y + 118 + 22 * i, OSF_MENU, OS_BLACK, t[i]);
+    if(kind == CG_USB_FLASH) return;
+#ifndef M2_HOST
+    char const *v = cg_os_version();
+#else
+    char const *v = "02.20.0000";
+#endif
+    char s[24];
+    snprintf(s, sizeof s, "OS %.5s", v ? v : "");
+    os_text((DWIDTH - os_text_width(OSF_MENU, s)) / 2, FR_Y + 168, OSF_MENU, 0x7bef, s);
+    os_text((DWIDTH - os_text_width(OSF_MENU, "AC: cancel")) / 2, FR_Y + 190, OSF_MENU, 0x7bef, "AC: cancel");
+}
+
+static void casio_page(void (*behind)(void));
+static void state_look(bool start);
+static void (*session_behind)(void);
+uint16_t const *cg_usb_page(cg_usb_kind_t kind, cg_usb_page_t page)
+{
+    if(!os_extras) return NULL;
+    if(page == CG_PAGE_CASIO) { casio_page(session_behind); return NULL; }
+    theme_dirty(0, DHEIGHT - 1);
+    usb_page_draw(kind, page);
+    if(page == CG_PAGE_START) { dupdate(); return gint_vram; }
+    return theme_make_ready() ? theme_ready_frame() : NULL;
+}
+
+/* What Casio would have said at the end, in our own box */
+static void usb_say(int said)
+{
+    static struct { uint8_t n; char const *text; } const err[] = { { 4, "Memory ERROR" }, { 10, "Com ERROR" }, { 11, "Transmit ERROR" }, { 12, "Receive ERROR" },
+        { 13, "Memory Full" }, { 42, "Storage Memory Full" }, { 43, "Data ERROR" }, { 58, "USB Connect ERROR" } };
+    if(!said) return;
+    session_behind();           /* (the session's page is still on the panel: the box comes up over our screen) */
+    dupdate();
+    if(said == 1) { popup_complete("Complete!", session_behind); return; }
+    char const *t = said == 2 ? "Terminated!" : said == 0x200 ? "Data conversion failed." : "Com ERROR";
+    for(unsigned i = 0; i < sizeof err / sizeof *err; i++) if(said == 0x100 + err[i].n) t = err[i].text;
+    popup_message(t, NULL, session_behind);
+}
+
+/* Casio's own pages, where ours can't be (an unknown byte, no memory). They are 384 x 216 with its status bar: ours of the screen it opens
+   from, and nothing under it. Not shown from here: lib/usbflash.c puts it where Casio's is */
 static void casio_page(void (*behind)(void))
 {
     bool full = os_full_screen;
@@ -116,6 +176,7 @@ static void casio_session(cg_usb_kind_t kind, void (*behind)(void))
 {
     ELOG(elog_flush);           /* V101CRASH: the error log is in storage before the computer reads it */
     os_save_now();
+    session_behind = behind;
     casio_page(behind);
     bool ok = cg_usb_session(kind);
     theme_dirty(0, DHEIGHT - 1);
@@ -128,9 +189,10 @@ static void casio_session(cg_usb_kind_t kind, void (*behind)(void))
     (key_wait_release)();
     key_wait_release();
     os_keys_taken();            /* V200CATBACK: the keys were Casio's: none is kept for us */
-    cable_look(true);           /* the cable still in: no second box by itself */
+    state_look(true);           /* the cable still in: no second box by itself */
     if(!ok) popup_message(cg_usb_cable() < 0 ? "Not on this OS version" : "Not enough memory",
                           cg_usb_cable() < 0 ? "(02.00 and 02.20 only)" : NULL, behind);
+    else usb_say(cg_usb_said());
 }
 
 static void (*flash_draw)(int cable);

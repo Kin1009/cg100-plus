@@ -108,8 +108,9 @@ def installed(name, vals, g3a=None, files=(), start=True, parts=True):
 
 
 def anim(st, before, key, wait=700):
-    """before: keys; then key: (its steps [(what, ms after the key is down)], the frame's end ms, the log)"""
-    o = drv('load=' + st, *[x for k in before for x in ('press=' + k, 'wait=700')], 'slice=1', 'bpt=%x:400' % sym('anim_step'),
+    """before: keys; then key: (its steps [(what, ms after the key is down)], the frame's end ms, the log)
+    (slice: how fine the times are. In whole ms a frame of 16.2 ms read as 17 when it lay across one more tick, over the 16.7 allowed)"""
+    o = drv('load=' + st, *[x for k in before for x in ('press=' + k, 'wait=700')], 'slice=0.1', 'bpt=%x:400' % sym('anim_step'),
             'bpt=%x:40' % sym('anim_frame'), 't0', 'down=' + key, 'wait=110', 'up=' + key, 'wait=%d' % wait)
     a, f = '%x' % sym('anim_step'), '%x' % sym('anim_frame')
     hits = re.findall(r'^BP (\w+) ([\d.]+) r4=(\w+) pr=(\w+)', ('\n' + o)[('\n' + o).rfind('\nt0\n'):], re.M)

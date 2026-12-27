@@ -17,7 +17,9 @@ package main
 //   pc=MODE  pcshot=PNG  pclog  pctimes   with usb=: a computer that uses the drive, the picture it has, what it says (usbdata.go.txt)
 //   oswrites=TEXT  now=TEXT    writes to the USB module by the OS's code since the last time; the time
 //   mark=TEXT                  printed in its place among "usb attached at MS" and "usb detached at MS" (a pull-up on the bus)
+//   who=ADDR                   each call of it: the time, r4 to r7, and the return addresses on the stack, the nearest first
 //   event=HEX                  a key event posted to Casio's own HOME (756A: the cable went in), OS 02.20
+//   call=ADDR:ARG,ARG..        an OS function called while Casio's own HOME waits for a key (the arguments in hex)
 //   poke=ADDR:HEX  peek=ADDR:N bytes of the calculator's memory, the OS's code too (a function that would wait for a computer)
 import (
 	"bytes"
@@ -201,6 +203,22 @@ func main() {
 			order = append(order, hex(v))
 			id := e.AddBreakpoint(hex(v))
 			e.SetBreakpointCondition(id, func(*cg50emu.Regs) bool { *c++; return false })
+		case k == "who":
+			id := e.AddBreakpoint(hex(v))
+			e.SetBreakpointCondition(id, func(r *cg50emu.Regs) bool {
+				l := fmt.Sprintf("who %s %.1f %x %x %x %x pr %08x :", v, float64(e.CyclesLocked())/float64(ips)*1000, r.R[4], r.R[5], r.R[6], r.R[7], r.PR)
+				for i, n := uint32(0), 0; i < 0x1800 && n < 12; i += 4 {
+					w := e.PeekLocked(r.R[15] + i)
+					if w>>24 == 0x80 && w&1 == 0 && w > 0x80020000 && w < 0x80400000 {
+						if op := e.PeekLocked((w-4)&^3) >> (16 * (1 - (w-4)>>1&1)) & 0xffff; op&0xf0ff == 0x400b || op>>12 == 0xb { // (after a jsr or a bsr)
+							l += fmt.Sprintf(" %08x", w)
+							n++
+						}
+					}
+				}
+				fmt.Println(l)
+				return false
+			})
 		case k == "os":
 			picture(e, v, 0xAC000000, 384, 216)
 		case k == "own":
@@ -309,6 +327,14 @@ func main() {
 		case k == "event":
 			if err := e.OSCall(0x8022D5E6, hex(v), 0); err != nil {
 				fmt.Println("event", err)
+			}
+		case k == "call": // call=ADDR:ARG,ARG..  an OS function, while Casio's HOME waits for a key
+			var l []uint32
+			for _, x := range strings.Split(b, ",") {
+				l = append(l, hex(x))
+			}
+			if err := e.OSCall(hex(a), l...); err != nil {
+				fmt.Println("call", err)
 			}
 		case k == "poke":
 			var p []byte

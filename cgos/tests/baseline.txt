@@ -273,7 +273,7 @@ v200hometiletest 127 127
 v200charstest 134 134
 critgraphfixtest 572 572
 v200selftest 419 419
-v200selftestemu 94 94
+v200selftestemu 95 95
 v200fonttest 189 189
 v200eqfasttest 310 310
 v200eqfastemutest 119 119
@@ -286,8 +286,10 @@ v200onbtest 389 389
 v200pridetest 409 409
 questtopictest 140 140
 v200subjsearchtest 287 287
-v201homekeystest 24 24
+v201homekeystest 25 25
 v210recvtest 235 235
+v210usbscreensemutest 77 77
+v210usbscreenstest 54 54
 v210viewtest 108 108
 v211usbtest 320 320
 v210notestest 118 118

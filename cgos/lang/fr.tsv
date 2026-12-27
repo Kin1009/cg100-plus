@@ -2588,6 +2588,7 @@ AC = ⑥0 AB: parallel, and both from A	AC = ⑥0 AB : parallèles, et tous deux
 AC and its length |AC|	AC et sa longueur |AC|
 AC stops a script. After an error, Editor opens at the line it is in	AC arrête un script. Après une erreur, Éditeur s'ouvre à la ligne concernée
 AC, Oscilloscope	CA, oscilloscope
+AC: cancel	AC : annuler
 AC: leave CG100+	AC : quitter CG100+
 AC: rms, Oscilloscope	Alternatif : rms, oscillo
 AC=k AB, the same k in every part	AC=k AB, le même k dans chaque partie
@@ -5837,6 +5838,7 @@ Eigenvectors: v1 first	Vecteurs propres : v1 d'abord
 Either	Soit
 Either can be first: 2×⑥0×⑥1 = ⑥2	L'une ou l'autre en premier : 2×⑥0×⑥1 = ⑥2
 Either or both: P(%s∪%s)	L'un ou les deux : P(%s∪%s)
+Eject it there when you are done	Éjectez-le là quand vous avez fini
 Ejection Fraction	Fraction d'éjection
 Ejection Fraction (list)	Fract. d'éjection
 Ejection fraction, EF	Fraction d'éjection, EF
@@ -7529,6 +7531,7 @@ Geometry, Financial	Géométrie, Finance
 Geostationary: 24 h, above the equator	Géostationnaire : 24 h, au-dessus de l'équateur
 Gets less steep\twider towards the top	Devient moins raide\tplus large vers le haut
 Gets steeper\tnarrower towards the top	Devient plus raide\tplus étroit vers le haut
+Getting the drive ready	Préparation du lecteur
 Gibbs Free Energy	Énergie libre de Gibbs
 Gibbs Free Energy (list)	Énergie de Gibbs
 Gibbs change ΔG	Variation de Gibbs ΔG
@@ -8742,6 +8745,7 @@ It is 1-λ+λg'(root) = %s	C'est 1-λ+λg'(racine) = %s
 It is 2 more than a multiple of 4: a difference of two squares never is	C'est un multiple de 4 plus 2 : jamais une différence de deux carrés
 It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	C'est MicroPython 1.29, plus récent que celui de Casio. Les scripts écrits pour le Python de Casio fonctionnent comme avant
 It is a	C'est
+It is a drive on the computer now	C'est un lecteur sur l'ordinateur
 It is a factor	C'est un facteur
 It is a factor, so f=0	C'est un facteur, donc f=0
 It is a particle: its size does not matter and it does not spin	C'est un point matériel : sa taille ne compte pas et il ne tourne pas
@@ -9125,6 +9129,7 @@ KE gained = elastic energy lost - work against friction	E. cin. gagnée = énerg
 KE of each particle	Ec de chaque particule
 KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 avec m en kg, v=d/t
 Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (le volume se simplifie : les moles suffisent)
+Keep the calculator on	Laissez la calculatrice allumée
 Keep the one the question allows (a whole number, positive)	Garder celle que l'énoncé permet (un entier, positive)
 Keep the side above it	Garder le côté au-dessus d'elle
 Keep the side below it	Garder le côté au-dessous d'elle
@@ -14498,6 +14503,7 @@ Start speed	Vitesse init.
 Start speed U	Vitesse initiale U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Vitesse initiale : ⑥0 cos %s le long, ⑥0 sin %s en s'éloignant
 Start t	t initial
+Start the update there	Lancez la mise à jour là-bas
 Start using CG100+	Débuter
 Start v	v initiale
 Start v, Start s: to find c first	v initiale, s initiale : pour trouver c d'abord
@@ -16672,6 +16678,7 @@ This one needs types A and B in numbers	Ici il faut les types A et B en nombres
 This rate does not give the letter	Ce taux ne donne pas la lettre
 This subject isn't installed	Cette matière n'est pas installée
 This substitution doesn't turn f into an integral in u alone	Cette substitution ne donne pas une intégrale en u seul
+This takes a few seconds	Cela prend quelques secondes
 This total does not fit	Ce total ne va pas
 This value must be a whole number	Cette valeur doit être un entier
 This variable is empty: give it a dimension first	Cette variable est vide : donnez-lui d'abord une dimension
@@ -17630,6 +17637,7 @@ Up: the column's bottom number	Vertical : le nombre du bas
 Up: the pulls hold the weight	Verticalement : les tractions portent le poids
 Up: the table's force = mg	Vertical : force de la table = mg
 Up: u=%s, a=−%s, s=%s at landing	Vertical : u=%s, a=−%s, s=%s à l'arrivée
+Updating the memory	Mise à jour de la mémoire
 Upper %1 is %2σ above μ	La borne supérieure %1 est à %2σ au-dessus de μ
 Upper - lower	Supérieure - inférieure
 Upper T\xf7e	T\xf7e du haut

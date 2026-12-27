@@ -2607,6 +2607,7 @@ AC = ⑥0 AB: parallel, and both from A	AC = ⑥0 AB: paralleli, ed entrambi da 
 AC and its length |AC|	AC e la sua lunghezza |AC|
 AC stops a script. After an error, Editor opens at the line it is in	AC ferma uno script. Dopo un errore, Editor si apre alla riga dell'errore
 AC, Oscilloscope	CA, oscilloscopio
+AC: cancel	AC: annulla
 AC: leave CG100+	AC: esci da CG100+
 AC: rms, Oscilloscope	CA: rms, oscilloscopio
 AC=k AB, the same k in every part	AC=k AB, lo stesso k in ogni parte
@@ -5920,6 +5921,7 @@ Eigenvectors: v1 first	Autovettori: prima v1
 Either	O
 Either can be first: 2×⑥0×⑥1 = ⑥2	Una qualsiasi può essere la prima: 2×⑥0×⑥1 = ⑥2
 Either or both: P(%s∪%s)	Uno o entrambi: P(%s∪%s)
+Eject it there when you are done	Espellerla lì al termine
 Ejection Fraction	Frazione di eiezione
 Ejection Fraction (list)	Fraz. di eiezione
 Ejection fraction, EF	Frazione di eiezione, EF
@@ -7633,6 +7635,7 @@ Geometry, Financial	Geometria, Finanziaria
 Geostationary: 24 h, above the equator	Geostazionario: 24 h, sopra l'equatore
 Gets less steep\twider towards the top	Meno ripida\tpiù largo verso l'alto
 Gets steeper\tnarrower towards the top	Più ripida\tpiù stretto verso l'alto
+Getting the drive ready	Preparazione dell'unità
 Gibbs Free Energy	Energia libera di Gibbs
 Gibbs Free Energy (list)	Energia di Gibbs
 Gibbs change ΔG	Variazione di Gibbs ΔG
@@ -8849,6 +8852,7 @@ It is 1-λ+λg'(root) = %s	È 1-λ+λg'(radice) = %s
 It is 2 more than a multiple of 4: a difference of two squares never is	È 2 più di un multiplo di 4: una differenza di quadrati non lo è mai
 It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did	È MicroPython 1.29, più recente di quello di Casio. Gli script scritti per il Python di Casio funzionano come prima
 It is a	È
+It is a drive on the computer now	Ora è un'unità sul computer
 It is a factor	È un fattore
 It is a factor, so f=0	È un fattore, quindi f=0
 It is a particle: its size does not matter and it does not spin	È un punto materiale: la sua grandezza non conta e non ruota
@@ -9232,6 +9236,7 @@ KE gained = elastic energy lost - work against friction	E. cin. guadagnata = ene
 KE of each particle	Ec di ogni particella
 KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 con m in kg, v=d/t
 Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (il volume si semplifica: bastano le moli)
+Keep the calculator on	Non spegnere la calcolatrice
 Keep the one the question allows (a whole number, positive)	Tenere quello che il quesito ammette (un intero, positivo)
 Keep the side above it	Tenere il lato sopra
 Keep the side below it	Tenere il lato sotto
@@ -14657,6 +14662,7 @@ Start speed	Vel. iniziale
 Start speed U	Velocità iniziale U
 Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Velocità iniziale: ⑥0 cos %s lungo, ⑥0 sin %s in allontanamento
 Start t	t iniziale
+Start the update there	Avviare lì l'aggiornamento
 Start using CG100+	Inizia
 Start v	v iniziale
 Start v, Start s: to find c first	v iniziale, s iniziale: per trovare prima c
@@ -16835,6 +16841,7 @@ This one needs types A and B in numbers	Qui servono i tipi A e B in numeri
 This rate does not give the letter	Questo tasso non dà la lettera
 This subject isn't installed	Questa materia non è installata
 This substitution doesn't turn f into an integral in u alone	Questa sostituzione non dà un integrale nella sola u
+This takes a few seconds	Richiede qualche secondo
 This total does not fit	Questo totale non va bene
 This value must be a whole number	Questo valore deve essere un numero intero
 This variable is empty: give it a dimension first	Questa variabile è vuota: darle prima una dimensione
@@ -17807,6 +17814,7 @@ Up: the column's bottom number	Verticale: il numero in basso
 Up: the pulls hold the weight	In verticale: le trazioni reggono il peso
 Up: the table's force = mg	Verticale: la forza del tavolo = mg
 Up: u=%s, a=−%s, s=%s at landing	Verticale: u=%s, a=−%s, s=%s all'arrivo
+Updating the memory	Aggiornamento della memoria
 Upper %1 is %2σ above μ	Il superiore %1 è %2σ sopra μ
 Upper - lower	Superiore - inferiore
 Upper T\xf7e	T\xf7e superiore

@@ -200,6 +200,12 @@ p = 'load=%s 1 wait=1000 ' % SG + SUM + ' HOME wait=1500 ' + LINK + 'cable=1 wai
 for n, step in (('same', ''), ('beside', 'put=%s:beside.png' % os.path.abspath('../assets/home_link.png')), ('replaced', 'put=%s:CGGIAC.CGP' % GF),
                 ('deleted', 'del=CGGIAC.CGP'), ('changed', 'flip=%s:%d' % (GF, 0x107000))):
     jobs['giac-' + n] = (E.FLASH, p % (P('giac-' + n), step, P('giac-' + n + '-after')))
+# CG100+ puts its own pages in Casio's place now (V210USBSCREENS: v210usbscreensemutest.py). Here it is kept from that, by a filler halfword in
+# the session's code that nothing runs or reads and that isn't the known one: Casio's pages, which stay for an OS that differs in a byte. (HwBigF
+# has no pages of its own; and there the OS restarts, sums itself up, and would take the byte for an update that broke off)
+FILLER = {E.FLASH: '802A77EA', F200: '80243B26'}
+for k, (fl, s) in jobs.items():
+    if CASIO not in s and k[:5] != 'file-': jobs[k] = (fl, re.sub(r'(load=\S+)', r'\1 poke=%s:0009' % FILLER[fl], s, count=1))
 took = {}
 
 
@@ -332,6 +338,6 @@ s = open('../../lib/usbflash.c').read()
 check('src: an OS that is not known by its bytes: nothing is called', 'if(cg_files_sandbox || !o || (kind != CG_USB_FLASH && kind != CG_USB_UPDATE && kind != CG_USB_RECEIVER && kind != CG_USB_VIEWER)) return false;' in s)
 check('src: an add-in in flash has no session without the guard', 'if(cg_flash_mode() && !(run = guard_make(' in s)
 check('src: what is unsaved is saved before every session', open('../src/usblink.c').read().count('cg_usb_session(') == 2 and all(x in open('../src/usblink.c').read()
-      for x in ('os_save_now();\n    casio_page(behind);\n    bool ok = cg_usb_session(kind);', 'os_save_now();\n    if(!cg_usb_session(screen_kind)) {')))
+      for x in ('os_save_now();\n    session_behind = behind;\n    casio_page(behind);\n    bool ok = cg_usb_session(kind);', 'os_save_now();\n    if(!cg_usb_session(screen_kind)) {')))
 check('src: remote.c still refuses a cable update of an add-in that runs from flash', 'cg_flash_mode()' in open('../../lib/remote.c').read())
 print('v200usbtest: passed %d of %d' % (passed, total))

@@ -678,7 +678,7 @@ if want('emu'):
             for (steps, ends, o), what, most in zip(rs, ('an app opened', 'a list\'s next row', 'HOME\'s next icon'), (33.4, 16.7, 16.7)):
                 t = [x[1] for x in steps]
                 g = gaps(t)
-                check('emu: %s, %s: %d steps, %.0f ms apart at most (%.0f allowed)' % (STYLES[s], what, len(t), max(g or [0]), most), len(t) >= 3 and max(g) <= most, steps or o[-300:])
+                check('emu: %s, %s: %d steps, %.1f ms apart at most (%.1f allowed)' % (STYLES[s], what, len(t), max(g or [0]), most), len(t) >= 3 and max(g) <= most, steps or o[-300:])
 
         # V200GLIDE: rows in a 3 s hold, animations On and Off, without and with giac's file
         T = lambda *k: [x for q in k for x in ('press=' + q, 'wait=900')]

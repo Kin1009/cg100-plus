@@ -125,7 +125,8 @@ if 'slow' in PARTS:
     sweep('slow CATALOG again, then BACK', st, ['CATALOG', 'BACK'], 'CATALOG', 'BACK', R, slow)
     sweep('slow a second letter, then BACK', st, ['CATALOG', '7'], '6', 'BACK', R, slow)
     sweep('slow a second letter, then the third', st, ['CATALOG', '7'], '6', '5', R, slow)
-    # (the first letter reads the names of My files: a key tapped wholly inside one such call of the OS is seen by nobody; held on, it is taken after it)
+    # (the first letter reads the names of My files: a key tapped wholly inside one such call of the OS is seen by nobody; held on, it is taken after it.
+    #  V210USBSCREENS: a listing leaves the OS between its steps when a key has changed: lib/files.c, find_step)
     r = list(pool.map(lambda f: press(st, ['CATALOG'], '7', f, 'BACK', slow), R))
     bad = [(f, t) for f, t, _, _ in r if t is None or t > 180]
     check('slow the first letter, then BACK: lost only inside a call of the OS', len(bad) <= 3, bad)
