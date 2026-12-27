@@ -130,7 +130,7 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## Known limits
 
-- Model 875, the older screen: CG100+ hasn't been tested on one, so the installer doesn't put it on.
+- Model 875, the older screen: CG100+ is experimental on it. It runs (its self-test passed on a real one), but expect bugs, and the storage stays 4.7 MB.
 - Much of 2.0.0 was tested in a simulator and in an emulator running Casio's OS, and less on a real calculator. If something is wrong, [open an issue](https://github.com/PointOfPressure/cg100-plus/issues) or say so on [Discord](https://discord.gg/RHapgDBtj7).
 - Not every answer is exact, and not every answer has its working. Where CG100+ finds no exact form you get a decimal, or it says that it can't do it.
 - Most of Casio's screens match the real OS pixel for pixel. Some still differ in small ways.

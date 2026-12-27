@@ -330,8 +330,8 @@ if want('startup'):
     import v200animlib as A
     START, OFF = DISP + 'DOWN DOWN DOWN DOWN ', DISP + 'DOWN DOWN DOWN OK '
     t = rows(run(START + 'OK', SIM_STARTANIM=0))
-    own = [x for x in t if x in ('Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
-    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
+    own = [x for x in t if x in ('Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File')]
+    check('Start-up Animation: Your Screen first, no "None"', own[-5:] == ['Your Screen (no animation)', 'CG100+', 'Fade', 'CRT', 'Your Own File'] and 'None' not in t and 'Your Own' not in t, t)
     t = rows(run(OFF + 'OK'))
     check('Power-off Style: Your Own File', 'Your Own File' in t and 'Your Own' not in t, t)
     check('a new CG100+: Your Screen', 'Your Screen' in rows(run(START, **SV)), rows(run(START, **SV)))

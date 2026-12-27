@@ -39,7 +39,7 @@ the choice, and it plays when you pick it.
   Name, when one is set), Your Own File, Off.
 - Effects: CRT, Fade, Shutter, Dissolve, Glitch, Rings.
 
-**Start-up Animation** starts as Your Screen: no animation, the screen you left is there at once. The others are CG100+, Fade,
+**Start-up Animation** starts as Your Screen (no animation): the screen you left is there at once. The others are CG100+, Fade,
 CRT and Your Own File. Any key ends an animation. Your Screen needs no file, here or in Power-off.
 
 ## Your Own File

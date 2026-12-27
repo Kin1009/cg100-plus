@@ -1308,6 +1308,7 @@ static char const *choice_name(int item, int v, char const *name)
 {
     if((item == SI_OFFANIM && v == ST_OWN) || (item == SI_STARTANIM && v == SU_OWN)) return "Your Own File";
     if(item == SI_CARETBLINK && v == BLINK_SOLID) return "Solid (least power)";
+    if(item == SI_STARTANIM && v == SU_NONE) return "Your Screen (no animation)";
     return name;
 }
 typedef struct { uint8_t item, n; char const *const *names; char const *title; } cglist_t;
