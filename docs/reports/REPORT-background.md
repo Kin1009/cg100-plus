@@ -14,13 +14,17 @@
 
 ## How it works
 
-- **Picking** (`backpic.c`) decodes the file once with the decoders that were there, crops and scales it to 396 x 224 and saves it
+- **Picking** (`backpick.c`) decodes the file once with the decoders that were there, crops and scales it to 396 x 224 and saves it
   unfitted, with a checksum, as `CG100P.BGP` (177,472 bytes) in the root. A start reads only that file. A damaged one is ignored.
 - **Fitting** (`theme_back`) spreads a dark or pale picture out, then squeezes it into the shades next to the theme's page colour,
   so that the theme's own text keeps its contrast on it.
+- **The two lists** and the decoding (`backpick.c`) are in the Documents part, `CGDOCS.CGP`, because with Notes the core was 648
+  bytes over its limit. Without that part a picture chosen before still shows, and the two rows say that Documents isn't installed.
 - **Drawing** (`theme_row`) uses the picture's pixel where the screen has the plain page colour. Bars, tabs, the selected row,
   menus and popups stay solid. Photos, documents and 3D graphs draw themselves and have no picture.
-- The setting shares one number in `CG100P.CFG`: bit 0 is on, the rest is the level. The file had no room for a second one.
+- The setting shares one number in `CG100P.CFG`: bit 0 is on, the rest is the level. It is value 107, the first of the
+  file's new third part (bytes 128 to 143, with its own count and sum): Notes took the last place of the second. The third part is
+  only written once it is used, so a setup without a picture keeps its 128 bytes.
 
 | Level | Least contrast: text | red | graph and icon colours |
 |---|---|---|---|
@@ -39,7 +43,7 @@ High Contrast and High Contrast Dark keep 7 for text and Soft's numbers for colo
 
 ## Checked
 
-- Calculator build: `CGOS.g3a` is 2,092,152 bytes, 5,000 under the limit. No warnings in the files changed here.
+- Calculator build: `CGOS.g3a` is 2,092,024 bytes, 5,128 under the limit. No warnings in the files changed here.
 - `backpictest.py`, new: 1699 of 1699 in each of its three parts, in the simulator. Picking, Off, damaged files, Light, + off, the
   three levels, and every theme with the hardest pictures.
 - Every new text has its five translations (`langpack.py --check`).

@@ -143,7 +143,7 @@
   },
   "CGDOCS.CGP": {
    "title": "Documents",
-   "about": "The pages CAS writes on: sums, equations, graphs and tables that follow when a number changes",
+   "about": "The pages CAS writes on: sums, equations, graphs and tables that follow when a number changes. Also picks the background picture",
    "default": true,
    "required": false,
    "needs": []
