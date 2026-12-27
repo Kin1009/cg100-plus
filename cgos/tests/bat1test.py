@@ -100,6 +100,32 @@ SCREENS = [            # name, app, keys to the screen, blinks
     ('system', 'sys', 'DOWN', False),
 ]
 
+def light_layer():
+    """DIMWAKE: the light comes back at a key, also when it was dimmed or dark as lib/backlight.c first read it"""
+    c = open('../../lib/backlight.c').read()
+    for old, new in (('0x8C04D7CC', '&host_shadow'), ('0x8C0B11B8', '&host_applied'), ('0x8C0B11B9', '&host_user'),
+                     ('0xA405013C', '&host_pr'), ('0xA4050138', '&host_pn'), ('(void *)0x80020020', 'host_version'),
+                     ('*LCD = cmd;', 'host_cmd(cmd);'), ('*LCD = v;', 'host_data(v);'), ('return *LCD;', 'return host_read();'),
+                     ('__asm__ volatile (".word 0x00ab" ::: "memory")', '((void)0)')):
+        check(old in c, 'backlight.c has ' + old)
+        c = c.replace(old, new)
+    c = '\n'.join(l for l in c.split('\n') if not l.startswith('#include <gint/'))
+    src, exe = scratch.DIR + '/bat1light_%d.c' % os.getpid(), scratch.DIR + '/bat1light_%d' % os.getpid()
+    open(src, 'w').write(c)
+    r = subprocess.run(['gcc', '-O1', '-w', '-DLIGHT_C="%s"' % src, '-I', '../../lib', '-o', exe, 'bat1light.c'],
+                       capture_output=True, text=True)
+    check(r.returncode == 0, 'bat1light.c builds: ' + r.stderr[:300])
+    os.remove(src)
+    if r.returncode: return
+    out = subprocess.run([exe], capture_output=True, text=True).stdout
+    os.remove(exe)
+    got = {l.split()[0]: l.split(None, 1)[1] for l in out.splitlines()}
+    for lcd, dim in (('new', 0x0A), ('old', 0x14)):
+        for name, duty in (('start', 0xD2), ('dim', dim), ('key', 0xD2), ('start_dimmed', 0xD2), ('start_dimmed_key', 0xD2),
+                           ('start_dark_key', 0xD2), ('again_dimmed', 0x86), ('again_dimmed_key', 0x86), ('own_after_on', 0x86),
+                           ('low_again', dim), ('low_key', dim), ('low_off_on', dim)):
+            check(got.get(lcd + '_' + name) == 'duty=%d en2=0' % duty, 'light, %s panel, %s: %s' % (lcd, name, got.get(lcd + '_' + name)))
+
 def idle_screens():
     for name, app, keys, blinks in SCREENS:
         _, err = sim(keys + ' PAUSE=10000', app)
@@ -227,6 +253,7 @@ def power_properties():
     check(events(err, 'DIM') == [60000], 'the setting holds in the other apps (Calculate: dim at 1 min)')
 
 keys_layer()
+light_layer()
 idle_screens()
 power_properties()
 blink_pictures()
