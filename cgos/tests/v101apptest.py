@@ -129,7 +129,7 @@ for p in ('lib/cg.h', 'lib/sys.c', 'cgos/sim/cg.h', 'cgos/sim/sim.c', 'cgos/src/
     check('src %s: no hand-off code left' % p, not hits, hits)
 appsc = src('cgos/src/apps.c')
 stubs = later = set(re.findall(r'^os_next_t (\w+)\(void\) __attribute__\(\(weak\)\);', appsc, re.M))       # (V200KINFIX)
-check('src: Prob Sim is built (V101PROBSIM: probsim.c, no stub)', 'probsim_run' not in stubs and 'os_next_t probsim_run(void)' in src('cgos/src/probsim.c'), stubs)
+check('src: Prob Sim is built (V101PROBSIM: probsim.c, no stub)', 'probsim_run' not in stubs and 'os_next_t probsim_main(void)' in src('cgos/src/probsim.c') and 'return PART_READY(probsim, NULL) ? probsim_main()' in appsc, stubs)
 check('src: Spreadsheet is built (V101SHEET: sheet.c, no stub)', 'sheet_run' not in stubs and 'os_next_t sheet_run(void)' in src('cgos/src/sheet.c'), stubs)
 check('src: Geometry is built (V110GEOM: geom.c, no stub)', 'geom_run' not in stubs and 'geom_run' not in later and 'os_next_t geom_main(void)' in src('cgos/src/geom.c') and 'return PART_READY(apps, NULL) ? geom_main()' in appsc, later)
 check('src: Conic Graphs is built (V110CONIC: conic.c, no stub)', 'conic_run' not in stubs and 'conic_run' not in later and 'os_next_t conic_run(void)' in src('cgos/src/conic.c'), later)

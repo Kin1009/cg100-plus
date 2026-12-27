@@ -471,7 +471,7 @@ for (t, full), im in zip([(t, f) for t in THEMES + ['Light'] for f in (0, 1)],
     check('busy: Dyna Graph: %s%s: the ring at the bar\'s end, on its own colour' % (t, ', Full Screen' if full else ''),
           between(a, bar, ink, end_tol(t)).mean() > .995 and 25 < n < 420 and edge <= 60, (n, edge))
 SRCS = {os.path.basename(f): open(f, encoding='latin1').read() for f in glob.glob(os.path.join(HERE, '..', 'src', '*.c'))}
-check('busy: one drawing of it (busy.c) for every app', [f for f in sorted(SRCS) if 'psa_busy' in SRCS[f]] == ['busy.c', 'probsim_anim_data.c'])
+check('busy: one drawing of it (busy.c) for every app', [f for f in sorted(SRCS) if re.search(r'\bring\[4\]\[22\]|psa_busy', SRCS[f])] == ['busy.c'])
 
 if THM:
     print('v110polishtest: passed %d of %d' % (passed, total))

@@ -107,6 +107,13 @@ a, b = run(find('DAYS')), run(find('DAYS'), APP2)
 check("Financial's calculations: in the search with it, not without", any('Days and Dates' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days and Dates' in x for x in b['t'][1:]), j(b))
 check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME 5', 'HOME 4', 'HOME SQRT', 'HOME COS')))
 
+#--- Prob Sim: the same, a part of its own
+for van in ({}, {'SIM_VANILLA': '1'}):
+    r = run('HOME SIN', 'probsim', **van)
+    check('Prob Sim not installed: said%s' % (', + off too' if van else ''), "Can't open Prob Sim" in r['t'] and "It isn't installed" in r['t'], j(r))
+    check('... and BACK is HOME again, on its cell', run('HOME SIN BACK', 'probsim', **van)['img'] == run('HOME SIN HOME', **van)['img'])
+check('... the other apps are as with it', all(run(k, 'probsim')['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME COMMA', 'HOME COS')))
+
 #--- Documents: My files' notes with sums in them (V210DOC)
 with tempfile.TemporaryDirectory() as st:
     os.mkdir(st + '/My files')

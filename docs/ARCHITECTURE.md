@@ -15,6 +15,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps | |
+| `CGPROB.CGP` | The Prob Sim app (`probsim.c`, its pictures `probsim_anim_data.c`; Casio's generator, `probsim_rng.c`, is in the core) | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md), and the lists of Display Settings > Background and Picture Level (`backpick.c`) | equations and CAS pages: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
@@ -97,6 +98,7 @@ A part may call another one's functions; then it needs that file.
 | GCSE Maths | the symbolic maths | My Subjects says that it isn't installed |
 | Discrete | Computer Science's screens (`cs_run_for`: it hands over its topics for the length of the call) | no Further: Discrete |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |
+| Prob Sim | the core only | the app says so |
 
 An AQA A-level student needs the core and A-level Maths. Further Maths, the sciences, Computer Science, GCSE and Python are choices. **The default is all of them:**
 nobody loses what CG100+ 1.0 had. Edexcel's A-level Maths shares its code with AQA's (one solver, one table), so it isn't a file of its own.

@@ -107,6 +107,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGGCSE.CGP | GCSE Maths | 224 | CGMATHS.CGP | gcse | no | yes |
 | CGPYTHON.CGP | Python | 203 | | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 124 | | | no | yes |
+| CGPROB.CGP | Prob Sim | 33 | | | no | yes |
 | CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 123 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental, off by default) | 40 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 89 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
@@ -153,6 +154,7 @@ are still in the language, and choosing it in System > Language says which file 
 - 24 Dec 22:15: "how it is packed" is 2 since the parts are packed with CG100+'s own method (they were LZ4, 1). The number for giac's part below is not settled:
   the job that brings it wrote 2 for "not packed" before this. An installer doesn't need the number: the CRCs are over the bytes as they are in the file.
 - 26 Dec (v200oneask): with CGSUBJ.TXT there CG100+ doesn't ask "What do you study?" any more (it showed the page, ticked). Its first line alone is an answer: none.
+- After 2.1: CGPROB.CGP, Prob Sim, is new: it was in the core. An update that leaves it out leaves HOME's Prob Sim saying that it isn't installed. The format did not change.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.

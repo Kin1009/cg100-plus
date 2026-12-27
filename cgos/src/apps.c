@@ -25,9 +25,10 @@ bool app_coming(int app, void (*behind)(void))
     return true;
 }
 
-/* These two are a part (docs/ARCHITECTURE.md) */
+/* These are in parts (docs/ARCHITECTURE.md): the first two in one, Prob Sim in its own */
 os_next_t fin_run(void) { return PART_READY(apps, NULL) ? fin_main() : GO_HOME; }
 os_next_t geom_run(void) { return PART_READY(apps, NULL) ? geom_main() : GO_HOME; }
+os_next_t probsim_run(void) { return PART_READY(probsim, NULL) ? probsim_main() : GO_HOME; }
 
 app_t const apps[APP_COUNT] = {
     {"calc", calc_run}, {"equation", eq_run}, {"dist", dist_run}, {"stat", stat_run}, {"gt", gt_run},
