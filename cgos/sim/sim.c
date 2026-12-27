@@ -1337,6 +1337,7 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 }
 
 static void sim_work_log(void);
+static void sim_bgbench(void);
 static void dump(void)
 {
     if(caret_restore) caret_restore();
@@ -1367,7 +1368,7 @@ static void dump(void)
     static uint16_t shown[DWIDTH * DHEIGHT];
     uint16_t const *fb = gint_vram;
     if(theme_cur) {
-        theme_frame();
+        theme_frame(); if(getenv("BGBENCH")) sim_bgbench();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         if(getenv("SIM_THEMECHECK")) {
             /* FEMBOY: the extras over the frame (hearts, the cursor's heart) are not the
@@ -1792,7 +1793,7 @@ void sim_frame_shown(char const *what)
     static uint16_t shown[DWIDTH * DHEIGHT];
     if(!getenv("SIM_FRAMELOG") && !getenv("SIM_FRAMEDIR")) return;
     if(theme_cur) {
-        theme_frame();
+        theme_frame(); if(getenv("BGBENCH")) sim_bgbench();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         sim_frame(what, shown);
     }
@@ -2087,6 +2088,38 @@ static void sim_selftest_start(void)
     st_host(st_from());
 }
 
+/* TRIAL: BGPIC=<file of the PC> BGTINT=0..8: a background picture; BGBENCH=1: what it costs a whole frame */
+#include "../src/cudb_img.h"
+static int bgp_read(void *ctx, uint32_t at, uint8_t *b, int n) { fseek(ctx, at, SEEK_SET); return (int)fread(b, 1, n, ctx); }
+static bool bgp_tick(void *ctx) { (void)ctx; return false; }
+bool theme_bgpic(uint16_t const *px, int w, int h, int tint);
+static void sim_bgpic(char const *path, int tint)
+{
+    FILE *f = fopen(path, "rb");
+    if(!f) { fprintf(stderr, "bgpic: no %s\n", path); exit(2); }
+    fseek(f, 0, SEEK_END);
+    cimg_src_t s = { bgp_read, bgp_tick, f, (uint32_t)ftell(f) };
+    cimg_t im = { 0 }; char why[48] = "";
+    int rc = cimg_decode(&s, 396, 4096, &im, why, sizeof why);
+    if(rc == CI_OK && im.h < 224 && im.fh > im.h) { free(im.px); rc = cimg_decode(&s, 4096, 224, &im, why, sizeof why); }
+    if(rc != CI_OK) { fprintf(stderr, "bgpic: %d %s\n", rc, why); exit(2); }
+    fprintf(stderr, "bgpic: %dx%d from %dx%d\n", im.w, im.h, im.fw, im.fh);
+    theme_bgpic(im.px, im.w, im.h, tint);
+    free(im.px); fclose(f);
+}
+/* TRIAL: BGBENCH=1: a whole frame of the screen as it is, mapped many times with and without the picture; also its rows */
+static void sim_bgbench(void)
+{
+    static uint16_t d[DWIDTH + 2];
+    struct timespec a, b;
+    for(int r = 0; r < 5; r++) {
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &a);
+        for(int n = 0; n < 1500; n++) for(int y = 0; y < DHEIGHT; y++) theme_row(d, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &b);
+        fprintf(stderr, "bench %.1f us a frame\n", ((b.tv_sec - a.tv_sec) * 1e9 + b.tv_nsec - a.tv_nsec) / 1500 / 1000);
+    }
+}
+
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2154,6 +2187,7 @@ int main(int argc, char **argv)
             for(int i = 0, m = mytheme_load(); i < m; i++) if(!strcmp(theme_pal(TH_CUSTOM + i)->name, t)) n = TH_CUSTOM + i;
         set_v[SI_THEME] = n;
         theme_set(n);
+        if(getenv("BGPIC")) sim_bgpic(getenv("BGPIC"), getenv("BGTINT") ? atoi(getenv("BGTINT")) : 4);
     }
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;

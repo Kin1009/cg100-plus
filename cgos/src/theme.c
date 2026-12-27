@@ -2243,6 +2243,78 @@ static inline bool bar_free(uint16_t const *src, int i, int a, int b)
     return src[i] == 0x0000 && (i == a || src[i - 1] == 0x0000) && (i + 1 >= b || src[i + 1] == 0x0000);
 }
 
+/* TRIAL (background picture): the picture behind the page, 396 x 224, already tinted towards the theme's page. NULL: none.
+   Shown where Casio's page is white, under none of the popups' panels; a grey on the page (a letter's smooth edge) moves with
+   it as far as it is light */
+static uint16_t *bgpic;
+bool bgpic_smooth = true;
+__attribute__((optimize("O2"), noinline))
+static void bg_span(uint16_t *dst, uint16_t const *src, int i, int e, int x0, int y, bool wide)
+{
+    uint16_t const *g = bgpic + DWIDTH * y + x0;
+    uint16_t bg = cur_pal->bg;
+    bool w2 = wide && !(x0 & 1);
+    while(i < e) {
+        int stop = e;
+        for(int k = 0; k < popn; k++) {
+            int c = popr[k][0] - x0, d = popr[k][2] + 1 - x0;
+            if(y < popr[k][1] || y > popr[k][3] || d <= i) continue;
+            if(c <= i) { i = d; k = -1; stop = e; if(i >= e) return; }
+            else if(c < stop) stop = c;
+        }
+        for(; i < stop; i++) {
+            if(w2 && !(i & 1)) {
+                while(i + 1 < stop && *(u32a const *)(src + i) == 0xffffffffu) { *(u32a *)(dst + i) = *(u32a const *)(g + i); i += 2; }
+                if(i >= stop) break;
+            }
+            uint16_t c = src[i];
+            if(c == 0xffff) dst[i] = g[i];
+            else if(bgpic_smooth && c && c != 0x8410 && c != 0x7412 && greyish(c) && !behind_px(c) && !sel_px(c)) {
+                int k = (c >> 5) & 63, v = dst[i], q = g[i];
+                int r = (v >> 11) + ((q >> 11) - (bg >> 11)) * k / 63;
+                int gg = ((v >> 5) & 63) + (((q >> 5) & 63) - ((bg >> 5) & 63)) * k / 63;
+                int b = (v & 31) + ((q & 31) - (bg & 31)) * k / 63;
+                r = r < 0 ? 0 : r > 31 ? 31 : r; gg = gg < 0 ? 0 : gg > 63 ? 63 : gg; b = b < 0 ? 0 : b > 31 ? 31 : b;
+                dst[i] = (uint16_t)((r << 11) | (gg << 5) | b);
+            }
+        }
+    }
+}
+
+/* px (w x h) cut and scaled to fill the screen, tinted: tint/8 of the page's colour, and more where a text colour of the theme
+   would have less than its contrast there. px NULL: no picture. False: no memory */
+bool theme_bgpic(uint16_t const *px, int w, int h, int tint)
+{
+    if(!px) { if(bgpic) free(bgpic); bgpic = NULL; theme_dirty(0, DHEIGHT - 1); return true; }
+    if(!bgpic && !(bgpic = malloc(DWIDTH * DHEIGHT * 2))) return false;
+    palette_t const *p = cur_pal;
+    int need = theme_cur == 3 || !strcmp(p->name, "High Contrast Dark") ? 70 : 45;
+    /* lim: the grey farthest from the page on which the theme's text, titles and grey text can all still be read. The picture's
+       black to white becomes the page's side to lim (dark) or lim to the page's side (light), so its lights and darks keep
+       their order. tint 0: all of that room, 8: none of it */
+    bool dark = theme_dark(theme_cur);
+    int lim = dark ? 0 : 255;
+    for(;;) {
+        int n = lim + (dark ? 1 : -1);
+        uint16_t v = pack8(n, n, n);
+        if(n < 0 || n > 255 || !FITS(p->ink, v, need) || !FITS(p->accent, v, need) || !FITS(p->muted, v, need)) break;
+        lim = n;
+    }
+    /* fill: the middle of the picture, its shape kept */
+    int sw = w, sh = h;
+    if(w * DHEIGHT > h * DWIDTH) sw = h * DWIDTH / DHEIGHT; else sh = w * DHEIGHT / DWIDTH;
+    int ox = (w - sw) / 2, oy = (h - sh) / 2;
+    for(int y = 0; y < DHEIGHT; y++)
+        for(int x = 0; x < DWIDTH; x++) {
+            int o[3];
+            rgb8(px[(oy + y * sh / DHEIGHT) * w + ox + x * sw / DWIDTH], o);
+            for(int i = 0; i < 3; i++) o[i] = dark ? o[i] * lim / 255 : 255 - (255 - o[i]) * (255 - lim) / 255;
+            bgpic[DWIDTH * y + x] = mix(p->bg, pack8(o[0], o[1], o[2]), tint);
+        }
+    theme_dirty(0, DHEIGHT - 1);
+    return true;
+}
+
 __attribute__((optimize("O2")))
 void theme_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
 {
@@ -2298,6 +2370,7 @@ again:
         }
         map_span(dst, src, i, e, s[k].m, wide, lit_on[y]);
         if(row_dim && !dim) goto again;
+        if(bgpic && s[k].m == 0) bg_span(dst, src, i, e, x0, y, wide);
         /* FEMBOY: the bars are a gradient (where they are black: their own colour). V103THEME2:
            dithered (fb_grad's two rows), and what else is on the bar (an icon's shades, a dimmed dot)
            moves with it as far as it is dark, so nothing on it is a patch of the bar's middle colour */
@@ -2347,7 +2420,7 @@ static uint32_t row_context(int y)
     if(bar_rule || bar2_rule) MIXH(y == bar0_y1 || y == bar1_y0);
     bool blkrow = blk_on && y >= blkr[1] && y <= blkr[3];
     if(blkrow) { MIXH(blkr[0]); MIXH(blkr[2]); }
-    if(popn && (blkrow || theme_bar_row(y)))
+    if(popn && (bgpic || blkrow || theme_bar_row(y)))
         for(int k = 0; k < popn; k++)
             if(y >= popr[k][1] && y <= popr[k][3]) { MIXH(popr[k][0]); MIXH(popr[k][2]); }
     if(tab_x0 >= 0 && y >= bar1_y0 && y <= bar1_y1 && y - bar1_y0 < TAB_ROWS) { MIXH(tab_l[y - bar1_y0]); MIXH(tab_r[y - bar1_y0]); MIXH(dimmed); }

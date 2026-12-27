@@ -515,6 +515,9 @@ void calc_load_settings(void)
     os_full_screen = c->full;
     os_backlight = c->backlight;
     push();
+#ifndef M2_HOST
+    { extern bool df_background(char const *, int); if(set_v[SI_THEME]) df_background("BACKGND.PNG", 4); }    /* TRIAL: for the size only, never run on a calculator */
+#endif
     theme_set(set_v[SI_THEME]);     /* THEME1: a file from before themes has no value: Light */
     if(set_v[SI_OFFTIME] > PT_OFFS) set_v[SI_OFFTIME] = 0;
     if(set_v[SI_DIMTIME] > PT_DIMS) set_v[SI_DIMTIME] = 0;
