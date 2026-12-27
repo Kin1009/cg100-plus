@@ -73,6 +73,8 @@ extern int const theme_count;
 /* the active theme: 0 = Light (Casio's own colours, nothing mapped) */
 extern int theme_cur;
 void theme_set(int t);
+enum { BACK_MEDIUM, BACK_SOFT, BACK_STRONG, BACK_STRENGTHS };
+void theme_back(uint16_t *px, int strength);         /* BACKPIC: the picture behind the page (backpic.c); theme_set takes it away */
 /* V110FILES: Graph Colours (Standard / Colour-blind Safe) as set: after the setting or the theme changes */
 void theme_graph_colours(void);
 bool theme_graph_cb(void);          /* Colour-blind Safe is on */

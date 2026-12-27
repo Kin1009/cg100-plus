@@ -113,6 +113,7 @@ void sim_lang_miss(char const *s)
 #include "cas.h"
 #include "vars.h"
 #include "settings.h"
+#include "backpic.h"
 #include "country.h"
 #include "theme.h"
 #include "onboard.h"
@@ -1311,12 +1312,20 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
                 int text = 0;
                 if((sa || sb) && th_role(sa ? b : a)) {
                     double cl = th_cr(a, b);
-                    need = cl < 4.5 ? cl : 4.5;
+                    uint16_t w = sa ? b : a;
+                    double least = 4.5;
+                    /* BACKPIC: on a picture: what theme.c's back_keep says; High Contrast keeps the rule */
+                    static double const keep[3][3] = { { 3, 2.5, 2 }, { 4.5, 4, 3 }, { 2, 1.6, 1.3 } };
+                    if((set_v[SI_BACKPIC] & 1) && theme_cur != 3 && strcmp(theme_pal(theme_cur)->name, "High Contrast Dark"))
+                        least = keep[set_v[SI_BACKPIC] >> 1][w == 0xf800 ? 1 : w == 0x0000 || w == 0x001f || w == 0x8410 || w == 0x7412 ? 0 : 2];
+                    need = cl < least ? cl : least;
                     got = th_cr(A, B);
                     text = 1;
                 }
                 else {
                     if(th_de(a, b) < 20) continue;
+                    /* BACKPIC: the pale shades that smooth an icon's edge may meet the same shade in the picture; its own colours are held above */
+                    if((set_v[SI_BACKPIC] & 1) && (sa || sb)) continue;
                     need = th_role(a) && th_role(b) ? 10 : 3;    /* two meanings / a picture's shades */
                     got = th_de(A, B);
                 }
@@ -1340,6 +1349,7 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
 static void sim_work_log(void);
 static void dump(void);
 void sim_dump(void) { dump(); }        /* (V210NOTES: cudb.c) */
+static void sim_backbench(void);
 static void dump(void)
 {
     if(caret_restore) caret_restore();
@@ -1370,7 +1380,7 @@ static void dump(void)
     static uint16_t shown[DWIDTH * DHEIGHT];
     uint16_t const *fb = gint_vram;
     if(theme_cur) {
-        theme_frame();
+        theme_frame(); if(getenv("SIM_BACKBENCH")) sim_backbench();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         if(getenv("SIM_THEMECHECK")) {
             /* FEMBOY: the extras over the frame (hearts, the cursor's heart) are not the
@@ -1795,7 +1805,7 @@ void sim_frame_shown(char const *what)
     static uint16_t shown[DWIDTH * DHEIGHT];
     if(!getenv("SIM_FRAMELOG") && !getenv("SIM_FRAMEDIR")) return;
     if(theme_cur) {
-        theme_frame();
+        theme_frame(); if(getenv("SIM_BACKBENCH")) sim_backbench();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         sim_frame(what, shown);
     }
@@ -2097,6 +2107,19 @@ static void sim_selftest_start(void)
     st_host(st_from());
 }
 
+/* BACKPIC: SIM_BACKBENCH=1: what mapping the whole frame costs, on stderr (with and without a picture: SIM_STORE, tests/backpictest.py) */
+static void sim_backbench(void)
+{
+    static uint16_t d[DWIDTH + 2];
+    struct timespec a, b;
+    for(int r = 0; r < 5; r++) {
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &a);
+        for(int n = 0; n < 1500; n++) for(int y = 0; y < DHEIGHT; y++) theme_row(d, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        clock_gettime(CLOCK_PROCESS_CPUTIME_ID, &b);
+        fprintf(stderr, "bench %.1f us a frame\n", ((b.tv_sec - a.tv_sec) * 1e9 + b.tv_nsec - a.tv_nsec) / 1500 / 1000);
+    }
+}
+
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2168,6 +2191,9 @@ int main(int argc, char **argv)
     /* V110FILES: SIM_GRAPHCOL=1 Colour-blind Safe, SIM_LARGE=1 Large Text (v110a11ytest.py) */
     if(getenv("SIM_GRAPHCOL")) set_v[SI_GRAPHCOL] = 1;
     if(getenv("SIM_LARGE")) set_v[SI_LARGETEXT] = 1;
+    /* BACKPIC: SIM_BACKPIC=0, 1 (3 Soft, 5 Strong): Background; and the picture (CG100P.BGP in SIM_STORE) for the theme set above */
+    if(getenv("SIM_BACKPIC")) set_v[SI_BACKPIC] = atoi(getenv("SIM_BACKPIC"));
+    back_load();
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
     if(getenv("SIM_NOTESHOME")) set_v[SI_NOTESHOME] = atoi(getenv("SIM_NOTESHOME"));
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */

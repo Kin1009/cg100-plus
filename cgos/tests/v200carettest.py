@@ -229,7 +229,7 @@ enum = re.sub(r'/\*.*?\*/', '', open(SRC + 'settings.h').read(), flags=re.S)
 SI = re.findall(r'\bSI_\w+', enum[enum.index('SI_ANGLE'):enum.index('SI_COUNT')])
 SV = dict(SIM_CARET=None, SIM_BLINK=None, SIM_SHAPE=None, SIM_ANIMDEF=1)      # (as saved, or a new CG100+'s)
 DISP = 'TAN DOWN DOWN DOWN DOWN OK '
-CURSOR = DISP + 'UP OK '
+CURSOR = DISP + 'UP UP OK '
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
 def rows(r): return [l.split(' ', 3)[3] for l in r.err.split('KEY ')[-1].split('\n') if l.startswith('TEXT ')]
 def csum(b):

@@ -52,7 +52,7 @@ THEMES = [t for t in dict.fromkeys(THEMES) if t != 'Light']
 lum = lambda c: float(np.asarray(c) @ [.2126, .7152, .0722])
 BASE = '1 1 1 PLUS 2 EXE SQRT 8 EXE'
 # (what is behind has no blinking cursor in the rows compared: a lit row or an answer)
-SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP'  # (Display Settings, on Behind Menus)
+SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP UP'  # (Display Settings, on Behind Menus)
 POP = {'a list': BASE + ' TOOLS', 'the catalog': BASE + ' CATALOG', 'settings': BASE + ' SETTINGS', 'a choice': SET + ' DOWN OK', 'a question': 'TOOLS',
        'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'OK CATALOG XTT OK DOWN', 'database search': 'SQRT TOOLS 5'}
 
@@ -239,7 +239,7 @@ if 'setting' in PARTS:
             check('setting: %s chosen and kept after the end' % v, value(SET, SIM_STORE=d) == v, value(SET, SIM_STORE=d))
         texts(SET + ' OK 3 HOME', SIM_STORE=d)
         c = bytearray(open(f, 'rb').read())
-        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] == len(SI) - 80 and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
+        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] == min(len(SI) - 80, 27) and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
         c[96 + at - 80] = 0; c[123] = at - 80; c[12 + SI.index('SI_THEME')] = 1
         c[92:96] = csum(c[:92]); c[124:128] = csum(c[96:124])
         open(f, 'wb').write(c)

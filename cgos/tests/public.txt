@@ -4,6 +4,7 @@
 apps1test 62 50 7 image
 arrtest 2 20 1 image
 as2test 43 0 2
+backpictest 4993 0 900
 basen1test 104 101 10 image
 bat1test 103 7 3 image
 bat2test 86 18 94 image loader

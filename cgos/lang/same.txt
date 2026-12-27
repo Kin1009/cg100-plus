@@ -145,6 +145,7 @@ A probability: 0 to 1
 AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
 AB = r÷tan %s+r÷tan %s, r = ⑥0
 ABCri
+ALPHA: abc
 Abc
 About: a number
 Abs
@@ -245,6 +246,8 @@ CAS (Experimental)
 CG100+ ended
 Called With: numbers
 Capt%d
+Capt\\%s
+Capt\\*.bmp
 Capt\\Capt%d.bmp
 Casio
 Casio Unlocked
@@ -515,8 +518,13 @@ Mpc
 Multiplied out: %s = %s
 Multiplied: %s=%s
 Multiply: %s=%s
+My Files
+My Files: %s
 My files
+My files  eActivity
 My files: %s
+My files\\%s
+My files\\*
 My files\\POWEROFF.CGA
 My files\\STARTUP.CGA
 Name,Height (cm),"Mass, kg"\x0d\nAmy,162,55.2\x0d\n"Bo ""B""",175,\x0d\nCy\x0d\n,,,,,,\x0d\n1e5,-2.5e-3,x\x0d\n
@@ -574,6 +582,7 @@ Path: y
 Percentage: %s×100=%s %
 Percentile: 1 to 99
 Period = 2π÷ω = ⑥0
+Phi_0
 Picked: 2 to 8
 Point: (1,2) or (1,2,3)
 Point: x
@@ -625,6 +634,7 @@ R=mg cos θ, F=mg sin θ
 RSS = Syy(1-r²) = %s(1-%s²) = %s
 RSS = Syy(1-r²): r² = 1-%s÷%s = %s
 RSS = Syy-Sxy²÷Sxx = %s-%s²÷%s = %s
+R_inf
 Rad
 Radius = ⑥0
 Range: %s
@@ -983,6 +993,7 @@ du/d@=-sin(@), dv/d@=cos(@)
 du/d@=0, dv/d@=-sin(@)
 du/d@=0, dv/d@=cos(@)
 du/d@=cos(@), dv/d@=-sin(@)
+eActivity
 effective biological physical half life tracer
 entropy change absolute s standard entropy
 eulerian semi-eulerian hamiltonian planar graph simple-connected kuratowski ore theorem bipartite complement adjacency matrix degree vertex vertices edges faces simple connected tree k5 k3,3 subdivision
@@ -1292,12 +1303,3 @@ zLow
 ⑥0tan²α-⑥1tan α+⑥2 = 0
 ⑥0×⑥1 cos α = ⑥2
 ⑥3×cos %s×⑥4
-My Files
-My Files: %s
-eActivity
-Capt\\*.bmp
-Capt\\%s
-Phi_0
-R_inf
-My files  eActivity
-ALPHA: abc

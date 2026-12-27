@@ -382,6 +382,7 @@ static int fb_grad_w;
 #include <gint/kmalloc.h>
 #endif
 /* V103THEME2: the smooth dimming (dim_row, below) */
+static uint16_t const *bgpic;           /* BACKPIC: below, theme_back */
 static bool row_dim;
 static uint16_t dim_c;                  /* the palette's dim colour (theme_set) */
 static uint16_t shadow_c;               /* V200DIM: a popup's shadow: black in a dark theme, the ink in a light one, as Casio's */
@@ -836,6 +837,7 @@ void theme_set(int t)
     int was = theme_cur;
     if(t >= TH_CUSTOM && cu_slot(t) < 0 && mytheme_load) mytheme_load();     /* V110MYTHEME: the file, at the first need */
     int own = cu_slot(t);
+    bgpic = NULL;           /* (fitted to the theme before: back_load() brings it back) */
     theme_cur = own >= 0 || (t >= 0 && t < theme_count) ? t : 0;
     cur_pal = theme_pal(theme_cur);
     cur_ic = icon_cols[own >= 0 ? 0 : theme_cur];
@@ -2250,6 +2252,104 @@ static inline bool bar_free(uint16_t const *src, int i, int a, int b)
     return src[i] == 0x0000 && (i == a || src[i - 1] == 0x0000) && (i + 1 >= b || src[i + 1] == 0x0000);
 }
 
+/* BACKPIC: the picture behind the page (Display Settings > Background, backpic.c), 396 x 224, already fitted to the theme in use.
+   NULL: none. Shown where Casio's page is white, under none of the popups' panels; a grey on the page (a letter's smooth edge)
+   moves with it as far as it is light */
+__attribute__((optimize("O2"), noinline))
+static void bg_span(uint16_t *dst, uint16_t const *src, int i, int e, int x0, int y, bool wide)
+{
+    uint16_t const *g = bgpic + DWIDTH * y + x0;
+    uint16_t bg = cur_pal->bg;
+    bool w2 = wide && !(x0 & 1);
+    while(i < e) {
+        int stop = e;
+        for(int k = 0; k < popn; k++) {
+            int c = popr[k][0] - x0, d = popr[k][2] + 1 - x0;
+            if(y < popr[k][1] || y > popr[k][3] || d <= i) continue;
+            if(c <= i) { i = d; k = -1; stop = e; if(i >= e) return; }
+            else if(c < stop) stop = c;
+        }
+        for(; i < stop; i++) {
+            if(w2 && !(i & 1)) {
+                while(i + 1 < stop && *(u32a const *)(src + i) == 0xffffffffu) { *(u32a *)(dst + i) = *(u32a const *)(g + i); i += 2; }
+                if(i >= stop) break;
+            }
+            uint16_t c = src[i];
+            if(c == 0xffff) dst[i] = g[i];
+            else if(c && c != 0x8410 && c != 0x7412 && greyish(c) && !behind_px(c) && !sel_px(c)) {
+                int k = (c >> 5) & 63, v = dst[i], q = g[i];
+                int r = (v >> 11) + ((q >> 11) - (bg >> 11)) * k / 63;
+                int gg = ((v >> 5) & 63) + (((q >> 5) & 63) - ((bg >> 5) & 63)) * k / 63;
+                int b = (v & 31) + ((q & 31) - (bg & 31)) * k / 63;
+                r = r < 0 ? 0 : r > 31 ? 31 : r; gg = gg < 0 ? 0 : gg > 63 ? 63 : gg; b = b < 0 ? 0 : b > 31 ? 31 : b;
+                dst[i] = (uint16_t)((r << 11) | (gg << 5) | b);
+            }
+        }
+    }
+}
+
+/* Picture Level (Kin, 27 Dec: "let user choose"): the least contrast (tenths) words keep on the picture's brightest part (its darkest
+   in a light theme): text, titles and grey text; red, a colour for words too ("y2=" on a function's line); and graphs' and icons' colours
+   (or what they have on the plain page, less an eighth). High Contrast's text keeps its own 7:1 and its
+   colours Soft's, at each. sim.c's theme_check has these too, a tenth lower: theme_contrast's table is that much off */
+static uint8_t const back_keep[BACK_STRENGTHS][3] = { { 31, 26, 21 }, { 46, 42, 31 }, { 21, 17, 14 } };      /* Medium, Soft, Strong */
+
+/* px (396 x 224, its own colours) fitted to the theme in use, in place, and shown from the next frame on: it stays the caller's.
+   NULL: no picture. strength: BACK_*. The picture's darkest to brightest becomes a part of the page's end of the greys, as wide as leaves words and
+   lines the contrast above on all of it. So its lights and darks keep their order, and no picture can hide a word */
+void theme_back(uint16_t *px, int strength)
+{
+    bgpic = px;
+    theme_dirty(0, DHEIGHT - 1);
+    if(!px) return;
+    palette_t const *p = cur_pal;
+    bool const high = theme_cur == 3 || !strcmp(p->name, "High Contrast Dark");
+    if(high) strength = BACK_SOFT;
+    int need = high ? 70 : back_keep[strength][0];
+    uint16_t line[POPUP_COLOURS + 9];
+    int least[POPUP_COLOURS + 9], n = 0;
+    int red = -1;
+    for(int i = 1; i < POPUP_COLOURS; i++) {
+        if(casio_colours[i] == 0xf800) red = n;
+        line[n++] = theme_map(casio_colours[i], 0);
+    }
+    for(int i = 0; i < 6; i++) line[n++] = cur_ic[i / 3][i % 3];
+    for(int i = 0; i < n; i++) { int c = theme_contrast(line[i], p->bg) * 7 / 8; least[i] = c < back_keep[strength][2] ? c : back_keep[strength][2]; }
+    if(red >= 0 && theme_contrast(line[red], p->bg) >= 40) least[red] = back_keep[strength][1];
+    bool dark = theme_dark(theme_cur);
+    int lim = dark ? 0 : 255;
+    for(;;) {
+        int v = lim + (dark ? 1 : -1);
+        if(v < 0 || v > 255) break;
+        uint16_t g = pack8(v, v, v);
+        bool ok = FITS(p->ink, g, need) && FITS(p->accent, g, need) && FITS(p->muted, g, need);
+        for(int i = 0; i < n && ok; i++) ok = FITS(line[i], g, least[i]);
+        if(!ok) break;
+        lim = v;
+    }
+    /* a dark or a pale photo uses few of its greys: they are spread over all of them, but for the 2% at each end. A nearly plain one stays plain */
+    uint32_t count[64] = { 0 };
+    for(int i = 0; i < DWIDTH * DHEIGHT; i++) count[(px[i] >> 5) & 63]++;
+    int lo = 0, hi = 63;
+    for(uint32_t sum = count[0]; sum < DWIDTH * DHEIGHT / 50; sum += count[++lo]) {}
+    for(uint32_t sum = count[63]; sum < DWIDTH * DHEIGHT / 50; sum += count[--hi]) {}
+    if(hi - lo < 16) { lo = 0; hi = 63; }
+    lo = lo * 255 / 63;
+    hi = hi * 255 / 63;
+    /* (a table for each of red, green and blue: 88,704 pixels, at every start) */
+    uint16_t tr[32], tg[64], tb[32];
+    for(int i = 0; i < 96; i++) {
+        int v = i < 64 ? i * 255 / 63 : (i - 64) * 255 / 31;
+        v = (v - lo) * 255 / (hi - lo);
+        v = v < 0 ? 0 : v > 255 ? 255 : v;
+        v = dark ? v * lim / 255 : 255 - (255 - v) * (255 - lim) / 255;
+        uint16_t c = pack8(v, v, v);
+        if(i < 64) tg[i] = c & 0x07e0;
+        else { tr[i - 64] = c & 0xf800; tb[i - 64] = c & 0x001f; }
+    }
+    for(int i = 0; i < DWIDTH * DHEIGHT; i++) px[i] = tr[px[i] >> 11] | tg[(px[i] >> 5) & 63] | tb[px[i] & 31];
+}
+
 __attribute__((optimize("O2")))
 void theme_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
 {
@@ -2305,6 +2405,7 @@ again:
         }
         map_span(dst, src, i, e, s[k].m, wide, lit_on[y]);
         if(row_dim && !dim) goto again;
+        if(bgpic && s[k].m == 0) bg_span(dst, src, i, e, x0, y, wide);
         /* FEMBOY: the bars are a gradient (where they are black: their own colour). V103THEME2:
            dithered (fb_grad's two rows), and what else is on the bar (an icon's shades, a dimmed dot)
            moves with it as far as it is dark, so nothing on it is a patch of the bar's middle colour */
@@ -2354,7 +2455,7 @@ static uint32_t row_context(int y)
     if(bar_rule || bar2_rule) MIXH(y == bar0_y1 || y == bar1_y0);
     bool blkrow = blk_on && y >= blkr[1] && y <= blkr[3];
     if(blkrow) { MIXH(blkr[0]); MIXH(blkr[2]); }
-    if(popn && (blkrow || theme_bar_row(y)))
+    if(popn && (bgpic || blkrow || theme_bar_row(y)))
         for(int k = 0; k < popn; k++)
             if(y >= popr[k][1] && y <= popr[k][3]) { MIXH(popr[k][0]); MIXH(popr[k][2]); }
     if(tab_x0 >= 0 && y >= bar1_y0 && y <= bar1_y1 && y - bar1_y0 < TAB_ROWS) { MIXH(tab_l[y - bar1_y0]); MIXH(tab_r[y - bar1_y0]); MIXH(dimmed); }
