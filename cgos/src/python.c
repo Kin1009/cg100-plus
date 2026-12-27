@@ -1355,9 +1355,13 @@ static void after(int r)
 }
 static void shell_line(char const *s)
 {
-    row_text(SK_IN, s);
     char t[PY_LINE + 1];
     snprintf(t, sizeof t, "%s", s);
+    if(!py_live()) {                    /* (py_give: what the lines above had set is gone, and it says so) */
+        row_text(SK_OUT, "* SHELL Initialized *");
+        if(!py_start()) { no_memory(shell_behind); return; }
+    }
+    row_text(SK_IN, t);
     line_n = line_c = 0;
     running = true;
     sh_sel = -1;

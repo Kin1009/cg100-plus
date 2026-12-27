@@ -8,6 +8,7 @@
 #include "osfont.h"
 #include "settings.h"
 #include "menuanim.h"
+#include "memroom.h"
 #include "offstyle.h"
 #include "parts.h"
 #include "selftest.h"
@@ -1491,7 +1492,15 @@ static uint16_t *last_fb;               /* theme_present's frame: the rows that 
 static bool get_behind(void)
 {
     static bool tried;
-    if(tried) return behind;
+#ifndef M2_HOST
+    /* V210PARTERR: it was given back, or there was no room: again over HOME, elsewhere only when that closes nothing */
+    mem_area_t a;
+    if(tried && !behind && !anim_at_home() && !(mem_big(&a) && a.largest >= DWIDTH * DHEIGHT * 2)) return false;
+    if(behind) return true;
+#endif
+    if(tried && behind) return true;
+    bool const again = tried;
+    (void)again;
     tried = true;
 #ifdef M2_HOST
     static uint16_t buf[DWIDTH * DHEIGHT];
@@ -1501,7 +1510,28 @@ static bool get_behind(void)
     if(!behind) behind = kmalloc(DWIDTH * DHEIGHT * 2, NULL);
 #endif
     if(behind) memset(behind, 0, DWIDTH * DHEIGHT * 2);
+#ifndef M2_HOST
+    if(behind && again) theme_dirty(0, DHEIGHT - 1);        /* (what rows are shown as was said of the old one) */
+#endif
     return behind;
+}
+/* V210PARTERR (parts.c, shut_one): memory is short: given back when no pixel in VRAM is one of it */
+int theme_held(void)
+{
+#ifndef M2_HOST
+    if(!behind || popn) return 0;
+    for(int i = 0; i < DWIDTH * DHEIGHT; i++) if(behind_px(gint_vram[i])) return 0;
+    return DWIDTH * DHEIGHT * 2;
+#else
+    return 0;
+#endif
+}
+bool theme_give(void)
+{
+    if(!theme_held()) return false;
+    kfree(behind);
+    behind = NULL;
+    return true;
 }
 #ifdef M2_HOST
 /* (the simulator's checks: the frame in Casio's colours, with its dots) */

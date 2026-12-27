@@ -237,6 +237,86 @@ if ld1:
         check('no memory: said, once', len(calls(o)) == 1, v)
         check('memory again: it opens', 'solve' in opened(v[2 * n:3 * n]), v)
         check('memory again: the one that was closed opens too', 'chem' in opened(v[3 * n:]), v)
+#--- V210PARTERR: one block of A-level Maths' file is damaged or cut off (the symbolic maths, its last): what asks for it says that A-level Maths is
+#    damaged and what to do, once, and nothing after it ("Memory ERROR" was said, for a stub's 0); CG100P.LOG says which block and why. The rest of the file works
+import v200aqafmtest as Q30              # (words and lines as keys)
+def block(b, name):
+    for i in range(struct.unpack('>H', b[64:66])[0]):
+        r = b[96 + 32 * i:128 + 32 * i]
+        if r[:12].rstrip(b'\0').decode() == name: return struct.unpack('>II', r[12:20])
+MATHS = data('CGMATHS.CGP')
+AT, ZLEN = block(MATHS, 'cas')
+cut = {'damaged': MATHS[:AT + ZLEN // 2] + bytes([MATHS[AT + ZLEN // 2] ^ 0x10]) + MATHS[AT + ZLEN // 2 + 1:], 'cut in it': MATHS[:AT + 1000], 'cut before it': MATHS[:AT - 1000], 'whole': MATHS}
+REASON = {'damaged': rb'damaged: sum [0-9A-F]{8}, not [0-9A-F]{8}', 'cut in it': rb'damaged: cut short, \d+ of %d bytes' % ZLEN, 'cut before it': rb'damaged: cut short, 0 of %d bytes' % ZLEN}
+press = lambda s, w=700: [x for k in s.split() for x in ('press=' + k, 'wait=%d' % w)]
+SAID = '%x' % sym('os_message_wait')     # every message waits there
+MOIVRE = press('CATALOG ' + Q30.WORD('de moivre') + ' EXE ' + Q30.keys('s5x);'))
+ASK = {"de Moivre, sin 5x": (MOIVRE, press('NEXTTAB') + ['wait=3000']), 'an equation in Calculate': (press('1'), EQ),
+       'a tangent': (press('CATALOG ' + Q30.WORD('tangent') + ' EXE ' + Q30.keys('x²;1;')), press('NEXTTAB') + ['wait=3000'])}
+def with_block(how, ask, again=True):
+    f = os.path.join(A.WORK, 'cas_%s.CGP' % how.replace(' ', '_'))
+    if not os.path.exists(f) or open(f, 'rb').read() != cut[how]: open(f, 'wb').write(cut[how])
+    before, act = ASK[ask]
+    shot = os.path.join(A.WORK, 's_cas_%s_%s' % (how.replace(' ', '_'), re.sub(r'\W', '', ask)))
+    ok = press('OK') + ['wait=1500']
+    return A.drv('load=' + state(True, False), 'put=%s:CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
+                 'peek=8C7FE00C:3000', *ok, 'panel=%s_2.png' % shot, *(act if again else []), 'wait=500', 'panel=%s_3.png' % shot)
+jobs = [(h, a) for h in cut for a in ASK]
+n = len(packs)
+for (how, ask), o in zip(jobs, ex.map(lambda j: with_block(*j), jobs)):
+    raw = [bytes.fromhex(x.replace(' ', '')) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
+    if len(raw) != n + 2: check('%s, %s: ran' % (how, ask), False, o[-300:]); continue
+    v, log, said = [int.from_bytes(x, 'big') for x in raw[:n + 1]], raw[-1], calls(o)
+    if how == 'whole': check('A-level Maths whole, %s: no message, no record of a part' % ask, not said and b'part CG' not in log and 'cas' in opened(v[:n]) and 'FAULT' not in o, (said, o[-300:])); continue
+    check('its symbolic maths %s, %s: damaged, not "not installed", no crash' % (how, ask), why(v[n], 'cas') == 3 and 'FAULT' not in o, (v, o[-300:]))
+    if ask.startswith('an eq'): check('... one reason, asked twice', len(said) == 2, said)       # (error_popup's, with a reason under it)
+    else: check('... one message, and one more when it is asked again, not when the first is gone', len(said) == 2 and said[1] - said[0] > 5000, said)
+    check('... CG100P.LOG: the file, the block, why', len(re.findall(rb'^part CGMATHS\.CGP, block cas: %s$' % REASON[how], log, re.M)) == 1 and b'emory for sym' not in log and b'Memory ERROR' not in log, log[:900])
+
+#    A form of Further Maths needs three parts at once, 2 MB: opened, and the right screens, where there is little memory or none of it in one piece: a dark
+#    theme with Menu Animations (the screen's kept pictures are given back), after Computer Science and Discrete, after a script (its megabyte is given back)
+from concurrent.futures import ThreadPoolExecutor
+import partfiles
+SCRIPT = os.path.join(A.WORK, 'module.py')
+open(SCRIPT, 'w').write('print(3000)\n')
+FILES = ((SCRIPT, 'module.py'),) + tuple(partfiles.of(A.E.NORMAL))
+def mem_state(name, vals, files=FILES): return A.installed('mem_' + name, vals, files=files, parts=False)
+OLED = dict(A.THEMES)['OLED']
+damaged = os.path.join(A.WORK, 'cas_damaged.CGP')
+bad = tuple((damaged if n == 'CGMATHS.CGP' else p, n) for p, n in FILES)
+MEM = {'quiet': mem_state('quiet', dict(THEME=OLED, MENUANIM=0)), 'dark': mem_state('dark', dict(THEME=OLED, MENUANIM=1)), 'light': mem_state('light', {}),
+       'full': mem_state('full', dict(THEME=dict(A.THEMES)['Femboy Dark'], MENUANIM=1, full=1)), 'bad': mem_state('bad', dict(THEME=OLED, MENUANIM=1), bad)}
+slow = lambda s: press(s, 1300)
+FIND = lambda w: 'HOME CATALOG ' + Q30.WORD(w) + ' EXE'
+def little(job):
+    name, before = job
+    shot = os.path.join(A.WORK, 's_mem_%s_%d' % (name, bool(before)))
+    o = A.drv('load=' + MEM[name], *slow(before), 'wait=4000', *press(FIND('de moivre') + ' ' + Q30.keys('s5x);')), 'bpt=%s:20' % SAID, 't0', *press('NEXTTAB'), 'wait=4000', 'panel=%s_1.png' % shot,
+              *DONE, *WHYS, 'peek=8C7FE00C:3000', *press('PREVTAB'), 'wait=1500', 'press=CATALOG', 'wait=2500', 'panel=%s_2.png' % shot, *press('BACK'), 'wait=2000', 'panel=%s_3.png' % shot,
+              *(slow('HOME POW 1 PLUS 1 EXE') if 'POW' in before else []), 'wait=2000', 'panel=%s_4.png' % shot)
+    raw = [bytes.fromhex(x.replace(' ', '')) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
+    return o, [int.from_bytes(x, 'big') for x in raw[:n + 1]], raw[-1], [open(shot + '_%d.png' % i, 'rb').read() for i in (1, 2, 3, 4)]
+def shell_rows(png):                     # the Shell's rows with something on them: two of its name, the script's two, "* SHELL Initialized *", the line, its answer, the prompt
+    import io
+    from PIL import Image
+    p = Image.open(io.BytesIO(png)).convert('L').crop((6, 28, 380, 196))
+    ink = [min(p.crop((0, y, p.width, y + 1)).tobytes()) < 200 for y in range(p.height)]
+    return sum(ink[y] and not ink[y - 1] for y in range(1, len(ink))) + ink[0]
+CS = FIND('turing') + ' ' + FIND('kruskal')
+JOBS = [('quiet', ''), ('dark', ''), ('dark', CS), ('light', ''), ('light', 'HOME POW NEXTTAB'), ('dark', 'HOME POW NEXTTAB'), ('full', ''), ('bad', '')]
+with ThreadPoolExecutor(8) as ex8: LITTLE = dict(zip(JOBS, ex8.map(little, JOBS)))
+for job in JOBS[:-1]:
+    o, v, log, s = LITTLE[job]
+    label = 'memory, %s%s' % (job[0], ', after Python' if 'POW' in job[1] else ', after two subjects' if job[1] else '')
+    like = LITTLE[('light' if job[0] == 'light' else 'quiet', '')]
+    check(label + ': de Moivre opens the three it needs, no message, no crash', {'solve', 'furth', 'cas'} <= set(opened(v[:n])) and not calls(o) and b'no memory' not in log and 'FAULT' not in o, (opened(v[:n]), calls(o), log[:600], o[-200:]))
+    upto = 2 if 'POW' in job[1] else 3          # (HOME behind the search: scrolled to Python there)
+    same = [a == b for a, b in zip(s[:upto], like[3])]
+    if job[0] != 'full': check(label + ': the answer, the form again and the search over HOME as where there is memory enough', all(same), same)
+check('memory, after Python: its Shell starts anew at the next line, and there is an answer', LITTLE[('light', 'HOME POW NEXTTAB')][3][3] != LITTLE[('light', 'HOME POW NEXTTAB')][3][2] and shell_rows(LITTLE[('light', 'HOME POW NEXTTAB')][3][3]) == 8, shell_rows(LITTLE[('light', 'HOME POW NEXTTAB')][3][3]))
+o, v, log, s = LITTLE[('bad', '')]
+check('memory, dark, the symbolic maths damaged: that is said, once, not the memory', why(v[n], 'cas') == 3 and len(calls(o)) == 1 and b'block cas: damaged: sum' in log and 'FAULT' not in o, (v, calls(o), log[:600]))
+
 #--- My Subjects (V200SUBJ): the installer's answers, put beside the parts, are taken over at the next start, saved, and deleted once they are;
 #    and what HOME reads for it shows no busy ring on the status bar
 from PIL import Image

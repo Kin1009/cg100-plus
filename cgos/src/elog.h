@@ -38,6 +38,8 @@ void elog_doing(char const *what, int at) ELOG_FN;
 void elog_stall(void const *sp) ELOG_FN;
 /* one record for an error CG100+ caught; what is fixed text, never anything of the student's */
 void elog_error(char const *what) ELOG_FN;
+/* a part that would not open: its file, the block of it, why (parts.c) */
+void elog_part(char const *file, char const *block, int why, int got, int of, uint32_t sum, uint32_t want) ELOG_FN;
 /* popup_message's lines: "File damaged" and the memory messages make a record, the others none */
 void elog_message(char const *l1, char const *l2) ELOG_FN;
 /* lib/files.c's cg_file_error */

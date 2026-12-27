@@ -132,6 +132,9 @@ static int ease_fine(int d, int ms, int all)        /* (small distances: rounded
 
 /* ---- the kept frame */
 void anim_free(void) { anim_step_free(); free(was); was = NULL; was_ok = false; owed = NULL; }
+static bool playing, gave;
+bool anim_at_home(void) { return at_home; }
+int anim_held(void) { return playing ? 0 : (was ? W * H * 2 : 0) + anim_step_held(); }
 
 __attribute__((optimize("O2")))
 static void copy_row(uint16_t *d, uint16_t const *s, int n)
@@ -149,7 +152,8 @@ void anim_keep(uint16_t const *f)
 {
     owed = NULL;
     if(!anim_on()) { if(was) anim_free(); return; }
-    if(!was) was = malloc(W * H * 2);
+    if(home_shown) gave = false;
+    if(!was && !gave) was = malloc(W * H * 2);
     if(!was) return;
     for(int y = 0; y < H; y++) copy_row(was + W * y, anim_row(f, y), W);
     was_ok = true;
@@ -1530,9 +1534,11 @@ int anim_frame(uint16_t const *f, int y0, int y1)
     bool play = !held || (anim_glides() && !r && !gl.on && !tick && !tog.x1 && (k == K_UP || k == K_DOWN || k == K_LEFT || k == K_RIGHT) && (late < 0 || late > HOLD_STEP + HOLD_SPARE));
     if(r || dims) cell.b.x1 = 0;
     if(anim_on() && !none && play && !key_fresh_down()) {
+        playing = true;
         anim_group(was && was_ok ? was : NULL, !gl.on);
         cut = frame(f, r, from, before);
         anim_ungroup(cut || all_sent);
+        playing = false;
     }
     if(all_sent) for(int y = 0; y < H; y++) if(d1[y] >= 0) memcpy(was + W * y + d0[y], anim_row(f, y) + d0[y], (d1[y] - d0[y] + 1) * 2);
     os_list_end = false;
@@ -1568,4 +1574,18 @@ void anim_wait(void)
     if(!gl.on || key_fresh_down()) return;
     if(was && was_ok) send_box(was, 0, gl.u.y0, W - 1, gl.u.y1);         /* (all of these rows: a scroll bar beside them too) */
     gl_drop();
+}
+
+/* V210PARTERR (parts.c, shut_one): memory is short and no part is left to close. The kept frame and the step's picture, 355 KB, are given
+   back, and none are taken again before HOME: screens change without steps until then. In a dark theme with Menu Animations the symbolic maths
+   had 21 KB too few beside a form that needs it: "Memory ERROR". false: nothing to give, or a step is being drawn from them */
+bool anim_give(void)
+{
+    if(!anim_held()) return false;
+    if(gl.on) {                             /* (a glide that a key cut short: the panel gets its end first) */
+        if(was && was_ok) send_box(was, 0, gl.u.y0, W - 1, gl.u.y1);
+        gl_drop();
+    }
+    anim_free();
+    return gave = true;
 }

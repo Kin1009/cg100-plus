@@ -43,8 +43,7 @@ static void *elsewhere(size_t size)
 static bool can_help(size_t size)
 {
     mem_area_t a;
-    if(quiet_place()) for(int i = 0; mem_area(i, &a); i++) if(!strcmp(a.name, "_ld1")) return a.free + parts_idle() >= size;
-    return false;
+    return quiet_place() && mem_big(&a) && a.free + parts_idle() >= size;
 }
 
 static void *room_malloc(size_t size, void *data)
@@ -86,6 +85,7 @@ void mem_start(void)
 
 uint32_t mem_refused(void) { return refused; }
 
+static uint32_t least_, smallest;
 /* gint's heap (its kmalloc/arena_gint.c): 16 list heads and a pointer, 7 words of statistics, then block after block, each a word
    (bit 26 the last, bit 25 in use, bits 0-23 its bytes) and its bytes. Only read, and never outside the area: a crash asks too */
 bool mem_area(int i, mem_area_t *out)
@@ -101,7 +101,7 @@ bool mem_area(int i, mem_area_t *out)
             uint32_t v = *(uint32_t const *)(uintptr_t)at, n = v & 0xFFFFFFu;
             if((n & 3) || n > hi - at - 4) return true;
             if(v & 1u << 25) out->blocks++;
-            else { out->free += n; if(n > out->largest) out->largest = n; }
+            else { out->free += n; if(n > out->largest) out->largest = n; if(n >= least_ && (!smallest || n < smallest)) smallest = n; }
             at += 4 + n;
             if(v & 1u << 26) { out->whole = at == hi; return true; }
         }
@@ -110,11 +110,25 @@ bool mem_area(int i, mem_area_t *out)
     return false;
 }
 #else
+static uint32_t least_, smallest;
 void mem_start(void) { }
 uint32_t mem_refused(void) { return 0; }
 bool mem_area(int i, mem_area_t *out) { (void)i; (void)out; return false; }
 #endif
 
+uint32_t mem_smallest(uint32_t least)
+{
+    mem_area_t a;
+    least_ = least;
+    smallest = 0;
+    return mem_big(&a) ? smallest : 0;
+}
+bool mem_big(mem_area_t *out)
+{
+    smallest = 0;
+    for(int i = 0; mem_area(i, out); i++) { if(!strcmp(out->name, "_ld1")) return true; smallest = 0; }
+    return false;
+}
 uint32_t mem_largest(void)
 {
     mem_area_t a;

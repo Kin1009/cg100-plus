@@ -1185,6 +1185,7 @@ static void draw_screen(void)
 
 static void error_popup(char const *msg)
 {
+    if(part_told) return;       /* V210PARTERR */
     if(popup_reason(msg, NULL, draw_screen)) return;
     draw_screen();
     popup_dim();

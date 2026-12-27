@@ -14,6 +14,7 @@
    OS_KEYS_WAIT 1 in os.h brings lib's waiting back. */
 #include "usblink.h"
 #include "os.h"
+#include "parts.h"
 #include "vars.h"
 #include "apps.h"
 #include "math2d.h"
@@ -903,6 +904,7 @@ void os_wait_begin(void)
         os_capture();
     }
     popup_closing = 0;      /* V110AUDITGRAPH */
+    part_told = false;      /* V210PARTERR: the person has the screen again */
     mod_indicator();
     anim_wait();            /* V200ANIM */
     CARET(caret_wait)();

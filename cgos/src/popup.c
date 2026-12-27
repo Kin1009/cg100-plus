@@ -7,6 +7,7 @@
    item has a black bar (x 31-346, y-4 .. y+21, corners cut) with white text;
    others have a dotted line (x 32-344, every other pixel) at y+21;
    the panel (popup_panel.h) is cut from the Tools popup over an empty screen; number badges at x 40, y-2. */
+#include "parts.h"
 #include "os.h"
 #include "cards.h"
 #include <stdio.h>
@@ -1449,7 +1450,7 @@ static void message_draw(wline_t const *l, int n, int top, int at, bool done)
 }
 static void message(char const *l1, char const *l2, char const *l3, bool done, void (*behind)(void))
 {
-    if(!done && work_no_message(l1)) return;    /* V200STOP: what a stopped work would say is not so */
+    if(!done && (work_no_message(l1) || part_told)) return;     /* V200STOP: what a stopped work would say is not so; V210PARTERR: nor what comes of a part that can't be opened */
     if(!done) ELOG(elog_message, l1, l2);       /* V101CRASH: "File damaged", no memory: a record in CG100P.LOG */
     wline_t l[WRAP_MAX];
     if(behind) behind();        /* NB1, V1SMALL: NULL = over what is on screen (gt_func's Linear Equation passed NULL: a jump to 0) */
