@@ -72,3 +72,9 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - In the simulator, `lang_start(true)` takes the OS's language and overwrites the one you set. A language the OS has not (`SIM_LANG=vi`) needs `lang_start(false)`.
 - The full public run needs `numpy` and `sympy` (`pip install numpy sympy`), or `wa1test` gets no score.
 - To know whether a failing suite is yours, run the same suites in a worktree of the branch without your change and compare `results.json`.
+
+## Python os and time (28 December 2026)
+
+- The fork's `main` has newer upstream Python code than `casio-latest` (V210NUMPY: `time.monotonic` is already there). A small PR made by cherry-pick can conflict: regenerate `genhdr/` with `cgos/tools/mkmpy129.py`, don't merge it by hand.
+- `mp_obj_get_array()` took only real tuples and lists; it now takes `localtime()` and namedtuples too.
+- A test script in the Editor stops at 300 lines ("Invalid Data Size").
