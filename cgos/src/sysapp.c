@@ -878,15 +878,17 @@ static os_next_t version_page(void)
 }
 
 /* Language and Country: the value, and Casio's picture under it */
-static char const *const lang_names[6] = { LANG_RAW("English"), LANG_RAW("Espa\xe6\x12ol"), LANG_RAW("Fran\xe6\x08" "ais"),
-    LANG_RAW("Italiano"), LANG_RAW("Portugu\xe6\x0b" "s"), LANG_RAW("Nederlands") };
+static char const *const lang_names[LANG_COUNT] = { LANG_RAW("English"), LANG_RAW("Espa\xe6\x12ol"), LANG_RAW("Fran\xe6\x08" "ais"),
+    LANG_RAW("Italiano"), LANG_RAW("Portugu\xe6\x0b" "s"), LANG_RAW("Nederlands"), LANG_RAW("Ti\xe9\xa2ng Vi\xe9\xa8t") };
 static char const *const country_names[4] = { "International", "Portugal", "United Kingdom", "United States" };
-static uint8_t const lang_order[6] = { LANG_EN, LANG_ES, LANG_FR, LANG_IT, LANG_PT, LANG_NL };
+/* (Vietnamese last: with the + off Casio's six) */
+static uint8_t const lang_order[LANG_COUNT] = { LANG_EN, LANG_ES, LANG_FR, LANG_IT, LANG_PT, LANG_NL, LANG_VI };
+#define LANG_SHOWN (os_extras ? LANG_COUNT : LANG_OS_COUNT)
 static void draw_language(void)
 {
     title("Language");
     int l = 0;
-    while(l < 5 && lang_order[l] != lang_cur) l++;
+    while(l < LANG_COUNT - 1 && lang_order[l] != lang_cur) l++;
     value_row(48, lang_names[l], true);
     assets_unpack_img(&img_sys_lang_art);
     dimage(FR_X + at_mid_x(83), FR_Y + at_mid_y(107), &img_sys_lang_art);
@@ -903,7 +905,7 @@ static void draw_country(void)
 static int cur_language(void)
 {
     int l = 0;
-    while(l < 5 && lang_order[l] != lang_cur) l++;
+    while(l < LANG_COUNT - 1 && lang_order[l] != lang_cur) l++;
     return l;
 }
 static int cur_country(void) { return country_cur; }
@@ -919,7 +921,8 @@ static void pick_language(int p)
             { LANG_RAW("Textos de CG100+ en ingl\xe6\x0as"), LANG_RAW("(falta CGLANGES.CGP)") },
             { LANG_RAW("Textos do CG100+ em ingl\xe6\x0bs"), LANG_RAW("(falta CGLANGPT.CGP)") },
             { LANG_RAW("Testi di CG100+ in inglese"), LANG_RAW("(manca CGLANGIT.CGP)") },
-            { LANG_RAW("Teksten van CG100+ in Engels"), LANG_RAW("(CGLANGNL.CGP ontbreekt)") } };
+            { LANG_RAW("Teksten van CG100+ in Engels"), LANG_RAW("(CGLANGNL.CGP ontbreekt)") },
+            { LANG_RAW("Ch\xe9\xd8 c\xe9\xca" "a CG100+ b\xe9\x86ng ti\xe9\xa2ng Anh"), LANG_RAW("(thi\xe9\xa2u CGLANGVI.CGP)") } };
         if(lang_cur && os_extras && !lang_own_there()) popup_message(without[lang_cur][0], without[lang_cur][1], draw_language);
     }
 }
@@ -1683,7 +1686,7 @@ os_next_t sys_open(int page, int row)
                        return cg_page(row == SI_CARET || row == SI_CARETBLINK || row == SI_CARETSHAPE ? PG_CURSOR : PG_DISPLAY, row);
     case SP_CSV:       csv_att = false; return csv_page(row);
     case SP_CAPTURE:   return one_value_page(draw_capture, "Capture Format:", capture_names, 2, cur_capture, pick_capture);
-    case SP_LANGUAGE:  return one_value_page(draw_language, "Language:", lang_names, 6, cur_language, pick_language);
+    case SP_LANGUAGE:  return one_value_page(draw_language, "Language:", lang_names, LANG_SHOWN, cur_language, pick_language);
     case SP_COUNTRY:   return one_value_page(draw_country, "Country:", country_names, CTRY_COUNT, cur_country, pick_country);
     case SP_USER:      return user_page();
     case SP_RESET:     return reset_page();
@@ -1700,7 +1703,7 @@ static os_next_t sys_page(bool again)
     switch(sel) {
     case 0: return reset_page();
     case 1: return version_page();
-    case 2: return one_value_page(draw_language, "Language:", lang_names, 6, cur_language, pick_language);
+    case 2: return one_value_page(draw_language, "Language:", lang_names, LANG_SHOWN, cur_language, pick_language);
     case 3: return one_value_page(draw_country, "Country:", country_names, CTRY_COUNT, cur_country, pick_country);
     case 4: return os_extras ? cg_page(PG_DISPLAY, -1) : backlight_page();     /* V110KEYS (measured): Casio's is the level at once */
     case 5: return power_page(again ? wsel : 0);

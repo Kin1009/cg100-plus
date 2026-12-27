@@ -171,7 +171,7 @@ static void line_row(int kind, int i, char *s)
         while(k < at) {
             last = k;
             unsigned char c = s[k];
-            k += (c == 0x7F || (c >= 0xE5 && c <= 0xE7)) ? 2 : 1;
+            k += (c == 0x7F || (c >= 0xE5 && c <= 0xE9)) ? 2 : 1;
         }
         s[at = last] = 0;
     }

@@ -2228,7 +2228,7 @@ static uint16_t sign_at(mp_t *p, int *len, bool *op)
     *len = cudb_next(p->s, (int)(p->e - p->s), o, &k);
     if(k != cudb_char_len(o) || k < 1) return 0;
     uint16_t c = k == 2 ? (uint16_t)((uint8_t)o[0] << 8 | (uint8_t)o[1]) : (uint8_t)o[0];
-    if(c == 0xd8 || c >> 8 == 0xe8) return 0;
+    if(c == 0xd8 || c >> 8 == 0xe8 || c >> 8 == 0xe9) return 0;
     *op = strchr("-*:<>/|~", c < 0x80 ? c : ' ') || (c >= 0x10 && c <= 0x13) || c == 0xa9 || c == 0xb9 || c == 0xe5be || c == 0xe5bf || c == 0xe6aa
         || (c >= 0xe690 && c <= 0xe699) || (c >= 0xe6b0 && c <= 0xe6b6) || (c >= 0xe6bd && c <= 0xe6ca) || c == 0xe6ce || c == 0xe6cf
         || (c >= 0xe6d1 && c <= 0xe6dc);

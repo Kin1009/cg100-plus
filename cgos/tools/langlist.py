@@ -15,6 +15,8 @@ import struct
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import vichars
 SRC = os.path.join(HERE, '../src')
 OS_IMG = os.environ.get('CG100_OS', os.path.expanduser('~/dev/cg100/os-images/os-2.20.bin'))
 EN_PACK = 0x19CAF8              # OS 02.20's English texts (src/lang.c)
@@ -351,6 +353,8 @@ def casio_code(s):
     for c in s:
         if ord(c) < 128:
             out.append(ord(c))
+        elif c in vichars.CODE:                 # (V200VI)
+            out += vichars.CODE[c]
         elif c.upper() in ACCENTS and c != ' ':
             out += [0xE5 if c.isupper() else 0xE6, ACCENTS.index(c.upper())]
         elif c in 'ßÿœ¿¡':

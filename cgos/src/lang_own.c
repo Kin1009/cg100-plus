@@ -70,7 +70,8 @@ static void drop(void)
     for(int i = 0; i < KEPT; i++) { free(kept[i].t); kept[i].t = NULL; }
 }
 
-static char const *const names[LANG_COUNT] = { NULL, "CGLANGFR.CGP", "CGLANGES.CGP", "CGLANGPT.CGP", "CGLANGIT.CGP", "CGLANGNL.CGP" };
+static char const *const names[LANG_COUNT] = { NULL, "CGLANGFR.CGP", "CGLANGES.CGP", "CGLANGPT.CGP", "CGLANGIT.CGP", "CGLANGNL.CGP",
+    "CGLANGVI.CGP" };
 bool lang_own_load(int l)
 {
     int n = 0;
@@ -200,7 +201,7 @@ static bool match(char const *p, char const *s, char const *end, char const **at
             }
             if(!*p) { len[n] = (int)(end - s); return end > s; }
             for(char const *e = s; e < end; e++) {              /* (the shortest first, on whole characters) */
-                if((*e == '\xe5' || *e == '\xe6' || *e == '\xe7' || *e == '\x7f') && e + 1 < end) e++;
+                if((*e == '\xe5' || *e == '\xe6' || *e == '\xe7' || *e == '\xe9' || *e == '\x7f') && e + 1 < end) e++;
                 len[n] = (int)(e + 1 - s);
                 if((e[1] == *p || *p == '%') && match(p, e + 1, end, at, len, n + 1)) return true;
             }
@@ -390,17 +391,17 @@ static char const *labelled(char const *en, int n, int lang)
 /* Maths with small words between its parts ("x = 2 or x = 5", "At t=0: x = 4", ", so B = -1"): there are as many of these
    as there are answers, so the words are translated one by one, when there is no other word in the text */
 static char const *const joins[][LANG_COUNT] = {        /* (accents and the like as Casio codes them) */
-    { "or", "ou", "o", "ou", "o", "of" }, { "and", "et", "y", "e", "e", "en" },
-    { "so", "donc", "as\xe6\x0e que", "logo", "quindi", "dus" }, { "So", "Donc", "As\xe6\x0e que", "Logo", "Quindi", "Dus" },
-    { "at", "en", "en", "em", "in", "bij" }, { "At", "En", "En", "Em", "In", "Bij" },
-    { "as", "quand", "cuando", "quando", "quando", "als" }, { "As", "Quand", "Cuando", "Quando", "Quando", "Als" },
-    { "to", "\xe6\x01", "a", "a", "a", "tot" }, { "To", "\xe5\x01", "Hasta", "At\xe6\x0a", "A", "Tot" },
-    { "in", "dans", "en", "em", "in", "in" }, { "is", "est", "es", "\xe6\x0a", "\xe6\x09", "is" },
-    { "if", "si", "si", "se", "se", "als" }, { "for", "pour", "para", "para", "per", "voor" }, { "For", "Pour", "Para", "Para", "Per", "Voor" },
-    { "On", "Pour", "Para", "Para", "Per", "Voor" }, { "of", "de", "de", "de", "di", "van" },
-    { "by", "par", "por", "por", "per", "door" }, { "By", "Par", "Por", "Por", "Per", "Door" },
-    { "from", "de", "de", "de", "da", "van" }, { "with", "avec", "con", "com", "con", "met" }, { "but", "mais", "pero", "mas", "ma", "maar" },
-    { "then", "alors", "entonces", "ent\xe6\x04o", "allora", "dan" }, { "e.g.", "par ex.", "p. ej.", "p. ex.", "es.", "bijv." },
+    { "or", "ou", "o", "ou", "o", "of", "ho\xe9\x8e" "c" }, { "and", "et", "y", "e", "e", "en", "v\xe6\x01" },
+    { "so", "donc", "as\xe6\x0e que", "logo", "quindi", "dus", "n\xe6\x0bn" }, { "So", "Donc", "As\xe6\x0e que", "Logo", "Quindi", "Dus", "N\xe6\x0bn" },
+    { "at", "en", "en", "em", "in", "bij", "t\xe9\x82i" }, { "At", "En", "En", "Em", "In", "Bij", "T\xe9\x82i" },
+    { "as", "quand", "cuando", "quando", "quando", "als", "khi" }, { "As", "Quand", "Cuando", "Quando", "Quando", "Als", "Khi" },
+    { "to", "\xe6\x01", "a", "a", "a", "tot", "\xe9\xe6\xe9\xa2n" }, { "To", "\xe5\x01", "Hasta", "At\xe6\x0a", "A", "Tot", "\xe5\x11\xe9\xa2n" },
+    { "in", "dans", "en", "em", "in", "in", "trong" }, { "is", "est", "es", "\xe6\x0a", "\xe6\x09", "is", "l\xe6\x01" },
+    { "if", "si", "si", "se", "se", "als", "n\xe9\xa2u" }, { "for", "pour", "para", "para", "per", "voor", "v\xe9\xc2i" }, { "For", "Pour", "Para", "Para", "Per", "Voor", "V\xe9\xc2i" },
+    { "On", "Pour", "Para", "Para", "Per", "Voor", "Tr\xe6\x0bn" }, { "of", "de", "de", "de", "di", "van", "c\xe9\xca" "a" },
+    { "by", "par", "por", "por", "per", "door", "b\xe9\xc4i" }, { "By", "Par", "Por", "Por", "Per", "Door", "B\xe9\xc4i" },
+    { "from", "de", "de", "de", "da", "van", "t\xe9\xd2" }, { "with", "avec", "con", "com", "con", "met", "v\xe9\xc2i" }, { "but", "mais", "pero", "mas", "ma", "maar", "nh\xe9\xd0ng" },
+    { "then", "alors", "entonces", "ent\xe6\x04o", "allora", "dan", "th\xe6\x0d" }, { "e.g.", "par ex.", "p. ej.", "p. ex.", "es.", "bijv.", "VD" },
 };
 static bool letter(char c) { return (c | 32) >= 'a' && (c | 32) <= 'z'; }
 /* the join that s begins with (after prev), -1: none; *l: the letters there */
@@ -428,7 +429,7 @@ bool lang_joins(char const *s)
     int any = 0, l;
     for(int i = 0; s[i]; i += l ? l : 1) {
         char c = s[i];
-        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\x7f') && s[i + 1]) { l = 2; continue; }
+        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\xe9' || c == '\x7f') && s[i + 1]) { l = 2; continue; }
         if(join_at(s + i, i ? s[i - 1] : 0, &l) >= 0) { any += i > 0 || s[l]; continue; }
         if(l > 2 && !maths_name(s + i, l)) return false;
         if(l == 2) for(char const *w = "it no do be an up my we "; *w; w += 3) if((s[i] | 32) == w[0] && (s[i + 1] | 32) == w[1]) return false;
@@ -444,7 +445,7 @@ static char const *joined(char const *s, int lang)
     for(int i = 0; s[i] && k < OUT - 16; i += l) {
         char c = s[i];
         int j = -1;
-        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\x7f') && s[i + 1]) l = 2;
+        if((c == '\xe5' || c == '\xe6' || c == '\xe7' || c == '\xe8' || c == '\xe9' || c == '\x7f') && s[i + 1]) l = 2;
         else if((j = join_at(s + i, i ? s[i - 1] : 0, &l)) < 0 && !l) l = 1;
         char const *t = j < 0 ? s + i : joins[j][lang];
         int n = j < 0 ? l : (int)strlen(t);

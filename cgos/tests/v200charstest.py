@@ -47,7 +47,7 @@ def cells(h):
     """hex of a text -> its characters"""
     b, out = bytes.fromhex(h), []
     while b:
-        n = 2 if b[0] in (0x7f, 0xe5, 0xe6, 0xe7, 0xe8) else 1
+        n = 2 if b[0] in (0x7f, 0xe5, 0xe6, 0xe7, 0xe8, 0xe9) else 1
         out.append(b[:n].hex()); b = b[n:]
     return out
 
@@ -134,7 +134,7 @@ def glyphs():
         check('glyphs: none is ' + name, not bad, ' '.join('%s %04X' % (c, ord(c)) for c in bad))
     ours = {}
     for c, g in zip(KNOWN, got):
-        if g[0][:2] == 'e8' and len(g[0]) == 4: ours.setdefault(tuple(g[2]), set()).add(g[0])
+        if g[0][:2] in ('e8', 'e9') and len(g[0]) == 4: ours.setdefault(tuple(g[2]), set()).add(g[0])
     check('glyphs: %d of ours, no two the same' % len(ours), len(ours) > 195 and all(len(x) == 1 for x in ours.values()), [x for x in ours.values() if len(x) > 1])
     want = 'ÀÉÎÕÜàéîõüçßøåæœŒżółŁęąśćńřšžűőαβγδεθλμπρσφωΓΔΘΛΣΦΨΩабвгдежзиклмнАБВГДЕ²³₂₃⁻⁺₊₋→←↑↓↔⇒⇔≤≥≠≈≡±×÷√∞∈∉∅∪∩⊂⊆∀∃∂∇∫∑∏°′″⇌½⅓¼¾ℝℤℚℕℂħℓ∝⟨⟩⌊⌋⌈⌉∛✓✗‰∘€£¥«»“”‘’…–—•·ґєіїҐğşıİșțăâşķģē' \
            '\u2126\u212a\u212b◦♀♂⑩Ⅱℒ─│├' \
@@ -154,7 +154,7 @@ def joined():
     a, b = shown(two), shown([ud.normalize('NFD', c) for c in two])
     bad = [c for c, x, y in zip(two, a, b) if x[0] != y[0]]
     check('joined: %d letters, accents apart' % len(two), len(two) > 300 and not bad, ' '.join(bad))
-    for t, w in (('q̃', 'q'), ('M̌', 'M'), ('ế', 'ê')):
+    for t, w in (('q̃', 'q'), ('M̌', 'M'), ('ê̌', 'ê')):     # (no such letters: what there is of them is kept)
         g = shown([t, w])
         check('joined: %s has at least its letter' % t, g[0][0][:len(g[1][0])] == g[1][0] or g[0][0] == g[1][0], g[0][0])
 

@@ -1,0 +1,2896 @@
+Binomial Expansion	Khai triển nhị thức
+dy/dx: Differentiate	dy/dx: Đạo hàm
+Expand	Khai triển
+Factorize	Phân tích nhân tử
+Integral ∫	Tích phân ∫
+Partial Fractions	Phân thức đơn giản
+Maclaurin Series	Chuỗi Maclaurin
+Simplify	Rút gọn
+Simultaneous Equations	Hệ phương trình
+Solve Exact	Giải chính xác
+Trig Solve	Giải PT lượng giác
+Harmonic Form: Rcos, Rsin	Dạng điều hòa: Rcos, Rsin
+Solve dy/dx	Giải dy/dx
+2nd-Order DE	PT vi phân cấp 2
+Binomial Test	Kiểm định nhị thức
+Complete Square	Tạo bình phương
+Poly Divide	Chia đa thức
+Series Sum	Tổng chuỗi
+Newton-Raphson	Newton-Raphson
+Trapezium Rule	Quy tắc hình thang
+Implicit dy/dx	dy/dx hàm ẩn
+Parametric dy/dx	dy/dx tham số
+Verify Identity	Chứng minh đẳng thức
+Limit	Giới hạn
+Inverse Function	Hàm ngược
+Trig Expand	Khai triển lượng giác
+Rationalise	Trục căn thức
+Combine Logs	Gộp logarit
+Sign Change	Đổi dấu
+Show That	Chứng tỏ rằng
+Stationary Points	Điểm dừng
+First Principles	Định nghĩa đạo hàm
+Factor Theorem	Định lý nhân tử
+Induction (Sum)	Quy nạp (tổng)
+Domain and Range	Tập xác định và giá trị
+Composite gf(x)	Hàm hợp gf(x)
+Discrete Table E, Var	Bảng rời rạc E, Var
+Continuous pdf E, Var	Pdf liên tục E, Var
+Determinant (Letters)	Định thức (chữ)
+Inverse (Letters)	Nghịch đảo (chữ)
+Angle Between Vectors	Góc giữa hai vectơ
+Lines Meet?	Hai đường cắt nhau?
+Plane Through 3 Points	Mặt phẳng qua 3 điểm
+Point to Line Distance	Khoảng cách điểm-đường
+Solve in z and z*	Giải theo z và z*
+Parametric to Cartesian	Tham số sang Descartes
+Parametric Area	Diện tích tham số
+Fixed-Point Iteration	Lặp điểm bất động
+Name a Transformation	Gọi tên phép biến hình
+Circle: Centre, Radius	Đường tròn: tâm, bán kính
+Circle Through 3 Points	Đường tròn qua 3 điểm
+r-th Success on Trial n	Thành công thứ r ở lần n
+Triangle From Vectors	Tam giác từ vectơ
+Linearise a Model	Tuyến tính hóa mô hình
+Least n (At Least One)	n nhỏ nhất (ít nhất một)
+Cosine Rule: Side	Định lý cos: cạnh
+Cosine Rule: 3 Sides	Định lý cos: 3 cạnh
+Half ab sin C	Nửa ab sin C
+Exact sin, cos, tan	sin, cos, tan chính xác
+Quadratic: Vertex	Bậc hai: đỉnh
+Point With Gradient k	Điểm có hệ số góc k
+Magnitude, Unit Vector	Độ lớn, vectơ đơn vị
+Divide AB in m:n	Chia AB theo m:n
+Parallel Vectors: Find k	Vectơ song song: tìm k
+Parallelogram Corner	Đỉnh hình bình hành
+Counter-Example	Phản ví dụ
+Proof: Odd, Even	Chứng minh: lẻ, chẵn
+C+iS Series Sum	Tổng chuỗi C+iS
+C+iS Binomial Sum	Tổng nhị thức C+iS
+Root Pattern (Vieta)	Quan hệ nghiệm (Vieta)
+Series: Known Results	Chuỗi: kết quả đã biết
+Binomial: Term in x^k	Nhị thức: số hạng x^k
+2nd-Order DE (Any)	PT vi phân cấp 2 (bất kỳ)
+Coupled DEs	Hệ PT vi phân
+Integral: Substitution	Tích phân: đổi biến
+Integral: By Parts	Tích phân: từng phần
+Integral: Match Form	Tích phân: khớp dạng
+Mean Value of f	Giá trị trung bình của f
+RMS Value of f	Giá trị hiệu dụng của f
+Small Angles	Góc nhỏ
+Form DE: Proportional	Lập PTVP: tỉ lệ
+Form DE: Tank	Lập PTVP: bể chứa
+Form DE: Forces (F=ma)	Lập PTVP: lực (F=ma)
+Form DE: Linked Rates	Lập PTVP: tốc độ liên quan
+giac Command	Lệnh giac
+Algebra	Đại số
+Calculus	Giải tích
+bracket	ngoặc
+variable	biến
+function	hàm
+order	cấp
+expression	biểu thức
+from	từ
+command	lệnh
+fraction	phân thức
+equation	phương trình
+form	dạng
+right side	vế phải
+level	mức
+quadratic	bậc hai
+polynomial	đa thức
+divisor	số chia
+start	bắt đầu
+steps	bước
+strips	số dải
+left side	vế trái
+value	giá trị
+outer	hàm ngoài
+inner	hàm trong
+target	đích
+sum	tổng
+matrix	ma trận
+the point	điểm
+model	mô hình
+a side	cạnh
+turning point	cực trị
+point	điểm
+gradient	hệ số góc
+vector	vectơ
+roots	nghiệm
+power	số mũ
+coefficient	hệ số
+quantity	đại lượng
+rate	tốc độ
+sign	dấu
+volume	thể tích
+mass	khối lượng
+forces	các lực
+relation	hệ thức
+known	đã biết
+more	thêm
+the power	số mũ
+count	số lượng
+list	danh sách
+lower	dưới
+upper	trên
+area	diện tích
+places	chữ số
+a vector	một vectơ
+a matrix	một ma trận
+a point, typed (x,y)	một điểm, gõ (x,y)
+a vector, typed (a,b,c)	một vectơ, gõ (a,b,c)
+a list, typed (a,b,c,...)	một danh sách, gõ (a,b,c,...)
+a matrix, typed ((a,b),(c,d))	một ma trận, gõ ((a,b),(c,d))
+an expression	một biểu thức
+an equation	một phương trình
+a letter	một chữ cái
+a whole number	một số nguyên
+a number	một số
+a value or an expression	một giá trị hoặc biểu thức
+if you like	nếu muốn
+, then, if you like	, rồi, nếu muốn
+, if you like	, nếu muốn
+0 (in %s now)	0 (đang là %s)
+%s (in %s now)	%s (đang là %s)
+ (can leave out)	 (có thể bỏ qua)
+One more is right: lower, upper, then the rest	Thêm một mục: dưới, trên, rồi phần còn lại
+Too many values: it takes %d	Quá nhiều giá trị: chỉ nhận %d
+> < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, rồi chọn
+Function Analysis	Khảo sát hàm số
+Probability	Xác suất
+Numeric Calc	Tính số
+Unit Conversions	Đổi đơn vị
+Variable Data	Dữ liệu biến
+Complex Number	Số phức
+Angle/Coord/Sexa	Góc/Tọa độ/Độ phút
+Hyperbolic Calc	Hàm hyperbolic
+Engineer Symbol	Ký hiệu kỹ thuật
+Lines and Points  Equation	Đường và điểm  PT
+Area  Equation	Diện tích  PT
+Arithmetic Series  Formula Solver	Cấp số cộng  Giải công thức
+Geometric Series  Formula Solver	Cấp số nhân  Giải công thức
+Binomial  Expansions	Nhị thức  Khai triển
+Small Angles  Expansions	Góc nhỏ  Khai triển
+Trig Solve  Equation	Giải lượng giác  PT
+Sign Change  Equation	Đổi dấu  PT
+Fixed-Point Iteration  Equation	Lặp điểm bất động  PT
+Newton-Raphson  Equation	Newton-Raphson  PT
+Trapezium Rule  Equation	Quy tắc hình thang  PT
+By Parts  Integration	Từng phần  Tích phân
+By Substitution  Integration	Đổi biến  Tích phân
+Show That  (Start, Target)	Chứng tỏ (Đầu, Đích)
+Tangent to y=f(x)	Tiếp tuyến của y=f(x)
+Graph&Table, Graph tab: TOOLS >	Graph&Table, thẻ Graph: TOOLS >
+Sketch > Tangent Line	Sketch > Tiếp tuyến
+Tangent: parametric curve	Tiếp tuyến: đường tham số
+Graph&Table, a Param row: TOOLS >	Graph&Table, dòng Param: TOOLS >
+dy/dx, At T=: Tangent, Normal	dy/dx, tại T=: tiếp tuyến, pháp tuyến
+Composite gf(x)  Function tab	Hàm hợp gf(x)  thẻ Function
+Graph&Table, Function tab: TOOLS >	Graph&Table, thẻ Function: TOOLS >
+Composite (here: compose()	Composite (đây: compose()
+Range  Graph Solve	Tập giá trị  Giải đồ thị
+Graph Solve > Range	Giải đồ thị > Tập giá trị
+Key Points  Graph Solve	Điểm đặc biệt  Giải đồ thị
+Graph Solve > Key Points	Giải đồ thị > Điểm đặc biệt
+Undo, Redo	Hoàn tác, làm lại
+In any editor: SHIFT BACK Undo	Khi đang gõ: SHIFT BACK hoàn tác
+SHIFT OK Redo	SHIFT OK làm lại
+Recent Apps	Ứng dụng gần đây
+On HOME: HOME again	Ở HOME: bấm HOME lần nữa
+Copy an Answer	Sao chép đáp án
+On an answer or line: SHIFT 0	Ở đáp án hay dòng: SHIFT 0
+Copy, then SHIFT . pastes it	Sao chép, rồi SHIFT . để dán
+Sequence Behaviour  Recursion	Dáng điệu dãy số  Đệ quy
+Hypothesis Test	Kiểm định giả thuyết
+Statistics, Setup tab: top row >	Statistics, thẻ Setup: hàng đầu >
+Hypothesis Test; level: Which Test?	Kiểm định; mức: chọn loại?
+Mean, SD, quartiles  1-Variable	TB, ĐLC, tứ phân vị  1 biến
+Statistics: data in List 1, Results	Statistics: dữ liệu ở List 1, Results
+TOOLS > Comment;  IQR = Q3 - Q1	TOOLS > Comment;  IQR = Q3 - Q1
+Normal  Distribution	Phân phối  chuẩn
+N(μ, σ²): μ = mean, σ² = variance	N(μ, σ²): μ = trung bình, σ² = phương sai
+σ = standard deviation = √(2nd)	σ = độ lệch chuẩn = √(2nd)
+=, ≠: Normal TOOLS	=, ≠: TOOLS của Normal
+P(X=a) = 0 and P(X≠a) = 1	P(X=a) = 0 và P(X≠a) = 1
+Find μ and σ; Find x, P, μ or σ	Tìm μ và σ; tìm x, P, μ hoặc σ
+Mean, SD from sums	TB, ĐLC từ các tổng
+Binomial  Distribution	Phân phối  nhị thức
+x out of n. Its TOOLS menu has	x trong n. Menu TOOLS có
+Mean and Variance, When to Use It	Trung bình, phương sai, khi nào dùng
+Discrete  Distribution	Phân phối  rời rạc
+Its 9th row, Discrete (Table)	Dòng thứ 9, Discrete (Table)
+x and P(X=x) (letters: k, or c and k)	x và P(X=x) (chữ: k, hoặc c và k)
+Sampling methods	Phương pháp lấy mẫu
+Statistics, List Editor: TOOLS >	Statistics, List Editor: TOOLS >
+Sampling (the last row)	Lấy mẫu (dòng cuối)
+Correlation r (pmcc)	Hệ số tương quan r (pmcc)
+r is -1 to 1 only; r>0: rise, r<0: fall	r từ -1 đến 1; r>0: tăng, r<0: giảm
+Near 1, -1: strong (line); 0: scattered	Gần 1, -1: mạnh (thẳng); 0: rải rác
+Mutually exclusive	Xung khắc
+P(A and B) = 0: none in both	P(A và B) = 0: không có ở cả hai
+Conditional: P(A given B)	Có điều kiện: P(A khi biết B)
+P(A given B) = P(A and B)÷P(B)	P(A biết B) = P(A và B)÷P(B)
+= A that are also B ÷ everyone in B	= A cũng là B ÷ tất cả trong B
+Independent events	Biến cố độc lập
+P(A and B) = P(A) × P(B), and so on	P(A và B) = P(A) × P(B), v.v.
+If not equal: not independent	Nếu không bằng: không độc lập
+Compare two groups	So sánh hai nhóm
+Bigger mean/Med: higher on average	TB/Trung vị lớn hơn: cao hơn
+Bigger SD/IQR (Q3-Q1): more spread	ĐLC/IQR lớn hơn: phân tán hơn
+Box plot: min, Q1, Med, Q3, max	Biểu đồ hộp: min, Q1, Med, Q3, max
+Q3-Med > Med-Q1: positive skew	Q3-Med > Med-Q1: lệch phải
+<: negative skew, =: symmetrical	<: lệch trái, =: đối xứng
+Population (census: all of it)	Tổng thể (điều tra toàn bộ)
+Whole group the sample is from	Toàn bộ nhóm mà mẫu lấy từ đó
+all ___ on the list (sampling frame)	mọi ___ trong danh sách (khung mẫu)
+Probability from counts (table)	Xác suất từ bảng đếm
+P(A) = all of A ÷ total (everyone)	P(A) = tất cả A ÷ tổng (mọi người)
+P(A and B) = number in both ÷ total	P(A và B) = số ở cả hai ÷ tổng
+At least 1 = 1 - P(none); same type	Ít nhất 1 = 1 - P(không có); cùng loại
+Same type: P(both A) + P(both B)	Cùng loại: P(cả hai A) + P(cả hai B)
+Put back: P(both A) = P(A) × P(A)	Có hoàn lại: P(cả hai A) = P(A) × P(A)
+Different ones, a of n are A: P(all A)	Không hoàn lại, a trong n là A: P(toàn A)
+  Venn symbols	  Ký hiệu Venn
+A∩B: A and B (both);  A∪B: A or B	A∩B: A và B;  A∪B: A hoặc B
+A': not A;  P(A	A': không A;  P(A
+B): P(A given B)	B): P(A biết B)
+∪: P(A or B), neither	∪: P(A hoặc B), không cái nào
+P(A or B) = P(A) + P(B) - P(A and B)	P(A hoặc B) = P(A) + P(B) - P(A và B)
+P(A or B) = 1 - P(A' and B'): neither	P(A hoặc B) = 1 - P(A' và B'): không cả hai
+1-Variable: frequencies in List 2	1 biến: tần số ở List 2
+Setup tab: 1Var Freq > List > 2	Thẻ Setup: 1Var Freq > List > 2
+then Results tab: TOOLS > Comment	rồi thẻ Results: TOOLS > Comment
+Probabilities (table, Venn) add to 1	Các xác suất (bảng, Venn) cộng bằng 1
+so P(A') = P(not A) = 1 - P(A)	nên P(A') = P(không A) = 1 - P(A)
+Histogram: frequency density	Biểu đồ tần số: mật độ tần số
+Used as the class widths differ	Dùng khi độ rộng lớp khác nhau
+Long tail on the left: negative skew	Đuôi dài bên trái: lệch trái
+Histogram: number from a to b	Biểu đồ: số lượng từ a đến b
+= total × bar squares a to b ÷ all	= tổng × ô cột từ a đến b ÷ tất cả
+An estimate: exact values unknown	Ước lượng: không biết giá trị đúng
+Welcome Tour  System > CG100+	Hướng dẫn  System > CG100+
+Sliders  Modify	Thanh trượt  Modify
+Modify (a, b, c in y=)	Modify (a, b, c trong y=)
+Circle, Inequality  Function tab	Đường tròn, bất PT  thẻ Function
+Graph&Table, Function tab: type	Graph&Table, thẻ Function: type
+Inequalities Drawn  Graph	Bất phương trình vẽ  Đồ thị
+Graph&Table: type y<2x+1	Graph&Table: gõ y<2x+1
+(< CATALOG), SETTINGS 4 Intersection	(< CATALOG), SETTINGS 4 giao miền
+Formulae  CATALOG	Công thức  CATALOG
+Must Know  Formulae	Cần nhớ  Công thức
+GCSE Formulae  CATALOG	Công thức GCSE  CATALOG
+Unit Circle  CATALOG	Đường tròn đơn vị  CATALOG
+Exact Values  CATALOG	Giá trị lượng giác  CATALOG
+Save as CSV  My files	Lưu thành CSV  My files
+Lists, matrices, sheets, tables	Danh sách, ma trận, bảng tính, bảng
+TOOLS > CSV > Save As > My files	TOOLS > CSV > Save As > My files
+Open a CSV  My files	Mở tệp CSV  My files
+eActivity > My files opens it;	eActivity > My files mở được;
+TOOLS > CSV > Load reads it in	TOOLS > CSV > Load đọc vào
+Statistical Tables  Formulae	Bảng thống kê  Công thức
+Large Data Set  Formulae	Bộ dữ liệu lớn  Công thức
+Statistics in Words  Formulae	Thống kê bằng lời  Công thức
+Lines and Points	Đường và điểm
+Correlation r	Tương quan r
+Discrete	Rời rạc
+Sampling	Lấy mẫu
+Inequalities Drawn	Bất phương trình vẽ
+At least 1	Ít nhất 1
+Geometric Series	Cấp số nhân
+Arithmetic Series	Cấp số cộng
+Sequence Behaviour	Dáng điệu dãy
+Display	Hiển thị
+Polynomial	Đa thức
+Normal: Find x	Chuẩn: tìm x
+1-Sample Z Test	Kiểm định Z 1 mẫu
+1-Sample Z Interval	Khoảng Z 1 mẫu
+1-Sample t Interval	Khoảng t 1 mẫu
+1-Prop Z Interval	Khoảng Z 1 tỉ lệ
+χ² Goodness	χ² Phù hợp
+χ² Two-Way	χ² Bảng hai chiều
+type i	loại i
+type ii	loại ii
+type error	sai lầm loại
+type 1	loại 1
+type 2	loại 2
+one sample t	t một mẫu
+My Subjects	Môn của tôi
+Angle	Góc
+Search	Tìm
+Constants	Hằng số
+Search my files for %s	Tìm %s trong tệp của tôi
+Search my files for this	Tìm cái này trong tệp của tôi
+Other subjects	Môn khác
+Search everywhere	Tìm mọi nơi
+%s: Notes	%s: Ghi chú
+%s  %s notes	%s  ghi chú %s
+  Notes	  Ghi chú
+%s  Topic	%s  Chủ đề
+%s (%s, %d)  Periodic Table	%s (%s, %d)  Bảng tuần hoàn
+My files	Tệp của tôi
+Add-in	Add-in
+Question	Câu hỏi
+type its words	gõ lời đề bài
+type a name or a word	gõ tên hoặc từ
+type a word	gõ một từ
+%s  Question	%s  Câu hỏi
+Bio	Sinh
+Chem	Hóa
+Phys	Lý
+No Match	Không thấy
+Main Memory	Bộ nhớ chính
+Storage Memory	Bộ nhớ lưu trữ
+Bigger IQR or range: more spread	IQR hoặc khoảng lớn hơn: phân tán hơn
+Σ  sum	Σ  tổng
+|\x90|  modulus	|\x90|  giá trị tuyệt đối
+>  greater than	>  lớn hơn
+<  less than	<  nhỏ hơn
+≥  greater than or equal	≥  lớn hơn hoặc bằng
+≤  less than or equal	≤  nhỏ hơn hoặc bằng
+f\xe5\xca(\x90)  inverse function	f\xe5\xca(\x90)  hàm ngược
+∫  integral	∫  tích phân
+Can't open this	Không mở được mục này
+It isn't installed	Chưa được cài đặt
+×10\xe6\xe9 Key	Phím ×10\xe6\xe9
+Gradian	Grad
+Complex Mode	Chế độ số phức
+Real	Thực
+Fraction Result	Kết quả phân số
+Auto	Tự động
+Manual	Thủ công
+√ π Result	Kết quả √ π
+Show Option Numbers	Hiện số tùy chọn
+FORMAT Key	Phím FORMAT
+Unlimited Integers	Số nguyên không giới hạn
+Error Reasons	Lý do lỗi
+Exact ln and e	ln và e chính xác
+Table with Graph	Bảng kèm đồ thị
+Show V-Win Settings	Hiện cài đặt V-Win
+Ineq Region Type	Kiểu miền bất PT
+Intersection=Intsect	Giao=Giao
+Union	Hợp
+Coord	Tọa độ
+Axes	Trục
+Label	Nhãn
+Show Equation	Hiện phương trình
+Graph Simultaneously	Vẽ đồng thời
+Plot/Line Color	Màu đường vẽ
+Sketch Line	Đường phác
+Draw Type	Kiểu vẽ
+Connect	Nối
+Q1Q3 Type	Kiểu Q1Q3
+OnData	Trên dữ liệu
+Sub Name	Tên phụ
+List File	Tệp danh sách
+File1	Tệp1
+File2	Tệp2
+File3	Tệp3
+File4	Tệp4
+File5	Tệp5
+File6	Tệp6
+ΣDisplay	Hiển thị Σ
+Auto Recalculation	Tự tính lại
+Edit Box Shows	Ô sửa hiện
+Cursor Moves	Con trỏ đi
+Payment Point	Kỳ thanh toán
+Beginning=Begin	Đầu kỳ=Đầu
+Number of Days/Year	Số ngày/năm
+Interest Paid	Trả lãi
+Annually=Annual	Hằng năm=Năm
+Semi-annually=Semi	Nửa năm=6 th
+Maximum Scale	Tỉ lệ tối đa
+Animation	Hoạt họa
+Looping	Lặp lại
+Locus	Quỹ tích
+Processing Speed	Tốc độ xử lý
+Norm	Norm
+3D Axes	Trục 3D
+Box	Hộp
+3D Label	Nhãn 3D
+Angle Unit	Đơn vị góc
+Length Unit	Đơn vị dài
+Grid Space	Cỡ ô lưới
+Theme	Giao diện
+Start in CG100+	Khởi động vào CG100+
+Power Mode	Chế độ nguồn
+Battery Saver	Tiết kiệm pin
+Lowercase Letters	Chữ thường
+Power-off Style	Kiểu tắt máy
+Casio	Casio
+Your Screen	Màn hình bạn
+Minimal	Tối giản
+Your Own	Của bạn
+Separator	Dấu phân cách
+Comma	Dấu phẩy
+Semi-Colon	Chấm phẩy
+Decimal Separator	Dấu thập phân
+Import Sub Name	Nhập tên phụ
+Capture Format	Kiểu chụp
+Bitmap	Bitmap
+Level	Trình độ
+Student	Học sinh
+Advanced	Nâng cao
+giac Digits	Số chữ số giac
+Battery Warning	Cảnh báo pin
+Welcome	Chào mừng
+Answer Form	Dạng đáp án
+Index	Số mũ
+Question on HOME	Câu hỏi ở HOME
+Colour-blind Safe	Cho người mù màu
+Large Text	Chữ to
+Opening Animations	Hoạt họa khi mở
+Slide	Trượt
+Fade	Mờ dần
+Push	Đẩy
+Selector Animation	Hoạt họa ô chọn
+Smooth Text	Chữ mượt
+Menu Numbers	Số trong menu
+Animation Speed	Tốc độ hoạt họa
+Relaxed	Chậm rãi
+Power-off Effect	Hiệu ứng tắt máy
+Shutter	Màn trập
+Dissolve	Tan dần
+Glitch	Nhiễu
+Rings	Vòng
+Start-up	Khởi động
+Smooth Cursor	Con trỏ mượt
+Blink	Nhấp nháy
+Pulse	Nhịp
+Block	Khối
+Outline	Viền
+Underline	Gạch dưới
+Exam Board	Hội đồng thi
+Subject	Môn học
+Subjects answered	Môn đã chọn
+Language	Ngôn ngữ
+Country	Quốc gia
+Saved by the OS	OS đã lưu
+Auto Power Off	Tự tắt máy
+Backlight	Đèn nền
+Casio's times	Thời gian Casio
+Work Out Again=Redo	Tính lại=Lại
+Graph Lines	Đường đồ thị
+Smooth	Mượt
+CAS (Experimental)	CAS (thử nghiệm)
+Notes on HOME	Ghi chú ở HOME
+Behind Menus	Sau menu
+Darken	Làm tối
+Darken More	Tối hơn
+Key Repeat	Lặp phím
+×10\xe6\xe8 (Power)	×10\xe6\xe8 (lũy thừa)
+\xe6\xfb\xb5 (Sci Notation)	\xe6\xfb\xb5 (dạng khoa học)
+\xe6\xf4\xe6\xf5\xe6\xe8 (Sci Notation)	\xe6\xf4\xe6\xf5\xe6\xe8 (dạng khoa học)
+Toggle	Bật/tắt
+Format Menu	Menu Format
+Settings >	Cài đặt >
+Settings > Display > Fix	Cài đặt > Hiển thị > Fix
+Settings > Display > Sci	Cài đặt > Hiển thị > Sci
+Settings > Display > Norm	Cài đặt > Hiển thị > Norm
+Settings > Display	Cài đặt > Hiển thị
+Calculate Settings	Cài đặt Calculate
+Equation Settings	Cài đặt Equation
+Distribution Settings	Cài đặt Distribution
+Statistics Settings	Cài đặt Statistics
+Graph&Table Settings	Cài đặt Graph&Table
+Num Ineq Settings	Cài đặt Num Ineq
+Recursion Settings	Cài đặt Recursion
+Conic Graphs Settings	Cài đặt Conic Graphs
+3D Graph Settings	Cài đặt 3D Graph
+Dyna Graph Settings	Cài đặt Dyna Graph
+Spreadsheet Settings	Cài đặt Spreadsheet
+Financial Settings	Cài đặt Financial
+Geometry Settings	Cài đặt Geometry
+Prob Sim Settings	Cài đặt Prob Sim
+Backlight Level	Độ sáng đèn nền
+Display Settings	Cài đặt hiển thị
+Power Properties	Nguồn điện
+Battery Settings	Cài đặt pin
+CSV Format	Định dạng CSV
+Password & Username	Mật khẩu & tên
+Reset	Đặt lại
+Power-off	Tắt máy
+System > CG100+	System > CG100+
+Cursor Settings	Cài đặt con trỏ
+Version	Phiên bản
+Battery Log	Nhật ký pin
+New Theme	Giao diện mới
+Cursor	Con trỏ
+Power-off Settings	Cài đặt tắt máy
+Effect	Hiệu ứng
+Licence	Giấy phép
+Contributors	Người đóng góp
+Exact Maths	Toán chính xác
+Theme > LGBTQ+	Giao diện > LGBTQ+
+Error	Lỗi
+Data is in use	Dữ liệu đang được dùng
+Select Base List	Chọn danh sách gốc
+Select Second List	Chọn danh sách thứ hai
+Select Third List	Chọn danh sách thứ ba
+Select Fourth List	Chọn danh sách thứ tư
+Select Fifth List	Chọn danh sách thứ năm
+Select Sixth List	Chọn danh sách thứ sáu
+Sort Lists Into Descending Order	Sắp xếp giảm dần
+Sort Lists Into Ascending Order	Sắp xếp tăng dần
+How Many Lists?	Bao nhiêu danh sách?
+List No	Danh sách số
+Delete All Lists?	Xóa mọi danh sách?
+Sort/Jump	Sắp xếp/Nhảy
+Jump to Top	Lên đầu
+Jump to Bottom	Xuống cuối
+Tools > Sort/Jump	Tools > Sắp xếp/Nhảy
+One Value	Một giá trị
+One List	Một danh sách
+All Lists	Mọi danh sách
+Delete One List?	Xóa một danh sách?
+Tools > Color	Tools > Màu
+Tools > CSV > Load	Tools > CSV > Load
+Calculate Statistics	Tính thống kê
+Draw Statistic Graph	Vẽ đồ thị thống kê
+Confidence Interval	Khoảng tin cậy
+1-Variable	1 biến
+2-Variable	2 biến
+Med-Med	Med-Med
+Linear Regression(a\x90+b)	Hồi quy tuyến tính(a\x90+b)
+Linear Regression(a+b\x90)	Hồi quy tuyến tính(a+b\x90)
+Med-Med Regression	Hồi quy Med-Med
+Quadratic Regression	Hồi quy bậc hai
+Cubic Regression	Hồi quy bậc ba
+Quartic Regression	Hồi quy bậc bốn
+Logarithm Regression	Hồi quy logarit
+Exp Regression(a\xe6\xaae^b\x90)	Hồi quy mũ(a\xe6\xaae^b\x90)
+Exp Regression(a\xe6\xaab^\x90)	Hồi quy mũ(a\xe6\xaab^\x90)
+Power Regression	Hồi quy lũy thừa
+Sinusoidal Regression	Hồi quy hình sin
+Logistic Regression	Hồi quy logistic
+Scatter	Phân tán
+xyLine	Đường xy
+Hist	Tần số
+Pie	Tròn
+Bar	Cột
+Linear	Tuyến tính
+Quad	Bậc 2
+Cubic	Bậc 3
+Quart	Bậc 4
+Scatter Plot	Biểu đồ phân tán
+xy Line Graph	Đồ thị đường xy
+Broken Line Graph	Đồ thị đường gấp khúc
+Bar Graph	Biểu đồ cột
+Normal Probability Plot	Biểu đồ xác suất chuẩn
+Normal Density Curve	Đường mật độ chuẩn
+Linear Regression Graph	Đồ thị hồi quy tuyến tính
+Med-Med Regression Graph	Đồ thị hồi quy Med-Med
+Quadratic Regression Graph	Đồ thị hồi quy bậc hai
+Cubic Regression Graph	Đồ thị hồi quy bậc ba
+Quartic Regression Graph	Đồ thị hồi quy bậc bốn
+Logarithm Regression Graph	Đồ thị hồi quy logarit
+Exp Regression Graph(a\xe6\xaae^b\x90)	Đồ thị hồi quy mũ(a\xe6\xaae^b\x90)
+Exp Regression Graph(a\xe6\xaab^\x90)	Đồ thị hồi quy mũ(a\xe6\xaab^\x90)
+Power Regression Graph	Đồ thị hồi quy lũy thừa
+Sinusoidal Regression Graph	Đồ thị hồi quy hình sin
+Logistic Regression Graph	Đồ thị hồi quy logistic
+Mark Type	Kiểu điểm
+Outliers	Điểm ngoại lai
+Whisker	Râu
+OutlierColor	Màu ngoại lai
+MedianColor	Màu trung vị
+Box Inside	Trong hộp
+Pie Area	Vùng tròn
+Pie Border	Viền tròn
+Stick Style	Kiểu thanh
+D1 Area	Vùng D1
+D1 Border	Viền D1
+D2 Area	Vùng D2
+D2 Border	Viền D2
+D3 Area	Vùng D3
+D3 Border	Viền D3
+Border	Viền
+Outl Color	Màu ngoại lai
+Category	Loại
+Graph%d	Đồ thị%d
+Reject H₀	Bác bỏ H₀
+Do not reject H₀	Không bác bỏ H₀
+Regression Graph	Đồ thị hồi quy
+Histogram Setting	Cài đặt biểu đồ
+Width	Độ rộng
+Unequal class widths?	Độ rộng lớp khác nhau?
+Then use GCSE Maths > Histogram	Hãy dùng GCSE Maths > Histogram
+Calculate Summary Stats	Tính thống kê tóm tắt
+Save Residuals in List	Lưu phần dư vào danh sách
+Save Function	Lưu hàm
+Draw Function	Vẽ hàm
+%/Data	%/Dữ liệu
+Save % in List	Lưu % vào danh sách
+Comment	Nhận xét
+Results	Kết quả
+1-Variable: one list. 2-Variable and the regressions: x and y	1 biến: một danh sách. 2 biến và hồi quy: x và y
+1Var XList: the list with the values	1Var XList: danh sách chứa các giá trị
+1Var Freq: 1, or the list that says how many times each value comes	1Var Freq: 1, hoặc danh sách số lần mỗi giá trị
+2Var XList: the list with the x values	2Var XList: danh sách giá trị x
+2Var YList: the list with the y values	2Var YList: danh sách giá trị y
+2Var Freq: 1, or the list that says how many times each pair comes	2Var Freq: 1, hoặc danh sách số lần mỗi cặp
+H1: < decreased, > increased, ≠ changed (the question's word)	H1: < giảm, > tăng, ≠ thay đổi (theo đề bài)
+p: the proportion before, in H₀, from 0 to 1	p: tỉ lệ trước đó, trong H₀, từ 0 đến 1
+x: how many in the sample have it	x: số phần tử trong mẫu có tính chất
+n: how many are in the sample	n: số phần tử trong mẫu
+Level: the significance level, 0.05 for 5%	Mức: mức ý nghĩa, 0.05 cho 5%
+p: from 0 to 1	p: từ 0 đến 1
+n: a whole number, 1 to %d	n: số nguyên, 1 đến %d
+Level: under 1, 0.05 for 5%	Mức: dưới 1, 0.05 cho 5%
+Select Type of Statistics	Chọn loại thống kê
+Frequency	Tần số
+Cross	Chữ x
+Plus	Dấu cộng
+StatGraph%d	Đồ thị TK%d
+Draw Regression Graph	Vẽ đồ thị hồi quy
+Tools > Draw Regression Graph	Tools > Vẽ đồ thị hồi quy
+Part	Phần
+From	Từ
+No data yet	Chưa có dữ liệu
+All the values are the same	Mọi giá trị đều bằng nhau
+%s needs %s too	%s cũng cần %s
+Physical Constants  CATALOG	Hằng số vật lý  CATALOG
+My files  eActivity	Tệp của tôi  eActivity
+Simultaneous  Equation	Hệ phương trình  Phương trình
+Polynomial  Equation	Phương trình đa thức  Phương trình
+Solver  Equation	Solver  Phương trình
+Simultaneous (Curves)  Equation	Hệ PT (đường cong)  Phương trình
+Differential Equation  Equation	PT vi phân  Phương trình
+Binomial Test  Statistics	Kiểm định nhị thức  Thống kê
+1-Sample Z Test  Statistics	Kiểm định Z 1 mẫu  Thống kê
+Regression  Statistics	Hồi quy  Thống kê
+Formula Solver  Equation TOOLS	Giải công thức  Equation TOOLS
+Free Body  Formula Solver	Sơ đồ lực  Giải công thức
+Normal: Find x, P, μ or σ  Formula Solver	Chuẩn: tìm x, P, μ, σ  Giải công thức
+Normal: Find μ and σ  Formula Solver	Chuẩn: tìm μ và σ  Giải công thức
+R Form  Calculate TOOLS	Dạng R  Calculate TOOLS
+Identity Check  Show That	Kiểm tra đẳng thức  Chứng tỏ
+Open Help  System > CG100+	Mở trợ giúp  System > CG100+
+Compound Interest  Financial	Lãi kép  Financial
+Simple Interest  Financial	Lãi đơn  Financial
+Loan Payments  Financial	Trả góp  Financial
+Convert Rates  Financial	Đổi lãi suất  Financial
+Cost and Profit  Financial	Chi phí và lợi nhuận  Financial
+Depreciation  Financial	Khấu hao  Financial
+Days and Dates  Financial	Ngày tháng  Financial
+Cash Flow  Financial	Dòng tiền  Financial
+Bonds  Financial	Trái phiếu  Financial
+3D Line  3D Graph	Đường thẳng 3D  3D Graph
+3D Plane  3D Graph	Mặt phẳng 3D  3D Graph
+3D Sphere  3D Graph	Mặt cầu 3D  3D Graph
+3D Cylinder  3D Graph	Hình trụ 3D  3D Graph
+3D Cone  3D Graph	Hình nón 3D  3D Graph
+USB Flash  Link	USB Flash  Link
+Screen Receiver  Link	Screen Receiver  Link
+OS Update  Link	Cập nhật OS  Link
+When plugged in  Link	Khi cắm cáp  Link
+Exit CG100+  HOME TOOLS	Thoát CG100+  HOME TOOLS
+  Statistics	  Thống kê
+χ² Goodness of Fit Test	Kiểm định χ² phù hợp
+χ² Two-Way Test	Kiểm định χ² hai chiều
+1-Sample t Test	Kiểm định t 1 mẫu
+2-Sample t Test	Kiểm định t 2 mẫu
+LinearReg t Test	Kiểm định t hồi quy
+2-Sample F Test	Kiểm định F 2 mẫu
+2-Sample Z Test	Kiểm định Z 2 mẫu
+1-Prop Z Test	Kiểm định Z 1 tỉ lệ
+2-Prop Z Test	Kiểm định Z 2 tỉ lệ
+2-Sample Z Interval	Khoảng Z 2 mẫu
+2-Sample t Interval	Khoảng t 2 mẫu
+2-Prop Z Interval	Khoảng Z 2 tỉ lệ
+CAS  App	CAS  Ứng dụng
+Speed of light	Tốc độ ánh sáng
+Magnetic constant	Hằng số từ
+Electric constant	Hằng số điện
+Impedance of vacuum	Trở kháng chân không
+Gravitational constant	Hằng số hấp dẫn
+Planck constant	Hằng số Planck
+Reduced Planck constant	Hằng số Planck rút gọn
+Planck mass	Khối lượng Planck
+Planck length	Độ dài Planck
+Planck time	Thời gian Planck
+Elementary charge	Điện tích nguyên tố
+Magnetic flux quantum	Lượng tử từ thông
+Conductance quantum	Lượng tử dẫn điện
+Josephson constant	Hằng số Josephson
+Von Klitzing constant	Hằng số Von Klitzing
+Bohr magneton	Magneton Bohr
+Nuclear magneton	Magneton hạt nhân
+Fine-structure constant	Hằng số cấu trúc tinh tế
+Rydberg constant	Hằng số Rydberg
+Bohr radius	Bán kính Bohr
+Electron mass	Khối lượng electron
+Electron magnetic moment	Mômen từ electron
+Muon mass	Khối lượng muon
+Muon magnetic moment	Mômen từ muon
+Tau mass	Khối lượng tau
+Proton mass	Khối lượng proton
+Proton magnetic moment	Mômen từ proton
+Neutron mass	Khối lượng neutron
+Neutron magnetic moment	Mômen từ neutron
+Avogadro constant	Hằng số Avogadro
+Atomic mass constant	Hằng số khối lượng nguyên tử
+Faraday constant	Hằng số Faraday
+Molar gas constant	Hằng số khí lí tưởng
+Boltzmann constant	Hằng số Boltzmann
+Molar volume of ideal gas	Thể tích mol khí lí tưởng
+Stefan-Boltzmann constant	Hằng số Stefan-Boltzmann
+Josephson constant (1990)	Hằng số Josephson (1990)
+Von Klitzing constant (1990)	Hằng số Von Klitzing (1990)
+Standard gravity	Gia tốc trọng trường chuẩn
+Simultaneous (Curves)	Hệ PT (đường cong)
+Regression	Hồi quy
+Population (census	Tổng thể (điều tra
+Loan Payments	Trả góp
+Mean, SD, quartiles	TB, ĐLC, tứ phân vị
+Percentage Change	Phần trăm thay đổi
+Percentage of Amount	Phần trăm của một số
+Repeated % Change	% thay đổi liên tiếp
+Share in a Ratio	Chia theo tỉ lệ
+Simplify a Ratio	Rút gọn tỉ lệ
+Combine Two Ratios	Ghép hai tỉ lệ
+Fractions, then Ratio	Phân số, rồi tỉ lệ
+Direct and Inverse	Tỉ lệ thuận và nghịch
+Best Buy	Mua lợi nhất
+Speed, Distance, Time	Tốc độ, quãng đường, thời gian
+Density, Mass, Volume	Khối lượng riêng
+Error Interval	Khoảng sai số
+Estimate by Rounding	Ước lượng bằng làm tròn
+Fraction, Decimal, %	Phân số, thập phân, %
+Put in Order	Sắp xếp theo thứ tự
+HCF and LCM, Primes	ƯCLN, BCNN, số nguyên tố
+Product Rule Counting	Quy tắc nhân
+Expand Brackets	Khai triển ngoặc
+Algebraic Fractions	Phân thức đại số
+Change the Subject	Đổi ẩn công thức
+Inequalities: Region	Bất PT: miền nghiệm
+Identity: Find a and b	Đẳng thức: tìm a và b
+Shapes with x	Hình có x
+Total with x	Tổng có x
+Algebraic Proof	Chứng minh đại số
+Functions f, g, fg	Hàm số f, g, fg
+nth Term of a Sequence	Số hạng thứ n của dãy
+Sequence with Letters	Dãy số chứa chữ
+Root and Rearrange	Căn và biến đổi
+Special Sequences	Dãy đặc biệt
+Straight Line	Đường thẳng
+Circle, Tangent	Đường tròn, tiếp tuyến
+Quadratic Graph	Đồ thị bậc hai
+Move a Graph	Tịnh tiến đồ thị
+Curve: Gradient, Area	Đường cong: độ dốc, diện tích
+Graph Shapes	Dạng đồ thị
+What Graphs Mean	Ý nghĩa đồ thị
+Right-Angled Triangle	Tam giác vuông
+Sine Rule	Định lý sin
+Area: 1/2 ab sin C	Diện tích: 1/2 ab sin C
+Congruent, Similar	Bằng nhau, đồng dạng
+Angles with x	Góc có x
+Angle Reasons	Giải thích góc
+Circle Theorem Angle	Góc theo định lý đường tròn
+Circle Theorems	Định lý đường tròn
+Prism, Cuboid	Lăng trụ, hình hộp
+Edges in a Ratio	Cạnh theo tỉ lệ
+Plans, Elevations	Hình chiếu
+Area of a Shape	Diện tích một hình
+Arc, Sector (Degrees)	Cung, hình quạt (độ)
+Similar Shapes	Hình đồng dạng
+Enlargement	Phép vị tự
+Describe the Move	Mô tả phép dời
+Column Vectors	Vectơ cột
+Vectors in a and b	Vectơ theo a và b
+Ratio on a Line	Tỉ lệ trên đoạn thẳng
+Picking Counters	Bốc quân cờ
+Tree Diagram	Sơ đồ cây
+Probability Table	Bảng xác suất
+Relative Frequency	Tần suất tương đối
+Averages and Range	Trung bình và khoảng
+Mean of Grouped Data	TB của dữ liệu ghép nhóm
+Combined Mean	Trung bình gộp
+Cumulative Frequency	Tần số tích lũy
+Box Plot	Biểu đồ hộp
+Histogram	Biểu đồ tần số
+Samples and Estimates	Mẫu và ước lượng
+Pairs of Numbers	Cặp số
+Joined Shapes	Hình ghép
+3-D: Line and Base	3D: đường và đáy
+χ²GOF Test	Kiểm định χ² GOF
+χ²GOF Model Test	Kiểm định mô hình χ² GOF
+C-Level	Mức tin cậy
+Freq	Tần số
+Expected	Kỳ vọng
+Factor A	Nhân tố A
+Factor B	Nhân tố B
+Dependnt	Phụ thuộc
+Prop	Tỉ lệ
+Uniform	Đều
+Ratios	Tỉ số
+Pooled	Gộp
+How Many	Số lượng
+Model	Mô hình
+p from	p từ
+λ from	λ từ
+First x	x đầu
+Pool <5	Gộp <5
+Data: List: the values are in a list. Variable: you type the mean and n	Dữ liệu: List: giá trị trong danh sách. Variable: bạn gõ trung bình và n
+μ0: the mean before, in H₀	μ0: trung bình trước đó, trong H₀
+σ: the population's standard deviation (not the sample's)	σ: độ lệch chuẩn tổng thể (không phải của mẫu)
+σ1: population 1's standard deviation	σ1: độ lệch chuẩn tổng thể 1
+σ2: population 2's standard deviation	σ2: độ lệch chuẩn tổng thể 2
+\xc2: the sample's mean	\xc2: trung bình mẫu
+sx: the sample's standard deviation, from n-1	sx: độ lệch chuẩn mẫu, chia n-1
+\xc21: sample 1's mean	\xc21: trung bình mẫu 1
+sx1: sample 1's standard deviation	sx1: độ lệch chuẩn mẫu 1
+n1: how many are in sample 1	n1: số phần tử mẫu 1
+\xc22: sample 2's mean	\xc22: trung bình mẫu 2
+sx2: sample 2's standard deviation	sx2: độ lệch chuẩn mẫu 2
+n2: how many are in sample 2	n2: số phần tử mẫu 2
+p0: the proportion before, in H₀, from 0 to 1	p0: tỉ lệ trước đó, trong H₀, từ 0 đến 1
+x1: how many in sample 1 have it	x1: số phần tử mẫu 1 có tính chất
+x2: how many in sample 2 have it	x2: số phần tử mẫu 2 có tính chất
+df: degrees of freedom	df: bậc tự do
+n: the number of trials, Binomial's n	n: số phép thử, n của Binomial
+List: the list with the sample	List: danh sách chứa mẫu
+Freq: 1, or the list that says how many times each value comes	Freq: 1, hoặc danh sách số lần mỗi giá trị
+List(1): the list with sample 1	List(1): danh sách mẫu 1
+List(2): the list with sample 2	List(2): danh sách mẫu 2
+Freq(1): 1, or how many times each value of sample 1 comes	Freq(1): 1, hoặc số lần mỗi giá trị mẫu 1
+Freq(2): 1, or how many times each value of sample 2 comes	Freq(2): 1, hoặc số lần mỗi giá trị mẫu 2
+XList: the list with the x values	XList: danh sách giá trị x
+YList: the list with the y values	YList: danh sách giá trị y
+Expected: the list with the expected frequencies	Expected: danh sách tần số kỳ vọng
+CNTRB: the list each (O-E)²/E goes to	CNTRB: danh sách nhận mỗi (O-E)²/E
+Observed: the matrix with the table of observed frequencies	Observed: ma trận bảng tần số quan sát
+Expected: the matrix the expected frequencies go to	Expected: ma trận nhận tần số kỳ vọng
+How Many: 1 factor (one-way) or 2	How Many: 1 nhân tố hoặc 2
+Factor A: the list with each value's group, as 1, 2, 3	Factor A: danh sách nhóm của mỗi giá trị, là 1, 2, 3
+Factor B: the list with each value's second group, as 1, 2, 3	Factor B: danh sách nhóm thứ hai, là 1, 2, 3
+Dependnt: the list with the values	Dependnt: danh sách các giá trị
+Pooled: On when both populations have the same variance	Pooled: On khi hai tổng thể cùng phương sai
+Ratio: the list with the ratios	Ratio: danh sách các tỉ số
+Model: the distribution to compare with	Model: phân phối để so sánh
+Data: found from the frequencies. Value: the question gives it	Data: tìm từ tần số. Value: đề bài cho
+First x: the x of the first frequency	First x: x của tần số đầu tiên
+Pool <5: On joins classes with an expected frequency under 5	Pool <5: On gộp các lớp có kỳ vọng dưới 5
+Observed: the list with the observed frequencies	Observed: danh sách tần số quan sát
+λ: the mean of the Poisson model	λ: trung bình của mô hình Poisson
+p: the Binomial model's p	p: p của mô hình nhị thức
+H₁: < less, > more, ≠ different (the question's word)	H₁: < ít hơn, > nhiều hơn, ≠ khác (theo đề bài)
+Edit Mat %s	Sửa Mat %s
+Observed	Quan sát
+Data (estimate)	Dữ liệu (ước lượng)
+Z Test	Kiểm định Z
+t Test	Kiểm định t
+χ² Test	Kiểm định χ²
+Z Confidence Interval	Khoảng tin cậy Z
+t Confidence Interval	Khoảng tin cậy t
+1-Proportion Z Test	Kiểm định Z 1 tỉ lệ
+2-Proportion Z Test	Kiểm định Z 2 tỉ lệ
+Linear Regression t Test	Kiểm định t hồi quy tuyến tính
+χ² Goodness-of-Fit Test	Kiểm định χ² mức phù hợp
+χ² GOF: Expected Model	χ² GOF: mô hình kỳ vọng
+1-Proportion Z Interval	Khoảng Z 1 tỉ lệ
+2-Proportion Z Interval	Khoảng Z 2 tỉ lệ
+Select Confidence Interval	Chọn khoảng tin cậy
+Select Hypothesis Test	Chọn kiểm định giả thuyết
+A value is out of range: check n, x, the s.d., p0, df or C-Level	Giá trị ngoài khoảng: xem n, x, s.d., p0, df hay C-Level
+The lists (or the matrix) are not the sizes this needs	Danh sách (hoặc ma trận) sai kích thước
+The data give no answer: too few values, or no spread	Dữ liệu không cho đáp án: quá ít, hoặc không phân tán
+df=%s (%s estimated)	df=%s (ước lượng %s)
+Pooled: %s	Gộp: %s
+Warning: some E<5	Cảnh báo: có E<5
+TOOLS: show cells	TOOLS: xem ô
+A and B together	A và B cùng lúc
+H₀:no interaction	H₀:không tương tác
+H₀:means all equal	H₀:TB bằng nhau
+H₁:an interaction	H₁:có tương tác
+H₁:not all are equal	H₁:không bằng hết
+H₀:the model fits	H₀:mô hình phù hợp
+H₁:it does not fit	H₁:không phù hợp
+H₀:no association	H₀:không liên hệ
+H₁:an association	H₁:có liên hệ
+Moderate	Vừa phải
+Very weak	Rất yếu
+linear correlation	tương quan tuyến tính
+Predict only inside	Chỉ dự đoán trong
+the data range	khoảng dữ liệu
+ Expected:Mat %s	  Kỳ vọng:Mat %s
+%d% of intervals	%d% các khoảng
+made this way	lập theo cách này
+contain %s	chứa %s
+0 inside: no	0 nằm trong: không
+0 outside: they	0 nằm ngoài: chúng
+clear difference	khác biệt rõ
+really differ	thật sự khác
+Expected Frequencies	Tần số kỳ vọng
+Contribution (O-E)²/E	Đóng góp (O-E)²/E
+Expected Cells	Ô kỳ vọng
+Col %d	Cột %d
+DOWN: conclusion	DOWN: kết luận
+Save Result in List	Lưu kết quả vào danh sách
+Show Results	Hiện kết quả
+Show Expected & Cells	Hiện kỳ vọng & ô
+Contributions	Đóng góp
+Assumptions	Giả thiết
+Calculate Z Value	Tính giá trị Z
+Calculate T Value	Tính giá trị T
+Calculate CHI Value	Tính giá trị CHI
+Calculate F Value	Tính giá trị F
+Calculate P Value	Tính giá trị P
+User Name	Tên người dùng
+System Manager	Quản lý hệ thống
+Password/Username	Mật khẩu/Tên
+Copy and Edit	Sao chép và sửa
+Delete Theme?	Xóa giao diện?
+This OS can't start CG100+	OS này không chạy được CG100+
+flash it with Casio Unlocked	hãy nạp bằng Casio Unlocked
+This loader can't start CG100+	Trình nạp này không chạy CG100+
+Add apps with Casio Unlocked	Thêm ứng dụng bằng Casio Unlocked
+60 Min	60 phút
+Backlight is now	Đèn nền hiện
+the same as Auto Power Off	bằng Tự tắt máy
+The password needs this	Mật khẩu cần dùng cái này
+Delete it first	Hãy xóa nó trước
+Alkaline batteries	Pin kiềm
+Battery capacity detection	Đo dung lượng pin
+depends on battery type. OK?	tùy loại pin. Đồng ý?
+CG100+ is free software: GPL-3.0 or later	CG100+ là phần mềm tự do: GPL-3.0 trở lên
+no warranty. Source	không bảo hành. Mã nguồn
+Thanks to	Cảm ơn
+For answers CG100+ can't find by itself: harder	Cho đáp án CG100+ không tự tìm được: tích
+integrals, limits and roots, in exact form	phân, giới hạn và nghiệm khó, dạng chính xác
+It is giac, by Bernard Parisse: CGGIAC.CGP	Đó là giac, của Bernard Parisse: CGGIAC.CGP
+Not installed. It needs 3 MB, so Casio Unlocked's	Chưa cài. Cần 3 MB, tức bộ nhớ 15 MB
+15 MB storage. Everything else works without it	của Casio Unlocked. Mọi thứ khác vẫn chạy
+those answers are decimals, or none is found	các đáp án đó là số thập phân, hoặc không có
+It can't be used	Không dùng được
+Installed, and ready to use	Đã cài và sẵn sàng
+Install CG100+ again to repair it	Cài lại CG100+ để sửa
+OS Update	Cập nhật OS
+International	Quốc tế
+Portugal	Bồ Đào Nha
+United Kingdom	Anh
+United States	Hoa Kỳ
+Attention	Chú ý
+Only letters and numbers	Tên phụ chỉ được dùng
+are allowed for sub name	chữ cái và chữ số
+The name could not be saved	Không lưu được tên
+Organization	Tổ chức
+Username	Tên đăng nhập
+No password	Chưa có mật khẩu
+Main&Storage	Chính&Lưu trữ
+Initialize All	Xóa toàn bộ
+Reset OK?\nStorage Memory	Đặt lại?\nBộ nhớ lưu trữ
+Reset OK?\nMain Memory\nStorage Memory	Đặt lại?\nBộ nhớ chính\nBộ nhớ lưu trữ
+Reset OK?\nInitialize All	Đặt lại?\nXóa toàn bộ
+Storage is reset by	Bộ nhớ lưu trữ được xóa
+the OS's own System app	bằng ứng dụng System của OS
+Reset OK?\nMain Memory	Đặt lại?\nBộ nhớ chính
+Reset OK?\nSettings	Đặt lại?\nCài đặt
+Reset!	Đã đặt lại!
+Colours of every screen: Light is Casio's	Màu của mọi màn hình: Light là của Casio
+The whole panel, without Casio's border	Toàn bộ khung, không viền của Casio
+What you see when it switches off	Cái bạn thấy khi tắt máy
+What you see when it switches on	Cái bạn thấy khi bật máy
+Lists in these letters	Danh sách bằng chữ này
+Notes in these letters	Ghi chú bằng chữ này
+Graphs in these colours	Đồ thị bằng màu này
+Curves drawn like this	Đường cong vẽ kiểu này
+The screen behind an open menu	Màn hình sau menu đang mở
+How apps, pages and menus appear	Cách ứng dụng, trang, menu hiện ra
+The lit bar glides from row to row	Thanh sáng lướt giữa các dòng
+How long both of them take	Thời gian của cả hai
+Picture Level	Độ rõ ảnh
+Solve a Question on HOME, key [0]	Giải đề trên HOME, phím [0]
+A key held down goes on typing	Giữ phím thì gõ liên tục
+Rows show the key that opens them	Dòng hiện phím mở nó
+Pages about CG100+, in TOOLS	Trang về CG100+, trong TOOLS
+Open Help	Mở trợ giúp
+Fast: quicker answers, more battery use	Nhanh: trả lời nhanh hơn, tốn pin hơn
+The calculator switches on in CG100+	Máy bật lên vào CG100+
+Look	Giao diện
+Movement	Chuyển động
+Typing and Reading	Gõ và đọc
+Extras	Thêm
+a title for each group	tiêu đề cho mỗi nhóm
+Your Own File	Tệp của bạn
+Solid (least power)	Đen (ít tốn pin)
+Your Screen (no animation)	Màn hình bạn (không hoạt họa)
+Start-up Animation	Hoạt họa khởi động
+Shape	Hình dạng
+The calculator's own screen	Màn hình gốc của máy
+ (size: + and -)	 (cỡ: + và -)
+while Power Mode is Battery Saver	khi Chế độ nguồn là Tiết kiệm pin
+Selector Animation is off	Hoạt họa ô chọn đang tắt
+Copy your animation, POWEROFF.CGA, to the My files folder first	Chép hoạt họa POWEROFF.CGA vào thư mục My files trước
+Copy your animation, STARTUP.CGA, to the My files folder first	Chép hoạt họa STARTUP.CGA vào thư mục My files trước
+Your Screen needs no file	Màn hình bạn không cần tệp
+Opening Animations are off	Hoạt họa khi mở đang tắt
+Smooth Cursor is off	Con trỏ mượt đang tắt
+Fade and Pulse are off	Mờ dần và Nhịp đang tắt
+Length	Độ dài
+Slope	Hệ số góc
+Circumf	Chu vi
+Perimeter	Chu vi
+Distance	Khoảng cách
+Angles in the same segment are equal	Góc cùng chắn một cung thì bằng nhau
+Angles on a straight line add up to 180°	Các góc trên đường thẳng cộng bằng 180°
+Angles in a triangle add up to 180°	Tổng ba góc tam giác bằng 180°
+The angle between a tangent and a radius is 90°	Góc giữa tiếp tuyến và bán kính là 90°
+Select Axis	Chọn trục
+Select Vector	Chọn vectơ
+Select Center of Rotation	Chọn tâm quay
+Select Center of Dilation	Chọn tâm vị tự
+Select Center Point	Chọn tâm
+Select Curve	Chọn đường cong
+Select Display Position	Chọn vị trí hiển thị
+Press [TOOLS]	Bấm [TOOLS]
+Key Help	Trợ giúp phím
+Select Figure	Chọn hình
+Grasp	Nắm
+Deselect All	Bỏ chọn tất cả
+Measurement Box	Hộp đo
+Undo/Redo	Hoàn tác/Làm lại
+Move Cursor	Di chuyển con trỏ
+Zoom to Fit	Thu phóng vừa khít
+Input Symbol	Nhập ký hiệu
+[CATALOG]: Input Symbol	[CATALOG]: Nhập ký hiệu
+Number Format	Định dạng số
+Angle unit is Rad	Đơn vị góc là Rad
+Slide by	Trượt theo
+Right (a minus: left)	Phải (số âm: trái)
+Up (a minus: down)	Lên (số âm: xuống)
+\xe6\xf0 Middle	\xe6\xf0 Giữa
+First select	Trước hết chọn
+the applicable figure	hình thích hợp
+First select point(s)	Trước hết chọn điểm
+First configure	Trước hết đặt
+animation settings	cài đặt hoạt họa
+ Times   :%d	 Lần   :%d
+ Steps   :%d	 Bước  :%d
+ Animations	 Hoạt họa
+ Traces	 Vết
+Edit Animations	Sửa hoạt họa
+Steps	Bước
+Supp Angle	Góc bù
+Store in List Memory	Lưu vào bộ nhớ danh sách
+Spreadsheet Name	Tên bảng tính
+Tools > Store	Tools > Lưu
+Draw	Vẽ
+Draw Special	Vẽ đặc biệt
+Option	Tùy chọn
+Properties	Thuộc tính
+File	Tệp
+View	Xem
+Construct	Dựng hình
+Transformations	Phép biến hình
+Animate	Hoạt họa
+Point	Điểm
+Line Segment	Đoạn thẳng
+Ray	Tia
+Semicircle, by Diameter	Nửa đường tròn theo đường kính
+Tools > Draw	Tools > Vẽ
+Triangle	Tam giác
+Isosceles Triangle	Tam giác cân
+Rectangle	Hình chữ nhật
+Square	Hình vuông
+Polygon	Đa giác
+Regular n-gon	n-giác đều
+Function f(\x90)	Hàm số f(\x90)
+Tools > Draw Special	Tools > Vẽ đặc biệt
+Number of Sides	Số cạnh
+Expression	Biểu thức
+Clear Constraint	Xóa ràng buộc
+Show All	Hiện tất cả
+Hide	Ẩn
+Area Calc	Tính diện tích
+Tools > Option	Tools > Tùy chọn
+Create at least one figure	Hãy tạo ít nhất một hình
+with a fill color	có màu tô
+to the front	lên trước
+All Text	Mọi chữ
+Tools > Properties	Tools > Thuộc tính
+Save As	Lưu thành
+Tools > File	Tools > Tệp
+Clear current image?	Xóa hình hiện tại?
+Zoom Box	Khung thu phóng
+Tools > View	Tools > Xem
+Select All	Chọn tất cả
+Tools > Edit	Tools > Sửa
+Clear All?	Xóa tất cả?
+Perpendicular Bisector	Đường trung trực
+Perpendicular Line	Đường vuông góc
+Midpoint	Trung điểm
+Intersection Point	Giao điểm
+Angle Bisector	Đường phân giác
+Parallel Line	Đường song song
+Tangent	Tiếp tuyến
+Attached Angle	Gắn góc
+Tools > Construct	Tools > Dựng hình
+First select 2 segments	Trước hết chọn 2 đoạn
+First select a segment	Trước hết chọn một đoạn
+First select a line and point	Trước hết chọn đường và điểm
+2 points or a segment	2 điểm hoặc một đoạn
+Reflection	Đối xứng trục
+Translation (Enter Vector)	Tịnh tiến (nhập vectơ)
+Translation (Select Vector)	Tịnh tiến (chọn vectơ)
+Rotation	Phép quay
+Dilation	Phép vị tự
+Point Reflection	Đối xứng tâm
+Tools > Transformations	Tools > Phép biến hình
+Condition ERROR	Lỗi điều kiện
+Add Animation	Thêm hoạt họa
+Replace Animation	Thay hoạt họa
+Edit Animation	Sửa hoạt họa
+Go (once)	Chạy (một lần)
+Go (repeat)	Chạy (lặp)
+Add Table	Thêm bảng
+Display Table	Hiện bảng
+Tools > Animate	Tools > Hoạt họa
+animation settings and	cài đặt hoạt họa và
+create a table	tạo một bảng
+Unlock	Mở khóa
+Lock	Khóa
+Invalid Measurement	Số đo không hợp lệ
+Scale	Tỉ lệ
+Simple interest	Lãi đơn
+Compound interest	Lãi kép
+Cash flow	Dòng tiền
+Loan payments	Trả góp
+Convert rates	Đổi lãi suất
+Cost and profit	Chi phí và lợi nhuận
+Days and dates	Ngày tháng
+Bonds	Trái phiếu
+Interest on the start amount only	Chỉ tính lãi trên tiền gốc
+Savings or loans, interest on interest	Gửi hoặc vay, lãi mẹ đẻ lãi con
+Is it worth it? Money in and out	Có đáng không? Tiền vào và ra
+What each payment of a loan pays off	Mỗi lần trả góp trả được những gì
+Compare rates added at different times	So sánh lãi cộng ở các kỳ khác nhau
+Cost price, selling price and margin	Giá vốn, giá bán và biên lãi
+Days between dates, or a date later	Số ngày giữa hai ngày, hay ngày sau đó
+What a thing is worth as it gets old	Giá trị một vật khi cũ đi
+What a bond costs and what it earns	Giá trái phiếu và tiền lãi nó mang lại
+Number of days	Số ngày
+Interest per year	Lãi mỗi năm
+Start amount	Tiền ban đầu
+Interest	Tiền lãi
+Total amount	Tổng tiền
+Number of payments	Số lần trả
+Regular payment	Tiền trả định kỳ
+End amount	Tiền cuối kỳ
+Payments made	Số lần đã trả
+Interest added	Lãi được cộng
+Amounts are in	Số tiền tính bằng
+Value today	Giá trị hôm nay
+Rate of return	Tỉ suất sinh lời
+Time to pay back	Thời gian hoàn vốn
+Value at the end	Giá trị cuối
+From payment	Từ lần trả
+To payment	Đến lần trả
+Loan amount	Tiền vay
+Still to pay	Còn phải trả
+Interest in it	Tiền lãi trong đó
+Loan paid off by it	Gốc đã trả đến đó
+Total interest	Tổng tiền lãi
+Total paid off	Tổng gốc đã trả
+Times a year	Số kỳ mỗi năm
+Real yearly rate	Lãi thực mỗi năm
+Advertised rate	Lãi công bố
+Cost price	Giá vốn
+Selling price	Giá bán
+Profit margin	Biên lợi nhuận
+First date	Ngày đầu
+Second date	Ngày sau
+Days to count	Số ngày cần đếm
+Days between	Số ngày giữa
+Date after	Ngày sau đó
+Date before	Ngày trước đó
+Years it lasts	Số năm dùng
+Rate (FP and DB)	Tỉ lệ (FP và DB)
+Price when new	Giá khi mới
+Which year	Năm thứ mấy
+Months in year 1	Số tháng năm đầu
+Fixed percent	Phần trăm cố định
+Sum of the digits	Tổng chữ số
+Falling balance	Số dư giảm dần
+Loses each year	Mất mỗi năm
+That year	Năm đó
+Year after the last	Sau năm cuối
+Date you buy	Ngày mua
+Date it ends	Ngày đáo hạn
+Paid at the end	Trả cuối kỳ
+Coupon per year	Lãi phiếu mỗi năm
+Price	Giá
+Yearly yield	Lợi suất năm
+Interest so far	Lãi đến nay
+Price with interest	Giá gồm cả lãi
+Wed Thu Fri Sat Sun Mon Tue	T4 T5 T6 T7 CN T2 T3
+Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec	Th1 Th2 Th3 Th4 Th5 Th6 Th7 Th8 Th9 Th10 Th11 Th12
+Open that one	Mở cái đó
+a year	mỗi năm
+you pay	bạn trả
+you get	bạn nhận
+? Find this	? Tìm cái này
+Next	Tiếp
+Leave it	Thôi
+Pay / get	Trả / nhận
+Find another	Tìm cái khác
+Find this	Tìm cái này
+Change	Đổi
+Fill in this row first	Hãy điền dòng này trước
+Month	Tháng
+Day	Ngày
+Year	Năm
+There is no such date	Không có ngày này
+At %s% a year for %s year%s	Với %s% mỗi năm trong %s năm%s
+ more than you get	 nhiều hơn bạn nhận
+ more than you pay	 nhiều hơn bạn trả
+After payment %d	Sau lần trả %d
+In payment %d	Trong lần trả %d
+From payment %d to payment %d	Từ lần trả %d đến lần %d
+Choose	Chọn
+After %s %s: %s	Sau %s %s: %s
+Paid in	Đã góp
+Money in and out	Tiền vào và ra
+Coin Toss	Tung đồng xu
+Dice Roll	Gieo xúc xắc
+Spinner	Vòng quay
+Marble Grab	Bốc bi
+Card Draw	Rút bài
+Toss	Tung
+Roll	Gieo
+Spin	Quay
+Grab	Bốc
+# of Trials	Số phép thử
+Coins	Đồng xu
+Dice	Xúc xắc
+Die Sides	Số mặt
+Sections	Số phần
+Marble Types	Loại bi
+Replacement	Hoàn lại
+Decks	Số bộ bài
+Deck Size	Cỡ bộ bài
+# of RanNums	Số số ngẫu nhiên
+Range Start	Đầu khoảng
+Range End	Cuối khoảng
+Repeat	Lặp
+Refresh Freq	Tần số làm mới
+Random Seed	Hạt giống ngẫu nhiên
+Last	Cuối
+Probability Sim	Mô phỏng xác suất
+Number of Trials	Số phép thử
+Number of RanNums	Số số ngẫu nhiên
+After 1 Trial	Sau 1 lần thử
+After 20 Trials	Sau 20 lần thử
+After 50 Trials	Sau 50 lần thử
+After Last Trial	Sau lần thử cuối
+Refresh Frequency	Tần số làm mới
+No More Marbles	Hết bi
+No More Cards	Hết bài
+Too Many Trials	Quá nhiều phép thử
+Max: 9999	Tối đa: 9999
+Prob	XS
+Sect	Phần
+Card	Lá
+[OK]: %s Again	[OK]: %s lại
+Simulation data is cleared	Dữ liệu mô phỏng bị xóa
+Simulation data is cleared\nContinue?	Dữ liệu mô phỏng bị xóa\nTiếp tục?
+Tosses	Lần tung
+Rolls	Lần gieo
+Spins	Lần quay
+Grabs	Lần bốc
+Draws	Lần rút
+Tries	Lần thử
+Coin %d	Đồng xu %d
+Cumul Heads	Ngửa tích lũy
+Total Heads	Tổng số ngửa
+Die %d	Xúc xắc %d
+Section	Phần
+Marble %s	Bi %s
+Suit	Chất
+Result %d	Kết quả %d
+%s:List%d	%s:List%d
+Side	Mặt
+Marbles	Số bi
+Heads	Ngửa
+Tails	Sấp
+Bias	Độ lệch
+Increase trials (n)	Tăng số phép thử (n)
+Results Display	Hiện kết quả
+Graph + Table	Đồ thị + bảng
+Tools > Results Display	Tools > Hiện kết quả
+%d Heads	%d mặt ngửa
+Sum %d	Tổng %d
+Sector %d	Phần %d
+Type %s	Loại %s
+Empty	Trống
+EXE opens it	EXE để mở
+Empty: EXE opens it	Trống: EXE để mở
+Stop	Dừng
+Add	Thêm
+Calculation	Phép tính
+Style	Kiểu
+Work out	Tính
+Full screen	Toàn màn hình
+Open	Mở
+Scroll	Cuộn
+Lists	Danh sách
+Chart	Biểu đồ
+Type a note, or press TOOLS to add	Gõ ghi chú, hoặc bấm TOOLS để thêm
+a strip (an app inside this page) or	một dải (ứng dụng trong trang) hoặc
+a picture. NEXTTAB starts a calculation	một hình. NEXTTAB bắt đầu một phép tính
+Page full	Trang đầy
+Not saved	Chưa lưu
+Storage full. The last save	Bộ nhớ đầy. Bản lưu cuối
+Page too big. The last save	Trang quá lớn. Bản lưu cuối
+is kept	được giữ lại
+Already in a Notes strip	Đã ở trong dải Ghi chú
+Strip damaged	Dải bị hỏng
+No pictures yet	Chưa có ảnh
+SHIFT ×10 saves one of	SHIFT ×10 lưu ảnh của
+any screen	màn hình bất kỳ
+Can't use this picture	Không dùng được ảnh này
+Memo	Ghi nhớ
+Memo List	Danh sách ghi nhớ
+Heading	Đề mục
+Bullet	Gạch đầu dòng
+Text Style	Kiểu chữ
+Exact / Decimal	Chính xác / Thập phân
+Rename	Đổi tên
+Large Card	Thẻ lớn
+Small Card	Thẻ nhỏ
+Full Screen	Toàn màn hình
+Paste	Dán
+Move Up	Chuyển lên
+Move Down	Chuyển xuống
+Line Above	Thêm dòng trên
+Calculate All	Tính tất cả
+Page Title	Tiêu đề trang
+Delete All Memos	Xóa mọi ghi nhớ
+Settings	Cài đặt
+Page	Trang
+Close	Đóng
+Strip Title	Tiêu đề dải
+Delete?	Xóa?
+Delete all memos?	Xóa mọi ghi nhớ?
+Stay	Ở lại
+Leave without saving	Thoát, không lưu
+Not saved. Leave?	Chưa lưu. Thoát?
+New Page	Trang mới
+PC, notes	PC, ghi chú
+Damaged	Bị hỏng
+%d line, %d app	%d dòng, %d ứng dụng
+%d lines, %d app	%d dòng, %d ứng dụng
+%d lines, %d apps	%d dòng, %d ứng dụng
+%d line	%d dòng
+%d lines	%d dòng
+More	Thêm
+All pages	Mọi trang
+No title has this	Không tiêu đề nào có từ này
+Not an eActivity page	Không phải trang eActivity
+Open what is left	Mở phần còn lại
+Page damaged	Trang bị hỏng
+nothing can be read	không đọc được gì
+Storage full	Bộ nhớ đầy
+New	Mới
+Duplicate	Nhân bản
+Delete this page?	Xóa trang này?
+Segment	Đoạn thẳng
+Semicircle	Nửa đường tròn
+Isosceles	Cân
+n-gon	n-giác
+Move the drawing	Di chuyển bản vẽ
+Move it, then put it down	Di chuyển, rồi đặt xuống
+Zoom Box: the other corner	Khung phóng: góc còn lại
+Zoom Box: put a corner	Khung phóng: đặt một góc
+Pan: take hold, then move	Kéo: giữ rồi di chuyển
+Scroll: use the arrows	Cuộn: dùng mũi tên
+put it	đặt nó
+put the center	đặt tâm
+now how wide	giờ rộng bao nhiêu
+put a corner	đặt một góc
+put the start	đặt điểm đầu
+put the end	đặt điểm cuối
+now the opposite corner	giờ đến góc đối
+Polygon: point %d, or back on the 1st	Đa giác: điểm %d, hoặc về điểm 1
+%s: put the %s point	%s: đặt điểm %s
+All tools	Mọi công cụ
+Put	Đặt
+Jump	Nhảy
+Put down	Đặt xuống
+Measure	Đo
+See it all	Xem tất cả
+Set it	Đặt
+What do you want to draw?	Bạn muốn vẽ gì?
+Diameter	Đường kính
+Circumference	Chu vi
+Arc length	Độ dài cung
+Other angle	Góc còn lại
+Same length?	Bằng độ dài?
+Crossing	Giao nhau
+Bisector	Phân giác
+Perpendicular	Vuông góc
+Measurement	Số đo
+%d selected	đã chọn %d
+4 sides	4 cạnh
+%d to %d (0: till AC)	%d đến %d (0: đến AC)
+Nothing to measure here	Không có gì để đo ở đây
+Point at something first	Hãy chỉ vào một vật trước
+Put it on the drawing	Đặt nó lên bản vẽ
+Right angle	Góc vuông
+Half angle	Nửa góc
+Show angle	Hiện góc
+Drag	Kéo
+Reflect	Đối xứng
+Slide along	Trượt theo
+Turn	Quay
+Resize	Đổi cỡ
+Half turn	Quay nửa vòng
+Zoom in	Phóng to
+Zoom out	Thu nhỏ
+Zoom box	Khung phóng
+Window	Cửa sổ
+Grid	Lưới
+Show all	Hiện tất cả
+To front	Lên trước
+To back	Ra sau
+Pick texts	Chọn chữ
+Add text	Thêm chữ
+Save as	Lưu thành
+Delete file	Xóa tệp
+Select all	Chọn tất cả
+Select none	Bỏ chọn
+Whole shape	Cả hình
+Clear all	Xóa hết
+Digits	Chữ số
+Build	Dựng
+Use it	Dùng nó
+Next page	Trang sau
+Function	Hàm số
+\x90-Axis Rotate	Quay quanh trục \x90
+\xe6\xf0-Axis Rotate	Quay quanh trục \xe6\xf0
+Plane	Mặt phẳng
+Sphere	Mặt cầu
+Cylinder	Hình trụ
+Cone	Hình nón
+Absolute Value	Giá trị tuyệt đối
+Catalog	Danh mục
+Catalog > Hyperbolic Calc	Catalog > Hàm hyperbolic
+Select Template	Chọn mẫu
+Select Line Type	Chọn kiểu đường
+Select Plane Type	Chọn kiểu mặt phẳng
+Select Sphere Type	Chọn kiểu mặt cầu
+Line through 2 points	Đường qua 2 điểm
+Through point (X₀,Y₀,Z₀)	Qua điểm (X₀,Y₀,Z₀)
+Direction vector [a,b,c]	Vectơ chỉ phương [a,b,c]
+Plane through 3 points	Mặt phẳng qua 3 điểm
+Change Equation Type	Đổi dạng phương trình
+Cartesian Equation	Phương trình Descartes
+Vector Equation	Phương trình vectơ
+Point & Vector	Điểm & vectơ
+Cart. Equation (factored)	PT Descartes (phân tích)
+Cart. Equation (expanded)	PT Descartes (khai triển)
+Tools > Change Equation Type	Tools > Đổi dạng PT
+Center Point	Tâm
+Templates	Mẫu
+Type	Loại
+Delete Equation?	Xóa phương trình?
+Delete Equation	Xóa phương trình
+Select	Chọn
+Enter Equation	Nhập phương trình
+Area Color	Màu vùng
+Tools > Area Color	Tools > Màu vùng
+\x90 Minimum	\x90 nhỏ nhất
+\x90 Maximum	\x90 lớn nhất
+\x90 Grid	Lưới \x90
+\xe6\xf0 Minimum	\xe6\xf0 nhỏ nhất
+\xe6\xf0 Maximum	\xe6\xf0 lớn nhất
+\xe6\xf0 Grid	Lưới \xe6\xf0
+\xe6\xf2 Minimum	\xe6\xf2 nhỏ nhất
+\xe6\xf2 Maximum	\xe6\xf2 lớn nhất
+S Minimum	S nhỏ nhất
+S Maximum	S lớn nhất
+S Grid	Lưới S
+T Minimum	T nhỏ nhất
+T Maximum	T lớn nhất
+T Grid	Lưới T
+Angle θ	Góc θ
+Angle \xe5\x55	Góc \xe5\x55
+Pre-set Windows	Cửa sổ có sẵn
+View Window > Pre-set Windows	View Window > Cửa sổ có sẵn
+No item is selected	Chưa chọn mục nào
+Pythagoras in the base	Pythagore ở đáy
+Simple Interest	Lãi đơn
+Future Value (SI)	Giá trị tương lai (đơn)
+Number of Periods	Số kỳ
+Annual Interest Rate	Lãi suất năm
+Present Value	Giá trị hiện tại
+Payment	Khoản trả
+Future Value	Giá trị tương lai
+Net Present Value	Giá trị hiện tại ròng
+Internal Rate of Return	Tỉ suất hoàn vốn nội bộ
+Payback Period	Thời gian hoàn vốn
+Net Future Value	Giá trị tương lai ròng
+Balance	Số dư
+Interest Portion	Phần lãi
+Principal Portion	Phần gốc
+Total Interest	Tổng tiền lãi
+Total Principal	Tổng tiền gốc
+Effective Interest Rate	Lãi suất hiệu dụng
+Annual Percent Rate	Lãi suất năm danh nghĩa
+Cost Price	Giá vốn
+Selling Price	Giá bán
+Margin (%)	Biên lãi (%)
+Number of Days	Số ngày
+Days After	Số ngày sau
+Days Before	Số ngày trước
+Straight-Line	Đường thẳng
+Fixed Percent	Phần trăm cố định
+Sum-of-the-Years'-Digits	Tổng chữ số năm
+Declining Balance	Số dư giảm dần
+Depreciation Rate (%)	Tỉ lệ khấu hao (%)
+Bond's Price	Giá trái phiếu
+Yield to Maturity	Lợi suất đáo hạn
+Accrued Interest	Lãi cộng dồn
+Dirty Price	Giá gồm lãi
+Compound Interest	Lãi kép
+Cash Flow	Dòng tiền
+Amortization	Trả dần
+Conversion	Quy đổi
+Cost/Sell/Margin	Vốn/Bán/Biên lãi
+Days Calculation	Tính ngày
+Depreciation	Khấu hao
+Bond Calculation	Tính trái phiếu
+Solve for	Giải tìm
+Iteration Limit	Giới hạn lặp
+Wrong argument size	Sai kích thước đối số
+Mode	Chế độ
+Display Memorandum	Hiện ghi nhớ
+Graph Color	Màu đồ thị
+Tools > Mode	Tools > Chế độ
+Tools > Solve for	Tools > Giải tìm
+Tools > Graph Color	Tools > Màu đồ thị
+[OK]: Next CPD	[OK]: CPD tiếp
+Show Coupon Payment Day	Hiện ngày trả lãi phiếu
+Range ERROR	Lỗi khoảng
+Vector	Vectơ
+Matrix	Ma trận
+None	Không
+Working: %s	Các bước: %s
+Working: solve	Các bước: giải
+Working	Các bước
+Clipboard	Bộ nhớ tạm
+Copy	Sao chép
+Cut	Cắt
+Cancel	Hủy
+with	với
+its value	giá trị của nó
+ and	 và
+ from memory	 từ bộ nhớ
+Normal	Chuẩn
+Tangent: %s	Tiếp tuyến: %s
+π inside %s: radians	π trong %s: radian
+Minimum	Cực tiểu
+Maximum	Cực đại
+%d digits	%d chữ số
+Stored in y%d	Đã lưu vào y%d
+No working for this answer	Không có các bước cho đáp án này
+solve(), diff() ... have it	solve(), diff() ... thì có
+CAS works in radians	CAS làm việc bằng radian
+For degrees type 30° (SHIFT +)	Muốn độ, gõ 30° (SHIFT +)
+A number here has over 2700 digits	Một số ở đây quá 2700 chữ số
+Ans is 10^100 or more	Ans từ 10^100 trở lên
+The line is too long	Dòng quá dài
+A ×10 exponent has at most 2 digits	Số mũ ×10 tối đa 2 chữ số
+Calculus: x in radians	Giải tích: x tính bằng radian
+Factors (last one not split)	Thừa số (cái cuối chưa tách)
+Prime Factorization	Phân tích thừa số nguyên tố
+Delete Line	Xóa dòng
+Delete All	Xóa tất cả
+Show Working	Hiện các bước
+Integration Methods	Phương pháp tích phân
+Expansions	Khai triển
+Solve a Question	Giải một đề
+R Form	Dạng R
+Complex Series	Chuỗi phức
+CG100+ Help	Trợ giúp CG100+
+Copy to Document	Chép vào tài liệu
+CAS Pages	Trang CAS
+Tools	Công cụ
+Delete Line?	Xóa dòng?
+Delete All?	Xóa tất cả?
+Format	Định dạng
+Sexagesimal	Độ phút giây
+ENG Notation	Ký hiệu ENG
+Reverse ENG Notation	ENG ngược
+Standard Form	Dạng chuẩn
+Ordinary Number	Số thường
+No calculation yet	Chưa có phép tính
+Too many wrong passwords	Sai mật khẩu quá nhiều
+Wait %d:%d	Chờ %d:%d
+Wrong code. %d try left.	Sai mã. Còn %d lần thử.
+Wrong password. %d try left.	Sai mật khẩu. Còn %d lần thử.
+Wrong code. %d tries left.	Sai mã. Còn %d lần thử.
+Wrong password. %d tries left.	Sai mật khẩu. Còn %d lần thử.
+Wrong code	Sai mã
+Wrong password	Sai mật khẩu
+Checking	Đang kiểm tra
+Locked	Đã khóa
+Enter password	Nhập mật khẩu
+TOOLS: Forgot?	TOOLS: Quên?
+Password	Mật khẩu
+Recovery Code	Mã khôi phục
+Type the 12 digits from your paper	Gõ 12 chữ số trên tờ giấy của bạn
+Then you choose a new password	Rồi chọn mật khẩu mới
+Saving	Đang lưu
+Write this on paper. It opens the lock	Ghi ra giấy. Nó mở khóa
+if you forget. It is shown only once	nếu bạn quên. Chỉ hiện một lần
+I wrote it down	Tôi đã ghi lại
+Password On	Đã bật mật khẩu
+From now on, the calculator asks for it	Từ nay, máy hỏi mật khẩu
+every time you turn it on	mỗi lần bạn bật máy
+Start in CG100+ is now on and stays on	Khởi động vào CG100+ đã bật, giữ nguyên
+while there is a password	khi còn mật khẩu
+The username was changed	Tên người dùng đã bị đổi
+outside CG100+	từ bên ngoài CG100+
+4 digits	4 chữ số
+6 digits	6 chữ số
+8 digits	8 chữ số
+Custom (letters and digits)	Tự đặt (chữ và số)
+Type 4 digits	Gõ 4 chữ số
+Type 6 digits	Gõ 6 chữ số
+Type 8 digits	Gõ 8 chữ số
+Type 4 to 16 letters or digits	Gõ 4 đến 16 chữ hoặc số
+Type it once more	Gõ lại một lần nữa
+Next, you type it once more	Tiếp theo, gõ lại lần nữa
+EXE when done	EXE khi xong
+At least 4 letters or digits	Ít nhất 4 chữ hoặc số
+They were not the same. Try again	Hai lần không giống. Thử lại
+It could not be saved	Không lưu được
+Nothing was changed	Không có gì thay đổi
+Password changed	Đã đổi mật khẩu
+New Password	Mật khẩu mới
+Use Recovery Code	Dùng mã khôi phục
+Casio HOME (test build)	HOME Casio (bản thử)
+Forgot the Password?	Quên mật khẩu?
+The password's files were	Tệp mật khẩu bị hỏng,
+damaged, so the lock is	nên khóa đang tắt.
+off. Set it again	Hãy đặt lại
+Change Password	Đổi mật khẩu
+New Recovery Code	Mã khôi phục mới
+Delete Password	Xóa mật khẩu
+Create Password	Tạo mật khẩu
+Delete the password?\nThen anyone can turn on\nand use the calculator	Xóa mật khẩu?\nAi cũng sẽ bật\nvà dùng được máy
+Password deleted	Đã xóa mật khẩu
+Delete the password in	Hãy xóa mật khẩu trong
+System first	System trước
+Protected file	Tệp được bảo vệ
+CG100+ needs it	CG100+ cần nó
+Move	Chuyển
+[TOOLS]:Paste Here	[TOOLS]:Dán vào đây
+First 400	400 mục đầu
+Can't open: its name is too long	Không mở được: tên quá dài
+or has letters the calculator	hoặc có chữ máy không có.
+lacks. Rename it on a computer	Hãy đổi tên trên máy tính
+The path is too long	Đường dẫn quá dài
+Can't delete this folder	Không xóa được thư mục này
+some files in it can't be reached	có tệp bên trong không tới được
+Delete all of it	Xóa toàn bộ
+%s\nFiles: %d  Folders: %d	%s\nTệp: %d  Thư mục: %d
+Delete this add-in?	Xóa add-in này?
+Not everything was deleted	Chưa xóa được hết
+The name is too long	Tên quá dài
+Folders go three deep	Thư mục lồng tối đa
+at most	ba cấp
+Folder Name	Tên thư mục
+Already Exists	Đã tồn tại
+Not made	Chưa tạo
+Storage full?	Bộ nhớ đầy?
+Text (.txt)	Văn bản (.txt)
+Note (.md)	Ghi chú (.md)
+New File	Tệp mới
+Can't rename this folder	Không đổi được tên thư mục
+Not renamed	Chưa đổi tên
+A folder can't go	Thư mục không thể
+into itself	đặt vào chính nó
+Can't paste this folder: too deep	Không dán được: quá sâu
+or some files can't be reached	hoặc có tệp không tới được
+Not pasted	Chưa dán
+Copied, but the original	Đã chép, nhưng không
+couldn't be deleted	xóa được bản gốc
+Folder	Thư mục
+Text File	Tệp văn bản
+Add-In File	Tệp add-in
+Other File	Tệp khác
+Files:%d  Folders:%d	Tệp:%d  Thư mục:%d
+Protected: CG100+ needs this file	Được bảo vệ: CG100+ cần tệp này
+[OK]:Open	[OK]:Mở
+Not a text file	Không phải tệp văn bản
+it can't be opened here	không mở được ở đây
+Too long to open here	Quá dài để mở ở đây
+Paste Here	Dán vào đây
+New Folder	Thư mục mới
+Detail	Chi tiết
+Hide Hidden Files	Ẩn tệp ẩn
+Select Type	Chọn loại
+Invalid Range	Khoảng không hợp lệ
+Move to the Top Row	Lên hàng đầu
+Move to the First Column	Sang cột đầu
+Move to the Bottom Row	Xuống hàng cuối
+Move to the Last Column	Sang cột cuối
+Tools > Edit > Jump	Tools > Sửa > Nhảy
+Cell	Ô
+Cell Range	Vùng ô
+Fill	Tô đầy
+Increment	Bước tăng
+1st Cell	Ô đầu
+Char Color	Màu chữ
+Paint Style	Kiểu tô
+Color Select > Char Color	Chọn màu > Màu chữ
+Color Select > Area Color	Chọn màu > Màu vùng
+Color Select > Paint Style	Chọn màu > Kiểu tô
+File New	Tệp mới
+Delete Sheet?	Xóa trang tính?
+Store in Variable Mem	Lưu vào bộ nhớ biến
+Store in File Memory	Lưu vào bộ nhớ tệp
+Store in Mat Memory	Lưu vào bộ nhớ Mat
+Store in Vct Memory	Lưu vào bộ nhớ Vct
+Var Name	Tên biến
+Recall From List Mem	Gọi từ bộ nhớ List
+Recall From File Mem	Gọi từ bộ nhớ tệp
+Recall From Mat Mem	Gọi từ bộ nhớ Mat
+Recall From Vct Mem	Gọi từ bộ nhớ Vct
+Copy & Paste	Sao chép & dán
+Cut & Paste	Cắt & dán
+Recalculate	Tính lại
+Sort Ascending	Sắp xếp tăng
+Sort Descending	Sắp xếp giảm
+Tools > Insert	Tools > Chèn
+Content	Nội dung
+Tools > Clear	Tools > Xóa
+Recall	Gọi lại
+Tools > Memory	Tools > Bộ nhớ
+Tools > Memory > Store	Tools > Bộ nhớ > Lưu
+Tools > Memory > Recall	Tools > Bộ nhớ > Gọi
+Calculate Summary Statistics	Tính thống kê tóm tắt
+Draw Statistics Graph	Vẽ đồ thị thống kê
+Trigonometric	Lượng giác
+Standard	Chuẩn
+Y Base	Gốc Y
+X Base	Gốc X
+∞ > Pre-set Windows > Square	∞ > Cửa sổ có sẵn > Vuông
+\x90 Scale	Thang \x90
+\x90 Dot Value	Giá trị điểm \x90
+\xe6\xf0 Scale	Thang \xe6\xf0
+T,θ Minimum	T,θ nhỏ nhất
+T,θ Maximum	T,θ lớn nhất
+T,θ Pitch	Bước T,θ
+Select center position	Chọn vị trí tâm
+Select range start point	Chọn điểm đầu khoảng
+Select range end point	Chọn điểm cuối khoảng
+X factor	Hệ số X
+Y factor	Hệ số Y
+Zoom In/Out Factors	Hệ số phóng/thu
+Zoom Auto	Phóng tự động
+Zoom Square	Phóng vuông
+Zoom Integer	Phóng nguyên
+Zoom Round	Phóng làm tròn
+Zoom Previous	Phóng trước đó
+Use cursor keys to drag	Dùng phím mũi tên để kéo
+Select grab location	Chọn chỗ nắm
+Select second graph	Chọn đồ thị thứ hai
+Select upper bound	Chọn cận trên
+Select lower bound	Chọn cận dưới
+Crosses at x	Cắt tại x
+Upper Bound	Cận trên
+Lower Bound	Cận dưới
+Mixed	Hỗn hợp
+Tools > Graph Solve > ∫d\x90	Tools > Giải đồ thị > ∫d\x90
+Select first graph	Chọn đồ thị thứ nhất
+(asymptote at x = %s)	(tiệm cận tại x = %s)
+No maximum in this window	Không có cực đại trong khung
+No minimum in this window	Không có cực tiểu trong khung
+No exact working	Không có cách làm chính xác
+for this point	cho điểm này
+Drawn with	Vẽ bằng
+Out of Drawing Range	Ngoài vùng vẽ
+Auto Zoom	Phóng tự động
+Trig Window	Cửa sổ lượng giác
+Change to Radian	Đổi sang radian
+Nothing here in Degree\nfrom x=%s to %s.	Ở đơn vị độ không có gì\ntừ x=%s đến %s.
+Show the graph	Hiện đồ thị
+Nothing in this window	Không có gì trong khung
+No points found	Không tìm thấy điểm
+Custom %d	Tùy chỉnh %d
+CG100P.THM is too big	CG100P.THM quá lớn
+16 KB at most	tối đa 16 KB
+Line %d of	Dòng %d của
+%d lines (first: %d) of	%d dòng (đầu: %d) của
+skipped: not understood	bị bỏ: không hiểu
+only the first 6 are shown	chỉ hiện 6 cái đầu
+Can't delete the theme	Không xóa được giao diện
+storage can't be written	không ghi được bộ nhớ
+Primary	Chính
+Secondary	Phụ
+Accent	Nhấn
+The page behind everything	Trang phía sau mọi thứ
+Letters, numbers and lines	Chữ, số và đường
+The bar at the top	Thanh trên cùng
+The tab bar at the bottom	Thanh thẻ dưới
+What is selected	Cái đang chọn
+Its name in the Theme list	Tên trong danh sách giao diện
+Title	Tiêu đề
+Text 123	Chữ 123
+Selected	Đã chọn
+Hint	Gợi ý
+Menu	Menu
+Tab	Thẻ
+Hard to read on this Background: adjusted	Khó đọc trên nền này: đã chỉnh
+Too close to Background: adjusted	Quá giống nền: đã chỉnh
+Your themes are text in CG100P.THM	Giao diện của bạn là chữ trong CG100P.THM
+To share one, copy its lines. A theme	Muốn chia sẻ, chép các dòng. Một giao diện
+Colours: #rrggbb or r,g,b. 6 at most	Màu: #rrggbb hoặc r,g,b. Tối đa 6
+Theme Files	Tệp giao diện
+Edit Theme	Sửa giao diện
+Arrows and + -, or type its number: 0-9 A-F	Mũi tên và + -, hoặc gõ số: 0-9 A-F
+Preview	Xem trước
+Copy Colours From	Chép màu từ
+Exit	Thoát
+6 custom themes at most	tối đa 6 giao diện riêng
+delete one first	hãy xóa một cái trước
+Theme Name	Tên giao diện
+Don't Save	Không lưu
+Save Theme?	Lưu giao diện?
+Can't save the theme	Không lưu được giao diện
+New settings: change any, now or in System	Cài đặt mới: đổi giờ hoặc trong System
+Change what you like, now or in System	Đổi tùy thích, giờ hoặc trong System
+Start using CG100+	Bắt đầu dùng CG100+
+[BACK] Back	[BACK] Lùi
+Done [HOME]	Xong [HOME]
+Start [HOME]	Bắt đầu [HOME]
+Welcome to CG100+	Chào mừng đến CG100+
+Keys that matter	Các phím quan trọng
+Also new in 2.0.0	Cũng mới trong 2.0.0
+Casio's own screens	Màn hình riêng của Casio
+What do you study?	Bạn học gì?
+Make it yours	Làm cho giống bạn
+New in CG100+ 2.0.0	Mới trong CG100+ 2.0.0
+Casio's calculator, plus tools for	Máy tính Casio, thêm công cụ cho
+A-level maths and sciences, GCSE maths	toán và khoa học A-level, toán GCSE
+Casio's keys and menus work as always	Phím và menu Casio vẫn như cũ
+CG100+ only adds to them	CG100+ chỉ thêm vào
+[HOME]\tEvery app	[HOME]\tMọi ứng dụng
+[CATALOG]\tOn HOME: search, like {tangent}	[CATALOG]\tỞ HOME: tìm, như {tangent}
+[SHIFT] [ALPHA]\tThe words above the keys	[SHIFT] [ALPHA]\tChữ phía trên phím
+[TOOLS]\tOn an answer: Show Working	[TOOLS]\tỞ đáp án: hiện các bước
+[FORMAT]\tExact answer or decimal	[FORMAT]\tĐáp án chính xác hay thập phân
+[SHIFT] [TOOLS]\tHelp, in Calculate	[SHIFT] [TOOLS]\tTrợ giúp, trong Calculate
+Whole exam questions, part by part	Cả đề thi, từng phần một
+On HOME: {Question}, near the end: [ALPHA] [7]	Ở HOME: {Question}, gần cuối: [ALPHA] [7]
+Pick the type, fill in what it gives	Chọn loại, điền những gì đề cho
+every answer, with the Working to write	mọi đáp án, kèm các bước để viết
+Behind it all, {giac} checks the answers	Phía sau, {giac} kiểm tra đáp án
+and does the maths CG100+'s own can't	và làm phần toán CG100+ không tự làm được
+{Periodic Table}: every element's data	{Periodic Table}: dữ liệu mọi nguyên tố
+{eActivity}: your own notes and PDFs	{eActivity}: ghi chú và PDF của bạn
+{Power Mode}: Battery Saver, Normal, Fast	{Power Mode}: Tiết kiệm pin, Thường, Nhanh
+CG100+'s settings are with Casio's own	Cài đặt của CG100+ nằm cùng của Casio
+in {System}; search finds them by name	trong {System}; tìm được theo tên
+{Display Settings}: themes, animations	{Display Settings}: giao diện, hoạt họa
+Casio's apps look and work as Casio's	Ứng dụng Casio trông và chạy như Casio
+Plain Casio: [HOME] [TOOLS] [OK], then [HOME]	Casio thuần: [HOME] [TOOLS] [OK], rồi [HOME]
+Back: [TOOLS] on Casio's HOME, then [EXE]	Trở lại: [TOOLS] ở HOME Casio, rồi [EXE]
+Leave CG100+, start it on Casio's HOME	Rời CG100+, bắt đầu ở HOME Casio
+Practise on Casio's own apps	Luyện trên ứng dụng Casio
+Done [OK]	Xong [OK]
+Next [OK]	Tiếp [OK]
+Change [OK]	Đổi [OK]
+Tick [OK]	Chọn [OK]
+[UP] Change	[UP] Đổi
+[BACK] Skip	[BACK] Bỏ qua
+Open [OK]	Mở [OK]
+Start [OK]	Bắt đầu [OK]
+Official software	Phần mềm chính hãng
+Our software (faster)	Phần mềm của ta (nhanh hơn)
+Receive PC screen	Nhận màn hình máy tính
+Screen Receiver	Screen Receiver
+Not on this OS version	Không có ở phiên bản OS này
+(02.00 and 02.20 only)	(chỉ 02.00 và 02.20)
+Getting the drive ready	Đang chuẩn bị ổ đĩa
+This takes a few seconds	Mất vài giây
+It is a drive on the computer now	Giờ nó là ổ đĩa trên máy tính
+Eject it there when you are done	Xong thì tháo ổ trên máy tính
+Updating the memory	Đang cập nhật bộ nhớ
+Keep the calculator on	Đừng tắt máy
+Start the update there	Bắt đầu cập nhật ở đó
+USB Flash	USB Flash
+AC: cancel	AC: hủy
+Com ERROR	Lỗi kết nối
+Transmit ERROR	Lỗi truyền
+Receive ERROR	Lỗi nhận
+Memory Full	Đầy bộ nhớ
+Storage Memory Full	Đầy bộ nhớ lưu trữ
+Data ERROR	Lỗi dữ liệu
+USB Connect ERROR	Lỗi kết nối USB
+Terminated!	Đã dừng!
+Data conversion failed	Chuyển đổi dữ liệu thất bại
+Select Connection Mode	Chọn chế độ kết nối
+Screen Receiver is on	Screen Receiver đang bật
+Stop it in Link	Dừng nó trong Link
+Screen Receiver (Beta)	Screen Receiver (Beta)
+When plugged in	Khi cắm cáp
+Copy files to and from a computer	Chép tệp với máy tính
+Install CASIO's OS from a computer	Cài OS CASIO từ máy tính
+Share a screen with a computer	Chia sẻ màn hình với máy tính
+What a cable does on HOME	Cắm cáp ở HOME thì làm gì
+Ask	Hỏi
+Nothing	Không làm gì
+Remote	Điều khiển từ xa
+Plugged in	Đã cắm cáp
+Remote: not connected yet	Từ xa: chưa kết nối
+Remote: connected	Từ xa: đã kết nối
+Screen Receiver: waiting	Screen Receiver: đang chờ
+Screen Receiver: connected	Screen Receiver: đã kết nối
+Not connected (cable)	Chưa kết nối (cáp)
+Stop Screen Receiver	Dừng Screen Receiver
+Remote (cg100-remote)	Từ xa (cg100-remote)
+Table Start %d is before %s	Đầu bảng %d trước %s
+Table End must be > Start	Cuối bảng phải > đầu
+A formula uses an empty sequence	Công thức dùng dãy rỗng
+A formula uses a later term	Công thức dùng số hạng sau
+Circular ERROR	Lỗi vòng lặp
+Two terms each need the other	Hai số hạng cần lẫn nhau
+A first term has no value	Một số hạng đầu chưa có giá trị
+Web Graph Start	Điểm đầu đồ thị mạng nhện
+First Term	Số hạng đầu
+Set Web Graph Start	Đặt điểm đầu mạng nhện
+Setup > First Term	Setup > Số hạng đầu
+Induction	Quy nạp
+x is not n here	ở đây x không phải n
+n is in CATALOG > Recursion	n nằm trong CATALOG > Recursion
+x is not %sₙ here:	ở đây x không phải %sₙ:
+%sₙ is in CATALOG > Recursion	%sₙ nằm trong CATALOG > Recursion
+uₙ: CATALOG > Recursion	uₙ: CATALOG > Recursion
+Period %d (radians)	Chu kỳ %d (radian)
+Period %d	Chu kỳ %d
+π inside sin: radians	π trong sin: radian
+Too few terms to tell	Quá ít số hạng để biết
+Constant	Không đổi
+Periodic (period %d)	Tuần hoàn (chu kỳ %d)
+Convergent (to %s)	Hội tụ (về %s)
+Divergent	Phân kỳ
+Not settled after %d terms	Chưa ổn định sau %d số hạng
+Increasing	Tăng
+Decreasing	Giảm
+Oscillating (sign alternates)	Dao động (đổi dấu)
+Neither increasing nor decreasing	Không tăng cũng không giảm
+Oscillating (either side of it)	Dao động (hai phía)
+Behaviour of %s:	Dáng điệu của %s:
+Cannot tell	Không biết được
+Web Graph	Đồ thị mạng nhện
+Phase Graph	Đồ thị pha
+Behaviour	Dáng điệu
+Tools > Phase Graph	Tools > Đồ thị pha
+No sequence yet	Chưa có dãy nào
+Light	Sáng
+Dark	Tối
+High Contrast	Tương phản cao
+Midnight	Nửa đêm
+Ocean	Đại dương
+Forest	Rừng
+Sunset	Hoàng hôn
+Arctic	Bắc cực
+Grape	Nho
+Coffee	Cà phê
+Paper	Giấy
+Lavender	Oải hương
+Amber	Hổ phách
+Sky	Bầu trời
+Slate	Đá phiến
+Ember	Than hồng
+Blueprint	Bản vẽ
+Lemon	Chanh
+Retro	Cổ điển
+High Contrast Dark	Tương phản cao tối
+you've got this, cutie <3	bạn làm được mà, cưng <3
+Binomial	Nhị thức
+Poisson	Poisson
+Geometric	Hình học
+Hypergeometric	Siêu bội
+Student-t	Student-t
+Select Distribution	Chọn phân phối
+Tail	Đuôi
+Data	Dữ liệu
+Lower	Dưới
+Upper	Trên
+Color	Màu
+List	DS
+(X<) fewer than	(X<) ít hơn
+(X>) more than	(X>) nhiều hơn
+Color Select	Chọn màu
+Input value must be integer	Giá trị nhập phải là số nguyên
+Argument ERROR	Lỗi đối số
+Dimension ERROR	Lỗi kích thước
+List %d	DS %d
+Select List	Chọn danh sách
+List Editor	Sửa danh sách
+Select List No	Chọn số danh sách
+Enter Value	Nhập giá trị
+Save Probabilities in List	Lưu xác suất vào danh sách
+Edit/View Value	Sửa/Xem giá trị
+Tools > Tail	Tools > Đuôi
+Input Descriptions	Mô tả đầu vào
+Find x, P, μ or σ	Tìm x, P, μ hoặc σ
+Find μ and σ	Tìm μ và σ
+Least n	n nhỏ nhất
+r-th Success	Thành công thứ r
+No result yet	Chưa có kết quả
+Vertical	Thẳng đứng
+Horizontal	Nằm ngang
+Select run position	Chọn vị trí đoạn
+Select point on circle	Chọn điểm trên đường tròn
+Select center point	Chọn tâm
+Select terminal point	Chọn điểm cuối
+Select start point	Chọn điểm đầu
+Line: x=%s	Đường: x=%s
+Line: y=%s	Đường: y=%s
+Line: y=%s\x90%s	Đường: y=%s\x90%s
+Circle	Đường tròn
+Centre (⑥0, ⑥1), radius ⑥2	Tâm (⑥0, ⑥1), bán kính ⑥2
+Point (⑥0, ⑥1)	Điểm (⑥0, ⑥1)
+The radius is upright: the tangent is level	Bán kính thẳng đứng: tiếp tuyến ngang
+Gradient of radius = ⑥0	Hệ số góc bán kính = ⑥0
+Gradient of radius = ①⑥0②⑥1③ = ⑥2	Hệ số góc bán kính = ①⑥0②⑥1③ = ⑥2
+The radius is level: the tangent is upright	Bán kính ngang: tiếp tuyến thẳng đứng
+Tangent gradient = -1 ÷ ⑥0 = ⑥1	Hệ số góc tiếp tuyến = -1 ÷ ⑥0 = ⑥1
+The normal is along the radius	Pháp tuyến theo bán kính
+At (⑥0, ⑥1): the tangent is upright	Tại (⑥0, ⑥1): tiếp tuyến thẳng đứng
+Normal gradient = -1 ÷ ⑥0 = ⑥1	Hệ số góc pháp tuyến = -1 ÷ ⑥0 = ⑥1
+Line: %s	Đường: %s
+, normal at %s=%s	, pháp tuyến tại %s=%s
+, tangent at %s=%s	, tiếp tuyến tại %s=%s
+, normal at x=%s	, pháp tuyến tại x=%s
+, tangent at x=%s	, tiếp tuyến tại x=%s
+Working: Normal Line	Các bước: pháp tuyến
+Working: Tangent Line	Các bước: tiếp tuyến
+%s-axis	Trục %s
+line %s=%s	đường %s=%s
+Reflection in the %s	Đối xứng qua %s
+Reflection in the %s and a stretch	Đối xứng qua %s và giãn
+parallel to the %s-axis, scale factor %s	song song trục %s, hệ số %s
+Stretch parallel to the %s-axis,	Giãn song song trục %s,
+scale factor %s	hệ số %s
+scale factor %s, with %s fixed	hệ số %s, giữ %s cố định
+Slider Range	Khoảng thanh trượt
+Expression in use	Biểu thức đang dùng
+The matrix is too big for the memory	Ma trận quá lớn so với bộ nhớ
+A matrix or vector cannot be used here	Ở đây không dùng được ma trận, vectơ
++ and - need two of the same size	+ và - cần hai cái cùng cỡ
+×: the columns of the first must equal the rows of the second	×: số cột cái đầu phải bằng số hàng cái sau
+This matrix has no inverse (its determinant is 0)	Ma trận không khả nghịch (định thức 0)
+A matrix power is -1 or a whole number from 0	Lũy thừa ma trận là -1 hoặc số nguyên từ 0
+Powers and the inverse need a square matrix	Lũy thừa và nghịch đảo cần ma trận vuông
+This function was given a number	Hàm này được cho một số
+This needs a square matrix	Cần ma trận vuông
+Identity needs a whole number from 1	Identity cần số nguyên từ 1
+Augment needs the same number of rows	Augment cần cùng số hàng
+Fill needs a matrix or vector variable	Fill cần biến ma trận hoặc vectơ
+The matrix could not be stored	Không lưu được ma trận
+The two vectors must have the same dimensions	Hai vectơ phải cùng số chiều
+CrossP needs vectors of 2 or 3 elements	CrossP cần vectơ 2 hoặc 3 phần tử
+UnitV needs a vector	UnitV cần một vectơ
+The zero vector has no direction	Vectơ không thì không có hướng
+The zero vector has no angle	Vectơ không thì không có góc
+This variable is empty: give it a dimension first	Biến này rỗng: hãy đặt kích thước trước
+A row or column number is a whole number	Số hàng, cột là số nguyên
+An element is written [row,column]	Phần tử viết là [hàng,cột]
+There is no element with that row and column	Không có phần tử ở hàng, cột đó
+A matrix is written [[1,2][3,4]]	Ma trận viết là [[1,2][3,4]]
+A row of a matrix ends with ]	Một hàng ma trận kết thúc bằng ]
+Every row needs the same number of entries	Mỗi hàng cần cùng số phần tử
+A matrix ends with ]]	Ma trận kết thúc bằng ]]
+A dimension is {rows,columns}	Kích thước là {hàng,cột}
+Mat and Vct need a letter A to Z, or Ans	Mat và Vct cần chữ A đến Z, hoặc Ans
+Dim( needs Mat or Vct and a letter	Dim( cần Mat hoặc Vct và một chữ
+Store {rows,columns} into Dim(	Lưu {hàng,cột} vào Dim(
+That dimension is not allowed	Kích thước đó không được phép
+A matrix is stored in Mat or Vct	Ma trận được lưu trong Mat hoặc Vct
+A stored entry must be real	Phần tử lưu phải là số thực
+Only a matrix or vector can be stored in Mat or Vct	Chỉ ma trận, vectơ mới lưu vào Mat, Vct
+A vector has one row or one column	Vectơ có một hàng hoặc một cột
+A stored matrix must be real	Ma trận lưu phải là số thực
+Mat/Vct Result	Kết quả Mat/Vct
+Mat Result	Kết quả Mat
+Focus	Tiêu điểm
+Directrix	Đường chuẩn
+Vertex	Đỉnh
+Axis of Symmetry	Trục đối xứng
+Latus Rectum	Dây qua tiêu điểm
+Eccentricity	Tâm sai
+x-Intercept	Cắt trục x
+y-Intercept	Cắt trục y
+Center	Tâm
+Radius	Bán kính
+Asymptotes	Tiệm cận
+Direct input only	Chỉ nhập trực tiếp
+Use [\xe6\x90]/[→]keys, or input	Dùng phím [\xe6\x90]/[→], hoặc nhập
+Step=%s	Bước=%s
+Step	Bước
+Graph Solve	Giải đồ thị
+Trace	Dò vết
+Modify	Sửa đổi
+Zoom	Thu phóng
+Sketch	Phác họa
+Pan	Kéo
+Clear Screen	Xóa màn hình
+Plot	Chấm điểm
+Line	Đường
+Vertical Line	Đường đứng
+Pen	Bút
+Text	Chữ
+Tools > Graph Solve	Tools > Giải đồ thị
+Tools > Sketch	Tools > Phác họa
+This function works on a list	Hàm này làm việc trên danh sách
+The lists must have the same number of elements	Các danh sách phải cùng số phần tử
+A list has 1 to 999 elements	Danh sách có 1 đến 999 phần tử
+This list is empty	Danh sách này rỗng
+List needs a number from 1 to 26, Ans or a sub-name	List cần số 1 đến 26, Ans hoặc tên phụ
+An element number is a whole number	Số thứ tự phần tử là số nguyên
+The list has no element with that number	Danh sách không có phần tử số đó
+A list and a matrix or vector cannot be mixed	Không trộn danh sách với ma trận, vectơ
+Fill's value is a number	Giá trị của Fill là một số
+Fill needs a list variable	Fill cần một biến danh sách
+A stored element must be real	Phần tử lưu phải là số thực
+The elements add up to 0	Các phần tử cộng bằng 0
+A frequency cannot be negative	Tần số không được âm
+The frequencies add up to 0	Các tần số cộng bằng 0
+A sample needs more than one value	Một mẫu cần nhiều hơn một giá trị
+RanSamp#(list, how many[, 1 to pick again])	RanSamp#(danh sách, số lượng[, 1 để lấy lại])
+There are not that many elements to pick	Không đủ phần tử để lấy
+An element of a list is a number	Phần tử của danh sách là một số
+A list has at most 999 elements	Danh sách tối đa 999 phần tử
+A list ends with }	Danh sách kết thúc bằng }
+Seq(expression, variable, first, last, step)	Seq(biểu thức, biến, đầu, cuối, bước)
+Seq's limits and step are numbers	Giới hạn và bước của Seq là số
+Seq's step must lead from the first value to the last	Bước Seq phải đi từ đầu đến cuối
+Seq's expression gives a number	Biểu thức Seq cho ra một số
+The list needs two elements or more	Danh sách cần hai phần tử trở lên
+Mat→List(matrix, column)	Mat→List(ma trận, cột)
+Mat→List needs a matrix	Mat→List cần một ma trận
+A column number is a whole number	Số cột là số nguyên
+The matrix has no column with that number	Ma trận không có cột số đó
+A list's length is a whole number	Độ dài danh sách là số nguyên
+A list is stored in a list	Danh sách được lưu vào danh sách
+Only a list can be stored in a list	Chỉ danh sách mới lưu vào danh sách
+A stored list must be real	Danh sách lưu phải là số thực
+List Result	Kết quả List
+[OK]:Jump to %s	[OK]:Nhảy đến %s
+[OK]:Detail	[OK]:Chi tiết
+Lant	Lantan
+Acti	Actini
+Non-Metal	Phi kim
+Metal/Trans Ele	Kim loại chuyển tiếp
+Metal	Kim loại
+Alkali Metal	Kim loại kiềm
+Alkaline Earth	Kiềm thổ
+Halogen	Halogen
+Noble Gas	Khí hiếm
+Rare Earth	Đất hiếm
+Weight	Khối lượng
+Store	Lưu
+Store in Spreadsheet	Lưu vào bảng tính
+Atomic No	Số hiệu
+Tools > Search > Symbol	Tools > Tìm > Ký hiệu
+Tools > Search > Name	Tools > Tìm > Tên
+Initialize Weight	Khôi phục khối lượng
+Transition	Chuyển tiếp
+Alkali Metals	Kim loại kiềm
+Alkaline Earth Metal	Kim loại kiềm thổ
+Halogens	Halogen
+Noble Gases	Khí hiếm
+Tools > Series	Tools > Nhóm
+Init All Atomic\n     Weight Data?	Khôi phục mọi\n     khối lượng?
+Name	Tên
+Symbol	Ký hiệu
+Tools > Search	Tools > Tìm
+You divided by zero	Bạn đã chia cho 0
+Square root of a negative number	Căn bậc hai của số âm
+The answer is 10^100 or more	Đáp án từ 10^100 trở lên
+Zero to a negative power	0 mũ số âm
+Even root of a negative number	Căn bậc chẵn của số âm
+tan is undefined here (90° + 180°n)	tan không xác định ở đây (90° + 180°n)
+sin\xe5\xca/cos\xe5\xca need a value from -1 to 1	sin\xe5\xca/cos\xe5\xca cần giá trị từ -1 đến 1
+A number has two decimal points	Một số có hai dấu thập phân
+Too many values for this function	Quá nhiều giá trị cho hàm này
+This needs real numbers	Cần số thực
+ln and log of a negative number are not real	ln, log của số âm không phải số thực
+1/0: undefined at this angle	1/0: không xác định ở góc này
+ln of zero or a negative number	ln của 0 hoặc số âm
+log of zero or a negative number	log của 0 hoặc số âm
+log base must be positive and not 1	Cơ số log phải dương và khác 1
+There is no 0th root	Không có căn bậc 0
+cosh\xe5\xca needs a value of 1 or more	cosh\xe5\xca cần giá trị từ 1 trở lên
+tanh\xe5\xca needs a value between -1 and 1	tanh\xe5\xca cần giá trị giữa -1 và 1
+RndFix needs 0 to 9 decimal places	RndFix cần 0 đến 9 chữ số thập phân
+Σ needs whole-number limits (at most 100000 terms)	Σ cần cận nguyên (tối đa 100000 số hạng)
+Wrong number of values for this function	Sai số giá trị cho hàm này
+n! needs a whole number from 0 to 69	n! cần số nguyên từ 0 đến 69
+A number can't follow a value:\nput × between them	Số không được đứng sau giá trị:\nthêm × ở giữa
+Non-Real ERROR	Lỗi không thực
+Input value must be a matrix	Giá trị nhập phải là ma trận
+Input value must be a matrix\nor vector	Giá trị nhập phải là ma trận\nhoặc vectơ
+Input value must be a list	Giá trị nhập phải là danh sách
+Invalid Polar Form	Dạng cực không hợp lệ
+Stack ERROR	Lỗi ngăn xếp
+Something is in the wrong place	Có gì đó đặt sai chỗ
+\xe6\xe3: Next, \xe6\xe4: Back	\xe6\xe3: Tiếp, \xe6\xe4: Lùi
+\xe6\xe3/\xe6\xe4: Move cross section	\xe6\xe3/\xe6\xe4: Dời mặt cắt
+Confirm	Xác nhận
+View From pos x Direction	Nhìn từ hướng x dương
+View From pos y Direction	Nhìn từ hướng y dương
+View From pos z Direction	Nhìn từ hướng z dương
+Zoom Original	Phóng gốc
+Enter %s-Value:	Nhập giá trị %s:
+two or more objects	hai đối tượng trở lên
+Relationship requires	Quan hệ cần
+Intersection requires	Giao cần
+Select Plot point	Chọn điểm vẽ
+Rotate	Xoay
+Draw Cross Section	Vẽ mặt cắt
+Intersection	Giao
+Relationship	Quan hệ
+Cross X	Cắt X
+Cross Y	Cắt Y
+Cross Z	Cắt Z
+Zoom In	Phóng to
+Zoom Out	Thu nhỏ
+Left→Right	Trái→Phải
+Right→Left	Phải→Trái
+Top→Bottom	Trên→Dưới
+Bottom→Top	Dưới→Trên
+∞ > Draw Cross Section	∞ > Vẽ mặt cắt
+Tools > Zoom	Tools > Thu phóng
+Tools > Rotate	Tools > Xoay
+Set Table Domain	Đặt miền bảng
+Setup > Type	Setup > Loại
+Add = and the other side	Thêm = và vế còn lại
+No Graph	Không có đồ thị
+Type a y= function first	Hãy gõ hàm y= trước
+Maximum Value	Giá trị lớn nhất
+Minimum Value	Giá trị nhỏ nhất
+Key Points	Điểm đặc biệt
+Tangent Line	Tiếp tuyến
+Normal Line	Pháp tuyến
+Range of f	Tập giá trị của f
+Equation does not	Phương trình không
+have a parameter	có tham số
+Linear Equation	Phương trình bậc nhất
+No Variable	Không có biến
+Invalid Graph Type	Kiểu đồ thị không hợp lệ
+Delete Formula?	Xóa công thức?
+Cannot solve this	Không giải chính xác được
+equation exactly	phương trình này
+No graph is switched on	Chưa bật đồ thị nào
+No graph yet	Chưa có đồ thị
+This graph has no table	Đồ thị này không có bảng
+With Letters	Có chữ
+Date	Ngày
+Dimension m×n	Kích thước m×n
+Swap Row m\xe6\x94Row n	Đổi hàng m\xe6\x94hàng n
+k×Row m→Row m	k×Hàng m→Hàng m
+k×Row m+Row n→Row n	k×Hàng m+Hàng n→Hàng n
+Row m+Row n→Row n	Hàng m+Hàng n→Hàng n
+Row Operation	Biến đổi hàng
+Column	Cột
+Swap	Đổi chỗ
+Tools > Row Operation	Tools > Biến đổi hàng
+Tools > Column	Tools > Cột
+A square matrix, 2x2 to 4x4	Ma trận vuông, 2x2 đến 4x4
+Inverse: 2x2 or 3x3	Nghịch đảo: 2x2 hoặc 3x3
+Delete All Vectors?	Xóa mọi vectơ?
+Delete All Matrices?	Xóa mọi ma trận?
+Delete Vector?	Xóa vectơ?
+Delete Matrix?	Xóa ma trận?
+Dimension	Kích thước
+Lines & Planes	Đường & mặt
+Editor	Soạn thảo
+Storage full, or the	Bộ nhớ đầy, hoặc
+name is too long	tên quá dài
+Save this file?	Lưu tệp này?
+The file is open	Tệp đang mở
+Delete Python file?	Xóa tệp Python?
+Line Number	Số dòng
+Character Select	Chọn ký tự
+Run	Chạy
+Built-in	Có sẵn
+Needs OS 02.20	Cần OS 02.20
+Catalog > All	Catalog > Tất cả
+Catalog > All > %s	Catalog > Tất cả > %s
+Universal	Phổ quát
+Electromagnetic	Điện từ
+Atomic & Nuclear	Nguyên tử & hạt nhân
+Physico-Chemical	Lý hóa
+Adopted Values	Giá trị quy ước
+My Drawer	Ngăn của tôi
+No Data	Trống
+speed of light in vacuum	tốc độ ánh sáng trong chân không
+Unit	Đơn vị
+Store Alpha Mem	Lưu vào biến Alpha
+Store Const. as Variable	Lưu hằng số vào biến
+Description	Mô tả
+Selected Constant	Hằng số đang chọn
+All	Tất cả
+Tools > Delete	Tools > Xóa
+Store in My Drawer	Lưu vào ngăn của tôi
+Initialize	Khôi phục
+Tools > Initialize	Tools > Khôi phục
+Initialize All?	Khôi phục tất cả?
+Calculate	Máy tính
+Equation	Phương trình
+Distribution	Phân phối
+Statistics	Thống kê
+Graph&Table	Đồ thị&Bảng
+Num Ineq	Bất PT
+Recursion	Đệ quy
+Conic Graphs	Đồ thị conic
+3D Graph	Đồ thị 3D
+Dyna Graph	Đồ thị động
+Spreadsheet	Bảng tính
+Database	Dữ liệu
+Base-N	Cơ số N
+Financial	Tài chính
+Geometry	Hình học
+Prob Sim	Mô phỏng XS
+Memory	Bộ nhớ
+System	Hệ thống
+Exam Mode	Chế độ thi
+Coming in a future update	Sẽ có trong bản cập nhật sau
+%d Bytes	%d byte
+%d Bytes Free	Còn %d byte
+Use the OS's own	Hãy dùng ứng dụng Memory
+Memory app for this	của OS cho việc này
+Backup	Sao lưu
+Save Backup Data	Lưu bản sao lưu
+Load Backup Data	Tải bản sao lưu
+Tools > Backup	Tools > Sao lưu
+CSV File	Tệp CSV
+Memory File	Tệp bộ nhớ
+Python File	Tệp Python
+Bitmap File	Tệp Bitmap
+Picture File	Tệp ảnh
+E-CON5 File	Tệp E-CON5
+Unavailable File	Tệp không dùng được
+%d KBytes Free	Còn %d KB
+%s\nAlready Exists\nOverwrite OK?	%s\nĐã tồn tại\nGhi đè?
+Make Folder	Tạo thư mục
+Rename Folder	Đổi tên thư mục
+Tools > Folder	Tools > Thư mục
+k=%s times a year	k=%s lần mỗi năm
+Interest once a year? Set P/Y and C/Y to 1	Lãi mỗi năm một lần? Đặt P/Y, C/Y = 1
+Money paid out is negative	Tiền trả ra là số âm
+Total=%s+%s	Tổng=%s+%s
+Total	Tổng
+Cost	Vốn
+Sell	Bán
+Margin	Biên lãi
+Each year	Mỗi năm
+Year 1	Năm 1
+Simultaneous	Hệ PT
+Solver	Solver
+Unknowns	Ẩn số
+Number of Unknowns?	Số ẩn?
+Degree of Polynomial?	Bậc đa thức?
+Current Number	Số hiện tại
+Current Degree	Bậc hiện tại
+No Real Roots	Không có nghiệm thực
+Δ is negative	Δ âm
+(repeated, ×%d)	(lặp, ×%d)
+Many Solutions	Nhiều nghiệm
+Infinitely	Vô số
+TOOLS: Working	TOOLS: Các bước
+Working: Simultaneous	Các bước: hệ PT
+Working: Polynomial	Các bước: đa thức
+Divide	Chia
+Root Patterns	Quan hệ nghiệm
+A value is outside this distribution's range	Giá trị ngoài miền của phân phối
+This value must be a whole number	Giá trị này phải là số nguyên
+Lower is above Upper, or n or M above N	Cận dưới lớn hơn trên, hoặc n, M quá N
+Do a 1-Variable calculation in Statistics first	Trước hết tính 1 biến trong Statistics
+Wrong argument size\nrelationship	Quan hệ sai\nkích thước đối số
+Lists are not supported here yet	Ở đây chưa hỗ trợ danh sách
+one entry per command	mỗi lệnh một mục
+Area	Diện tích
+, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	, đường tròn đơn vị và giá trị lượng giác. OK ở dòng có mũi tên mở màn hình giải. Môn của tôi trong System > CG100+ đổi hội đồng
+GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	GCSE Maths trên HOME có các dạng câu hỏi thi. Môn của tôi trong System > CG100+ đổi hội đồng
+Formulae	Công thức
+Formulae Sheet	Bảng công thức
+Must Know	Cần nhớ
+List%d	List%d
+Table Setting > Range	Cài đặt bảng > Khoảng
+Table Setting	Cài đặt bảng
+Table Setting > List	Cài đặt bảng > List
+Delete Table?	Xóa bảng?
+Tools > CSV	Tools > CSV
+Switch Active Window	Đổi cửa sổ
+Graph-Link	Liên kết đồ thị
+Graph Points	Điểm đồ thị
+Graph Points (Joined)	Điểm đồ thị (nối)
+Row	Hàng
+Store List	Lưu danh sách
+Tools > Row	Tools > Hàng
+An equation has no table	Phương trình không có bảng
+Table: turn row %d off	Bảng: tắt dòng %d
+%s evidence at the %s% level to suggest 	%s bằng chứng ở mức %s% cho thấy 
+Sufficient	Đủ
+Insufficient	Không đủ
+that the two means are different	hai trung bình khác nhau
+that the two proportions are different	hai tỉ lệ khác nhau
+that the two standard deviations are different	hai độ lệch chuẩn khác nhau
+that the model does not fit	mô hình không phù hợp
+that there is an association	có sự liên hệ
+that the means are not all equal	các trung bình không bằng hết
+that A and B interact	A và B tương tác
+a %scorrelation between ___ and ___	có tương quan %sgiữa ___ và ___
+negative	âm
+positive	dương
+proportion of	tỉ lệ
+Lft-Rgt=0	Trái-Phải=0
+Root found: %s=%s	Tìm được nghiệm: %s=%s
+Check: Lft=%s, Rgt=%s	Thử: VT=%s, VP=%s
+, so Lft=Rgt	, nên VT=VP
+True for every %s, not only this one	Đúng với mọi %s, không chỉ giá trị này
+Other roots	Nghiệm khác
+Lft	VT
+Rgt	VP
+Can't Solve!	Không giải được!
+Working: Solver	Các bước: Solver
+Delete Formula	Xóa công thức
+Change Symbol	Đổi ký hiệu
+Line Style	Kiểu đường
+Built-In Function	Hàm có sẵn
+Linear Equation (templates)	Phương trình bậc nhất (mẫu)
+Transformation	Phép biến hình
+Composite	Hàm hợp
+Tools > Change Symbol	Tools > Đổi ký hiệu
+Thick	Đậm
+Broken	Đứt
+Thin	Mảnh
+Dot	Chấm
+Tools > Line Style	Tools > Kiểu đường
+Tools > Built-In Function	Tools > Hàm có sẵn
+maths with a sign that is not drawn	toán có ký hiệu không vẽ được
+the line is too long: its end is not drawn. Two lines, or fewer points	dòng quá dài: không vẽ đoạn cuối. Chia hai dòng, hoặc ít điểm hơn
+can't work out	không tính được
+only 64 points a line	mỗi dòng chỉ 64 điểm
+a text outside the drawing	chữ nằm ngoài hình vẽ
+no such node	không có nút đó
+maths outside the drawing	toán nằm ngoài hình vẽ
+maths in a table: a cell that is one formula, $...$	toán trong bảng: ô là một công thức, $...$
+a table's row is too low	một hàng của bảng quá thấp
+a table has up to 6 columns, the others are not shown	bảng tối đa 6 cột, cột khác không hiện
+%d of %d: shorter words, or a column less	%d trên %d: từ ngắn hơn, hoặc bớt một cột
+a table wider than the page	bảng rộng hơn trang
+a line of code over 39 characters	một dòng mã quá 39 ký tự
+not known	không biết
+Comp Science	Tin học
+All boards	Mọi hội đồng
+CG100+ subjects	Môn của CG100+
+Add it with the installer: Your subjects	Thêm bằng trình cài đặt: Môn của bạn
+Not installed	Chưa cài
+Made for AQA	Soạn cho AQA
+Not taken	Không học
+Your subjects (%s)	Môn của bạn (%s)
+This subject isn't installed	Môn này chưa được cài
+Add it with the installer	Thêm bằng trình cài đặt
+OK: I study this	OK: tôi học môn này
+It has an icon on HOME	Có biểu tượng trên HOME
+Its questions are in Solve a Question	Câu hỏi của nó ở Giải một đề
+Setup	Thiết lập
+Graph	Đồ thị
+Cartesian	Descartes
+Polar	Cực
+Parametric	Tham số
+Execute	Thực hiện
+View Window	Cửa sổ xem
+Line Color	Màu đường
+Tools > Line Color	Tools > Màu đường
+Invalid Setting	Cài đặt không hợp lệ
+Memory ERROR	Lỗi bộ nhớ
+Too Many Functions	Quá nhiều hàm
+Variable    :%s	Biến       :%s
+Variable	Biến
+End	Cuối
+Tools > Range	Tools > Khoảng
+Stop&Go	Dừng&Chạy
+Slow	Chậm
+Fast	Nhanh
+Range	Khoảng
+Speed	Tốc độ
+Tools > Speed	Tools > Tốc độ
+Use [\xe6\x90]/[→]keys	Dùng phím [\xe6\x90]/[→]
+One Moment Please	Xin chờ một chút
+It's from another version of CG100+	Thuộc phiên bản CG100+ khác
+Its file is damaged	Tệp của nó bị hỏng
+Can't open %s	Không mở được %s
+ in use	 đang dùng
+Physics	Vật lý
+Biology	Sinh học
+Chemistry	Hóa học
+GCSE Maths	Toán GCSE
+Documents	Tài liệu
+Geometry, Financial	Hình học, Tài chính
+Further Maths	Toán nâng cao
+A-level Maths	Toán A-level
+1 Min	1 phút
+2 Min	2 phút
+5 Min	5 phút
+10 Min	10 phút
+15 Min	15 phút
+30 Min	30 phút
+1 Hour	1 giờ
+2 Hours	2 giờ
+3 Hours	3 giờ
+10 Sec	10 giây
+20 Sec	20 giây
+30 Sec	30 giây
+3 Min	3 phút
+[Decimal]	[Thập phân]
+[Hexadecimal]	[Thập lục phân]
+[Binary]	[Nhị phân]
+[Octal]	[Bát phân]
+Syntax ERROR	Lỗi cú pháp
+Math ERROR	Lỗi toán
+Out of Domain	Ngoài tập xác định
+Out of Range	Ngoài khoảng
+Not enough memory	Không đủ bộ nhớ
+This picture is damaged	Ảnh này bị hỏng
+Can't open this picture	Không mở được ảnh này
+Not enough storage	Không đủ bộ nhớ lưu trữ
+No pictures in My files	Chưa có ảnh trong My files
+Background	Hình nền
+Light has no background	Light không có hình nền
+Choose another Theme to see it	Chọn giao diện khác để thấy
+The text is full	Văn bản đầy
+[OK]:Copy  [DEL]:Cut	[OK]:Chép  [DEL]:Cắt
+Empty: type here	Trống: gõ vào đây
+Redo	Làm lại
+Select Text	Chọn chữ
+Go to Start	Về đầu
+Go to End	Đến cuối
+it can't be edited	không sửa được
+Open it	Mở nó
+Discard	Bỏ
+Text not saved	Chưa lưu chữ
+My Files	Tệp của tôi
+Delete	Xóa
+Find Next	Tìm tiếp
+Find	Tìm
+Not found	Không thấy
+File missing	Thiếu tệp
+Edit	Sửa
+File damaged	Tệp bị hỏng
+Needs a newer CG100+	Cần CG100+ mới hơn
+No second derivative here	Ở đây không có đạo hàm cấp hai
+Type the inequality by itself, then EXE	Gõ riêng bất phương trình, rồi EXE
+More solutions may exist	Có thể còn nghiệm khác
+SolveN cannot be used inside SolveN	Không dùng SolveN trong SolveN
+The function has no value in this range	Hàm không có giá trị trong khoảng này
+A term has no value	Một số hạng không có giá trị
+The commas are already there:\n∞ moves over them	Dấu phẩy đã có sẵn:\n∞ để đi qua
+Table	Bảng
+(64 KB at most)	(tối đa 64 KB)
+Can't read this file	Không đọc được tệp này
+Automatic	Tự động
+Answer	Đáp án
+Picture	Ảnh
+Undo	Hoàn tác
+Link	Liên kết
+Science	Khoa học
+Recent	Gần đây
+Open My Files	Mở Tệp của tôi
+Exit CG100+	Thoát CG100+
+Welcome Tour	Hướng dẫn
+Exit CG100+?	Thoát CG100+?
+Numeric Inequality	Bất phương trình
+Degree of Inequality?	Bậc bất phương trình?
+Type of Inequality?	Dạng bất phương trình?
+Current Type	Dạng hiện tại
+All Real Values of X	Mọi giá trị thực của X
+A coefficient must be real	Hệ số phải là số thực
+The first coefficient is 0	Hệ số đầu bằng 0
+The numbers are too large	Các số quá lớn
+Quadratic formula	Công thức nghiệm
+Translation	Phép tịnh tiến
+No Solution	Vô nghiệm
+Not Found	Không tìm thấy
+Parallel	Song song
+Horizontal Line	Đường ngang
+Solve	Giải
+Load	Tải
+Invalid Data Size	Cỡ dữ liệu sai
+Invalid Type	Kiểu sai
+Save	Lưu
+File Name	Tên tệp
+[%s]\nAlready Exists\nOverwrite OK?	[%s]\nĐã tồn tại\nGhi đè?
+Complete!	Xong!
+Factorise	Phân tích
+Inequality	Bất đẳng thức
+Derivative	Đạo hàm
+Series	Chuỗi
+Sum	Tổng
+Determinant	Định thức
+Inverse	Nghịch đảo
+r must not be bigger than n (and neither negative)	r không được lớn hơn n (và không âm)
+A value is outside the range this function takes	Giá trị ngoài khoảng hàm này nhận
+The answer has more than 10 digits	Đáp án có hơn 10 chữ số
+Ran#'s sequence number must be a whole number	Số dãy của Ran# phải là số nguyên
+No solution found from this start value	Không tìm được nghiệm từ giá trị đầu này
+The equation has no solution here	Phương trình không có nghiệm ở đây
+Can't Solve!\nAdjust initial value or bounds.\nThen try again	Không giải được!\nĐổi giá trị đầu hoặc cận.\nRồi thử lại
+Plug in the USB cable	Cắm cáp USB
+Waiting for the computer	Đang chờ máy tính
+Connected: start the program	Đã nối: chạy chương trình
+Receive	Nhận
+Shows the computer's screen here	Hiện màn hình máy tính ở đây
+On the computer, run	Trên máy tính, chạy
+BACK ends it, at any time	BACK để kết thúc, bất cứ lúc nào
+r and the angle of r<theta must be real numbers	r và góc của r<theta phải là số thực
+ln of zero	ln của 0
+And	Và
+[CATALOG]: Search	[CATALOG]: Tìm
+Invalid	Không hợp lệ
+Too	Quá
+CSV error	Lỗi CSV
+  in row	  ở hàng
+  or column	  hoặc cột
+Degree	Độ
+Radian	Radian
+Random Numbers	Số ngẫu nhiên
+Large Data Set	Bộ dữ liệu lớn
+Statistics in Words	Thống kê bằng lời
+No file	Không có tệp
+File too big	Tệp quá lớn
+Longer than 2 seconds	Dài hơn 2 giây
+Formula	Công thức
+Which Test?	Kiểm định nào?
+Off	Tắt
+Soft	Nhẹ
+Medium	Vừa
+Strong	Mạnh
+Start	Bắt đầu
+Translation by the vector	Tịnh tiến theo vectơ
+Insert	Chèn
+Clear All	Xóa hết
+Notes	Ghi chú
+Sort	Sắp xếp
+Position	Vị trí
+High	Cao
+Right	Phải
+Function memories are used inside one another too deeply (or one uses itself)	Bộ nhớ hàm lồng quá sâu (hoặc tự gọi mình)
+y needs the number of a function memory: y1 to y20	y cần số của bộ nhớ hàm: y1 đến y20
+That function memory is empty	Bộ nhớ hàm đó rỗng
+An equation row cannot be used as a function	Dòng phương trình không dùng làm hàm được
+Root	Nghiệm
+Equal y	y bằng nhau
+d²y/dx²<0: maximum	d²y/dx²<0: cực đại
+d²y/dx²>0: minimum	d²y/dx²>0: cực tiểu
+Small	Nhỏ
+Large	Lớn
+Text Size	Cỡ chữ
+giac commands	Lệnh giac
+Test entry	Nhập phép thử
+Advanced adds	Nâng cao thêm
+Warning	Cảnh báo
+Low Batteries!	Pin yếu!
+Please Replace	Hãy thay pin
+Numbers	Số
+Too many lists	Quá nhiều danh sách
+Something is missing here	Thiếu gì đó ở đây
+Search: %s	Tìm: %s
+Clear	Xóa
+Fundamental	Cơ bản
+Periodic Table	Bảng tuần hoàn
+Physical Constants	Hằng số vật lý
+Type a number here, not a letter	Ở đây gõ số, không gõ chữ
+ (stored)	 (đã lưu)
+ (nothing stored)	 (chưa lưu gì)
+Power	Công suất
+Period	Chu kỳ
+A Cell function takes a range of cells, such as A1:A5	Hàm Cell nhận vùng ô, như A1:A5
+The range holds no numbers	Vùng không có số nào
+CG100+ is not answering	CG100+ không phản hồi
+AC: leave CG100+	AC: thoát CG100+
+... and went on by itself	... rồi tự chạy tiếp
+Value	Giá trị
+Kind	Loại
+Solid	Khối
+Down	Xuống
+Pie Chart	Biểu đồ tròn
+Website	Trang web
+Break	Ngắt
+0 to the power 0 has no value	0 mũ 0 không có giá trị
+Try	Thử
+Computer Science	Tin học
+Yes	Có
+Done	Xong
+Row %d	Hàng %d
+Arc	Cung
+Not connected	Không liên thông
+Size	Cỡ
+Ratio	Tỉ số
+Old Calculations	Phép tính cũ
+Press [OK]	Bấm [OK]
+Weak	Yếu
+Sequence	Dãy số
+Self-test	Tự kiểm tra
+Not Enough Elements	Không đủ phần tử
+Draw Graph	Vẽ đồ thị
+Viewing Setup	Cài đặt xem
+History (Pin \xe6\xea)	Lịch sử (ghim \xe6\xea)
+Formula Solver	Giải công thức
+Further Mechanics	Cơ học nâng cao
+Mechanics	Cơ học
+Pure	Thuần túy
+Normal Distribution	Phân phối chuẩn
+Result	Kết quả
+greater than	lớn hơn
+less than	nhỏ hơn
+greater than or equal	lớn hơn hoặc bằng
+modulus	giá trị tuyệt đối
+An equation stays true when you do the same to both sides. Taking this away leaves the letter with less around it	Làm như nhau ở hai vế thì phương trình vẫn đúng. Bớt số này đi, quanh ẩn còn ít thứ hơn
+An equation stays true when you do the same to both sides. Adding this cancels what was taken away	Làm như nhau ở hai vế thì phương trình vẫn đúng. Cộng số này để khử số đã bị trừ
+The same is taken from both sides, so the smaller side stays the smaller one	Trừ cùng một số ở hai vế, nên vế nhỏ hơn vẫn nhỏ hơn
+The same is added to both sides, so the smaller side stays the smaller one	Cộng cùng một số vào hai vế, nên vế nhỏ hơn vẫn nhỏ hơn
+Both sides are divided by the same positive number, so the smaller side stays the smaller one	Chia hai vế cho cùng một số dương, nên vế nhỏ hơn vẫn nhỏ hơn
+Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying	Chia hai vế cho cùng một số (khác 0) thì chúng vẫn bằng nhau. Việc này khử phép nhân
+Multiplying both sides by the same thing (not 0) keeps them equal. It gets rid of the fraction	Nhân hai vế với cùng một biểu thức (khác 0) thì vẫn bằng nhau. Cách này khử mẫu số
+The inverse times the matrix is the identity, so the unknowns are left alone. The order matters for matrices	Ma trận nghịch đảo nhân ma trận là ma trận đơn vị, nên còn lại các ẩn. Với ma trận, thứ tự quan trọng
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So the sign has to turn round	Chia cho số âm làm đảo thứ tự: 2 < 3 nhưng -2 > -3. Nên dấu phải đổi chiều
+Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So both signs turn round	Chia cho số âm làm đảo thứ tự: 2 < 3 nhưng -2 > -3. Nên cả hai dấu đổi chiều
+All three parts are divided by the same positive number, so their order stays the same	Cả ba phần được chia cho cùng một số dương, nên thứ tự giữ nguyên
+The same is added to all three parts, so their order stays the same	Cộng cùng một số vào cả ba phần, nên thứ tự giữ nguyên
+The same is taken from all three parts, so their order stays the same	Trừ cùng một số ở cả ba phần, nên thứ tự giữ nguyên
+A factor divides exactly, with nothing left over. The other bracket is what the division gives	Một nhân tử chia hết, không dư. Ngoặc còn lại là thương của phép chia
+The number in front multiplies every term in the bracket, not only the first one	Số đứng trước nhân với mọi hạng tử trong ngoặc, không chỉ số đầu tiên
+First every term in the bracket is multiplied, then the terms of the same kind are added together	Trước hết nhân vào mọi hạng tử trong ngoặc, rồi cộng các hạng tử cùng loại
+Terms with the same letter and power count the same thing, so they can be added: 2x + 3x = 5x	Các hạng tử cùng chữ và cùng số mũ đếm cùng một thứ, nên cộng được: 2x + 3x = 5x
+Taking the right side away from both sides leaves 0 there. A product that is 0 can be solved bracket by bracket	Trừ vế phải ở cả hai vế thì vế phải là 0. Tích bằng 0 giải được bằng cách xét từng ngoặc
+Taking the right side away from both sides leaves 0 there. Then it can be factorised or put in the formula	Trừ vế phải ở cả hai vế thì vế phải là 0. Khi đó phân tích thành nhân tử hoặc dùng công thức nghiệm
+A sum written as a product, with the same value for every x. Multiply the brackets out to check it	Một tổng viết thành tích, có cùng giá trị với mọi x. Nhân các ngoặc ra để kiểm tra
+Each pair has a common factor. The bracket left over is the same both times, so it can be taken out too	Mỗi cặp có một thừa số chung. Ngoặc còn lại giống nhau cả hai lần, nên cũng đặt ra ngoài được
+Two numbers that multiply to 0: at least one of them is 0. So each bracket gives an answer	Hai số nhân nhau bằng 0 thì ít nhất một số bằng 0. Vậy mỗi ngoặc cho một đáp án
+A square is 0 only when what is squared is 0. The answer counts as a repeated root	Bình phương bằng 0 chỉ khi số được bình phương bằng 0. Đáp án này là nghiệm kép
+If no factor were 0, the product could not be 0 either. So each factor is tried on its own	Nếu không thừa số nào bằng 0 thì tích cũng khác 0. Nên xét riêng từng thừa số
+It is completing the square done once for all a, b and c. It works for every quadratic equation	Đó là cách bù bình phương làm một lần cho mọi a, b, c. Dùng được cho mọi phương trình bậc hai
+This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots	Đây là biểu thức dưới căn trong công thức. Lớn hơn 0: hai nghiệm, bằng 0: nghiệm kép, nhỏ hơn 0: vô nghiệm thực
+b\xe5\xc2-4ac is under the root in the quadratic formula. Above 0: two roots, 0: one, below 0: no real roots	b\xe5\xc2-4ac nằm dưới căn trong công thức nghiệm. Lớn hơn 0: hai nghiệm, bằng 0: một, nhỏ hơn 0: vô nghiệm thực
+The formula needs the square root of this number. No real number has a negative square	Công thức cần căn bậc hai của số này. Không số thực nào có bình phương âm
+A positive number has two square roots, because (-3)\xe5\xc2 and 3\xe5\xc2 are both 9. So there are two answers	Số dương có hai căn bậc hai, vì (-3)\xe5\xc2 và 3\xe5\xc2 đều bằng 9. Nên có hai đáp án
+If two sides are equal, their squares are equal. It can bring in extra answers, so put each one in the equation	Hai vế bằng nhau thì bình phương bằng nhau. Việc này có thể sinh nghiệm thừa, nên thử lại từng nghiệm
+A log or a square root of a negative is no real number. So this value can't be put in the equation you started with	Log hay căn bậc hai của số âm không là số thực. Nên giá trị này không thay vào phương trình ban đầu được
+It solves the squared or rearranged equation, but not the one you started with. Put it in to see	Nó thỏa phương trình đã bình phương hay biến đổi, nhưng không thỏa phương trình đầu. Thay vào để thấy
+Something in the equation has no value here, such as a division by 0. So it can't be a solution	Có chỗ trong phương trình không có giá trị tại đây, ví dụ chia cho 0. Nên nó không là nghiệm
+Every term of the first bracket multiplies every term of the second one. None may be left out	Mỗi hạng tử của ngoặc thứ nhất nhân với mọi hạng tử của ngoặc thứ hai. Không được bỏ sót
+Three brackets are done two at a time. The order makes no difference to the result	Ba ngoặc được nhân từng hai một. Thứ tự không làm đổi kết quả
+What the first brackets gave is multiplied by the next one, every term by every term	Kết quả của các ngoặc đầu được nhân với ngoặc tiếp theo, mọi hạng tử với mọi hạng tử
+A square means the bracket times itself. (a+b)\xe5\xc2 is not a\xe5\xc2+b\xe5\xc2: the middle terms are needed	Bình phương là ngoặc nhân với chính nó. (a+b)\xe5\xc2 không phải a\xe5\xc2+b\xe5\xc2: cần cả hạng tử giữa
+A power means the bracket times itself that many times	Lũy thừa nghĩa là ngoặc nhân với chính nó bấy nhiêu lần
+With a number in front of x\xe5\xc2 they multiply to first times last. Then the middle term splits into pairs with one bracket	Khi có hệ số trước x\xe5\xc2, chúng nhân ra bằng đầu nhân cuối. Rồi hạng tử giữa tách thành hai, ghép với một ngoặc
+(x+p)(x+q) is x\xe5\xc2+(p+q)x+pq. So p and q add to the middle number and multiply to the last one	(x+p)(x+q) là x\xe5\xc2+(p+q)x+pq. Vậy p và q có tổng là số ở giữa và tích là số cuối
+The two parts add up to the middle term, so nothing has changed. Now it can be factorised in pairs	Hai phần cộng lại bằng hạng tử giữa, nên không có gì thay đổi. Giờ phân tích theo nhóm được
+(a-b)(a+b) is a\xe5\xc2-b\xe5\xc2, because the middle terms ab and -ab cancel	(a-b)(a+b) là a\xe5\xc2-b\xe5\xc2, vì hai hạng tử giữa ab và -ab triệt tiêu
+Every term can be divided by it, so it goes in front of a bracket. Multiply out to check	Mọi hạng tử đều chia hết cho nó, nên đặt nó ra trước ngoặc. Nhân ra để kiểm tra
+Every term can be divided by it, so it goes in front of a bracket	Mọi hạng tử đều chia hết cho nó, nên đặt nó ra trước ngoặc
+A number in front can be kept outside while you work on the rest. It multiplies the result at the end	Có thể để số đứng trước ở ngoài khi làm phần còn lại. Cuối cùng nó nhân vào kết quả
+The factor theorem: if x = a makes a polynomial 0, then x-a is a factor of it	Định lý nhân tử: nếu x = a làm đa thức bằng 0 thì x-a là một nhân tử của nó
+(x+h)\xe5\xc2 is x\xe5\xc2+2hx+h\xe5\xc2. So h is half the number in front of x, and h\xe5\xc2 has to be taken away again	(x+h)\xe5\xc2 là x\xe5\xc2+2hx+h\xe5\xc2. Vậy h là nửa hệ số của x, và phải trừ h\xe5\xc2 đi
+The x terms are written as one square, so x is in one place only. What was added is taken away again	Các hạng tử chứa x viết thành một bình phương, nên x chỉ ở một chỗ. Phần đã cộng được trừ lại
+A square is never below 0. The curve turns where the square is 0, and the number outside is its height there	Bình phương không bao giờ âm. Đường cong đổi chiều khi bình phương bằng 0, số bên ngoài là độ cao tại đó
+Top and bottom are divided by the same factor. That is allowed where the factor is not 0	Chia tử và mẫu cho cùng một nhân tử. Được phép khi nhân tử đó khác 0
+Multiplying top and bottom by the same thing is multiplying by 1, so the value stays the same	Nhân tử và mẫu với cùng một biểu thức là nhân với 1, nên giá trị không đổi
+Both sides are multiplied by the bottom, which is not 0. So they stay equal	Nhân hai vế với mẫu số, là số khác 0. Nên chúng vẫn bằng nhau
+Both sides are multiplied by the whole bottom. In each part its own bracket cancels	Nhân hai vế với cả mẫu chung. Ở mỗi phần, ngoặc của nó được rút gọn
+Both equations are true at the same time. So the value found in one can be used in the other	Cả hai phương trình cùng đúng. Nên giá trị tìm được ở phương trình này dùng được ở phương trình kia
+What is true for every x is true for this one. It is chosen so that all but one letter disappear	Điều đúng với mọi x thì đúng với giá trị này. Chọn nó để chỉ còn lại một chữ
+Two polynomials that are equal for every x have the same number in front of each power	Hai đa thức bằng nhau với mọi x thì có cùng hệ số ở mỗi bậc
+One fraction split into a sum of simpler ones with the same value. Put them over one bottom to check	Một phân thức tách thành tổng các phân thức đơn giản cùng giá trị. Quy đồng để kiểm tra
+Nothing is left over, so the bracket divides exactly: it is a factor	Không còn dư, nên ngoặc chia hết: nó là một nhân tử
+Equal things added to equal things are equal. The letter with opposite signs cancels	Cộng hai vế bằng nhau thì được hai vế bằng nhau. Ẩn có hệ số trái dấu triệt tiêu
+Equal things taken from equal things leave equal things. The letter with the same number in front cancels	Trừ hai vế bằng nhau thì được hai vế bằng nhau. Ẩn có cùng hệ số triệt tiêu
+Both equations are true at the same time, so what one says about a letter can be used in the other	Cả hai phương trình cùng đúng, nên điều một phương trình nói về một chữ dùng được trong phương trình kia
+A letter can be replaced by anything that is equal to it	Một chữ có thể được thay bằng bất cứ thứ gì bằng nó
+The same is done to both sides, so they stay equal. The letter you want ends up on its own	Làm như nhau ở hai vế nên vẫn bằng nhau. Chữ cần tìm cuối cùng đứng một mình
+The sign can only change where the two sides are equal or have no value. So one test in each part is enough	Dấu chỉ đổi khi hai vế bằng nhau hoặc không có giá trị. Nên mỗi khoảng chỉ cần thử một lần
+One number from this part was tried and fits. The sign does not change inside a part, so all of it fits	Một số trong khoảng này thử thấy đúng. Dấu không đổi trong khoảng, nên cả khoảng đều đúng
+One number from this part was tried and it is no solution. The sign stays the same inside a part, so none of it is	Một số trong khoảng này thử thấy không phải nghiệm. Dấu không đổi trong khoảng, nên cả khoảng đều không
+Equal positive numbers have equal logs. A log brings the unknown down from the power	Hai số dương bằng nhau thì log bằng nhau. Lấy log đưa ẩn từ số mũ xuống
+A law of logs: ln(a^n) is n ln(a). The power counts how many times ln(a) is added	Tính chất log: ln(a^n) bằng n ln(a). Số mũ đếm số lần cộng ln(a)
+A law of logs: log(a^n) is n log(a)	Tính chất log: log(a^n) bằng n log(a)
+Laws of logs: n log(a) is log(a^n), and log(a)+log(b) is log(ab)	Tính chất log: n log(a) là log(a^n), và log(a)+log(b) là log(ab)
+A law of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply	Tính chất log: log(a)+log(b) là log(ab), vì nhân thì cộng số mũ của cơ số
+A law of logs: log(a)-log(b) is log(a/b), because powers of the base are subtracted when you divide	Tính chất log: log(a)-log(b) là log(a/b), vì chia thì trừ số mũ của cơ số
+Laws of logs: a sum of logs is the log of the product, a difference is the log of the quotient	Tính chất log: tổng các log là log của tích, hiệu là log của thương
+Different positive numbers have different logs. So if the logs are equal, the numbers are equal	Các số dương khác nhau có log khác nhau. Nên nếu log bằng nhau thì hai số bằng nhau
+The same base to two different powers gives different numbers. So the powers must be equal	Cùng cơ số với hai số mũ khác nhau cho hai số khác nhau. Nên hai số mũ phải bằng nhau
+Laws of logs: k log(a) is log(a^k), and log(a)+log(b) is log(ab)	Tính chất log: k log(a) là log(a^k), và log(a)+log(b) là log(ab)
+A log says which power of the base gives the number. So the number is the base to that power	Log cho biết cơ số phải mũ mấy để được số đó. Vậy số đó bằng cơ số mũ bấy nhiêu
+log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b	log cơ số a của b là ln(b)/ln(a): cả hai hỏi a nhân mấy lần thì được b
+The matching root undoes a power. With an even power there are two, plus and minus	Căn tương ứng khử lũy thừa. Với số mũ chẵn có hai căn, dương và âm
+The matching root undoes a power. An odd power has exactly one real root	Căn tương ứng khử lũy thừa. Số mũ lẻ có đúng một căn thực
+First everything else is moved away from the power, the same on both sides. Then the power can be undone	Trước hết chuyển mọi thứ khác ra khỏi lũy thừa, làm như nhau ở hai vế. Rồi mới khử lũy thừa
+The same part appears more than once. One letter in its place makes the equation a simpler one	Cùng một phần xuất hiện nhiều lần. Đặt một chữ thay nó thì phương trình đơn giản hơn
+With U in place of the repeated part it is an ordinary quadratic. Afterwards U is put back	Đặt U thay phần lặp lại thì được phương trình bậc hai thường. Sau đó thay U trở lại
+Each value of U is put back to find x. U was only a short name	Thay từng giá trị của U trở lại để tìm x. U chỉ là tên viết tắt
+Every step can be read backwards too. So this value solves the equation, and nothing else does	Mỗi bước đều suy ngược được. Nên giá trị này thỏa phương trình, và không giá trị nào khác
+The gradient of a sum is the sum of the gradients. So each term can be done on its own	Đạo hàm của một tổng là tổng các đạo hàm. Nên làm riêng từng hạng tử
+Each term by the rule for its kind. A power: multiply by it, then make it 1 less. A plain number has gradient 0	Mỗi hạng tử theo quy tắc của loại đó. Lũy thừa: nhân với số mũ, rồi giảm mũ đi 1. Hằng số có đạo hàm 0
+A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all	Căn là lũy thừa phân số và 1/x là x mũ -1. Khi đó một quy tắc dùng cho tất cả
+The rule for powers: x^n has the gradient n x^(n-1). A number in front stays there	Quy tắc lũy thừa: đạo hàm của x^n là n x^(n-1). Hệ số phía trước giữ nguyên
+Both factors change with x. So: u times the change of v, plus v times the change of u	Cả hai thừa số đều đổi theo x. Nên: u nhân độ đổi của v, cộng v nhân độ đổi của u
+While x moves a little, u and v both change. Each change is multiplied by the other factor, then they are added	Khi x đổi một chút, u và v đều đổi. Mỗi độ đổi nhân với thừa số kia, rồi cộng lại
+For a fraction u/v. It is the product rule for u times 1/v, written over one bottom	Với phân thức u/v. Đó là quy tắc tích cho u nhân 1/v, viết trên một mẫu
+The quotient rule. The order on top matters: v du/dx comes first, u dv/dx is taken away	Quy tắc thương. Thứ tự ở tử quan trọng: v du/dx đứng trước, u dv/dx bị trừ
+A function inside another one. Differentiate the outside with the inside as u, then multiply by the change of u	Hàm lồng trong hàm. Đạo hàm hàm ngoài với phần trong là u, rồi nhân với đạo hàm của u
+How fast one thing changes with another, multiplied along the chain. Two of the rates give the third	Tốc độ đại lượng này đổi theo đại lượng kia, nhân dọc theo chuỗi. Hai tốc độ cho tốc độ thứ ba
+y changes dy/du times as fast as u, and u changes du/dx times as fast as x. So the rates are multiplied	y đổi nhanh gấp dy/du lần u, và u đổi gấp du/dx lần x. Nên nhân hai tốc độ
+The inside is called u, so the outside is an easy function of u. It can be differentiated on its own	Đặt phần trong là u để hàm ngoài thành hàm đơn giản của u. Có thể đạo hàm riêng nó
+The second derivative is the gradient of the gradient. It says how the curve bends	Đạo hàm cấp hai là đạo hàm của đạo hàm. Nó cho biết đường cong uốn thế nào
+Differentiating a sum is done term by term, and integrating undoes it. So each term can be done on its own	Đạo hàm một tổng làm từng hạng tử, và tích phân là phép ngược lại. Nên làm riêng từng hạng tử
+Integrating undoes differentiating. Differentiate the right side and you get what was inside	Tích phân là phép ngược của đạo hàm. Đạo hàm vế phải sẽ được biểu thức bên trong
+It undoes the rule for differentiating a power. Differentiate the result to check it	Nó là quy tắc đạo hàm lũy thừa làm ngược lại. Đạo hàm kết quả để kiểm tra
+It is a derivative you know, read backwards. The formula booklet has a list of them	Đây là một đạo hàm đã biết, đọc ngược lại. Bảng công thức có danh sách các đạo hàm này
+It is in the list every course uses. It is proved once and then used	Nó nằm trong danh sách mà khóa học nào cũng dùng. Được chứng minh một lần rồi cứ thế dùng
+The product rule read backwards. u is chosen so that it gets simpler when it is differentiated	Quy tắc tích đọc ngược lại. Chọn u sao cho đạo hàm của nó đơn giản hơn
+The product rule read backwards: the integral of u dv/dx is uv minus the integral of v du/dx	Quy tắc tích đọc ngược: tích phân của u dv/dx bằng uv trừ tích phân của v du/dx
+It is simpler than the one before, because u has lost a power. So the same rule is used once more	Nó đơn giản hơn bước trước vì u đã giảm một bậc. Nên dùng lại quy tắc đó lần nữa
+Differentiating would multiply by this number, so integrating divides by it	Đạo hàm sẽ nhân với số này, nên tích phân thì chia cho nó
+Every x has to be written with U before integrating, and dx too	Mọi x phải được viết theo U trước khi tích phân, kể cả dx
+The chain rule read backwards. The inside becomes U, and dx is replaced by dU over the derivative of U	Quy tắc hàm hợp đọc ngược. Phần trong thành U, và dx thay bằng dU chia đạo hàm của U
+Everything with x is now written with U, dx too. The value of the integral stays the same	Mọi thứ chứa x giờ viết theo U, kể cả dx. Giá trị tích phân không đổi
+Both forms have the same value for every x. This one is easier to work with	Hai dạng có cùng giá trị với mọi x. Dạng này dễ làm việc hơn
+c stands for any number. It is there because the derivative of a number is 0, so any number could be added	c là một số bất kỳ. Có nó vì đạo hàm của hằng số bằng 0, nên cộng số nào cũng được
+A function whose derivative is what is under the integral sign. +c is left out: it would cancel	Một hàm có đạo hàm là biểu thức dưới dấu tích phân. Bỏ +c vì nó sẽ triệt tiêu
+The integral up to b less the one up to a leaves what lies between. A constant would cancel	Tích phân đến b trừ tích phân đến a còn lại phần nằm giữa. Hằng số sẽ triệt tiêu
+The integral up to the top number less the one up to the bottom number leaves what lies between	Tích phân đến cận trên trừ tích phân đến cận dưới còn lại phần ở giữa
+Added up for every r, everything between the first and the last cancels	Cộng theo mọi r, mọi thứ giữa số đầu và số cuối triệt tiêu
+The integral in U, by the usual rules. Then U is replaced by what it stands for	Tích phân theo U bằng quy tắc thường dùng. Rồi thay U bằng biểu thức mà nó đại diện
+Everything else has been moved to the other side, the same on both. Now the angle can be found	Mọi thứ khác đã chuyển sang vế kia, làm như nhau ở hai vế. Giờ tìm được góc
+The inverse key gives this one angle. The symmetry of the graph gives the others	Phím ngược cho một góc này. Tính đối xứng của đồ thị cho các góc còn lại
+A matrix has an inverse exactly when its determinant is not 0, because the inverse is divided by it	Ma trận có nghịch đảo đúng khi định thức khác 0, vì nghịch đảo phải chia cho định thức
+The rows can stand for equations, and the order of equations doesn't matter. This brings a good number to the front	Các hàng có thể coi là phương trình, mà thứ tự phương trình không quan trọng. Đổi để có số tiện lên đầu
+A row can be divided by a number (not 0), like an equation. It makes the first number of the row 1	Có thể chia một hàng cho một số (khác 0), như phương trình. Việc này làm số đầu hàng bằng 1
+Taking a multiple of one row from another is what elimination does with equations. It makes the column 0	Trừ một bội của hàng này khỏi hàng kia là phép khử trong hệ phương trình. Nó làm cột đó bằng 0
+Every row starts with a 1, further right each time, and the rest of that column is 0. Nothing is left to do	Mỗi hàng bắt đầu bằng 1, lệch dần sang phải, phần còn lại của cột đó là 0. Không còn gì phải làm
+Every row starts with a 1, further right each time, with only 0 below it. Nothing is left to do	Mỗi hàng bắt đầu bằng 1, lệch dần sang phải, bên dưới chỉ có 0. Không còn gì phải làm
+Divide by the smallest prime that goes in, again and again. The primes you divided by are the factors	Chia cho số nguyên tố nhỏ nhất chia hết, lặp lại. Các số nguyên tố đã chia chính là thừa số
+sin, cos and tan repeat, so there are more answers than the calculator key gives. The range says which count	sin, cos, tan tuần hoàn, nên còn đáp án khác ngoài số máy cho. Khoảng đề bài quyết định đáp án nào tính
+With only one of sin, cos and tan left, the equation can be solved like one in x	Khi chỉ còn một trong sin, cos, tan, giải phương trình như với x
+sin, cos and tan take each value again at other angles. The symmetry of the graph shows where	sin, cos, tan lặp lại mỗi giá trị ở các góc khác. Tính đối xứng của đồ thị chỉ ra chỗ nào
+Only answers in the range that was asked for count	Chỉ tính các đáp án trong khoảng đề yêu cầu
+The determinant of a 2 by 2 matrix. It is how many times bigger the matrix makes an area	Định thức của ma trận 2 x 2. Nó cho biết ma trận phóng diện tích lên bao nhiêu lần
+Each number of the top row times the determinant left without its row and column, with signs + - +	Mỗi số ở hàng trên nhân định thức còn lại khi bỏ hàng và cột của nó, với dấu + - +
+If it is 0 the matrix squashes the plane or space flat and has no inverse	Nếu bằng 0, ma trận ép mặt phẳng hay không gian dẹt lại và không có nghịch đảo
+Multiply this by the matrix: ad-bc comes out on the diagonal and 0 elsewhere. So it only has to be divided by ad-bc	Nhân cái này với ma trận: ad-bc nằm trên đường chéo, chỗ khác là 0. Nên chỉ cần chia cho ad-bc
+The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det leaves the identity	Ma trận nhân cái này cho det trên đường chéo, chỗ khác là 0. Chia cho det được ma trận đơn vị
+Cross out the row and column of a number. The determinant of what is left is its minor	Bỏ hàng và cột của một số. Định thức phần còn lại là định thức con của nó
+The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded	Dấu xen kẽ + - + như bàn cờ. Đó là dấu của mỗi số khi khai triển định thức
+With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere	Đổi hàng thành cột, ma trận nhân cái này có định thức trên đường chéo, chỗ khác là 0
