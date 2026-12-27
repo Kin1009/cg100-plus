@@ -59,3 +59,9 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - The simulator does not check file names; `lib/files.c` (`valid_path`) does. A file feature can pass every test in the simulator and be refused on the calculator, so test the name rule itself (memfilestest's `names` case).
 - On `main`, CG100P.CFG has no value left for a new setting (the Background PR adds room). Use a spare bit, as `SI_OSSAVE` does, or settle that PR first.
 - In Memory's explorer the list is read by `read_names()` in `cgos/src/explorer.c`; Casio's own Storage Memory (the + off) is `smem_tab()` in `memory.c`.
+
+## Learned while adding the Main Memory explorer (28 December)
+
+- `public.py run` with `crashhunt` takes about 25 minutes on a 4-CPU cloud machine: run it in the background, with no `tail` on the end, so nothing is lost at a time limit.
+- The stand-in OS image has no glyph for the OS's small ×10 signs or the italic y: they are boxes in cloud pictures, not a bug.
+- Main Memory entries open in `cgos/src/memview.c`. Its tests write `CG100P.VAR` themselves (`view()` in `memfilestest.py`), so no keys are needed to make lists or matrices.
