@@ -171,7 +171,15 @@ static struct { char const *a, *b; char *data; int n; } q;      /* what is asked
 static int do_stat(void)
 {
     char p[FX_PATH + 1];
-    return !path_of(q.a, p) ? NOENT : closed(p) ? kind_of(p, &q.n) : kind_whole(p, &q.n);
+    if(!path_of(q.a, p)) return NOENT;
+    /* (MPYLOAD: every import that isn't a .py asks for its .mpy too, which is seldom there: two opens, not two lists of the folder) */
+    int n = (int)strlen(p);
+    if(n > 4 && starts(p + n - 4, ".MPY") && n + strlen(TMP) <= FX_PATH && file_size(p) < 0) {
+        char t[FX_PATH + 1];
+        snprintf(t, sizeof t, "%s" TMP, p);
+        if(file_size(t) < 0) { q.n = 0; return NOENT; }
+    }
+    return closed(p) ? kind_of(p, &q.n) : kind_whole(p, &q.n);
 }
 static int do_read(void)
 {

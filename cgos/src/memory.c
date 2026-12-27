@@ -476,7 +476,7 @@ static char const *type_name(char const *name)
 {
     if(ext_is(name, "csv")) return "CSV File";
     if(ext_is(name, "g4m")) return "Memory File";
-    if(ext_is(name, "py")) return "Python File";
+    if(ext_is(name, "py") || (os_extras && ext_is(name, "mpy"))) return "Python File";
     if(ext_is(name, "bmp")) return "Bitmap File";
     if(ext_is(name, "g3p") || ext_is(name, "g4p")) return "Picture File";
     if(ext_is(name, "s4n") || ext_is(name, "s4t")) return "E-CON5 File";
