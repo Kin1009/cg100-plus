@@ -5,7 +5,7 @@ apps1test 62 50 7 image
 arrtest 2 20 1 image
 as2test 43 0 2
 basen1test 104 101 10 image
-bat1test 103 7 3 image
+bat1test 152 7 3 image
 bat2test 86 18 94 image loader
 batlogtest 84 15 3 image loader
 boot1test 63 0 6
