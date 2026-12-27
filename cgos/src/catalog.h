@@ -51,6 +51,7 @@ extern bool catalog_go_home;
        if(find_in_subject(&f)) ... HOME was pressed
    Whatever was picked has run by then, over the screen that was there: what that screen needs has to be put back by who called */
 #define FIND_LEARN 100                  /* .subject: Formulae's pages (dblearn.c); else SJ_*, SJ_FURTHER for Discrete */
+#define FIND_NOTES 128                  /* ... + SJ_*: that subject's notes and nothing else (notes.h, V210NOTES); no topics, no .open */
 #define FIND_TOPICS 24
 typedef struct find {
     int subject;
@@ -62,6 +63,9 @@ typedef struct find {
 } find_t;
 void find_topic(find_t *f, char const *name, int rows);
 bool find_in_subject(find_t const *f);
+/* V210NOTES: what a note's link leads to, over the note: "form:Half-Life" (its name; ";Field=value" behind it is passed over for now),
+   "solve:Projectiles", "search:words". True: HOME was pressed */
+bool catalog_open_link(char const *link);
 extern bool catalog_home;
 extern int (*catalog_home_calc)(void);     /* V110SEARCH: HOME's search opens Calculate (an HS_ result) */           /* V110SEARCH: set for one search, HOME's (calc_search): it lists everything (homesearch.h) */
 /* V1SOLVE: Solve a Question's types (x_solve.h) in the search's look, found by the question's words

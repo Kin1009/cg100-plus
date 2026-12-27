@@ -4187,6 +4187,8 @@ C: a third point, for the angle\nat A and the area (empty: none)	C : un troisiè
 C: only cos is +	C : seul cos est +
 C: the other end of CD	C : l'autre bout de CD
 CA.CB=0: right angle at C	CA.CB=0 : angle droit en C
+CAS Pages	Pages CAS
+CAS works in radians	CAS calcule en radians
 CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Algèbre et CATALOG > Analyse contiennent les commandes de CG100+
 CD is never parallel to it	CD ne lui est jamais parallèle
 CD is parallel to	CD est parallèle à
@@ -6998,6 +7000,7 @@ For an answer where the light goes in, start with that side	Pour une réponse du
 For answers CG100+ can't find by itself: harder	Pour ce que CG100+ ne trouve pas seul :
 For any other value: one point	Pour toute autre valeur : un point
 For any p, P(%s) = %s	Pour tout p, P(%s) = %s
+For degrees type 30° (SHIFT +)	En degrés, tapez 30° (SHIFT +)
 For degrees: SETTINGS, Angle, Degree	Pour les degrés : SETTINGS, Angle, Degré
 For each side or angle you know is equal, pick why	Pour chaque côté ou angle que vous savez égal, choisissez pourquoi
 For every term to be the first one	Pour que chaque terme soit le premier
@@ -11294,6 +11297,22 @@ Not whole: the atoms of %s are not all in the same state	Pas entier : les atomes
 Not with a density that varies	Pas avec une masse volumique variable
 Not with exact values:\nleave this empty	Pas avec des valeurs exactes :\nlaissez ceci vide
 Notes in these letters	Notes avec ces lettres
+%s: Notes	%s : notes
+%s  %s notes	%s  Notes %s
+  Notes	  Notes
+Can't open this	Impossible à ouvrir
+Topic Notes	Notes du thème
+Notes on HOME	Notes sur HOME
+Learn	À savoir
+Contents	Sommaire
+Show the Answers	Montrer les réponses
+Cover the Answers	Cacher les réponses
+Search All Notes	Chercher dans les notes
+Can't open this note	Impossible d'ouvrir la note
+Can't open the notes	Impossible d'ouvrir les notes
+Its file is damaged, or there is	Son fichier est abîmé, ou il n'y a
+Their file is damaged, or there is	Leur fichier est abîmé, ou il n'y a
+Note	Note
 Nothing	Rien
 Nothing else	Rien d'autre
 Nothing found from this formula	Rien trouvé avec cette formule

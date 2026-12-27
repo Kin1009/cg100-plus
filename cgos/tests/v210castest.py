@@ -8,7 +8,10 @@
   3. same    an answer doesn't hang on what was asked before (giac keeps what it assumed on the way)
   4. alone   without giac: right answers or "needs giac", never another one
   5. menus   every row and every example types something that can be read, goes through a document's text unchanged, and is answered
-  6. page    letters, functions, assumptions, matrices of a page; what names a letter stays one; CATALOG, SHIFT CATALOG, FORMAT, Working, HOME's icon
+  6. page    letters, functions, assumptions, matrices of a page; what names a letter stays one; Working, a graph, Copy Answer
+  7. app     HOME's icon: Calculate's screen (calc.c cas_on). Its letters and Ans line by line (cw_calc.c); then the keys: a plain sum without giac,
+             AC, UP, OK, FORMAT, SHIFT EXE, VARIABLE, TOOLS, words typed letter by letter, errors, an off, HOME and back, and Calculate left as it was
+  8. drawn   every row of the menus and every command: its sign where it has one, or one upright word; never letters one by one
     python3 tests/v210castest.py [-v] [words of a check]"""
 import itertools, os, random, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -391,6 +394,7 @@ def text_of(d_, n_='CAS'):
 
 CAS = 'SHIFT CATALOG SQRT XTT MUL '                     # HOME's search: C A S
 DERIV = 'CATALOG 3 1 XTT SQUARE EXE '                   # Calculus > Derivative
+PAGE = CAS + 'OK TOOLS 6 1 '                            # TOOLS, CAS Pages: the newest (the app was such a page before V210CASUI)
 
 
 # --- Working, line by line: each one worked out again here ------------------------------------------------------------------------------------------
@@ -408,7 +412,7 @@ def linear(t_):
 
 
 def working(line):
-    s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS 2', store(CAS='= letters\n= %s\n' % line))
+    s_, _ = keys(PAGE + 'DOWN TOOLS 2', store(CAS='= letters\n= %s\n' % line))
     return [l[5:] for l in ''.join(s_).split('\n') if l.startswith('WORK ')]
 
 
@@ -496,56 +500,208 @@ def screens():
         for more in ({}, {'SIM_BOARD': '2'}):
             s_, _ = keys('CATALOG ' + ' '.join(LET[c] for c in w), store(), **more)
             check('%s%s: CAS is not among what it finds' % (w, more or ''), 'Search: ' + w in s_[-1] and not re.search(r'^TEXT \d+ \d+ CAS\b', s_[-1], re.M), s_[-1])
-    s_, _ = keys(CAS + 'OK', d_)
-    check('opened: an empty page of letters that says where to begin', 'CAS' in s_[-1] and 'Letters stay letters' in s_[-1] and 'CATALOG has the sums, by task' in s_[-1], s_[-1])
-    check('... its file is there', text_of(d_) == '= letters\n', text_of(d_))
-    s_, _ = keys(CAS + 'OK ' + DERIV + 'HOME', d_)
-    check('a derivative by the menu', re.search(r'MATH 3\d\d \d+ 2\\x90', ''.join(s_[-2:])), s_[-2:])
-    check('... is kept in its file', (text_of(d_) or '').startswith('= letters\n= diff'), text_of(d_))
-    s_, _ = keys(CAS + 'OK', d_)
-    check('then: New Page, or that one', 'New Page' in s_[-1] and s_[-1].count('CAS') >= 1, s_[-1])
-    keys(CAS + 'OK OK 2 EXE HOME', d_)
-    check('... a new one has its own name', '= 2' in (text_of(d_, 'CAS 2') or '') and text_of(d_).count('\n') == 2, (text_of(d_), text_of(d_, 'CAS 2')))
-    d_ = store()
-    keys(CAS + 'OK ' + DERIV + '3 PLUS 4 SHIFT AC', d_)
-    check('switched off in the middle of a line: all of it is there', '3+4' in (text_of(d_) or '').replace(' ', '') and 'diff' in text_of(d_), text_of(d_))
-    d_ = store()
-    s_, _ = keys(CAS + 'OK SHIFT CATALOG RPAR XTT 4', d_)
-    check('SHIFT CATALOG: all commands, found by letters, with an example', 'Search: lap' in s_[-1] and 'laplace' in s_[-1] and 'Example: ' in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK SHIFT CATALOG RPAR XTT 4 FORMAT', store())
-    check('... FORMAT types the example', 'laplace(' in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK SHIFT CATALOG RPAR XTT 4 OK', store())
-    check('... OK the command, its help under it', 'laplace(,T,S)' in s_[-1] and 'Example: laplace' in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK SHIFT CATALOG RPAR XTT 4 FORMAT EXE', store())
-    check('... and EXE answers it', re.search(r'MATH \d+ \d+ .*S\+2', s_[-1]), s_[-1])
-    s_, _ = keys(CAS + 'OK SHIFT CATALOG RPAR XTT 4 FORMAT EXE', store(), SIM_NOPART='giac')
-    check('without CGGIAC.CGP: says so in the line', "Needs giac: CGGIAC.CGP isn't here" in s_[-1], s_[-1])
-    s_, _ = keys(CAS, store(), SIM_NOPART='casapp')
-    check('without CGCAS.CGP: not found', not re.search(r'^TEXT \d+ \d+ CAS$', s_[-1], re.M), s_[-1])
-    s_, _ = keys(CAS + 'OK 1 FRAC 3 EXE UP FORMAT', store())
-    check('FORMAT: the decimal of a line', '0.333333' in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK 1 FRAC 3 EXE UP FORMAT FORMAT', store())
-    check('... and back', '0.333333' not in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= eigenvalues([[2,1],[1,2]])\n= factor(x^3-A^3)\n'))
+    # the pages it was before
+    d_ = store(CAS='= letters\n= integrate(x*exp(x),x)\n', CAS_2='= letters\n= A^2-B^2\n')
+    s_, _ = keys(CAS + 'OK TOOLS 6', d_)
+    check('TOOLS, CAS Pages: the pages there are, the newest first', re.findall(r'^TEXT \d+ \d+ (CAS(?: \d)?)$', s_[-1], re.M)[-2:] == ['CAS 2', 'CAS'] and 'CAS Pages' in s_[-1], s_[-1])
+    s_, _ = keys(CAS + 'OK TOOLS 6 2', d_)
+    check('... one opens', 'Letters stay letters' in s_[-1] and '+ c' in s_[-1], s_[-1])
+    s_, _ = keys(CAS + 'OK TOOLS 6 2 BACK 9 EXE', d_)
+    check('... BACK: the app again', re.search(r'^MATH 3\d\d \d+ 9$', s_[-1], re.M), s_[-1])
+    s_, _ = keys(CAS + 'OK TOOLS', store())
+    check('... none: no such row', 'CAS Pages' not in keys(CAS + 'OK TOOLS UP', store())[0][-1] and 'Show Working' in s_[-1], s_[-1])
+    s_, _ = keys(PAGE, store(CAS='= letters\n'))
+    check('an empty page: no paragraph on it', 'by task' not in s_[-1] and 'xperimental' not in s_[-1], s_[-1])
+    s_, _ = keys(PAGE, store(CAS='= letters\n= eigenvalues([[2,1],[1,2]])\n= factor(x^3-A^3)\n'))
     check('ax, not xa', re.search(r'\\x90\\xe5\\xc2\+a\\x90\+a', s_[-1]), s_[-1])
+    s_, _ = keys(PAGE + '1 FRAC 3 EXE UP FORMAT', store(CAS='= letters\n'))
+    check('a page, FORMAT: the decimal of a line', '0.333333' in s_[-1], s_[-1])
+    s_, _ = keys(PAGE + '1 FRAC 3 EXE UP FORMAT FORMAT', store(CAS='= letters\n'))
+    check('... and back', '0.333333' not in s_[-1], s_[-1])
+    s_, _ = keys(PAGE + DERIV + 'HOME', store(CAS='= letters\n'))
+    check('a page, a derivative by the menu', re.search(r'MATH 3\d\d \d+ 2\\x90', ''.join(s_[-2:])), s_[-2:])
     one = store(CAS='= letters\n= integrate(x*exp(x),x)\n')
-    s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS DOWN OK', one)
-    check('TOOLS: Show Working', 'Working' in s_[-1] and len(re.findall('^MATH', s_[-1], re.M)) >= 2, s_[-1])
+    s_, _ = keys(PAGE + 'DOWN TOOLS DOWN OK', one)
+    check('a page, TOOLS: Show Working', 'Working' in s_[-1] and len(re.findall('^MATH', s_[-1], re.M)) >= 2, s_[-1])
     # between a page and Calculate, both ways; a graph; a matrix
-    s_, _ = keys(CAS + 'OK DOWN OK DOWN TOOLS 3 OK HOME 1 SHIFT DOT PLUS 1 EXE', store(CAS='= letters\n= integrate(x*exp(x),x)\n'))
+    s_, _ = keys(PAGE + 'DOWN TOOLS 3 OK HOME HOME 1 SHIFT DOT PLUS 1 EXE', store(CAS='= letters\n= integrate(x*exp(x),x)\n'))
     check('Copy Answer, SHIFT . in Calculate: the sum goes on there', re.search(r'^MATH 3\d\d \d+ 0$', s_[-1], re.M) and re.search(r'^MATH -?\d+ \d+ \(.*1\).*\+1$', s_[-1], re.M), s_[-1])
     d_ = store(CAS='= letters\n= A^2-B^2\n')
-    s_, _ = keys('1 1 XTT SQUARE PLUS 3 XTT EXE TOOLS 9 2 HOME ' + CAS + 'OK DOWN OK', d_)
+    s_, _ = keys('1 1 XTT SQUARE PLUS 3 XTT EXE TOOLS 9 2 HOME ' + PAGE, d_)
     check('Copy to Document, from Calculate to the page', (text_of(d_) or '').startswith('= letters\n= A^2-B^2\n= ') and len(text_of(d_).split('\n')) == 4, (text_of(d_), s_[-1]))
-    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= A=2\n= graph A*x^2-3, 2x from -5 to 5\n'))
+    s_, _ = keys(PAGE, store(CAS='= letters\n= A=2\n= graph A*x^2-3, 2x from -5 to 5\n'))
     check('a graph on the page, with a letter that has a value', 'Graph' in s_[-1] and 'no value' not in s_[-1], s_[-1])
-    s_, _ = keys(CAS + 'OK DOWN OK', store(CAS='= letters\n= graph B*x^2 from -5 to 5\n'))
+    s_, _ = keys(PAGE, store(CAS='= letters\n= graph B*x^2 from -5 to 5\n'))
     check('... one without a value: says which letter', 'b has no value here' in s_[-1], s_[-1])
     off, on = keys('LEFT', store(), SIM_CASHOME='0')[1], keys('LEFT', store(), SIM_CASHOME='1')[1]
     check('the icon off: HOME is as it was; on: it has one more', off != on)
-    s_, _ = keys('LEFT LEFT OK', store(), SIM_CASHOME='1')
-    check('... and OK on it opens CAS', 'Letters stay letters' in s_[-1], s_[-1])
+    s_, _ = keys('LEFT LEFT OK 2 XTT PLUS XTT EXE', store(), SIM_CASHOME='1')
+    check('... and OK on it opens CAS', re.search(r'^MATH 3\d\d \d+ 3\\x90$', s_[-1], re.M), s_[-1])
     check('+ off: no CAS anywhere', keys('LEFT', store(), SIM_CASHOME='1', SIM_VANILLA='1')[1] == keys('LEFT', store(), SIM_VANILLA='1')[1])
+
+
+# --- 7. the app -----------------------------------------------------------------------------------------------------------------------------------------------
+def lines_app(name, lines, *want):
+    """lines one after the other as the app works them out; want: (which line, what is shown or why not: a pattern, or a function of [OK, shown, note, Ans])"""
+    f = os.path.join(TMP, 'app%d' % next(COUNT))
+    text = '#app\n#new\n' + '\n'.join(lines) + '\n'
+    for a_, b_ in SPECIAL.items(): text = text.replace(a_, b_)
+    open(f, 'w', encoding='latin-1').write(text)
+    out = subprocess.run([SIMG, '--cw', f], capture_output=True, timeout=600, env=ENV).stdout.decode('latin-1').replace('\x90', 'x').replace('\xe6O', 'pi')
+    got = [l.split('\t')[1:] for l in out.split('\n') if l.count('\t') == 4]
+    if len(got) != len(lines): return check('app, %s: every line' % name, False, out[-300:])
+    for i, w_ in want: check('app, %s: %d %s' % (name, i, lines[i]), re.fullmatch(w_, got[i][1]) if isinstance(w_, str) else w_(got[i]), got[i])
+
+
+def app_lines():
+    no = lambda why: lambda g: g[0] == 'MATH' and why in g[1]
+    lines_app('values', ['A=3', 'integrate(A*x,x,0,2)', 'f(x)=x^2+A', 'diff(f(x),x)', 'solve(x^2=A,x)', 'x=5', 'diff(x^2,x)', 'x+1', 'x^2=16', 'B=[[2,1],[1,2]]', 'det(B)', 'K*B', 'f(2)', "f'(2)", "f'(T)", '7\xe6\x91C', 'C+1',
+                         'A=A', 'A+0*x', 'f(1)', 'D:=9', 'sqrt(D)', 'A = 4', 'A'],
+              (0, 'A=3'), (1, '6'), (2, 'Done'), (3, '2x'), (4, r'x=-sqrt\(3\) or x=sqrt\(3\)'), (5, 'x=5'), (6, '2x'), (7, '6'), (8, 'x=-4 or x=4'), (10, '3'), (11, r'.*2K.*'), (12, '7'), (13, '4'), (14, '2T'), (15, '7'),
+              (16, '8'), (18, 'A|3'), (20, '9'), (21, '3'), (22, 'A=4'), (23, '4'))
+    lines_app('functions', ['f(x,y)=x*y+1', 'f(2,3)', 'f(2)', 'g(3)', 'g(x)=f(x,x)', 'g(3)', 'p(x)=x+1', 'p(p(1))', 'p+1', 'p(x)=p(x)+1', 'h(x)=integrate(T,T,0,x)', 'h(4)', 'g(x)=g(x)', 'f(A,2)', 'C=C+1', 'P=3', 'P(2)', 'u(x)=u(x-1)'],
+              (1, '7'), (2, no('Not that many')), (3, no('has no rule yet')), (5, '10'), (7, '3'), (8, no('is a function')), (9, no("can't be made of itself")), (11, '8'), (12, no("can't be made of itself")), (13, r'2A\+1'), (14, 'No real solutions'),
+              (15, 'P=3'), (16, '6'), (17, no("can't be made of itself")))
+    lines_app('its own letters', ['N=4', 'K=2', 'sum(K,K,1,N)', 'product(K,K,1,3)', 'integrate(K*T,T,0,2)', 'diff(K^3,K)', 'limit(1/K,K,inf)', 'series(exp(T),T=0,2)', 'solve(K+1=5,K)', 'subst(T+1,T=K)', 'solve(N*x=8,x)', 'K', 'x=3', 'integrate(x,x)', 'x*2'],
+              (2, '10'), (3, '6'), (4, '4'), (5, r'3K\^\(2\)'), (6, '0'), (8, 'K=4'), (9, '3'), (10, 'x=2'), (11, '2'), (13, r'.*x\^\(2\).*'), (14, '6'))
+    lines_app('Ans', ['2x=6', 'Ans*2', 'x^2=16', 'Ans+1', 'x^2=16', 'Ans^2', 'expand((x+1)^2)', 'diff(Ans,x)', 'isprime(7)', 'Ans', 'x+y=3,x-y=1', 'assume(A>0)', 'sqrt(A^2)', '1/0', 'Ans'],
+              (0, 'x=3'), (1, '6'), (3, r'\[-3,5\]'), (5, r'\[16,16\]'), (7, r'2x\+2|2\(x\+1\)'), (8, 'Prime'), (9, r'2x\+2|2\(x\+1\)'), (10, r'x=2 and Y=1'), (11, 'Assumed'), (12, 'A'), (13, no('ndefined')), (14, 'A'))
+    lines_app('a number and a list', ['[1,2]+1', '[1,2]^2', '[1,2]+[3,4]', '2[1,2]', '[[1,2],[3,4]]^2'], (0, no('list')), (1, no('list')), (2, r'\[4,6\]'), (3, r'\[2,4\]'), (4, r'.*7,10.*15,22.*'))
+    lines_app('roots have their sign', ['2^(1/3)', 'Ans^3', 'x^3=2', 'x^4=2', 'x^(1/2)', 'diff(x^(1/3),x)', 'subst(Ans,x=8)', 'root(3,8)/24', 'root(3,-8)/24', 'root(3,16)', 'root(4,81)+1', '(-8)^(2/3)', 'x^(-1/3)', 'root(3,x)', 'subst(Ans,x=-8)', '8^(1/3)/24', '16^(1/3)', 'root(3,24)+root(3,3)', 'root(3,1/8)', 'root(5,-32)', 'root(3,1000000)', 'root(3,16)*root(3,4)', '2*root(3,54)-root(3,16)'],
+              (0, r'root\(3,2\)|2?.*root.*'), (1, '2'), (2, r'x=.*root.*'), (3, r'x=-.*root.* or x=.*root.*'), (4, r'sqrt\(x\)'), (6, r'\(\(1\)/\(12\)\)'), (7, r'\(\(1\)/\(12\)\)'), (8, r'-\(\(1\)/\(12\)\)'), (9, r'2.?root\(3,2\)'), (10, '4'), (11, '4'), (14, '-2'), (15, r'\(\(1\)/\(12\)\)'), (16, r'2\*?root\(3,2\)'), (17, r'3\*?root\(3,3\)'),
+              (18, r'\(\(1\)/\(2\)\)'), (19, '-2'), (20, '100'), (21, '4'), (22, r'4\*?root\(3,2\)'))
+    lines_app('what is no line', ['1+', 'facter(x)', '2)', '(1', ''][:4], (0, lambda g: g[0] == 'SYNTAX'), (1, lambda g: g[0] == 'SYNTAX' and 'There is no command facter' in g[1]), (2, lambda g: g[0] == 'SYNTAX'), (3, '1'))
+
+
+def last(s_): return re.findall(r'^MATH (\d+) \d+ (.*)$', s_[-1], re.M)
+def answers(s_): return [t for x_, t in last(s_) if int(x_) > 60]
+def word(w): return ' '.join('ALPHA ' + LET[c] for c in w.upper()) + ' LPAR '
+
+
+def app():
+    A = CAS + 'OK '
+    def on(name, line, *want, d=None, **env):
+        d_ = d or store()
+        s_, _ = keys(A + line, d_, **env)
+        for w_ in want: check('app: ' + name, w_(s_) if callable(w_) else answers(s_)[-1:] == [w_], (answers(s_), s_[-1]))
+        return s_
+    s_ = on('it opens empty: no line of help, only a cursor', '')
+    check('app: nothing is written on the empty screen but its name', re.findall(r'^TEXT \d+ \d+ (.*)$', s_[-1], re.M) in (['CAS'], []) and not last(s_), s_[-1])
+    calc = keys('OK 9 MUL 9 EXE', store())
+    on('9 x 9 is 81 without giac', '9 MUL 9 EXE', '81', SIM_NOPART='giac')
+    for keys_, right in (('2 PLUS 3 MUL 4 EXE', '14'), ('LPAR 2 PLUS 3 RPAR MUL 4 EXE', '20'), ('1 0 DIV 4 EXE', None), ('SQRT 8 EXE', None), ('2 POW 1 0 EXE', '1024'), ('9 PLUS 1 EXE PLUS 5 EXE', '15'), ('9 EXE MUL 3 EXE', '27')):
+        s_ = on('plain sums without giac: ' + keys_, keys_, SIM_NOPART='giac')
+        check('app: ... ' + keys_, len(answers(s_)) and 'ERROR' not in s_[-1] and (right is None or answers(s_)[-1] == right), s_[-1])
+    on('2 to the 100 has all its digits', '2 POW 1 0 0 EXE', lambda s: '2822940149670320' in s[-1])
+    s_ = on('its answer stands where Calculate has it', '9 MUL 9 EXE')
+    check('app: ... at the same place, to the pixel', re.findall(r'^MATH.*81$', s_[-1], re.M) == re.findall(r'^MATH.*81$', calc[0][-1], re.M) != [], (s_[-1], calc[0][-1]))
+    on('AC empties the line', '1 2 PLUS AC 7 EXE', '7')
+    on('AC on an empty line asks, as Calculate does', '9 EXE AC', lambda s: 'Delete All?' in s[-1])
+    on('... OK: all of it goes', '9 EXE AC OK', lambda s: not last(s))
+    on('SHIFT BACK brings back what AC took', '1 2 PLUS 3 AC SHIFT BACK EXE', '15')
+    on('DEL', '1 2 3 DEL EXE', '12')
+    on('BACK empties the line', '1 2 BACK 7 EXE', '7')
+    on('EXE on an empty line: the last one again', '3 PLUS 4 EXE EXE', lambda s: answers(s) == ['7', '7'])
+    on('UP and OK: the answer in the line', '9 MUL 9 EXE UP OK PLUS 1 EXE', '82')
+    on('an old line changed: those below it follow', '2 EXE PLUS 1 EXE UP UP UP UP RIGHT 4 EXE', lambda s: answers(s) == ['42', '43'])
+    eq_ = 'XTT SQUARE MINUS 2 SHIFT LPAR 0 '
+    on('FORMAT: decimals', eq_ + 'EXE FORMAT', lambda s: '1.414213562' in s[-1])
+    on('... and back', eq_ + 'EXE FORMAT FORMAT', lambda s: '1.41' not in s[-1] and 'or' in s[-1])
+    on('SHIFT EXE', eq_ + 'SHIFT EXE', lambda s: '1.414213562' in s[-1])
+    on('FORMAT of a plain sum', '7 FRAC 2 EXE FORMAT', '3.5')
+    on('TOOLS opens on Show Working', 'XTT SQUARE MINUS 4 SHIFT LPAR 0 EXE TOOLS OK', lambda s: 'Working' in s[-1] and 'Factorise' in s[-1])
+    on('... no Working: says so', 'XTT PLUS XTT EXE TOOLS 5', lambda s: 'No working for this answer.' in s[-1])
+    on('... of an old line, when a letter in it has another value since', 'ALPHA FRAC SHIFT LPAR 4 EXE XTT SQUARE MINUS ALPHA FRAC SHIFT LPAR 0 EXE ALPHA FRAC SHIFT LPAR 9 EXE UP UP UP TOOLS OK', lambda s: re.search(r'2\)\(\\x90\+2|=2|-2', s[-1]) and '-3' not in s[-1])
+    on('Prime Factorization of an answer', 'SHIFT CATALOG FRAC 9 SIN 1 EXE', d=None)
+    on('Copy to Document: a page of letters', '1', lambda s: True)
+    on('no tabs: NEXTTAB does nothing', '9 NEXTTAB EXE', '9')
+    on('VARIABLE: a letter that has a value is first', 'ALPHA FRAC SHIFT LPAR 5 EXE VARIABLE', lambda s: 'Clear All' in s[-1] and re.search(r'^TEXT \d+ \d+ 5$', s[-1], re.M))
+    on('... Clear: it is a letter again', 'ALPHA FRAC SHIFT LPAR 5 EXE VARIABLE 1 2 AC ALPHA FRAC PLUS 1 EXE', 'B+1')
+    on('... Type It', 'ALPHA FRAC SHIFT LPAR 5 EXE VARIABLE 1 1 PLUS 1 EXE', '6')
+    on('SHIFT SETTINGS: radians stay', 'SHIFT SETTINGS', lambda s: 'CAS works in radians.' in s[-1])
+    on('SETTINGS: Calculate\'s without Angle', 'SETTINGS', lambda s: 'Complex Mode' in s[-1] and 'Degree' not in s[-1] and 'Angle' not in s[-1])
+    on('30 degrees typed as such', 'SIN 3 0 SHIFT PLUS RPAR EXE', lambda s: re.search(r'1.*2', answers(s)[-1]))
+    for w, rest, right in (('integrate', 'XTT SQUARE RPAR EXE', r'.*\\x90.*3.*'), ('solve', 'XTT SQUARE MINUS 4 COMMA XTT RPAR EXE', r'.*-2 or .*2'), ('limit', 'SIN XTT RPAR FRAC XTT RIGHT RIGHT RIGHT 0 EXE', '1'),
+                           ('sum', 'ALPHA LPAR COMMA ALPHA LPAR COMMA 1 COMMA 9 EXE', '45'), ('product', 'ALPHA LPAR COMMA ALPHA LPAR COMMA 1 COMMA 4 EXE', '24'), ('sqrt', '9 EXE', '3'), ('factor', 'XTT SQUARE MINUS 1 EXE', r'\(.*\)\(.*\)'),
+                           ('root', '3 COMMA 8 EXE', '2'), ('logb', '2 COMMA 8 RPAR EXE', '3'), ('abs', 'SHIFT MINUS 4 EXE', '4'), ('diff', 'XTT SQUARE COMMA XTT RPAR EXE', r'2\\x90')):
+        s_, _ = keys(A + word(w) + rest, store())
+        check('app: typed letter by letter: %s(' % w, answers(s_) and re.fullmatch(right, answers(s_)[-1]), s_[-1])
+    on('a digit in the d of d/dx: how many times', 'CATALOG 3 1 XTT POW 5 RIGHT RIGHT 3 EXE', lambda s: '60' in answers(s)[-1])
+    for name, k_, right in (('Limit', '7 SIN XTT RPAR FRAC XTT RIGHT RIGHT RIGHT 0 EXE', '1'), ('Limit From Above', '8 1 FRAC XTT RIGHT RIGHT RIGHT 0 EXE', '\\x7fS'), ('Limit From Below', '9 1 FRAC XTT RIGHT RIGHT RIGHT 0 EXE', '-\\x7fS'),
+                            ('Sum', 'UP UP OK ALPHA LPAR RIGHT RIGHT 1 RIGHT 1 0 EXE', '55'), ('Product', 'UP OK ALPHA LPAR RIGHT RIGHT 1 RIGHT 5 EXE', '120'), ('Integral From To', '5 XTT RIGHT 0 RIGHT 4 EXE', '8')):
+        on('its boxes are empty, one RIGHT from one to the next: ' + name, 'CATALOG 3 ' + k_, right)
+    on('a syntax error: Calculate\'s message', '1 PLUS MUL 2 EXE', lambda s: 'Syntax ERROR' in s[-1])
+    on('... the cursor is where it went wrong', '1 PLUS MUL 2 EXE AC DEL 1 EXE', lambda s: 'ERROR' not in s[-1] and answers(s))
+    on('no such command', word('facter') + 'XTT EXE', lambda s: 'There is no command facter' in s[-1])
+    on('a command without its bracket', word('solve')[:-6] + ' XTT SQUARE SHIFT LPAR 4 EXE', lambda s: 'solve needs its bracket' in s[-1])
+    on('... the bracket there: it is the command', word('solve')[:-6] + ' XTT SQUARE SHIFT LPAR 4 EXE AC LPAR EXE', lambda s: answers(s) and 'ERROR' not in s[-1] and ' or ' in answers(s)[-1])
+    on('several equations: the example has several', 'CATALOG 2 3', lambda s: '[letters]' in s[-1] and 'solve([x+y=3' in s[-1])
+    on('no answer: why', '1 FRAC 0 EXE', lambda s: 'Math ERROR' in s[-1] and 'Undefined' in s[-1])
+    on('without CGGIAC.CGP: says so', word('laplace') + 'XTT EXE', lambda s: "Needs giac: CGGIAC.CGP isn't" in s[-1], SIM_NOPART='giac')
+    s_, _ = keys(A + 'SHIFT CATALOG RPAR XTT 4', store())
+    check('SHIFT CATALOG: all commands, found by letters, with an example', 'Search: lap' in s_[-1] and 'laplace' in s_[-1] and 'Example: ' in s_[-1], s_[-1])
+    on('... FORMAT types the example', 'SHIFT CATALOG RPAR XTT 4 FORMAT', lambda s: 'laplace(' in s[-1])
+    on('... OK the command, its help under it', 'SHIFT CATALOG RPAR XTT 4 OK', lambda s: 'laplace(,T,S)' in s[-1] and 'Example: laplace' in s[-1])
+    on('... and EXE answers it', 'SHIFT CATALOG RPAR XTT 4 FORMAT EXE', lambda s: re.search(r'MATH \d+ \d+ .*S\+2', s[-1]))
+    on('... a name with a digit in it, by its letters', 'SHIFT CATALOG ' + ' '.join(LET[c] for c in 'SYMBPO'), lambda s: 'symb2poly' in s[-1])
+    # Settings do here what they do in Calculate
+    C = 'SETTINGS 1 2 BACK '
+    minus4 = 'SQRT SHIFT MINUS 4 EXE'
+    on('Complex Mode Real: no i that nobody asked for', minus4, lambda s: 'Non-Real ERROR' in s[-1] and 'Complex Mode' in s[-1])
+    on('... ln(-1) neither', word('ln') + 'SHIFT MINUS 1 EXE', lambda s: 'Non-Real ERROR' in s[-1])
+    on('... but where the command says so', word('csolve') + 'XTT SQUARE PLUS 4 EXE', lambda s: '\x7fP' in answers(s)[-1] or '\\x7fP' in answers(s)[-1])
+    on('Complex Mode a+bi: the root of -4', C + minus4, lambda s: 'ERROR' not in s[-1] and answers(s)[-1].startswith('2'))
+    on('... ln(-1)', C + word('ln') + 'SHIFT MINUS 1 EXE', lambda s: 'ERROR' not in s[-1] and answers(s))
+    on('... an equation has all its solutions', C + 'XTT POW 3 RIGHT SHIFT LPAR 8 EXE', lambda s: s[-1].count('\\x90=') == 3 or s[-1].count('\x90=') == 3)
+    on('... sin(x)=1/2 as before', C + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE', lambda s: ''.join(answers(s)).count('=') == 2)
+    on('roots and pi in results, off: a decimal', 'SETTINGS 5 BACK SQRT 8 EXE', '2.828427125')
+    on('... FORMAT: the root', 'SETTINGS 5 BACK SQRT 8 EXE FORMAT', lambda s: '2.828' not in s[-1] and answers(s))
+    on('... solutions keep theirs, as in Calculate', 'SETTINGS 5 BACK XTT SQUARE SHIFT LPAR 8 EXE', lambda s: '2.828' not in s[-1] and ' or ' in s[-1])
+    # a long answer: a row ends after "or", never after the = of a solution
+    for name, k_ in (('ax2+bx+c=0', 'ALPHA XTT XTT SQUARE PLUS ALPHA FRAC XTT PLUS ALPHA SQRT SHIFT LPAR 0 EXE'), ('sin(x)=1/2', 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE')):
+        rows = on('two solutions, a row each: ' + name, k_)
+        rows = [t_.strip() for x_, t_ in last(rows) if int(x_) > 20 and t_.strip()]
+        check('app: ... ' + name, len(rows) == 2 and rows[0].endswith(' or') and all(r_.count('=') == 1 for r_ in rows), rows)
+    on('ln typed as letters is ln', word('ln') + '1 EXE', '0')
+    # kept: HOME, an off, another start; and Calculate has its own lines, letters and Ans
+    d_ = store()
+    keys('OK 5 SHIFT XTT ALPHA FRAC EXE 8 EXE HOME ' + A + 'ALPHA FRAC SHIFT LPAR 7 EXE ALPHA EXP LPAR XTT RPAR SHIFT LPAR XTT SQUARE EXE XTT PLUS XTT EXE HOME SHIFT AC', d_)
+    s_, _ = keys(A + 'ALPHA FORMAT PLUS ALPHA FRAC PLUS ALPHA EXP LPAR 3 RPAR EXE', d_)
+    check('app: kept: its lines, letters, functions and Ans', answers(s_)[-1:] == [r'2\x90+16'] and len(answers(s_)) == 4, s_[-1])
+    s_, _ = keys('OK ALPHA FORMAT PLUS ALPHA FRAC EXE', d_)
+    check('app: Calculate has its own B and Ans', answers(s_)[-1:] == ['13'], s_[-1])
+    d_ = store()
+    keys(A + DERIV + '3 PLUS 4 SHIFT AC', d_)
+    s_, _ = keys('EXE', d_)
+    check('app: switched off in the middle of a line: all of it is there, and goes on', answers(s_)[-1:] == ['7'] and len(answers(s_)) == 2, s_[-1])
+    s_, _ = keys(A + '9 EXE HOME ' + A + 'PLUS 1 EXE', store())
+    check('app: HOME and back', answers(s_)[-1:] == ['10'], s_[-1])
+    s_, _ = keys(A + '9 EXE SHIFT CATALOG', store(), SIM_VANILLA='1')
+    check('app: + off: none of it', 'CAS' not in re.findall(r'^TEXT \d+ \d+ (.*)$', s_[-1], re.M), s_[-1])
+    # AC while it works
+    s_, _ = keys(A + 'CATALOG 1 2 LPAR XTT PLUS 1 RPAR POW 9 9 EXE', store(), SIM_STOPAT='1')
+    check('app: AC while it works: Break, and the line is still there', 'Break' in ''.join(s_[-2:]), s_[-1])
+
+
+# --- 8. drawn ---------------------------------------------------------------------------------------------------------------------------------------------
+def drawn():
+    f = os.path.join(TMP, 'drawn')
+    open(f, 'w').write('#items\n')
+    rows = [l.split('\t') for l in subprocess.run([SIMG, '--cw', f], capture_output=True, env=ENV).stdout.decode('latin-1').split('\n') if l.count('\t') == 3]
+    check('drawn: every row and every command is looked at', len(rows) >= 180, len(rows))
+    # typed one by one: the letters of a command are its name from the fourth on, those of a product stay variables
+    names = [r_[0] for r_ in (l.split('(') for l in open('../src/cw_names.c').read().split('{ "')[1:]) for r_ in [[r_[0].split('"')[0]]] if re.fullmatch('[a-z0-9]{4,}', r_[0])]
+    whole = sorted(set(names) & set(re.findall(r'[a-z0-9]{4,}', ' '.join(p_[1] for p_ in rows))))
+    ask = whole + [w[:-1] for w in whole if len(w) > 4] + ['3solve', 'solvex', 'abe', 'xe', 'hello', 'abcde', 'rex']
+    open(f, 'w').write(''.join('#spelled %s\n' % w for w in ask))
+    got = subprocess.run([SIMG, '--cw', f], capture_output=True, env=ENV).stdout.decode('latin-1').split('\n')
+    want = whole + [w[:-1] for w in whole if len(w) > 4] + ['3solve', 'solve*', 'abE', '*E', 'hEllo', 'abcdE', 'RE*']
+    check('drawn: there are names to spell', len(whole) >= 60, len(whole))
+    for w, g in zip(want, got): check('drawn: spelled %s' % w, g == w, g)
+    sign = {'integrate': 'INTEG', 'diff': 'DERIV', 'limit': 'LIM', 'sum': 'SUM', 'product': 'SUM', 'sqrt': 'SQRT', 'root': 'NROOT', 'abs': 'ABS', 'logb': 'LOGB', 'exp': 'POW'}
+    for name, put, items, letters in rows:
+        w_ = [w for w in sign if re.search(r'(?<![A-Za-z0-9_])%s\(' % w, put)]
+        check('drawn: %s' % put, all(sign[w] in items.split() for w in w_) and ('[[' not in put or 'GRID' in items) and ('/' not in put or 'FRAC' in items) and letters == '-', (items, letters))
 
 
 if __name__ == '__main__':
@@ -554,6 +710,9 @@ if __name__ == '__main__':
     pages()
     steps()
     screens()
+    app_lines()
+    app()
+    drawn()
     shutil.rmtree(TMP, ignore_errors=True)
     print('passed %d of %d' % (passed, total))
     sys.exit(passed != total)

@@ -2,6 +2,8 @@
 #include "parts.h"
 #include "unlz.h"
 #include "inflate.h"
+#include "subject.h"
+#include "notes.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -348,20 +350,25 @@ void parts_look_again(void)
     memset(part_failed, 0, sizeof part_failed);
     giac_look_again();
 }
-/* One search of storage for all of them */
+/* One search of storage for all of them (V210NOTES: and for the subjects' notes, which are asked for again when giac's is) */
+static uint8_t notes_seen;                      /* a bit each; NSJ's: looked */
 static void look(void)
 {
-    file_find_t *f = malloc(PARTS_MAX * sizeof *f);
+    enum { FILES = PARTS_MAX + 24 };            /* (the languages' too) */
+    file_find_t *f = malloc(FILES * sizeof *f);
     cg_file_watch = GIAC_PART_FILE;             /* (from now on) */
-    int n = f ? file_find("CG*.CGP", f, PARTS_MAX) : -1;
+    int n = f ? file_find("CG*.CGP", f, FILES) : -1;
     for(int k = -1; k < 0 || (k < PARTS_MAX && part_list[k].pack); k++) {
         uint8_t *seen = k < 0 ? &giac_seen : &part_seen[k];
         if(*seen == 1) continue;
         *seen = n < 0 ? 1 : 2;                  /* (no memory to look: as if it is, and opening it says) */
         for(int j = 0; j < n; j++) if(!strcmp(f[j].name, k < 0 ? GIAC_PART_FILE : part_list[k].file)) *seen = 1;
     }
+    notes_seen = 1 << NSJ;
+    for(int j = 0; j < n; j++) for(int s = 0; s < NSJ; s++) if(!strcmp(f[j].name, notes_file[s])) notes_seen |= (uint8_t)(1 << s);
     free(f);
 }
+uint32_t notes_files(void) { if(!notes_seen) look(); return notes_seen; }
 bool part_there_(late_t const *p, char const *name)
 {
     (void)name;
@@ -373,7 +380,7 @@ bool part_there_(late_t const *p, char const *name)
 }
 /* most have no giac: "not there" is kept when a search opens (parts_look_again), or each one would ask the OS, which also takes a computer
    off the cable. It is asked again after what can bring the file: a cable, and CG100+'s own file calls (giac_run.c, see) */
-void giac_file_again(void) { if(giac_seen == 2) giac_seen = 0; }
+void giac_file_again(void) { if(giac_seen == 2) giac_seen = 0; notes_seen = 0; }
 bool giac_file_there(void)
 {
     if(!giac_seen) look();
@@ -388,6 +395,24 @@ bool part_uses(late_t const *p, int more) { return late_test_uses(p, more); }
 bool part_uses(late_t const *p, int more) { (void)p; (void)more; return false; }
 #endif
 void parts_look_again(void) { }
+uint32_t notes_files(void)                      /* SIM_NOTES: the folder they are in */
+{
+#ifdef M2_HOST
+    static uint32_t seen = 1u << 31;
+    extern __typeof__(notes_file) notes_file __attribute__((weak));     /* (the test programs are linked without subject.c) */
+    char const *d = getenv("SIM_NOTES");
+    if(!d || !&notes_file) return 0;
+    for(int s = 0; seen >> 31 && s < NSJ; s++) {
+        char p[512];
+        snprintf(p, sizeof p, "%s/%s", d, notes_file[s]);
+        FILE *f = fopen(p, "rb");
+        if(f) { seen |= 1u << s; fclose(f); }
+    }
+    return seen &= ~(1u << 31);
+#else
+    return 0;
+#endif
+}
 static int why_not(char const *name)            /* SIM_NOPART=name,name: not there; name=2: from another build, and so on (PART_*) */
 {
 #ifdef M2_HOST

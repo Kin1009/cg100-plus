@@ -4198,6 +4198,8 @@ C: a third point, for the angle\nat A and the area (empty: none)	C: een derde pu
 C: only cos is +	C: alleen cos is +
 C: the other end of CD	C: het andere eind van CD
 CA.CB=0: right angle at C	CA.CB=0: rechte hoek bij C
+CAS Pages	CAS-pagina's
+CAS works in radians	CAS rekent in radialen
 CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Algebra en CATALOG > Analyse bevatten de opdrachten van CG100+
 CD is never parallel to it	CD is er nooit evenwijdig mee
 CD is parallel to	CD is evenwijdig met
@@ -7031,6 +7033,7 @@ For an answer where the light goes in, start with that side	Voor een antwoord wa
 For answers CG100+ can't find by itself: harder	Voor wat CG100+ zelf niet vindt:
 For any other value: one point	Voor elke andere waarde: één punt
 For any p, P(%s) = %s	Voor elke p: P(%s) = %s
+For degrees type 30° (SHIFT +)	Voor graden: typ 30° (SHIFT +)
 For degrees: SETTINGS, Angle, Degree	Voor graden: SETTINGS, Hoek, Graden
 For each side or angle you know is equal, pick why	Kies bij elke zijde of hoek die gelijk is waarom
 For every term to be the first one	Opdat elke term de eerste is
@@ -11334,6 +11337,22 @@ Not with exact values:\nleave this empty	Niet bij exacte waarden:\nlaat dit leeg
 Note (.md)	Notitie (.md)
 Notes	Notities
 Notes in these letters	Notities in deze letters
+%s: Notes	%s: notities
+%s  %s notes	%s  Notities %s
+  Notes	  Notities
+Can't open this	Kan dit niet openen
+Topic Notes	Notities bij dit thema
+Notes on HOME	Notities op HOME
+Learn	Leren
+Contents	Inhoud
+Show the Answers	Antwoorden tonen
+Cover the Answers	Antwoorden afdekken
+Search All Notes	Alle notities doorzoeken
+Can't open this note	Kan deze notitie niet openen
+Can't open the notes	Kan de notities niet openen
+Its file is damaged, or there is	Het bestand is beschadigd, of er is
+Their file is damaged, or there is	Het bestand is beschadigd, of er is
+Note	Notitie
 Nothing	Niets
 Nothing else	Niets anders
 Nothing found from this formula	Niets gevonden uit deze formule

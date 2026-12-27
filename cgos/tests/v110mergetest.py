@@ -64,6 +64,7 @@ ZSET = sorted(ZSET + ['home_lit'])      # V110FMMECH: + Calculate's lit cell, fo
 ZSET = sorted(ZSET + ['home_link', 'link_pics'])      # V200KINFIX: + Link's cell and its screen's pictures
 ZSET = sorted(ZSET + ['home_subj'])      # V200SUBJ: + the subjects' icons
 ZSET = sorted(ZSET + ['home_cas'])       # V210CAS: + its cell
+ZSET = sorted(ZSET + ['home_notes'])     # V210NOTES: + its cell
 check('inflate: the packed images kept as zlib are the ones of mkpacked.py\'s ZLIB (%s)' % sorted(p[0] for p in packed),
       sorted(p[0] for p in packed) == ZSET and all(len(p[1]) == p[3] for p in packed))
 for name, raw, z, rlen in packed: streams.append((raw, z))

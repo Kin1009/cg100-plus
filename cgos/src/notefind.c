@@ -1,6 +1,7 @@
 #include "notefind.h"
 #include "sci.h"
 #include "cs.h"
+#include "cudb.h"
 #include "board.h"
 #include "database.h"
 #include "os.h"
@@ -276,10 +277,10 @@ static void signs(char const *s, char const *e)
 void note_line(note_hit_t const *h, char *to, int size, int room)
 {
     #define DOTS_ "\xe5\x94"
-    char t[420];
+    char t[420], u[200];
     char const *s = h->s, *e = h->s + h->len;
     char own[420];
-    if(lang_cur && h->len < sizeof own) {   /* V200LANGTEXT: the line as its page has it; what was searched is the English */
+    if(lang_cur && h->src < NS_TOPIC && h->len < sizeof own) {   /* V200LANGTEXT: the line as its page has it; what was searched is the English */
         memcpy(own, s, h->len);
         own[h->len] = 0;
         s = TR(own);
@@ -288,7 +289,13 @@ void note_line(note_hit_t const *h, char *to, int size, int room)
     }
     o_ = t;
     o_end = t + sizeof t - 1;
-    if(h->src == NS_CS) signs(s, e);
+    if(h->src >= NS_TOPIC) {                /* V210NOTES: a heading, as it was typed */
+        int k = 0;
+        for(; s < e && k < (int)sizeof u - 1; s++) if(*s != '$' && *s != '*') u[k++] = *s;
+        cudb_text(u, k, t, sizeof t);
+        o_ = t + strlen(t);
+    }
+    else if(h->src == NS_CS) signs(s, e);
     else { if(s < e && *s == '#') s++; while(s < e) s = maths(s, e); }
     *o_ = 0;
     /* a long one from a word so far before the first of the search that both are in view */

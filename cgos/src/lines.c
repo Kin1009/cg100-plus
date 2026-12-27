@@ -66,6 +66,14 @@ bool ln_begin(int x0, int y0, int x1, int y1, uint16_t c, int style)
     return true;
 }
 
+bool ln_begin_own(int x0, int y0, int x1, int y1, uint16_t c, int width, int dash)
+{
+    if(!begin(gint_vram, x0, y0, x1, y1, c, width)) return false;
+    if(dash == 1) { L.on = 6 * 256; L.gap = 4 * 256; }
+    if(dash == 2) { L.gap = 6 * 256; L.dot = 330; }
+    return true;
+}
+
 static int root(unsigned v)
 {
     unsigned r = 0, b = 1u << 30;
@@ -219,9 +227,10 @@ void ln_to8(int x, int y)
         if(b < k1) k1 = b;
     }
     if(k0 < k1) {
-        if(k0 > 0) { flush(); pen(lx + (int)((int64_t)d[0] * k0 >> 16), ly + (int)((int64_t)d[1] * k0 >> 16)); }
+        if(!in0) { flush(); pen(lx + (int)((int64_t)d[0] * k0 >> 16), ly + (int)((int64_t)d[1] * k0 >> 16)); }
         along(lx + (int)((int64_t)d[0] * k1 >> 16) - L.x0 * 256, ly + (int)((int64_t)d[1] * k1 >> 16) - L.y0 * 256);
     }
+    else if(in1) { flush(); pen(x, y); }    /* (it only touches the box's edge: the next one starts there, not at the last pen's place) */
     if(!in1) flush();
 }
 void ln_move(double x, double y) { ln_move8(ln_256(x), ln_256(y)); }

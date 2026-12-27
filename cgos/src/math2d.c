@@ -91,15 +91,33 @@ int m2_shown_letter(int c)
     if(!m2_lower || !os_extras || c < 'A' || c > 'Z' || c == 'X' || c == 'E' || c == 'I' || c == 'R') return c;
     return c + 32;
 }
+/* V210CASUI: a letter or a digit of a name, as the name has it; 0: something else */
+static char name_char(uint16_t k)
+{
+    return k == 0x90 ? 'x' : k == 0x7F50 ? 'i' : k >= 'A' && k <= 'Z' ? (char)(k + 32) : k == 'e' || k == 'r' || (k >= '0' && k <= '9') ? (char)k : 0;
+}
+static uint16_t spelled(expr_t const *e, int i)
+{
+    char t[31];
+    int s = i, n = 0;
+    if(!name_char(code_at(e, i))) return 0;
+    while(s > 0 && name_char(code_at(e, s - 1))) s--;
+    while(n < 30 && (t[n] = name_char(code_at(e, s + n))) != 0) n++;
+    return n >= 4 && i - s < n && cas_spelled(t, n) >> (i - s) & 1 ? (uint8_t)t[i - s] : 0;
+}
 uint16_t m2_shown_code(expr_t const *e, int i)
 {
     uint16_t k = e->it[i].code;
+    if(m2_sum_letter && (k = spelled(e, i)) != 0) return k;
+    k = e->it[i].code;
     if(k == 0x7F50 && low_ascii(e, i + 1) && (low_ascii(e, i - 1) || (low_ascii(e, i + 2) && low_ascii(e, i + 3)))) return 'i';     /* V210CAS: in a command's name it is a letter: eigenvalues( */
     if(m2_shown_letter(k) == k) return k;
     /* a word: a small letter before it, or one after it that is not the constant e or polar r on its own */
     uint16_t n1 = code_at(e, i + 1);
     if(low_ascii(e, i - 1)) return k;
     if(low_ascii(e, i + 1) && ((n1 != 'e' && n1 != 'r') || low_ascii(e, i + 2))) return k;
+    /* V210CASUI: P= and a matrix, one of several in an answer (A=PDP\xE5\xCA under it) */
+    if(n1 == '=' && i + 2 < e->n && e->it[i + 2].kind == IT_GRID && (i ? code_at(e, i - 1) == ' ' : i + 3 < e->n)) return k;
     /* the matrix or vector after Mat or Vct */
     if(code_at(e, i - 1) == ' ' && code_at(e, i - 2) == 't'
        && ((code_at(e, i - 3) == 'a' && code_at(e, i - 4) == 'M') || (code_at(e, i - 3) == 'c' && code_at(e, i - 4) == 'V')))
@@ -335,6 +353,10 @@ static void glyph1(int x, int y, uint16_t code, int small)
             for(int i = 0; i < 16; i++)
                 if((cut[code == 0xE6F4 ? 0 : code == 0xE6F5 ? 1 : code == 0x7F50 ? 2 : 3][r] >> (15 - i)) & 1) px(x + i, y + 1 + r);
     }
+    else if(code == 0x7F53) {               /* V210CASUI: nor an infinity (an integral's limit) */
+        static uint16_t const inf[6] = { 0x71C0, 0xDB60, 0xCE60, 0xCE60, 0xDB60, 0x71C0 };
+        for(int r = 0; r < 6; r++) for(int i = 0; i < 11; i++) if((inf[r] >> (15 - i)) & 1) px(x + i, y + 6 + r);
+    }
     else {
         /* small maths font: one-byte codes, then the E5 and E6 pages (cells 217.., 471..: theta, pi
            in an exponent). It has no 7F page: i (7F 50) of a small line is drawn as the plain i */
@@ -454,6 +476,20 @@ static void renumber(expr_t *e, int from)
     }
 }
 
+/* V210CASUI: the one letter an integral, a derivative or a limit is for: a letter typed there takes its place, and one LEFT or RIGHT passes it */
+bool m2_sum_letter;
+static bool letter_box(expr_t const *e)
+{
+    if(!e->parent) return false;
+    item_t const *it = &e->parent->it[e->parent_item];
+    return ((it->kind == IT_INTEG || it->kind == IT_DERIV) && it->d == e) || ((it->kind == IT_LIM || (it->kind == IT_SUM && m2_sum_letter)) && it->b == e);
+}
+
+expr_t *m2_own_letter(item_t const *it)
+{
+    return it->kind == IT_SUM || it->kind == IT_LIM ? it->b : it->kind == IT_INTEG || it->kind == IT_DERIV ? it->d : NULL;
+}
+
 static item_t *insert_item(cursor_t *c)
 {
     expr_t *e = c->e;
@@ -473,6 +509,7 @@ static item_t *insert_item(cursor_t *c)
 
 void m2_insert_char(cursor_t *c, uint16_t code)
 {
+    if(c->e->n == 1 && letter_box(c->e)) { m2_delete_range(c->e, 0, 1); c->pos = 0; }
     item_t *it = insert_item(c);
     if(!it) return;
     it->kind = IT_CHAR;
@@ -497,9 +534,19 @@ void m2_insert_template(cursor_t *c, int kind)
     int at = c->pos;
     item_t *it = insert_item(c);
     if(!it) return;
-    it->kind = kind;
+    it->kind = kind == M2_INT || kind == M2_INTLIM ? IT_INTEG : kind == M2_DIFF || kind == M2_DIFFAT ? IT_DERIV : kind == M2_PROD ? IT_SUM : kind;
     bool sm = c->e->small;
     switch(kind) {
+    case M2_INTLIM:
+        it->b = m2_new(c->e, at, true); it->c = m2_new(c->e, at, true); /* fall through */
+    case M2_INT:
+        it->a = m2_new(c->e, at, sm); it->d = m2_new(c->e, at, sm); break;
+    case M2_DIFFAT:
+        it->b = m2_new(c->e, at, true); /* fall through */
+    case M2_DIFF:
+        it->a = m2_new(c->e, at, sm); it->d = m2_new(c->e, at, sm); break;
+    case IT_LIM:
+        it->a = m2_new(c->e, at, sm); it->b = m2_new(c->e, at, true); it->c = m2_new(c->e, at, true); break;
     case IT_FRAC:
         it->a = m2_new(c->e, at, sm); it->b = m2_new(c->e, at, sm); break;
     case IT_SQRT:
@@ -519,6 +566,8 @@ void m2_insert_template(cursor_t *c, int kind)
         it->a = m2_new(c->e, at, sm); it->b = m2_new(c->e, at, true); it->c = m2_new(c->e, at, true); break;
     case IT_DERIV:
         it->a = m2_new(c->e, at, sm); it->b = m2_new(c->e, at, true); break;
+    case M2_PROD:
+        it->code = 1; /* fall through */
     case IT_SUM:
         it->a = m2_new(c->e, at, sm); it->b = m2_new(c->e, at, true);
         it->c = m2_new(c->e, at, true); it->d = m2_new(c->e, at, true); break;
@@ -556,10 +605,28 @@ void m2_insert_grid(cursor_t *c, int rows, int cols)
     if(box->n) { c->e = box->it[0].a; c->pos = 0; }
 }
 
+/* V210NOTES */
+void m2_insert_note(cursor_t *c, int nd, expr_t const *a)
+{
+    int at = c->pos;
+    item_t *it = insert_item(c);
+    if(!it) return;
+    it->kind = IT_NOTE;
+    it->code = (uint16_t)nd;
+    it->a = m2_new(c->e, at, c->e->small || nd == ND_SUB || nd == ND_LIM);
+    cursor_t in = { it->a, 0 };
+    if(it->a && a) m2_insert_expr(&in, a);
+    c->pos = at + 1;
+}
+/* how far a subscript's line, or what stands under lim, is below the line; how wide lim is */
+static int note_low(item_t const *it, expr_t const *ce) { return it->code == ND_SUB ? (ce->small ? 5 : 9) : (ce->small ? 14 : 20); }
+static int lim_wide(expr_t const *ce) { return code_width('l', char_small(ce)) + code_width('i', char_small(ce)) + code_width('m', char_small(ce)); }
+static bool det_bars;                       /* the matrix drawn is a determinant's: no brackets */
+
 /* V110AUDITGRAPH: an item moved out of (or into) an exponent: its slots' size, as m2_insert_template gives them */
 static void resize(item_t *it, bool sm)
 {
-    static uint8_t const always[] = { [IT_POW] = 1, [IT_NROOT] = 1, [IT_LOGB] = 1, [IT_POWB] = 2, [IT_INTEG] = 6, [IT_DERIV] = 2, [IT_SUM] = 14 };
+    static uint8_t const always[] = { [IT_POW] = 1, [IT_NROOT] = 1, [IT_LOGB] = 1, [IT_POWB] = 2, [IT_INTEG] = 6, [IT_DERIV] = 2, [IT_SUM] = 14, [IT_LIM] = 6 };
     expr_t *s[4] = { it->a, it->b, it->c, it->d };
     if(it->kind == IT_CHAR) return;
     for(int k = 0; k < 4; k++) {
@@ -650,7 +717,7 @@ static void grid_draw(item_t const *it, int x, int L, cursor_t const *c)
             vline(x + 5 + k, L - up, L + down);
             vline(x + W - 10 + k, L - up, L + down);
         }
-        for(int k = 0; k < 2; k++) {
+        for(int k = 0; k < 2 && !det_bars; k++) {
             hline(x + 8, x + 11, L - up + k);
             hline(x + 8, x + 11, L + down - k);
             hline(x + W - 14, x + W - 11, L - up + k);
@@ -697,6 +764,7 @@ static int pow_head(expr_t const *p, int i)
 void m2_right(cursor_t *c)
 {
     expr_t *e = c->e;
+    if(e->n == 1 && letter_box(e)) c->pos = 1;
     for(int i = 1; i <= 2; i++) if(pow_head(e, c->pos + i) == i) { c->e = e->it[c->pos + i].a; c->pos = 0; return; }
     if(c->pos < e->n) {
         item_t *it = &e->it[c->pos];
@@ -722,6 +790,7 @@ void m2_right(cursor_t *c)
 void m2_left(cursor_t *c)
 {
     expr_t *e = c->e;
+    if(e->n == 1 && letter_box(e)) c->pos = 0;
     if(c->pos > 0) {
         item_t *it = &e->it[c->pos - 1];
         if(it->kind == IT_CHAR) c->pos--;
@@ -770,7 +839,7 @@ static bool vertical(cursor_t *c, bool down)
         else continue;
         if(e != num && e != den) continue;
         expr_t *to = down ? den : num;
-        if(to == e) continue;
+        if(to == e || !to) continue;
         c->e = to;
         c->pos = (c->pos < to->n) ? c->pos : to->n;
         return true;
@@ -800,6 +869,7 @@ void m2_delete(cursor_t *c)
         /* A template before the cursor: DEL goes into its last slot and
            deletes from the end there (measured: √25 DEL DEL gives √□) */
         m2_left(c);
+        while(letter_box(c->e)) { c->pos = 0; m2_left(c); }     /* (the letter it is for is no part of what was typed last) */
         m2_delete(c);
         return;
     }
@@ -844,7 +914,7 @@ void m2_delete(cursor_t *c)
     expr_t *s[4];
     int n = slots(t, s);
     bool empty = true;
-    for(int k = 0; k < n; k++) if(s[k]->n) empty = false;
+    for(int k = 0; k < n; k++) if(s[k]->n && !letter_box(s[k])) empty = false;
     if(!empty && t->kind == IT_FRAC && s[0] == e) { m2_left(c); return; }       /* V110AUDITGRAPH (measured): out of it, and it stays */
     int head = pow_head(p, i);
     if(!empty && (t->kind == IT_FRAC || t->kind == IT_SQRT || t->kind == IT_NROOT || t->kind == IT_POW)) {
@@ -974,6 +1044,8 @@ static uint32_t const sigma_sign[28] = {0x0ffffff8,0x0ffffff8,0x07c00038,0x03e00
     0x00f80018,0x007c0000,0x003e0000,0x001f0000,0x000f8000,0x0007c000,0x0003e000,0x0001f000,
     0x0000f800,0x0000f800,0x0001f000,0x0003e000,0x0007c000,0x000f8000,0x001f0000,0x003e0000,
     0x007c0000,0x00f80018,0x01f00018,0x03e00018,0x07c00038,0x0ffffff8,0x0ffffff8};
+/* Π, in the same place: a bar over two feet, each with its serif (V210CASUI) */
+static uint32_t pi_row(int r) { return r < 2 || r > 25 ? (r < 2 ? 0x0ffffff8 : 0x0fe003f8) : r < 4 ? 0x03e003e0 : 0x01c001c0; }
 /* d/dx(f)|x=a (measured, d/dx(x²)|x=): "d" over "dx" as a fraction (bar 43
    wide), "(" at x+44, f at x+62, ")" after f; a bar 3 px wide 17 px after
    ")" from L to L+33; "x=" in the small font 8 px after the bar on a line
@@ -1010,6 +1082,26 @@ static int pow_rise(item_t const *it, expr_t const *ce)
 /* Σ (V110AUDITGRAPH, measured with x=1, A=1, x=10, 1/2 and empty limits): the sign (25 px) and the upper limit are centred over
    "var=start", which starts at x + 1; f's bracket follows the widest of them */
 typedef struct { int low, eq, start, sign, top, f, ly, uy, up, down; } sumgeom_t;
+/* V210CASUI: lim: the word, under it "x→0" (small), then f in brackets. low, eq, start: the letter, the arrow, the value; sign: the word; top: the
+   small row's width */
+static sumgeom_t lim_geom(item_t const *it)
+{
+    int bw, bu, bd, cw, cu, cd;
+    m2_measure(it->b, &bw, &bu, &bd);
+    m2_measure(it->c, &cw, &cu, &cd);
+    int lw = bw + SMALL_ADV + cw, t = lw > LOG_W ? lw : LOG_W;
+    sumgeom_t g = { 0 };
+    g.low = (t - lw) / 2;
+    g.eq = g.low + bw;
+    g.start = g.eq + SMALL_ADV;
+    g.sign = (t - LOG_W) / 2;
+    g.f = t;
+    if(bu < cu) bu = cu;
+    if(bd < cd) bd = cd;
+    g.ly = 21 + bu;
+    g.down = g.ly + bd;
+    return g;
+}
 static sumgeom_t sum_geom(item_t const *it)
 {
     int bw, bu, bd, cw, cu, cd, dw, du, dd;
@@ -1126,6 +1218,13 @@ static void measure_item_(item_t const *it, expr_t const *ce, int *w, int *up, i
         m2_measure(it->a, &aw, &au, &ad);
         *w = aw + 15; *up = au + 4; *down = ad;
         break;
+    case IT_NOTE: {
+        m2_measure(it->a, &aw, &au, &ad);
+        int const nd = it->code, low = nd == ND_SUB || nd == ND_LIM ? note_low(it, ce) : 0;
+        *w = nd == ND_LIM && lim_wide(ce) > aw ? lim_wide(ce) + 4 : aw + (nd == ND_LIM ? 4 : 0);
+        *up = nd == ND_SUB ? 0 : nd == ND_LIM || nd == ND_LINE || nd == ND_DET ? (nd == ND_LIM ? 0 : au) : au + 3;
+        *down = low ? low + ad - 1 : nd == ND_LINE ? ad + 2 : ad;
+        break; }
     case IT_SUM: {
         sumgeom_t g = sum_geom(it);
         m2_measure(it->a, &aw, &au, &ad);
@@ -1133,20 +1232,31 @@ static void measure_item_(item_t const *it, expr_t const *ce, int *w, int *up, i
         *up = g.up; if(au > *up) *up = au;
         *down = g.down; if(ad > *down) *down = ad;
         break; }
+    case IT_LIM: {
+        sumgeom_t g = lim_geom(it);
+        m2_measure(it->a, &aw, &au, &ad);
+        *w = g.f + BIG_ADV + aw + BIG_ADV + 1;
+        *up = au;
+        *down = g.down; if(ad > *down) *down = ad;
+        break; }
     case IT_DERIV:                          /* code 2: the second derivative */
         m2_measure(it->a, &aw, &au, &ad);
-        m2_measure(it->b, &bw, &bu, &bd);
-        *w = 62 + aw + 17 + 3 + 6 + 23 + bw + 2 + (it->code == 2 ? BIG_ADV : 0);
+        bw = bd = 0;
+        if(it->b) m2_measure(it->b, &bw, &bu, &bd);
+        *w = 62 + aw + 17 + (it->b ? 3 + 6 + 23 + bw + 2 : 3) + (it->code >= 2 ? BIG_ADV : 0);
         *up = 15; if(au > *up) *up = au;
         *down = 35; if(19 + bd > *down) *down = 19 + bd; if(ad > *down) *down = ad;   /* the result under it: measured */
+        if(it->d && !(it->d->small && it->d->n == 1)) { m2_measure(it->d, &bw, &bu, &bd); *w += bw - BIG_ADV; }           /* V210CASUI */
         break;
     case IT_INTEG: {
-        int cw, cu, cd;
+        int cw, cu, cd, dw = BIG_ADV;
         m2_measure(it->a, &aw, &au, &ad);
+        if(it->d) { m2_measure(it->d, &dw, &bu, &bd); if(bd > ad) ad = bd; if(it->d->small) dw -= BIG_ADV - SMALL_ADV; }     /* V210CASUI: its own letter (and its d as small as it); no limits */
+        if(!it->b) { *w = INT_LIM_X + 2 + aw + BIG_ADV + dw; *up = au > 15 ? au : 15; *down = ad > 33 ? ad : 33; break; }
         m2_measure(it->b, &bw, &bu, &bd);
         m2_measure(it->c, &cw, &cu, &cd);
         int lw = bw > cw ? bw : cw;
-        *w = INT_LIM_X + lw + 2 + aw + 2 * BIG_ADV;
+        *w = INT_LIM_X + lw + 2 + aw + BIG_ADV + dw;
         *up = 15 + cu + below(it->c, cd); if(au > *up) *up = au;
         *down = 18 + bu + bd; if(ad > *down) *down = ad;    /* measured: the line ends 2 rows above the lower box */
         break; }
@@ -1707,13 +1817,31 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
             }
             m2_draw(it->a, x + ABS_IN, L, c);
             break; }
+        case IT_NOTE: {
+            int aw, au, ad, nd = it->code;
+            m2_measure(it->a, &aw, &au, &ad);
+            if(nd == ND_BAR) { hline(x + 1, x + aw - 2, L - au - 2); hline(x + 1, x + aw - 2, L - au - 1); }
+            if(nd == ND_LINE) { hline(x + 1, x + aw - 2, L + ad + 1); hline(x + 1, x + aw - 2, L + ad); }
+            if(nd == ND_DOT || nd == ND_DOTS) for(int k = 0; k < (nd == ND_DOTS ? 2 : 1); k++) {
+                int const X = x + aw / 2 - 1 + (nd == ND_DOTS ? k * 7 - 4 : 0), one = it->a->n == 1 && it->a->it[0].kind == IT_CHAR ? it->a->it[0].code : 0;
+                int const Y = L - au + ((one >= 'a' && one <= 'z') || one == 0x90 ? e->small ? 0 : 1 : -3);      /* (over a small letter: nearer) */
+                for(int r = 0; r < 3; r++) hline(X, X + 2, Y + r);
+            }
+            if(nd == ND_LIM) {
+                int xx = x + (w - 4 - lim_wide(e)) / 2;
+                for(char const *q = "lim"; *q; q++) xx += glyph(xx, L, *q, char_small(e));
+            }
+            if(nd == ND_DET) det_bars = true;
+            m2_draw(it->a, nd == ND_LIM ? x + (w - 4 - aw) / 2 : x, nd == ND_SUB || nd == ND_LIM ? L + note_low(it, e) : L, c);
+            det_bars = false;
+            break; }
         case IT_SUM: {
             int aw, au, ad;
             sumgeom_t g = sum_geom(it);
             m2_measure(it->a, &aw, &au, &ad);
             for(int r = 0; r < 28; r++)
                 for(int b = 0; b < 32; b++)
-                    if((sigma_sign[r] >> (31 - b)) & 1) px(x + g.sign - 4 + b, L - 4 + r);
+                    if(((it->code == 1 ? pi_row(r) : sigma_sign[r]) >> (31 - b)) & 1) px(x + g.sign - 4 + b, L - 4 + r);
             m2_draw(it->d, x + g.top, L - g.uy, c);
             m2_draw(it->b, x + g.low, L + g.ly, c);
             glyph(x + g.eq, L + g.ly, '=', char_small(it->b));
@@ -1725,25 +1853,44 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
             stretch_top = -1000;
             m2_draw(it->a, x + g.f + BIG_ADV, L, c);
             break; }
-        case IT_DERIV: {
-            int aw, au, ad, bw, bu, bd;
+        case IT_LIM: {
+            int aw, au, ad;
+            sumgeom_t g = lim_geom(it);
             m2_measure(it->a, &aw, &au, &ad);
-            m2_measure(it->b, &bw, &bu, &bd);
+            int xx = x + g.sign;
+            xx += glyph(xx, L, 'l', false);
+            xx += glyph(xx, L, 'i', false);
+            glyph(xx, L, 'm', false);
+            m2_draw(it->b, x + g.low, L + g.ly, c);
+            glyph(x + g.eq, L + g.ly, 0xE691, true);
+            m2_draw(it->c, x + g.start, L + g.ly, c);
+            if(au > 0 || ad > 21) { stretch_top = L - au; stretch_bot = L + ad; }
+            glyph(x + g.f, L, '(', false);
+            glyph(x + g.f + BIG_ADV + aw, L, ')', false);
+            stretch_top = -1000;
+            m2_draw(it->a, x + g.f + BIG_ADV, L, c);
+            break; }
+        case IT_DERIV: {
+            int aw, au, ad, vw = BIG_ADV, bu, bd;
+            m2_measure(it->a, &aw, &au, &ad);
+            if(it->d && !(it->d->small && it->d->n == 1)) m2_measure(it->d, &vw, &bu, &bd);        /* V210CASUI: the letter it is by */
             /* d/dx as a fraction: bar x+1..x+43, "d" centred above, "dx" below.
                The second derivative (measured): the bar one cell longer, a
                "²" after "d" and after "dx", the rest one cell further right */
-            int T = L - AXIS, two = it->code == 2 ? BIG_ADV : 0;
+            int T = L - AXIS, two = it->code >= 2 ? BIG_ADV : 0, wide = vw - BIG_ADV;
             glyph(x + 1 + (43 - 18 - 1) / 2, T + 1, 'd', false);
-            hline(x + 1, x + 43 + two, T + 25);
-            hline(x + 1, x + 43 + two, T + 26);
+            hline(x + 1, x + 43 + two + wide, T + 25);
+            hline(x + 1, x + 43 + two + wide, T + 26);
             glyph(x + 1 + (43 - 36 - 1) / 2, T + 30, 'd', false);
-            glyph(x + 1 + (43 - 36 - 1) / 2 + 18, T + 30, 0x90, false);
+            if(it->d && it->d->small && it->d->n == 1 && it->d->it[0].kind == IT_CHAR) glyph(x + 1 + (43 - 36 - 1) / 2 + 18, T + 30, m2_shown_code(it->d, 0), false);      /* (in small letters the fraction stays big: its letter too) */
+            else if(it->d) m2_draw(it->d, x + 1 + (43 - 36 - 1) / 2 + 18, T + 30, c);
+            else glyph(x + 1 + (43 - 36 - 1) / 2 + 18, T + 30, 0x90, false);
             if(two) {
-                glyph(x + 31, T + 1, 0xE5C2, false);
-                glyph(x + 40, T + 30, 0xE5C2, false);
-                x += two;
-                w -= two;
+                glyph(x + 31, T + 1, 0xE5C0 + it->code, false);
+                glyph(x + 40 + wide, T + 30, 0xE5C0 + it->code, false);
             }
+            x += two + wide;
+            w -= two + wide;
             /* (f), the brackets stretched over f */
             int fu = au, fd = ad;
             if(fu > 0 || fd > 21) { stretch_top = L - fu; stretch_bot = L + fd; }
@@ -1751,33 +1898,36 @@ static void draw_expr(expr_t const *e, int x, int L, cursor_t const *c)
             glyph(x + 62 + aw, L, ')', false);
             stretch_top = -1000;
             m2_draw(it->a, x + 62, L, c);
+            if(!it->b) { x -= two + wide; w += two + wide; break; }
             int bx = x + 62 + aw + 17;
             for(int k = 0; k < 3; k++) vline(bx + k, L, L + 33);
             int sx = bx + 3 + 6;
-            glyph(sx + 1, L + 17, 0x90, true);
+            glyph(sx + 1, L + 17, it->d && it->d->n && it->d->it[0].kind == IT_CHAR ? m2_shown_code(it->d, 0) : 0x90, true);
             glyph(sx + SMALL_ADV, L + 17, '=', true);
             m2_draw(it->b, sx + 23, L + 17, c);
             break; }
         case IT_INTEG: {
-            int aw, au, ad, bw, bu, bd, cw, cu, cd;
+            int aw, au, ad, bw = 0, bu = 0, bd = 17, cw = 0, cu = 0, cd = 17;
             m2_measure(it->a, &aw, &au, &ad);
-            m2_measure(it->b, &bw, &bu, &bd);
-            m2_measure(it->c, &cw, &cu, &cd);
+            if(it->b) { m2_measure(it->b, &bw, &bu, &bd); m2_measure(it->c, &cw, &cu, &cd); }
             int lw = bw > cw ? bw : cw;
             /* V110AUDITGRAPH (measured, ∫ from 0 to π/2 and from 1/2 to 1): a taller limit lengthens the sign on its side */
-            int over = cu + below(it->c, cd), under = bu + bd - 17;
+            int over = it->b ? cu + below(it->c, cd) : 0, under = bu + bd - 17;
             for(int r = -over; r < 47 + under; r++) {
                 int s = r < 15 - over ? r + over : r < 15 ? 15 : r < 30 ? r : r < 30 + under ? 30 : r - under;
                 for(int b = 0; b < 18; b++)
                     if((integral_sign[s] >> (17 - b)) & 1) px(x + b, L - 15 + r);
             }
-            m2_draw(it->c, x + INT_LIM_X, L - 15 - below(it->c, cd), c);
-            m2_draw(it->b, x + INT_LIM_X, L + 20 + bu, c);
+            if(it->b) {
+                m2_draw(it->c, x + INT_LIM_X, L - 15 - below(it->c, cd), c);
+                m2_draw(it->b, x + INT_LIM_X, L + 20 + bu, c);
+            }
             int xx = x + INT_LIM_X + lw + 2;
             m2_draw(it->a, xx, L, c);
             xx += aw;
-            xx += glyph(xx, L, 'd', false);
-            glyph(xx, L, 0x90, false);
+            xx += glyph(xx, L, 'd', it->d ? char_small(it->d) : 0);
+            if(it->d) m2_draw(it->d, xx, L, c);
+            else glyph(xx, L, 0x90, false);
             break; }
         case IT_POWB: {
             int aw, au, ad;
@@ -1959,8 +2109,17 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             n = ascii_expr(it->a, out, n, size);
             n = put(out, n, size, ")");
             break;
+        case IT_LIM:
+            n = put(out, n, size, "limit(");
+            n = ascii_expr(it->a, out, n, size);
+            n = put(out, n, size, ",");
+            n = ascii_expr(it->b, out, n, size);
+            n = put(out, n, size, ",");
+            n = ascii_expr(it->c, out, n, size);
+            n = put(out, n, size, ")");
+            break;
         case IT_SUM:
-            n = put(out, n, size, "sigma(");
+            n = put(out, n, size, it->code == 1 ? "product(" : "sigma(");
             n = ascii_expr(it->a, out, n, size);
             n = put(out, n, size, ",");
             n = ascii_expr(it->b, out, n, size);
@@ -1971,6 +2130,15 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             n = put(out, n, size, ")");
             break;
         case IT_DERIV:
+            if(it->d) {                     /* V210CASUI: diff(f,t,3), as it is written on one line */
+                n = put(out, n, size, "diff(");
+                n = ascii_expr(it->a, out, n, size);
+                n = put(out, n, size, ",");
+                n = ascii_expr(it->d, out, n, size);
+                if(it->code >= 2) { char o[4] = { ',', (char)('0' + it->code), 0 }; n = put(out, n, size, o); }
+                n = put(out, n, size, ")");
+                break;
+            }
             n = put(out, n, size, it->code == 2 ? "deriv2(" : "deriv(");
             n = ascii_expr(it->a, out, n, size);
             n = put(out, n, size, ",");
@@ -1978,12 +2146,15 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             n = put(out, n, size, ")");
             break;
         case IT_INTEG:
-            n = put(out, n, size, "integ(");
+            n = put(out, n, size, it->d ? "integrate(" : "integ(");
             n = ascii_expr(it->a, out, n, size);
-            n = put(out, n, size, ",");
-            n = ascii_expr(it->b, out, n, size);
-            n = put(out, n, size, ",");
-            n = ascii_expr(it->c, out, n, size);
+            if(it->d) { n = put(out, n, size, ","); n = ascii_expr(it->d, out, n, size); }
+            if(it->b) {
+                n = put(out, n, size, ",");
+                n = ascii_expr(it->b, out, n, size);
+                n = put(out, n, size, ",");
+                n = ascii_expr(it->c, out, n, size);
+            }
             n = put(out, n, size, ")");
             break;
         case IT_ABS:
@@ -1991,6 +2162,7 @@ static int ascii_expr(expr_t const *e, char *out, int n, int size)
             n = ascii_expr(it->a, out, n, size);
             n = put(out, n, size, ")");
             break;
+        case IT_NOTE: n = ascii_expr(it->a, out, n, size); break;
         case IT_POWB:
             n = put(out, n, size, "(");
             n = ascii_expr(it->a, out, n, size);

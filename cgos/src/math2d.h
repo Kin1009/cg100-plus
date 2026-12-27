@@ -21,7 +21,15 @@ typedef enum {
     IT_SUM,     /* Σ over b = c .. d of (a) */
     IT_GRID,    /* a matrix: code = rows << 8 | columns, a holds rows x columns IT_CELL */
     IT_CELL,    /* one entry (a), only inside an IT_GRID's a */
+    IT_LIM,     /* V210CASUI: lim of (a) as b goes to c; a + or - at c's end: from that side only */
+    IT_NOTE,    /* V210NOTES: what only a note writes: code, one of ND_ below, and a. Never typed, never worked out */
 } itemkind_t;
+/* V210CASUI: what the CAS writes with a letter of its own (d): m2_insert_template takes these too. The items: IT_INTEG without b and c has no
+   limits, with d it is d of that letter; IT_DERIV with d is d/d of that letter (code: how many times, 2 to 9), without b not at a point;
+   IT_SUM with code 1 is a product */
+enum { M2_INT = 32, M2_INTLIM, M2_DIFF, M2_DIFFAT, M2_PROD };
+enum { ND_BAR, ND_DOT, ND_DOTS, ND_LINE, ND_SUB, ND_LIM, ND_DET };      /* a line, a dot, two dots over a; a line under it (a vector); a below the
+                                                                           line; lim and a under it; a matrix between the bars of a determinant */
 
 /* Tokens: several characters typed and deleted as one (sin(, Ans...) */
 #define TOK_BASE 0xF000
@@ -71,9 +79,11 @@ void m2_insert_capture(cursor_t *c, int kind);
 void m2_insert_expr(cursor_t *c, expr_t const *src);
 void m2_insert_sqrt(cursor_t *c);
 void m2_insert_pow(cursor_t *c, char const *exp);         /* exp NULL: empty */
+void m2_insert_note(cursor_t *c, int nd, expr_t const *a);        /* an IT_NOTE; the cursor goes behind it */
 /* A rows x cols matrix template (at most 255 each); the cursor goes in its first entry */
 void m2_insert_grid(cursor_t *c, int rows, int cols);
 expr_t *m2_grid_cell(item_t const *grid, int i);           /* row by row */
+expr_t *m2_own_letter(item_t const *it);                   /* V210CASUI: the box with the letter an integral, d/dx, sum, limit is for; NULL: none (an integral, d/dx: x) */
 void m2_delete(cursor_t *c);
 void m2_left(cursor_t *c);
 void m2_right(cursor_t *c);
@@ -162,6 +172,12 @@ void m2_set_small(expr_t *e);                   /* UX4: all of it in the small s
 extern bool m2_small_mid;
 extern bool m2_small_line;              /* V110MATHS1: a Working line: fractions inside fractions level with their row */
 char const *m2_token_text(uint16_t code);
+/* V210CASUI (casnames.c): a CAS command, "factor(", as one item: the Catalog's where it has one, else one of these; 0: there is none */
+#define TOK_CAS 0xF400
+extern bool m2_sum_letter;     /* V210CASUI: the CAS app is open: a command's letters are drawn as its name (cas_spelled); a sum's letter is passed and replaced as an integral's is (in the CAS; Casio's Σ has a box like any other) */
+uint16_t cas_token(char const *name, int n);                /* name[0..n-1]: without its bracket */
+uint32_t cas_spelled(char const *t, int n);                 /* which of these letters spell a command, or its beginning: a bit each */
+char const *cas_token_name(uint16_t code);                  /* ... of one of TOK_CAS's; NULL: there is none */
 int m2_small_ink(uint16_t code, int *x0);                         /* V101SHEET: a glyph's inked columns */
 void m2_small_char(int x, int y, uint16_t code, uint16_t c);     /* BASEN1: the small maths font, cell top left at x, y (frame) */        /* a token's letters (sin( ...) */
 /* HIST1: the cursor for offset off of m2_to_ascii's text (where the evaluator stopped at an

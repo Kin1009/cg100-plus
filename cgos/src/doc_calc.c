@@ -138,9 +138,10 @@ static bool names(live_t *l, expr_t const *e, int from, uint32_t own)
         }
         uint32_t in = own;
         int len;
-        if(it->kind == IT_INTEG || it->kind == IT_DERIV) in |= 1u << 26;
-        if(it->kind == IT_SUM && it->b && dc_name_at(it->b, 0, &len) >= 0) in |= 1u << dc_name_at(it->b, 0, &len) / NUMS;
-        if(!names(l, it->a, 0, in) || !names(l, it->b, 0, it->kind == IT_SUM ? in : own) || !names(l, it->c, 0, own) || !names(l, it->d, 0, own)) return false;
+        expr_t const *box = m2_own_letter(it), *part[4] = { it->a, it->b, it->c, it->d };
+        if((it->kind == IT_INTEG || it->kind == IT_DERIV) && !box) in |= 1u << 26;
+        if(box && dc_name_at(box, 0, &len) >= 0) in |= 1u << dc_name_at(box, 0, &len) / NUMS;
+        for(int k = 0; k < 4; k++) if(!names(l, part[k], 0, !k || part[k] == box ? in : own)) return false;
     }
     return true;
 }
@@ -318,8 +319,9 @@ static uint32_t free_letters(expr_t const *e, uint32_t own)
         int l = it->kind == IT_CHAR ? letter_of(it->code) : -1;
         if(l >= 0) m |= 1u << l;
         if(it->kind == IT_CHAR) continue;
-        uint32_t in = it->kind == IT_INTEG || it->kind == IT_DERIV ? 1u << 26 : it->kind == IT_SUM ? letters_in(it->b) : 0;
-        m |= free_letters(it->a, in) | free_letters(it->b, it->kind == IT_SUM ? in : 0) | free_letters(it->c, 0) | free_letters(it->d, 0);
+        expr_t const *box = m2_own_letter(it), *part[4] = { it->a, it->b, it->c, it->d };
+        uint32_t in = box ? letters_in(box) : it->kind == IT_INTEG || it->kind == IT_DERIV ? 1u << 26 : 0;
+        for(int k = 0; k < 4; k++) m |= free_letters(part[k], !k || part[k] == box ? in : 0);
     }
     return m & ~own;
 }
@@ -356,10 +358,11 @@ static expr_t *inst(expr_t const *e, int a, int b, int line, bind_t const *bi, i
             expr_t *s[4] = { one->it[0].a, one->it[0].b, one->it[0].c, one->it[0].d };
             bind_t own = { -1, NULL, 0, bi };
             int len;
-            if(it->kind == IT_INTEG || it->kind == IT_DERIV) own.name = N_X;
-            if(it->kind == IT_SUM && it->b) { own.name = dc_name_at(it->b, 0, &len); if(own.name >= 0) own.name -= own.name % NUMS; }
+            expr_t const *box = m2_own_letter(&one->it[0]);
+            if((it->kind == IT_INTEG || it->kind == IT_DERIV) && !box) own.name = N_X;
+            if(box) { own.name = dc_name_at(box, 0, &len); if(own.name >= 0) own.name -= own.name % NUMS; }
             for(int k = 0; k < 4 && !failed; k++) if(s[k]) {
-                bool in = own.name >= 0 && (k == 0 || (k == 1 && it->kind == IT_SUM));
+                bool in = own.name >= 0 && (k == 0 || s[k] == box);
                 expr_t *x = inst(s[k], 0, s[k]->n, line, in ? &own : bi, depth + 1);
                 m2_clear(s[k]);
                 if(x) { put_expr(s[k], x); m2_free(x); }
@@ -495,7 +498,7 @@ static void inner_letters(expr_t const *e)
     for(int i = 0; e && i < e->n; i++) {
         item_t const *it = &e->it[i];
         if(it->kind == IT_CHAR) continue;
-        if(it->kind == IT_SUM) inner |= letters_in(it->b);
+        if(m2_own_letter(it)) inner |= letters_in(m2_own_letter(it));
         inner_letters(it->a); inner_letters(it->b); inner_letters(it->c); inner_letters(it->d);
     }
 }

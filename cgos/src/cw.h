@@ -55,6 +55,8 @@ wx w_read(char const *t);                   /* giac's text; 0: it can't be read 
 /* a typed line. 0: a Syntax ERROR, *at where */
 wx w_line(expr_t const *e, cursor_t *at);
 extern char w_unknown[24];                  /* ... because this name before a bracket is no command; "": something else */
+void cwd_put(char const *name, char *w, int size);      /* cw_calc.c: what a command chosen by its name types */
+extern uint32_t w_funcs;                    /* letters defined as functions: p(3) is no product */
 extern wx (*w_ans)(void);                   /* what Ans is */
 void w_show(wx a, expr_t *out);             /* 2D, appended to out */
 wx w_tidy(wx a);                            /* one fraction for each term, whole numbers multiplied out and cancelled: the same value */
@@ -97,6 +99,8 @@ typedef struct {
     bool approx;                /* a decimal that is no exact answer */
     bool own;                   /* CG100+'s own symbolic maths answered */
 } cw_out_t;
+extern bool cw_cplx;                                        /* Complex Mode isn't Real (the CAS app's): a polynomial's equation has all its solutions */
+bool cw_ordinary(wx a);                                     /* no command in it, only functions of numbers */
 void cw_work(wx line, expr_t const *typed, cw_out_t *r);     /* between work_begin() and work_end() */
 wx cw_decimal(wx a);                                        /* 10 figures; 0: none */
 /* CG100+'s own Working for a line with that answer, if it does the same sum: cas_work_rows (cas.h) holds it. */

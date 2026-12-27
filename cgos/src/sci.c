@@ -5,6 +5,7 @@
    needs units, significant figures and a chain of steps written out. This one keeps each equation as a tree, turns it
    round for the one unknown in it and writes what a student writes: the formula, the numbers, the value. */
 #include "sci.h"
+#include "notes.h"
 #include "board.h"
 #include "coldstr.h"
 #include "parts.h"
@@ -1672,6 +1673,7 @@ static int page_set(char const *title, char const *const *page, char const *note
     return 0;
 }
 static bool find_here(void);
+static bool topic_here(note_hit_t *h);
 /* from: the line of its text (V200SUBJSEARCH) that is to be the first on show; 0: from its title on */
 static bool read_page(char const *title, char const *const *page, char const *note, int from)
 {
@@ -2195,10 +2197,12 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
 
 static bool tools(bool result)              /* true: HOME */
 {
-    popitem_t p[4];
-    int act[4], n = 0;
+    popitem_t p[5];
+    int act[5], n = 0;
+    note_hit_t topic;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
+    if(notes_lead(false, F->name, &topic)) { p[n] = (popitem_t){ "Topic Notes", NULL, 0 }; act[n++] = 4; }      /* V210NOTES */
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
     p[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 3;       /* V200SUBJSEARCH: (CATALOG on a number's row is Casio's Catalog) */
     int r = popup_list("Tools", p, n, 0, result ? draw_result : draw_form);
@@ -2206,6 +2210,7 @@ static bool tools(bool result)              /* true: HOME */
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
     if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
     if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
+    if(act[r] == 4) return topic_here(&topic);
     if(act[r] == 2) {
         F->graph();
         dupdate();
@@ -2511,17 +2516,10 @@ static bool topic_open(int g)
 }
 /* CATALOG in the subject's lists, its pages and forms. What is found opens over this screen with the same variables, so they are put back;
    a result is worked out again */
-static bool find_here(void)
+static uint8_t const sj_of[] = { SJ_CHEM, SJ_BIO, SJ_PHYS, SJ_GCSE };
+static bool over_this(bool (*open)(void *), void *arg)
 {
     int const s = subject_of(ls);
-    find_t *f = calloc(1, sizeof *f);
-    if(!f || s == NSUBJ) { free(f); return false; }
-    static uint8_t const sj[] = { SJ_CHEM, SJ_BIO, SJ_PHYS, SJ_GCSE };
-    f->subject = sj[s];
-    f->name = subjects[sj[s]].name;
-    f->first = first_id(s);
-    f->open = topic_open;
-    for(int g = 0; g < ls->ngroups; g++) find_topic(f, ls->groups[g].name, ls->groups[g].n);
     sci_form_t const *F0 = F;
     sci_group_t const *lg0 = lg;
     state_t *S0 = S;
@@ -2529,8 +2527,7 @@ static bool find_here(void)
     bool const result = rr != NULL;
     rows_free();
     out_clear();
-    bool home = find_in_subject(f);
-    free(f);
+    bool home = open(arg);
     LATE_TAKE(subj[s].pack);                /* (another part may have had its memory) */
     if(!sci_open_now(s)) return true;
     ls = subj[s].s; lg = lg0; F = F0; S = S0;
@@ -2538,6 +2535,26 @@ static bool find_here(void)
     if(result && !home) { items(); execute(); line = line0; rtop = top0; }
     return home;
 }
+static bool open_find(void *f) { return find_in_subject(f); }
+static bool find_here(void)
+{
+    int const s = subject_of(ls);
+    find_t *f = calloc(1, sizeof *f);
+    if(!f || s == NSUBJ) { free(f); return false; }
+    f->subject = sj_of[s];
+    f->name = subjects[sj_of[s]].name;
+    f->first = first_id(s);
+    f->open = topic_open;
+    for(int g = 0; g < ls->ngroups; g++) find_topic(f, ls->groups[g].name, ls->groups[g].n);
+    bool const home = over_this(open_find, f);
+    free(f);
+    return home;
+}
+/* V210NOTES: the subject's notes, the first row of its list while they are there; and the topic a form belongs to, in its TOOLS */
+static bool open_notes(void *s) { return notes_run(*(int *)s); }
+static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
+static bool topic_here(note_hit_t *h) { return over_this(open_topic, h); }
+static char const *group_row(int i, bool list) { return i ? group_name(i - 1, list) : "Notes"; }
 bool sci_run(sci_subject_t const *which)
 {
     LATE(sci);
@@ -2545,10 +2562,11 @@ bool sci_run(sci_subject_t const *which)
 #ifdef M2_HOST
     if(getenv("SIM_SCIDUMP")) dump();
 #endif
+    static bool gn;                         /* V210NOTES: "Notes" is lit */
     static int g, gt, at, top, deep;       /* HOME left it: 0 in the topics, 1 in a topic's forms, 2 in a form */
     static int was_s = -1;
     int s = subject_of(which), in = db_resume && was_s == s ? deep : 0;
-    if(!db_resume || was_s != s) g = gt = at = top = 0;
+    if(!db_resume || was_s != s) g = gt = at = top = 0, gn = true;
     db_resume = false;
     was_s = s;
     if(s == NSUBJ) return false;
@@ -2558,9 +2576,14 @@ bool sci_run(sci_subject_t const *which)
     while(1) {
         if(!in) {
             menu_find = find_here;
-            int p = menu_list(ls->name, group_name, ls->ngroups, &g, &gt);
+            bool const notes = notes_there(sj_of[s]);
+            int row = notes ? gn ? 0 : g + 1 : g;
+            int p = menu_list(ls->name, notes ? group_row : group_name, ls->ngroups + notes, &row, &gt);
             deep = 0;
+            gn = notes && !row;
+            if(!gn) g = row - notes;
             if(p < 0) return closed(p == -2);
+            if(gn) { if(over_this(open_notes, &(int){ sj_of[s] })) return closed(true); continue; }
             at = top = 0;
         }
         while(1) {

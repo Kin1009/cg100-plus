@@ -4237,6 +4237,8 @@ C: a third point, for the angle\nat A and the area (empty: none)	C: um terceiro 
 C: only cos is +	C: só cos é +
 C: the other end of CD	C: o outro extremo de CD
 CA.CB=0: right angle at C	CA.CB=0: ângulo reto em C
+CAS Pages	Páginas CAS
+CAS works in radians	CAS trabalha em radianos
 CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Álgebra e CATALOG > Análise contêm os comandos do CG100+
 CD is never parallel to it	CD nunca é paralelo a ele
 CD is parallel to	CD é paralelo a
@@ -7095,6 +7097,7 @@ For an answer where the light goes in, start with that side	Para uma resposta on
 For answers CG100+ can't find by itself: harder	Para o que o CG100+ não acha sozinho:
 For any other value: one point	Para qualquer outro valor: um ponto
 For any p, P(%s) = %s	Para qualquer p, P(%s) = %s
+For degrees type 30° (SHIFT +)	Em graus, escreva 30° (SHIFT +)
 For degrees: SETTINGS, Angle, Degree	Para graus: SETTINGS, Ângulo, Graus
 For each side or angle you know is equal, pick why	Para cada lado ou ângulo que sabe ser igual, escolha porquê
 For every term to be the first one	Para cada termo ser o primeiro
@@ -11412,6 +11415,22 @@ Not with exact values:\nleave this empty	Não com valores exatos:\ndeixe isto va
 Note (.md)	Nota (.md)
 Notes	Notas
 Notes in these letters	Notas com estas letras
+%s: Notes	%s: notas
+%s  %s notes	%s  Notas %s
+  Notes	  Notas
+Can't open this	Impossível abrir
+Topic Notes	Notas do tema
+Notes on HOME	Notas no HOME
+Learn	Saber
+Contents	Conteúdo
+Show the Answers	Mostrar respostas
+Cover the Answers	Tapar as respostas
+Search All Notes	Procurar nas notas
+Can't open this note	Impossível abrir esta nota
+Can't open the notes	Impossível abrir as notas
+Its file is damaged, or there is	O ficheiro está danificado, ou há
+Their file is damaged, or there is	O ficheiro está danificado, ou há
+Note	Nota
 Nothing	Nada
 Nothing else	Nada mais
 Nothing found from this formula	Nada achado com esta fórmula

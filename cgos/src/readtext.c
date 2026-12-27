@@ -50,6 +50,20 @@ int rt_width(char const *s, bool bold)
     return smooth ? run(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_MENU, s) + bold;
 }
 
+static bool small;
+void rt_label_page(void) { small = os_extras && set_v[SI_SMOOTHTEXT] && PART_QUIET(rfs); }
+int rt_label(int x, int y, uint16_t color, char const *s, bool bold)
+{
+#ifdef M2_HOST
+    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+#endif
+    if(small) return rfont_s(x, y + base[RT_SMALL], color, s, bold, 1);
+    os_text_raw(x, y, OSF_NARROW, color, s);
+    if(bold) os_text_raw(x + 1, y, OSF_NARROW, color, s);
+    return os_text_raw_width(OSF_NARROW, s) + bold;
+}
+int rt_label_width(char const *s, bool bold) { return small ? rfont_s(0, 0, 0, s, bold, 0) : os_text_raw_width(OSF_NARROW, s) + bold; }
+
 static bool set_size(int s)
 {
     if(s < 0 || s >= RT_SIZES || s == rt_size()) return false;
