@@ -11,9 +11,9 @@ TC=${CG_TOOLCHAIN:-${CG100_TOOLCHAIN:-$HOME/.local/share/cg100-toolchain}}
 TC=$(cd "$TC" && pwd -P)
 export PATH=$TC/bin:$PATH
 cd "$(dirname "$0")/${1:?usage: ./build.sh <addin-folder>}"
-# two builds at a time on this computer, whichever checkouts they are in (CG_BUILDS; 0: as many as come): each takes every CPU, and more
-# of them at once only wait for each other and make the suites run out of time
-[ -n "${CG_SLOT:-}" ] || exec python3 ../tools/cgcache.py run build "${CG_BUILDS:-2}" ../build.sh "$@"
+# one build at a time on this computer, whichever checkouts they are in (CG_BUILDS; 0: as many as come), with as many jobs as CPUs are free
+# (tools/cgcache.py; CG_JOBS): more at once only wait for each other and make the suites run out of time
+[ -n "${CG_SLOT:-}" ] || exec python3 ../tools/cgcache.py run build "${CG_BUILDS:-1}" ../build.sh "$@"
 shift
 if [ -x ./build.sh ]; then TC="$TC/bin/sh-elf-" exec ./build.sh "$@"; fi    # V210CG50: cg50/ has no gint and its own way
 if [ -f build-cg/CMakeCache.txt ] && ! grep -q "=$TC/" build-cg/CMakeCache.txt; then
@@ -33,7 +33,8 @@ if command -v ccache >/dev/null 2>&1 && [ -z "${CG_NO_CCACHE:-}" ]; then
     export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache CCACHE_NOHASHDIR=1 CCACHE_BASEDIR=${PWD%/*}    # (the same file in another worktree is the same: its paths count from here)
     if [ -f build-cg/CMakeCache.txt ] && ! grep -q "COMPILER_LAUNCHER.*ccache" build-cg/CMakeCache.txt; then rm -rf build-cg; fi
 fi
-export CMAKE_BUILD_PARALLEL_LEVEL=${CG_JOBS:-8} MAKEFLAGS=-j${CG_JOBS:-8}
+export CG_JOBS=${CG_JOBS:-$([ -n "${CG_CPU:-}" ] && echo 2 || echo 8)}      # (in a suite: two)
+export CMAKE_BUILD_PARALLEL_LEVEL=$CG_JOBS MAKEFLAGS=-j$CG_JOBS
 mkdir -p build-cg
 python3 ../tools/cgcache.py seed "$(basename "$PWD")" "$PWD/build-cg/lto"      # (a new folder's first link: the parts another folder compiled)
 id="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo nogit)-$(git describe --always --dirty --abbrev=7 2>/dev/null || echo 0)-$(date +%m%d-%H%M)"

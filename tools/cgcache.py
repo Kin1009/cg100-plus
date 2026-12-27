@@ -4,15 +4,17 @@ start with an empty cache).
     $CG_CACHE, else ~/Library/Caches/cg100 (macOS), ~/.cache/cg100: ~ is the user's real home folder, not $HOME
         pack/     what lib/coldlink.py and cgos/tools/deflate.py packed, under the hash of all that goes in
         lto/      a copy of each add-in's build-cg/lto, for the first link in a new folder
-        slots/    how many builds and suites go at a time, all checkouts together
+        slots/    how many builds, suites and busy programs go at a time, all checkouts together
 CG_NO_CACHE=1: nothing of pack/ and lto/ is read or written.
+CG_CPUS: how many programs may be busy at a time (else one for each CPU; 0, or on GitHub: no limit).
 
     eval "$(tools/cgcache.py env)"          ccache's folder and settings: the user's own, for a build whose $HOME is another
     tools/cgcache.py seed ADDIN DIR         fills an empty build-cg/lto
     tools/cgcache.py save ADDIN DIR         ... and keeps this one for the next folder
-    tools/cgcache.py run KIND N COMMAND...  waits for one of N places, and is COMMAND from there on
+    tools/cgcache.py run KIND N COMMAND...  waits for one of N places and for CPUs (CG_JOBS, else what is free), and is COMMAND from there on:
+                                            CG_JOBS and SIM_JOBS say how many it got
     tools/cgcache.py stat                   what is there"""
-import contextlib, fcntl, hashlib, os, pwd, shlex, shutil, subprocess, sys, tempfile, time
+import contextlib, fcntl, hashlib, os, pwd, shlex, shutil, subprocess, sys, tempfile, threading, time
 MAC = sys.platform == 'darwin'
 KEEP = 2000                     # packed blocks of a kind: the ones used last stay
 
@@ -103,21 +105,76 @@ def save(name, frm):
 
 
 # ---- places
+def free(kind, n):
+    """one of n places if one is free now, else None"""
+    d = root() + '/slots'
+    os.makedirs(d, exist_ok=True)
+    for i in range(n):
+        f = os.open('%s/%s.%d' % (d, kind, i), os.O_RDWR | os.O_CREAT, 0o666)
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return f
+        except BlockingIOError: os.close(f)
+
+
+def cpus():
+    """how many programs may be busy at a time on this computer, builds and suites of all checkouts together; 0: no limit"""
+    n = os.environ.get('CG_CPUS')
+    return int(n) if n else 0 if os.environ.get('CI') else os.cpu_count() or 4
+
+
+def suites():
+    """how many suites at a time (CG_SUITES). Each is one busy program itself, so some places are left for what they start"""
+    n, c = int(os.environ.get('CG_SUITES') or 0), cpus()
+    if not c: return n or os.cpu_count() or 4
+    return max(1, min(n or c * 3 // 8, c - 1))
+
+
+def cpu(least=1, most=1, wait=None):
+    """places for least to most busy programs: as many as are free within 5 seconds, then what there is. After wait seconds it goes on
+    without (a list of files, to be closed)"""
+    t, got, n = time.time(), [], cpus()
+    most = min(most, n)
+    least = min(least, most)
+    try:
+        while len(got) < most:
+            f = free('cpu', n)
+            if f is not None:
+                got.append(f)
+                continue
+            gone = time.time() - t
+            if len(got) >= least and (most == least or gone > 5) or wait is not None and gone > wait: break
+            time.sleep(.02 if most == 1 else .1)
+    except OSError: pass
+    return got
+
+
+def gate():
+    """in a suite: each program that it runs and waits for (subprocess.run, call, check_call, check_output) has one of the CPUs' places, so
+    a suite's sixteen threads are not sixteen busy programs. The time limit of a run starts when it has its place. After two minutes it
+    runs without one: nothing waits for ever, whatever holds the places. What runs inside such a program (CG_CPU) is not counted again"""
+    if cpus() < 2 or os.environ.get('CG_CPU'): return
+    turn = [threading.Lock()]                   # (one thread of a suite asks, the others wait for it)
+    os.register_at_fork(after_in_child=lambda: turn.__setitem__(0, threading.Lock()))
+    def wrap(f):
+        def g(*a, **k):
+            with turn[0]: got = cpu(wait=120)
+            try: return f(*a, **{**k, 'env': {**(os.environ if k.get('env') is None else k['env']), 'CG_CPU': '1'}})
+            finally:
+                for x in got: os.close(x)
+        return g
+    subprocess.run, subprocess.call = wrap(subprocess.run), wrap(subprocess.call)
+
+
 def slot(kind, n):
     """one of n places, locked on a file (the lock goes when whoever has it ends, however it ends). A place inside a place is free, or a suite
     that builds would wait for itself (CG_SLOT, in the environment of whatever runs in one)"""
     if os.environ.get('CG_SLOT') or n <= 0: return None
-    d = root() + '/slots'
-    try: os.makedirs(d, exist_ok=True)
-    except OSError: return None
     t, told = time.time(), False
     while True:
-        for i in range(n):
-            f = os.open('%s/%s.%d' % (d, kind, i), os.O_RDWR | os.O_CREAT, 0o666)
-            try:
-                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                return f
-            except BlockingIOError: os.close(f)
+        try: f = free(kind, n)
+        except OSError: return None
+        if f is not None: return f
         if not told and time.time() - t > 2:
             told = True
             print('waiting: %d at a time, and other checkouts have them (%s)' % (n, kind), file=sys.stderr, flush=True)
@@ -144,8 +201,16 @@ if __name__ == '__main__':
     if a[:1] == ['env']: print(env())
     elif a[:1] == ['stat']: stat()
     elif a[:1] == ['run'] and len(a) > 3:
-        f = slot(a[1], int(a[2]))
-        if f is not None: os.set_inheritable(f, True)           # (COMMAND has it: the place is free when it ends)
+        have = [slot(a[1], int(a[2]))] if cpus() else []
+        if cpus() and not os.environ.get('CG_CPU'):
+            f = free('suite', 1) if suites() else None          # (while suites run, half: they have time limits)
+            if f is not None: os.close(f)
+            want = int(os.environ.get('CG_JOBS') or (cpus() if f is not None else max(1, cpus() // 2)))
+            got = cpu(min(2, want), want)
+            have += got
+            os.environ.update(CG_CPU='1', CG_JOBS=str(max(1, len(got))), SIM_JOBS=str(max(1, len(got))))
+        for f in have:
+            if f is not None: os.set_inheritable(f, True)       # (COMMAND has them: the places are free when it ends)
         os.environ['CG_SLOT'] = '1'
         os.execvp(a[3], a[3:])
     elif a[:1] in (['seed'], ['save']) and len(a) == 3:

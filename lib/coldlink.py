@@ -23,6 +23,8 @@ with their old names in the add-in: they open the part (cgos/src/parts.c) and go
 and parts/parts.json for whoever sends them."""
 import concurrent.futures, hashlib, importlib.util, json, os, re, shutil, struct, subprocess, sys, zlib
 dfl, cmd = sys.argv[1], sys.argv[2:]
+JOBS = int(os.environ.get('CG_JOBS') or os.cpu_count() or 4)       # (build.sh: what the build may keep busy)
+cmd = ['-flto=%d' % JOBS if c == '-flto=auto' else c for c in cmd]
 if '-o' not in cmd: sys.exit(subprocess.call(cmd))
 out = cmd[cmd.index('-o') + 1]
 gcc = next(c for c in cmd if os.path.basename(c).endswith('gcc'))
@@ -88,14 +90,14 @@ light = {}      # ... and those that other parts name
 reach = {}      # {name of the part: the parts it calls}
 kept_out = {}   # {name of the part: (bytes of its variables in the add-in's static RAM, of all)}
 def side_by_side(f, xs):
-    with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 4) as pool: return list(pool.map(f, xs))
+    with concurrent.futures.ThreadPoolExecutor(JOBS) as pool: return list(pool.map(f, xs))
 
 named_in = {}   # {object: its lines of gcc-nm}
 def nm(o):
     """what is named in an object. All of the link that were not asked about yet, side by side: one program each was most of the link's time"""
     if o not in named_in:
         rest = list(dict.fromkeys([o] + [x for x in objs if x not in named_in]))
-        n = os.cpu_count() or 4
+        n = JOBS
         def ask(some):
             if not some: return
             lines = subprocess.check_output([gcc + '-nm'] + some, text=True).splitlines()

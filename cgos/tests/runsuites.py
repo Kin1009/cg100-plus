@@ -7,7 +7,7 @@ Output of each: out/<suite>.txt. out/cpu.txt gets a line for each: suite, CPU se
 everything it started), seconds by the clock. Each has a temporary folder of its own, TMPDIR, deleted after it; what it left in
 there itself is written to out/<suite>.left and score.py fails it for that (tests/scratch.py is how a suite leaves nothing). CG_TESTED_DIR/suites.json remembers
 the seconds by the clock for the next run's order."""
-import atexit, ctypes, json, os, runpy, shutil, signal, subprocess, sys, tempfile, threading, time
+import atexit, ctypes, json, os, runpy, shlex, shutil, signal, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools'))
 try: import cgcache
@@ -32,10 +32,23 @@ def patient():
 
 
 def one(n):
-    place = cgcache and cgcache.slot('suite', int(os.environ.get('CG_SUITES') or os.cpu_count()))       # (all runs on this computer together: tools/cgcache.py)
+    have = []           # (all runs on this computer together: tools/cgcache.py. The suite's own place among the CPUs, too)
+    if cgcache and not os.environ.get('CG_SLOT'):
+        have.append(cgcache.slot('suite', cgcache.suites()))
+        if cgcache.cpus() > 1: have += cgcache.cpu()
     try: run(n)
     finally:
-        if place is not None: os.close(place)
+        for f in have:
+            if f is not None: os.close(f)
+
+
+def compilers():
+    """what a suite compiles for itself goes through ccache: gcc and cc are tools/cc's from here on"""
+    if not cgcache or os.environ.get('CG_NO_CCACHE') or not shutil.which('ccache'): return
+    top = os.path.dirname(os.path.dirname(os.getcwd()))
+    for l in shlex.split(cgcache.env()):
+        if '=' in l: os.environ.__setitem__(*l.split('=', 1))
+    os.environ.update(CCACHE_NOHASHDIR='1', CCACHE_BASEDIR=top, PATH=os.path.join(os.path.dirname(os.path.realpath(cgcache.__file__)), 'cc') + ':' + os.environ['PATH'])
 
 
 def run(n):
@@ -72,6 +85,7 @@ def stopped(sig, frame):
 
 def main(a):
     global TOP
+    compilers()
     TOP = tempfile.mkdtemp(prefix='cg100-run-')
     atexit.register(shutil.rmtree, TOP, True)
     for s in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP): signal.signal(s, stopped)
@@ -118,5 +132,7 @@ if __name__ == '__main__':
     if sys.argv[1:2] == ['--suite']:
         sys.argv = sys.argv[2:]
         sys.path[0] = os.path.dirname(os.path.abspath(sys.argv[0]))
-        patient(); runpy.run_path(sys.argv[0], run_name='__main__')
+        patient()
+        if cgcache: cgcache.gate()
+        runpy.run_path(sys.argv[0], run_name='__main__')
     else: main(sys.argv[1:])
