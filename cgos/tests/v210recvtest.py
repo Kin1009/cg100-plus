@@ -209,6 +209,45 @@ l.send('bye')
 code, err = c.end()
 check('the end, nothing wrong seen by the sanitizers', code == 0, err[-600:])
 
+# --- the Mac's fast capture, without a screen: a made-up program in its place
+import tempfile
+from types import SimpleNamespace
+def fake(body):
+    f = tempfile.NamedTemporaryFile('w', suffix='.py', delete=False)
+    f.write('#!%s\nimport os, sys, time\n%s' % (sys.executable, body))
+    f.close()
+    os.chmod(f.name, 0o755)
+    return f.name
+ARGS = SimpleNamespace(monitor=1, fps=60, scale='fit', mss=False, shots=False)
+name = fake('assert sys.argv[1:] == ["1", "60", "fit"]\n'
+            'for i in range(5): os.write(1, bytes([i, 7]) * %d); time.sleep(.02)\nsys.stderr.write("over now")' % pc.PIXELS)
+newest, stop, began = pc.Newest(), threading.Event(), []
+again, pc.start_pictures = pc.start_pictures, lambda *a: began.append(a)
+save, sys.stdout = sys.stdout, open(os.devnull, 'w')
+pc.take_stream(newest, ARGS, stop, pc.MacStream(ARGS, name))
+sys.stdout, pc.start_pictures = save, again
+check('fast capture: all pictures come', newest.taken == 5, newest.taken)
+check('fast capture: the last one is right', (newest.get(0) == 0x0407).all())
+check('fast capture: it ends, the slower way goes on', len(began) == 1 and began[0][3] is False)
+stop.set()
+s = pc.MacStream(ARGS, name)
+for i in range(5): s()
+try: s(); why = ''
+except OSError as e: why = str(e)
+check('fast capture: says why it ended', why == 'over now', why)
+s.close()
+os.unlink(name)
+grab = sys.platform == 'darwin' and pc.MacStream.program()
+if grab:                                    # what it makes of 700 x 440 pixels: 350 x 220 in the middle
+    import subprocess
+    a = np.frombuffer(subprocess.run([grab, '--test'], capture_output=True, timeout=60).stdout, '>u2').reshape(pc.H, pc.W)
+    y, x = np.mgrid[0:220, 0:350]
+    red, green = x * 255 // 349, y
+    want = (red >> 3) << 11 | (green >> 2) << 5 | 128 >> 3
+    check('fast capture: made small', (a[2:222, 23:373] == want).all(), int((a[2:222, 23:373] != want).sum()))
+    a = a.copy(); a[2:222, 23:373] = 0
+    check('fast capture: black around it', not a.any())
+
 # --- the program's own loop: a slow calculator gets fewer pictures, the last one is right, nothing piles up
 class Args: fps = 60
 c = Pipe(3000); l = pc.Link(c)

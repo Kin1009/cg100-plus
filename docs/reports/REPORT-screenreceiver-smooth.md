@@ -107,3 +107,19 @@ calculator**, so the cause is not proven.
 Also changed: the Mac makes its screen's picture small itself (CoreGraphics; mss is still there for other computers, and with `--mss`), two threads take pictures, blocks are
 packed in 6 ms instead of 14 to 18, and up to 60 pictures a second are tried. `--capture` measures the computer's part alone. `screenview_pc.py` says on the terminal what it is
 waiting for. The capture itself has not been run: only the making small, with a made-up picture (2.6 ms for 1440 x 900).
+
+## The second run on the real calculator (27 December 2026)
+
+The mended USB code connects: both directions gave pictures (fx-CG100 model 875, OS 2.20, CG100+ 089b921b, macOS 15.7 on a 2013 MacBook Pro that was busy with builds).
+
+| | Measured | What limits it |
+|---|---|---|
+| Computer to calculator | 7.9 pictures/s, 27 KB/s, 181 ms for a screenshot | the Mac's screenshots: alone, without a calculator, 14.6/s with CoreGraphics (125 ms each), 6.4/s with mss |
+| Calculator to computer | 1 to 7 pictures/s while something changed, up to 48 KB/s, 0 for long stretches | not the cable. Pictures go out only when the screen changes; what was on the calculator then is not known |
+
+So on macOS 13 and newer the system now sends the pictures itself (`tools/screengrab_mac.swift`, ScreenCaptureKit): when something changed, already made small by the graphics
+chip. `screenrecv_pc.py` builds it the first time and starts it; without Xcode's command line tools, or if it ends, screenshots go on as before (`--shots` asks for them).
+**Tested with made-up pictures and a made-up program only (`v210recvtest.py`): no real screen has been captured with it, so its speed is not known.** `--capture` measures all
+three ways.
+
+`screenview_pc.py --count` says that the screen stays the same instead of 0.0, and the shortest time between two pictures: a held cursor key asks for one every 30 to 50 ms.

@@ -14,3 +14,4 @@ cgos/hook/build/
 cgos/parts.json
 cgos/parts-cmtest/
 cgos/sim/build-*/
+tools/screengrab_mac

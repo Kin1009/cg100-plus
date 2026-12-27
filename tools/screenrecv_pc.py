@@ -400,6 +400,51 @@ class MacScreen:
         pass
 
 
+class MacStream:
+    """macOS 13 and newer: screengrab_mac.swift is told of every change by the system and gives the small picture"""
+    how = "macOS stream"
+
+    @staticmethod
+    def program():
+        """Built beside this file the first time (Xcode's command line tools). None: it can't be"""
+        import os
+        import subprocess
+        here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "screengrab_mac")
+        source = here + ".swift"
+        if os.path.exists(here) and (not os.path.exists(source) or os.path.getmtime(here) >= os.path.getmtime(source)):
+            return here
+        if not os.path.exists(source) or subprocess.run(["xcode-select", "-p"], capture_output=True).returncode:
+            return None
+        print("Building the fast screen capture, once: up to a minute.", flush=True)
+        new = "%s.%d" % (here, os.getpid())
+        r = subprocess.run(["xcrun", "swiftc", "-O", "-target", os.uname().machine + "-apple-macos13.0", source, "-o", new],
+                           capture_output=True, text=True)
+        if r.returncode:
+            print("It can't be built, so the slower way is used:\n" + r.stderr[-400:], flush=True)
+            return None
+        os.replace(new, here)
+        return here
+
+    def __init__(self, args, program=None):
+        import subprocess
+        program = program or self.program()
+        if not program:
+            raise OSError("no fast capture")
+        self.p = subprocess.Popen([program, str(args.monitor), str(max(1, round(args.fps))), args.scale],
+                                  stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+    def __call__(self):
+        """Waits for the next one: a screen that stands still sends none"""
+        data = self.p.stdout.read(2 * PIXELS)
+        if len(data) < 2 * PIXELS:
+            raise OSError(self.p.stderr.read().decode(errors="replace").strip() or "the fast capture ended")
+        return np.frombuffer(data, ">u2")
+
+    def close(self):
+        self.p.kill()
+        self.p.wait()
+
+
 class MssScreen:
     how = "mss"
 
@@ -454,8 +499,35 @@ def take_pictures(newest, args, stop, turn=None):
         newest.put(SystemExit("Can't take pictures of the screen: %s" % e))
 
 
-def start_pictures(newest, args, stop):
+def take_stream(newest, args, stop, screen):
+    """Every picture the system sends. If it can't, the other way takes over"""
+    newest.how = screen.how
+
+    def ended():
+        stop.wait()
+        screen.close()
+    threading.Thread(target=ended, daemon=True).start()
+    try:
+        while not stop.is_set():
+            pic = screen()
+            newest.put(pic, time.monotonic())
+    except Exception as e:
+        if not stop.is_set():
+            print("\nThe fast screen capture ended (%s). The slower one goes on." % e, flush=True)
+            screen.close()
+            start_pictures(newest, args, stop, False)
+
+
+def start_pictures(newest, args, stop, stream=True):
     """Two threads: while one waits for the system or makes its picture small, the other has begun"""
+    if stream and sys.platform == "darwin" and args.monitor and not args.mss and not args.shots:
+        try:
+            screen = MacStream(args)
+        except OSError:
+            pass
+        else:
+            threading.Thread(target=take_stream, args=(newest, args, stop, screen), daemon=True).start()
+            return
     turn = [threading.Lock(), 0.0]
     for _ in range(2):
         threading.Thread(target=take_pictures, args=(newest, args, stop, turn), daemon=True).start()
@@ -464,11 +536,14 @@ def start_pictures(newest, args, stop):
 def capture(args, seconds=5):
     """--capture: this computer's part alone. The pictures are looked at here and thrown away"""
     print("Taking pictures of the screen for %d seconds each way. Move a window or play a video meanwhile." % seconds, flush=True)
-    for mss in ([False, True] if sys.platform == "darwin" and args.monitor and not args.mss else [True]):
-        args.mss = mss
+    ways = [(False, False), (False, True), (True, True)] if sys.platform == "darwin" and args.monitor and not args.mss else [(True, True)]
+    for args.mss, args.shots in ways:
         newest, stop, last, new = Newest(), threading.Event(), None, 0
         start_pictures(newest, args, stop)
-        end = time.monotonic() + seconds
+        first = newest.get(5)           # (starting it is not counted)
+        if isinstance(first, BaseException):
+            raise first
+        taken, took, end = newest.taken, newest.took, time.monotonic() + seconds
         while time.monotonic() < end:
             pic = newest.get(0.05)
             if isinstance(pic, BaseException):
@@ -477,8 +552,10 @@ def capture(args, seconds=5):
                 new += last is not None and not np.array_equal(pic, last)
                 last = pic
         stop.set()
-        print("%-13s %5.1f pictures/s, %4.0f ms each, %5.1f of them a second were new"
-              % (newest.how, newest.taken / seconds, 1000 * newest.took / max(1, newest.taken), new / seconds), flush=True)
+        n, each = newest.taken - taken, ""
+        if newest.how != MacStream.how:
+            each = ", %4.0f ms each" % (1000 * (newest.took - took) / max(1, n))
+        print("%-13s %5.1f pictures/s, %5.1f of them a second were new%s" % (newest.how, n / seconds, new / seconds, each), flush=True)
         time.sleep(0.5)
 
 
@@ -610,8 +687,9 @@ def stream(link, flags, args, newest):
         now = time.monotonic()
         if now - told >= 2:
             n, secs = newest.taken - taken, newest.took - took
-            print("\r%5.1f pictures/s %7.0f KB/s   (this computer looks at its screen %.0f times/s, %.0f ms each)   "
-                  % ((s.shown - shown) / (now - told), (s.bytes - sent) / (now - told) / 1024, n / (now - told), 1000 * secs / max(n, 1)),
+            each = "" if newest.how == MacStream.how else ", %.0f ms each" % (1000 * secs / max(n, 1))
+            print("\r%5.1f pictures/s %7.0f KB/s   (%s: %.0f new pictures/s%s)   "
+                  % ((s.shown - shown) / (now - told), (s.bytes - sent) / (now - told) / 1024, newest.how, n / (now - told), each),
                   end="", flush=True)
             told, shown, sent, taken, took = now, s.shown, s.bytes, taken + n, took + secs
     print("\n" + s.over)
@@ -723,6 +801,7 @@ def main():
     p.add_argument("--scale", choices=["fit", "fill", "stretch"], default="fit")
     p.add_argument("--device", help="bus:address, with several calculators")
     p.add_argument("--mss", action="store_true", help="take the pictures with mss also on a Mac")
+    p.add_argument("--shots", action="store_true", help="screenshots one by one, not the fast capture (Mac)")
     p.add_argument("--capture", action="store_true", help="only how fast this computer takes pictures of its screen: no calculator needed")
     p.add_argument("--speed", action="store_true", help="the speed test instead")
     args = p.parse_args()
