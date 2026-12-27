@@ -3,7 +3,7 @@
    2 breve, 3 horn, 4 bar) and the tone (1 grave, 2 acute, 3 hook, 4 tilde, 5 dot below) */
 #define VI_LEAD 0xe9
 #define VI_FIRST 0x80
-#define VI_ALL 103
+#define VI_ALL 104
 static struct { char base; uint8_t mod, tone; } const vi_letter[VI_ALL] = {
     { 'a', 0, 3 }, { 'A', 0, 3 }, { 'a', 0, 5 }, { 'A', 0, 5 }, { 'a', 2, 0 }, { 'A', 2, 0 }, { 'a', 2, 1 }, { 'A', 2, 1 },
     { 'a', 2, 2 }, { 'A', 2, 2 }, { 'a', 2, 3 }, { 'A', 2, 3 }, { 'a', 2, 4 }, { 'A', 2, 4 }, { 'a', 2, 5 }, { 'A', 2, 5 },
@@ -17,5 +17,5 @@ static struct { char base; uint8_t mod, tone; } const vi_letter[VI_ALL] = {
     { 'o', 3, 5 }, { 'O', 3, 5 }, { 'u', 0, 3 }, { 'U', 0, 3 }, { 'u', 0, 4 }, { 'U', 0, 4 }, { 'u', 0, 5 }, { 'U', 0, 5 },
     { 'u', 3, 0 }, { 'U', 3, 0 }, { 'u', 3, 1 }, { 'U', 3, 1 }, { 'u', 3, 2 }, { 'U', 3, 2 }, { 'u', 3, 3 }, { 'U', 3, 3 },
     { 'u', 3, 4 }, { 'U', 3, 4 }, { 'u', 3, 5 }, { 'U', 3, 5 }, { 'y', 0, 1 }, { 'Y', 0, 1 }, { 'y', 0, 2 }, { 'Y', 0, 2 },
-    { 'y', 0, 3 }, { 'Y', 0, 3 }, { 'y', 0, 4 }, { 'Y', 0, 4 }, { 'y', 0, 5 }, { 'Y', 0, 5 }, { 'd', 4, 0 },
+    { 'y', 0, 3 }, { 'Y', 0, 3 }, { 'y', 0, 4 }, { 'Y', 0, 4 }, { 'y', 0, 5 }, { 'Y', 0, 5 }, { 'd', 4, 0 }, { 'D', 4, 0 },
 };

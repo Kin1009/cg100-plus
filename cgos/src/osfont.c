@@ -299,7 +299,7 @@ static int vi_rows(osfont_t font, unsigned n, uint32_t r[24])
         int x = mid - t->w / 2, y = top - th - (need > th ? 1 : 0);
         if(over) {
             if(stack) y = my - th;
-            else { x = mid + (over->w + 1) / 2 - (math ? 1 : 0); y = my + mh - th; }
+            else { x = mid + (over->w + 1) / 2 - (math ? 1 : 0); if(x > b + 2 - t->w) x = b + 2 - t->w; y = my + mh - th; }
         }
         vi_put(r, t, x, y < 0 ? 0 : y);
     }
@@ -311,8 +311,11 @@ static int vi_rows(osfont_t font, unsigned n, uint32_t r[24])
         if(base == 'y') x = b;
         vi_put(r, dot, x, y);
     }
-    if(mod == 3) vi_put(r, &mods[3], b - (math ? 1 : 0), top > 1 ? top - (math ? 2 : 1) : 0);
-    if(mod == 4) vi_put(r, &mods[4], b - (math ? 6 : 3), top + (math ? 3 : 2));
+    if(mod == 3) vi_put(r, &mods[3], b - (math ? 2 : 1), top > 1 ? top - (math ? 2 : 1) : 0);
+    if(mod == 4) {                          /* d: across its stem, on the right; D: on the left */
+        if(base == 'd') vi_put(r, &mods[4], b - (math ? 6 : 3), top + (math ? 3 : 2));
+        else vi_put(r, &mods[4], a - (math ? 2 : 1), (top + bot) / 2);
+    }
 
     /* from column 0 again, one free */
     int a2, b2;
@@ -320,7 +323,7 @@ static int vi_rows(osfont_t font, unsigned n, uint32_t r[24])
     int shift = a2 - (math ? 3 : 1);
     if(shift > 0) for(int i = 0; i < 24; i++) r[i] <<= shift; else if(shift < 0) for(int i = 0; i < 24; i++) r[i] >>= -shift;
     b2 -= shift;
-    return math || b2 + 2 > w ? b2 + 2 : w;
+    return math || b2 + 1 > w ? b2 + (mod || tone != 5 ? 1 : 2) : w;
 }
 
 static void vi_draw(int x, int y, uint32_t const r[24], uint16_t color)
@@ -401,6 +404,7 @@ static int accented(int x, int y, propfont_t const *f, bool capital, int code, u
     int c = code == 0x1F ? 's' : code == 0x20 ? 'Y' : code == 0x25 ? 'O' : code <= 0x1C ? base[code] : ' ';
     if(!capital && c >= 'A' && c <= 'Z') c += 32;
     int w = prop_char(x, y, f, (unsigned)c, color, draw), m = code <= 0x1C ? mark[code] - '0' : -1;
+    if(lang_cur == LANG_VI) m = -1;      /* (V200VI: here its own letters have no marks, so none has: not half a word's) */
     if(!draw || m < 0 || m > 6 || w < 3) return w;
     int top = f->rows == 11 ? (capital ? -2 : 1) : (capital ? 1 : 3), at = x + (w - 4) / 2;
     if(m == 6) top = f->rows - (f->rows == 11 ? 1 : 3);

@@ -355,8 +355,6 @@ def casio_code(s):
             out.append(ord(c))
         elif c in vichars.CODE:                 # (V200VI)
             out += vichars.CODE[c]
-        elif c == 'Đ':
-            out += [0xE5, 0x11]
         elif c.upper() in ACCENTS and c != ' ':
             out += [0xE5 if c.isupper() else 0xE6, ACCENTS.index(c.upper())]
         elif c in 'ßÿœ¿¡':
