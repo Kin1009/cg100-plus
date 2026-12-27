@@ -42,6 +42,7 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
 - **Hide hidden files: done** (Storage Memory > Tools > Hide Hidden Files, on by default). `lib/files.c` now takes names that start with "." (the SDK's copy of
   `lib/` needs the same line). The choice is bit 8 of `SI_OSSAVE`: `main`'s CG100P.CFG has no value left for a new setting. The simulator does not check names as `lib/files.c` does, so test such things against `valid_path` (memfilestest's `names`).
 
+- **Main Memory explorer: done** (`cgos/src/memview.c`; OK on a Main Memory entry, with the + on, read only). The stand-in image has no glyph for the OS's small "x10" signs or italic y, so they are boxes in cloud screenshots. Only Calculate's history, functions, variables, lists, matrices and setup are words; app state and Geometry drawings are hex.
 - **Vietnamese.** Kin wants it built without asking upstream. CG100+ already has its own choice: System > Language (`cgos/src/lang.c`, `lang_choose`, `SI_LANG`:
   1 follows the OS, 2+n is language n). Casio's OS has no Vietnamese, so a seventh language must be stored as 2+n and must not be written to the OS (`os_lang_set`).
   `LANG_COUNT` and `lang_names` are 6; `cgos/tools/langpack.py` `CODES` too. Words: `cgos/lang/*.tsv` and CG100+'s own table. Glyphs: `tools/mkchars.py` explains how CG100+

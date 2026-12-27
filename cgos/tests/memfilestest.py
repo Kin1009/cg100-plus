@@ -10,9 +10,11 @@ import os
 import random
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
+import zlib
 import scratch
 from concurrent.futures import ThreadPoolExecutor
 
@@ -208,6 +210,52 @@ def names():
     shutil.rmtree(d)
 
 
+def view():
+    """OK on a Main Memory entry (memview.c): what it holds, read only. CG100P.VAR as vars.c writes it (little endian here)"""
+    def rec(tag, idx, data):
+        return struct.pack('<BBI', tag, idx, len(data)) + data
+
+    def lst(n, vals):
+        return rec(2, n, struct.pack('<H18s', len(vals), b'') + struct.pack('<%dd' % len(vals), *vals))
+    cols, rows = 6, 9
+    body = (rec(1, 0, struct.pack('<ddBB', 3.25, 0.0, 0, 0)) + lst(0, [7.5 + i for i in range(20)]) + lst(2, [9])
+            + rec(4, 0, struct.pack('<HH%dd' % (rows * cols), rows, cols, *[100 * r + c for r in range(rows) for c in range(cols)])))
+    var = b'CGVR' + struct.pack('<HHII', 1, 16, len(body), zlib.adler32(body)) + body
+    # (the rows: ALPHA MEM, LISTFILE, MAT_VCT, SETUP)
+    def look(name, keys, want, absent=(), app='memory', **env):
+        d = tempfile.mkdtemp(prefix='memv')
+        open(d + '/CG100P.VAR', 'wb').write(var)
+        e = dict(os.environ, SIM_APP=app, SIM_STORE=d, SIM_TEXTLOG='1')
+        for k in ('SIM_VANILLA', 'SIM_THEME', 'SIM_FULL'):
+            e.pop(k, None)
+        e.update(env)
+        r = subprocess.run([SIM] + keys.split(), env=e, capture_output=True, timeout=300)
+        page = r.stderr.decode('latin-1').split('KEY ')[-1]        # (what the last key drew)
+        shown = [t.split(' ', 3)[-1].rstrip() for t in page.split('\n') if t.startswith('TEXT ')]
+        ok = r.returncode == 0 and all(w in shown for w in want) and not any(a in shown for a in absent)
+        case('view/' + name, ok, shown)
+        kept = open(d + '/CG100P.VAR', 'rb').read()
+        case('view/' + name + '/nothing-written', kept == var)
+        shutil.rmtree(d)
+    look('alpha', 'OK', ['ALPHA MEM', 'A', '3.25'])
+    look('list', 'DOWN OK OK', ['LIST 1', '7.5', '13.5'], ['14.5'])
+    look('list-scrolled', 'DOWN OK OK PGDOWN', ['14.5', '20.5'], ['7.5'])
+    look('list-file', 'DOWN OK DOWN DOWN OK', ['LISTFILE 1', 'LIST 1', '20', 'LIST 3'])
+    look('matrix', 'DOWN DOWN OK OK', ['MAT A', '503', '1', '4'], ['504'])
+    look('matrix-right', 'DOWN DOWN OK OK RIGHT RIGHT RIGHT', ['505', '6'], ['501'])
+    look('setup', 'DOWN DOWN DOWN OK', ['SETUP', 'Angle', 'Complex Mode'])
+    look('back', 'DOWN OK OK BACK', ['Main Memory', 'LIST 1'])
+    d = tempfile.mkdtemp(prefix='memv')             # (Calculate's history is the SYSTEM entry)
+    e = dict(os.environ, SIM_APP='calc', SIM_STORE=d, SIM_TEXTLOG='1')
+    e.pop('SIM_VANILLA', None)
+    subprocess.run([SIM, '1', 'PLUS', '2', 'EXE', 'HOME'], env=e, capture_output=True, timeout=300)
+    r = subprocess.run([SIM, 'UP', 'OK'], env=dict(e, SIM_APP='memory'), capture_output=True, timeout=300)
+    page = r.stderr.decode('latin-1').split('KEY ')[-1]
+    case('view/history', ' SYSTEM' in page and ' 1+2' in page and re.search(r'TEXT \d+ \d+ 3\n', page), page)
+    shutil.rmtree(d)
+    look('plus-off', 'DOWN DOWN DOWN OK', ['Main Memory'], ['Angle'], SIM_VANILLA='1')
+
+
 def protected():
     out = []
     files = dict({f: f.encode() * 3 for f in SAFE}, **{'other.txt': b'o', 'DATA/CUSTART.BIN': b'copy', 'DATA/x.txt': b'x'})
@@ -401,7 +449,7 @@ def moving():
 
 
 def main():
-    todo = [(check, x, k) for x, k in explorer() + hidden() + protected() + editor()] + [(kept, (), {}), (names, (), {}), (drafts, (), {}), (cuts, (), {}), (as_casio, (), {}), (held, (), {}), (moving, (), {})]
+    todo = [(check, x, k) for x, k in explorer() + hidden() + protected() + editor()] + [(kept, (), {}), (names, (), {}), (drafts, (), {}), (cuts, (), {}), (as_casio, (), {}), (held, (), {}), (moving, (), {}), (view, (), {})]
     if ONLY:
         todo = [t for t in todo if any(o in (t[1][0] if t[1] else t[0].__name__) for o in ONLY)]
     with ThreadPoolExecutor(6) as ex:

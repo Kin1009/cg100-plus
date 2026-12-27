@@ -227,7 +227,7 @@ v201cachetest 8 8
 v200powertest 182 182
 v200crashtest 71 71
 v200kinfixtest 140 140
-memfilestest 273 273
+memfilestest 302 302
 v200usbtest 163 163
 v200screentest 108 108
 v200screenemu 37 37

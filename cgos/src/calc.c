@@ -4527,6 +4527,15 @@ void calc_mem_delete(void)
     hist_save();
 }
 
+/* Line i of the history as Memory's SYSTEM page lists it: the even ones what was typed, the odd ones the
+   result (right of the page); false past the end. calc_mem_size() has loaded it */
+bool calc_mem_line(int i, char *out, int size)
+{
+    if(i < 0 || i >= 2 * nhist) return false;
+    vars_expr_text(i & 1 ? hist[i / 2].res : hist[i / 2].expr, out, size);
+    return true;
+}
+
 //--- EACT3: the last line of a Calculate strip on its eActivity card ----------------------
 #include "eact_live.h"
 /* (a line kept without its answer is not worked out here: it may store in a variable) */
