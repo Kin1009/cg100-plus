@@ -20,7 +20,7 @@ has run on a calculator.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,041,328 bytes, **55,824 left** of 2,097,152.
+- `casio-latest`: CGOS.g3a 2,048,952 bytes, **48,200 left** of 2,097,152 (.mpy files took 308 of them, and 5.5 KB of `CGPYTHON.CGP`).
 - The fork's `main` with Background pictures: 2,055,564 bytes, **41,588 left** (Hide Hidden Files, pull request 5, comes on top).
 - Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
   - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
