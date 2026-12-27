@@ -292,6 +292,6 @@ v210usbscreensemutest 77 77
 v210usbscreenstest 54 54
 v210viewtest 108 108
 v211usbtest 320 320
-v210notestest 118 118
+v210notestest 157 157
 v210notesemutest 9 9
 backpictest 4993 4993

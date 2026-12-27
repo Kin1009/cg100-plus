@@ -18,6 +18,7 @@ enum { RT_SMALL, RT_NORMAL, RT_LARGE, RT_SIZES };
 void rt_page(void);
 bool rt_smooth(void);                   /* smooth letters, not Casio's (after rt_page) */
 int rt_size(void);                      /* RT_*; Casio's letters: RT_NORMAL */
+void rt_at_most(int size);              /* a table too wide for the page: no letters above that size, until RT_LARGE is said again */
 int rt_high(void);                      /* 16, 19, 23; Casio's: 20 */
 int rt_base(void);                      /* the base line, from a line's top */
 int rt_text(int x, int y, uint16_t color, char const *s, bool bold);       /* panel coordinates, as os_text; gives the width */

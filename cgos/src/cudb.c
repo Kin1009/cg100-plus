@@ -931,6 +931,7 @@ static void note_free(void)
 static bool note_empty(void)
 {
     for(int i = 0; i < natoms; i++) if(atoms[i].font == F_MATH || atoms[i].w > 1) return false;
+    for(int i = 0; i < nvrows; i++) if(vrows[i].kind == ML_BLOCK) return false;       /* (a table alone) */
     for(int r = 0; r < nvrows; r++) if(vrows[r].kind == ML_RULE) return false;
     return true;
 }
@@ -1485,6 +1486,13 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
 }
 /* tools/notes.py: what is wrong in the note, how high it is, and one picture of it (SIM_NOTESHOT="scroll" or "scroll row step") */
 #ifdef M2_HOST
+static void blank_sign(int at)              /* V210NSEARCH: a sign of the formula at that byte left no picture (math2d.c) */
+{
+    char w[41];
+    snprintf(w, sizeof w, "%s", nb + at);
+    if(m2_blank) fprintf(stderr, "WRONG maths with a sign that is not drawn near byte %d: %s\n", at, w);
+    m2_blank = 0;
+}
 static void own_dump(void)
 {
     char const *s = getenv("SIM_NOTESHOT");
@@ -1514,6 +1522,9 @@ static void own_dump(void)
             atom_t const *a = &atoms[vrows[r].a0 + i];
             if(a->font == F_MATH && a->w > VIEW_W - 12 - indent_of(vrows[r].kind)) fprintf(stderr, "WRONG maths wider than the page (%d of %d) near byte %d\n", a->w, VIEW_W - 12 - indent_of(vrows[r].kind), a->at);
         }
+        m2_look = true;
+        m2_blank = 0;
+        for(int i = 0; i < natoms; i++) if(atoms[i].font == F_MATH) { m2_draw(maths[atoms[i].math], 0, 60, NULL); blank_sign(atoms[i].at); }
         exit(0);
     }
     if(row >= 0 && row < nvrows) {
@@ -2484,7 +2495,12 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
         if(n > 1 && notes[i].nd != ND_LIM) p->bad = true;
         if(!p->bad) {
             cursor_t c2 = { e, e->n };
-            m2_insert_note(&c2, notes[i].nd, v[0]);
+            if(notes[i].nd == ND_DET && !(v[0]->n == 1 && v[0]->it[0].kind == IT_GRID)) {     /* det(M-λI): the word; bars only round a matrix's own entries */
+                for(char const *q = "det("; *q; q++) put(e, (uint8_t)*q);
+                put_expr(e, v[0]);
+                put(e, ')');
+            }
+            else m2_insert_note(&c2, notes[i].nd, v[0]);
             if(n > 1) put_expr(e, v[1]);        /* lim(x→0, sin(x)/x) */
         }
         free_all(v, n);
@@ -2520,6 +2536,17 @@ static bool operand(mp_t *p, expr_t *e, bool *group)
     return false;
 }
 
+/* d^2*y/dx^2, in what stands behind its first *: one fraction, not d^2 beside y/dx^2 */
+static bool second(expr_t const *t, char const *s, char const *e)
+{
+    if(t->n < 2 || t->it[t->n - 1].kind != IT_POW || t->it[t->n - 2].kind != IT_CHAR || t->it[t->n - 2].code != 'd') return false;
+    while(s < e && *s == ' ') s++;
+    char const *const a = s;
+    while(s < e && ((*s >= 'a' && *s <= 'z') || (*s >= 'A' && *s <= 'Z') || *s == '_' || (*s >= '0' && *s <= '9') || (uint8_t)*s >= 0x80)) s++;
+    if(s == a) return false;
+    while(s < e && *s == ' ') s++;
+    return e - s > 2 && *s == '/' && (s[1] == 'd' || (s[1] == '(' && s[2] == 'd'));
+}
 /* a run of operands with no operator between them (2x, 3sin(x)), each with its ^ */
 static expr_t *term(mp_t *p)
 {
@@ -2579,8 +2606,30 @@ static expr_t *term(mp_t *p)
             }
         }
         if(t->n > 400) { p->bad = true; break; }
+        if(p->s < p->e && *p->s == '*' && second(t, p->s + 1, p->e)) p->s++;
     }
     return t;
+}
+/* how many of t's items stay in front of a fraction it is the top of: ∑(O-E)^2/E is the sum of (O-E)^2/E, ∫1/x*dx the integral of 1/x. (∑x)/n is
+   the sum over n, and so is a sum over a sum (∑fx/∑f) */
+static uint16_t const big_signs[] = { 0xE551, 0xE6BB };
+static int big_sign(expr_t const *t, int i)
+{
+    for(int k = 0; k < 2; k++) if(t->it[i].kind == IT_CHAR && t->it[i].code == big_signs[k]) return k + 1;
+    return 0;
+}
+static int in_front(expr_t const *t, expr_t const *d)
+{
+    int depth = 0, n = 0, sign = 0;
+    for(int i = 0; i < t->n; i++) {
+        if(t->it[i].kind != IT_CHAR) continue;
+        if(m2_opens(t->it[i].code)) depth++;
+        else if(t->it[i].code == ')') depth--;
+        else if(!depth && big_sign(t, i)) { n = i + 1; sign = big_sign(t, i); }
+    }
+    if(!n || (d->n && big_sign(d, 0) == sign)) return 0;
+    while(n < t->n && (t->it[n].kind == IT_POW || (t->it[n].kind == IT_NOTE && t->it[n].code == ND_SUB))) n++;      /* (its limits) */
+    return n < t->n ? n : 0;
 }
 
 static expr_t *strip(expr_t *x)
@@ -2616,6 +2665,12 @@ static expr_t *seq(mp_t *p, char stop)
             expr_t *d = term(p);
             if(p->bad || !d || !d->n) { if(d) m2_free(d); p->bad = true; break; }
             expr_t *f = m2_new(NULL, 0, false);
+            int const front = in_front(t, d);
+            if(front && f) {
+                expr_t *a = m2_copy_range(t, 0, front), *b = m2_copy_range(t, front, t->n);
+                if(a) { put_expr(f, a); m2_free(a); }
+                if(b) { m2_free(t); t = b; }
+            }
             t = strip(t);
             d = strip(d);
 #ifdef M2_HOST
@@ -2693,6 +2748,46 @@ int cudb_chars(void)
             printf("%s%012llx", y ? " " : "", v);
         }
         printf("|%s\n", q);
+    }
+    return 0;
+}
+/* V210NSEARCH: sim --cudb-math: each line of stdin, a formula as between $ signs, as it is drawn: what stands over, in and under what
+   in { }, a letter past ASCII as <its code>; "?" when it can't be read (tests/v210notestest.py) */
+static void math_tree(expr_t const *e)
+{
+    static char const *const name[] = { [IT_FRAC] = "frac", [IT_SQRT] = "sqrt", [IT_NROOT] = "root", [IT_POW] = "^", [IT_LOGB] = "log", [IT_POWB] = "powb",
+        [IT_ABS] = "abs", [IT_INTEG] = "int", [IT_DERIV] = "deriv", [IT_SUM] = "sum", [IT_LIM] = "limit", [IT_GRID] = "grid", [IT_CELL] = "" };
+    static char const *const over[] = { [ND_BAR] = "bar", [ND_DOT] = "dot", [ND_DOTS] = "ddot", [ND_LINE] = "vec", [ND_SUB] = "_", [ND_LIM] = "lim", [ND_DET] = "det" };
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind == IT_CHAR) {
+            if(m2_opens(it->code) && it->code != '(' && it->code != '[') printf("%s(", it->code == TOK_SIN ? "sin" : it->code == TOK_COS ? "cos" : it->code == TOK_TAN ? "tan" : it->code == TOK_LN ? "ln" : it->code == TOK_LOG ? "log" : "arc");
+            else if(it->code >= ' ' && it->code < 0x7f) putchar(it->code);
+            else if(it->code == 0x90) putchar('x');
+            else printf("<%x>", it->code);
+            continue;
+        }
+        expr_t const *const s[4] = { it->a, it->b, it->c, it->d };
+        fputs(it->kind == IT_NOTE ? over[it->code] : name[it->kind], stdout);
+        for(int k = 0; k < 4; k++) if(s[k]) { putchar('{'); math_tree(s[k]); putchar('}'); }
+    }
+}
+int cudb_math_cli(void)
+{
+    char in[600];
+    m2_look = true;
+    while(fgets(in, sizeof in, stdin)) {
+        expr_t *e = cudb_math(in, (int)strcspn(in, "\n"));
+        if(!e) { puts("?"); continue; }
+        math_tree(e);
+        for(int small = 0; small < 2; small++) {        /* (then the signs it has no picture for: on a line of its own, and small) */
+            m2_blank = 0;
+            if(small) m2_set_small(e);
+            m2_draw(e, 40, 60, NULL);
+            if(m2_blank) printf("\t%s <%x>", small ? "small" : "large", m2_blank);
+        }
+        putchar('\n');
+        m2_free(e);
     }
     return 0;
 }

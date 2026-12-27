@@ -12,7 +12,7 @@ Prints 'passed N of M'."""
 import scratch
 import os
 for k in [k for k in os.environ if k.startswith('SIM_') and k != 'SIM_JOBS']: del os.environ[k]          # (run.sh's: Casio's letters, the + off)
-import subprocess, sys, tempfile, io
+import re, subprocess, sys, tempfile, io
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,7 +63,9 @@ for name, body, says in (
         ('a word the drawing doesn\'t know', FIG % 'cricle 1 2 3', 'line 7: not known'), ('a sum it can\'t work out', FIG % 'dot 3*Q( 5', "can't work out"),
         ('a text outside', FIG % 'text 350 20 "far too long for this"', 'outside the drawing'), ('no such node', FIG % 'node A 9 9\nedge A B', 'no such node'),
         ('a drawing left open', '```fig 60\nline 1 1 2 2', 'without its closing'), ('maths', '$a=($', "maths can't be read"), ('wide maths', '$' + '+'.join('abcdefgh' * 6) + '$', 'wider than the page'),
-        ('maths outside $', 'the mean x\u0304', 'without its bar'), ('maths in a cell', '| a | b |\n| of $x$ | c |', 'a cell that is one formula'), ('a long line of code', '```code\n' + 'x' * 45 + '\n```', 'over 39'),
+        ('maths outside $', 'the mean x\u0304', 'without its bar'),
+        ('a table too wide', '| Wonderfully | Extraordinarily | Characteristics | Thermodynamics | Electromagnetic |\n| a | b | c | d | e |', 'a table wider than the page'),
+        ('a seventh column', '| a | b | c | d | e | f | g |\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |', 'up to 6 columns'), ('maths in a cell', '| a | b |\n| of $x$ | c |', 'a cell that is one formula'), ('a long line of code', '```code\n' + 'x' * 45 + '\n```', 'over 39'),
         ('a character', 'one \u4e2d two', 'no character'), ('a raised capital', 'x\u1d3a', 'no character'), ('a line too long', FIG % ('curve' + ' 9 9' * 80), 'the line is too long'), ('too many points', FIG % ('curve' + ' 9 9' * 66), 'only 64 points'), ('a form', '[x](form:SHMM)', 'there is "SHM"'), ('a form\'s row', '[x](form:SHM;Amplitud=1)', 'has no row'),
         ('a kind of link', '[x](web:SHM)', 'a link goes to'), ('a link in a line', 'see [x](form:SHM) now', 'line of its own'), ('a board', '@ wjec\na', 'no board'), ('bold', 'a **b c', 'odd number')):
     t = wrong(body)
@@ -73,6 +75,35 @@ for good in ('[[1,2],[3,4]][[x],[y]]', 'det([[a,b],[c,d]])=ad-bc', 'bar(A·B)=ba
     t = wrong('$%s$' % good)
     check('3. maths ' + good, not t, t)
 check('3. 64 points', not wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')), wrong(FIG % ('curve' + ' 100.5 20.5' * 64 + ' blue dash')))
+#    V210NSEARCH: a formula is drawn as it is written: { } is what stands over, under or in something
+def drawn(l): return subprocess.run([notes.SIM, '--cudb-math'], input='\n'.join(l + ['']).encode(), capture_output=True, timeout=60).stdout.decode().split('\n')
+SUM, INT = '<e551>', '<e6bb>'
+DRAWN = [('det(M-λI)=0', 'det(M-<e64a>I)=0'), ('det(kM)', 'det(kM)'), ('det([[a,b],[c,d]])=ad-bc', 'det{grid{{a}{b}{c}{d}}}=ad-bc'),
+         ('∑(O-E)^2/E', SUM + 'frac{(O-E)^{2}}{E}'), ('∑((O-E)^2/E)', SUM + '(frac{(O-E)^{2}}{E})'), ('6∑d^2/(n(n^2-1))', '6' + SUM + 'frac{d^{2}}{n(n^{2}-1)}'),
+         ('(∑x)/n', 'frac{%sx}{n}' % SUM), ('∑fx/∑f', 'frac{%sfx}{%sf}' % (SUM, SUM)), ('∑_(i=1)^n x_i/n', SUM + '_{i=1}^{n}frac{x_{i}}{n}'),
+         ('∫1/x*dx', INT + 'frac{1}{x}dx'), ('∫_0^1 x/2*dx', INT + '_{0}^{1}frac{x}{2}dx'), ('∫y*dx/dt*dt', INT + 'yfrac{dx}{dt}dt'),
+         ('d^2*y/dx^2+4y=0', 'frac{d^{2}y}{dx^{2}}+4y=0'), ('(d^2*y)/dx^2', 'frac{d^{2}y}{dx^{2}}'), ('d^2y/dx^2', 'frac{d^{2}y}{dx^{2}}'), ('m*d^2*x/dt^2', 'mfrac{d^{2}x}{dt^{2}}'),
+         ('πd^2*h/4', '<e64f>d^{2}frac{h}{4}'), ('lim(t→∞,f(t))', 'lim{t<e691><7f53>}f(t)')]
+for (f, want), got in zip(DRAWN, drawn([f for f, _ in DRAWN])):
+    check('3. drawn as written: ' + f, got.split('\t')[0] == want, got)
+#    a sign that the small letters have no picture for stood there as nothing (the infinity under lim)
+SIGNS = 'αβγδεθλμνπρστφχψωΓΔΘΛΣΦΨΩ∞∂∇∑∏∫√±×÷·≤≥≠≈≡∈∉∩∪⊂⊕→←⇒⇌↔∴°′½¼¾²³⁻¹₀₁₂'
+none = [c for c, got in zip(SIGNS, drawn(['a' + c + 'b^(' + c + ')' for c in SIGNS])) if '\t' in got]
+check('3. every sign has its picture, small too', not none, none)
+#    a table: as wide as its words, not as the ** round them; what is too wide is in smaller letters, then in more lines, and all of its columns are there
+def block(body, **e):
+    p = os.path.join(tempfile.mkdtemp(), 't.txt')
+    open(p, 'w', encoding='utf-8').write(body)
+    return int(re.search(r'^BLOCK .* h (\d+)', notes.sim(p, 't', '-1', e).stderr.decode('utf-8', 'replace'), re.M)[1]), notes.sim(p, 't', '0', dict(e, SIM_TEXTLOG='1')).stderr.decode('latin-1')
+B = '| Against time | Gradient | Area |\n|---|---|---|\n| displacement | velocity | nothing useful |\n| velocity | acceleration | displacement |\n'
+check('3. a table with bold words is no higher', block(B)[0] == block(re.sub('(velocity|acceleration)', r'**\1**', B))[0], (block(B)[0], block(re.sub('(velocity|acceleration)', r'**\1**', B))[0]))
+W5 = ['Wonderfully', 'Extraordinarily', 'Characteristics', 'Thermodynamics', 'Electromagnetic']
+check('3. a table alone is no empty note', 'empty' not in block(B)[1], block(B)[1])
+for size in '012':
+    l = [(int(x), int(y), t) for x, y, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', block('| %s |\n| a | b | c | d | e |\n' % ' | '.join(W5), SIM_TEXTSIZE=size)[1], re.M)]
+    cols = sorted({x for x, y, t in l if t in list('abcde')})
+    got = [''.join(t for _, t in sorted((y, t) for x, y, t in l if x == c and t not in list('abcde'))) for c in cols]
+    check('3. a table too wide has all its words, size ' + size, got == W5 and cols[-1] < 340, (cols, got))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)
 open(p + '/t.md', 'w').write(HEAD + '$1/16[[1,2],[3,4]]$\n')
@@ -151,6 +182,7 @@ class Run:
         last = log[max(log.rfind('\nKEY '), 0):]
         self.text = [t for _, _, t in sorted((int(y), int(x), t) for y, x, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', last, re.M))]
         self.all = ' | '.join(self.text)
+        self.down = [t for _, _, t in sorted((int(y), int(x), t) for x, y, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', last, re.M))]     # (from the top row down)
         found = log[log.rfind('\nFOUND ') + 1:]
         self.rows = [tuple(x.split('|')) for x in re.findall(r'^TOPICNOTE (.*)$', found, re.M)] if '\nFOUND ' in log else []
         self.names = [r[1] for r in self.rows]
@@ -202,6 +234,28 @@ check('6. the word notes', r[7].names == ['all', 'all'] and 'A-level Maths: Note
 #    a topic that is named so stands before one that has the word in its title too, and is in the first screen of the list
 r = Run('os', 'CATALOG ' + T('stack'), SIM_SUBJ='maths=aqa,computing')
 check('6. stack: Stacks, Stack Frames, Reverse Polish', [n.split(' ', 1)[1] for n in r.names] == ['Stacks', 'Stack Frames', 'Reverse Polish'] and 'Stacks' in r.all, (r.rows, r.all))
+#    V210NSEARCH: a note opens at the section whose heading or find: line has the words, also when the note's own find: line or its title has them; and a
+#    note with all the words of a question stands over a tool with one of them, not over a tool with all of them
+src2, out2 = tempfile.mkdtemp(), tempfile.mkdtemp()
+put(src2, 'physics/a.md', "ref: 9.1\ngroup: Limits\nfind: halting problem, osborn, trapezium, coulomb law, undecidable\nfind: solve trig equations\n\n# Computable Things\n\nWhat a machine can do.\n\n" + 'And a line.\n' * 12 +
+    "## Tractable\nThe halting problem is not.\n## The halting problem\nNo program can say it of all programs.\n## Osborn's rule\nfind: sign of sinh squared\nChange the sign.\n## In numbers\n" + 'A line.\n' * 20)
+with contextlib.redirect_stdout(io.StringIO()): notes.build(out2, [src2], False)
+AT = [('halting problem', 'The halting problem'), ('what is the halting problem', 'The halting problem'), ('computable halting', 'The halting problem'), ('osborns rule', "Osborn's rule"),
+      ('sinh squared', "Osborn's rule"), ('tractable', 'Tractable'), ('computable things', 'What a machine can do.'), ('undecidable', 'What a machine can do.')]
+for (q, want), r, s in zip(AT, many([('os', 'CATALOG ' + T(q), M, out2) for q, _ in AT]), many([(P, 'CATALOG ' + T(q), M, out2) for q, _ in AT])):
+    check('6. at its section: ' + q, r.rows[:1] and s.rows[:1] and r.rows[0][2] == s.rows[0][2] == want, (r.rows, s.rows))
+r = Run('os', 'CATALOG ' + T('halting problem') + ' OK', out2, **M)
+check('6. it opens there', 'The halting problem' in ' '.join(' '.join(r.down).split()) and 'machine ' not in r.down, r.down)
+def order(r, *names): return [min([i for i, t in enumerate(r.down) if t.startswith(n)] or [99]) for n in names]
+r = many([('os', 'CATALOG ' + T(q), M, out2) for q in ('osborns rule', 'trapezium rule', 'coulombs law', 'solve trig equations')])
+a, b = order(r[0], 'Computable', 'Trapezium Rule')
+check('6. a note with all the words is over a tool with one', a < b, r[0].all)
+a, b = order(r[1], 'Computable', 'Trapezium Rule')
+check('6. a tool with all the words is over the note', b < a < 99, r[1].all)
+a, b, c = order(r[2], 'Computable', 'Point Charges', 'logcombine')
+check('6. also one that stood under a tool with one word', b < a < 99 and a < c, r[2].all)
+a, b = order(r[3], 'Computable', 'Trig Equation')
+check('6. a tool with most of the words stays', b < a < 99, r[3].all)
 #    from the form to its topic
 r = many([(P, 'CATALOG ' + T('shm') + ' OK TOOLS'), (P, 'CATALOG ' + T('shm') + ' OK TOOLS', M, 'none')])
 check('6. a form knows its topic', 'Topic Notes' in r[0].all and 'Topic Notes' not in r[1].all, (r[0].all, r[1].all))

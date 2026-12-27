@@ -864,6 +864,7 @@ Work done against friction = Fd = ⑥0
 Work done by it = Pd = ⑥0
 Work done by it = Pd cos α = ⑥0
 Working: %s
+%d of %d: shorter words, or a column less
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
@@ -875,6 +876,8 @@ Zst
 a and b: numbers
 a line of code over 39 characters
 a sin x+b cos x
+a table has up to 6 columns, the others are not shown
+a table wider than the page
 a table's row is too low
 a text outside the drawing
 a title for each group
@@ -1040,6 +1043,7 @@ log\xe5\x25s
 m/min
 maths in a table: a cell that is one formula, $...$
 maths outside the drawing
+maths with a sign that is not drawn
 max
 mg sin %s
 mg sin θ

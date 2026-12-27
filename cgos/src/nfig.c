@@ -34,6 +34,10 @@ struct nfig {
     float len;                              /* seconds till it starts again */
     int32_t ms, total;
     int16_t colw[NCOL], *rowh;
+    uint8_t size;                           /* a table's letters: RT_* */
+#ifdef M2_HOST
+    int16_t over;                           /* a table: how much its longest words are wider than the page */
+#endif
 };
 static int bad;                             /* nfig_check */
 static char const *bad_at;
@@ -42,6 +46,15 @@ static void wrong(char const *what, char const *w)
     (void)what; (void)w;
 #ifdef M2_HOST
     if(bad_at) { fprintf(stderr, "NFIG %s: %s: %s\n", bad_at, what, w ? w : ""); bad++; }
+#endif
+}
+static void blank_sign(char const *s, int n)       /* V210NSEARCH: a sign of the formula just drawn left no picture (math2d.c) */
+{
+    (void)s; (void)n;
+#ifdef M2_HOST
+    char w[60];
+    if(m2_blank) { snprintf(w, sizeof w, "%.59s", s); if(n < 59) w[n] = 0; wrong("maths with a sign that is not drawn", w); }
+    m2_blank = 0;
 #endif
 }
 
@@ -430,6 +443,7 @@ static bool draw_line(nfig_t *f, char const *p)
         int const x = (int)nx(1) - (st.side == 'c' ? mw / 2 : st.side == 'r' ? mw : 0);
         if(x < ox - 2 || x + mw > ox + fw + 2) wrong("maths outside the drawing", tok[3]);
         m2_draw_color(e, x - FR_X, (int)ny(2) - FR_Y, st.c);
+        blank_sign(tok[3], (int)strlen(tok[3]));
         m2_free(e);
         return true;
     }
@@ -509,10 +523,12 @@ static int letter_of(char const *w) { return w[0] >= 'A' && w[0] <= 'Z' && (!w[1
 
 /* utf (n bytes) in lines at most w wide, ** for bold; drawn from (x, y) down, or (y < 0) only counted. The count */
 static void cell_text(char const *s, int n, char *t, int size);
+static int wrap_all, wrap_word;              /* its last line's width (all of it, when it wasn't wrapped), and its longest word's */
 static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold0, bool draw)
 {
     int lines = 1, at = 0, i = 0;
     bool bold = bold0;
+    wrap_word = 0;
     while(i < n) {
         while(i + 1 < n && s[i] == '*' && s[i + 1] == '*') { bold = !bold; i += 2; }
         int j = i;
@@ -522,7 +538,17 @@ static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold
         if(j > i) {
             char t[100];
             cell_text(s + i, j - i, t, sizeof t);
-            int const ww = rt_width(t, bold);
+            int ww = rt_width(t, bold);
+            if(ww > w) {                    /* a word longer than the line: as much of it as fits, the rest is the next one */
+                int k = j;
+                while(k > i + 1 && ww > w) {
+                    do k--; while(k > i + 1 && ((uint8_t)s[k] & 0xC0) == 0x80);
+                    cell_text(s + i, k - i, t, sizeof t);
+                    ww = rt_width(t, bold);
+                }
+                if(k > i) e = j = k;
+            }
+            if(ww > wrap_word) wrap_word = ww;
             if(at && at + ww > w) { lines++; at = 0; }
             if(draw) rt_text(x + at, y + (lines - 1) * rt_high(), c, t, bold);
             at += ww;
@@ -530,6 +556,7 @@ static int wrap(char const *s, int n, int x, int y, int w, uint16_t c, bool bold
         if(e > j) at += rt_width(" ", bold);
         i = e > i ? e : i + 1;
     }
+    wrap_all = at;
     return lines;
 }
 
@@ -569,46 +596,44 @@ static char const *cell(char const *p, char const *e, int *n)       /* the cell 
 }
 /* its headings, and its first column if it has more than two */
 static bool bold_cell(nfig_t const *f, int r, int c) { return !r || (!c && f->ncol > 2); }
-static void table_size(nfig_t *f)
+/* how wide each column would be with nothing wrapped, and with a line for each word (hard: a formula, which stays whole); the sum of these */
+static int table_wants(nfig_t *f, int most[NCOL], int least[NCOL], int hard[NCOL])
 {
-    int most[NCOL] = { 0 }, least[NCOL] = { 0 }, all = 0, low = 0;
+    int low = 0;
+    memset(most, 0, NCOL * sizeof *most); memset(least, 0, NCOL * sizeof *least); memset(hard, 0, NCOL * sizeof *hard);
     for(int r = 0; r < f->n; r++) {
         char const *e = line_end(f->ln[r].p), *p = strchr(f->ln[r].p, '|') + 1;
         for(int c = 0, n; c < NCOL; c++) {
             char const *s = cell(p, e, &n);
             if(n < 0) break;
             if(c >= f->ncol) f->ncol = (uint8_t)(c + 1);
+            int all, word, mu, md;
+            expr_t *x = cell_math(s, n, &all, &mu, &md);
+            if(x) { word = all; m2_free(x); if(all + 12 > hard[c]) hard[c] = all + 12; }
+            else { wrap(s, n, 0, 0, 30000, 0, bold_cell(f, r, c), false); all = wrap_all; word = wrap_word; }
+            if(all + 12 > most[c]) most[c] = all + 12;
+            if(word + 12 > least[c]) least[c] = word + 12;
             p = s + n;
             while(*p != '|') p++;
             p++;
         }
     }
-    for(int r = 0; r < f->n; r++) {
-        char const *e = line_end(f->ln[r].p), *p = strchr(f->ln[r].p, '|') + 1;
-        for(int c = 0, n; c < NCOL; c++) {
-            char const *s = cell(p, e, &n);
-            if(n < 0) break;
-            char t[160];
-            int mw, mu, md;
-            expr_t *x = cell_math(s, n, &mw, &mu, &md);
-            cell_text(s, n, t, sizeof t);
-            int const w = (x ? mw : rt_width(t, bold_cell(f, r, c))) + 12;
-            if(w > most[c]) most[c] = w;
-            if(x) { if(w > least[c]) least[c] = w; m2_free(x); }
-            else for(int i = 0, k = 0; i <= n; i++) if(i == n || s[i] == ' ') {      /* its longest word */
-                cell_text(s + k, i - k, t, sizeof t);
-                int const l = rt_width(t, true) + 12;
-                if(l > least[c]) least[c] = l;
-                k = i + 1;
-            }
-            p = s + n;
-            while(*p != '|') p++;
-            p++;
-        }
-    }
-    for(int c = 0; c < f->ncol; c++) { all += most[c]; low += least[c]; }
+    for(int c = 0; c < f->ncol; c++) low += least[c];
+    return low;
+}
+static void table_size(nfig_t *f)
+{
+    int most[NCOL], least[NCOL], hard[NCOL], all = 0, stiff = 0, low;
+    /* longer words than the page has room for: smaller letters, and if those don't do, words that go on in the next line. No column is ever cut */
+    f->size = (uint8_t)rt_size();
+    while((low = table_wants(f, most, least, hard)) > f->w && f->size > RT_SMALL && rt_smooth()) rt_at_most(--f->size);
+    for(int c = 0; c < f->ncol; c++) { all += most[c]; stiff += hard[c]; }
+#ifdef M2_HOST
+    f->over = (int16_t)(low > f->w ? low - f->w : 0);
+#endif
     for(int c = 0, left = f->w; c < f->ncol; c++) {
-        int w = all <= f->w ? most[c] + (f->w - all) / f->ncol / 2 : least[c] + (f->w > low ? (int)((long)(most[c] - least[c]) * (f->w - low) / (all - low)) : 0);
+        int w = all <= f->w ? most[c] + (f->w - all) / f->ncol / 2 : low <= f->w ? least[c] + (int)((long)(most[c] - least[c]) * (f->w - low) / (all - low))
+            : stiff < f->w ? hard[c] + (int)((long)(least[c] - hard[c]) * (f->w - stiff) / (low - stiff)) : least[c] * f->w / low;
         if(w > left) w = left;
         f->colw[c] = (int16_t)w;
         left -= w;
@@ -633,6 +658,7 @@ static void table_size(nfig_t *f)
         f->h += f->rowh[r];
     }
     f->h += 6;
+    rt_at_most(RT_LARGE);
 }
 
 nfig_t *nfig_open(int kind, char const *arg, int narg, char const *s, int n, int w)
@@ -725,6 +751,7 @@ static void draw_table(nfig_t *f, int x, int y)
 {
     uint16_t const line = ink(7), headc = tint(1, 6);
     int tw = 0;
+    rt_at_most(f->size);
     for(int c = 0; c < f->ncol; c++) tw += f->colw[c];
     for(int r = 0; r < f->n; r++) {
         int const h = f->rowh[r];
@@ -737,7 +764,7 @@ static void draw_table(nfig_t *f, int x, int y)
             if(c) drect(cx, y, cx, y + h, line);
             int mw, mu, md;
             expr_t *m = cell_math(s, n, &mw, &mu, &md);
-            if(m) { m2_draw(m, cx + 6 - FR_X, y + 3 + mu + (h - 6 - mu - md) / 2 - FR_Y, NULL); m2_free(m); }
+            if(m) { m2_draw(m, cx + 6 - FR_X, y + 3 + mu + (h - 6 - mu - md) / 2 - FR_Y, NULL); m2_free(m); blank_sign(s, n); }
             else {
                 if(memchr(s, '$', (size_t)n)) { char w[60]; int k = n > 59 ? 59 : n; memcpy(w, s, (size_t)k); w[k] = 0; wrong("maths in a table: a cell that is one formula, $...$", w); }
                 if(wrap(s, n, cx + 6, y + 3, f->colw[c] - 10, OS_BLACK, bold_cell(f, r, c), true) * rt_high() > h) wrong("a table's row is too low", "");
@@ -747,9 +774,16 @@ static void draw_table(nfig_t *f, int x, int y)
             while(*p != '|') p++;
             p++;
         }
+#ifdef M2_HOST
+        int more;
+        cell(p, e, &more);
+        if(more >= 0 && strchr(p, '|') < e) wrong("a table has up to 6 columns, the others are not shown", "");
+        if(!r && f->over) { char w[60]; snprintf(w, sizeof w, "%d of %d: shorter words, or a column less", f->w + f->over, f->w); wrong("a table wider than the page", w); }
+#endif
         y += h;
     }
     drect(x, y, x + tw, y, line);
+    rt_at_most(RT_LARGE);
 }
 static void draw_code(nfig_t *f, int x, int y)
 {
@@ -880,9 +914,15 @@ void nfig_put(nfig_t *f, nfig_state_t const *from)
 int nfig_check(nfig_t *f, char const *where)
 {
     bad = 0;
+#ifdef M2_HOST
+    m2_look = true;
+#endif
     bad_at = where;
     for(int i = 0; i < f->steps; i++) { f->step = (uint8_t)i; nfig_draw(f, FR_X + 6, FR_Y + 23, false); }
     f->step = 0;
     bad_at = NULL;
+#ifdef M2_HOST
+    m2_look = false;
+#endif
     return bad;
 }

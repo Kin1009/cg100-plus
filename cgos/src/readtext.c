@@ -13,7 +13,8 @@ static bool held;
 static int held_at;
 static uint8_t const high[RT_SIZES] = { 16, 19, 23 }, base[RT_SIZES] = { 12, 14, 17 };
 
-int rt_size(void) { return smooth && set_v[SI_TEXTSIZE] < RT_SIZES ? set_v[SI_TEXTSIZE] : RT_NORMAL; }
+static uint8_t most = RT_LARGE;
+int rt_size(void) { int const s = smooth && set_v[SI_TEXTSIZE] < RT_SIZES ? set_v[SI_TEXTSIZE] : RT_NORMAL; return smooth && s > most ? most : s; }
 void rt_page(void)
 {
     smooth = os_extras && set_v[SI_SMOOTHTEXT];
@@ -21,6 +22,7 @@ void rt_page(void)
     int const s = rt_size();
     smooth = s == RT_SMALL ? PART_QUIET(rfs) : s == RT_LARGE ? PART_QUIET(rfl) : PART_QUIET(rfn);
 }
+void rt_at_most(int s) { most = (uint8_t)s; rt_page(); }
 bool rt_smooth(void) { return smooth; }
 int rt_high(void) { return smooth ? high[rt_size()] : 20; }
 int rt_base(void) { return smooth ? base[rt_size()] : 1 + RF_CASIO_BASE; }

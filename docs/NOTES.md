@@ -91,12 +91,14 @@ its own ($$) large; a formula too wide for the page is drawn small too, and repo
 | Written between $ signs | Drawn |
 |---|---|
 | (a+b)/(2c) | A fraction. Brackets round what is above and below |
+| ∑x^2/n, ∫1/x*dx | The sign stands in front of the fraction. For a sum over n, brackets: (∑x)/n |
+| dy/dx, d^2*y/dx^2 | Each one fraction |
 | x^2, e^(-kt), u_n, u_(n+1) | Raised, lowered. z* with nothing behind it to multiply: the conjugate |
 | sqrt(x), √(x), root(3,x) | Roots |
 | int(f(x),a,b), sum(x_i,i,1,n) | An integral over x, a sum, with their ends. Any other integral with its sign: ∫y*dx/dt*dt |
 | lim(h→0, f(h)) | lim, with h→0 under it |
 | [[1,2],[3,4]] and [[1],[2]] | A matrix, a row in each inner bracket; a column. Up to 36 numbers. A fraction before it: 1/16*[[1,2],[3,4]], with the * |
-| det([[a,b],[c,d]]) | The same between bars |
+| det([[a,b],[c,d]]) | The same between bars. det(A-λI), of anything else: the word det |
 | bar(x), bar(A·B) | A line over it: a mean, NOT |
 | vec(a) | A line under it: a vector, as written by hand |
 | dot(x), ddot(x) | One dot, two dots over it |
@@ -106,7 +108,8 @@ its own ($$) large; a formula too wide for the page is drawn small too, and repo
 Outside $ signs a letter can't have a bar or dots; the check says so.
 
 **Tables.** A row begins and ends with |. The first row is the heading. Up to 6 columns; 2 or 3 read best. A cell goes on in the next row by itself. A cell can be
-one whole formula: $1/cos(x)^2$. For a | inside a cell write \|.
+one whole formula: $1/cos(x)^2$. For a | inside a cell write \|. When its longest words don't fit side by side, a table is drawn in smaller letters. When that isn't enough
+either, the words are broken, and the check says how much too wide it is.
 
     | Mitosis | Meiosis |
     |---|---|
@@ -257,7 +260,10 @@ subject is read once, in a moment without keys after the search is opened; a blo
   the rest. It knows other forms of a word (oscillate, oscillations; matrix, matrices; sulphate, sulfate), forgives a slip in a long one, and leaves
   little words and command words (why, explain, show that, fully justify) out unless they are all there is. A single letter counts with the word behind it: p value, z score. `7.3` lists what the specification has under that number.
   So put the words of the question in `find:`, above all those that the note itself doesn't use.
-- **HOME's order**: tools and types of question that have the words come first, then the topics, then what only has some of the words.
+- **Where it opens**: at the section whose heading or `find:` line has the words, also when the note's own `find:` line has them too. What the title or that line has and
+  no section does opens the top. The place a note opens at doesn't change its rank in the list.
+- **HOME's order**: tools and types of question that have all the words come first, then the topics. A tool that has only one of the words stands under a topic that has them all
+  (OSBORNS RULE: the note, then Trapezium Rule). When no topic has them all, tools with half of them come before the topics.
 - **From a form**: TOOLS > Topic Notes, in every form that a note links to. A link to a form is all it takes.
 - A link to a note that isn't written yet is left out when the files are made. So are `practise:` and `show:` links, and the numbers after a form's name are not filled in, until the
   calculator has what they need. Write them now all the same.

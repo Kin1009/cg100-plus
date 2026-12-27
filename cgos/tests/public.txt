@@ -285,7 +285,7 @@ v210viewtest 108 0 23
 v211usbtest 320 0 25
 v210doctest 87 0 6
 v210notesemutest 0 0 0 image
-v210notestest 118 0 6
+v210notestest 157 0 8
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
 vartest 122 31 31 image

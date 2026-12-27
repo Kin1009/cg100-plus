@@ -227,7 +227,7 @@ static int like(char const *a, int n, char const *w, int l, int stem)
     if(stem < l && stem > 3 && n >= stem && n <= l + 4 && !memcmp(a, w, (size_t)stem)) return 7;
     return one_out(a, n, w, l) ? 1 : 0;
 }
-enum { W_TITLE = 6 };
+enum { W_HEAD = 4, W_TOP, W_TITLE };
 static uint8_t const worth[8] = { 0, 2, 4, 6, 7, 8, 9, 9 };       /* by the place: body, bold, find:, heading, the note's find:, its title */
 /* For each word how good every section is, 0 to 72 (a byte each, out): its best word there. How many sections have it */
 static int word_in(nindex_t const *x, char const *w, int l, int stem, uint8_t *out)
@@ -353,10 +353,20 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
             named += best[j] >= 7 * worth[W_TITLE];
         }
         if(has < all && (loose ? has * 5 < all * 3 : !named || has * 5 < all * 2)) continue;
-        for(int k = 0; k < ns; k++) if(section(x, a + k)[8] & mine || !k) {
-            int y = 0;
-            for(int j = 0; j < nu; j++) { int const u = v[j * x->ns + a + k]; y += idf[j] * (u ? 2 * u : best[j]); }
-            if(y > top) { top = y; at = a + k; }
+        /* its rank in the list (top), and apart from that the section it opens at: the one whose heading, find: line or words have most of what
+           was typed. What the note has in its title or its own find: is in every section alike, so it says nothing about which: SHM PERIOD opens at
+           The period, SHM at the top. Only a find: of the note is a little weaker than a section's own heading or find: */
+        for(int k = 0, most = -1; k < ns; k++) if(section(x, a + k)[8] & mine || !k) {
+            int y = 0, z = 0;
+            for(int j = 0; j < nu; j++) {
+                int const u = v[j * x->ns + a + k], t0 = v[j * x->ns + a];
+                bool const title = t0 >= 5 * worth[W_TITLE] && t0 % worth[W_TITLE] == 0, find = t0 >= 5 * worth[W_TOP] && t0 % worth[W_TOP] == 0;
+                int const whole = title ? t0 : find ? t0 * 3 / 4 - 1 : 0, own = (!k && whole) || (j >= must && u < 5 * worth[W_HEAD]) ? 0 : u;
+                y += idf[j] * (u ? 2 * u : best[j]);
+                z += idf[j] * (own > whole ? own : whole);
+            }
+            if(y > top) top = y;
+            if(z > most) { most = z; at = a + k; }
         }
         if(words > notes_had) notes_had = words;
         if(named == must) {                 /* its title has them all; STACKS before STACK FRAMES, for "stack" */

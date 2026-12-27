@@ -4439,21 +4439,26 @@ static void search_log(char const *q, int n)
 /* V210NOTES: the topics of the subjects' notes (notes.h): under the forms, the tools and maths' rows, but those that have not every word (WHY DOES
    A TREE: coupled equations, for "why"), above the lines of the pages. subj: a bit for each subject. Every word has to be in a topic; when no
    topic has them all, most of them */
+enum { SOME_WORDS = 1, FULL };
 static int row_has(int it, char const (*w)[32], int8_t const *stem, int k, bool titled)
 {
     char const *keys, *l = row_named(it, &keys);
     int has = 0, all = 0;
-    if(!l) return 2;                        /* (a constant, an element, a file: by its name) */
+    bool const element = !l && it >= ELEM0 && it < ELEM0 + 119;
+    if(element) l = hs_elem_name(it - ELEM0);
+    if(!l) return FULL;                     /* (a constant, a file: by its name) */
     for(int j = 0; j < k; j++) {
         int const n = stem[j] > 3 ? stem[j] : (int)strlen(w[j]);
         if(notes_asks(w[j])) continue;
         all++;
         has += begins(l, w[j], n) || begins(keys, w[j], n);
     }
-    if(titled && has < all) return 0;
+    /* V210NSEARCH: a note with all the words goes over a tool that has only one of them (OSBORNS RULE: Trapezium Rule, for "rule") */
+    if((titled || (has < 2 && notes_had >= all && (all > 1 || !element))) && has < all) return 0;
+    if(element) return FULL;                /* (by its name or its symbol; COULOMBS LAW isn't Lawrencium) */
     /* (a topic called STACKS, for "stack", behind two of a subject's tools that only have the word among their key words, not behind all) */
-    if(titled && it >= SCI0 && it < HROW0) for(int j = 0; j < k; j++) if(!begins(l, w[j], stem[j] > 3 ? stem[j] : (int)strlen(w[j]))) return 1;
-    return has == all || has > notes_had ? 2 : has && 2 * has >= all && !(it >= SCI0 && it < HROW0);      /* 1: maths has something for half of them */
+    if(titled && it >= SCI0 && it < HROW0) for(int j = 0; j < k; j++) if(!begins(l, w[j], stem[j] > 3 ? stem[j] : (int)strlen(w[j]))) return SOME_WORDS;
+    return has == all || has > notes_had ? FULL : has && 2 * has >= all && !(it >= SCI0 && it < HROW0);      /* SOME_WORDS: maths has something for half of them */
 }
 static int ntopics;                         /* how many of notes[] they are: the first */
 static uint32_t topic_subjects(void)
@@ -4496,7 +4501,16 @@ static int topic_rows(char const *q, char const (*w)[32], int8_t const *stem, in
     int at = scope ? n : 0, rows = 0;
     bool const titled = ntopics && notes[0].id >= 0 && in_name(notes_title(notes[0].src - NS_TOPIC, notes[0].id, false), q);
     if(said >= 0 && ntopics && notes[0].id < 0) at = 0;
-    else if(!scope) for(int r, some = 0; at < n && (r = row_has(found[at], mw, mstem, mk, titled)) && (r > 1 || some++ < (titled ? 2 : 5)); ) at++;
+    else if(!scope) {
+        int r = 0;
+        for(int some = 0; at < n && (r = row_has(found[at], mw, mstem, mk, titled)) && (r == FULL || some++ < (titled ? 2 : 5)); ) at++;
+        /* (a tool with all the words may stand under some that haven't: LHOPITALS RULE) */
+        if(!r && notes_had > 1) for(int i = at + 1; i < n && at < 3; i++) if(row_has(found[i], mw, mstem, mk, titled) == FULL && row_named(found[i], &(char const *){ 0 })) {
+            uint16_t const it = found[i];
+            memmove(found + at + 1, found + at, (size_t)(i - at) * sizeof *found);
+            found[at++] = it;
+        }
+    }
     for(int i = 0; i < ntopics; i++) rows += 1 + (notes[i].len != 0);
     memmove(found + at + rows, found + at, (size_t)(n - at) * sizeof *found);
     for(int i = 0; i < ntopics; i++) { found[at++] = (uint16_t)(NOTE0 + i); if(notes[i].len) found[at++] = NOTE_LINE; }
