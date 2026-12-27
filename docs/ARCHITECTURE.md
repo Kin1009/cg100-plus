@@ -23,7 +23,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
-| `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
+| `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP`, `CGLANGVI.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
 not made like the others: "giac", below.
@@ -42,6 +42,11 @@ screen needs nothing done. A new app gets a check: `tests/v200selftest.py` count
 
 The language is the OS's own setting. Every text goes through `os_text()`, which asks `lang.c` for its translation: Casio's own word from the
 OS's tables in flash if there is one, else CG100+'s from `CGLANGxx.CGP` (`lang_own.c`), else the English. In English nothing is looked up.
+
+Vietnamese is the one language the OS has not: it is chosen in System > Language only (`LANG_VI`, past `LANG_OS_COUNT`), nothing is written to the
+OS's setting, and every word comes from `CGLANGVI.CGP`. It has the menus, settings and messages; the subjects' own pages stay in English, and
+`langpack.py --check` does not ask for them. Its letters are bytes E9 80 up (`tools/vichars.py`, `tools/mkchars.py`): the calculator's own plain
+letter with marks drawn over it at run time (`osfont.c`, `vi_rows`). The two 11-row fonts have no room, so there they are plain letters.
 
 The sources are `cgos/lang/`: `fr.tsv` ... (a line: the English text, a tab, the translation), `extra.txt` (English texts that are put together from
 pieces, so `tools/langlist.py` can't see them in the code), `same.txt` (texts that stay as they are in every language), `words.tsv` (what people type in a

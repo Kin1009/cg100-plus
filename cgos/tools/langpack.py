@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """V200LANGTEXT: CG100+'s own texts in the other languages: lang/fr.tsv ... to the files the calculator reads.
-    langpack.py OUTDIR            writes CGLANGFR.CGP, CGLANGES.CGP, CGLANGPT.CGP, CGLANGIT.CGP, CGLANGNL.CGP
+    langpack.py OUTDIR            writes CGLANGFR.CGP, CGLANGES.CGP, CGLANGPT.CGP, CGLANGIT.CGP, CGLANGNL.CGP, CGLANGVI.CGP
     langpack.py --check           the texts of the sources that have no translation (tools/langlist.py); exit 1 if there are any
     langpack.py --allow           ... they stay as they are: into lang/same.txt (maths, names, British exam content)
 lang/xx.tsv, UTF-8: a line is the English text, a tab, its translation. Casio's signs are written as people know them (SIGNS):
@@ -213,7 +213,7 @@ def check(allow=False):
     import langlist
     have_os, texts = langlist.collect()
     if not have_os: print("no OS image: the OS's own texts are not known, so nothing can be said"); return 0
-    have = {e for lang in CODES[1:] for e, _ in table(lang)}
+    have = {e for lang in CODES[1:6] for e, _ in table(lang)}      # (vi.tsv has the interface only: what is in it alone is still missing)
     p = LANG + '/same.txt'
     same = {l.rstrip('\n') for l in open(p, encoding='utf-8')} if os.path.exists(p) else set()
     want = {}

@@ -114,12 +114,13 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
 | CGGIAC.CGP | giac (see its own section) | 3061 | CGMATHS.CGP | | no | no: only for the 15 MB storage |
 | CGLANGFR, ES, PT, IT, NL.CGP | CG100+'s words in that language | 600 to 620 each | | | no | the calculator's language only |
+| CGLANGVI.CGP | Vietnamese (the OS has none: menus, settings and messages) | 54 | | | no | no |
 
 All of it without giac and languages: 4.2 MB. A-level Maths alone: 2.7 MB. A-level Maths is not split by board: Edexcel's code is in the same functions as AQA's.
 There is no giac build any more (v200giac): CGOS-giac.g3a and its parts are gone, everyone gets the one core.
 
 ## CGLANGxx.CGP: a language
-One file per language (FR, ES, PT, IT, NL), the header and one row as above with the mark `CGLANG_1` where a part has its set id: words have no
+One file per language (FR, ES, PT, IT, NL, VI), the header and one row as above with the mark `CGLANG_1` where a part has its set id: words have no
 addresses in them, so a file fits every build and nothing is deleted or refused because its mark is not "CGSET:"'s. What follows byte 128:
 `cgos/tools/langpack.py`. Send the one the person's calculator is set to (more do no harm). Without it CG100+'s own words are in English, Casio's
 are still in the language, and choosing it in System > Language says which file is missing.

@@ -43,11 +43,11 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   `lib/` needs the same line). The choice is bit 8 of `SI_OSSAVE`: `main`'s CG100P.CFG has no value left for a new setting. The simulator does not check names as `lib/files.c` does, so test such things against `valid_path` (memfilestest's `names`).
 
 - **Main Memory explorer: done** (`cgos/src/memview.c`; OK on a Main Memory entry, with the + on, read only). The stand-in image has no glyph for the OS's small "x10" signs or italic y, so they are boxes in cloud screenshots. Only Calculate's history, functions, variables, lists, matrices and setup are words; app state and Geometry drawings are hex.
-- **Vietnamese.** Kin wants it built without asking upstream. CG100+ already has its own choice: System > Language (`cgos/src/lang.c`, `lang_choose`, `SI_LANG`:
-  1 follows the OS, 2+n is language n). Casio's OS has no Vietnamese, so a seventh language must be stored as 2+n and must not be written to the OS (`os_lang_set`).
-  `LANG_COUNT` and `lang_names` are 6; `cgos/tools/langpack.py` `CODES` too. Words: `cgos/lang/*.tsv` and CG100+'s own table. Glyphs: `tools/mkchars.py` explains how CG100+
-  draws letters CASIO has not (CASIO's letter plus an accent of ours, codes E8 21 to E8 FF); Vietnamese needs many such, with two marks on one letter, so check the free
-  codes first. Kin named h.20142022.xyz (ClassWiz CW, F4 table) as a glyph source: check its licence before taking anything.
+- **Vietnamese: done** (System > Language > Tiếng Việt; `CGLANGVI.CGP`; "Languages" in docs/ARCHITECTURE.md). Glyphs are drawn by us onto the
+  calculator's own letters; nothing was taken from h.20142022.xyz (that table is CASIO's font). Not translated: the subjects' pages (science, further maths,
+  computer science and so on). The 11-row fonts show plain letters. A new interface text wants a line in `cgos/lang/vi.tsv` too (nothing fails without).
+  A new two-byte lead (E9 here) has to be added wherever 0xE8 is listed, tests included (`v200charstest.py`, `cells()`). Not run on a calculator;
+  Kin has not reviewed the words yet.
 - **Installer apps on OS 2.00 / 2.20 for the 875** is in the queue for the installer thread's side, not here.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
