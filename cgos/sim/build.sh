@@ -3,6 +3,9 @@
 #   ./build.sh [extra gcc flags, e.g. -fsanitize=address,undefined]
 set -e
 cd "$(dirname "$0")"
+# in turn with the other builds, on the CPUs that are free (../../tools/cgcache.py; SIM_JOBS)
+if [ -z "${CG_SLOT:-}" ] && [ -f ../../tools/cgcache.py ]; then
+    CG_JOBS=${SIM_JOBS:-${CG_JOBS:-}} exec python3 ../../tools/cgcache.py run build "${CG_BUILDS:-1}" ./build.sh "$@"; fi
 SRC=../src
 O=${SIM_OUT:-build}      # V200CRASH: another folder for a special build (SIM_OUT=build-hunt); SIM_LINK: more to link (tests/crashhunt.py)
 mkdir -p "$O"
@@ -17,8 +20,9 @@ FILES=$(ls $SRC/*.c | grep -v -e '/main\.c$' -e '/packed_assets\.c$')
 # 2 min with four lanes running; an edit now recompiles only what it touches, and every worktree shares the cache).
 GCC=${SIM_CC:-gcc}        # (V200CRASH: SIM_CC=clang for its memory sanitizer)
 CC="$GCC"; CXX="g++"
-if command -v ccache >/dev/null 2>&1; then CC="ccache $GCC"; CXX="ccache g++"; export CCACHE_NOHASHDIR=1; fi
-J=${SIM_JOBS:-12}
+if command -v ccache >/dev/null 2>&1; then CC="ccache $GCC"; CXX="ccache g++"; export CCACHE_NOHASHDIR=1
+    eval "$(python3 ../../tools/cgcache.py env)"; fi      # (the user's one ccache also when $HOME is another: tests/public.py)
+J=${SIM_JOBS:-$([ -n "${CG_CPU:-}" ] && echo 2 || echo 12)}      # (in a suite: two)
 WRAP="-Wl,--wrap=os_text -Wl,--wrap=m2_draw -Wl,--wrap=m2_draw_color"
 # macOS: its ld has no --wrap. The files that define the three compile them as __real_*, and the public names
 # are aliases of sim.c's __wrap_*. simhost.h: prototypes clang insists on, and math.h's DOMAIN out of the way.
