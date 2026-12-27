@@ -15,6 +15,7 @@
 #include "x_solve.h"
 #include "logos.h"
 #include "qpics_draw.h"
+#include "parts.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -190,6 +191,7 @@ int question_pick(int last, bool inside)
     if(last >= 0 && last < xs_shown()) go_to(last, inside);
     else topic = -1;
     key_wait_release();
+    PART_QUIET(qbig);                    /* the pictures (qpics_big.c) */
     while(1) {
         draw();
         dupdate();

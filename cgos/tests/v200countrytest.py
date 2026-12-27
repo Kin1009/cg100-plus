@@ -136,12 +136,19 @@ with tempfile.TemporaryDirectory() as tmp:
     old = bytes(cfg)
     for c in ('int', 'us'):
         open(st + '/CG100P.CFG', 'wb').write(old)
-        check('an updater stays on United Kingdom, the OS on %s' % c, country(st, SIM_OSCOUNTRY=c) == NAMES['uk'])
+        check('an updater\'s HOME follows the OS too, on %s' % c, country(st, SIM_OSCOUNTRY=c) == NAMES[c])
         run('1 SETTINGS 1 2 HOME', **store(st, SIM_OSCOUNTRY=c))
-        check('... after the file is written again', country(st, SIM_OSCOUNTRY=c) == NAMES['uk'])
+        check('... after the file is written again', country(st, SIM_OSCOUNTRY=c) == NAMES[c])
     open(st + '/CG100P.CFG', 'wb').write(old)
-    run('TAN DOWN DOWN DOWN OK OK 4 HOME', **store(st, SIM_OSCOUNTRY='int'))
+    check('... United Kingdom where the OS\'s cannot be read', country(st, SIM_OSCOUNTRY='none') == NAMES['uk'])
+    open(st + '/CG100P.CFG', 'wb').write(old)
+    run(sysk('int') + ' DOWN DOWN DOWN OK OK 4 HOME', **store(st, SIM_OSCOUNTRY='int'))
     check('... until another is chosen', country(st, SIM_OSCOUNTRY='us') == NAMES['us'])
+    # chosen here, and the calculator restarted before the OS saved it (its word is the old one): still the chosen one
+    st = tmp + '/keep'; os.mkdir(st)
+    run(sysk('uk') + ' DOWN DOWN DOWN OK OK 1 HOME', **store(st, SIM_OSCOUNTRY='uk'))
+    check('chosen, then a restart before the OS saved it', country(st, SIM_OSCOUNTRY='uk') == NAMES['int'])
+    check('... and a change in the OS after that is followed', country(st, SIM_OSCOUNTRY='us') == NAMES['us'])
     # an OS whose country cannot be read
     st = tmp + '/none'; os.mkdir(st)
     check('an OS that is not known: United Kingdom', country(st, SIM_OSCOUNTRY='none') == NAMES['uk'])

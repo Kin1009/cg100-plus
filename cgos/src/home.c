@@ -511,16 +511,16 @@ static void draw_cell(int i, int x, int y, bool selected)
     int p = app_place(i);
     if(p != i) cell_part(p, x, y, selected, 74, 9, 7, 9);
     cell_name(i, x, y);
-    if(selected) lit_tile(x, y);
-    /* V200KINFIX: + on, the icon of an app that is not built yet is grey (Kin1009's idea): Casio's own dimmed grey for
-       its lines, a light one for its colours. Its badge and name, and the lit cell, stay */
-    else if(os_extras && !apps[i].run)
-        for(int r = 5; r < 43; r++)
-            for(uint16_t *v = gint_vram + DWIDTH * (y + r) + x, *e = v + 69; v < e; v++) {
-                if(*v == OS_WHITE) continue;
+    /* V200KINFIX: + on, an app that is not built yet is grey (Kin1009's idea): Casio's own dimmed grey for its icon's lines, its
+       badge and its name, a light one for its colours; on the lit tile the grey is on the black */
+    if(os_extras && !apps[i].run)
+        for(int r = 5; r < CELL_H; r++)
+            for(uint16_t *v = gint_vram + DWIDTH * (y + r) + x, *e = v + CELL_W; v < e; v++) {
                 int g = (*v >> 5 & 63) * 2 + (*v >> 11) + (*v & 31);
-                if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
+                if(selected && r < 43) { if(g > 60) *v = 0x8410; }
+                else if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
             }
+    if(selected) lit_tile(x, y);
 }
 
 /* V200COUNTRY: the country's badge in the status bar: "UK" is in its picture; the others' letters in the same box,

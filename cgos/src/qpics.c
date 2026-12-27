@@ -8,6 +8,7 @@
 #include "x_solve.h"
 #include "qpics.h"
 #include "qpics_draw.h"
+#include "parts.h"
 
 #define BYTES (QPIC_W / 2 * QPIC_H)
 static uint8_t *pics;
@@ -35,8 +36,10 @@ bool qpic_draw(int t, int x, int y, bool lit)
 }
 void qpic_draw_large(int t, int x, int y, bool lit)
 {
-    uint8_t const *s = qpic(t);
-    if(!s || x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH) return;
+    if(x < 0 || y < 0 || x + 2 * QPIC_W > DWIDTH) return;
+    if(PART_IS_OPEN(qbig) && qbig_draw(t, x, y, qpic_pal[lit])) return;
+    uint8_t const *s = qpic(t);         /* (without the part, or no memory: the small one doubled) */
+    if(!s) return;
     for(int r = 0; r < 2 * QPIC_H && y + r < DHEIGHT; r++)
         for(int c = 0; c < 2 * QPIC_W; c++) {
             uint8_t b = s[r / 2 * (QPIC_W / 2) + c / 4];

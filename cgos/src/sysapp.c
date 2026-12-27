@@ -1183,7 +1183,8 @@ static void draw_reset(void)
             drect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(false), FR_Y + y + 23);
         }
-        os_text(FR_X + 18, FR_Y + y, OSF_MATH, hl ? OS_WHITE : OS_BLACK, reset_names[i]);
+        /* + on: what is left to the OS is grey, as an app that isn't there on HOME */
+        os_text(FR_X + 18, FR_Y + y, OSF_MATH, os_extras && i >= 2 ? (hl ? 0xc618 : 0x8410) : hl ? OS_WHITE : OS_BLACK, reset_names[i]);
     }
 }
 static os_next_t reset_page(void)

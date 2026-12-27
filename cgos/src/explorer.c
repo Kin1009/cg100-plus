@@ -252,8 +252,50 @@ static void put_cut(int x, int y, osfont_t f, uint16_t c, char const *s, int wid
     os_text_raw(FR_X + x, FR_Y + y, f, c, t);
 }
 
+/* The lit name where it is too long for its room (Kin1009's idea): it moves along until a key, to its end, waits there and starts
+   again. Only its own rows are drawn: as they are without a name (kept by name_room), the name, and what is beside its room */
+#define MOVE_MS   40
+#define MOVE_PX   2
+#define MOVE_REST 1000                  /* at both ends */
+static struct { uint16_t *was; int x, y, room; uint16_t c; char s[2 * FX_PATH + 4]; } mv;
+static void name_room(int x, int y, int room, char const *s, uint16_t c)    /* before the name is drawn */
+{
+    if(!mv.was) mv.was = malloc(24 * DWIDTH * 2);
+    if(!mv.was) return;
+    mv.x = FR_X + x, mv.y = FR_Y + y, mv.c = c;
+    mv.room = room;
+    strcpy(mv.s, s);
+    memcpy(mv.was, gint_vram + DWIDTH * mv.y, 24 * DWIDTH * 2);
+}
+static void name_at(int off)
+{
+    memcpy(gint_vram + DWIDTH * mv.y, mv.was, 24 * DWIDTH * 2);
+    os_text_raw(mv.x - off, mv.y + 3, OSF_MENU, mv.c, mv.s);
+    for(int r = 0; r < 24; r++) {
+        uint16_t *v = gint_vram + DWIDTH * (mv.y + r), *w = mv.was + DWIDTH * r;
+        int e = mv.x + mv.room;
+        memcpy(v, w, mv.x * 2);
+        memcpy(v + e, w + e, (DWIDTH - e) * 2);
+    }
+}
+static int name_wait(void)
+{
+    int k = -1, end = mv.room ? os_text_raw_width(OSF_MENU, mv.s) - mv.room : 0;
+    if(end <= 0) k = key_wait();
+    else for(int off = 0; k < 0; ) {
+        k = key_wait_timeout(off == 0 || off == end ? MOVE_REST : MOVE_MS);
+        if(k >= 0) break;
+        off = off == end ? 0 : off + MOVE_PX > end ? end : off + MOVE_PX;
+        name_at(off);
+        dupdate();
+    }
+    mv.room = 0;
+    return k;
+}
+
 static void draw(void)
 {
+    mv.room = 0;
     if(sel >= n_ent) sel = n_ent - 1;
     if(sel < 0) sel = 0;
     if(sel < top) top = sel;
@@ -287,6 +329,7 @@ static void draw(void)
         fx_shown(e->name, s, sizeof s);
         int room = e->folder ? at_right(350) - 36 : NAME_W;
         bool small = os_text_raw_width(OSF_MATH, s) > room;     /* (this one only: Casio's letters for the others) */
+        if(lit && small) name_room(36, y, room, s, OS_WHITE);
         put_cut(36, y + (small ? 3 : 0), small ? OSF_MENU : OSF_MATH, lit ? OS_WHITE : OS_BLACK, s, room);
     }
     mem_scrollbar(n_ent, top);
@@ -564,6 +607,8 @@ static void detail(void)
         mem_status();
         fx_shown(e->name, s, sizeof s);
         bool big = os_text_raw_width(OSF_MATH, s) <= at_right(376) - 18;
+        mv.room = 0;
+        if(!big) name_room(18, 24, at_right(376) - 18, s, OS_BLACK);
         put_cut(18, big ? 24 : 27, big ? OSF_MATH : OSF_MENU, OS_BLACK, s, at_right(376) - 18);
         char const *kind = e->folder ? "Folder" : ext_is(e->name, ".txt") || ext_is(e->name, ".md") ? "Text File"
             : ext_is(e->name, ".g3a") ? "Add-In File" : mem_type(e->name);
@@ -575,7 +620,7 @@ static void detail(void)
         if(ok && fx_protected(path)) os_text(FR_X + 18, FR_Y + 126, OSF_MENU, BLUE, "Protected: CG100+ needs this file.");
         else os_text(FR_X + 18, FR_Y + at_bottom(192), OSF_MENU, 0x8410, "[OK]:Open");
         dupdate();
-        int k = key_wait();
+        int k = name_wait();
         if(k == K_HOME) { home = true; return; }
         if(k == K_UP || k == K_DOWN) sel = list_step(k, sel, n_ent);
         else if(k == K_OK || k == K_EXE) { key_wait_release(); popup_from = -1; return; }
@@ -671,7 +716,7 @@ int explorer_tab(void)
     while(!home) {
         draw();
         dupdate();
-        int k = key_wait();
+        int k = name_wait();
         if(k == K_HOME) break;
         if(k == K_PREVTAB || k == K_NEXTTAB) { ret = k; break; }
         if(k == K_BACK || (k == K_LEFT && depth)) {
@@ -698,6 +743,8 @@ int explorer_tab(void)
             if(up((uint8_t)ent[j].name[0]) == c) { sel = j; break; }
         }
     }
+    free(mv.was);
+    mv.was = NULL;
     free(ent);
     ent = NULL;
     n_ent = 0;

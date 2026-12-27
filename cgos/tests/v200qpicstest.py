@@ -40,9 +40,10 @@ for j, mask in ((0, 511), (1, 255)):
     check('16 colours in 16 places of a theme\'s table (%d)' % mask, len(hs) == 16, len(hs))
 with tempfile.TemporaryDirectory() as d:
     for s in ('tools', 'src'): os.mkdir(os.path.join(d, s))
-    for f in ('tools/mkqpics.py', 'tools/qpics_font.png', 'tools/qpics_font.txt', 'tools/deflate.py', 'src/x_solve.h'): shutil.copy('../' + f, os.path.join(d, f))
+    for f in ('tools/mkqpics.py', 'tools/qpics_font.png', 'tools/qpics_font.txt', 'tools/qpics_font2.png', 'tools/qpics_font2.txt', 'tools/deflate.py', 'src/x_solve.h', 'src/question.c'): shutil.copy('../' + f, os.path.join(d, f))
     r = subprocess.run([sys.executable, os.path.join(d, 'tools/mkqpics.py')], capture_output=True, text=True)
     check('src/qpics.h is what tools/mkqpics.py makes', r.returncode == 0 and load(os.path.join(d, 'src/qpics.h'))[3:] == (PAL, OF, RAW), r.stderr[-300:])
+    check('... and src/qpics_big.h', open(os.path.join(d, 'src/qpics_big.h')).read() == open('../src/qpics_big.h').read())
     check('nothing drawn past its picture\'s width', 'too wide' not in r.stdout, r.stdout)
     # the drawing itself, a type that has none: the last picture; twice, with the memory given back between
     c = os.path.join(d, 'h.c')
@@ -80,17 +81,29 @@ def shown(im, row): return cut(im, 34, 70 + 25 * row, W, H)
 def twice(k, lit):
     p = pic(k, lit)
     return [p[y // 2 * W + x // 2] for y in range(2 * H) for x in range(2 * W)]
+# the same drawings made at that size (src/qpics_big.h), for the types without a logo
+t = open('../src/qpics_big.h').read()
+BZ = bytes(int(x) for x in re.search(r'qbig_z\[\d+\] = \{(.*?)\};', t, re.S)[1].replace('\n', '').split(',') if x.strip())
+BAT = [int(x) for x in re.search(r'qbig_at\[QBIG_N \+ 1\] = \{(.*?)\};', t, re.S)[1].replace('\n', '').split(',') if x.strip()]
+BOF = {k: int(v) - 1 for k, v in re.findall(r'\[XS_(\w+)\] = (\d+)', t)}
+BIG = [zlib.decompress(BZ[a:b]) for a, b in zip(BAT, BAT[1:])]
+def large(ty, lit): return [PAL[lit][n] for b in BIG[BOF[ty]] for n in (b >> 4, b & 15)]
 T0 = [(n, [t[3:] for t in ts]) for n, ts in quest_topics(0)]
 T1 = [(n, [t[3:] for t in ts]) for n, ts in quest_topics(1)]
 own = set(re.findall(r'\[XS_(\w+)\] = \d+', re.search(r'pic\[XS_N\] = \{(.*?)\};', open('../src/question.c', encoding='latin1').read(), re.S)[1]))      # (drawn by logos.c: ourstest.py)
 # where the first row's picture is: looked for on one topic's screen, the same for every other row and topic
+check('a large picture for each type without a logo, and no other', set(BOF) == set(TYPES) - own, set(BOF) ^ (set(TYPES) - own))
+check('large ones: whole, no two alike', len(set(BIG)) == len(BIG) == len(BOF) + 1 and {len(b) for b in BIG} == {4 * SIZE})
+check('... drawn at that size, not doubled', not any(large(x, 0) == twice(OF[x], 0) for x in BOF))
 i = next(i for i, (n, ts) in enumerate(T1) if len(ts) > 1 and ts[0] not in own)
 rc, im, log = run('DOWN ' * i + 'OK', SIM_BOARD='1')
-first = twice(OF[T1[i][1][0]], 1)
+first = large(T1[i][1][0], 1)
 AT = [(x, y) for y in range(40, 90) for x in range(200, 396 - 2 * W + 1) if cut(im, x, y, 2 * W, 2 * H) == first]
 check('the lit type\'s picture is on the screen, once', len(AT) == 1, AT)
 X, Y = AT[0] if AT else (0, 0)
-def rows(im, want, sel): return [t for i, t in enumerate(want) if t not in own and cut(im, X, Y + 48 * i, 2 * W, 2 * H) != twice(OF[t], i == sel)]
+def rows(im, want, sel): return [t for i, t in enumerate(want) if t not in own and cut(im, X, Y + 48 * i, 2 * W, 2 * H) != large(t, i == sel)]
+rc, im, log = run('DOWN ' * i + 'OK', SIM_BOARD='1', SIM_NOPART='qbig')
+check('without their part: the small ones, doubled', rc == 0 and cut(im, X, Y, 2 * W, 2 * H) == twice(OF[T1[i][1][0]], 1))
 def into(board, topic, keys=''): return run('DOWN ' * topic + 'OK ' + keys, SIM_BOARD=str(board))
 at = [(b, i, k) for b, T in ((0, T0), (1, T1)) for i, (n, ts) in enumerate(T) if len(ts) > 1 for k in range(len(ts))]
 with ThreadPoolExecutor(min(16, os.cpu_count() or 4)) as ex: R = list(ex.map(lambda a: into(a[0], a[1], 'DOWN ' * a[2]), at))

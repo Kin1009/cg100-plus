@@ -95,6 +95,7 @@ uint32_t os_rom(uint32_t a)
     if(a >= 0x801af6d0u && a < 0x801afa00u) return a - 365376u;
     if(a >= 0x804e4100u && a < 0x804e7400u) return a - 488904u;
     if(a >= 0x80405b00u && a < 0x80407600u) return a - 417000u;
+    if(a >= 0x806f6a44u && a < 0x80708e00u) return a - 489200u;     /* Python's word table and its two modules (py_text.c) */
     return a;
 }
 
