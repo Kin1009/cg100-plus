@@ -24,6 +24,7 @@ def letters():
                 mod = next((MODS[x] for x in d[1:] if x in MODS and x), 0)
                 out.append((c, d[0], mod, t))
     out.append(('đ', 'd', 4, 0))
+    out.append(('Đ', 'D', 4, 0))       # (CASIO's Ð is in some fonts only)
     assert len(out) <= 128 and all(len(c) == 1 for c, *_ in out)
     return out
 

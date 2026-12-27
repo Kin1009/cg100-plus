@@ -2150,7 +2150,7 @@ int main(int argc, char **argv)
     settings_default_anim = getenv("SIM_ANIMDEF") != NULL;     /* V200ANIM: Slide for a new setup; the suites: only when asked */
     settings_default_full = getenv("SIM_FULLDEF") != NULL;      /* V110FIXES: Full Screen On for a new setup; the suites: only when asked */
     settings_default_start = getenv("SIM_STARTDEF") != NULL;    /* V200ONB: Start in CG100+ On for a new setup; the suites: only when asked */
-    /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_OSLANG=fr: only the OS's
+    /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_LANG=vi: CG100+'s alone; SIM_OSLANG=fr: only the OS's
        (a CG100+ that keeps its own: SIM_STORE) */
     static char const ln[] = "enfresptitnl";
     char const *sl = getenv("SIM_LANG") ? getenv("SIM_LANG") : getenv("SIM_OSLANG");
@@ -2160,8 +2160,8 @@ int main(int argc, char **argv)
     calc_load_settings();
     if(settings_default_start) settings_files_check();     /* (as main.c: the loader's file agrees with the setting) */
     if(&st_on && st_on) st_settings();
-    if(getenv("SIM_LANG")) set_v[SI_LANG] = 1;
-    lang_start(settings_fresh);
+    if(getenv("SIM_LANG")) set_v[SI_LANG] = !strcmp(getenv("SIM_LANG"), "vi") ? 2 + 6 : 1;      /* (6: LANG_VI) */
+    lang_start(settings_fresh && !(getenv("SIM_LANG") && !strcmp(getenv("SIM_LANG"), "vi")));     /* (fresh: it takes the OS's) */
     /* V200COUNTRY: SIM_COUNTRY=int|pt|uk|us: the OS's country, CG100+'s too; SIM_OSCOUNTRY=: only the OS's. Without them
        it is the United Kingdom, as every suite was recorded; SIM_OSCOUNTRY=none: an OS that is not known */
     { extern int sim_os_country;
