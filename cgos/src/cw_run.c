@@ -59,6 +59,7 @@ static wx row_of(int op, int n, ...)
 uint8_t cw_assumed[WS_LETTERS];
 bool cw_told;
 static uint32_t told_at;
+bool cw_cplx;
 static bool trig_all, cplx_all;             /* giac was told to give every angle, to go into C: put back */
 
 static int raw(char const *t)
@@ -1409,6 +1410,7 @@ static wx run_solve(wx c, bool cplx)
     if(v < 0) return 0;
     if(wn[e].op == W_AND || wn[e].op == W_OR || (wn[e].op == W_REL && wn[e].sub != WR_EQ)) return cplx ? math("An inequality has real solutions only") : run_inequality(e, v);
     if(wn[e].op != W_REL) e = rel(e, WR_EQ, w_int(0));
+    if(cw_cplx && !cplx) { wx g = minus(wn[e].kid, wn[wn[e].kid].next); cplx = g && !has_other(g, v) && is_poly(g, v); }
     return run_equation(e, v, cplx);
 }
 static wx run_nsolve(wx c)
@@ -2317,6 +2319,44 @@ static wx run_plain(wx a)
 
 /*--- a formula made ready --------------------------------------------------------------------------------------------------------------------------------*/
 void cw_forget_all(void) { memset(cw_assumed, 0, sizeof cw_assumed); cw_told = false; }
+static wx real_root(wx n, wx b)                     /* b^(1/n), -(-b)^(1/n) for b below 0; what comes out of it whole is out: 16^(1/3) is 2*2^(1/3) */
+{
+    double x;
+    long long v, m;
+    if(w_real(b, &x) && x < 0) return w_new(W_NEG, 0, real_root(n, wn[b].op == W_NEG ? wn[b].kid : w_tidy(w_new(W_NEG, 0, w_copy(b), 0))), 0);
+    if(wn[b].op == W_DIV && whole(wn[b].kid, &v) && whole(wn[wn[b].kid].next, &m)) {
+        wx const top = real_root(n, wn[b].kid);
+        return w_new(W_DIV, 0, top, real_root(n, wn[wn[b].kid].next));
+    }
+    long out = 1;
+    if(whole(b, &v) && whole(n, &m) && m > 1 && m < 40 && v > 1 && v < 1000000000000LL) {
+        for(long k = 2; k <= 10000; k++) {
+            long long p = 1;
+            for(int i = 0; i < m && p <= v; i++) p *= k;
+            if(p > v) break;
+            while(v % p == 0) { v /= p; out *= k; }
+        }
+        if(out > 1) {
+            char t[24];
+            if(v == 1) return w_int(out);
+            snprintf(t, sizeof t, "%lld", v);
+            return w_new(W_MUL, 0, w_int(out), w_new(W_POW, 0, w_num(t, (int)strlen(t)), w_new(W_DIV, 0, w_int(1), w_copy(n))));
+        }
+    }
+    return w_new(W_POW, 0, w_copy(b), w_new(W_DIV, 0, w_int(1), w_copy(n)));
+}
+static bool root_power(wx a)                        /* 8^(1/3) */
+{
+    long long v, n;
+    wx b = wn[a].op == W_POW ? wn[a].kid : 0, e = b ? wn[b].next : 0;
+    return e && whole(b, &v) && v > 1 && wn[e].op == W_DIV && isnum(wn[e].kid, 1) && whole(wn[wn[e].kid].next, &n) && n > 2;
+}
+static bool num_root(wx a)                          /* a root of a number in it */
+{
+    if(((w_is(a, "root") || w_is(a, "surd")) && !w_letters(a)) || root_power(a)) return true;
+    W_KIDS(k, a) if(num_root(k)) return true;
+    return false;
+}
 static wx fill(wx a, int deep)
 {
     if(!a || deep > 60) { cw_full = true; return 0; }
@@ -2329,10 +2369,16 @@ static wx fill(wx a, int deep)
         wx b = wn[r].kid, e = wn[b].next, q = wn[e].op == W_DIV ? wn[wn[e].kid].next : 0;
         double x;
         if(q && wn[q].op == W_NUM && strchr("13579", w_name(q)[strlen(w_name(q)) - 1]) && !w_letters(b) && w_real(b, &x) && x < 0) {
-            wx root = w_call("root", w_copy(q));
-            w_add(root, w_copy(b));
+            wx root = real_root(q, b);
             return isnum(wn[e].kid, 1) ? root : w_new(W_POW, 0, root, w_copy(wn[e].kid));
         }
+        if(root_power(r)) return real_root(q, b);
+    }
+    if(w_is(r, "root") || w_is(r, "surd")) {        /* a number's: as a power, which giac makes shorter inside a sum too (its surd(8,3)/24 stays that) */
+        wx q = wn[r].kid, b = q ? wn[q].next : 0;
+        double x;
+        if(b && w_is(r, "surd")) { wx t = q; q = b; b = t; }
+        if(b && wn[q].op == W_NUM && !strpbrk(w_name(q), ".e") && !isnum(q, 0) && !w_letters(b) && w_real(b, &x) && (x > 0 || (x < 0 && strchr("13579", w_name(q)[strlen(w_name(q)) - 1])))) return real_root(q, b);
     }
     return r;
 }
@@ -2391,6 +2437,7 @@ static wx run_call(wx c)
     return w_tidy(r);
 }
 #undef IS
+bool cw_ordinary(wx a) { if(wn[a].op == W_CALL && !is_ordinary(w_name(a))) return false; W_KIDS(k, a) if(!cw_ordinary(k)) return false; return true; }
 static bool is_work(wx a) { return wn[a].op == W_CALL && !is_ordinary(w_name(a)); }
 /* every question inside it answered, from the inside out */
 static wx resolve(wx a, bool top)
@@ -2427,6 +2474,21 @@ static wx run_assume(wx c)
     if(!show) return math("a>0, a<0, a\x12""0 or n,integer");
     return word("Assumed");
 }
+/* a number added to a row of values, or such a row squared: giac adds it to the last of them (a polynomial's constant), or multiplies the row by
+   itself. On Calculate it is an error too */
+static bool only_number(wx a) { if(wn[a].op == W_LIST || wn[a].op == W_CALL || wn[a].op == W_WORD || wn[a].op == W_REL) return false; W_KIDS(k, a) if(!only_number(k)) return false; return true; }
+static bool mixes(wx a)
+{
+    bool row = false, num = false;
+    if(wn[a].op == W_POW && wn[wn[a].kid].op == W_LIST && wn[wn[a].kid].kid && wn[wn[wn[a].kid].kid].op != W_LIST) return true;
+    W_KIDS(k, a) {
+        if(mixes(k)) return true;
+        wx const v = wn[k].op == W_NEG ? wn[k].kid : k;
+        if(wn[v].op == W_LIST) row = true;
+        else num |= only_number(v);
+    }
+    return wn[a].op == W_ADD && row && num;
+}
 void cw_work(wx a, expr_t const *typed, cw_out_t *r)
 {
     (void)typed;
@@ -2440,6 +2502,7 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
     wx v = 0;
     if(w_is(a, "assume")) v = run_assume(a);
     else if(wn[a].op == W_STO) no(CW_SYNTAX, NULL);
+    else if(mixes(a)) no(CW_MATH, "A number and a list don't go together");
     else {
         wx f = cw_filled(a);
         if(!f) dead();
@@ -2447,6 +2510,10 @@ void cw_work(wx a, expr_t const *typed, cw_out_t *r)
             bool q = is_work(f);
             v = resolve(f, true);
             if(v && !q) v = run_plain(v);
+            if(v && !r->err && !r->show && num_root(v)) {      /* subst(root(3,x)/x,x=8): what came out is a number now */
+                wx s = fill(v, 0);
+                if(s && (s = nicer(s)) != 0 && same(v, s) == SAME) v = s;
+            }
         }
     }
     if(v && has_point(v) && !has_point(a)) { r->approx = true; note("No exact form: a decimal"); }

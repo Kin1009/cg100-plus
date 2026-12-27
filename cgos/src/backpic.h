@@ -30,6 +30,8 @@ extern bool back_head_read;
 void back_head_get(void);
 uint32_t back_sum(uint16_t const *px);
 void back_none(void);
+void back_file_delete(void);
+int back_file_write(int at, void const *p, int n);     /* p on the heap or the stack, not a constant of a part */
 void back_pic_set(bool on);
 extern uint8_t const back_strengths[];
 int back_strength_now(void);

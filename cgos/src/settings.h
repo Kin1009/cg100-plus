@@ -229,6 +229,7 @@ bool set_x10_sci(void);         /* it is on (2) Sci Notation, for math2d.c */
 void settings_run(uint8_t const *items, int n, void (*draw_behind)(void));
 /* Calculate's list (its SETTINGS key) */
 void settings_menu(void (*draw_behind)(void));
+void settings_menu_cas(void (*draw_behind)(void));
 /* Each app's list, Casio's order (n in *n) */
 enum { SA_CALC, SA_EQUATION, SA_DIST, SA_STAT, SA_GT, SA_NUMINEQ, SA_RECUR, SA_CONIC,
        SA_3D, SA_DYNA, SA_SHEET, SA_FIN, SA_GEOM, SA_PROBSIM, SA_MATRIX, SA_APPS };       /* SA_MATRIX: Calculate's Vector and Matrix tabs (V110KEYS) */

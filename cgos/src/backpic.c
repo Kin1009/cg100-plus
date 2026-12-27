@@ -2,8 +2,8 @@
    pictures in My files (.png, .bmp, .jpg). The one picked is decoded once, cut to the panel's 396 x 224 and written, in its own colours, to
    CG100P.BGP; from then on only that is read, at the start and after another theme was chosen, and theme_back (theme.c) fits it to the
    theme, as strong as Picture Level says. So a start costs one read, and the picture itself may be deleted from My files.
-   The lists are backpick.c, in the Documents part. Not in Light, which is Casio's own look (nothing is mapped there), and not with the + off. No memory, or a file that isn't whole: no
-   picture, nothing else. */
+   The lists are backpick.c, in the Documents part. Not in Light, which is Casio's own look (nothing is mapped there), and not with the
+   + off. No memory, or a file that isn't whole: no picture, nothing else. */
 #include "os.h"
 #include "backpic.h"
 #include "explorer.h"
@@ -14,7 +14,7 @@
 #include <string.h>
 
 static uint16_t *shown;                 /* what theme.c has, or NULL */
-bphead_t back_head;                   /* the file's; magic 0: there is none */
+bphead_t back_head;                     /* the file's; magic 0: there is none */
 bool back_head_read;
 
 uint32_t back_sum(uint16_t const *px)
@@ -32,6 +32,10 @@ void back_head_get(void)
         || back_head.magic != BP_MAGIC) back_head.magic = 0;
     back_head.name[sizeof back_head.name - 1] = 0;
 }
+
+/* (here and not in backpick.c: Casio's file calls can't see a part's memory, and the file's name would be in it) */
+void back_file_delete(void) { file_delete(BP_FILE); }
+int back_file_write(int at, void const *p, int n) { return file_write_part(BP_FILE, at, p, n, (int)sizeof back_head + BP_BYTES); }
 
 void back_none(void)
 {

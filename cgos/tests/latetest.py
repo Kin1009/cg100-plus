@@ -288,7 +288,8 @@ try:
     B += [CSCI + ' DOWN DOWN OK OK TOOLS OK UP OK']        # (Computer Science: a trace table)
     B += ['EXP 2 1 EXE 2 EXE', 'COMMA 1 EXE']        # (Financial: a card; Geometry: a triangle's first corner)
     B += ['CATALOG 7 MINUS OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
-    B += [W('CAS') + ' OK OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: a page's sums, the menus, the list)
+    B += [W('CAS') + ' OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: sums, the menus, the list)
+    B += [W('CAS') + ' OK 1 FRAC 0 EXE VARIABLE', W('CAS') + ' OK XTT SQUARE SHIFT LPAR 9 EXE TOOLS 9 HOME ' + W('CAS') + ' OK TOOLS 7 1']      # (why there is no answer, the letters; a page of CAS and back)
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]
@@ -303,7 +304,7 @@ try:
     trips += ['%s %s DOWN BACK BACK' % (n, i) for n in N for i in IN]
     def text(e): return [l for l in e.split('\n') if not l.startswith('LATE ')]
     def both(j):
-        more = dict(j[1], SIM_TEXTLOG='1')
+        more = dict(j[1], SIM_TEXTLOG='1', SIM_CASHOME='1')      # (CAS and documents are off by default)
         return shot('../sim/build/sim', j[0], **more), shot(tmp + '/sim', j[0], LATE_LOOK='1', **more)
     trips = [((t,), {}) for t in trips] + [((t,), {'SIM_LANG': 'fr'}) for t in trips[::9]] + [((a + ' PAUSE=3000', b + ' HOME ' + a), {}) for x, y in ((A, B), (B, A)) for a in x for b in y[:3]]
     for n in sciences:

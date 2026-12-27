@@ -386,11 +386,8 @@ static int live_body(int i, int y, bool drawn)
     bool typing = ed && i == cur;
     if(l->kind == DL_ANGLE) { if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, l->yes ? "Angles in radians" : "Angles in degrees"); return 22; }
     if(l->kind == DL_CAS) {
-        bool const how = (D.n == 1 || (D.n == 2 && !D.ln[1].l && !D.ln[1].s[0])) && !ed && os_extras && PART_THERE(casapp);           /* V210CAS: a new page */
         if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, "Letters stay letters");
-        if(drawn && how) os_text(px(X0), py(y + 24), OSF_MENU, GREY, "CATALOG has the sums, by task");
-        if(drawn && how) os_text(px(X0), py(y + 46), OSF_MENU, GREY, "Experimental: check answers that matter");
-        return how ? 66 : 22;
+        return 22;
     }
     if(l->kind == DL_BAD && !typing) {
         int h = text_line(D.ln[i].s + 2, y, drawn);
@@ -1553,6 +1550,7 @@ int doc_new_cas(void (*behind)(void)) { return make("", "= letters\n", behind); 
 void doc_add(expr_t const *e, void (*behind)(void))
 {
     enum { MAX = 60 };
+    static char const letters_on[] = "= letters\n";
     char line_[DOC_LINE + 4] = "= ", p[FX_PATH + 1];
     if(dt_text(e, line_ + 2, DOC_LINE) < 0) { popup_message("This line is too long", NULL, behind); return; }
     file_find_t *f = malloc(200 * sizeof *f);
@@ -1592,12 +1590,13 @@ void doc_add(expr_t const *e, void (*behind)(void))
     free(f); free(it); free(t);
     if(r < 0) return;
     if(ok) {
-        b = malloc(size + sizeof line_ + 4);
+        b = malloc(size + sizeof line_ + sizeof letters_on + 4);
         ok = b && (!size || df_read(p, b, size) == size);
     }
     if(ok) {
         bool cr = size > 1 && memchr(b, '\n', size) && *((char *)memchr(b, '\n', size) - 1) == '\r';
         if(size && b[size - 1] != '\n') { if(cr) b[size++] = '\r'; b[size++] = '\n'; }
+        if(!size && cas_on) { strcpy(b, letters_on); size = (int)strlen(b); }       /* V210CASUI: from the CAS app: a page where they stay letters */
         strcpy(b + size, line_);
         size += (int)strlen(line_);
         if(cr) b[size++] = '\r';

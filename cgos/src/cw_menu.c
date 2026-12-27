@@ -21,16 +21,16 @@ static bool opens(item_t const *t) { return t->kind == IT_CHAR && (t->code == '[
 
 /*--- the help under the line: the command the cursor is in --------------------------------------------------------------------------------------------*/
 static cw_cmd_t const *hint_cmd;
-static char const *hint_t1, *hint_t2;
 static int hint_arg;
+static bool hint_several;                   /* solve([equations],[letters]) */
 static bool letter_item(item_t const *t) { return t->kind == IT_CHAR && ((t->code >= 'a' && t->code <= 'z') || (t->code >= 'A' && t->code <= 'Z') || t->code == 0x90 || t->code == 0x7F50 || t->code == '_' || (t->code >= '0' && t->code <= '9')); }
 static void hint_find(void)
 {
     hint_cmd = NULL;
-    hint_t1 = NULL;
+    hint_several = false;
     expr_t const *e = cur.e;
     int at = cur.pos;
-    while(e && !hint_cmd && !hint_t1) {
+    while(e && !hint_cmd) {
         int d = 0, arg = 0;
         for(int i = at - 1; i >= 0; i--) {
             item_t const *t = &e->it[i];
@@ -47,13 +47,17 @@ static void hint_find(void)
                     hint_arg = arg;
                     if(hint_cmd) break;
                 }
+                else if(t->code >= 0xF100) {        /* (one item: the Catalog's or the CAS's own) */
+                    char const *w = m2_token_text(t->code), *kn = cw_known(w, (int)strlen(w) - 1, false);
+                    if(kn) hint_cmd = cw_cmd(kn);
+                    hint_several = i + 1 < e->n && e->it[i + 1].kind == IT_CHAR && e->it[i + 1].code == '[';
+                    hint_arg = arg;
+                    if(hint_cmd) break;
+                }
                 arg = 0;                    /* a bracket or a list of its own: what is round it */
             }
         }
         if(hint_cmd || !e->parent) break;
-        item_t const *in = &e->parent->it[e->parent_item];
-        if(in->kind == IT_INTEG) { hint_t1 = "Limits left empty: the integral itself"; hint_t2 = "Another letter than x: integrate(sum,letter)"; }
-        if(in->kind == IT_DERIV) { hint_t1 = "x=x: the derivative. A number there: its value"; hint_t2 = "Another letter than x: diff(sum,letter)"; }
         at = e->parent_item;
         e = e->parent;
     }
@@ -67,6 +71,8 @@ static void hint_box(int y0)
 /* name(arguments), argument arg blue; under it the example */
 static void hint_two(cw_cmd_t const *c, int arg, int y0)
 {
+    static cw_cmd_t const together = { "solve", "([equations],[letters])", "solve([x+y=3,x-y=1],[x,y])", 0 };
+    if(hint_several && !strcmp(c->name, "solve")) c = &together;
     char t[100], u[100];
     hint_box(y0);
     snprintf(t, sizeof t, "%s%s", c->name, c->what);
@@ -89,16 +95,14 @@ static void hint_two(cw_cmd_t const *c, int arg, int y0)
 bool cas_hint(cursor_t const *c, int y0)
 {
     LATE(casapp);
+    cursor_t const was = cur;               /* (drawn behind this part's own popups too) */
     cur = *c;
     hint_find();
-    cur = (cursor_t){ 0 };
-    if(!hint_cmd && !hint_t1) return false;
+    cur = was;
+    if(!hint_cmd) return false;
     if(y0 < 0) return true;
     y0 += FR_Y;
-    if(hint_cmd) { hint_two(hint_cmd, hint_arg, y0); return true; }
-    hint_box(y0);
-    os_text(FR_X + 4, y0 + 3, fits_in(hint_t1, FR_W - 8), OS_BLACK, hint_t1);
-    os_text(FR_X + 4, y0 + 22, fits_in(hint_t2, FR_W - 8), OS_BLACK, hint_t2);
+    hint_two(hint_cmd, hint_arg, y0);
     return true;
 }
 
@@ -108,7 +112,7 @@ static int how;                             /* CASM_... */
 static void put_item(char const *t)
 {
     how = CASM_TYPED;
-    if(!strncmp(t, "assume(", 7)) {                 /* the page has a line for it */
+    if(!cas_on && !strncmp(t, "assume(", 7)) {                 /* the page has a line for it */
         char w[40];
         snprintf(w, sizeof w, "%s", t + 7);
         char *end = strrchr(w, ')');
@@ -118,20 +122,7 @@ static void put_item(char const *t)
         return;
     }
     if(*t != '#') { cw_type(&cur, t); return; }
-    switch(t[1]) {
-    case 'D': case 'E': case 'I': case 'J': case 'K': case 'S': {
-        int kind = t[1] == 'S' ? IT_SUM : t[1] == 'D' || t[1] == 'E' ? IT_DERIV : IT_INTEG;
-        m2_insert_template(&cur, kind);
-        cursor_t in = cur;
-        if(!in.e->parent) return;
-        item_t *it = &in.e->parent->it[in.e->parent_item];
-        if(kind == IT_DERIV) { it->code = t[1] == 'E' ? 2 : it->code; cursor_t b = { it->b, 0 }; m2_insert_char(&b, 0x90); }
-        if(t[1] == 'K') { cursor_t b = { it->b, 0 }, c = { it->c, 0 }; m2_insert_char(&b, '0'); m2_insert_char(&c, 0x7F53); }
-        if(kind == IT_SUM) { cursor_t b = { it->b, 0 }, c = { it->c, 0 }, d = { it->d, 0 }; m2_insert_char(&b, 'K'); m2_insert_char(&c, '1'); m2_insert_char(&d, 'N'); }
-        cur.e = it->a; cur.pos = 0;
-        return; }
-    case 'M': mat_ui_template(&cur, behind); return;
-    }
+    mat_ui_template(&cur, behind);                  /* "#M" */
 }
 static bool commands(void);
 static void menus(void)
@@ -170,6 +161,14 @@ static bool same_word(char const *t, char const *q)            /* at the start o
     for(char const *p = t; *p; p++) if((p == t || p[-1] == ' ' || p[-1] == '(') && !strncasecmp(p, q, n)) return true;
     return false;
 }
+static bool begins_plain(char const *t, char const *q)          /* symb2poly, jacobi_symbol: found by their letters alone */
+{
+    for(; *q; q++, t++) {
+        while(*t && !((*t >= 'a' && *t <= 'z') || (*t >= 'A' && *t <= 'Z'))) t++;
+        if((*t | 32) != *q) return false;
+    }
+    return true;
+}
 /* rows: 0 .. cw_nitems - 1 the menus' (found by their words), then the commands, then giac's others */
 static int find_rows(char const *q, uint16_t *f)
 {
@@ -184,9 +183,9 @@ static int find_rows(char const *q, uint16_t *f)
             if(i < cw_nitems) { t = cw_items[i].label; s = same_word(t, q) ? 1 : 9; }
             else if(i < cw_nitems + cw_ncmds) {
                 cw_cmd_t const *c = &cw_cmds[i - cw_nitems];
-                s = !strcasecmp(c->name, q) || (also && !strcmp(also, c->name)) ? 0 : !strncasecmp(c->name, q, strlen(q)) ? 1 : same_word(c->what, q) ? 3 : find_in(c->name, q) ? 3 : 9;
+                s = !strcasecmp(c->name, q) || (also && !strcmp(also, c->name)) ? 0 : !strncasecmp(c->name, q, strlen(q)) ? 1 : begins_plain(c->name, q) ? 2 : same_word(c->what, q) ? 3 : find_in(c->name, q) ? 3 : 9;
             }
-            else { cw_more(w, i - cw_nitems - cw_ncmds); s = !strncasecmp(w, q, strlen(q)) ? 2 : find_in(w, q) ? 4 : 9; }
+            else { cw_more(w, i - cw_nitems - cw_ncmds); s = !strncasecmp(w, q, strlen(q)) || begins_plain(w, q) ? 2 : find_in(w, q) ? 4 : 9; }
             if(s == pass) f[n++] = (uint16_t)i;
         }
     }
@@ -277,9 +276,9 @@ static bool commands(void)                                      /* true: somethi
             else if(i < cw_nitems) put_item(cw_items[i].put);
             else {
                 bool cmd = i < cw_nitems + cw_ncmds;
-                if(cmd) snprintf(w, sizeof w, "%.30s(|)", cw_cmds[i - cw_nitems].name);
+                if(cmd) cwd_put(cw_cmds[i - cw_nitems].name, w, sizeof w);
                 else { cw_more(w, i - cw_nitems - cw_ncmds); strcat(w, "(|)"); }
-                put_item(!strcmp(w, "assume(|)") ? "assume(|a>0)" : w);
+                put_item(w);
             }
             put = true;
         }
@@ -303,4 +302,70 @@ int cas_menu(cursor_t *c, bool all, void (*behind_)(void))
     cur = (cursor_t){ 0 };                  /* (nothing of the page's part is kept: it may be another one's memory next) */
     behind = NULL;
     return how;
+}
+
+/*--- VARIABLE in the CAS app: the letters as Calculate lists them, those that stand for something first ---------------------------------------------------*/
+static void letter_name(int i, char *t) { static char const *const s[3] = { "x", "\xe6\x47", "r" }; if(i < 26) { t[0] = m2_shown_letter('A' + i); t[1] = 0; } else strcpy(t, s[i - 26]); }
+static void flat(expr_t const *e, char *t, int size, int width)       /* e on one line, as long as it fits */
+{
+    char a[160];
+    m2_to_ascii(e, a, sizeof a);
+    int n = 0;
+    for(char const *p = a; *p && n < size - 1; p++) {
+        /* x^(2): x^2 */
+        if(*p == '(' && p[1] && p[2] == ')' && p > a && (p[-1] == '^' || p[-1] == '/')) { t[n++] = p[1]; p += 2; continue; }
+        t[n++] = *p;
+    }
+    t[n] = 0;
+    while(n > 3 && os_text_width(OSF_MENU, t) > width) { n--; t[n - 1] = t[n - 2] = '.'; t[n] = 0; }
+}
+bool cas_letters(cursor_t *c, void (*behind_)(void))
+{
+    LATE(casapp);
+    enum { VALUE_W = 190 };
+    static char const *const known[] = { "", ">0", "<0", "\x12""0", "Integer" };
+    int at = 0;
+    while(1) {
+        popitem_t it[CWD_LETTERS + 1];
+        char name[CWD_LETTERS][16], value[CWD_LETTERS][64];
+        int id[CWD_LETTERS + 1], n = 0, set = 0;
+        for(int pass = 0; pass < 2; pass++) {
+            for(int i = 0; i < CWD_LETTERS; i++) {
+                cas_def_t const *d = &cas_defs[i];
+                bool something = d->e || cas_assumed[i];
+                if(something == (pass == 1)) continue;
+                letter_name(i, name[i]);
+                value[i][0] = 0;
+                if(d->nargs) {
+                    int l = (int)strlen(name[i]);
+                    name[i][l++] = '(';
+                    for(int k = 0; k < d->nargs; k++) { if(k) name[i][l++] = ','; letter_name(d->arg[k], name[i] + l); l += (int)strlen(name[i] + l); }
+                    name[i][l++] = ')'; name[i][l] = 0;
+                }
+                if(d->e) flat(d->e, value[i], sizeof value[i], VALUE_W);
+                else if(something) snprintf(value[i], sizeof value[i], "%s", cas_assumed[i] < sizeof known / sizeof *known ? known[cas_assumed[i]] : "");
+                id[n] = i;
+                it[n++] = (popitem_t){ name[i], value[i][0] ? value[i] : NULL, POP_RAW };
+            }
+            if(!pass && (set = n)) { id[n] = -1; it[n++] = (popitem_t){ "Clear All", NULL, 0 }; }
+        }
+        int r = popup_list("Variable", it, n, at, behind_);
+        if(r < 0) return false;
+        at = r;
+        int i = id[r];
+        if(i >= 0 && r < set) {
+            char const *w[2] = { "Type It", "Clear" };
+            int p = popup_choose(name[i], w, 2, -1, behind_);
+            if(p < 0) continue;
+            if(p) { m2_free(cas_defs[i].e); cas_defs[i] = (cas_def_t){ 0 }; cas_assumed[i] = 0; continue; }
+        }
+        if(i < 0) {
+            for(int k = 0; k < CWD_LETTERS; k++) { m2_free(cas_defs[k].e); cas_defs[k] = (cas_def_t){ 0 }; cas_assumed[k] = 0; }
+            at = 0;
+            continue;
+        }
+        m2_insert_char(c, i < 26 ? 'A' + i : i == 26 ? 0x90 : i == 27 ? 0xE647 : 'r');
+        if(cas_defs[i].nargs) m2_insert_char(c, '(');
+        return true;
+    }
 }

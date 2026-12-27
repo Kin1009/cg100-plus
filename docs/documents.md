@@ -58,6 +58,21 @@ With the line `= letters` (TOOLS, Letters) the page is exact. A letter without a
 - An inequality is solved. `diff(f,x)`, `integrate(f,x)`, `factor( )`, `expand( )` and Calculate's other commands work, in radians.
 - A graph, a table and an if need numbers: every letter but x has to have a value.
 
+## The CAS app: Calculate's screen, where letters stay letters
+
+HOME's CAS icon (off by default, Experimental) is not a page. It is Calculate's own screen (`calc.c`, `cas_on`): its line, cursor, history, AC, UP, Ans, FORMAT, TOOLS and errors.
+`calc_cas()` puts Calculate's lines, letters and Ans aside, runs the same loop, and puts them back. What is different is in one block of `calc.c`, "the CAS app", and in `cw_calc.c`:
+
+- Plain sums of numbers go to Calculate's own evaluator, at once, without giac. Everything else goes to `cwd_line`.
+- `A=5`, `5→A`, `A:=5` give a letter a value, `f(x)=x^2` makes a function. VARIABLE shows them, and clears them. A bare equation is solved for x, or for its one letter.
+- After `x=2 or x=3` Ans is both: `Ans+1` is worked out for each.
+- A command typed letter by letter becomes the command at its bracket: `integrate(` is ∫. In a sign's box "," is the next box and ")" is past it.
+- CATALOG has the sums by task, SHIFT CATALOG all commands. Always radians; 30° is typed as such. There are no tabs, and no Angle in SETTINGS.
+- What was typed is kept with Calculate's variables (`vars.c`, T_CAS). The CAS pages people have from before are in TOOLS, CAS Pages.
+
+How a command is drawn: `math2d.h` has the signs (`IT_LIM`, `M2_INT` ...); `casnames.c` has the names of all others as one item each, upright. **Files hold these numbers: a new name goes at the end.**
+`v210castest.py` looks at every menu row and every command: its sign, or one word.
+
 ## The engine of a CAS page (for whoever works on it)
 
 `cgos/src/doc_cas.h` is all of it. The page has the lines, names, functions, their order, circles, Ans, history, undo and saving.

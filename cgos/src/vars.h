@@ -131,6 +131,8 @@ void vars_element_text(double v, char *out, int size);
    vars_set_hist copies len bytes (NULL or 0: none); vars_hist returns what was loaded or set. */
 void vars_set_hist(uint8_t const *d, uint32_t len);
 uint8_t const *vars_hist(uint32_t *len);
+void vars_set_cas(uint8_t const *d, uint32_t len);      /* V210CASUI: the CAS app's, the same way */
+uint8_t const *vars_cas(uint32_t *len);
 
 /* ---- SAVE1 (2 Dec 2026): app state, exact forms, saving on a pause ----
 

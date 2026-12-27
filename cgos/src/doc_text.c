@@ -21,7 +21,18 @@ static struct { char const *name; uint8_t kind, n; } const tpls[] = {
     { "frac(", IT_FRAC, 2 }, { "sqrt(", IT_SQRT, 1 }, { "mixed(", IT_MIXED, 3 }, { "root(", IT_NROOT, 2 }, { "log(", IT_LOGB, 2 },
     { "pow(", IT_POWB, 2 }, { "abs(", IT_ABS, 1 }, { "int(", IT_INTEG, 3 }, { "diff(", IT_DERIV, 2 }, { "diff2(", IT_DERIV, 2 }, { "sum(", IT_SUM, 4 },
     { "diffat(", IT_DERIV, 2 },          /* (at a letter: diff(f,x) is the command, which gives the derivative) */
+    /* V210CASUI: a CAS page's, with a letter of their own */
+    { "lim(", IT_LIM, 3 }, { "prod(", M2_PROD, 4 }, { "intof(", M2_INT, 2 }, { "intfrom(", M2_INTLIM, 4 }, { "deriv(", M2_DIFF, 2 }, { "derivat(", M2_DIFFAT, 3 },
 };
+/* the name such an item is written with; deriv3(: three times */
+static char const *own_tpl(item_t const *it)
+{
+    if(it->kind == IT_LIM) return "lim(";
+    if(it->kind == IT_SUM) return it->code == 1 ? "prod(" : NULL;
+    if(it->kind == IT_INTEG && it->d) return it->b ? "intfrom(" : "intof(";
+    if(it->kind == IT_DERIV && it->d) return it->b ? "derivat(" : "deriv(";
+    return NULL;
+}
 static bool one_letter(expr_t const *e) { int len; return e && e->n == 1 && dc_name_at(e, 0, &len) >= 0; }
 static struct { char const *s; uint16_t code; } const words[] = {
     { "Ans", TOK_ANS }, { "theta", 0xE647 }, { "pi", 0xE64F }, { "nCr", 0x1C }, { "nPr", 0xE5B1 },
@@ -43,20 +54,19 @@ static bool plain_name(char const *t)
 {
     int n = (int)strlen(t);
     if(n < 3 || t[n - 1] != '(') return false;
-    for(int i = 0; i < n - 1; i++) if(!((t[i] >= 'A' && t[i] <= 'Z') || (t[i] >= 'a' && t[i] <= 'z') || (i && t[i] >= '0' && t[i] <= '9'))) return false;
+    for(int i = 0; i < n - 1; i++) if(!((t[i] >= 'A' && t[i] <= 'Z') || (t[i] >= 'a' && t[i] <= 'z') || (i && ((t[i] >= '0' && t[i] <= '9') || t[i] == '_')))) return false;
     return true;
 }
 /* The Catalog's item of that name ("BinomialCD("), as one item; 0: none */
 uint16_t dt_cat_code(char const *name)
 {
-    static char last[24];
+    static char last[32];
     static uint16_t code;
     for(int i = 0; i < COUNT(also); i++) if(!strcmp(also[i].name, name)) name = also[i].cat;
     if(!strcmp(last, name)) return code;
     if(strlen(name) >= sizeof last) return 0;
     strcpy(last, name);
-    code = 0;
-    for(int c = 0xF100; c < 0xF100 + 482 && !code; c++) if(!strcmp(m2_token_text((uint16_t)c), name)) code = (uint16_t)c;
+    code = cas_token(name, (int)strlen(name) - 1);
     return code;
 }
 
@@ -117,9 +127,9 @@ static void put_tpl(expr_t *e, int kind, expr_t **v, int n)
     cursor_t c = { e, e->n };
     int pos = e->n;
     m2_insert_template(&c, kind);
-    if(pos >= e->n || e->it[pos].kind != kind) return;
+    if(pos >= e->n || (kind < M2_INT && e->it[pos].kind != kind)) return;
     expr_t *slot[4] = { e->it[pos].a, e->it[pos].b, e->it[pos].c, e->it[pos].d };
-    for(int i = 0; i < n; i++) if(slot[i]) put_expr(slot[i], v[i]);
+    for(int i = 0, k = 0; i < n && k < 4; k++) if(slot[k]) put_expr(slot[k], v[i++]);
 }
 
 /* name( taken: its arguments, up to the ) ; their number */
@@ -216,10 +226,12 @@ static bool operand(rd_t *p, expr_t *e)
     }
     if(c == '!' || c == '%' || c == '\'') { put(e, c); p->s++; return true; }
     if(letter(c)) {
-        char w[24];
-        int n = 0;
-        while(n < 22 && p->s + n < p->e && (letter(p->s[n]) || (n && digit(p->s[n])))) { w[n] = p->s[n]; n++; }
+        char w[32];
+        int n = 0, times = 0;
+        while(n < 30 && p->s + n < p->e && (letter(p->s[n]) || (n && (digit(p->s[n]) || p->s[n] == '_')))) { w[n] = p->s[n]; n++; }
         if(n > 1 && p->s + n < p->e && p->s[n] == '(') {
+            /* V210CASUI: deriv2( .. deriv9(, derivat3( */
+            if(!strncmp(w, "deriv", 5) && ((n == 6 && w[5] >= '2') || (n == 8 && !strncmp(w + 5, "at", 2) && w[7] >= '2')) && digit(w[n - 1])) { times = w[n - 1] - '0'; n--; p->s++; }
             w[n++] = '(';
             w[n] = 0;
             uint16_t code = 0;
@@ -243,6 +255,7 @@ static bool operand(rd_t *p, expr_t *e)
                 for(int i = 0; i < COUNT(tpls) && !done && !p->bad && !open; i++) if(!strcmp(tpls[i].name, w) && tpls[i].n == k) {
                     put_tpl(e, tpls[i].kind, v, k);
                     if(!strcmp(w, "diff2(") && pos < e->n) e->it[pos].code = 2;
+                    if(times && pos < e->n) e->it[pos].code = (uint16_t)times;
                     done = true;
                 }
                 if(!done && !p->bad && code && k == 1) { put(e, code); put_expr(e, v[0]); if(!open) put(e, ')'); done = true; }
@@ -475,6 +488,16 @@ static void wexpr(wr_t *w, expr_t const *e, int depth)
             /* fall through */
         default: {
             expr_t const *v[4] = { it->a, it->b, it->c, it->d };
+            char const *own = own_tpl(it);
+            if(own) {                       /* V210CASUI */
+                char t[16];
+                snprintf(t, sizeof t, "%s", own);
+                if(it->kind == IT_DERIV && it->code >= 2) { int n = (int)strlen(t) - 1; t[n] = (char)('0' + it->code % 10); t[n + 1] = '('; t[n + 2] = 0; }
+                ws(w, t);
+                for(int a = 0; a < 4; a++) if(v[a]) { if(a) ws(w, ","); wexpr(w, v[a], depth + 1); }
+                ws(w, ")");
+                break;
+            }
             for(int k = 0; k < COUNT(tpls); k++) if(tpls[k].kind == it->kind) {
                 bool second = it->kind == IT_DERIV && it->code == 2;
                 ws(w, second ? "diff2(" : it->kind == IT_DERIV && one_letter(it->b) ? "diffat(" : tpls[k].name);
@@ -498,7 +521,7 @@ bool dt_same(expr_t const *a, expr_t const *b)
         if(p->kind == IT_CHAR && c == '-' && free_before(a, i)) c = 0x87;
         if(q->kind == IT_CHAR && k == '-' && free_before(b, i)) k = 0x87;
         if((p->kind == IT_CHAR || p->kind == IT_GRID) && c != k) return false;
-        if(p->kind == IT_DERIV && (p->code == 2) != (q->code == 2)) return false;
+        if((p->kind == IT_DERIV || p->kind == IT_SUM) && (p->code > 1 || q->code > 1 || p->kind == IT_SUM) && c != k) return false;
         if(p->kind != IT_CHAR && !(dt_same(p->a, q->a) && dt_same(p->b, q->b) && dt_same(p->c, q->c) && dt_same(p->d, q->d))) return false;
     }
     return true;

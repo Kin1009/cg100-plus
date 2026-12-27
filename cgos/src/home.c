@@ -774,7 +774,7 @@ bool cas_app_open(void)
     memory_app_opened(11);
     parts_look_again();
     os_key_last = -1;
-    bool home = cas_app_run(draw_screen);
+    bool home = calc_cas();
     cas_app_here(false);
     os_home_clear();
     ELOG(elog_app, NULL);

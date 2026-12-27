@@ -63,20 +63,19 @@ static bool back_make(file_find_t const *f)
     char s[2 * FILE_NAME_MAX + 2];
     fx_shown(f->name, s, sizeof s);
     /* (the power may go while it is written: then the sum is wrong, and there is no picture) */
-    int const total = (int)sizeof h + BP_BYTES;
-    file_delete(BP_FILE);
-    int r = file_write_part(BP_FILE, 0, &h, sizeof h, total);
+    back_file_delete();
+    int r = back_file_write(0, &h, sizeof h);
     for(int at = 0; at < BP_BYTES && r >= 0; at += BP_PART) {
         int n = BP_BYTES - at < BP_PART ? BP_BYTES - at : BP_PART;
         under();
         popup_progress(s, (int)(1000LL * at / BP_BYTES));
         dupdate();
-        r = file_write_part(BP_FILE, (int)sizeof h + at, (uint8_t *)px + at, n, total);
+        r = back_file_write((int)sizeof h + at, (uint8_t *)px + at, n);
     }
     free(px);
     back_head_read = false;
     if(r >= 0) return true;
-    file_delete(BP_FILE);
+    back_file_delete();
     popup_message("Not enough storage", NULL, under);
     return false;
 }

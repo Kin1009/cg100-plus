@@ -393,6 +393,7 @@ wx (*w_ans)(void);
 typedef struct { expr_t const *e; int i; } in_t;
 static cursor_t bad_at;
 char w_unknown[24];
+uint32_t w_funcs;               /* V210CASUI: the letters that are functions (f, g, h always) */
 static bool bad_in(in_t *p) { if(!bad) { bad = true; bad_at.e = (expr_t *)p->e; bad_at.pos = p->i < p->e->n ? p->i : p->e->n; } return false; }
 static wx l_or(in_t *p);
 static wx l_imp(in_t *p);
@@ -495,27 +496,41 @@ static wx l_atom(in_t *p)
         case IT_ABS: a = func1("abs", l_all(t->a)); break;
         case IT_INTEG: {
             a = l_all(t->a);
-            wx v = w_sym(WS_X);
+            wx v = t->d ? l_all(t->d) : w_sym(WS_X);
             if(a) wn[a].next = v;
-            if(t->b->n || t->c->n) { wx lo = l_all(t->b), hi = l_all(t->c); wn[v].next = lo; if(lo) wn[lo].next = hi; }     /* (no limits: the integral itself) */
+            if(v && t->b && (t->b->n || t->c->n)) { wx lo = l_all(t->b), hi = l_all(t->c); wn[v].next = lo; if(lo) wn[lo].next = hi; }     /* (no limits: the integral itself) */
             a = func1("integrate", a);
             break; }
         case IT_DERIV: {
             a = l_all(t->a);
-            wx v = w_sym(WS_X);
+            wx v = t->d ? l_all(t->d) : w_sym(WS_X);
+            int s = v && wn[v].op == W_SYM ? wn[v].sub : WS_X;
             if(a) wn[a].next = v;
-            if(t->code == 2) wn[v].next = w_sym(WS_X);
+            if(v && t->code >= 2) wn[v].next = w_int(t->code);
             a = func1("diff", a);
-            if(t->b->n) {
+            if(a && t->b && t->b->n) {
                 b = l_all(t->b);
-                if(b && !(wn[b].op == W_SYM && wn[b].sub == WS_X)) { wn[a].next = w_new(W_REL, WR_EQ, w_sym(WS_X), b); a = func1("subst", a); }
+                if(b && !(wn[b].op == W_SYM && wn[b].sub == s)) { wn[a].next = w_new(W_REL, WR_EQ, w_sym(s), b); a = func1("subst", a); }
             }
+            break; }
+        case IT_LIM: {                              /* 0+: from above only */
+            a = l_all(t->a);
+            wx v = l_all(t->b), to;
+            expr_t part = *t->c;
+            int last = part.n > 1 && part.it[part.n - 1].kind == IT_CHAR ? part.it[part.n - 1].code : 0, side = last == '+' ? 1 : last == '-' || last == 0x87 || last == 0x99 ? -1 : 0;
+            if(side) part.n--;
+            to = l_all(&part);
+            if(bad && bad_at.e == &part) bad_at.e = t->c;
+            if(a) wn[a].next = v;
+            if(v) wn[v].next = to;
+            if(to && side) wn[to].next = side > 0 ? w_int(1) : w_new(W_NEG, 0, w_int(1), 0);
+            a = func1("limit", a);
             break; }
         case IT_SUM: { a = l_all(t->a); wx v = l_all(t->b), lo = l_all(t->c), hi = l_all(t->d);
             if(a) wn[a].next = v;
             if(v) wn[v].next = lo;
             if(lo) wn[lo].next = hi;
-            a = func1("sum", a); break; }
+            a = func1(t->code == 1 ? "product" : "sum", a); break; }
         case IT_GRID: {
             int cols = t->code & 255, rows = t->code >> 8;
             a = w_new(W_LIST, 0, 0, 0);
@@ -583,7 +598,11 @@ static wx l_atom(in_t *p)
     else if(c >= 0xF100) {
         name = l_item(c);
         if(!name) { bad_in(p); deep--; return 0; }
+        int was = in_ode;
+        if(!strcmp(name, "desolve")) in_ode = 1;
+        if(!strcmp(name, "rsolve")) in_ode = 2;
         a = l_args(p, ')');
+        in_ode = was;
         a = !strcmp(name, "exp") && a && !wn[a].next ? w_new(W_POW, 0, w_sym(WS_E), a) : func1(name, a);
     }
     else if(wordy(c) || c == 0x7F50) {
@@ -617,9 +636,9 @@ static wx l_atom(in_t *p)
                 if(code(p, 0) == '(') { p->i++; b = l_args(p, ')'); if(a) wn[a].kid = b; }
             }
             /* f(x): a function, for f, g, h and what was defined as one; in a differential or recurrence equation any letter's value */
-            else if(s < 26 && code(p, 0) == '(' && (s == 5 || s == 6 || s == 7 || s >= 20)) {
+            else if(s < 26 && code(p, 0) == '(' && (s == 5 || s == 6 || s == 7 || s >= 20 || (w_funcs >> s & 1))) {
                 char u[2] = { (char)('A' + s), 0 };
-                bool sure = s < 20 || in_ode == 2;
+                bool sure = s < 20 || in_ode == 2 || (w_funcs >> s & 1);
                 p->i++;
                 b = l_args(p, ')');
                 /* y(x), y(0) in an equation: its value there; y(1-y): y times that */
@@ -663,17 +682,36 @@ static wx l_imp(in_t *p)                            /* 2x, 3sin(x), (x+1)(x-1): 
     }
     return a;
 }
+static void gap(in_t *p) { while(code(p, 0) == ' ') p->i++; }       /* (spaces round + and =; those before "and" are its own) */
 static wx l_unary(in_t *p)
 {
+    gap(p);
     int c = code(p, 0);
     if(c == '-' || c == 0x87 || c == 0x99) { p->i++; return w_new(W_NEG, 0, l_unary(p), 0); }
     if(c == '+' || c == 0x89) { p->i++; return l_unary(p); }
-    return l_imp(p);
+    wx a = l_imp(p);
+    while(!bad && (code(p, 0) == 0x1C || code(p, 0) == 0xE5B1)) {          /* V210CASUI: 5 nCr 2 */
+        bool const c_ = code(p, 0) == 0x1C;
+        p->i++;
+        wx b = l_imp(p);
+        if(a) wn[a].next = b;
+        a = func1(c_ ? "comb" : "perm", a);
+    }
+    return a;
+}
+/* ... after a value: only when a sign follows ("x or" is read by l_or) */
+static void spaces(in_t *p)
+{
+    int k = 0;
+    while(code(p, k) == ' ') k++;
+    int const c = k ? code(p, k) : 0;
+    if(c == 0xA9 || c == '*' || c == 0xB9 || c == '/' || c == 0xBB || c == '+' || c == 0x89 || c == '-' || c == 0x99 || c == 0x87 || c == '=' || c == '<' || c == '>' || (c >= 0x10 && c <= 0x12) || c == ',' || c == ')' || c == 0xE691) p->i += k;
 }
 static wx l_mul(in_t *p)
 {
     wx a = l_unary(p), m = 0;
     while(!bad) {
+        spaces(p);
         int c = code(p, 0);
         if(c == 0xA9 || c == '*') { p->i++; wx b = l_unary(p); if(m) w_add(m, b); else a = m = w_new(W_MUL, 0, a, b); }
         else if(c == 0xB9 || c == '/' || c == 0xBB) { p->i++; a = w_new(W_DIV, 0, a, l_unary(p)); m = 0; }
@@ -698,6 +736,7 @@ static wx l_sum(in_t *p)
 }
 static int l_relop(in_t *p)
 {
+    spaces(p);
     int c = code(p, 0);
     return c == '=' ? WR_EQ : c == '<' ? WR_LT : c == '>' ? WR_GT : c == 0x10 ? WR_LE : c == 0x12 ? WR_GE : c == 0x11 ? WR_NE : -1;
 }
@@ -1009,12 +1048,56 @@ static void product(wx a)
             while(wn[f].op == W_POW || wn[f].op == W_FACT) f = wn[f].kid;
             bool digit = wn[f].op == W_NUM, open = wn[f].op == W_ADD || wn[f].op == W_NEG || wn[f].op == W_REL || wn[f].op == W_CALL;
             /* 2x3; and a letter before a bracket or a name would be read as a function's name, or part of it */
-            if(digit || (open && wn[was].op == W_SYM && wn[was].sub != WS_X && wn[was].sub != WS_PI && wn[was].sub != WS_I && !(wn[f].op == W_CALL && (w_is(f, "sin") || w_is(f, "cos") || w_is(f, "tan") || w_is(f, "ln") || w_is(f, "sqrt") || w_is(f, "abs"))))
+            int const s = wn[was].op == W_SYM ? wn[was].sub : WS_X;
+            if(digit || (open && s < WS_COUNT && s != WS_X && s != WS_PI && s != WS_I && (wn[f].op == W_CALL || (s >= 5 && s <= 7) || (s >= 20 && s < 26) || (s < 26 && (w_funcs >> s & 1))) && !(wn[f].op == W_CALL && (w_is(f, "sin") || w_is(f, "cos") || w_is(f, "tan") || w_is(f, "ln") || w_is(f, "sqrt") || w_is(f, "abs"))))
                 || (wn[k].op == W_DIV && wn[was].op == W_NUM)) chr(0xA9);
         }
         show(k, LV_MUL);
         was = k;
     }
+}
+/* V210CASUI: an integral, a derivative, a limit, a sum or a product that is left: its sign, not its name */
+static bool signs(wx a, char const *n)
+{
+    static char const *const names[] = { "integrate", "diff", "limit", "sum", "product" };
+    wx k[5] = { 0 };
+    int c = 0, what = -1;
+    for(int i = 0; i < 5; i++) if(!strcmp(n, names[i])) what = i;
+    if(what < 0) return false;
+    W_KIDS(m, a) { if(c == 5) return false; k[c++] = m; }
+    if(c < 2 || wn[k[1]].op != W_SYM || wn[k[1]].sub >= WS_LETTERS) return false;
+    if(what == 0 && (c == 2 || c == 4)) {
+        m2_insert_template(&C, c == 2 ? M2_INT : M2_INTLIM);
+        show(k[0], LV_SEQ); m2_right(&C);
+        for(int i = 2; i < c; i++) { show(k[i], LV_SEQ); m2_right(&C); }
+        show(k[1], LV_SEQ); m2_right(&C);
+        return true;
+    }
+    if(what == 1) {
+        int times = 1;
+        for(int i = 2; i < c; i++) { if(w_same(k[i], k[1])) times++; else if(i == 2 && c == 3 && wn[k[i]].op == W_NUM) times = atoi(w_name(k[i])); else return false; }
+        if(times < 1 || times > 9) return false;
+        cursor_t was = C;
+        m2_insert_template(&C, M2_DIFF);
+        was.e->it[was.pos].code = (uint16_t)(times > 1 ? times : 0);
+        show(k[0], LV_SEQ); m2_right(&C); show(k[1], LV_SEQ); m2_right(&C);
+        return true;
+    }
+    if(what == 2 && (c == 3 || c == 4)) {
+        double s = 0;
+        if(c == 4 && (!w_real(k[3], &s) || !s)) return false;
+        m2_insert_template(&C, IT_LIM);
+        show(k[0], LV_SEQ); m2_right(&C); show(k[1], LV_SEQ); m2_right(&C); show(k[2], LV_SEQ);
+        if(s) chr(s > 0 ? '+' : '-');
+        m2_right(&C);
+        return true;
+    }
+    if(what > 2 && c == 4) {
+        m2_insert_template(&C, what == 3 ? IT_SUM : M2_PROD);
+        for(int i = 0; i < 4; i++) { show(k[i], LV_SEQ); m2_right(&C); }
+        return true;
+    }
+    return false;
 }
 static void show(wx a, int lv)
 {
@@ -1048,6 +1131,9 @@ static void show(wx a, int lv)
         if(wn[b].op == W_DIV && wn[wn[b].kid].op == W_NUM && !strcmp(w_name(wn[b].kid), "1") && wn[wn[wn[b].kid].next].op == W_NUM && !strcmp(w_name(wn[wn[b].kid].next), "2")) {
             m2_insert_template(&C, IT_SQRT); show(k, LV_SEQ); m2_right(&C); break;
         }
+        if(wn[b].op == W_DIV && wn[wn[b].kid].op == W_NUM && !strcmp(w_name(wn[b].kid), "1") && wn[wn[wn[b].kid].next].op == W_NUM && strlen(w_name(wn[wn[b].kid].next)) < 3 && !strchr(w_name(wn[wn[b].kid].next), '.')) {
+            m2_insert_template(&C, IT_NROOT); show(wn[wn[b].kid].next, LV_SEQ); m2_right(&C); show(k, LV_SEQ); m2_right(&C); break;     /* (as Calculate has it) */
+        }
         boxed(k, LV_POW, pow_like(k));
         m2_insert_template(&C, IT_POW);
         show(top, LV_SEQ);
@@ -1066,8 +1152,13 @@ static void show(wx a, int lv)
         break; }
     case W_SEQ: { bool first = true; W_KIDS(m, a) { if(!first) str(", "); first = false; show(m, LV_REL); } break; }
     case W_REL: { static uint16_t const codes[6] = { '=', '<', '>', 0x10, 0x12, 0x11 };
+        int op = wn[a].sub;
+        if(op != WR_EQ && op != WR_NE && b && !w_letters(k) && w_letters(b)) {      /* 0>x is x<0 */
+            wx t = k; k = b; b = t;
+            op = op == WR_GT ? WR_LT : op == WR_LT ? WR_GT : op == WR_GE ? WR_LE : WR_GE;
+        }
         if(lv > LV_REL) chr('(');
-        show(k, LV_SUM); chr(codes[wn[a].sub]); show(b, LV_SUM);
+        show(k, LV_SUM); chr(codes[op]); show(b, LV_SUM);
         if(lv > LV_REL) chr(')');
         break; }
     case W_AND: {
@@ -1103,9 +1194,12 @@ static void show(wx a, int lv)
         if(!strcmp(n, "abs")) { m2_insert_template(&C, IT_ABS); show(k, LV_SEQ); m2_right(&C); break; }
         if((!strcmp(n, "root") || !strcmp(n, "surd")) && b) { bool sw = n[0] == 's'; m2_insert_template(&C, IT_NROOT); show(sw ? b : k, LV_SEQ); m2_right(&C); show(sw ? k : b, LV_SEQ); m2_right(&C); break; }
         if(!strcmp(n, "logb") && b) { m2_insert_template(&C, IT_LOGB); show(k, LV_SEQ); m2_right(&C); show(b, LV_SEQ); m2_right(&C); break; }
+        if(signs(a, n)) break;
         bool tok = false;
         for(unsigned i = 0; i < sizeof toks / sizeof *toks; i++) if(!strcmp(n, toks[i].n)) { chr(toks[i].t); tok = true; }
-        if(!tok) { str(n); chr('('); }
+        int own = tok ? 0 : cas_token(n, (int)strlen(n));   /* (one item, as it is typed) */
+        if(own) chr(own);
+        else if(!tok) { str(n); chr('('); }
         args_show(a);
         chr(')');
         break; }
@@ -1124,7 +1218,7 @@ static cz zdiv(cz a, cz b)
     return Z((a.re * x + a.im * y) / d, (a.im * x - a.re * y) / d);
 }
 static cz zexp(cz a) { double m = exp(a.re); return a.im ? Z(m * cos(a.im), m * sin(a.im)) : Z(m, 0); }
-static cz zln(cz a) { return Z(log(hypot(a.re, a.im)), a.im || a.re < 0 ? atan2(a.im, a.re) : 0); }
+static cz zln(cz a) { return Z(log(hypot(a.re, a.im)), a.im || a.re < 0 ? atan2(a.im ? a.im : 0, a.re) : 0); }       /* (-1 has the imaginary part -0: ln(-1) is i pi, not -i pi) */
 static cz zpow(cz a, cz b)
 {
     if(!b.im && b.re == floor(b.re) && fabs(b.re) <= 64) {
@@ -1241,7 +1335,7 @@ static bool call_val(wx a, cz *r)
         else if(F("re")) *r = Z(x.re, 0);
         else if(F("im")) *r = Z(x.im, 0);
         else if(F("conj")) *r = Z(x.re, -x.im);
-        else if(F("arg")) *r = Z(atan2(x.im, x.re), 0);
+        else if(F("arg")) *r = Z(atan2(x.im ? x.im : 0, x.re), 0);
         else if(F("erf")) *r = Z(re ? erf(x.re) : NAN, 0);
         else if(F("Gamma")) *r = Z(re ? tgamma(x.re) : NAN, 0);
         else if(F("Heaviside")) *r = Z(re ? x.re >= 0 : NAN, 0);
