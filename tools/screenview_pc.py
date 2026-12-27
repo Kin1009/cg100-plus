@@ -141,6 +141,10 @@ class Cable(threading.Thread):
                 if "missing" in self.says:
                     self.fatal = self.says
                     return
+                if self.says.startswith("Another program"):
+                    self.say(self.says)
+                    time.sleep(0.5)
+                    continue
                 self.say("No calculator yet. On it: Link, Screen Receiver, Our software. Then plug in the cable.")
                 time.sleep(0.5)
                 continue

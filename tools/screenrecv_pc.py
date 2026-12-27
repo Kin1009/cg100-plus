@@ -207,6 +207,11 @@ def shrink(img, scale):
 
 # --- The cable -----------------------------------------------------------------------------------
 
+# (CASIO's Mac driver takes every CASIO device as it is plugged in; sudo does not help)
+HELD = ("Another program has the calculator, most likely CASIO's Mac driver. Switch fxASPIDriver2 off in System Settings > "
+        "General > Login Items & Extensions > Driver Extensions, then unplug the calculator and plug it in again.")
+
+
 class Usb:
     """write(bytes), read() -> bytes, b"" when nothing came"""
     def __init__(self, which=None):
@@ -230,7 +235,12 @@ class Usb:
                         ends = [e.bEndpointAddress for e in face]
                         self.out = [e for e in ends if e < 0x80][0]
                         self.back = [e for e in ends if e >= 0x80][0]
-                        usb.util.claim_interface(dev, self.face)
+                        try:
+                            usb.util.claim_interface(dev, self.face)
+                        except usb.core.USBError as e:
+                            if e.errno == 13 and sys.platform == "darwin":
+                                raise SystemExit(HELD)
+                            raise
                         return
         raise SystemExit("No calculator found. On it, open Link, Screen Receiver, 3 Receive PC screen, and plug in the cable.")
 
