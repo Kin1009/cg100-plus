@@ -1,7 +1,7 @@
 # Handoff: the queued features (27 December 2026)
 
 `casio-latest` is the full version. Each queued feature is built on it, then gets a small PR of its own into the fork's `main` (base the fork, not upstream). Nothing of this
-has run on a calculator. The queue has not been started.
+has run on a calculator.
 
 ## Build and test in the cloud (Linux)
 
@@ -34,6 +34,9 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
 - `v200langtexttest` 38 of 161 (record 43): names that no longer fit in other languages, first "CxHy from Gas Volumes  Chemistry" in search.
 
 ## Notes for the queue items
+
+- **Hide hidden files: done** (Storage Memory > Tools > Hide Hidden Files, on by default). `lib/files.c` now takes names that start with "." (the SDK's copy of
+  `lib/` needs the same line). The simulator does not check names as `lib/files.c` does, so test such things against `valid_path` (memfilestest's `names`).
 
 - **Vietnamese.** Kin wants it built without asking upstream. CG100+ already has its own choice: System > Language (`cgos/src/lang.c`, `lang_choose`, `SI_LANG`:
   1 follows the OS, 2+n is language n). Casio's OS has no Vietnamese, so a seventh language must be stored as 2+n and must not be written to the OS (`os_lang_set`).
