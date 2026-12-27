@@ -235,6 +235,10 @@ bool backlight_init(void)
     dimmed = false;     /* PWR1: the live state is read again below (also after the OS's power-off) */
     if(gint[HWCALC] != HWCALC_FXCG100) return false;
     if(memcmp((void *)0x80020020, "02.20.0000", 10)) return false;
+    /* DIMWAKE: 0 is no setting: the OS's PowerOff(0) copies the applied level onto the user's (lib/power.c), and
+       that is 0 while the light is dimmed. Left so, every ON and every key would "restore" the dim one */
+    bool lost = *OS_LEVEL_USER == 0;
+    if(lost) *OS_LEVEL_USER = OS_LEVEL_DEFAULT;
     int user = *OS_LEVEL_USER;
     if(user < 1 || user > 5) return false;     /* OS RAM not what we expect */
 
@@ -270,7 +274,7 @@ bool backlight_init(void)
     ready = true;
     /* DIMWAKE: dimmed or dark right now is not the level to come back to (every key
        after it would "wake" the light to dim): the one before it, else the OS's, now */
-    if(cur_fine == 0 || cur_fine == (new_lcd ? 8 : 12))
+    if(lost || cur_fine == 0 || cur_fine == (new_lcd ? 8 : 12))
         backlight_set(kept ? kept : os_to_fine[user]);
     return true;
 }

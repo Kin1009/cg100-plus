@@ -31,6 +31,7 @@ static void say(char const *name) { printf("%s_%s duty=%d en2=%d\n", id ? "new" 
 int main(void)
 {
     for(int lcd = 0; lcd <= 0x32; lcd += 0x32) {
+        bool ok;
         int dark = lcd ? 0x0A : 0x14;
         os_left(lcd, 0xD2, 3); backlight_init(); say("start");
         backlight_dim(); say("dim");
@@ -48,6 +49,17 @@ int main(void)
         backlight_set(lcd ? 8 : 12); backlight_init(); say("low_again");
         backlight_dim(); backlight_on(); say("low_key");
         backlight_off(); backlight_on(); say("low_off_on");
+        /* an off outside CG100+ while the light was dimmed: the OS's user level is 0 */
+        os_left(lcd, dark, 0); host_user = 0; ok = backlight_init(); say("user0");
+        printf("%s_user0_level ok=%d user=%d\n", id ? "new" : "old", ok, host_user);
+        backlight_dim(); backlight_on(); say("user0_key");
+        backlight_restore(); say("user0_quit");
+        /* ... and as ON left it: the OS's level 1 */
+        os_left(lcd, 0x4B, 1); host_user = 0; backlight_init(); say("user0_on");
+        /* the darkest level a user can pick is no damage; nor is a byte that is no level at all ours to touch */
+        os_left(lcd, 0x4B, 1); host_user = 1; backlight_init(); say("user1");
+        os_left(lcd, 0x4B, 1); host_user = 9; ok = backlight_init();
+        printf("%s_user9_level ok=%d user=%d\n", id ? "new" : "old", ok, host_user);
     }
     return 0;
 }

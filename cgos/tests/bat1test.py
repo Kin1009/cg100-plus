@@ -123,8 +123,11 @@ def light_layer():
     for lcd, dim in (('new', 0x0A), ('old', 0x14)):
         for name, duty in (('start', 0xD2), ('dim', dim), ('key', 0xD2), ('start_dimmed', 0xD2), ('start_dimmed_key', 0xD2),
                            ('start_dark_key', 0xD2), ('again_dimmed', 0x86), ('again_dimmed_key', 0x86), ('own_after_on', 0x86),
-                           ('low_again', dim), ('low_key', dim), ('low_off_on', dim)):
+                           ('low_again', dim), ('low_key', dim), ('low_off_on', dim),
+                           ('user0', 0xD2), ('user0_key', 0xD2), ('user0_quit', 0xD2), ('user0_on', 0xD2), ('user1', 0x4B)):
             check(got.get(lcd + '_' + name) == 'duty=%d en2=0' % duty, 'light, %s panel, %s: %s' % (lcd, name, got.get(lcd + '_' + name)))
+        for name, want in (('user0_level', 'ok=1 user=3'), ('user9_level', 'ok=0 user=9')):
+            check(got.get(lcd + '_' + name) == want, 'light, %s panel, %s: %s' % (lcd, name, got.get(lcd + '_' + name)))
 
 def idle_screens():
     for name, app, keys, blinks in SCREENS:
