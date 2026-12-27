@@ -47,7 +47,7 @@ static bool held_move, held_folder;
 static char const *const ok_cancel[2] = { "OK", "Cancel" };
 
 /* Names that start with "." are left out unless Tools > Hide Hidden Files is off */
-static bool hiding(void) { return !set_get(SI_DOTFILES); }
+static bool hiding(void) { return !(set_v[SI_OSSAVE] & OSSAVE_DOTFILES); }
 
 //--- names -----------------------------------------------------------------------------
 
@@ -708,7 +708,7 @@ static void tools(void)
     case T_HIDE: {
         char keep[FILE_NAME_MAX + 1] = "";
         if(n_ent) strcpy(keep, ent[sel].name);
-        set_v[SI_DOTFILES] = !set_v[SI_DOTFILES];
+        set_v[SI_OSSAVE] ^= OSSAVE_DOTFILES;
         calc_save_settings();
         sel = top = 0;
         again(keep);

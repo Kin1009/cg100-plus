@@ -173,11 +173,11 @@ enum {
     /* BACKPIC: Display Settings > Background (bit 0: 0 Off, the default; 1 the picture in CG100P.BGP, backpic.c), and Picture Level
        (the rest: 0 Medium, 1 Soft, 2 Strong, theme.h BACK_*). + on only, and not in Light. Appended: older files load as Off, Medium */
     SI_BACKPIC,
-    /* Memory > Storage Memory > Tools > Hide Hidden Files (explorer.c): 0 names that start with "." are left out, the default;
-       1 they are listed. Not a row. Appended: older files load as hidden */
-    SI_DOTFILES,
     SI_COUNT
 };
+
+/* SI_OSSAVE's fourth bit (no value left in CG100P.CFG): Memory's Tools > Hide Hidden Files is off (explorer.c) */
+#define OSSAVE_DOTFILES 8
 
 /* SI_DISPLAY values */
 #define SD_FIX   0
