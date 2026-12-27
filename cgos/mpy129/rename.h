@@ -239,6 +239,7 @@
 #define mp_map_lookup p29_mp_map_lookup
 #define mp_math_isclose_obj p29_mp_math_isclose_obj
 #define mp_module___main__ p29_mp_module___main__
+#define mp_module__json p29_mp_module__json
 #define mp_module_array p29_mp_module_array
 #define mp_module_binascii p29_mp_module_binascii
 #define mp_module_builtins p29_mp_module_builtins
@@ -251,7 +252,6 @@
 #define mp_module_get_builtin p29_mp_module_get_builtin
 #define mp_module_heapq p29_mp_module_heapq
 #define mp_module_io p29_mp_module_io
-#define mp_module_json p29_mp_module_json
 #define mp_module_math p29_mp_module_math
 #define mp_module_random p29_mp_module_random
 #define mp_module_re p29_mp_module_re
@@ -476,7 +476,6 @@
 #define mp_store_attr p29_mp_store_attr
 #define mp_store_global p29_mp_store_global
 #define mp_store_name p29_mp_store_name
-#define mp_str_print_json p29_mp_str_print_json
 #define mp_str_print_quoted p29_mp_str_print_quoted
 #define mp_stream___exit___obj p29_mp_stream___exit___obj
 #define mp_stream_close p29_mp_stream_close

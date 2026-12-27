@@ -54,7 +54,7 @@ A script can read and write files. They are kept beside your scripts and show in
 | `time` | `time.sleep(0.5)`, `time.ticks_ms()` to time something, `time.localtime()` |
 | `datetime` | dates and the days between them |
 | `re` | search text with a pattern |
-| `json` | save lists and dictionaries as text, and read them back |
+| `json` | save lists and dictionaries as text, and read them back, as on a computer (`dumps`, `loads`, `dump`, `load`) |
 | `string`, `io`, `sys`, `gc`, `errno` | as in Python on a computer |
 
 ### In the language
