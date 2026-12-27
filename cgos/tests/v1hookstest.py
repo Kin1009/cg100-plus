@@ -126,7 +126,7 @@ def make_cfg(base, values, count=None):
 CG = 'TAN DOWN DOWN DOWN DOWN DOWN DOWN OK' # HOME: System, Battery Settings
 PAGE_BW = CG + ' UP'                        # the type, Battery Log, Battery Warning
 PAGE_START = 'TAN DOWN DOWN DOWN DOWN DOWN OK UP'    # Power Properties: its last row, a list popup (On, Off)
-PAGE_PFX = 'TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN' # Display Settings: Power-off (OK: its page, Style lit)
+PAGE_PFX = 'TAN DOWN DOWN DOWN DOWN OK DOWN DOWN DOWN DOWN' # Display Settings: Power-off (OK: its page, Style lit)
 
 # 1. setting ----------------------------------------------------------------------------------
 jobs = {

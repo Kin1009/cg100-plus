@@ -29,17 +29,3 @@ int df_picture(char const *path, int w, int h, cimg_t *img)
     work_end();
     return rc;
 }
-
-/* TRIAL (background picture): the file as the background; the picture first fitted to the screen's width, then, if that
-   leaves it too low, to its height */
-bool theme_bgpic(uint16_t const *px, int w, int h, int tint);
-bool df_background(char const *path, int tint)
-{
-    cimg_t im = { 0 };
-    int rc = df_picture(path, 396, 4096, &im);
-    if(rc == CI_OK && im.h < 224 && im.fh > im.h) { free(im.px); im.px = NULL; rc = df_picture(path, 4096, 224, &im); }
-    if(rc != CI_OK) return false;
-    bool ok = theme_bgpic(im.px, im.w, im.h, tint);
-    free(im.px);
-    return ok;
-}

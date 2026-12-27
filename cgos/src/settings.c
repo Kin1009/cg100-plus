@@ -22,6 +22,7 @@
 #include "lock.h"
 #include <stddef.h>
 #include <string.h>
+#include "backpic.h"
 #include <stdlib.h>
 #ifdef M2_HOST
 #include <stdlib.h>
@@ -143,6 +144,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_OLDEXE]     = { "Old Calculations", "Copy\nWork Out Again=Redo", T_LIST },     /* V200STOP */
     [SI_LINES]      = { "Graph Lines", "Smooth\nCasio", T_LIST },     /* V200SMOOTH */
     [SI_CASHOME]    = { "CAS (Experimental)", NULL, T_TOG },         /* V210CAS */
+    [SI_BACKPIC]    = { "Background", NULL, T_TOG },         /* BACKPIC: a row of its own (sysapp.c) */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
 };
@@ -515,10 +517,8 @@ void calc_load_settings(void)
     os_full_screen = c->full;
     os_backlight = c->backlight;
     push();
-#ifndef M2_HOST
-    { extern bool df_background(char const *, int); if(set_v[SI_THEME]) df_background("BACKGND.PNG", 4); }    /* TRIAL: for the size only, never run on a calculator */
-#endif
     theme_set(set_v[SI_THEME]);     /* THEME1: a file from before themes has no value: Light */
+    back_load();                    /* BACKPIC */
     if(set_v[SI_OFFTIME] > PT_OFFS) set_v[SI_OFFTIME] = 0;
     if(set_v[SI_DIMTIME] > PT_DIMS) set_v[SI_DIMTIME] = 0;
     pt_start();                     /* V200BOOT */
@@ -855,6 +855,7 @@ static srow_t const sys_rows[] = {
     { "Reset", "System", "factory default defaults clear restore", W_SYS, SP_RESET, 0 },
     /* CG100+'s own, on Casio's pages (sysapp.c) and in Calculate's Settings (l_calc) */
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },
+    { "Background", "Display Settings", "wallpaper picture photo image png bmp behind", W_CG, SP_DISPLAY, SI_BACKPIC },     /* BACKPIC */
     { "Full Screen", "Display Settings", "fullscreen border bigger frame", W_CG, SP_DISPLAY, CG_FULL },
     { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot", W_CG, SP_DISPLAY, SI_OFFANIM },
     { "Power Mode", "Power Properties", "speed fast faster slow slower battery saver clock performance", W_CG, SP_POWER, 2 },

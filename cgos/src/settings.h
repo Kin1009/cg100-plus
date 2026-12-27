@@ -167,6 +167,9 @@ enum {
     /* V210CAS: CAS on HOME (casapp.h), with the documents it is made of (doc.h, DOCS_ON): Off is the default, and then nothing of either is
        to be seen (Sayer, 26 Dec: in 2.0.0, "mark it as experimental"). System > CG100+. + on only. Appended */
     SI_CASHOME,
+    /* BACKPIC: Display Settings > Background (0 Off, the default; 1 the picture in CG100P.BGP, backpic.c). + on only, and not in Light.
+       Appended: older files load as Off */
+    SI_BACKPIC,
     SI_COUNT
 };
 
