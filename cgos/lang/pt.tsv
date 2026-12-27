@@ -4339,6 +4339,8 @@ CNTRB: the list each (O-E)²/E goes to	CNTRB: a lista para onde vai cada (O-E)²
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 de 0 ou cilindrada 0 está certo num carro elétrico, senão é um erro
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: média 171 g/km em 2002, 120 g/km em 2016: menor
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: média 0.41 g/km em 2002, 0.31 g/km em 2016: menor
+Connected: start the program	Ligado: inicie o programa
+Copy files to and from a computer	Copiar ficheiros com um computador
 CO₂ formed	CO₂ formado
 CO₂ given out	CO₂ libertado
 CO₂, H₂O and O₂ are 0	CO₂, H₂O e O₂ são 0
@@ -8424,6 +8426,7 @@ I(rms)	I(ef)
 I, V, R and Power	I, V, R, potência
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Controlador de E/S: entre o processador e um dispositivo. Converte os sinais para uma forma que cada um usa, guarda dados até serem pedidos, e dá uma forma padrão de ligar
 IF needs something true or false	IF precisa de algo verdadeiro ou falso
+Install CASIO's OS from a computer	Instalar o OS da CASIO por computador
 INT needs a number	INT precisa de um número
 IP Address	Endereço IP
 IP Address, Subnet	Endereço IP, sub-rede
@@ -10799,6 +10802,7 @@ NDuration	NDuração
 NFlow	NFluxo
 NLength	NComp.
 NLower	NInf.
+Not connected (cable)	Não ligado
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: ambos iguais, X④Y+①X②④①Y②
 NOT needs True or False	NOT precisa de Verdadeiro ou Falso
 NOT the printed form	NÃO é a forma impressa
@@ -11666,6 +11670,12 @@ Notes in these letters	Notas com estas letras
 %s  %s notes	%s  Notas %s
   Notes	  Notas
 Can't open this	Impossível abrir
+Official software	Software oficial
+On the computer, run	No computador, execute
+Our software (faster)	O nosso software (mais rápido)
+Receive	Receber
+Receive PC screen	Receber o ecrã do PC
+Share a screen with a computer	Partilhar um ecrã com um computador
 Topic Notes	Notas do tema
 Notes on HOME	Notas no HOME
 Learn	Saber
@@ -18552,6 +18562,7 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W é inteiro, logo some 0.5:
 W+ (above)	W+ (acima)
 W, or number +	W, ou n.° de +
 W- (below)	W- (abaixo)
+What a cable does on HOME	O que faz um cabo em HOME
 WHILE needs something true or false	WHILE precisa de algo verdadeiro ou falso
 WPA2 encryption, SSID broadcast off, MAC address allow list	Cifra WPA2, difusão do SSID desligada, lista de endereços MAC permitidos
 WPredecessors	WPrecedentes

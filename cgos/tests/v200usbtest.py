@@ -335,9 +335,9 @@ for n, what, on in (('same', 'as it was', True), ('beside', 'as it was, another 
     check('giac open, its file %s: the next sum is %s' % (what, 'the same' if on else 'CG100+\'s own'), sessions(o) == 1 and 'FAULT' not in o
           and drawn('giac-' + n) and (0 <= d < 100 if on else d > 200), (d, o[-200:]))
 s = open('../../lib/usbflash.c').read()
-check('src: an OS that is not known by its bytes: nothing is called', 'if(cg_files_sandbox || !o || (kind != CG_USB_FLASH && kind != CG_USB_UPDATE && kind != CG_USB_RECEIVER)) return false;' in s)
+check('src: an OS that is not known by its bytes: nothing is called', 'if(cg_files_sandbox || !o || (kind != CG_USB_FLASH && kind != CG_USB_UPDATE && kind != CG_USB_RECEIVER && kind != CG_USB_VIEWER)) return false;' in s)
 check('src: an add-in in flash has no session without the guard', 'if(cg_flash_mode() && !(run = guard_make(' in s)
 check('src: what is unsaved is saved before every session', open('../src/usblink.c').read().count('cg_usb_session(') == 2 and all(x in open('../src/usblink.c').read()
-      for x in ('os_save_now();\n    session_behind = behind;\n    casio_page(behind);\n    bool ok = cg_usb_session(kind);', 'os_save_now();\n    if(!cg_usb_session(CG_USB_RECEIVER)) {')))
+      for x in ('os_save_now();\n    session_behind = behind;\n    casio_page(behind);\n    bool ok = cg_usb_session(kind);', 'os_save_now();\n    if(!cg_usb_session(screen_kind)) {')))
 check('src: remote.c still refuses a cable update of an add-in that runs from flash', 'cg_flash_mode()' in open('../../lib/remote.c').read())
 print('v200usbtest: passed %d of %d' % (passed, total))

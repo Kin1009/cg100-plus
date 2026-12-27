@@ -140,7 +140,7 @@ v110geomtest 98 98
 v101geom3test 25 25
 v101conictest 1059 1182
 v110conictest 122 122
-v110linktest 54 54
+v110linktest 57 57
 v110idletest 54 54
 v110ontest 25 25
 v110fixtest 98 98
@@ -223,7 +223,7 @@ v200crashtest 71 71
 v200kinfixtest 140 140
 memfilestest 262 262
 v200usbtest 163 163
-v200screentest 82 82
+v200screentest 108 108
 v200screenemu 37 37
 v200stoptest 314 314
 v200g3dtest 203 203
@@ -259,7 +259,7 @@ v200keyreptest 302 302
 v200catbacktest 151 151
 v200uxsearchtest 21 21
 v200uxtasktest 100 100
-crithomefixtest 234 234
+crithomefixtest 236 236
 critcalcfixtest 56 56
 critdatafixtest 84 84
 critpythonfixtest 33 33
@@ -302,3 +302,6 @@ v210numpyemutest 24 24
 v210notestest 157 157
 v210notesemutest 9 9
 v210landtest 22 22
+v210recvtest 239 239
+v210viewtest 108 108
+v211usbtest 320 320
