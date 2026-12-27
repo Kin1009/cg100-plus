@@ -340,7 +340,7 @@ void home_addins_load(void)
         }
         add_name[k][len] = 0;
         if(!len) {                        /* no name inside: the file's, without ".g3a" */
-            strcpy(add_name[k], f[i].name);
+            snprintf(add_name[k], sizeof add_name[k], "%s", f[i].name);       /* (a file's name can be longer) */
             char *dot = strrchr(add_name[k], '.');
             if(dot && dot != add_name[k]) *dot = 0;
         }
