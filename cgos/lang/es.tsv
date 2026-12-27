@@ -4239,6 +4239,8 @@ C: a third point, for the angle\nat A and the area (empty: none)	C: un tercer pu
 C: only cos is +	C: solo cos es +
 C: the other end of CD	C: el otro extremo de CD
 CA.CB=0: right angle at C	CA.CB=0: ángulo recto en C
+CAS Pages	Páginas CAS
+CAS works in radians	CAS trabaja en radianes
 CATALOG > Algebra and CATALOG > Calculus hold CG100+'s commands	CATALOG > Álgebra y CATALOG > Análisis contienen los comandos de CG100+
 CD is never parallel to it	CD nunca es paralelo a él
 CD is parallel to	CD es paralelo a
@@ -7091,6 +7093,7 @@ For an answer where the light goes in, start with that side	Para una respuesta d
 For answers CG100+ can't find by itself: harder	Para lo que CG100+ no halla solo:
 For any other value: one point	Para cualquier otro valor: un punto
 For any p, P(%s) = %s	Para cualquier p, P(%s) = %s
+For degrees type 30° (SHIFT +)	En grados, escriba 30° (SHIFT +)
 For degrees: SETTINGS, Angle, Degree	Para grados: SETTINGS, Ángulo, Grado
 For each side or angle you know is equal, pick why	Por cada lado o ángulo que sabe igual, elija por qué
 For every term to be the first one	Para que cada término sea el primero

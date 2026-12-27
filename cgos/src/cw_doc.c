@@ -155,20 +155,8 @@ int cwd_call(expr_t const *e, int i, int *letters)
     return n + 1;
 }
 
-/*--- HOME's icon -------------------------------------------------------------------------------------------------------------------------------------*/
+/*--- the pages it had -----------------------------------------------------------------------------------------------------------------------------------*/
 #define FOLDER "My files"
-static char const page_text[] = "= letters\n";
-static bool start_page(int n, void (*behind)(void), bool *home)
-{
-    char p[FX_PATH + 1];
-    snprintf(p, sizeof p, n > 1 ? FOLDER "\\CAS %d.md" : FOLDER "\\CAS.md", n);
-    if(df_size(p) != (int)strlen(page_text)) {
-        df_mkdir(FOLDER);
-        if(df_save(p, page_text, (int)strlen(page_text)) < 0) { popup_message("Not saved: storage full", NULL, behind); return false; }
-    }
-    *home = doc_open(p, 0);
-    return true;
-}
 /* the number of a page this icon made: CAS.md 1, CAS 2.md 2; 0: another file */
 static int page_no(char const *name)
 {
@@ -176,12 +164,12 @@ static int page_no(char const *name)
     if(!strcasecmp(name, "CAS.md")) return 1;
     return sscanf(name, "CAS %d.md%n", &n, &end) == 1 && end == (int)strlen(name) && n > 1 && n < 1000 ? n : 0;
 }
-bool cas_app_run(void (*behind)(void))
+/* V210CASUI: the CAS app was a document of My files at first: those pages, from TOOLS of the app it is now */
+int cas_pages(bool open, void (*behind)(void), bool *home)
 {
     LATE(casapp);
     enum { MOST = 40 };
     file_find_t *f = part_malloc(100 * sizeof *f);
-    bool home = false;
     int no[MOST], n = 0, k = f ? df_find(FOLDER "\\CAS*.md", f, 100) : 0;
     for(int i = 0; i < k; i++) {
         int m = f[i].folder || f[i].cut ? 0 : page_no(f[i].name), j;
@@ -191,18 +179,14 @@ bool cas_app_run(void (*behind)(void))
         no[j] = m;
     }
     free(f);
-    if(!n) { start_page(1, behind, &home); return home; }
-    char u[FX_PATH + 1];
-    snprintf(u, sizeof u, no[0] > 1 ? FOLDER "\\CAS %d.md" : FOLDER "\\CAS.md", no[0]);
-    bool const unused = df_size(u) == (int)strlen(page_text);       /* (nothing was written in the newest: that is the new one) */
-    if(unused && n == 1) { start_page(no[0], behind, &home); return home; }
+    if(!open || !n) return n;
     char t[MOST][12];
-    popitem_t it[MOST + 1];
-    it[0] = (popitem_t){ "New Page", NULL, 0 };
-    for(int i = 0; i < n; i++) { snprintf(t[i], sizeof t[i], no[i] > 1 ? "CAS %d" : "CAS", no[i]); it[i + 1] = (popitem_t){ t[i], NULL, POP_RAW }; }
-    int r = popup_list("CAS", it, n + 1, 0, behind);
-    if(r < 0) return popup_exit_key == K_HOME;
-    if(r) { char p[FX_PATH + 1]; snprintf(p, sizeof p, FOLDER "\\%s.md", t[r - 1]); return doc_open(p, 0); }
-    start_page(unused ? no[0] : no[0] + 1, behind, &home);
-    return home;
+    popitem_t it[MOST];
+    for(int i = 0; i < n; i++) { snprintf(t[i], sizeof t[i], no[i] > 1 ? "CAS %d" : "CAS", no[i]); it[i] = (popitem_t){ t[i], NULL, POP_RAW }; }
+    int r = popup_list("CAS Pages", it, n, 0, behind);
+    if(r < 0) { *home = popup_exit_key == K_HOME; return n; }
+    char p[FX_PATH + 1];
+    snprintf(p, sizeof p, FOLDER "\\%s.md", t[r]);
+    *home = doc_open(p, 0);
+    return n;
 }

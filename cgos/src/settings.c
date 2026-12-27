@@ -794,6 +794,8 @@ void settings_menu(void (*draw_behind)(void))
 #endif
     settings_run(l_calc, calc_n(), draw_behind);
 }
+/* V210CASUI: the CAS app's: Calculate's without Angle, its first (radians, always) */
+void settings_menu_cas(void (*draw_behind)(void)) { settings_run(l_calc + 1, calc_n() - 1, draw_behind); }
 
 //--- SET2: every setting by name, for the search ------------------------------------
 

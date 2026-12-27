@@ -32,7 +32,7 @@ v200usbtest: cgos/src/giac_run.* cgos/src/usblink.* cgos/src/home.c cgos/src/key
 v200screenemu: cgos/src/usblink.* cgos/src/home.c cgos/src/keywait.c cgos/src/theme.* cgos/src/sysapp.c
 partscachetest:
 v201cachetest:
-partstest:
+partstest: cgos/lang/*
 partsgiactest: cgos/src/giac_*
 giacparttest: cgos/src/giac_* cgos/giac/*
 v200g3dboxtest: cgos/src/g3d* cgos/src/parts*

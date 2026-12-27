@@ -13,7 +13,7 @@
 - **Apps this calculator can't run** (Exam Mode, E-CON5 on some models) are greyed out on HOME.
 - **Long file names** in Memory scroll while their row is lit.
 - **The LGBTQ+ themes** have flat flag stripes in place of the gradients. Nonbinary is all four colours of its flag.
-- **Everything on `main` up to 94db3729 is kept**: the parts, Notes, the CAS app, live documents, Link, Screen Receiver, the languages,
+- **Everything on `main` up to e7bb2b43 is kept**: the parts, Notes, the CAS app as Calculate's screen, live documents, Link, Screen Receiver, the languages,
   MicroPython 1.29, Memory, Geometry, Financial, the self-test. A few screens look different or sit somewhere else. The table
   below lists each one.
 - **This merged version has not run on a real calculator.** It was checked in the PC simulator, and in part in an emulator with Casio's OS.
@@ -30,7 +30,7 @@ These are choices, not fixes, and each is separate. If you prefer the screen on 
 | Database on HOME | gone from HOME with the + on. Periodic Table is an app, Biology, Chemistry and Physics are in Science, the constants are in CATALOG > Sci Constants, Formulae is a CATALOG row, My files is in eActivity | `home.c`, `catalog.c`, `database.c` |
 | Question on HOME, off until chosen | on until switched off | `settings.c` |
 | Question's list and small pictures | categories, and larger pictures, one for each type (in `CGMATHS.CGP`) | `question.c`, `logos.c`, `logos_q.c` |
-| Prime Factorization in TOOLS | in FORMAT with the + on; in TOOLS as the OS has it with the + off | `calc.c` |
+| Prime Factorization in TOOLS | in FORMAT with the + on; in TOOLS as the OS has it with the + off, and in the CAS app | `calc.c` |
 | The grey "TOOLS: Working" row | no row. `TOOLS` still opens on Show Working | `calc.c`, `solver.c` |
 | CATALOG search: words centred in the title | "Search:" with a line to type on | `catalog.c` |
 | Long messages in popups | they wrap, the box grows, then it scrolls | `popup.c` |
@@ -43,7 +43,7 @@ These are choices, not fixes, and each is separate. If you prefer the screen on 
    The test passes, but this is a new use. If you don't want it, the lock has to ask in Exam Mode too, or come out.
 2. **Size.** This is one large pull request, against the "small and about one thing" rule. The parts share HOME, System and
    the popups, so they were merged together. The commits are split by part, and it can become several pull requests.
-3. **The core is nearly full**: 8,456 bytes are left under its 2 MiB, against about 85,000 on `main`. The password, HOME and
+3. **The core is nearly full**: 4,500 bytes are left under its 2 MiB, against about 55,000 on `main`. The password, HOME and
    the popups have to be in the core; more could go into a part.
 4. **CI** builds `CGOS.g3a` and the simulator only. `EACT.g3a` needs `./build.sh eactivity`, which CI does not run yet.
 
@@ -55,6 +55,7 @@ These are choices, not fixes, and each is separate. If you prefer the screen on 
 | `lib/scrusb.c`, `lib/scrproto.c`, `lib/scrfast.c`, `lib/cable.c`, `lib/remote.c`, `lib/usbflash.c` | Screen Receiver; cg100-sdk needs the same |
 | `cgos/hook/offhook.c` | it runs inside the OS: Start in CG100+ after an off in a Casio app, and nothing of it in Exam Mode |
 | `cgos/sim/` | what eActivity needs to run in the simulator, and a build with clang on macOS |
+| `cgos/CMakeLists.txt`, `eactivity/CMakeLists.txt` | the solver of Simultaneous (Curves), `cas_any.c`, is in `CGMATHS.CGP`, not in the core |
 | `tools/build-giac.sh` | builds on macOS |
 
 ## Sizes
@@ -64,10 +65,10 @@ linked with a `libsupc++.a` from GCC 14.1 (the compiler is 16.2), so please buil
 
 | | bytes | the limit |
 |---|---|---|
-| `CGOS.g3a`, here (`main`: 2,012,076) | 2,088,696 | 2,097,152 |
-| the core and its parts, without giac and the languages (`main`: 4,610,036) | 4,768,392 | |
-| `EACT.g3a`, new | 1,807,140 | 2,097,152 |
-| `CGEACT.CGP`, new, needed beside it | 2,436,828 | |
+| `CGOS.g3a`, here (`main`: 2,041,708) | 2,092,652 | 2,097,152 |
+| the core and its parts, without giac and the languages (`main`: 4,673,424) | 4,787,428 | |
+| `EACT.g3a`, new | 1,810,404 | 2,097,152 |
+| `CGEACT.CGP`, new, needed beside it | 2,455,200 | |
 
 ## What was tested
 
@@ -103,6 +104,9 @@ missing cable by a word from graph theory, and a switch-off in the CAS app opene
 
 ## Not tested, or known gaps
 
+- **The CAS app without giac**: our build leaves `CGGIAC.CGP` out unless it is asked for (`CG_WITH_GIAC=1`). As on `main`, equations such as
+  `x²=9`, numbers and Working then still work, and an expression with a letter, such as `2x+x`, answers "Needs giac: CGGIAC.CGP isn't here".
+- **`v210castest`** needs a simulator with giac in it, which could not be built on this Mac, so its 1,350 checks were not run here.
 - **A real calculator**: nothing in this version. Please look first at: the password at power-on with a dark theme, sleep with a
   real cable, and eActivity's saves on real storage.
 - **Speed**: `costtest` needs instruction counts that macOS doesn't give, so it was not run. Simultaneous (Curves) and long whole numbers can

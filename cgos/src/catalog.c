@@ -141,6 +141,7 @@ int cat_token_const(uint16_t code)
 
 void cat_token_text(uint16_t code, char *out, int size)
 {
+    if(code >= TOK_CAS) { char const *t = cas_token_name(code); snprintf(out, (size_t)size, t ? "%s(" : "", t); return; }        /* V210CASUI */
     LATE(catalog);
     int i = tok_item(code), open, n = 0;
     out[0] = 0;

@@ -50,6 +50,7 @@
 #include "working.h"
 #include "readtext.h"
 #include "art.h"          /* OPT1: the shared pictures (art.c) */
+#include "casapp.h"
 #include <ctype.h>
 #include <stdlib.h>
 
@@ -70,7 +71,8 @@ extern bopti_image_t img_tabs_vec, img_tabs_mat, img_status_list;
 void popup_dim(void);
 
 #define TOP       24      /* first content row with text */
-#define BOTTOM    (at_bottom(192) - hint_h)
+#define BOTTOM    (at_bottom(cas_on ? 215 : 192) - hint_h)
+bool cas_on;              /* V210CASUI: this screen is the CAS app's now (casapp.h; "The CAS app" below): no tab bar */
 static int hint_h;        /* rows of the hint bar above the tab bar (CG100+: the arguments of the command at the cursor) */
 static int hint_help = -1, hint_arg;
 #define RIGHT     at_right(377)   /* results end just before this x */
@@ -90,7 +92,10 @@ typedef struct {
     int nwork;
     expr_t *orig;       /* edited in place and not run again yet: the line as it was run (BACK returns to it) */
     int rscroll;        /* LST1: px a wide list result is scrolled to the left */
-    char note[48];      /* UX3: one line under the result ("+2 complex roots (Complex Mode: a+bi)"), or "" */
+    expr_t *ans;        /* V210CASUI: what Ans is after it, when that isn't res (x=2 or x=3: {2,3}) */
+    expr_t *filled;     /* ... the line with Ans and the letters' values in it, for its Working (NULL: expr) */
+    bool noans;         /* ... "Done", "No solutions": Ans stays what it was */
+    char note[72];      /* UX3: one line under the result ("+2 complex roots (Complex Mode: a+bi)"), or "" */
     bool note_blue;     /* UX7: the note is "Calculus: x in radians" (blue) */
     bool big;           /* KINBIG: the answer is a long whole number, all its digits (res, or exact while res has ten of them) */
     char area[48];      /* PFIX3: a row under the note: "Area (crosses at π/2) = 4π" when the curve crosses the x-axis, or "" */
@@ -265,7 +270,7 @@ static bool row_can_start(expr_t const *e, int i, bool list, bool outer)
 {
     if(i <= 0 || i >= e->n) return false;
     item_t const *t = &e->it[i], *p = &e->it[i - 1];
-    if(p->kind == IT_CHAR && p->code == ' ') return true;    /* the words of a Working label */
+    if(p->kind == IT_CHAR && p->code == ' ') return !cas_on || i < 2 || e->it[i - 2].kind != IT_CHAR || e->it[i - 2].code != ',';    /* the words of a Working label (V210CASUI: "P=.., U=..": the row begins with the space, so U is a matrix's name there too) */
     if(p->kind == IT_CHAR && p->code == ',') {
         if(!outer) return true;
         int depth = 0;                     /* {{x=1,y=2},{...}}: first between the inner lists */
@@ -274,6 +279,7 @@ static bool row_can_start(expr_t const *e, int i, bool list, bool outer)
         return depth <= 1;
     }
     if(list) return false;                 /* a list breaks only between its elements */
+    if(cas_on && p->kind == IT_CHAR && (p->code == '=' || p->code == '(' || p->code == 0xA9)) return false;       /* V210CASUI: the sign of what follows: x=-3 stays together */
     return t->kind == IT_CHAR && (t->code == '+' || t->code == '-' || t->code == 0x89 || t->code == 0x99);
 }
 static int part_w(expr_t const *e, int a, int b)
@@ -296,20 +302,27 @@ static int term_rows(expr_t const *e, int *start)
     bool list = false;
     for(int i = 0; i < e->n; i++) if(e->it[i].kind == IT_CHAR && e->it[i].code == ',') list = true;
     int rows = 0, a = 0;
-    for(int pass = 0; pass < 2; pass++) {
+    for(int pass = 0; pass < 3; pass++) {
         bool outer = list && !pass, over = false;
+        if(pass == 2) list = false;        /* V210CASUI: ... and inside its elements */
         rows = 0; a = 0;
         while(a < e->n && rows < MAXROWS - 1) {
-            int best = -1;
+            int best = -1, whole = -1;
             for(int b = a + 1; b <= e->n; b++) {
                 if(b < e->n && !row_can_start(e, b, list, outer)) continue;
                 if(best < 0 || part_w(e, a, b) <= RIGHT) best = b;
                 else break;
+                item_t const *t = &e->it[b - 1];
+                if(t->kind == IT_CHAR && (t->code == ' ' || t->code == ',') && part_w(e, a, b) <= RIGHT) whole = b;
             }
+            if(cas_on && whole > 0 && best < e->n) best = whole;      /* V210CASUI: x=.. or x=..: a row ends after "or" before it ends inside a solution */
             if(part_w(e, a, best) > RIGHT) over = true;
             start[++rows] = a = best;
         }
-        if(!outer || !over) break;         /* outer breaks alone left a row too wide: use every comma */
+        if(!over || (pass && !cas_on) || !list) break;         /* outer breaks alone left a row too wide: use every comma */
+    }
+    if(cas_on && !list) {                   /* V210CASUI: a matrix wider than the screen: one row that LEFT and RIGHT scroll, not cut */
+        for(int r = 0; r < rows; r++) if(part_w(e, start[r], start[r + 1]) > RIGHT) { start[1] = e->n; return 1; }
     }
     if(a < e->n) start[rows] = e->n;      /* too many rows: the last takes the rest */
     return rows;
@@ -373,6 +386,11 @@ static void hint_update(void)
     hint_help = -1;
     hint_h = 0;
     if(!os_extras || tab || sel >= 0 || !line) return;
+    if(cas_on) {
+        cursor_t c = edit >= 0 && cur.e == line ? (cursor_t){ ACTIVE, ACTIVE->n } : cur;
+        if(PART_QUIET(casapp) && cas_hint(&c, -1)) hint_h = CAS_HINT_H;
+        return;
+    }
     hint_help = cat_hint_find(ACTIVE, &cur, &hint_arg);
     if(hint_help >= 0) hint_h = CAT_HINT_H;
 }
@@ -746,7 +764,7 @@ static void wv_page(void)
 {
     if(wv_read) rt_page();
     os_clear();
-    os_status(ev_angle == ANGLE_DEG ? &img_calc_status_deg
+    os_status(cas_on ? &img_calc_status : ev_angle == ANGLE_DEG ? &img_calc_status_deg
               : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);
     if(!wv_v.top) {
         os_text(FR_X + WV_LEFT, FR_Y + WV_TOP, OSF_MENU, 0x001f, wv_v.title);
@@ -1035,7 +1053,8 @@ void field_flat(expr_t const *e, cursor_t const *c, int x0, int x1, int L)
 /* V200EDGES: a note's row in the history, cut where the page ends (its last two rows are white) */
 static void note_put(int y, uint16_t fg, char const *t)
 {
-    if(page_row(y, NOTE_H - 2, 23, BOTTOM)) os_text(FR_X + RIGHT - os_text_width(OSF_MENU, t), FR_Y + y, OSF_MENU, fg, t);
+    int const f = cas_on && os_text_width(OSF_MENU, t) > RIGHT ? OSF_NARROW : OSF_MENU;
+    if(page_row(y, NOTE_H - 2, 23, BOTTOM)) os_text(FR_X + RIGHT - os_text_width(f, t), FR_Y + y, f, fg, t);
     page_row_end();
 }
 
@@ -1044,8 +1063,9 @@ static void draw_screen(void)
     os_clear();
     hint_update();
     if(tab) { draw_list_tab(); return; }
-    os_status(ev_angle == ANGLE_DEG ? &img_calc_status_deg
+    os_status(cas_on ? &img_calc_status : ev_angle == ANGLE_DEG ? &img_calc_status_deg
               : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);
+    if(cas_on) os_text_raw(FR_X + at_right(377) - os_text_raw_width(OSF_MENU, "CAS"), FR_Y + 3, OSF_MENU, OS_WHITE, "CAS");
     keypad_mod_icon(FR_X + 16, FR_Y);
 
     m2_clip(23, BOTTOM);
@@ -1153,6 +1173,10 @@ static void draw_screen(void)
     m2_clip(0, FR_H - 1);
 
     scrollbar(H);
+    if(cas_on) {
+        if(hint_h) cas_hint(&cur, BOTTOM + 1);
+        return;
+    }
     if(hint_help >= 0) cat_hint_draw(hint_help, hint_arg, FR_X, FR_Y + BOTTOM + 1, FR_W);
     os_tabs(&img_calc_tabs);
 }
@@ -1782,6 +1806,7 @@ static bool own_bracket(cursor_t const *c)
         else if(m2_opens(e->it[i].code) && depth-- == 0) break;
     }
     if(i < 0) return false;
+    if(cas_on) return e->it[i].code >= 0xF100;          /* (its commands bring theirs) */
     if(e->it[i].code != '(') { char const *t = m2_token_text(e->it[i].code); return cas_is_command(t) || !strcmp(t, "giac("); }
     char name[20] = "";
     int from = i, n = 0;
@@ -1793,8 +1818,10 @@ static bool own_bracket(cursor_t const *c)
 
 static void clip_start(cursor_t *c);
 static void clip_paste(cursor_t *c);
+static bool cas_types(action_t const *a);
 static void do_action(action_t const *a)
 {
+    if(cas_on && cas_types(a)) return;
     if(a->kind == A_CLIP) { clip_start(&cur); return; }        /* KEYS1 */
     if(a->kind == A_PASTE) { clip_paste(&cur); return; }
     /* NB1 (measured, OS 02.20): MINUS first in a ×10 exponent is its sign (2 EXP10 MINUS 3 is 2×10⁻³;
@@ -1836,7 +1863,7 @@ static void do_action(action_t const *a)
     switch(a->kind) {
     case A_TEXT:
         /* EDXSTATS: a template's own comma: with nothing typed after it, the key steps over it (a second one was a Syntax ERROR) */
-        if(board_fixes() && !strcmp(a->text, ",") && cur.pos + 1 < cur.e->n && cur.e->it[cur.pos].kind == IT_CHAR && cur.e->it[cur.pos].code == ','
+        if((cas_on || board_fixes()) && !strcmp(a->text, ",") && cur.pos + 1 < cur.e->n && cur.e->it[cur.pos].kind == IT_CHAR && cur.e->it[cur.pos].code == ','
            && cur.e->it[cur.pos + 1].kind == IT_CHAR && (cur.e->it[cur.pos + 1].code == ',' || cur.e->it[cur.pos + 1].code == ')')
            && cur.pos > 0 && !(cur.e->it[cur.pos - 1].kind == IT_CHAR && (cur.e->it[cur.pos - 1].code == ',' || cur.e->it[cur.pos - 1].code == '('))) { cur.pos++; break; }
         /* CRITCALCFIX: ")" at the end of what is in a CG100+ command, which brought its own: over it, as if it had been typed */
@@ -1882,6 +1909,9 @@ static void entry_free(entry_t *h)
     h->exact = NULL;
     if(h->orig) m2_free(h->orig);
     h->orig = NULL;
+    m2_free(h->ans);
+    m2_free(h->filled);
+    h->ans = h->filled = NULL;
     h->nwork = 0;
 }
 
@@ -1896,7 +1926,8 @@ static void clear_history(void)
 }
 
 /* APPS1: System > Reset > Main Memory: the history goes too (vars_reset_all clears its record) */
-void calc_reset_memory(void) { clear_history(); }
+static void cas_reset_memory(void);
+void calc_reset_memory(void) { clear_history(); cas_reset_memory(); }
 
 /* On EXE the history shows a ×10 number in brackets: (1.5×10³). NB1 (measured, OS 02.20): inside
    fractions, roots and the other templates too: 3/(2×10¹), √(5×10²) */
@@ -2529,6 +2560,8 @@ static void entry_drop(entry_t *h)       /* an answer and what goes with it (not
     for(int i = 0; i < h->nwork; i++) m2_free(h->work[i]);
     free(h->work);
     if(h->exact) m2_free(h->exact);
+    m2_free(h->ans);
+    m2_free(h->filled);
 }
 /* V200STOP: AC (or SHIFT AC: no message) while the line was worked out: the line stays, the cursor before what was going
    round (measured: the sum's or integral's own expression), and Ans, the letters and the history are as they were */
@@ -2605,8 +2638,10 @@ static void big_format(entry_t *h)
     h->decimal = true;
 }
 /* Ans is this entry's answer again, all its digits */
+static void cas_ans_of(entry_t const *h);
 static void ans_of(entry_t const *h)
 {
+    if(cas_on) { cas_ans_of(h); return; }
     ev_ans = h->val;
     char *t = h->big ? big_digits(h) : NULL;
     if(t) bi_set_ans(t);
@@ -2691,14 +2726,238 @@ static int fn_store(expr_t *e_line, entry_t *h, bool fresh, int f, int at)
     h->area[0] = h->area_dec[0] = 0;
     h->area_alt = false;
     h->work = NULL;
+    h->ans = h->filled = NULL;
+    h->noans = h->big = false;
     h->nwork = 0;
     return 0;
+}
+
+//--- V210CASUI: the CAS app: this screen, its letters staying letters (casapp.h) ----------------------------------------------------------------------
+/* What it has of its own: how a line is worked out (cas_evaluate), what CATALOG, VARIABLE, FORMAT and TOOLS do, and its history. Calculate's
+   lines, history and Ans are put aside while it is open (cas_swap) */
+cas_def_t *cas_defs;
+uint8_t cas_assumed[CWD_LETTERS];
+static expr_t *cas_ans;     /* Ans there: NULL none yet */
+static bool left_back;      /* calc_run was left by BACK, not HOME */
+static struct cas_set {
+    entry_t hist[MAXHIST];
+    expr_t *line, *back_e, *back_line;
+    cursor_t cur;
+    int nhist, sel, edit, scroll, hscroll, tab, back_key;
+    bool ans_fresh;
+} *cas_set;                 /* its lines while Calculate is open, Calculate's while it is */
+static void swap_(void *a, void *b, size_t n) { for(uint8_t *p = a, *q = b; n--; p++, q++) { uint8_t t = *p; *p = *q; *q = t; } }
+static void cas_swap(void)
+{
+#define S_(x) swap_(&x, &cas_set->x, sizeof x)
+    S_(hist); S_(line); S_(back_e); S_(back_line); S_(cur); S_(nhist); S_(sel); S_(edit); S_(scroll); S_(hscroll); S_(tab); S_(back_key); S_(ans_fresh);
+#undef S_
+}
+
+static void cas_reset_memory(void)
+{
+    if(cas_set) { cas_swap(); if(line) { clear_history(); reset_line(); } cas_swap(); }
+    for(int i = 0; i < CWD_LETTERS && cas_defs; i++) { m2_free(cas_defs[i].e); cas_defs[i] = (cas_def_t){ 0 }; }
+    memset(cas_assumed, 0, sizeof cas_assumed);
+    m2_free(cas_ans);
+    cas_ans = NULL;
+}
+
+/* an entry's answer, exact, to be typed or worked on with */
+static expr_t *cas_answer(entry_t const *h)
+{
+    if(h->ans || h->symbolic) return m2_copy(h->ans ? h->ans : h->exact ? h->exact : h->res, NULL, 0);
+    expr_t *e = m2_new(NULL, 0, false);
+    if(e) ev_show(h->val, 1, e);
+    return e;
+}
+static void cas_ans_of(entry_t const *h)
+{
+    while(h > hist && h->noans) h--;
+    if(h->noans) return;
+    m2_free(cas_ans);
+    cas_ans = cas_answer(h);
+}
+
+/* Nothing but numbers? digits, + - \xa9 \xb9, brackets, fractions, roots, powers and ! (1: and Ans, 2) */
+static int cas_numbers(expr_t const *e)
+{
+    int r = 1;
+    if(!e || !e->n) return 0;
+    for(int i = 0; i < e->n; i++) {
+        item_t const *it = &e->it[i];
+        if(it->kind == IT_CHAR) {
+            int c = it->code;
+            if(c == TOK_ANS) r = 2;
+            else if(!((c >= '0' && c <= '9') || c == '.' || c == '+' || c == '-' || c == 0xA9 || c == 0xB9 || c == '(' || c == ')' || c == 0x87 || c == 0x89 || c == 0x99 || c == '!')) return 0;
+            continue;
+        }
+        if(it->kind != IT_FRAC && it->kind != IT_SQRT && it->kind != IT_POW && it->kind != IT_POWB && it->kind != IT_NROOT && it->kind != IT_MIXED && it->kind != IT_ABS) return 0;
+        expr_t const *const part[4] = { it->a, it->b, it->c, it->d };
+        for(int k = 0; k < 4; k++) if(part[k]) { int p = cas_numbers(part[k]); if(!p) return 0; if(p > r) r = p; }
+    }
+    return r;
+}
+/* Such a line needs no giac: Calculate's own numbers have it at once, if they have it exactly. ev_ans is its value then */
+static bool cas_sum(expr_t const *e, expr_t *res)
+{
+    char ascii[256];
+    int n = cas_numbers(e);
+    if(!n) return false;
+    if(n == 2) {
+        if(cas_numbers(cas_ans) != 1) return false;
+        m2_to_ascii(cas_ans, ascii, sizeof ascii);
+        if(m2_ascii_cut || ev_line(ascii, res) || !ev_ans.exact) return false;
+    }
+    m2_to_ascii(e, ascii, sizeof ascii);
+    m2_clear(res);
+    if(m2_ascii_cut || ev_line(ascii, res) || !ev_ans.exact || ev_ans.kind || ev_ans.im != 0 || !(fabs(ev_ans.d) < 1e10)) return false;
+    m2_clear(res);
+    ev_show(ev_ans, 1, res);
+    for(int i = 0; i < res->n; i++) if(res->it[i].kind == IT_CHAR && (res->it[i].code == '.' || res->it[i].code >= 0xE000)) return false;
+    return res->n > 0;
+}
+
+static int surds(expr_t const *e);
+static bool cas_decimal(entry_t *h);
+static int cas_evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active)
+{
+    static uint8_t const code[] = { [CL_SYNTAX] = EV_SYNTAX, [CL_MATH] = EV_MATH, [CL_MEMORY] = EV_MEMORY, [CL_STOP] = EV_STOP, [CL_NONREAL] = EV_NONREAL };
+    expr_t *res = m2_new(NULL, 0, false);
+    cas_line_t o;
+    memset(&o, 0, sizeof o);
+    ev_reason = NULL;
+    cas_reason_show = false;
+    hist_err_cur.e = NULL;
+    value_t const calc_ans = ev_ans;                /* (Calculate's) */
+    work_begin();
+    bool sum = res && cas_sum(e_line, res);
+    value_t const v = ev_ans;
+    ev_ans = calc_ans;
+    if(!sum) {
+        m2_free(res);
+        res = NULL;
+        ev_reason = NULL;
+        if(!PART_QUIET(casapp)) { work_end(); PART_READY(casapp, draw_screen); return EV_STOP; }       /* (its own message: the part has gone) */
+        cwd_line(e_line, cas_ans, &o);
+        res = o.show;
+    }
+    int how = work_end();
+    if(how || o.err) {
+        m2_free(res);
+        m2_free(o.ans);
+        m2_free(o.filled);
+        if(how || o.err == CL_STOP) {               /* AC: Casio's "Break", and the line as it was */
+            no_cursor = true;
+            if(how) work_break(how, draw_screen);
+            no_cursor = false;
+            return EV_STOP;
+        }
+        hist_err_cur = o.at;
+        ev_reason = o.why[0] ? o.why : NULL;
+        cas_reason_show = ev_reason != NULL;
+        error_popup(ev_message(code[o.err]));
+        ev_reason = NULL;
+        cas_reason_show = false;
+        if(active && hist_err_cur.e) cur = hist_err_cur;
+        return code[o.err];
+    }
+    if(!fresh) {
+        entry_drop(h);
+        if(h->orig) m2_free(h->orig);
+    }
+    memset(h, 0, sizeof *h);
+    h->expr = e_line;
+    h->res = res;
+    h->symbolic = !sum;
+    if(sum) h->val = v;
+    h->ans = o.ans;
+    h->filled = o.filled;
+    h->noans = o.noans;
+    if(sum) {                                       /* (FORMAT: the other one of 7/2 and 3.5) */
+        h->decimal = true;
+        for(int i = 0; i < res->n; i++) if(res->it[i].kind != IT_CHAR) h->decimal = false;
+    }
+    snprintf(h->note, sizeof h->note, "%s", o.note);
+    if(!h->noans) cas_ans_of(h);
+    if(!set_v[SI_PIRT] && h->symbolic && surds(h->res) == 1) h->decimal = cas_decimal(h);     /* (Settings: roots and pi in results, off) */
+    return EV_OK;
+}
+
+/* FORMAT and SHIFT EXE: the answer's numbers as decimals. false: there are none to turn */
+static bool cas_decimal(entry_t *h)
+{
+    expr_t *d = m2_new(NULL, 0, false);
+    if(!d || h->noans || !PART_READY(casapp, draw_behind) || !cwd_decimal(h->res, d)) { m2_free(d); return false; }
+    m2_free(h->exact);
+    h->exact = h->res;
+    h->res = d;
+    h->decimal = true;
+    h->rscroll = 0;
+    return true;
+}
+/* 1: a root or pi anywhere in it, and 2: a letter or = (solutions and formulas keep their roots, as in Calculate) */
+static int surds(expr_t const *e)
+{
+    int r = 0;
+    for(int i = 0; e && i < e->n; i++) {
+        item_t const *t = &e->it[i];
+        int const c = t->kind == IT_CHAR ? t->code : 0;
+        if(t->kind == IT_SQRT || t->kind == IT_NROOT || c == 0xE64F) r |= 1;
+        if((c >= 'A' && c <= 'Z') || c == 0x90 || c == 0xE647 || c == 'r' || c == '=') r |= 2;
+        r |= surds(t->a) | surds(t->b) | surds(t->c) | surds(t->d);
+    }
+    return r;
+}
+/* TOOLS, Show Working: worked out when it is asked for */
+static void cas_show_working(entry_t *h)
+{
+    if(!h->nwork && h->symbolic && !h->noans && PART_READY(casapp, draw_behind)) {
+        expr_t *a = cas_answer(h);
+        work_begin();
+        bool ok = a && cwd_line_working(h->filled ? h->filled : h->expr, a);
+        int how = work_end();
+        m2_free(a);
+        if(ok && !how) { h->work = cas_work_rows; h->nwork = cas_work_nrows; }
+        else { for(int i = 0; i < cas_work_nrows; i++) m2_free(cas_work_rows[i]); free(cas_work_rows); }
+        cas_work_rows = NULL;
+        cas_work_nrows = 0;
+        if(how) { work_break(how, draw_screen); return; }
+    }
+    if(h->nwork) { show_working(h); return; }
+    popup_tip = true;
+    popup_message("No working for this answer.", "solve(), diff() ... have it.", draw_behind);
+}
+static void cas_radians(void)
+{
+    popup_tip = true;
+    popup_message("CAS works in radians.", "For degrees type 30\x9c (SHIFT +).", draw_behind);
+}
+
+/* Keys that do more here. "(" after a command typed letter by letter makes it that command; in a sign's box (an integral's, a limit's ...) "," is
+   the next box and ")" is past it; a digit in the d of d/dx is how many times */
+static bool cas_types(action_t const *a)
+{
+    if(a->kind != A_TEXT || a->text[1]) return false;
+    char const c = a->text[0];
+    if(c == '(') return PART_QUIET(casapp) && cwd_word(&cur);
+    expr_t *up = cur.e->parent;
+    if(!up) return false;
+    item_t *t = &up->it[cur.e->parent_item];
+    if(t->kind == IT_DERIV && cur.e == t->d && c >= '2' && c <= '9') { t->code = (uint16_t)(c - '0'); return true; }
+    if((c != ',' && c != ')') || cur.pos < cur.e->n || (t->kind != IT_INTEG && t->kind != IT_DERIV && t->kind != IT_SUM && t->kind != IT_LIM && t->kind != IT_NROOT && t->kind != IT_LOGB)) return false;
+    int open = 0;
+    for(int i = 0; i < cur.e->n; i++) if(cur.e->it[i].kind == IT_CHAR) open += m2_opens(cur.e->it[i].code) ? 1 : cur.e->it[i].code == ')' ? -1 : 0;
+    if(open > 0) return false;
+    if(c == ',') m2_right(&cur);
+    else { cur.pos = cur.e->parent_item + 1; cur.e = up; }
+    return true;
 }
 
 static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *matwin)
 {
     char ascii[256];
-    if(os_extras) {
+    if(os_extras && !cas_on) {
         int at, f = fn_store_target(e_line, &at);
         if(f >= 0) { if(matwin) *matwin = false; return fn_store(e_line, h, fresh, f, at); }
     }
@@ -2707,6 +2966,7 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     bracket_exp10(e_line);
     bracket_fracs(e_line);
     if(e_line->n != n0 && active) { cur.e = e_line; cur.pos = e_line->n; }
+    if(cas_on) return cas_evaluate(e_line, h, fresh, active);
     m2_to_ascii(e_line, ascii, sizeof ascii);
     cas_area_wanted = os_extras && catalog_area_pick;       /* NOV1FIX3: the area lines only when the "area" search led here */
     if(os_extras && cas_is_command(ascii)) {
@@ -3020,8 +3280,13 @@ static void hist_prime_factor(void)
         else sel = -1;                      /* on a calculation line: nothing, and the highlight goes */
     }
     else if(edit < 0 && nhist > 0 && m2_empty(line)) h = &hist[nhist - 1];
-    if(!h || h->symbolic || h->val.kind || h->val.im != 0) return;
+    if(!h || (h->symbolic && !cas_on) || h->val.kind || h->val.im != 0) return;
     double v = h->val.d;
+    if(h->symbolic) {                       /* V210CASUI: the answer is its digits */
+        v = 0;
+        if(h->res->n > 9) return;
+        for(int i = 0; i < h->res->n; i++) { int c = h->res->it[i].kind == IT_CHAR ? h->res->it[i].code - '0' : -1; if(c < 0 || c > 9) return; v = 10 * v + c; }
+    }
     char head[40], text[96], num[12];
     char *all = NULL;                       /* Unlimited Integers: a longer number's factors */
     bool rest = false;
@@ -3121,13 +3386,14 @@ static void hist_postfix_ans(bool was_fresh)
 /* Is an unpacked line whole? (every template with the boxes its kind has, a matrix with its cells) */
 static bool hist_expr_ok(expr_t const *e, bool cells)
 {
-    static uint8_t const need[IT_CELL + 1] = { [IT_FRAC] = 3, [IT_SQRT] = 1, [IT_POW] = 1, [IT_MIXED] = 7, [IT_NROOT] = 3,
-        [IT_LOGB] = 3, [IT_POWB] = 3, [IT_ABS] = 1, [IT_INTEG] = 7, [IT_DERIV] = 3, [IT_SUM] = 15, [IT_GRID] = 1, [IT_CELL] = 1 };
+    static uint8_t const need[IT_LIM + 1] = { [IT_FRAC] = 3, [IT_SQRT] = 1, [IT_POW] = 1, [IT_MIXED] = 7, [IT_NROOT] = 3,
+        [IT_LOGB] = 3, [IT_POWB] = 3, [IT_ABS] = 1, [IT_INTEG] = 7, [IT_DERIV] = 3, [IT_SUM] = 15, [IT_GRID] = 1, [IT_CELL] = 1, [IT_LIM] = 7 };
     for(int i = 0; i < e->n; i++) {
         item_t const *it = &e->it[i];
-        if(it->kind > IT_CELL || (it->kind == IT_CELL) != cells) return false;
+        if(it->kind > IT_LIM || (it->kind == IT_CELL) != cells) return false;
         int mask = (it->a ? 1 : 0) | (it->b ? 2 : 0) | (it->c ? 4 : 0) | (it->d ? 8 : 0);
-        if(mask != need[it->kind]) return false;
+        /* (V210CASUI: with a letter of its own; an integral without limits, a derivative not at a point) */
+        if(mask != need[it->kind] && !(it->kind == IT_INTEG && (mask == 9 || mask == 15)) && !(it->kind == IT_DERIV && (mask == 9 || mask == 11))) return false;
         if(it->kind == IT_GRID) {
             int rows = it->code >> 8, cols = it->code & 255;
             if(!rows || !cols || rows * cols != it->a->n || !hist_expr_ok(it->a, true)) return false;
@@ -3169,8 +3435,115 @@ static bool hist_pack(entry_t const *h, uint8_t *b, int *at)
     return true;
 }
 
+/* V210CASUI: the CAS app's record (vars.c, T_CAS): u8 version, then pieces: u8 what, u8 n, n bytes, four expressions (u16 length, packed; 0: none).
+   'E' a line (its note; typed, answer, Ans, filled), 'A' Ans, 'D' a letter's value (letter, nargs, arg[4]), 'S' what is assumed, 'L' the line being typed
+   (its cursor). What isn't whole ends it */
+static bool piece(uint8_t *b, int *at, int what, void const *d, int n, expr_t const *a, expr_t const *c, expr_t const *e, expr_t const *f)
+{
+    expr_t const *const x[4] = { a, c, e, f };
+    int p = *at;
+    if(p + 2 + n + 8 > HIST_CAP) return false;
+    b[p] = (uint8_t)what;
+    b[p + 1] = (uint8_t)n;
+    if(n) memcpy(b + p + 2, d, n);
+    p += 2 + n;
+    for(int i = 0; i < 4; i++) {
+        if(p + 2 > HIST_CAP) return false;
+        int l = x[i] && x[i]->n ? vars_pack_expr(x[i], b + p + 2, HIST_CAP - p - 2) : 0;
+        if(l < 0 || l > 0xffff) return false;
+        b[p] = l & 255; b[p + 1] = l >> 8;
+        p += 2 + l;
+    }
+    *at = p;
+    return true;
+}
+static bool cas_line_piece(entry_t const *h, uint8_t *b, int *at)
+{
+    expr_t *sum = h->symbolic ? NULL : cas_answer(h);
+    expr_t const *res = sum ? sum : h->exact ? h->exact : h->res;
+    bool ok = res && res->n && piece(b, at, 'E', h->note, (int)strlen(h->note) + 1 + h->noans, h->orig ? h->orig : h->expr, res, h->ans, h->filled);
+    m2_free(sum);
+    return ok;
+}
+static void cas_save(void)
+{
+    uint8_t *b = malloc(HIST_CAP);
+    if(!b) return;
+    int at = 1, first = nhist;
+    b[0] = 1;
+    piece(b, &at, 'S', cas_assumed, CWD_LETTERS, NULL, NULL, NULL, NULL);
+    if(cas_ans) piece(b, &at, 'A', NULL, 0, cas_ans, NULL, NULL, NULL);
+    for(int i = 0; i < CWD_LETTERS; i++) {
+        cas_def_t const *d = &cas_defs[i];
+        uint8_t h[6] = { (uint8_t)i, d->nargs, d->arg[0], d->arg[1], d->arg[2], d->arg[3] };
+        if(d->e) piece(b, &at, 'D', h, 6, d->e, NULL, NULL, NULL);
+    }
+    if(vars_off && !m2_empty(line)) {
+        int pos = cur.e == line ? cur.pos : line->n;
+        uint8_t h[2] = { (uint8_t)pos, (uint8_t)(pos >> 8) };
+        piece(b, &at, 'L', h, 2, line, NULL, NULL, NULL);
+    }
+    for(int room = HIST_CAP - at; first > 0; first--) {        /* if it does not all fit, the oldest lines go */
+        int one = at;
+        if(!cas_line_piece(&hist[first - 1], b, &one) || one - at > room) break;
+        room -= one - at;
+    }
+    for(int i = first; i < nhist; i++) cas_line_piece(&hist[i], b, &at);
+    vars_set_cas(b, at);
+    free(b);
+}
+static void cas_load(void)
+{
+    uint32_t len, at = 1;
+    uint8_t const *b = vars_cas(&len);
+    if(!b || len < 2 || b[0] != 1) return;
+    while(at + 2 <= len) {
+        int what = b[at], n = b[at + 1];
+        uint8_t const *d = b + at + 2;
+        expr_t *x[4] = { NULL };
+        bool ok = true;
+        at += 2 + n;
+        for(int i = 0; i < 4 && ok; i++) {
+            ok = at + 2 <= len;
+            uint32_t l = ok ? b[at] | b[at + 1] << 8 : 0;
+            at += 2;
+            if(!ok || !l) continue;
+            ok = l <= len - at && (x[i] = vars_unpack_expr(b + at, l)) && hist_expr_ok(x[i], false);
+            at += l;
+        }
+        if(ok && what == 'E' && x[0] && x[1] && n && nhist < MAXHIST) {
+            entry_t *h = &hist[nhist++];
+            memset(h, 0, sizeof *h);
+            h->symbolic = true;
+            h->noans = n > 1 && !d[n - 2] && !d[n - 1];
+            for(int i = 0; i < n && i < (int)sizeof h->note - 1; i++) h->note[i] = (char)d[i];
+            h->expr = x[0]; h->res = x[1]; h->ans = x[2]; h->filled = x[3];
+            continue;
+        }
+        if(ok && what == 'S' && n == CWD_LETTERS) memcpy(cas_assumed, d, n);
+        else if(ok && what == 'A' && x[0] && !cas_ans) { cas_ans = x[0]; x[0] = NULL; }
+        else if(ok && what == 'D' && n == 6 && x[0] && d[0] < CWD_LETTERS && d[1] <= 4 && !cas_defs[d[0]].e) {
+            cas_def_t *t = &cas_defs[d[0]];
+            t->nargs = d[1];
+            for(int i = 0; i < 4; i++) t->arg[i] = d[2 + i] < CWD_LETTERS ? d[2 + i] : 0;
+            t->e = x[0];
+            x[0] = NULL;
+        }
+        else if(ok && what == 'L' && n == 2 && x[0] && m2_empty(line)) {
+            int pos = d[0] | d[1] << 8;
+            m2_free(line);
+            line = x[0];
+            x[0] = NULL;
+            cur = (cursor_t){ line, pos <= line->n ? pos : line->n };
+        }
+        for(int i = 0; i < 4; i++) m2_free(x[i]);
+        if(!ok) break;
+    }
+}
+
 static void hist_save(void)
 {
+    if(cas_on) { cas_save(); return; }
     uint8_t *b = malloc(HIST_CAP);
     if(!b) return;
     int at = 4, first = nhist, room = HIST_CAP - 4;
@@ -3201,6 +3574,7 @@ static void hist_save(void)
 
 static void hist_load(void)
 {
+    if(cas_on) { cas_load(); return; }
     uint32_t len;
     uint8_t const *d = vars_hist(&len);
     if(!d || len < 4 || d[0] != HIST_VER || (d[2] | d[3] << 8) != (int)sizeof(value_t)) return;
@@ -3468,6 +3842,7 @@ os_next_t calc_run(void)
         cur.pos = 0;
         hist_load();                    /* HIST1: the history CG100+ was closed with */
     }
+    left_back = false;
     vars_app_hook(hist_save);           /* V200SNAP: kept by a pause and an off too: it was gone after a long one */
     key_wait_release();
     while(1) {
@@ -3491,7 +3866,7 @@ os_next_t calc_run(void)
             hist_save();                /* HIST1 */
             return GO_HOME;
         }
-        if((k == K_NEXTTAB || k == K_PREVTAB) && mod == MOD_SHIFT) { mod = MOD_NONE; continue; }
+        if((k == K_NEXTTAB || k == K_PREVTAB) && (cas_on || mod == MOD_SHIFT)) { mod = MOD_NONE; continue; }
         if(k == K_NEXTTAB || k == K_PREVTAB) {
             tab = (tab + (k == K_NEXTTAB ? 1 : 2)) % 3;
             mod = MOD_NONE;
@@ -3529,6 +3904,7 @@ os_next_t calc_run(void)
             /* CG100+: SHIFT CATALOG (nothing on the OS) searches every Catalog item and command */
             mod = mod == MOD_ALOCK_SHIFT ? MOD_ALOCK : MOD_NONE;
             sel = -1;
+            if(cas_on) { if(PART_READY(casapp, draw_behind)) { undo_note(&cur, 3); cas_menu(&cur, true, draw_behind); } continue; }
             catalog_behind = draw_behind;
             bool was_fresh = ans_fresh && m2_empty(line);
             catalog_search(&cur);
@@ -3539,14 +3915,26 @@ os_next_t calc_run(void)
         if(k == K_SETTINGS && (mod == MOD_SHIFT || mod == MOD_ALOCK_SHIFT) && os_extras) {
             /* GT5 (CG100+): SHIFT SETTINGS (nothing on the OS) swaps Degree and Radian */
             mod = mod == MOD_ALOCK_SHIFT ? MOD_ALOCK : MOD_NONE;
-            settings_angle_toggle();
+            if(cas_on) cas_radians();
+            else settings_angle_toggle();
             continue;
         }
         if((k == K_SETTINGS || k == K_VARIABLE || k == K_CATALOG) && mod != MOD_SHIFT) {
             mod = (mod == MOD_ALOCK || mod == MOD_ALOCK_SHIFT) ? MOD_ALOCK : MOD_NONE;
             if(!os_extras && sel >= 0 && k != K_SETTINGS) continue;       /* V110KEYS (measured): nowhere to type it */
-            if(k == K_SETTINGS) { settings_menu(draw_behind); continue; }
+            if(k == K_SETTINGS) {
+                if(cas_on) settings_menu_cas(draw_behind);
+                else settings_menu(draw_behind);
+                continue;
+            }
             sel = -1;
+            if(cas_on) {
+                if(!PART_READY(casapp, draw_behind)) continue;
+                undo_note(&cur, 3);
+                if(k == K_CATALOG) cas_menu(&cur, false, draw_behind);
+                else cas_letters(&cur, draw_behind);
+                continue;
+            }
             if(k == K_VARIABLE) varmenu_run(&cur, draw_behind);
             if(k == K_CATALOG) {
                 bool was_fresh = ans_fresh && m2_empty(line);
@@ -3572,21 +3960,32 @@ os_next_t calc_run(void)
                    top (DOWN x5 Integration Methods) and from the bottom (UP UP Show That) */
                 { "Integration Methods", NULL, 0 }, { "Expansions", NULL, 0 }, { "Solve a Question", NULL, 0 },
                 { "R Form", NULL, 0 }, { "Show That", NULL, 0 }, { "Complex Series", NULL, 0 }, { "CG100+ Help", NULL, 0 },
-                { "Copy to Document", NULL, 0 } };      /* V210DOC: doc.c; shown after Solve a Question */
+                { "Copy to Document", NULL, 0 },        /* V210DOC: doc.c; shown after Solve a Question */
+                { "CAS Pages", NULL, 0 } };             /* V210CASUI: the CAS app's: the pages it was before, when there are any */
             /* HOMES4: Complex Series in a+bi only; c is the item's index in items[] */
-            popitem_t it[13];
-            int n = 0, id[13];
+            popitem_t it[14];
+            int n = 0, id[14];
             bool const doc = os_extras && DOCS_ON && (nhist > 0 || !m2_empty(line));
+            bool const pages = cas_on && PART_READY(casapp, draw_behind) && cas_pages(false, NULL, NULL) > 0;
+            for(int i = 0; i < 14 && cas_on; i++) {
+                if(i < 5 || (i == 11 && set_v[SI_HELP]) || (i == 12 && doc) || (i == 13 && pages)) { id[n] = i; it[n++] = items[i]; }
+            }
             /* PF1: CG+ moves Prime Factorization to FORMAT; the OS keeps its TOOLS row */
-            for(int i = 0; i < 12 && os_extras; i++) {
+            for(int i = 0; i < 12 && os_extras && !cas_on; i++) {
                 if(i != 3 && (i != 10 || ev_complex == 1) && (i != 11 || set_v[SI_HELP])) { id[n] = i; it[n++] = items[i]; }
                 if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
             }
-            /* NOV1FIX1: the newest answer has Working: the list opens on Show Working */
-            int at = os_extras && nhist > 0 && hist[menu_entry()].nwork > 0 ? 3 : 0;   /* (PF1: its row, one up) */
+            /* NOV1FIX1: the answer has Working: the list opens on Show Working */
+            int at = !os_extras || nhist <= 0 ? 0 : cas_on ? (hist[menu_entry()].nwork > 0 || hist[menu_entry()].symbolic ? 4 : 0) : hist[menu_entry()].nwork > 0 ? 3 : 0;   /* (PF1: its row, one up) */
             int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);
             if(c >= 0 && os_extras) c = id[c];
             if(c == 11 && os_extras) { help_run(); continue; }
+            if(c == 13) {
+                bool home = false;
+                cas_pages(true, draw_behind, &home);
+                if(home) { mod = MOD_NONE; hist_save(); return GO_HOME; }
+                continue;
+            }
             if(c == 12) {
                 if(PART_READY(docs, draw_behind)) doc_add((sel >= 0 || edit >= 0 || m2_empty(line)) && nhist > 0 ? hist[menu_entry()].expr : line, draw_behind);
                 continue;
@@ -3616,7 +4015,8 @@ os_next_t calc_run(void)
             if(c == 0) { sel = -1; mat_ui_template(&cur, draw_behind); continue; }    /* m x n */
             if(c == 4 && nhist > 0) {                   /* CG100+: the method lines of a symbolic answer */
                 entry_t *h = &hist[menu_entry()];
-                if(h->nwork) show_working(h);
+                if(cas_on) cas_show_working(h);
+                else if(h->nwork) show_working(h);
                 else {                                  /* V200UX: (nothing happened) */
                     popup_tip = true;
                     popup_message("No working for this answer.", "solve(), diff() ... have it.", draw_behind);
@@ -3701,6 +4101,7 @@ os_next_t calc_run(void)
                    as decimals instead */
                 if(h->big) big_format(h);
                 else if(!h->symbolic) ev_show(h->val, 2, h->res);
+                else if(cas_on) h->decimal = cas_decimal(h);
                 else {
                     expr_t *keep = m2_copy(h->res, NULL, 0);        /* UX4: FORMAT goes back to it */
                     if(!cas_here() || !cas_line_decimal(h->res)) { h->decimal = false; if(keep) m2_free(keep); }
@@ -3729,9 +4130,9 @@ os_next_t calc_run(void)
                     popitem_t fm[2];
                     int nf = 0, fw = -1;
                     fm[nf++] = (popitem_t){ "\x02" "0", NULL, 0 };
-                    if(h->nwork) { fw = nf; fm[nf++] = (popitem_t){ "Show Working", NULL, 0 }; }
+                    if(h->nwork || cas_on) { fw = nf; fm[nf++] = (popitem_t){ "Show Working", NULL, 0 }; }
                     int f = calc_popup("Format", fm, nf);
-                    if(f >= 0 && f == fw) { show_working(h); continue; }
+                    if(f >= 0 && f == fw) { if(cas_on) cas_show_working(h); else show_working(h); continue; }
                     if(f != 0) continue;
                 }
                 if(h->exact) {
@@ -3741,6 +4142,7 @@ os_next_t calc_run(void)
                     h->decimal = false;
                     h->area_alt = false;            /* PFIX3 */
                 }
+                else if(cas_on) cas_decimal(h);
                 else {
                     expr_t *d = m2_new(NULL, 0, false);
                     if(d && cas_here() && cas_expr_decimal(h->res, d)) { h->exact = h->res; h->res = d; h->decimal = true; h->rscroll = 0; }
@@ -3850,6 +4252,10 @@ os_next_t calc_run(void)
                     else
                     if((h->val.kind == EVK_MAT || h->val.kind == EVK_VCT) && h->val.obj)
                         mat_ui_window(&h->val);     /* V110KEYS (measured): a small one too */
+                    else if(cas_on) {
+                        expr_t *a = h->noans ? NULL : h->exact || !h->symbolic ? m2_copy(h->res, NULL, 0) : cas_answer(h);     /* (as it is shown now) */
+                        if(a) { sel = -1; undo_note(&cur, 3); m2_insert_expr(&cur, a); clip_put(a); m2_free(a); }
+                    }
                     else {
                         sel = -1;
                         m2_insert_expr(&cur, h->res);
@@ -3901,6 +4307,7 @@ os_next_t calc_run(void)
         if(k == K_EXE || k == K_OK) search_fresh = false;
         if(k == K_BACK && os_from_search && sel < 0 && (search_fresh || m2_empty(line))) {     /* V110SEARCH: opened from HOME's search: BACK here is the results again */
             if(search_fresh) reset_line();
+            left_back = true;
             mod = MOD_NONE;
             hist_save();
             return GO_HOME;
@@ -3920,6 +4327,22 @@ os_next_t calc_run(void)
     }
 }
 
+
+/* HOME's icon (home.c cas_app_open) */
+bool calc_cas(void)
+{
+    if(cas_on) return false;
+    if(!cas_set && (cas_set = calloc(1, sizeof *cas_set))) cas_set->sel = cas_set->edit = -1;
+    if(!cas_defs) cas_defs = calloc(CWD_LETTERS, sizeof *cas_defs);
+    if(!cas_set || !cas_defs) { popup_message("Not enough memory", NULL, os_clear); return false; }
+    cas_swap();
+    cas_on = m2_sum_letter = true;
+    calc_run();
+    cas_on = m2_sum_letter = false;
+    cas_swap();
+    hint_h = 0;
+    return !left_back;
+}
 
 /* Typing in another app's input line with Calculate's keys (SHIFT/ALPHA,
    templates, cursor keys, DEL). Returns true if the key was used. The
