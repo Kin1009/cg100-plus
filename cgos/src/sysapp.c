@@ -778,7 +778,7 @@ static void draw_licence(void)
 static struct { char const *name, *what; } const contributors[] = {
     { LANG_RAW("PointOfPressure"), "Maintainer" },
     { LANG_RAW("Criftal"), "Subjects, GCSE, statistics" },
-    { LANG_RAW("Kin1009"), "Python 1.29, file tools" },
+    { LANG_RAW("Kin"), "Python 1.29, file tools" },
     { LANG_RAW("bash-zip"), "Simulator" },
     { NULL, "Thanks to" },          /* a heading */
     { LANG_RAW("OverheatedSyrup"), "Server boost, early testing" },
