@@ -121,7 +121,7 @@ rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1808 0 131
 scitest 11372 2 316 image
-searchtest 691 1 17 image
+searchtest 690 2 17 image
 seriestest 372 0 24
 sertest 16 0 75
 settingstest 54 11 3 image
@@ -148,7 +148,7 @@ uxtest 496 20 12 image
 v101apptest 93 0 3
 v101boottest 0 15 0 image emulator
 v101conictest 0 1058 102 image
-v101crashtest 39 15 5 image emulator
+v101crashtest 38 16 5 image emulator
 v101darktest 0 16 0 image emulator
 v101filestest 102 10 11 image
 v101geom3test 25 0 3
@@ -193,7 +193,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 4 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1848 71 178 image
+v110polishtest 1846 73 178 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -204,7 +204,7 @@ v1dbtest 5 264 25 image
 v1dynatest 111 228 38 image
 v1fintest 208 1948 157 image
 v1g3dtest 98 324 64 image emulator
-v1giactest 9 24 0 image giac emulator
+v1giactest 6 27 0 image giac emulator
 v1graphtest 27 34 3 image
 v1hookstest 35 12 1 image loader
 v1hwtest 3 34 0 image emulator loader
