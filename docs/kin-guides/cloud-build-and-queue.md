@@ -49,3 +49,9 @@ eActivity; flag and Femboy themes and the Nonbinary flag stack; Question's topic
 constants and formulae; Memory long names and editor; Prime Factorization in FORMAT; menu order for International; greyed menu items; Python CATALOG on OS 02.00 and Python
 1.29 pack; numbered menus, Geometry and Financial pages; add-ins on HOME; macOS build of the simulator and tests; build cache and CPU sharing; the mpm menu.
 Simultaneous (every solution) needs no PR: upstream 2.1 has it.
+
+## Learned while adding "Hide Hidden Files" (27 December)
+
+- The simulator does not check file names; `lib/files.c` (`valid_path`) does. A file feature can pass every test in the simulator and be refused on the calculator, so test the name rule itself (memfilestest's `names` case).
+- On `main`, CG100P.CFG has no value left for a new setting (the Background PR adds room). Use a spare bit, as `SI_OSSAVE` does, or settle that PR first.
+- In Memory's explorer the list is read by `read_names()` in `cgos/src/explorer.c`; Casio's own Storage Memory (the + off) is `smem_tab()` in `memory.c`.
