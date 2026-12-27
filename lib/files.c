@@ -133,7 +133,8 @@ static bool valid_long(char const *name)
         if(u < 0x20 || (u > 0x7e && u < 0xa0) || strchr("\\/:*?\"<>|", *c))
             return false;
     }
-    return n > 0 && n <= FILE_NAME_MAX && name[0] != ' ' && name[0] != '.';
+    /* (".name" is a file like any other, the Memory app's hidden ones; "." and ".." are folders' own) */
+    return n > 0 && n <= FILE_NAME_MAX && name[0] != ' ' && strcmp(name, ".") && strcmp(name, "..");
 }
 
 /* KEYS1: a name in the root, or in a folder: "Capt\\Capt01.bmp". V1APPS2: up to
