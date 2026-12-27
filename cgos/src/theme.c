@@ -101,7 +101,9 @@ palette_t const palettes[] = {
        dark (extras = 6 to 15, fbx). Kin, 26 Dec ("the gradient colors ... look at the pic"): no blends. Each bar is one colour of
        the flag, or a dark one, with the flag itself in clean stripes along its edge (EDGE rows) and its mark in the corner; a
        quiet page; the lit row is another of the flag's colours. Trans: the flag's blue, a rose lit row. Lesbian: its deep rose,
-       a burnt orange; dark: its pink. Bi: its blue, its magenta. Nonbinary: its black, its purple; dark: its yellow. Pride: ink bars, a violet
+       a burnt orange; dark: its pink. Bi: its blue, its magenta. Nonbinary (Kin, 27 Dec: "flag stack"): the screen is
+       the flag from top to bottom: a yellow bar, a white page, a purple lit row, a black tab bar (fbx's bar2), and no stripes
+       on the edge; dark: the page is its black. Pride: ink bars, a violet
        lit row; dark: its orange: the rainbow is the stripes' alone */
     PALX("Trans",           0xF1FAFF, 0x12284A, 0x5BCEFA, 0x0C2040, 0xB83C6A, 0xFFFFFF, 0x1F55B8, 0x4A6078, 0xFAD3DD, 0x12284A, 0x12284A, 0xC8283C, 0x1E7A44, 0xA8309A, 0x0C7898, 0x8A6E00, 0x1F86B8, 0xC8507C, 0x7A62C0, 6),
     PALX("Trans Dark",      0x0B1624, 0xE8F6FF, 0x1B3A56, 0xFFFFFF, 0xF5A9B8, 0x2A0F1C, 0x7FB8FF, 0x9DB2C6, 0x1C4460, 0x000000, 0x000000, 0xFF7A78, 0x6CE09A, 0xE48CF4, 0x5BDCF0, 0xFFDA6A, 0x5BCEFA, 0xF5A9B8, 0xC4B4FF, 7),
@@ -109,8 +111,8 @@ palette_t const palettes[] = {
     PALX("Lesbian Dark",    0x200A16, 0xFFE6E0, 0x561038, 0xFFFFFF, 0xD362A4, 0x2E0812, 0xBCB0FF, 0xD6A8B4, 0x5A1C40, 0x080104, 0x080104, 0xFF7466, 0x84DC94, 0xF08CE0, 0x6CDCEC, 0xFFD85E, 0xE884BC, 0xFF9A56, 0xFFD0A0, 9),
     PALX("Bi",              0xF6F3FD, 0x180F4C, 0x0038A8, 0xFFFFFF, 0xC80268, 0xFFFFFF, 0x1440C0, 0x5A5480, 0xE8D0EE, 0x180F4C, 0x180F4C, 0xC42832, 0x207444, 0xB01A80, 0x0C7090, 0x806600, 0x7A3E9C, 0xD0207A, 0x2C62C4, 10),
     PALX("Bi Dark",         0x0C1030, 0xE6ECFF, 0x1C2C78, 0xFFFFFF, 0xD60270, 0xFFFFFF, 0x8CB4FF, 0xA4B0D8, 0x2A3A80, 0x00061C, 0x000414, 0xFF7070, 0x68E0A0, 0xF48CEC, 0x64DCF4, 0xFFDC70, 0xB890FF, 0xFF6CB0, 0x74A8FF, 11),
-    PALX("Nonbinary",       0xFFFEF4, 0x242424, 0x2C2C2C, 0xFFFFFF, 0x8A48C4, 0xFFFFFF, 0x3450C0, 0x605C64, 0xE9DAF8, 0x242424, 0x242424, 0xC62A2A, 0x287838, 0xA8309E, 0x0E7488, 0x867000, 0x8644C0, 0xB06A00, 0x5C6470, 12),
-    PALX("Nonbinary Dark",  0x17161A, 0xFFFBDC, 0x38323F, 0xFFFFFF, 0xFCF434, 0x1A1A1A, 0x9CBCFF, 0xBAB6A4, 0x43345A, 0x080808, 0x080808, 0xFF8078, 0x86E096, 0xF094EC, 0x70DCEA, 0xFFE040, 0xB47CFF, 0xFF9A50, 0xFCF434, 13),
+    PALX("Nonbinary",       0xFFFFFF, 0x242424, 0xFCF434, 0x1C1C1C, 0x8A48C4, 0xFFFFFF, 0x3450C0, 0x605C64, 0xE9DAF8, 0x242424, 0x242424, 0xC62A2A, 0x287838, 0xA8309E, 0x0E7488, 0x867000, 0x8644C0, 0xB48600, 0x5C6470, 12),
+    PALX("Nonbinary Dark",  0x1A1A1A, 0xFFFFFF, 0xFCF434, 0x1A1A1A, 0x8E4CC6, 0xFFFFFF, 0x9CBCFF, 0xBAB6A4, 0x43345A, 0x080808, 0x080808, 0xFF8078, 0x86E096, 0xF094EC, 0x70DCEA, 0xFFE040, 0xC792F5, 0xFCF434, 0xFFFFFF, 13),
     PALX("Pride",           0xFFFFFF, 0x20203A, 0x24263E, 0xFFFFFF, 0x732982, 0xFFFFFF, 0x24408E, 0x5C5C70, 0xD6E6FF, 0x20203A, 0x20203A, 0xD00A0A, 0x008026, 0xB02098, 0x0A7C96, 0x8C7000, 0x2A5CC8, 0xE03A10, 0x008A3A, 14),
     PALX("Pride Dark",      0x0E0E12, 0xF4F4F6, 0x2A2A36, 0xFFFFFF, 0xFF8C00, 0x140A00, 0x7CA8FF, 0xA6A6B0, 0x30244A, 0x000000, 0x000000, 0xFF6A5C, 0x50E07C, 0xE888F8, 0x50D4F0, 0xFFE03C, 0x6CA0FF, 0xFF8C3C, 0xFFE03C, 15),
 };
@@ -283,7 +285,7 @@ static uint16_t recolour(uint16_t c, uint16_t white, uint16_t black, bool lit)
    (white text >= 4.5 all along), the hearts, the cursor (4.5 on the page), a popup's sparkle
    (0: a popup gets no heart nor sparkle). SYRUP: 5, no hearts (0: no sparkles, heart cursor or splash line either) but a drip */
 /* V200PRIDE: 6 to 15: no hearts either, but a flag (flags), its mark (marks) in up to two colours (m0, m1), and plain bars */
-typedef struct { uint32_t g[2]; uint32_t heart, cursor, drip, spark, m0, m1; uint8_t flag; } fbx_t;
+typedef struct { uint32_t g[2]; uint32_t heart, cursor, drip, spark, m0, m1, bar2; uint8_t flag; } fbx_t;     /* (bar2: a tab bar of its own colour, white on it) */
 #define G2(a, b, ...) { .g = { a, b }, __VA_ARGS__ }
 #define FX(heart_, cursor_, drip_) .heart = heart_, .cursor = cursor_, .drip = drip_
 static fbx_t const fbx[] = {
@@ -299,8 +301,8 @@ static fbx_t const fbx[] = {
     { .flag = 2, .m0 = 0xF09CCC, .m1 = 0xFF9A56 },
     { .flag = 3, .m0 = 0xFF8CC4, .m1 = 0x9CC0FF },         /* Bi */
     { .flag = 3, .m0 = 0xFF6CB0, .m1 = 0x7CA4FF },
-    { .flag = 4, .m0 = 0xFCF434 },                         /* Nonbinary */
-    { .flag = 4, .m0 = 0xFCF434 },
+    { .flag = 4, .m0 = 0x2C2C2C, .m1 = 0x9C59D1, .bar2 = 0x2C2C2C },      /* Nonbinary */
+    { .flag = 4, .m0 = 0x2C2C2C, .m1 = 0x9C59D1, .bar2 = 0x3C3444 },
     { .flag = 5 },                                         /* Pride */
     { .flag = 5 },
 };
@@ -389,7 +391,8 @@ static inline __attribute__((always_inline)) bool behind_px(uint16_t c) { return
 /* THEME2: worked out once per theme (theme_set) */
 static uint16_t tab_bg, tab_ink;        /* the active tab: the page's colours, or in a dark theme the lit row's */
 static uint16_t blk_bg, blk_ink;        /* V103THEME: a black page (theme_black_page) and its text */
-static uint16_t bar2, bar2_ink;         /* V110MYTHEME: the tab bar's colours: a custom theme's Secondary, else the bar's */
+static uint16_t bar2, bar2_ink;         /* V110MYTHEME: the tab bar's colours: a custom theme's Secondary, Nonbinary's black, else the bar's */
+static bool two_bars;                   /* it has its own */
 static uint16_t bar2_rule;              /* ... its rule */
 static uint16_t bar_rule;               /* V103THEME: the bars' edge rule when a bar is the page's colour (OLED), else 0 */
 /* V103THEME: popups' panels over a dimmed screen (theme_popup_rect) */
@@ -822,6 +825,7 @@ void theme_def_of(int t, theme_def_t *d)
     if(cu_slot(t) >= 0) { memmove(d->c, cu->d[t - TH_CUSTOM].c, sizeof d->c); return; }
     palette_t const *p = theme_pal(t);
     d->c[TC_BG] = to888(p->bg); d->c[TC_TEXT] = to888(p->ink); d->c[TC_PRIMARY] = d->c[TC_SECOND] = to888(p->bar);
+    if(p->extras && fbx[p->extras].bar2) d->c[TC_SECOND] = fbx[p->extras].bar2;
     d->c[TC_ACCENT] = to888(p->sel);
 }
 /* the tab bar's colours of custom theme t (the editor's small screen) */
@@ -874,6 +878,8 @@ void theme_set(int t)
     if(p->bar == p->bg) { int v[3]; rgb8(p->ink, v); bar_rule = pack8(v[0] * 3 / 16, v[1] * 3 / 16, v[2] * 3 / 16); }
     else bar_rule = 0;
     bar2 = p->bar; bar2_ink = p->bar_ink; bar2_rule = bar_rule;
+    two_bars = own >= 0 || fbx[p->extras].bar2;
+    if(own < 0 && two_bars) { bar2 = C8(fbx[p->extras].bar2); bar2_ink = 0xffff; }
     if(own >= 0) {
         /* V110MYTHEME: any bar may be close to the page: the rule tells them apart; the active tab is the page's or
            the lit row's colour, whichever stands off the tab bar more */
@@ -1720,12 +1726,13 @@ static uint16_t const fb_core3[3] = {      /* V103THEME2: a sparkle's white core
     0x4000, 0xE000, 0x4000 };
 
 /* V200PRIDE: the marks in the status bar's corner, one to a flag, where Femboy has its heart: the transgender sign, a
-   violet, two moons back to back, the nonbinary sign, a rainbow. Each a few of these, one colour each */
+   violet, two moons back to back, a small nonbinary flag, a rainbow. Each a few of these, one colour each */
 static uint16_t const mk_trans[13] = { 0xE0E0, 0xD060, 0xB1A0, 0x1F00, 0x3180, 0x2080, 0x2080, 0x3180, 0x1F00, 0x0400, 0x1F00, 0x0400, 0x0400 };     /* 11 x 13 */
 static uint16_t const mk_petals[9] = { 0x3600, 0x7F00, 0xFF80, 0xF780, 0x6300, 0xF780, 0xFF80, 0x7F00, 0x3600 };     /* 9 x 9 */
 static uint16_t const mk_eye[3] = { 0x4000, 0xE000, 0x4000 };     /* 3 x 3 */
 static uint16_t const mk_both[5] = { 0x6000, 0xF000, 0xF000, 0xF000, 0x6000 };     /* where the two hearts cross */
-static uint16_t const mk_nb[12] = { 0x2200, 0x1400, 0x0800, 0x1400, 0x2A00, 0x0800, 0x3E00, 0x6300, 0x4100, 0x4100, 0x6300, 0x3E00 };     /* 9 x 12 */
+static uint16_t const mk_nb[10] = { 0xFFFE, 0x8002, 0x8002, 0x8002, 0x8002, 0x8002, 0x8002, 0xFFFE, 0xFFFE, 0xFFFE };     /* 15 x 10: a small flag, its yellow the bar's own */
+static uint16_t const mk_band[2] = { 0xFFF8, 0xFFF8 };     /* 13 x 2 */
 static uint16_t const mk_arc[6][8] = {     /* 15 x 8 */
     { 0x07C0, 0x1830, 0x2008, 0x4004, 0x4004, 0x8002, 0x8002, 0x8002 },
     { 0x0000, 0x07C0, 0x1830, 0x3018, 0x2008, 0x4004, 0x4004, 0x4004 },
@@ -1735,12 +1742,12 @@ static uint16_t const mk_arc[6][8] = {     /* 15 x 8 */
     { 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0380, 0x0440, 0x0440 },
 };
 typedef struct { uint8_t flag, x, y, w, h; uint16_t c; uint16_t const *rows; } mark_t;     /* c: 0, 1 the theme's m0, m1; else itself */
-static uint8_t const mark_w[5] = { 11, 9, 14, 9, 15 }, mark_h[5] = { 13, 9, 8, 12, 8 };
+static uint8_t const mark_w[5] = { 11, 9, 14, 15, 15 }, mark_h[5] = { 13, 9, 8, 10, 8 };
 static mark_t const marks[] = {
     { 1, 0, 0, 11, 13, 0, mk_trans },
     { 2, 0, 0, 9, 9, 0, mk_petals }, { 2, 3, 3, 3, 3, 1, mk_eye },
     { 3, 0, 0, 9, 8, 0, fb_heart9 }, { 3, 5, 0, 9, 8, 1, fb_heart9 }, { 3, 5, 0, 4, 5, C8(0xF0DCFF), mk_both },
-    { 4, 0, 0, 9, 12, 0, mk_nb },
+    { 4, 0, 0, 15, 10, 0, mk_nb }, { 4, 1, 3, 13, 2, C8(0xFFFFFF), mk_band }, { 4, 1, 5, 13, 2, 1, mk_band },
     { 5, 0, 0, 15, 8, C8(0xFF6A60), mk_arc[0] }, { 5, 0, 0, 15, 8, C8(0xFFA848), mk_arc[1] }, { 5, 0, 0, 15, 8, C8(0xFFF050), mk_arc[2] },
     { 5, 0, 0, 15, 8, C8(0x68DC84), mk_arc[3] }, { 5, 0, 0, 15, 8, C8(0x7CB0FF), mk_arc[4] }, { 5, 0, 0, 15, 8, C8(0xD498FF), mk_arc[5] },
 };
@@ -2234,7 +2241,7 @@ static int seg_paint(seg_t *s, int n, int a, int b, int m)
 static bool edge_row(int y)
 {
     /* (the status bar's only: along the bottom the open tab cuts the flag into bits) */
-    return fbx[cur_pal->extras].flag && y <= bar0_y1 && y > bar0_y1 - EDGE;
+    return fbx[cur_pal->extras].flag && !two_bars && y <= bar0_y1 && y > bar0_y1 - EDGE;
 }
 
 /* the bar's own black, and not beside a line or a letter that runs up to the edge */
@@ -2256,7 +2263,7 @@ void theme_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
     for(int i = 0; i < a; i++) dst[i] = p->bezel;
     for(int i = b; i < n; i++) dst[i] = p->bezel;
     if(a >= b) return;
-    int bar = y <= bar0_y1 ? 1 : y >= bar1_y0 && y <= bar1_y1 ? theme_cur >= TH_CUSTOM ? TH_ON_BAR2 : 1 : 0;
+    int bar = y <= bar0_y1 ? 1 : y >= bar1_y0 && y <= bar1_y1 ? two_bars ? TH_ON_BAR2 : 1 : 0;
     /* a row with some of the screen behind a popup in it: at its ends (else map_span finds it) */
     seg_t s[SEG_MAX];
     int ns;

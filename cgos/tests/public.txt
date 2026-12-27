@@ -167,7 +167,7 @@ v101worktest 273 0 7 giac
 v103perftest 7 1 29 image
 v103powertest 19 24 1 image emulator
 v103theme2test 647 0 42
-v103themetest 112 6 630 image
+v103themetest 118 0 630 image
 v110auditgraphtest 24 410 40 image
 v110auditmathstest 60 1 3 image
 v110audituitest 57 2 3 image
@@ -252,7 +252,7 @@ v200notefindtest 48 0 5
 v200onbtest 385 0 23
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
-v200pridetest 417 0 23
+v200pridetest 409 0 23
 v200qpicstest 412 0 12
 v200readingtest 1209 0 226
 v200realtest 0 45 0 image

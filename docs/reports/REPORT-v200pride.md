@@ -16,6 +16,15 @@ Kin found the blended bars ugly: neighbouring flag colours mix into brown and gr
 - Femboy, Femboy (Gay) and Syrup keep their bars.
 - `v200pridetest.py` checks that each bar is one colour and that the flag is whole.
 
+## Later: Nonbinary is the flag from top to bottom (Kin, 27 Dec 2026)
+
+- **The screen is the flag's four stripes in order:** a yellow status bar, a white page, a purple lit row and a black tab bar. The dark one has a near-black page, and its tab
+  bar is a dark purple grey with the open tab purple. This replaces what the parts above and below say of Nonbinary's bars, page and lit row.
+- **No stripes on the bar's edge**, as the bars are stripes themselves. The mark at the bar's end is the flag, small.
+- **The icons** are purple with the flag's yellow. In the dark theme they were orange and red before; they are now the flag's own yellow and white.
+- A theme can have a tab bar of another colour than its status bar (`bar2` in theme.c). Only these two do.
+- `v200pridetest.py` checks the two themes on their own: no stripes on the edge row, yellow above the page, and a dark bottom bar with text at a contrast of 4.5 or more.
+
 ## The section
 
 - **What was wrong:** the four themes stood in one long list, and ten more would have made it 43 rows.
@@ -68,6 +77,6 @@ has it only under tabs); the greyed-out sign on that page's bar was too faint on
 
 ## On a real calculator
 
-- The ten themes on the real screen: the bars' steps, the two-pixel flag edge, the pale bars of Trans and Nonbinary in daylight.
+- The ten themes on the real screen: the bars' steps, the two-pixel flag edge, the pale bar of Trans and the yellow one of Nonbinary in daylight.
 - Moving down the section with DOWN held: each theme shows without tearing.
 - Switching off with the style Theme in Trans and in Pride.

@@ -44,8 +44,17 @@ Start in CG100+ is then turned on, and it stays on while there is a password.
 
 ![Link](../shots/casio/link.png)
 
-HOME > Link is `main`'s app, unchanged: USB Flash, OS Update, Screen Receiver (Beta) and When plugged in. The line under the
-title says what the cable is doing. When plugged in decides what a cable does on the other screens: Ask, Nothing or Remote.
+HOME > Link has `main`'s four rows, each with a line that says what it is for: USB Flash, OS Update, Screen Receiver (Beta) and
+When plugged in. The line under the title says what the cable is doing. When plugged in decides what a cable does on the other
+screens: Ask, Nothing or Remote.
+
+**Screen Receiver** asks how:
+
+1. **Official software**: CASIO's Screen Receiver on the computer, as on `main`.
+2. **Our software (faster)**: a protocol of our own that sends only what changed. The computer runs `tools/screenview_pc.py`.
+3. **Receive PC screen**: the other way round, the computer's screen on the calculator. The computer runs `tools/screenrecv_pc.py`.
+
+How it works and what was measured: [REPORT-screenreceiver-smooth.md](../reports/REPORT-screenreceiver-smooth.md).
 
 With a password set, nothing opens for a cable until the password has been typed.
 

@@ -145,7 +145,7 @@ v110idletest 54 54
 v110ontest 25 25
 v110fixtest 98 98
 v1dynatest 423 429
-v110polishtest 1910 1910
+v110polishtest 1911 1911
 v110mythemetest 157 157
 v110edexceltest 152 152
 v1fintest 2231 2243
@@ -283,7 +283,7 @@ costtest 579 579
 v103perftest 93 93
 v200langtexttest 161 161
 v200onbtest 387 387
-v200pridetest 417 417
+v200pridetest 409 409
 questtopictest 140 140
 v200subjsearchtest 287 287
 v201homekeystest 24 24

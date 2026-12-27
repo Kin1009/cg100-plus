@@ -482,7 +482,8 @@ with tempfile.TemporaryDirectory() as store:
 o, log = run('ALPHA 8 3', **IN)
 t = texts(log)
 check('choice: Screen Receiver asks which program, or the other way, numbered, and starts nothing yet', not ons(log) and t[-4:] == ['Screen Receiver', 'Official software', 'Our software (faster)', 'Receive PC screen'], (ons(log), t))
-check('link: four rows, each with what it is for; Screen Receiver is one of them', texts(run('ALPHA 8', **IN)[1]) == ['Link', 'Plugged in'] + ROWS, texts(run('ALPHA 8', **IN)[1]))
+t = texts(run('ALPHA 8', **IN)[1])          # (HOME may draw a few of its names first, as it scrolls to Link)
+check('link: four rows, each with what it is for; Screen Receiver is one of them', t[-2 - len(ROWS):] == ['Link', 'Plugged in'] + ROWS, t)
 check('link: 5 is no row', run('ALPHA 8 5', **IN)[0] == run('ALPHA 8', **IN)[0])
 for how in ('3', 'UP OK', 'DOWN DOWN EXE'):
     o, log = run('ALPHA 8 3 ' + how, **IN)

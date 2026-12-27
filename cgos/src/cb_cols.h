@@ -40,7 +40,7 @@ static uint16_t const cb_cols[][5] = {     /* red, green, magenta, cyan, yellow 
     /* Bi                 */ { C8(0x8C120D), C8(0x0F6443), C8(0xD41E77), C8(0x0082A0), C8(0x896C0B) },
     /* Bi Dark            */ { C8(0xF26661), C8(0x63FDB9), C8(0xC726E0), C8(0x1D858D), C8(0xF8D441) },
     /* Nonbinary          */ { C8(0xEF6760), C8(0x1A5934), C8(0x890469), C8(0x1B8A9A), C8(0x807100) },
-    /* Nonbinary Dark     */ { C8(0xFF6348), C8(0x4FB779), C8(0xE383BE), C8(0x80F7FF), C8(0xFEE246) },
+    /* Nonbinary Dark     */ { C8(0xE2695A), C8(0x4DFFA9), C8(0x9B5D7E), C8(0x0D8AC2), C8(0xE0BE04) },
     /* Pride              */ { C8(0xBF1503), C8(0x197E56), C8(0xBD568F), C8(0x0B9BC1), C8(0xA59326) },
     /* Pride Dark         */ { C8(0xEB270A), C8(0x80FFAC), C8(0xB12566), C8(0x38848B), C8(0xDFBD0E) },
 };
