@@ -4289,6 +4289,8 @@ CNTRB: the list each (O-E)²/E goes to	CNTRB : la liste où va chaque (O-E)²/E
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 de 0 ou cylindrée 0 est juste pour une voiture électrique, sinon une erreur
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2 : moyenne 171 g/km en 2002, 120 g/km en 2016 : plus bas
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO : moyenne 0.41 g/km en 2002, 0.31 g/km en 2016 : plus bas
+Connected: start the program	Connecté : lancez le programme
+Copy files to and from a computer	Copier des fichiers avec un ordinateur
 CO₂ formed	CO₂ formé
 CO₂ given out	CO₂ rejeté
 CO₂, H₂O and O₂ are 0	CO₂, H₂O et O₂ valent 0
@@ -8316,6 +8318,7 @@ I(rms)	I(eff)
 I, V, R and Power	I, U, R, puissance
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Contrôleur d'E/S : entre le processeur et un périphérique. Il transforme les signaux pour chacun, garde les données jusqu'à ce qu'on les veuille, et offre une façon standard de connecter
 IF needs something true or false	IF a besoin de quelque chose de vrai ou faux
+Install CASIO's OS from a computer	Installer l'OS de CASIO par ordinateur
 INT needs a number	INT a besoin d'un nombre
 IP Address	Adresse IP
 IP Address, Subnet	Adresse IP, sous-réseau
@@ -10681,6 +10684,7 @@ NDuration	NDurée
 NFlow	NFlot
 NLength	NLong.
 NLower	NInf.
+Not connected (cable)	Non connecté
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR : les deux pareils, X④Y+①X②④①Y②
 NOT needs True or False	NOT a besoin de Vrai ou Faux
 NOT the printed form	PAS la forme imprimée
@@ -11548,6 +11552,12 @@ Notes in these letters	Notes avec ces lettres
 %s  %s notes	%s  Notes %s
   Notes	  Notes
 Can't open this	Impossible à ouvrir
+Official software	Logiciel officiel
+On the computer, run	Sur l'ordinateur, lancez
+Our software (faster)	Notre logiciel (plus rapide)
+Receive	Recevoir
+Receive PC screen	Recevoir l'écran du PC
+Share a screen with a computer	Partager un écran avec un ordinateur
 Topic Notes	Notes du thème
 Notes on HOME	Notes sur HOME
 Learn	À savoir
@@ -18383,6 +18393,7 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W est entier, donc ajouter 0
 W+ (above)	W+ (au-dessus)
 W, or number +	W, ou nb de +
 W- (below)	W- (en dessous)
+What a cable does on HOME	Effet d'un câble sur HOME
 WHILE needs something true or false	WHILE a besoin de quelque chose de vrai ou faux
 WPA2 encryption, SSID broadcast off, MAC address allow list	Chiffrement WPA2, SSID non diffusé, liste d'adresses MAC autorisées
 WPredecessors	WAntérieures

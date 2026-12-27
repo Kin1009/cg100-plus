@@ -20,7 +20,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 234 0 9
+crithomefixtest 236 0 9
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 3
@@ -185,7 +185,7 @@ v110idletest 0 54 0 image emulator
 v110implicittest 66 14 38 image
 v110keystest 54 1430 116 image
 v110learntest 116 5 16 image
-v110linktest 54 0 48
+v110linktest 57 0 278
 v110maths1test 118 0 8
 v110maths2test 119 0 9
 v110maths3test 80 0 7
@@ -257,7 +257,7 @@ v200qpicstest 412 0 12
 v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
-v200screentest 82 0 18
+v200screentest 108 0 80
 v200selftest 459 0 13
 v200selftestemu 0 1 0 image
 v200smoothtest 366 8 16 image
@@ -291,15 +291,18 @@ v210notestest 157 0 9
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210practest 1923 0 52
+v210recvtest 239 0 13
 v210showemu 0 1 0 image
 v210showtest 523 7 31 image
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
+v210viewtest 108 0 23
 v210whytest 979 47 7
 v210workingtest 47 0 1
 v210worksweep 675 0 13
+v211usbtest 320 0 25
 vartest 122 31 31 image
 wa1test 614 0 59
 wk1test 39 0 1

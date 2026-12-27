@@ -12,7 +12,7 @@ def build():
     src = os.path.join(HERE, '..', 'src')
     sim = os.path.join(HERE, '..', 'sim')
     files = [f for f in glob.glob(src + '/*.c')
-             if os.path.basename(f) not in ('main.c', 'home.c', 'packed_assets.c', 'recur.c')]
+             if os.path.basename(f) not in ('main.c', 'home.c', 'packed_assets.c', 'recvproto.c', 'recur.c')]
     flags = ['gcc', '-w', '-O1', '-std=gnu11', '-DM2_HOST', '-I' + sim, '-I' + src]
     # sim.c gives the OS image and the screen; its main becomes the caller
     subprocess.run(flags + ['-Dmain=sim_main', '-c', sim + '/sim.c', '-o', out + '/recur_sim.o'], check=True)

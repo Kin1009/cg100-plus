@@ -241,6 +241,8 @@ static void activity(void)
     if(dimmed) { undim_count(); dimmed = false; os_hw_dim(false); }
 }
 
+void os_awake(void) { activity(); }     /* screenrecv.c: somebody is looking, without a key */
+
 /* BAT2: the off for dead batteries (batt.c): the OS's own, without its off message */
 static bool off_quiet;
 bool os_off_quiet(void) { return off_quiet; }
