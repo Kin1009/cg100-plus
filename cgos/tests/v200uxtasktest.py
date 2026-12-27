@@ -86,7 +86,7 @@ TASKS = [
     ('Help, switched on', 10, 'CATALOG "help" OK OK HOME TOOLS 4', ['CG100+ Help', 'Typing'], ''),
     ('Back to Casio', 2, 'TOOLS OK', [], ''),
     ('The app used before', 3, '5 HOME HOME', ['Recent', 'Graph&Table'], ''),
-    ('Link, for the cable', 2, 'LEFT OK', ['Link', 'USB Flash', 'Screen Receiver (Beta)'], ''),
+    ('Link, for the cable', 2, 'ALPHA 8', ['Link', 'USB Flash', 'Screen Receiver (Beta)'], ''),
     ('My files', 10, 'CATALOG "my files" OK', ['My files'], ''),
     ('A new Python script', 1, '"d"', ['module.py'], '='),
 ]
