@@ -240,7 +240,7 @@ else:
     # the normal build, the 1.0.0 loader. In RAM the OS world runs under codemap.S; from flash the loader maps the pages and codemap stays out
     def mode_ok(d):
         if not IN_RAM: return d == {'g_os_side': 0, 'g_blob': 0, 'g_pages': 0}
-        return d.get('g_os_side') == 1 and d.get('g_blob', 0) & 0xE0000000 == 0xA0000000 and 896 < d.get('g_pages', 0) <= 2048    # 4 KiB pages: the image's place (0x380000 bytes), the LATE text's after it, then the parts'
+        return d.get('g_os_side') == 1 and d.get('g_blob', 0) & 0xE0000000 == 0xA0000000 and 896 < d.get('g_pages', 0) <= 0xD00    # 4 KiB pages from 0x300000: the image's place (0x380000 bytes), the LATE text's after it, then the parts', which end before giac's 0x1000000
     how = 'the OS world runs under codemap.S' if IN_RAM else 'it runs from flash, codemap stays out of it'
     for name, what in (('rel-15', '15 MB storage OS'), ('rel-47', '4.7 MB storage (Sayer\'s 9 Dec dump)')):
         shot, peeks, out = res[name]

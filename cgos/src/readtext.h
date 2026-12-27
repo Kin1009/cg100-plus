@@ -24,6 +24,11 @@ int rt_text(int x, int y, uint16_t color, char const *s, bool bold);       /* pa
 int rt_width(char const *s, bool bold);
 bool rt_key(int k);                     /* [+] or [-], taken; true: another size, lay it out again */
 int rt_hold(int at);                    /* the place (a page's own number) at the first of several size keys in a row: up and down again is where it was */
+/* V210NOTES: the words in a drawing: the small letters whatever size is chosen, for a drawing's places are fixed; without them Casio's narrow ones */
+#define RT_LABEL_H 16
+void rt_label_page(void);               /* as rt_page, for these */
+int rt_label(int x, int y, uint16_t color, char const *s, bool bold);
+int rt_label_width(char const *s, bool bold);
 void rt_sign(void);
 popitem_t rt_item(void);
 bool rt_choose(void (*behind)(void));   /* true: another size */

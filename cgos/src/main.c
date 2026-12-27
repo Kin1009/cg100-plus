@@ -74,7 +74,7 @@ int main(void)
     if(resume < 0 && !st_on) theme_splash();  /* FEMBOY: its line on HOME's status bar until a key (theme.c) */
     busy_quiet = st_on;
     if(resume >= 0) assets_unpack_rest();   /* V110CONIC: the app opens without HOME */
-    if(resume >= APP_COUNT && resume < APP_COUNT + NSJ) {   /* V200SUBJ: off in a subject: it again, over HOME */
+    if(resume >= APP_COUNT && resume < OS_AT_EACT) {   /* V200SUBJ: off in a subject: it again, over HOME */
         home_resume_subject(resume - APP_COUNT);
         resume = -1;
     }

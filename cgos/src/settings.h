@@ -167,6 +167,9 @@ enum {
     /* V210CAS: CAS on HOME (casapp.h), with the documents it is made of (doc.h, DOCS_ON): Off is the default, and then nothing of either is
        to be seen (Sayer, 26 Dec: in 2.0.0, "mark it as experimental"). System > CG100+. + on only. Appended */
     SI_CASHOME,
+    /* V210NOTES: System > CG100+ > Notes on HOME (1 On, the default; 0 Off): the last icon on HOME (home.c). It and its row are only there with
+       notes on the calculator. + on only. Appended: a file without it starts as a new one */
+    SI_NOTESHOME,
     SI_COUNT
 };
 

@@ -6,7 +6,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-enum { NS_CHEM, NS_BIO, NS_PHYS, NS_GCSE, NS_CS, NS_SHEETS, NSRC };
+enum { NS_CHEM, NS_BIO, NS_PHYS, NS_GCSE, NS_CS, NS_SHEETS, NSRC, NS_TOPIC = 16 };       /* V210NOTES: NS_TOPIC + a subject: a topic of its notes (notes.h) */
 typedef struct {
     int16_t id;                 /* the form (sci_form), the page of facts (0 the first), the page of Formulae (learn_open) */
     int16_t line;               /* which line of it */

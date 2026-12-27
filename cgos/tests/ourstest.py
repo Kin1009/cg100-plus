@@ -4,9 +4,10 @@
   every app on HOME by its letter or number, CATALOG where text is typed and nowhere else, the Science list (also when the tour was skipped),
   Question's topics, Simultaneous (Curves) with its six rows, what can't be used in grey, Python's CATALOG on OS 02.00 too, the password's row, the search on HOME; and with the + off none of it
 
-    tests/ourstest.py [-v]          SIM_BIN=path: another simulator
+    tests/ourstest.py [-v]          SIM_BIN=path: another simulator; CG100_OS_200=path: an image of OS 02.00, for the checks on that version
 """
-import os, re, subprocess, sys
+import os, re, subprocess, sys, tempfile
+import scratch
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = os.path.abspath(os.environ.get('SIM_BIN', os.path.join(HERE, '../sim/build/sim')))
@@ -91,6 +92,18 @@ def grey(keys, want, **env):
     return (n > 60) == want, '%d grey dots' % n
 
 
+def again(keys, **env):
+    """Off in an app that is not one of Casio's numbered ones: the next start shows it, not HOME"""
+    def shot(k, store):
+        return subprocess.run([SIM] + k.split(), capture_output=True, timeout=120, env=dict(
+            {n: v for n, v in os.environ.items() if not n.startswith('SIM_')}, SIM_APP='os', SIM_FULL='1', SIM_STORE=store, SIM_SUBJ='maths,physics', SIM_CASHOME='1', **env)).stdout
+    d, e = tempfile.mkdtemp(), tempfile.mkdtemp()
+    home, there = shot('', e), shot(keys, e)
+    shot(keys + ' SHIFT AC', d)
+    got = shot('', d)
+    return got == there != home, 'HOME' if got == home else 'the app' if got == there else 'something else'
+
+
 # + on, what can't be used is grey and the same screen without the reason is not
 LOOKS = [
     ('grey/link, not on this OS', lambda: grey('HOME ALPHA 8', True, SIM_USB='-1')),
@@ -99,6 +112,8 @@ LOOKS = [
     ('grey/start in CG100+, a good one', lambda: grey(POWER, False)),
     ('grey/reset, left to the OS', lambda: grey('HOME ALPHA TAN OK', True)),
     ('grey/reset, + off', lambda: grey('HOME ALPHA TAN OK', False, SIM_VANILLA='1')),
+    ('off and on/CAS', lambda: again('LEFT OK')),
+    ('off and on/a subject', lambda: again('ALPHA 4 OK')),
 ]
 
 good = 0

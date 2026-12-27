@@ -16,7 +16,10 @@ all: lib/* tools/build-* build.sh cgos/CMakeLists.txt cgos/parts-info.json cgos/
 
 # and here for no slow one: texts, other programs, the simulator (every quick suite uses it), what makes files that are in the repository
 # themselves (those are looked at)
-none: cgos/sim/* docs/* *.md .github/* .gitignore .gitattributes LICENSE */COPYING COPYING */LICENSE */CHANGES badapple/* tear/* cucheck/* demo/* hello/* voxel/* new-addin.sh tools/get-* tools/mk* tools/cbpalette.py tools/cudb.py cgos/tools/*
+none: cgos/notes/* cgos/sim/* docs/* *.md .github/* .gitignore .gitattributes LICENSE */COPYING COPYING */LICENSE */CHANGES badapple/* tear/* cucheck/* demo/* hello/* voxel/* new-addin.sh tools/get-* tools/mk* tools/cbpalette.py tools/cudb.py cgos/tools/*
+
+# only the subjects' notes changed: this one suite and nothing else (docs/NOTES.md)
+notes: cgos/notes/* docs/NOTES.md
 
 # compiled away in the simulator, or only there
 macros: M2_HOST CG_COLD CG_LATE_TEST CG_CODEMAP_TEST
@@ -62,6 +65,7 @@ v200realtest: cgos/src/stall.* cgos/src/elog.* cgos/src/memroom.* cgos/src/parts
 v200selftestemu: cgos/src/selftest* cgos/src/strun.c cgos/src/parts* cgos/src/keywait.c cgos/src/theme.* cgos/src/elog.* cgos/src/osfont.* cgos/src/catalog_data.h tools/selftest-sums.py tools/mkselftestfiles.py cgos/tests/v101boot_emu/* cgos/tests/v200usb_emu/*
 v110colourtest: colour18/*
 v210docemutest: cgos/src/doc* cgos/src/cudb.* cgos/src/textedit.c cgos/src/keywait.c cgos/src/math2d.* cgos/src/eval.*
+v210notesemutest: cgos/src/notes.* cgos/src/nfig.* cgos/src/cudb.* cgos/src/lines.* cgos/src/math2d.* cgos/tools/notes.py
 v210casemutest: cgos/src/cw_* cgos/src/cw.h cgos/src/casapp.h cgos/src/doc_cas.* cgos/src/giac_* cgos/giac/*
 v210cg50test: cg50/*
 v200catbacktest: cgos/src/keywait.c cgos/src/catalog.c cgos/src/homesearch.c cgos/src/cudb.c cgos/src/menuanim.* cgos/src/animstep.* cgos/src/popup.c cgos/src/parts*

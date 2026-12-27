@@ -54,6 +54,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork);     /* calc.
 #include "coldstr.h"
 #include "cs.h"              /* dm_run */
 #include "parts.h"
+#include "notes.h"
 #include <stddef.h>
 #include "txtadd.h"
 extern char working_title[48];
@@ -2264,6 +2265,8 @@ static form_t const *sform(int t)      /* type t's form, with the exam board (th
     return &eform[i];
 }
 static int solve_t;                     /* V1SOLVE: the question type on X_SOLVE */
+static note_hit_t topic_due;            /* V210NOTES: TOOLS > Topic Notes: which, and that it was picked */
+static bool topic_wanted;
 static bool carry_live;                 /* V1SOLVE2: a solution was found: a new type takes what it carries */
 static expr_t *carried[MAXF];           /* V1SOLVE2: the fields filled from it (blue while unchanged) */
 static form_t aform;                    /* NOV3FIX3: Area, with Line y= only when Line: is y= */
@@ -5979,12 +5982,14 @@ static bool run_form1(int w)
         if(k == K_SETTINGS) { settings_menu(draw_setup); continue; }
         if(k != K_UP && k != K_DOWN && k != K_NEXTTAB) { undo_grid_save(&f_undo); undo_due = true; }
         if(k == K_TOOLS) {
-            popitem_t it[2] = { { "Input Descriptions", NULL, 0 } };
-            int n = 1;
+            popitem_t it[3] = { { "Input Descriptions", NULL, 0 } };
+            int n = 1, topic = -1;
             if(is_de()) it[n++] = (popitem_t){ "Form a DE", NULL, 0 };
             if(which == X_DTABLE) it[n++] = (popitem_t){ "Fill From Lists", NULL, 0 };
             if(which == X_TRANSF) it[n++] = (popitem_t){ "Swap From/To", NULL, 0 };    /* UX7 */
+            if(which == X_SOLVE && notes_lead(true, xq_solve_name(solve_t), &topic_due)) { topic = n; it[n++] = (popitem_t){ "Topic Notes", NULL, 0 }; }
             int r = popup_list("Tools", it, n, 0, draw_setup);
+            if(r > 0 && r == topic) { topic_wanted = true; return false; }      /* (over the types, not over this: xq_solve_form) */
             if(r == 0) descriptions();
             else if(r == 1 && which == X_TRANSF) { uint8_t t = ch[which][0]; ch[which][0] = ch[which][1]; ch[which][1] = t; }
             else if(r == 1 && is_de()) { if(form_a_de()) return true; }
@@ -6240,10 +6245,16 @@ bool xq_solve_form(int t)
     solve_seen = true;
     /* (Further Maths is a part of its own: read here, before its form is drawn, not when EXE is pressed) */
     if(XS_FURTHER(t) && t != XS_FDRV && t != XS_DISCR && !PART_READY(furth, NULL)) return false;
-    int was = subject_use(xs_subject(t));
-    bool home = solve_form(t);
-    subject_use(was);
-    return home;
+    /* V210NOTES: TOOLS > Topic Notes: this form is left with what is typed in it, and opened again after the note, whose links may open others */
+    while(1) {
+        topic_wanted = false;
+        int was = subject_use(xs_subject(t));
+        bool home = solve_form(t);
+        subject_use(was);
+        if(!topic_wanted || home) return home;
+        topic_wanted = false;
+        if(notes_open(topic_due.src - NS_TOPIC, topic_due.id, topic_due.line)) return true;
+    }
 }
 
 static int first_lit = -1;

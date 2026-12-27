@@ -45,11 +45,12 @@
 #include <stdlib.h>
 #include <string.h>
 
-extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_subj;
+extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_notes, img_home_subj;
 int keypad_mod(void);   /* SHIFT/ALPHA status: K_7 + ALPHA types M */
 enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "x_eqx.h"
 #include "subject.h"
+#include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
 #include "sci.h"
@@ -136,6 +137,10 @@ static int app_place(int a)
 #define SUBJ_CELL (-16)                 /* + the subject */
 static uint8_t taken[NSJ];
 static int ntaken;
+/* V210NOTES: + on, Notes, the last cell of all, behind the add-ins too: no other icon is anywhere else because of it. Only with notes on the calculator
+   (notes.h), and while System > CG100+ > Notes on HOME is On, as it is at first */
+#define NOTES_CELL (-6)
+static bool notes_n;
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {
     uint8_t now[NSJ];
@@ -145,7 +150,9 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         if(is_science(s)) ns++;
         else now[n++] = (uint8_t)s;
     }
-    if(n == ntaken && !scis == !ns && !memcmp(now, taken, (size_t)n)) return false;
+    bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
+    if(n == ntaken && !scis == !ns && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
+    notes_n = nt;
     scis = (uint8_t)ns;
     memcpy(taken, now, sizeof taken);
     ntaken = n;
@@ -154,8 +161,10 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 /* V210CAS: the CAS app's, after the subjects', only when chosen (System > CG100+ > CAS on HOME, Off by default) */
 #define CAS_CELL (-5)
 static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
+static int cells_n(void);
 static int cell_item(int c)
 {
+    if(notes_n && c == cells_n() - 1) return NOTES_CELL;
     if(solve_n() && c == SOLVE_AT) return SOLVE_CELL;
     if(c < APPS) return place_app(c);
     if(link_n() && c == LINK_AT) return LINK_CELL;
@@ -177,7 +186,8 @@ static int subj_cell(int s)             /* -1: it has none. A science: the Scien
     return -1;
 }
 static int add_n(void) { return os_extras ? nadd : 0; }
-#define CELLS (ADD_AT + add_n())
+#define CELLS (ADD_AT + add_n() + notes_n)
+static int cells_n(void) { return CELLS; }
 #define TOTAL_ROWS ((CELLS + COLS - 1) / COLS)
 #define MAX_SCROLL (TOTAL_ROWS - ROWS)
 
@@ -252,6 +262,7 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int 
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, 'N', "Link"); }
 static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, CAS_AT - SUBJ_AT < ADD_KEYS ? 'Q' + CAS_AT - SUBJ_AT : 0, "CAS"); }     /* tools/mkcas.py */
+static void draw_notes(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_notes, CELLS - 1 - SUBJ_AT < ADD_KEYS ? 'Q' + CELLS - 1 - SUBJ_AT : 0, "Notes"); }     /* tools/mknotes.py */
 
 /* V200SUBJ: assets/home_subj.png (tools/mksubjects.py): a column for each subject with a cell, in the list's order */
 static void draw_subject(int s, int x, int y, bool selected)
@@ -577,6 +588,7 @@ static void draw_screen(void)
         if(it == EACT_CELL) { draw_eact(x, y, i == sel); continue; }
         if(it == SCI_CELL) { draw_sci(x, y, i == sel); continue; }
         if(it == CAS_CELL) { draw_cas(x, y, i == sel); continue; }
+        if(it == NOTES_CELL) { draw_notes(x, y, i == sel); continue; }
         if(IS_SUBJ(it)) { draw_subject(it - SUBJ_CELL, x, y, i == sel); continue; }
         if(it >= APP_COUNT) { draw_addin(it - APP_COUNT, x, y, i == sel); continue; }
         draw_cell(it, x, y, i == sel);
@@ -613,6 +625,7 @@ static void cells(int was)
         else if(it == EACT_CELL) draw_eact(x, y, i == sel);
         else if(it == SCI_CELL) draw_sci(x, y, i == sel);
         else if(it == CAS_CELL) draw_cas(x, y, i == sel);
+        else if(it == NOTES_CELL) draw_notes(x, y, i == sel);
         else if(IS_SUBJ(it)) draw_subject(it - SUBJ_CELL, x, y, i == sel);
         else if(it >= APP_COUNT) draw_addin(it - APP_COUNT, x, y, i == sel);
         else draw_cell(it, x, y, i == sel);
@@ -665,7 +678,7 @@ int home_eact(void)
 bool home_is_eact(int app) { return eact_index >= 0 && app == HOME_ADDIN + eact_index; }
 /* V200SNAP: which tile is lit and how far the page has scrolled, kept over a long off (keepscr.c) */
 int home_place(void) { return scroll << 8 | sel; }
-void home_place_set(int p) { taken_update(false); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
+void home_place_set(int p) { taken_update(false); if((p & 255) >= CELLS) taken_update(true); if((p & 255) < CELLS && p >> 8 < TOTAL_ROWS) { sel = p & 255; scroll = p >> 8; } }
 /* V200UX: Question put on HOME or taken off it (System > CG100+, the tour): the lit cell stays the one it was */
 static int8_t had = -1;
 static void solve_moved(void)
@@ -728,6 +741,25 @@ static void science_open(void)
         if(subj_left >= 0) return;
     }
 }
+/* V210NOTES: the same for Notes */
+static void notes_app_open(void)
+{
+    if(!python_leave(draw_screen)) return;
+    os_cur_app = 11;
+    os_cur_subject = NOTES_PLACE;
+    ELOG(elog_app, "Notes");
+    memory_app_opened(11);
+    parts_look_again();
+    os_key_last = -1;
+    notes_home();
+    db_img_free();
+    os_cur_app = os_cur_subject = -1;
+    os_home_clear();
+    ELOG(elog_app, NULL);
+    os_last_app = 11;
+    vars_app_leave();
+    hs_files_forget();
+}
 /* V210CAS: the CAS app over HOME or its search. For what asks which app is open it is Database, as a subject is; HOME: true */
 void cas_app_here(bool on)
 {
@@ -760,6 +792,12 @@ void home_resume_subject(int s)
         return;
     }
     taken_update(true);
+    if(s == NOTES_PLACE) {                  /* V210NOTES */
+        if(!notes_n) return;
+        sel = CELLS - 1;
+        notes_app_open();
+        return;
+    }
     if(subj_cell(s) < 0) return;
     sel = subj_cell(s);
     subject_open(s);
@@ -913,9 +951,10 @@ static int home_pick(void)
         }
         if(k == K_OK || k == K_EXE) {
             int it = cell_item(sel);
-            if(IS_SUBJ(it)) {
+            if(IS_SUBJ(it) || it == NOTES_CELL) {
                 catalog_home_exit = search_lit = -1;
-                subject_open(it - SUBJ_CELL);
+                if(it == NOTES_CELL) notes_app_open();
+                else subject_open(it - SUBJ_CELL);
                 if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
                 link_watch(true);
                 key_wait_release();

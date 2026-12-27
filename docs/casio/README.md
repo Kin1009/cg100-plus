@@ -37,8 +37,8 @@ Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, 
 ![HOME, first and last page](../shots/casio/home.png)
 
 - After Casio's apps come **Question**, **Link**, **eActivity** (once its two files are on the calculator) and **Science**,
-  then add-ins in storage.
-- `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M).
+  then Comp Science, GCSE Maths and CAS if they are on, and add-ins in storage. **Notes** is the last one, once a notes file is there.
+- `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M). Those after Science go on with Q, R, S.
 - Exam Mode and E-CON5 are not built yet and are grey. Opening one says so and stays on HOME.
 - `CATALOG` searches every app, tool, formula and setting.
 - With Country set to International, the apps are in the order of Casio's international models.
