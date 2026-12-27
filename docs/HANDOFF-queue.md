@@ -36,6 +36,8 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
 - `femboytest` 420 of 427 (record 421): HOME's splash line is not drawn; a heart sits between a lit Catalog row's name and value.
 - `v103themetest` 112 of 118: the search popup (`pt_search_name`) keeps 250 pixels that are not the page in dark themes; "Database keys as the OS" differs.
 - `v200langtexttest` 38 of 161 (record 43): names that no longer fit in other languages, first "CxHy from Gas Volumes  Chemistry" in search.
+- Without the OS image (`--public`), also red before and after the .mpy work, not looked into: `v101filestest` and `v211usbtest` stop with no score, `opt1test` 175 (record 178),
+  `v210viewtest` 106 of 108, `v200qpicstest` 583 of 584, `v101pythontest` 12 fewer passing than its record.
 
 ## Notes for the queue items
 
