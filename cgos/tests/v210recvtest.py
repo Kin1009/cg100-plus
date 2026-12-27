@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import screenrecv_pc as pc
+import scratch                  # (what it makes is deleted when it ends)
 
 good = total = 0
 def check(name, ok, more=''):

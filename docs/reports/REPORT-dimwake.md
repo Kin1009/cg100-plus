@@ -1,38 +1,43 @@
 # DIMWAKE: the screen stays dim after a key (27 December 2026)
 
-Work in progress. Handoff note.
+**This fix has not run on a calculator.** It is built for it and its light code is checked on a PC.
 
 ## Seen
 
-On a real fx-CG 875 with OS 02.20: the screen dims by itself, a key does not bring the light back, and with the screen
-dim, off (SHIFT AC) and ON leave it dim too.
+On a real fx-CG100 (model 875, OS 02.20): the screen dims by itself, a key does not bring the light back, and off (SHIFT AC) and ON
+leave it dim too.
 
 ## Found
 
-`backlight_init()` (lib/backlight.c) took the light as it was as the normal level. Read while dimmed (or dark), every
-later "back on" went to dim. `power_off()` (cgos/src/keywait.c) also dropped its `dimmed` mark without touching the light.
-In an emulator this happened after SHIFT AC and ON, but only at an unusually low speed. At normal speeds every path tried
-came back. So it is a real fault, but **not shown to be the one seen on the calculator**.
+Two faults, either of which looks like that:
+
+1. `backlight_init()` (lib/backlight.c) took the light as it was as the normal level. Read while dimmed or dark, every later "back on"
+   went to dim. `power_off()` (cgos/src/keywait.c) also dropped its `dimmed` mark without touching the light.
+2. **The OS's own user level can become 0**, which is no setting (they are 1 to 5). OS 02.20's PowerOff(0) begins by copying the applied level
+   onto the user's, and the applied one is 0 while the light is dimmed. `lib/power.c` guards CG100+'s own way off against that, but an off
+   from CASIO's HOME or the add-ins menu isn't guarded. With 0 there, `backlight_init()` gave up, so CG100+ never touched the light again,
+   and leaving CG100+ or switching on set level 1. In the emulator, with that byte set to 0 by hand, ON gave duty 0x4B (level 1; level 3 is 0xD2)
+   and two keys didn't change it.
+
+How the level became 0 on the real calculator was not seen, so which of the two it was isn't proven.
 
 ## Changed
 
-- `backlight_init()`: a light that is dimmed or off comes back on, at the level before it, else the OS's own.
+- `backlight_init()`: a light that is dimmed or off comes back on, at the level before it, else the OS's own. A user level of 0 becomes 3, the
+  OS's own default. Any other value outside 1 to 5 is left alone, as before.
 - `backlight_set()`: its level is the one to come back to.
+- `cg_power_off_with()` (lib/power.c): the same repair before the OS switches off, so that ON finds a real level.
 - `power_off()`: wakes the light if the tick dimmed it since ON.
-- `cgos/tests/bat1test.py`, `bat1light.c`: lib/backlight.c on the host, both kinds of display.
-- lib/backlight.c is also in cg100-sdk: the same change is needed there.
+- All of it only on OS 02.20.0000, whose addresses are known, as before.
+- lib/backlight.c, lib/backlight.h and lib/power.c are also in cg100-sdk: the same change is needed there.
 
-## Run
+## If the light is still weak after this
 
-- The new light checks alone: 35 of 35 (23 of 35 with the old backlight.c).
-- Not yet: the add-in's build and its size (little room is left under 2 MiB), the rest of bat1test, bat2test, pwr1test,
-  v1pwrtest, baseline.txt and public.txt for the new checks, the emulator, a real calculator.
+Once the OS has switched off with level 1 applied, its user level is 1, which is a setting somebody may have chosen, so nothing changes it.
+System > Backlight Level sets it back to 3 once.
 
-## Left to check
+## Checked
 
-1. Dim, then off, then ON, as seen. The OS's own user level (0x8C0B11B9) may be the cause: its PowerOff copies the
-   applied level, 0 when dimmed, onto the user level (see BOOT2 in lib/power.c, which guards only CG100+'s own way off).
-   If it is ever 0, `backlight_init()` returns false and the light never changes again, and the OS's own wake sets dim too.
-   Not tested. The fix above does not cover it.
-2. The same from the add-ins menu and CASIO's own screens.
-3. Build, size, suites, then record the real counts.
+- `bat1test.py`: lib/backlight.c on the PC with both kinds of display, 49 of 49 light checks: dimmed, dark, a level of CG100+'s own, a user level
+  of 0, of 1 and of 9.
+- `CGOS.g3a` and `EACT.g3a` build. Not run: a calculator, the emulator with this fix.
