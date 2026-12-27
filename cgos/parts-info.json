@@ -136,6 +136,13 @@
    "required": false,
    "needs": []
   },
+  "CGPROB.CGP": {
+   "title": "Prob Sim",
+   "about": "The Prob Sim app",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   "CGFONT.CGP": {
    "title": "Smooth Text",
    "about": "Smooth letters in three sizes for My files, notes and Help",

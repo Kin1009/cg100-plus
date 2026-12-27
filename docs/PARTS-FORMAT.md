@@ -96,7 +96,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 ## The list as it stands (2.1, built 27 Dec)
 | file | title | about KB | needs | subject | required | default |
 |---|---|---|---|---|---|---|
-| CGOS.g3a | CG100+ | 2082 (the build stops at 2097) | | | yes | |
+| CGOS.g3a | CG100+ | 2053 (the build stops at 2097) | | | yes | |
 | CGMATHS.CGP | A-level Maths (exact maths, Solve a Question, the formula forms; both boards) | 1006 | | maths | yes | yes |
 | CGFURTH.CGP | Further Maths | 472 | CGMATHS.CGP | further | no | yes |
 | CGDISC.CGP | Discrete (Further Maths' option) | 95 | CGCS.CGP | further | no | yes |
@@ -108,6 +108,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGPYTHON.CGP | Python | 215 | | | no | yes |
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
+| CGPROB.CGP | Prob Sim | 33 | | | no | yes |
 | CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
 | CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
@@ -162,6 +163,7 @@ are still in the language, and choosing it in System > Language says which file 
 - 26 Dec (v200oneask): with CGSUBJ.TXT there CG100+ doesn't ask "What do you study?" any more (it showed the page, ticked). Its first line alone is an answer: none.
 - v210de (for 2.1): CGDIFF.CGP, Slope Field, is new. The format is the same. It writes no file of its own.
 - v210units (for 2.1): CGUNITS.CGP, Units in Calculate, is new. The format did not change.
+- After 2.1: CGPROB.CGP, Prob Sim, is new: it was in the core. An update that leaves it out leaves HOME's Prob Sim saying that it isn't installed. The format did not change.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.

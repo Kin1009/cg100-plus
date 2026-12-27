@@ -116,7 +116,7 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## The files on the calculator
 
-`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
+`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
 
 `CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
 
@@ -161,7 +161,7 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 
 - [PointOfPressure](https://github.com/PointOfPressure) makes and maintains it.
 - [Criftal](https://github.com/Criftal): Edexcel, GCSE Maths, Biology, Chemistry, Physics, and statistics checked against real papers.
-- [Kin1009](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes.
+- [Kin](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes.
 - [bash-zip](https://github.com/bash-zip): a fix to the simulator.
 - Thanks to OverheatedSyrup for support and early testing, and to hexfalk for support.
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.

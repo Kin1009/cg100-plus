@@ -16,6 +16,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCS.CGP` | Computer Science (AQA 7517), and Base-N's TOOLS | |
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps, and the lists of Display Settings > Background and Picture Level (`backpick.c`) | |
+| `CGPROB.CGP` | The Prob Sim app (`probsim.c`, its pictures `probsim_anim_data.c`; Casio's generator, `probsim_rng.c`, is in the core) | |
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
@@ -111,6 +112,7 @@ until the script ends.
 | Discrete | Computer Science's screens (`cs_run_for`: it hands over its topics for the length of the call) | no Further: Discrete |
 | Slope Field | the symbolic maths (it reads the equations and solves the exact ones) | no row for it in Equation's Differential Equation, none in the search |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |
+| Prob Sim | the core only | the app says so |
 
 An AQA A-level student needs the core and A-level Maths. Further Maths, the sciences, Computer Science, GCSE and Python are choices. **The default is all of them:**
 nobody loses what CG100+ 1.0 had. Edexcel's A-level Maths shares its code with AQA's (one solver, one table), so it isn't a file of its own.
@@ -313,9 +315,14 @@ bytes each way: 0xC0 how much waits (never more than 4096) and how much may come
 
 1. The calculator asks who is there: `16 "CAL00"` and a check sum. The computer answers `06`, five characters (its version, 02001 say), a check sum. Without an answer
    there is never a picture; it is asked again every 5.5 s.
-2. A picture is `0B "TYPZ2"`, the length of the pixels in eight hexadecimal digits, height 00D8, width 0180, `"1RC2"` (RGB565, the high byte first), 165,888 bytes, a
-   check sum. Every check sum is two hexadecimal digits of minus the sum of all bytes after the first.
-3. The next one when something has changed. Casio's OS waits 450 ms between two and stands still while one goes out; ours needs 150 ms and nobody waits.
+2. A whole picture is `0B "TYPZ2"`, the length of the pixels in eight hexadecimal digits, height 00D8, width 0180, `"1RC2"` (RGB565, the high byte first),
+   165,888 bytes, a check sum. Every check sum is two hexadecimal digits of minus the sum of all bytes after the first.
+3. A rectangle of it is `0B "TYPB1"`, which has where it is too. Only the first picture is whole; from then on what changed goes out, in rectangles.
+4. `"1RC3"` instead of `"1RC2"` is Casio's 8 colours, 4 bits a pixel. A big change that comes soon after another (a list that moves, a game) goes out so, and the
+   whole picture in all its colours once it has been still for 300 ms.
+
+**What limits it** is Casio's program: about 6 ms for each 4096 bytes and 12 ms for each packet, whatever the cable does. A whole picture is 258 ms in all colours and
+79 ms in 8. So fewer bytes and few packets are what makes it smooth: rectangles are joined where that is cheaper, and one is made while the last one goes out.
 
 An answer that starts with 01 (an old program) makes Casio's OS send another kind of picture, four greys; ours sends the one above to everybody.
 
@@ -324,16 +331,45 @@ when, and makes the picture. `cgos/src/usblink.c` has the box and Link.
 
 **The rules:**
 
-1. **The picture is made in the key wait**, 8 rows at a time with a look at the keys between, from the rows the panel gets (`cg_remote_row()`), once the screen has been
-   still for 50 ms. A row that is as the computer has it is not copied; a picture without a new row is not sent. Code that draws and never waits for a key (a script, an
-   animation) has a picture made twice a second.
-2. **One buffer, one picture.** Nothing is changed in it until the computer has all of it.
+1. **The picture is made in the key wait**, 8 rows at a time with a look at the keys between, from the rows the panel gets (`cg_remote_row()`), once the screen has
+   changed. What is new is known by tiles of 16 x 8. Code that draws and never waits for a key (a script, an animation) is looked at ten times a second.
+2. **What goes out is not changed** until the computer has all of it: the first picture has its own buffer, rectangles have two, in turns.
 3. **The interrupt never waits without an end**, and refuses what it does not know. gint's own USB driver is not used: it says it is somebody else, leaves the drive's
    requests without an answer, and starts again after every OS call.
 4. **An OS call leaves the module alone** (`GINT_DRV_SHARED`) and its interrupts are off meanwhile: the computer is told "not now" by the module itself and asks again.
    Saves are not held back, and the computer sees one device all the time.
 5. **A program that is closed** is noticed after 3 s without a command. Then no pictures are made and the key wait sleeps. The next command begins from the beginning.
 6. **Full Screen waits** (`set_full_waits`): 384 x 216 is what Casio's program is known to take, so CG100+ is drawn in that size meanwhile. The saved setting is not touched.
+
+### Our own program
+
+Screen Receiver asks which program is on the computer: **1 Official software** is all of the above, **2 Our software (faster)** is `tools/screenview_pc.py` (3, in Link only, is the other way: the next section). It is the
+same owner of the cable (**screen**) and the same module, but another device: the numbers of our own link, and its messages.
+
+`lib/scrfast.c` is what is said, without any hardware, and `scrfast.h` lists it; `tests/v210viewtest.py` puts it and the computer's program on one wire. `scrusb.c` sends
+it, `cable.c` calls it in the key wait.
+
+1. **The calculator sends when it has something**: nobody asks for each 4096 bytes. A message is up to 16 KB and one is made while the last one goes out.
+2. **Only what changed goes**, pixel for pixel, never fewer colours: the pieces of Screen Receiver (Receive). Rows that moved are found by a number for each row, and moved
+   on the computer.
+3. **At most two pictures are on their way**, each answered with "got". What is drawn meanwhile is in the next.
+4. **All 396 x 224**: Full Screen does not wait.
+
+## Screen Receiver (Receive)
+
+The other way: the computer's screen on the calculator, Link > Screen Receiver > 3 Receive PC screen. Not Casio's: the computer runs `tools/screenrecv_pc.py`. It uses our own
+link (**link** in the table above, opened for as long as the screen is there), so there is no new owner of the cable.
+
+`cgos/src/recvproto.c` is the messages, without hardware, and `recvproto.h` lists them; `tests/v210recvtest.py` puts it and the computer's program on one wire.
+`cgos/src/screenrecv.c` is the screen and the panel. `lib/remote.c` gives it a message it does not know itself (`cg_remote_other()`, weak).
+
+1. **Only what changed is sent**: pixels, a repeated pixel, or "stays as it is". What scrolled is moved on the calculator. When a lot
+   moves it goes as blocks of 4 x 4 pixels with four colours, and is put right once it is still. Only the rows of the panel that were touched are drawn.
+2. **At most two pictures are on their way**, each answered with "ready", and the next is always the newest: a slow moment costs pictures, never delay.
+3. **What went wrong is said**: a picture that made no sense, or that came before the screen was open, is answered with "again", and a whole one follows.
+4. **BACK is looked at while a picture is read**, so it ends at any time.
+
+`tools/screenrecv_pc.py --speed` measures the cable and the calculator. On a Mac `tools/screengrab_mac.swift` takes the pictures (macOS 13 and newer), built by the program the first time.
 
 ## The ways that were compared
 

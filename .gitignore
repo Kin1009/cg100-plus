@@ -15,3 +15,4 @@ cgos/parts.json
 cgos/parts-cmtest/
 cgos/sim/build-*/
 cgos/notes/build/
+tools/screengrab_mac

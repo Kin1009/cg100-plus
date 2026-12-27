@@ -11,8 +11,8 @@ if [ ! -f $O/assets.o ] || [ -n "$(find ../assets -name '*.png' -newer $O/assets
     python3 mkassets.py ../assets $O/assets.c
     gcc -w -O0 -I. -c $O/assets.c -o $O/assets.o
 fi
-# every source file except the calculator-only ones
-FILES=$(ls $SRC/*.c | grep -v -e '/main\.c$' -e '/packed_assets\.c$')
+# every source file except the calculator-only ones (recvproto.c: its other half is the cable; tests/recvhost runs it)
+FILES=$(ls $SRC/*.c | grep -v -e '/main\.c$' -e '/packed_assets\.c$' -e '/recvproto\.c$')
 # One object per file, compiled side by side through ccache (22 Dec: the one-command build took 45 s idle and over
 # 2 min with four lanes running; an edit now recompiles only what it touches, and every worktree shares the cache).
 GCC=${SIM_CC:-gcc}        # (V200CRASH: SIM_CC=clang for its memory sanitizer)

@@ -120,7 +120,7 @@ hs_row_t const hs_rows[] = {
     /* V200KINFIX: the cable (last, as every new row: a novice's words find the maths first) */
     { "Link", "usb cable connect connection transfer computer", HS_LINK, 0, -1, 0 },
     { "USB Flash  Link", "usb cable connect drive transfer computer files", HS_LINK, 0, 0, 0 },
-    { "Screen Receiver  Link", "usb cable connect computer projector mirror", HS_LINK, 0, 2, 0 },
+    { "Screen Receiver  Link", "usb cable connect computer projector mirror receive", HS_LINK, 0, 2, 0 },
 
     /* V210DE: differential equations drawn */
     { "Slope Field  Equation", "tangent direction field isocline ap calculus", HS_DIFF, HSF_KEYS, DEW_FIRST, 0 },
