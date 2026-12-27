@@ -87,6 +87,8 @@ logs it is 3 to 5 seconds for all parts. Checked with the app's own test (7 new 
 - `partsgiactest` 291 to 336, the same with giac's file there.
 - One old check says less now: "two files open at once" wanted Python's part still open after Chemistry was searched for; it may be closed there now. It asks for Solve a Question and Chemistry.
 
+- `v200g3dboxtest`: its step "with nothing left, the message" now has the animations off. With them on, 3D Graph gets their pictures' memory and draws the picture there too.
+
 ## Other repositories
 
 - cg100-installer-v1: branch `v210parterr` (REPORT-v210parterr.md there).
