@@ -452,7 +452,7 @@ Iₙ = ∫⑥0sec² dx-∫⑥0 dx
 J K⁻¹ mol⁻¹
 J mol⁻¹
 Keys: whole numbers
-Kin1009
+Kin
 LMNOPQRSTUVWXYZabcdefghijkl
 Large Data Set
 Least Var(X)=0
