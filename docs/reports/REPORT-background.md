@@ -19,7 +19,9 @@
 - **Fitting** (`theme_back`) spreads a dark or pale picture out, then squeezes it into the shades next to the theme's page colour,
   so that the theme's own text keeps its contrast on it.
 - **The two lists** and the decoding (`backpick.c`) are in the Documents part, `CGDOCS.CGP`, because with Notes the core was 648
-  bytes over its limit. Without that part a picture chosen before still shows, and the two rows say that Documents isn't installed.
+  bytes over its limit. The file itself is written by the core: Casio's file calls can't see a part's memory
+  (`latetest.py` found it). Without that part a picture chosen before still shows, and the two
+  rows say that Documents isn't installed.
 - **Drawing** (`theme_row`) uses the picture's pixel where the screen has the plain page colour. Bars, tabs, the selected row,
   menus and popups stay solid. Photos, documents and 3D graphs draw themselves and have no picture.
 - The setting shares one number in `CG100P.CFG`: bit 0 is on, the rest is the level. It is value 107, the first of the
@@ -43,9 +45,24 @@ High Contrast and High Contrast Dark keep 7 for text and Soft's numbers for colo
 
 ## Checked
 
-- Calculator build: `CGOS.g3a` is 2,092,024 bytes, 5,128 under the limit. No warnings in the files changed here.
-- `backpictest.py`, new: 1699 of 1699 in each of its three parts, in the simulator. Picking, Off, damaged files, Light, + off, the
-  three levels, and every theme with the hardest pictures.
+All in the simulator or on the PC. Nothing here has run on a real calculator, and neither has the OS in the emulator.
+
+- Calculator build: `CGOS.g3a` is 2,095,960 bytes, 1,192 under the limit, with Notes and the CAS app in it.
+- `backpictest.py`, new: 4993 of 4993. Picking, Off, damaged files, Light, + off, the three levels, a calculator without the Documents
+  part, older settings files, and every theme with the hardest pictures.
+- With the CAS app merged, run as GitHub does (`public.py`, no OS image): noparttest 99 of 99, v210notestest 118 of 118, v210doctest 87 of
+  87, settingstest 54 of 65 and v101settest 48 of 98. Each is what `public.txt` has; the rest of the last two needs the image or the
+  emulator. v200animtest 165 of 167, as `public.txt` has (on this Mac its
+  `cc` needs `-D_FORTIFY_SOURCE=0`, or the suite stops).
+- latetest 483 of 483, but only its first part: the other two need Linux (478 of 478 on `casio-latest` before this).
+- v210castest needs a simulator with Giac, which wasn't built here: not run.
+- Before the CAS app was merged, with Notes: 13 more suites, none below `public.txt` or `casio-latest` without this. set2test
+  stops without a score on this Mac, with and without this change. menunumtest is 588 of 588 in both, `public.txt` says 608.
+- 30 suites with and without this, before Notes: 28 no worse, the other two counted rows from the bottom of Display Settings.
+- No picture chosen: 2013 of 2026 screens are the same as before. The other 13 are Display Settings, with its new row.
+  With a picture chosen, + off is the same on 322 of 322 screens, and Light on all but that row.
+- Tests changed: v110mythemetest, v110mythemesheets, v200carettest, v200caretsheets, v200dimtest, v200hometiletest, v200onbtest. They
+  go to a row of Display Settings from its bottom, and there is one more row now. What they check is the same.
 - Every new text has its five translations (`langpack.py --check`).
-- Speed on the calculator is not measured. On the Mac, colouring a frame with a picture took 76 us instead of 47 (Calculate) and
-  266 instead of 130 (HOME), measured on the first trial.
+- theme2test and costtest need Linux's `perf`: the speed on the calculator is not measured. On the Mac, colouring a frame with a picture took
+  76 us instead of 47 (Calculate) and 266 instead of 130 (HOME), measured on the first trial.
