@@ -115,6 +115,7 @@ pwr1test 14 2 1 image loader
 py129libtest 93 0 3
 py129safetest 69 0 4
 py129test 133 27 27 image
+py129test 140 27 19 image
 pycmptest 797 0 3
 recurtest 2413 49 157 image
 rigtest 31 0 22
