@@ -531,7 +531,7 @@ J mol⁻¹
 J/(mol K)
 J/mol
 Keys: whole numbers
-Kin1009
+Kin
 LMNOPQRSTUVWXYZabcdefghijkl
 Large Data Set
 Least Var(X)=0
