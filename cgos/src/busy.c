@@ -16,7 +16,16 @@
 #include "selftest.h"
 #include "showme.h"
 
-extern uint32_t const psa_busy[4][22];      /* probsim_anim_data.c: its four turns, 30 x 22 */
+static uint32_t const ring[4][22] = {       /* its four turns, 30 x 22 (tools/mkpsanim.py measured them) */
+    { 0x00000000, 0x0000c000, 0x0001e000, 0x0001e600, 0x0038cf00, 0x00380f00, 0x00380600, 0x00000000, 0x00000180, 0x006003c0, 0x006003c0,
+      0x00000180, 0x00000000, 0x00000000, 0x00180600, 0x00180600, 0x0000c000, 0x0000c000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 },
+    { 0x00000000, 0x00000000, 0x0000c000, 0x0000ce00, 0x00180e00, 0x00180e00, 0x00000000, 0x00000000, 0x00000180, 0x006003c0, 0x006003c0,
+      0x00000180, 0x00000000, 0x00000600, 0x00180f00, 0x0018cf00, 0x0001e600, 0x0001e000, 0x0000c000, 0x00000000, 0x00000000, 0x00000000 },
+    { 0x00000000, 0x00000000, 0x0000c000, 0x0000c000, 0x00180600, 0x00180600, 0x00000000, 0x00000000, 0x00600000, 0x00f00180, 0x00f00180,
+      0x00600000, 0x00000000, 0x00180700, 0x003c0700, 0x003cc700, 0x0019e000, 0x0001e000, 0x0000c000, 0x00000000, 0x00000000, 0x00000000 },
+    { 0x00000000, 0x0000c000, 0x0001e000, 0x0019e000, 0x003cc600, 0x003c0600, 0x00180000, 0x00000000, 0x00600000, 0x00f00180, 0x00f00180,
+      0x00600000, 0x00000000, 0x00000000, 0x001c0600, 0x001c0600, 0x001cc000, 0x0000c000, 0x00000000, 0x00000000, 0x00000000, 0x00000000 },
+};
 bool busy_quiet;
 
 static int busy_x(void) { return FR_X + (FR_W > 384 ? FR_W - 30 : 354); }
@@ -27,7 +36,7 @@ void busy_draw(int phase)
     STALL_ALIVE();
     drect(x, FR_Y + 1, x + 29, FR_Y + 22, OS_BLACK);
     for(int j = 0; j < 22; j++) {
-        uint32_t r = psa_busy[phase & 3][j];
+        uint32_t r = ring[phase & 3][j];
         uint16_t *q = gint_vram + DWIDTH * (FR_Y + 1 + j) + x;
         for(int i = 0; r; i++, r <<= 1) if(r >> 31) q[i] = OS_WHITE;
     }
