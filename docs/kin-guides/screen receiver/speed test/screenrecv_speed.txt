@@ -1,0 +1,20 @@
+CG100+ Screen Receiver (Receive): speed
+
+The cable alone
+   1000 bytes    10226 KB/s on the calculator,    1464 KB/s with the way there and back
+  16000 bytes     8376 KB/s on the calculator,    6156 KB/s with the way there and back
+ 177000 bytes     7326 KB/s on the calculator,    7085 KB/s with the way there and back
+
+Pictures, exactly      KB each   reading ms   rest ms   pictures/s
+every pixel new          173.3         21.3      13.8         27.0
+one colour                 0.0          0.0      19.8         46.3
+scrolling text            89.8         11.2      20.7         29.4
+video 160 x 90            28.5          3.5       3.8        109.6
+typing                     0.2          0.0       0.6        555.9
+
+Pictures, as streamed  KB each   reading ms   rest ms   pictures/s
+every pixel new           43.3          5.3      18.3         40.0
+one colour                 0.0          0.0      15.6         57.1
+scrolling text             1.6          0.2      11.6         72.1
+video 160 x 90            28.5          3.5       2.3        140.5
+typing                     0.2          0.0       0.5        642.6
