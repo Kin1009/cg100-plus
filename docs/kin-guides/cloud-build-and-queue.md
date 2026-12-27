@@ -65,3 +65,10 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - `public.py run` with `crashhunt` takes about 25 minutes on a 4-CPU cloud machine: run it in the background, with no `tail` on the end, so nothing is lost at a time limit.
 - The stand-in OS image has no glyph for the OS's small ×10 signs or the italic y: they are boxes in cloud pictures, not a bug.
 - Main Memory entries open in `cgos/src/memview.c`. Its tests write `CG100P.VAR` themselves (`view()` in `memfilestest.py`), so no keys are needed to make lists or matrices.
+
+## Learned while adding Vietnamese (28 December)
+
+- A new two-byte character page (here E9) is not only the fonts: every place that steps over a two-byte character must know the lead byte, or it cuts a letter in half. Search `cgos/src` for `0xE5` and `0xe8`, and tests too (`cells()` in `v200charstest.py`).
+- In the simulator, `lang_start(true)` takes the OS's language and overwrites the one you set. A language the OS has not (`SIM_LANG=vi`) needs `lang_start(false)`.
+- The full public run needs `numpy` and `sympy` (`pip install numpy sympy`), or `wa1test` gets no score.
+- To know whether a failing suite is yours, run the same suites in a worktree of the branch without your change and compare `results.json`.
