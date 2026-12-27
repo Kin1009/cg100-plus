@@ -1053,7 +1053,7 @@ static int wrap_text(char const *s, int x, wline_t *out, int n)
         if(room < WRAP_LINE && !wide(x, t)) fit = room;
         else while(len < room) {
             uint8_t c = (uint8_t)s[len];
-            int k = len + ((c == 0x7f || (c >= 0xe5 && c <= 0xe7)) && len + 1 < room ? 2 : 1);  /* one character */
+            int k = len + ((c == 0x7f || (c >= 0xe5 && c <= 0xe9)) && len + 1 < room ? 2 : 1);  /* one character */
             if(k >= WRAP_LINE) break;
             head(t, sizeof t, s, k);
             if(x + os_text_raw_width(OSF_MENU, t) > WRAP_END && s[len] != ' ') break;

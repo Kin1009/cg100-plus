@@ -230,6 +230,15 @@
    "required": false,
    "needs": [],
    "language": "nl"
+  },
+  "CGLANGVI.CGP": {
+   "version": "1",
+   "title": "Vietnamese",
+   "about": "CG100+ in Vietnamese. Tick it, then pick Tiếng Việt in System > Language",
+   "default": false,
+   "required": false,
+   "needs": [],
+   "language": "vi"
   }
  }
 }

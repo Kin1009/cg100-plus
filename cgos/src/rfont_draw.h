@@ -30,7 +30,7 @@ int RF_NAME(int x, int y, uint16_t color, char const *str, int bold, int draw)
             for(int g; *s && *s < 0x7f && (g = rf_index[0][*s]) != 0; s++) x += set[g - 1].adv;
             if(!*s) break;
         }
-        int page = *s < 0xe5 ? *s == 0x7f ? 4 : 0 : *s == 0xe5 ? 1 : *s == 0xe6 ? 2 : *s == 0xe8 ? 3 : *s == 0xe7 ? 5 : 0;
+        int page = *s < 0xe5 ? *s == 0x7f ? 4 : 0 : *s == 0xe5 ? 1 : *s == 0xe6 ? 2 : *s == 0xe8 ? 3 : *s == 0xe7 || *s == 0xe9 ? 5 : 0;
         char one[3] = { (char)*s, 0, 0 };
         if(page && s[1]) one[1] = (char)*++s;
         int const g = page < 5 ? rf_index[page][*s] : 0;
