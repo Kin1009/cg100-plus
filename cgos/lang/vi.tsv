@@ -7368,7 +7368,7 @@ No point found that fits all	Không tìm được điểm thỏa mãn tất cả
 Type an equation, with	Gõ một phương trình, có
 More letters than equations:\ntype another equation	Nhiều chữ hơn số phương trình:\ngõ thêm một phương trình
 Type the equation as printed	Gõ phương trình như đề
-Solution %d	Nghiệm %d
+Solution %d	Nghiệm %d:
 More solutions	Thêm nghiệm
 Check each entry	Hãy kiểm tra từng ô
 f(x): a bracket to a power	f(x): một ngoặc có số mũ
@@ -11329,7 +11329,7 @@ Moments about the support	Moment đối với giá đỡ
 Moments, then up = down	Moment, rồi lên = xuống
 About to tilt: no reaction at support 1	Sắp lật: giá đỡ 1 không còn phản lực
 About to tilt: no reaction at support 2	Sắp lật: giá đỡ 2 không còn phản lực
-Moments about %s:	Moment đối với %s:
+Moments about %s:	Moment đối với %s
 the middle	điểm giữa
 support 2	giá đỡ 2
 support 1	giá đỡ 1
@@ -15044,3 +15044,1578 @@ From is above to	Từ lớn hơn đến
 The exact values from there and the area under f(x)	Các giá trị riêng từ đó và diện tích dưới f(x)
 (ends counted; without them %s)	(tính cả hai đầu; không tính thì %s)
 Without ends=%s	Không tính hai đầu=%s
+= ⑥0   (in terms of g)	= ⑥0   (theo g)
+sin, cos: at most 1	sin, cos: nhiều nhất là 1
+Type it as 3\x7f\x50-2J+K or (3,-2,1)	Hãy gõ như 3\x7f\x50-2J+K hoặc (3,-2,1)
+Type it as 3\x7f\x50-2J or (3,-2)	Hãy gõ như 3\x7f\x50-2J hoặc (3,-2)
+any ⑥1 > 0	mọi ⑥1 > 0
+angular speed	tốc độ góc
+mass per length	khối lượng trên độ dài
+1 (no dimensions)	1 (không có thứ nguyên)
+Type it as I=ML²	Hãy gõ như I=ML²
+Letters only, commas between	Chỉ dùng chữ, có dấu phẩy ở giữa
+Formula: with its = sign	Công thức: phải có dấu =
+Say what more of the letters are	Hãy cho biết thêm các chữ là gì
+Dimensions of %s	Thứ nguyên của %s
+Terms that are equal or added have the same dimensions	Các số hạng bằng nhau hoặc cộng nhau thì có cùng thứ nguyên
+Say what %s is. Its dimensions\nfound before: at Mass÷length	Hãy cho biết %s là gì. Thứ nguyên\ntìm trước: ở Khối lượng÷độ dài
+Formula: type both sides	Công thức: hãy gõ cả hai vế
+Powers: match M, L and T	Số mũ: cho M, L và T bằng nhau
+Those powers can't be found:\ncheck what each letter is	Không tìm được các số mũ đó:\nhãy xem lại mỗi chữ là gì
+Is the formula consistent?	Công thức có đúng thứ nguyên không?
+Every term has the same dimensions, so the formula is dimensionally consistent	Mọi số hạng có cùng thứ nguyên, nên công thức đúng về thứ nguyên
+The dimensions are not the same, so the formula is not dimensionally consistent	Các thứ nguyên không giống nhau, nên công thức không đúng về thứ nguyên
+Dimensionally consistent	Đúng về thứ nguyên
+Not dimensionally consistent	Không đúng về thứ nguyên
+Momentum is conserved: mA uA+mB uB = mA vA+mB vB	Động lượng bảo toàn: mA uA+mB uB = mA vA+mB vB
+Restitution: vB-vA = e(uA-uB)	Hệ số phục hồi: vB-vA = e(uA-uB)
+Leave empty only two of the\nspeeds, masses and e	Chỉ để trống hai trong các\ntốc độ, khối lượng và e
+Not enough to find both	Chưa đủ dữ kiện để tìm cả hai
+Solve the two equations together	Giải hệ hai phương trình
+No answer: check the values	Không có đáp án: hãy xem lại các giá trị
+Kinetic energy along the line of centres (the rest does not change)	Động năng dọc đường nối tâm (phần còn lại không đổi)
+Kinetic energy lost = before - after	Động năng mất = trước - sau
+before - after = ⑥0 = ⑥1	trước - sau = ⑥0 = ⑥1
+Check the kinetic energy lost	Hãy xem lại động năng mất
+That much energy can't be lost\nhere (e is from 0 to 1)	Ở đây không thể mất nhiều năng lượng\nnhư vậy (e từ 0 đến 1)
+vA is negative: A goes back the way it came	vA âm: A bật ngược trở lại
+Impulse = change in momentum	Xung lượng = độ biến thiên động lượng
+On A: the same size, the other way	Lên A: cùng độ lớn, ngược chiều
+lost = ⑥0	mất = ⑥0
+A mass is more than 0	Khối lượng phải lớn hơn 0
+e is from 0 to 1	e từ 0 đến 1
+Fill in the masses	Hãy điền các khối lượng
+Restitution	Hệ số phục hồi
+Perfectly elastic (e=1): no kinetic energy is lost	Đàn hồi hoàn toàn (e=1): không mất động năng
+e from the energy lost	e từ năng lượng mất
+Fill in the masses and the\nspeeds before	Hãy điền các khối lượng và\ntốc độ trước
+Speeds after	Tốc độ sau
+Speeds after the collision	Tốc độ sau va chạm
+If A comes back the other way	Nếu A bật ngược trở lại
+If A goes on the same way	Nếu A vẫn đi theo chiều cũ
+e must be from 0 to 1, so this can't happen	e phải từ 0 đến 1, nên không thể xảy ra
+e would not be from 0 to 1:\ncheck the speeds and their signs	e sẽ không nằm từ 0 đến 1:\nhãy xem lại các tốc độ và dấu
+A goes back when vA is negative	A bật ngược khi vA âm
+e > ⑥0, and e ≤ 1	e > ⑥0, và e ≤ 1
+A goes back when ⑥0 < e ≤ 1	A bật ngược khi ⑥0 < e ≤ 1
+If they join together (e=0)	Nếu chúng dính vào nhau (e=0)
+Joined: v	Dính nhau: v
+%s: tan = ⑥0÷⑥1, angle with %s = ⑥2°	%s: tan = ⑥0÷⑥1, góc với %s = ⑥2°
+%s: tan(angle with %s) = ⑥0	%s: tan(góc với %s) = ⑥0
+%s: tan of its angle=	%s: tan góc của nó=
+Fill in the velocities before	Hãy điền các vận tốc trước
+They move on together: momentum	Chúng đi tiếp cùng nhau: động lượng
+Impulse on A = mv-mu	Xung lượng lên A = mv-mu
+Size of I	Độ lớn của I
+Angle with the \x7f\x50 direction: tan④-1③(①⑥0②⑥1③) = ⑥2°	Góc với hướng \x7f\x50: tan④-1③(①⑥0②⑥1③) = ⑥2°
+Angle with \x7f\x50	Góc với \x7f\x50
+Impulse on B	Xung lượng lên B
+Equal and opposite, by Newton's third law	Bằng nhau và ngược chiều, theo định luật 3 Newton
+Along the line of centres (%s)	Dọc đường nối tâm (%s)
+Smooth spheres: the impulse is along the line of centres, so only the %s parts change	Quả cầu nhẵn: xung lượng dọc đường nối tâm, nên chỉ phần %s thay đổi
+Fill in the velocities before,\nor both after	Hãy điền các vận tốc trước,\nhoặc cả hai vận tốc sau
+At right angles to the line the speed does not change: %s has 0 after, so it had 0 before: it moved along the line	Vuông góc với đường nối tâm thì tốc độ không đổi: %s sau là 0, nên trước cũng là 0: nó chuyển động dọc đường nối tâm
+At right angles to the line the speed does not change: %s had the same %s part before	Vuông góc với đường nối tâm thì tốc độ không đổi: trước đó %s có cùng phần %s
+%s after: tan %s = ⑥0÷v, v = ⑥1	%s sau: tan %s = ⑥0÷v, v = ⑥1
+Velocities after	Vận tốc sau
+e would not be from 0 to 1:\ncheck the velocities	e sẽ không nằm từ 0 đến 1:\nhãy xem lại các vận tốc
+The %s parts do not change	Phần %s không thay đổi
+Speed of B before	Tốc độ của B trước
+Speed of A before	Tốc độ của A trước
+Speed of B	Tốc độ của B
+Speed of A	Tốc độ của A
+Directions	Các hướng
+%s, angle with %s=	%s, góc với %s=
+B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: từ ⑥0° đến ⑥1°, nó đổi hướng ⑥2°
+B turns through	B đổi hướng
+A turns through ⑥0°	A đổi hướng ⑥0°
+A turns through	A đổi hướng
+A turns through θ: tan θ = ⑥0, t = tan ⑥1	A đổi hướng góc θ: tan θ = ⑥0, t = tan ⑥1
+A turns	A đổi hướng
+Greatest when t = ⑥0: tan θ = ⑥1	Lớn nhất khi t = ⑥0: tan θ = ⑥1
+Greatest turn	Đổi hướng nhiều nhất
+tan of A's turn	tan góc đổi hướng của A
+Impulse of A on B, along %s	Xung lượng của A lên B, dọc theo %s
+= ⑥0  in the direction of %s	= ⑥0  theo hướng %s
+Impulse (along %s)=	Xung lượng (dọc theo %s)=
+Only the %s parts change:	Chỉ phần %s thay đổi:
+Total before = ⑥0, so ⑥1% is lost	Tổng trước = ⑥0, nên mất ⑥1%
+% of KE lost	% động năng mất
+Into the surface and along it	Hướng vào mặt và dọc theo mặt
+Falls ⑥0 m: u² = 2×g×⑥0, u = ⑥1	Rơi ⑥0 m: u² = 2×g×⑥0, u = ⑥1
+Fill in the velocity before,\nor the height it falls	Hãy điền vận tốc trước,\nhoặc độ cao nó rơi
+Rises ⑥0 m: v² = 2×g×⑥0, v = ⑥1	Nảy lên ⑥0 m: v² = 2×g×⑥0, v = ⑥1
+Smooth: the speed along the surface does not change	Nhẵn: tốc độ dọc theo mặt không đổi
+Before: into it ⑥0, along it ⑥1	Trước: vào mặt ⑥0, dọc mặt ⑥1
+After: away from it ⑥0e, along it ⑥1	Sau: rời mặt ⑥0e, dọc mặt ⑥1
+KE after = ⑥0×KE before	Động năng sau = ⑥0×động năng trước
+It can't keep that much:\ncheck the values	Nó không thể giữ nhiều như vậy:\nhãy xem lại các giá trị
+Each bounce takes 2×(speed up)÷g: ⑥0e, ⑥0e²	Mỗi lần nảy kéo dài 2×(tốc độ lên)÷g: ⑥0e, ⑥0e²
+It falls for longer than that:\ncheck the values	Nó rơi lâu hơn thế:\nhãy xem lại các giá trị
+Impulse = change in momentum: v = ⑥0-⑥1÷⑥2 = ⑥3	Xung lượng = độ biến thiên động lượng: v = ⑥0-⑥1÷⑥2 = ⑥3
+Energy lost: ①1②2③×⑥0×⑥1(1-e²) = ⑥2	Năng lượng mất: ①1②2③×⑥0×⑥1(1-e²) = ⑥2
+More energy is lost than it has	Năng lượng mất nhiều hơn năng lượng nó có
+e = speed away÷speed towards = ⑥0÷⑥1 = ⑥2	e = tốc độ rời xa÷tốc độ lại gần = ⑥0÷⑥1 = ⑥2
+e would not be from 0 to 1	e sẽ không nằm từ 0 đến 1
+Speed after	Tốc độ sau
+Angle with the surface: tan = ⑥0÷⑥1, ⑥2°	Góc với mặt: tan = ⑥0÷⑥1, ⑥2°
+It turns through ⑥0°	Nó đổi hướng ⑥0°
+Angle with the surface	Góc với mặt
+Turns through	Đổi hướng
+It keeps bouncing	Nó nảy nhiều lần
+Falling: 0+gt = ⑥0, t = ⑥1	Rơi: 0+gt = ⑥0, t = ⑥1
+First fall: t	Lần rơi đầu: t
+Each bounce: e×the speed, so e×the time, e = ⑥0	Mỗi lần nảy: tốc độ nhân e, nên thời gian nhân e, e = ⑥0
+The n th bounce takes ⑥0×(⑥1)④n③	Lần nảy thứ n kéo dài ⑥0×(⑥1)④n③
+Sum to infinity: t+2te÷(1-e) = ⑥0	Tổng đến vô hạn: t+2te÷(1-e) = ⑥0
+Sum to infinity: T1÷(1-e) = ⑥0	Tổng đến vô hạn: T1÷(1-e) = ⑥0
+Stops bouncing after	Ngừng nảy sau
+Distance along = ⑥0×⑥1 = ⑥2	Quãng đường ngang = ⑥0×⑥1 = ⑥2
+Distance while bouncing	Quãng đường lúc đang nảy
+Then it goes on along the ground at a steady ⑥0 m/s (smooth: nothing slows it)	Sau đó nó đi trên mặt đất với tốc độ không đổi ⑥0 m/s (nhẵn: không gì làm nó chậm lại)
+Then slides at a steady	Sau đó trượt đều với
+Impulse and energy lost	Xung lượng và năng lượng mất
+Normal contact force: F+mg = ⑥0	Lực tiếp xúc pháp tuyến: F+mg = ⑥0
+Contact force with weight	Lực tiếp xúc, tính cả trọng lượng
+Fill in the mass	Hãy điền khối lượng
+Fill in two of: velocity before,\nvelocity after, impulse	Hãy điền hai trong: vận tốc trước,\nvận tốc sau, xung lượng
+Size of \x070 = ⑥0	Độ lớn của \x070 = ⑥0
+Change in kinetic energy	Độ biến thiên động năng
+Change in energy	Độ biến thiên năng lượng
+That force can't be integrated	Không lấy tích phân được lực đó
+Impulse = ∫F dt from 0 to ⑥0 = ⑥2	Xung lượng = ∫F dt từ 0 đến ⑥0 = ⑥2
+Impulse = ∫F dt from 0 to ⑥0 = \x071	Xung lượng = ∫F dt từ 0 đến ⑥0 = \x071
+Force = impulse÷time	Lực = xung lượng÷thời gian
+Modelled as a particle: no spin, no air resistance or weight during the impact	Coi là chất điểm: không xoay, bỏ qua lực cản không khí và trọng lượng lúc va chạm
+Fill in the slope's angle	Hãy điền góc dốc
+Power = force along the motion×speed	Công suất = lực dọc theo chuyển động×tốc độ
+Work done against the resistance	Công thắng lực cản
+Work done by the engine = Pt = ⑥0×⑥1 = ⑥2	Công của động cơ = Pt = ⑥0×⑥1 = ⑥2
+Change in KE = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2 = ⑥3	Độ biến thiên động năng = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2 = ⑥3
+Speeding up steadily: d = ①1②2③(u+v)t	Nhanh dần đều: d = ①1②2③(u+v)t
+Change in PE = mg×d sin %s = ⑥0×⑥1	Độ biến thiên thế năng = mg×d sin %s = ⑥0×⑥1
+Pt = (change in KE)+(change in PE)+W	Pt = (biến thiên động năng)+(biến thiên thế năng)+W
+Pt = (change in KE)+W	Pt = (biến thiên động năng)+W
+Work against resistance	Công thắng lực cản
+The resistance, if it is constant	Lực cản, nếu không đổi
+Speeding up steadily: d = ①1②2③(u+v)t = ①1②2③(⑥0+⑥1)×⑥2 = ⑥3	Nhanh dần đều: d = ①1②2③(u+v)t = ①1②2③(⑥0+⑥1)×⑥2 = ⑥3
+Force and power	Lực và công suất
+F=ma along the road: D-R%smg sin %s = ma	F=ma dọc mặt đường: D-R%smg sin %s = ma
+F=ma along the road: D-R = ma	F=ma dọc mặt đường: D-R = ma
+P = Dv, the most at the greatest speed: ⑥0×⑥1 = ⑥2	P = Dv, lớn nhất khi tốc độ lớn nhất: ⑥0×⑥1 = ⑥2
+Greatest power needed	Công suất lớn nhất cần có
+The engine must be able to give this much power	Động cơ phải có được công suất này
+Steady speed: no acceleration	Tốc độ đều: không có gia tốc
+Power = driving force×speed: D = P÷v	Công suất = lực kéo×tốc độ: D = P÷v
+Power = driving force×speed: P = Dv	Công suất = lực kéo×tốc độ: P = Dv
+F=ma along the road: %s	F=ma dọc mặt đường: %s
+Greatest steady speed: a=0	Tốc độ đều lớn nhất: a=0
+D = R+mg sin θ, and P = Dv	D = R+mg sin θ, và P = Dv
+D = R-mg sin θ, and P = Dv	D = R-mg sin θ, và P = Dv
+D = R, and P = Dv	D = R, và P = Dv
+Power, speed and mass are\nneeded for this	Cần có công suất, tốc độ và\nkhối lượng
+Of distance, time and speed at\nthe end, leave one empty	Trong quãng đường, thời gian và\ntốc độ cuối, hãy để trống một ô
+Work-energy: constant power	Công-năng lượng: công suất không đổi
+Work done by the engine = Pt	Công của động cơ = Pt
+Change in KE = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2	Biến thiên động năng = ①1②2③×⑥0×⑥1-①1②2③×⑥0×⑥2
+Pt-(work against resistance)-(change in PE) = change in KE	Pt-(công thắng lực cản)-(biến thiên thế năng) = biến thiên động năng
+Pt-(work against resistance) = change in KE	Pt-(công thắng lực cản) = biến thiên động năng
+On a level road the distance\ndoes not change the energy	Trên đường nằm ngang, quãng đường\nkhông làm thay đổi năng lượng
+Speed at the end	Tốc độ lúc cuối
+Not enough given to find it	Chưa đủ dữ kiện để tìm
+Work-energy principle	Định lí công-năng lượng
+Work done by the pull = Pd cos α, α its angle	Công của lực kéo = Pd cos α, α là góc của nó
+Change in KE = ①1②2③×⑥0(⑥1-⑥2) = ⑥3	Biến thiên động năng = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Change in PE = ⑥0	Biến thiên thế năng = ⑥0
+Work against the resistance = ⑥0×⑥1 = ⑥2	Công thắng lực cản = ⑥0×⑥1 = ⑥2
+Numbers are needed to find the\npull's angle	Cần các số để tìm góc của\nlực kéo
+The pull is too small for that:\ncheck the values	Lực kéo quá nhỏ:\nhãy xem lại các giá trị
+R = mg cos θ-P sin α, friction = μR	R = mg cos θ-P sin α, ma sát = μR
+Fill in the speeds or the distance	Hãy điền các tốc độ hoặc quãng đường
+Friction	Ma sát
+Across the slope the forces balance	Vuông góc với dốc thì các lực cân bằng
+Change in KE = work done by the forces along the motion	Biến thiên động năng = công của các lực dọc theo chuyển động
+It would need a push: fill in\nthe other forces	Phải có lực đẩy: hãy điền\nCác lực khác
+It stops before then: check\nthe values	Nó dừng trước đó: hãy xem\nlại các giá trị
+Work done by it	Công của nó
+If it is friction: F = μR	Nếu đó là ma sát: F = μR
+Fill in both masses	Hãy điền cả hai khối lượng
+Too Many Values	Quá nhiều giá trị
+Leave empty what to find:\nv, d or μ	Hãy để trống ô cần tìm:\nv, d hoặc μ
+Work done against friction	Công thắng ma sát
+A, across the ramp: R = mA g cos %s = ⑥0	A, vuông góc với dốc: R = mA g cos %s = ⑥0
+F = μR, work done = F×d	F = μR, công = F×d
+Work-energy for both blocks	Công-năng lượng cho cả hai vật
+PE lost by B: mB gd = ⑥0	Thế năng B mất: mB gd = ⑥0
+PE gained by B: mB gd = ⑥0	Thế năng B tăng: mB gd = ⑥0
+PE %s by A: mA gd sin %s = ⑥0	Thế năng A %s: mA gd sin %s = ⑥0
+KE gained = PE lost%s	Động năng tăng = thế năng mất%s
+ - work against friction	 - công thắng ma sát
+It would not move that way:\nchange Moves	Nó không chuyển động theo chiều đó:\nhãy đổi Chuyển động
+To improve the model	Để cải tiến mô hình
+Give the rope a mass, or let the pulley have friction, or give the blocks their size, or use a more accurate g	Cho dây có khối lượng, hoặc cho ròng rọc có ma sát, hoặc cho các vật có kích thước, hoặc dùng g chính xác hơn
+Include the rope's mass	Tính cả khối lượng của dây
+In a minute: 60ω÷(2π) = ⑥0 revolutions	Trong một phút: 60ω÷(2π) = ⑥0 vòng
+Turns a minute	Số vòng mỗi phút
+Fill in the circle's radius	Hãy điền bán kính đường tròn
+Each part must be longer than\nthe radius	Mỗi phần phải dài hơn\nbán kính
+The angles with the vertical	Các góc với phương thẳng đứng
+Lower part: sin α = r÷⑥1 = ⑥0, cos α = ⑥2	Phần dưới: sin α = r÷⑥1 = ⑥0, cos α = ⑥2
+Upper part: sin θ = r÷⑥1 = ⑥0, cos θ = ⑥2	Phần trên: sin θ = r÷⑥1 = ⑥0, cos θ = ⑥2
+The mass that hangs	Khối lượng được treo
+It is at rest: T = ⑥0g = ⑥1	Nó đứng yên: T = ⑥0g = ⑥1
+Fill in the angle between the\ncone's side and its axis	Hãy điền góc giữa đường sinh\nvà trục của hình nón
+Fill in the first string's angle	Hãy điền góc của dây thứ nhất
+The angle	Góc
+Vertically: T cos θ = mg	Phương thẳng đứng: T cos θ = mg
+Towards the centre: T sin θ = mrω², r = l sin θ, so T = mlω²	Hướng vào tâm: T sin θ = mrω², r = l sin θ, nên T = mlω²
+Towards the centre: %s sin θ = %s	Hướng vào tâm: %s sin θ = %s
+Divide: tan θ = ⑥0	Chia hai vế: tan θ = ⑥0
+Fill in the angle, or the\ntension, or the length and ω	Hãy điền góc, hoặc lực căng,\nhoặc độ dài và ω
+The string must hold the weight:\ncheck T and m	Dây phải giữ được trọng lượng:\nhãy xem lại T và m
+Too slow: the string would\nhang straight down	Quá chậm: dây sẽ treo\nthẳng đứng
+Two strings: T above, S below	Hai dây: T ở trên, S ở dưới
+Towards the centre: T sin %s+S sin %s = mrω²	Hướng vào tâm: T sin %s+S sin %s = mrω²
+The strings can't be in one line	Hai dây không thể cùng một đường thẳng
+T (upper)	T (trên)
+S (lower)	S (dưới)
+S > 0, so both strings are taut	S > 0, nên cả hai dây đều căng
+S is not more than 0: the lower string would be slack	S không lớn hơn 0: dây dưới sẽ bị chùng
+The lower string is slack	Dây dưới bị chùng
+Both strings are taut when S > 0	Cả hai dây căng khi S > 0
+S > 0 when ω² > ⑥0	S > 0 khi ω² > ⑥0
+Taut: ω²>	Căng: ω²>
+Forces on the particle	Các lực tác dụng lên vật
+Forces: weight and contact force	Các lực: trọng lực và lực tiếp xúc
+Towards the centre: %s sin %s = %s	Hướng vào tâm: %s sin %s = %s
+Contact force	Lực tiếp xúc
+Speed, energy and period	Tốc độ, năng lượng và chu kì
+Fill in where it starts	Hãy điền nơi bắt đầu
+Speed at P: energy is conserved	Tốc độ tại P: năng lượng được bảo toàn
+θ: between OP and the upward vertical	θ: giữa OP và phương thẳng đứng hướng lên
+θ: between OP and the downward vertical	θ: giữa OP và phương thẳng đứng hướng xuống
+At the start: height above the lowest point = ⑥0, PE = mg×⑥0	Lúc đầu: cao hơn điểm thấp nhất = ⑥0, thế năng = mg×⑥0
+At P: height = r(1+cos θ)	Tại P: độ cao = r(1+cos θ)
+At P: height = r(1-cos θ)	Tại P: độ cao = r(1-cos θ)
+Force on P: towards the centre	Lực lên P: hướng vào tâm
+Force on P from the surface	Lực của mặt lên P
+Force on P from the wire: towards the centre	Lực của dây kim loại lên P: hướng vào tâm
+Towards the centre: weight's part-R = mv²÷r	Hướng vào tâm: thành phần trọng lực-R = mv²÷r
+F=ma towards O: R+mg cos θ = mv²÷r	F=ma hướng về O: R+mg cos θ = mv²÷r
+F=ma towards O: R-mg cos θ = mv²÷r	F=ma hướng về O: R-mg cos θ = mv²÷r
+Acceleration, downwards	Gia tốc, hướng xuống
+Towards O: v²÷r = ⑥0	Hướng về O: v²÷r = ⑥0
+Along the circle: mg sin θ = ma, so g sin θ	Dọc đường tròn: mg sin θ = ma, nên g sin θ
+Down: (v²÷r)cos θ+g sin θ×sin θ	Hướng xuống: (v²÷r)cos θ+g sin θ×sin θ
+Down: g sin θ×sin θ-(v²÷r)cos θ	Hướng xuống: g sin θ×sin θ-(v²÷r)cos θ
+Down: a	Hướng xuống: a
+When that is greatest	Khi nào nó lớn nhất
+Differentiate by cos θ: ⑥0 = 0	Lấy đạo hàm theo cos θ: ⑥0 = 0
+⑥0 there	⑥0 tại đó
+The start speed, from the force there	Tốc độ đầu, từ lực tại đó
+No start speed gives that	Không tốc độ đầu nào cho giá trị đó
+When θ = %s	Khi θ = %s
+It does not get that high	Nó không lên cao đến vậy
+Along the circle: mg sin θ = ma, a = g sin θ = ⑥0	Dọc đường tròn: mg sin θ = ma, a = g sin θ = ⑥0
+Acceleration along it	Gia tốc dọc đường tròn
+Difference of the two forces	Hiệu của hai lực
+At the start: R = ⑥0	Lúc đầu: R = ⑥0
+Where the force has that size	Nơi lực có độ lớn đó
+cos θ would be more than 1:\nit never has that force	cos θ sẽ lớn hơn 1:\nlực không bao giờ có giá trị đó
+θ = ⑥0°, and ⑥1° to the horizontal	θ = ⑥0°, và ⑥1° so với phương ngang
+to the horizontal	so với phương ngang
+Numbers are needed after it\nbreaks	Sau khi đứt thì cần\ndùng số
+To go right round	Để đi hết vòng tròn
+At the top cos θ = %d, and %s	Ở đỉnh cos θ = %d, và %s
+Right round	Đi hết vòng
+It is, so it goes right round	Đúng, nên nó đi hết vòng tròn
+It is not, so it does not go right round	Không đúng, nên nó không đi hết vòng tròn
+It goes right round	Nó đi hết vòng tròn
+It does not go right round	Nó không đi hết vòng tròn
+It leaves the circle when R=0	Nó rời đường tròn khi R=0
+Leaves at θ	Rời tại θ
+at height	ở độ cao
+It leaves the surface when R=0	Nó rời mặt khi R=0
+Leaves: cos θ	Rời: cos θ
+θ (from the top)	θ (từ đỉnh)
+Out of the bowl, not back into it	Ra khỏi bát, không rơi lại vào
+The rim is as high as the start, so P leaves it with speed ⑥0	Miệng bát cao bằng chỗ bắt đầu, nên P rời đi với tốc độ ⑥0
+Its direction is at right angles to the radius: 90°-%s to the horizontal	Hướng của nó vuông góc với bán kính: 90°-%s so với phương ngang
+Width of the rim = 2r cos %s = ⑥0	Độ rộng miệng bát = 2r cos %s = ⑥0
+Back at that height: 0 = ⑥0 cos %s×t-①1②2③gt²	Trở lại độ cao đó: 0 = ⑥0 cos %s×t-①1②2③gt²
+It must be wider than the rim	Nó phải lớn hơn độ rộng miệng bát
+Type each point as (x,y)	Hãy gõ mỗi điểm dạng (x,y)
+Hung up: G is straight below that point	Khi treo lên: G ở ngay bên dưới điểm đó
+From it to G: ⑥0 across, ⑥1 up	Từ nó đến G: ngang ⑥0, lên ⑥1
+G is in line with it: no turn	G thẳng hàng với nó: không quay
+tan(y-direction, vertical)	tan(trục y, phương thẳng đứng)
+The y-direction makes ⑥0° with the vertical, the x-direction ⑥1°	Trục y tạo góc ⑥0° với phương thẳng đứng, trục x tạo góc ⑥1°
+x-direction with vertical	trục x với phương đứng
+y-direction with vertical	trục y với phương đứng
+From it to G: (⑥0, ⑥1, ⑥2), length ⑥3	Từ nó đến G: (⑥0, ⑥1, ⑥2), độ dài ⑥3
+%s-direction: cos θ = ⑥0÷⑥1, θ = ⑥2°	Trục %s: cos θ = ⑥0÷⑥1, θ = ⑥2°
+%s-direction with vertical=	trục %s với phương đứng=
+hollow hemisphere	nửa mặt cầu rỗng
+hollow cylinder	mặt trụ rỗng
+Each part: how much, and its centre	Mỗi phần: bao nhiêu, và tâm của nó
+Corners: (0,0),(4,0),(4,3)\nin order round it	Các đỉnh: (0,0),(4,0),(4,3)\ntheo thứ tự quanh hình
+The corners are in a line	Các đỉnh thẳng hàng
+Its two ends: (0,0),(4,3)	Hai đầu của nó: (0,0),(4,3)
+Size: radius,height	Kích thước: bán kính,chiều cao
+Check that part's size	Hãy xem lại kích thước phần đó
+Part %d (%s): ⑥0 at (⑥1, ⑥2, ⑥3)	Phần %d (%s): ⑥0 tại (⑥1, ⑥2, ⑥3)
+Part %d (%s): ⑥0 at (⑥1, ⑥2)	Phần %d (%s): ⑥0 tại (⑥1, ⑥2)
+Fill in Part 1's size	Hãy điền kích thước Phần 1
+Nothing is left	Không còn lại gì
+Moments: total×centre = each part×its centre	Moment: tổng×tâm = từng phần×tâm của nó
+G is there: find the letter	G ở đó: tìm chữ
+Divide by ⑥0	Chia cho ⑥0
+One letter to find in the sizes	Các kích thước có một chữ cần tìm
+⑥0 = ⑥1: not possible	⑥0 = ⑥1: không thể
+Fill in the density	Hãy điền khối lượng riêng
+Fill in the curve	Hãy điền đường cong
+Not with a density that varies	Không dùng khi khối lượng riêng thay đổi
+Fill in where the second one\nends	Hãy điền nơi đường thứ hai\nkết thúc
+About the y-axis: x= in Y\n(make x the subject)	Quanh trục y: x= theo Y\n(rút x ra)
+Fill in where it ends	Hãy điền nơi kết thúc
+Where it meets the axis	Nơi nó cắt trục
+Where the curves meet	Nơi các đường cong cắt nhau
+Meets it at y	Cắt tại y
+Meets it at x	Cắt tại x
+%s = ⑥0, from ⑥1 to ⑥2	%s = ⑥0, từ ⑥1 đến ⑥2
+Mass and moments, second part	Khối lượng và moment, phần thứ hai
+Mass and moments	Khối lượng và moment
+Volume and moment, second part	Thể tích và moment, phần thứ hai
+Volume and moment	Thể tích và moment
+Area and moments, second part	Diện tích và moment, phần thứ hai
+Area and moments	Diện tích và moment
+That can't be integrated here	Ở đây không lấy tích phân được
+= π×⑥0 (from ⑥1 to ⑥2) = π×⑥3	= π×⑥0 (từ ⑥1 đến ⑥2) = π×⑥3
+= ⑥0 (from ⑥1 to ⑥2) = ⑥3	= ⑥0 (từ ⑥1 đến ⑥2) = ⑥3
+(integral: ⑥0)	(tích phân: ⑥0)
+Cut off: at least 3 corners,\n(K,0),(4,0),(4,4)	Phần cắt bỏ: ít nhất 3 đỉnh,\n(K,0),(4,0),(4,4)
+Take away the part cut off	Trừ phần bị cắt bỏ
+A triangle's centre is the mean of its corners	Trọng tâm tam giác là trung bình các đỉnh
+Area = ⑥0, centre (⑥1, ⑥2)	Diện tích = ⑥0, tâm (⑥1, ⑥2)
+Centre of mass	Khối tâm
+It is symmetrical about the y-axis, so \xc2 = 0	Nó đối xứng qua trục y, nên \xc2 = 0
+Check the curve and its ends	Hãy xem lại đường cong và hai đầu
+It has no letter to find	Nó không có chữ để tìm
+Could it be there?	Có thể ở đó không?
+There is no value of the letter, so it cannot be	Không có giá trị nào của chữ, nên không thể
+No: it cannot be	Không: không thể
+This is between ⑥0 and ⑥1, so it can be	Số này nằm giữa ⑥0 và ⑥1, nên có thể
+But it is between ⑥0 and ⑥1, so the centre of mass cannot be there	Nhưng nó nằm giữa ⑥0 và ⑥1, nên khối tâm không thể ở đó
+⑥0=⑥1 is not from ⑥2 to ⑥3	⑥0=⑥1 không nằm từ ⑥2 đến ⑥3
+Fill in its height	Hãy điền chiều cao
+Width so that it slides first	Độ rộng để nó trượt trước
+About to slide: F = μR, mg sin α = μmg cos α, so tan α = μ	Sắp trượt: F = μR, mg sin α = μmg cos α, nên tan α = μ
+About to topple: G is above the lower edge, tan α = w÷⑥0	Sắp đổ: G ở ngay trên mép dưới, tan α = w÷⑥0
+It slides first when that angle is the smaller one	Nó trượt trước khi góc đó nhỏ hơn
+Slides first	Trượt trước
+Topples first	Đổ trước
+Fill in its width along\nthe slope	Hãy điền độ rộng dọc\ntheo dốc
+When it topples	Khi nào nó đổ
+About to topple: G is straight above the lower edge	Sắp đổ: G ở ngay trên mép dưới
+Topples at α	Đổ tại α
+Topples at tan α	Đổ tại tan α
+When it slides	Khi nào nó trượt
+Along the slope F = mg sin α, across it R = mg cos α	Dọc dốc F = mg sin α, vuông góc với dốc R = mg cos α
+About to slide: F = μR, so tan α = μ	Sắp trượt: F = μR, nên tan α = μ
+Slides at α	Trượt tại α
+Slides at tan α	Trượt tại tan α
+Which is first	Điều nào xảy ra trước
+⑥0 < ⑥1, so it topples first, without sliding	⑥0 < ⑥1, nên nó đổ trước, không trượt
+⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, nên nó trượt trước, không đổ
+It topples first	Nó đổ trước
+It slides first	Nó trượt trước
+It topples first if ⑥0 < ⑥1	Nó đổ trước nếu ⑥0 < ⑥1
+It slides first if ⑥0 > ⑥1	Nó trượt trước nếu ⑥0 > ⑥1
+It slides first if ⑥0 < ⑥1	Nó trượt trước nếu ⑥0 < ⑥1
+On this slope	Trên dốc này
+It slides and it would topple	Nó trượt và cũng sẽ đổ
+It topples	Nó đổ
+It slides	Nó trượt
+It stays in equilibrium	Nó vẫn cân bằng
+(the opposite way)	(ngược lại)
+Direction: an angle, or (0.8,-0.6)	Hướng: một góc, hoặc (0.8,-0.6)
+Direction %d: %s°	Hướng %d: %s°
+A number, or empty to find it	Một số, hoặc để trống để tìm
+In equilibrium: resolve along that force	Cân bằng: chiếu lên phương của lực đó
+These can't be in equilibrium	Các lực này không thể cân bằng
+(each angle is from the direction of the force to find)	(mỗi góc tính từ hướng của lực cần tìm)
+Leave two empty: the sizes or\ndirections to find	Hãy để trống hai ô: độ lớn hoặc\nhướng cần tìm
+In equilibrium: resolve both ways	Cân bằng: chiếu lên hai phương
+Resultant: resolve both ways	Hợp lực: chiếu lên hai phương
+They are in equilibrium	Chúng cân bằng
+To keep it in equilibrium: the same size, the opposite way	Để giữ cân bằng: cùng độ lớn, ngược chiều
+Balanced by the same force at	Cân bằng nhờ lực như vậy ở hướng
+Those two are in one line	Hai lực đó cùng phương
+At right angles to the force of unknown size	Vuông góc với lực chưa biết độ lớn
+sin(angle between them) = %s	sin(góc giữa chúng) = %s
+The three make a closed triangle: cosine rule	Ba lực tạo thành tam giác khép kín: định lí côsin
+F%d's direction=	Hướng của F%d=
+Fill in both lengths	Hãy điền cả hai độ dài
+Each force: its parts across and up	Mỗi lực: thành phần ngang và dọc
+O is the centre, AC up the page, BD across it	O là tâm, AC hướng lên trang giấy, BD nằm ngang
+A is at (0, 0), AB across, AD up	A tại (0, 0), AB nằm ngang, AD hướng lên
+Forces along sides: 2AB,4BC\n(2 N from A to B)	Các lực dọc cạnh: 2AB,4BC\n(2 N từ A đến B)
+⑥0 N along %s (length ⑥3): (⑥1, ⑥2)	⑥0 N dọc %s (độ dài ⑥3): (⑥1, ⑥2)
+Fill in where that point is	Hãy điền vị trí điểm đó
+Fill in the forces	Hãy điền các lực
+Resolve: total across and up	Chiếu: tổng ngang và tổng dọc
+Across: ⑥0, up: ⑥1	Ngang: ⑥0, dọc: ⑥1
+They can't be a couple	Chúng không thể là ngẫu lực
+A couple: the total force is 0, so ⑥0 = ⑥1	Ngẫu lực: hợp lực bằng 0, nên ⑥0 = ⑥1
+Not 0: they are not a couple	Khác 0: chúng không là ngẫu lực
+Total force	Hợp lực
+Its size	Độ lớn của nó
+In equilibrium the extra force is \x070	Khi cân bằng, lực thêm vào là \x070
+up the page	hướng lên trang giấy
+down the page	hướng xuống trang giấy
+to the right	sang phải
+to the left	sang trái
+Direction: %s	Hướng: %s
+tan = ⑥0÷⑥1: ⑥2° from the right, anticlockwise	tan = ⑥0÷⑥1: ⑥2° từ bên phải, ngược chiều kim đồng hồ
+Direction from the right	Hướng tính từ bên phải
+the centre	tâm
+Total = ⑥0 (+ is anticlockwise)	Tổng = ⑥0 (+ là ngược chiều kim đồng hồ)
+The couple balances it: G = ⑥0, %s	Ngẫu lực cân bằng nó: G = ⑥0, %s
+N m, anticlockwise	N m, ngược chiều kim đồng hồ
+N m, clockwise	N m, cùng chiều kim đồng hồ
+Couple	Ngẫu lực
+Fill in the length from the\nfloor to the wall	Hãy điền độ dài từ sàn\nđến tường
+Fill in where the load is	Hãy điền vị trí của tải
+About to: move up the wall for\nthe greatest push, slip down\nfor the least	Sắp: trượt lên tường để tìm lực\nđẩy lớn nhất, trượt xuống\nđể tìm lực nhỏ nhất
+Load from A: where it pushes	Tải cách A: nơi nó đè lên
+Resolve the forces	Chiếu các lực
+At A: R up and friction F. At the wall: S straight out and friction	Tại A: R hướng lên và ma sát F. Tại tường: S đẩy thẳng ra và ma sát
+Across: S = %s	Ngang: S = %s
+Across: P = F+S (F acts away from the wall)	Ngang: P = F+S (F hướng ra xa tường)
+Up: R = ⑥0+(friction at the wall, down)	Dọc: R = ⑥0+(ma sát ở tường, hướng xuống)
+Up: R+(friction at the wall, up) = ⑥0	Dọc: R+(ma sát ở tường, hướng lên) = ⑥0
+About to move: F = ⑥0R	Sắp trượt: F = ⑥0R
+About to move: friction at the wall = ⑥1S	Sắp trượt: ma sát ở tường = ⑥1S
+About to move: F = ⑥0R, friction at the wall = ⑥1S	Sắp trượt: F = ⑥0R, ma sát ở tường = ⑥1S
+G is a third of the way along each side: ⑥0 and ⑥1	G ở một phần ba mỗi cạnh: ⑥0 và ⑥1
+G is ⑥0 along from A	G cách A ⑥0 dọc theo cạnh
+Its distance across from A = ⑥0	Khoảng cách ngang của nó đến A = ⑥0
+Moments about A	Moment đối với A
+Each force×its distance from A	Mỗi lực×khoảng cách từ A đến nó
+Fill in μ at the floor\n(0: smooth)	Hãy điền μ ở sàn\n(0: nhẵn)
+It can't be in equilibrium	Nó không thể cân bằng
+Solve for the push	Giải để tìm lực đẩy
+From the first two: S = ⑥0	Từ hai phương trình đầu: S = ⑥0
+The push comes out below 0: check\nPush is and About to	Lực đẩy ra nhỏ hơn 0: hãy xem lại\nLực đẩy và Sắp
+The push comes out below 0: it\nstays up without one. About to:\nmove up the wall?	Lực đẩy ra nhỏ hơn 0: thanh vẫn\nđứng khi không đẩy. Sắp:\ntrượt lên tường?
+Where θ can be	θ có thể ở đâu
+The push is more than 0, so ⑥0 > 0	Lực đẩy lớn hơn 0, nên ⑥0 > 0
+Resting against the wall without the push, G must be on the wall's side of A	Khi tựa vào tường mà không cần đẩy, G phải ở phía tường so với A
+μ at the floor, or the angle:\nfill in one	μ ở sàn, hoặc góc:\nhãy điền một ô
+The forces, and μ at the floor	Các lực, và μ ở sàn
+Least μ	μ nhỏ nhất
+The load anywhere on it	Tải ở vị trí bất kì
+F increases as ⑥0 increases: everything else in it is constant	F tăng khi ⑥0 tăng: mọi đại lượng khác không đổi
+F decreases as ⑥0 increases: everything else in it is constant	F giảm khi ⑥0 tăng: mọi đại lượng khác không đổi
+The worst is ⑥0 = ⑥1: F = ⑥2	Xấu nhất là ⑥0 = ⑥1: F = ⑥2
+Greatest F	F lớn nhất
+Never slips	Không bao giờ trượt
+Contact force at A	Lực tiếp xúc tại A
+Solve for θ	Giải để tìm θ
+The angle can't be found	Không tìm được góc
+Solve for the letter	Giải để tìm chữ
+Leave what to find empty, or\ntype a letter for it	Hãy để trống ô cần tìm, hoặc\ngõ một chữ thay cho nó
+The slope, from the greatest range	Góc dốc, từ tầm xa lớn nhất
+No slope gives that range	Không góc dốc nào cho tầm xa đó
+Greatest when θ = 45°+α÷2	Lớn nhất khi θ = 45°+α÷2
+Greatest when θ = 45°-α÷2	Lớn nhất khi θ = 45°-α÷2
+The angle for that range	Góc cho tầm xa đó
+Numbers are needed to find θ	Cần các số để tìm θ
+Range = U²(sin(2θ-α)+sin α)÷(g cos²α)	Tầm xa = U²(sin(2θ-α)+sin α)÷(g cos²α)
+Range = U²(sin(2θ+α)-sin α)÷(g cos²α)	Tầm xa = U²(sin(2θ+α)-sin α)÷(g cos²α)
+θ (from the slope)	θ (so với dốc)
+Greatest range as the angle changes	Tầm xa lớn nhất khi góc thay đổi
+θ: the angle from the slope	θ: góc so với mặt dốc
+Range = 2U²sin θ cos(θ-α)÷(g cos²α)	Tầm xa = 2U²sin θ cos(θ-α)÷(g cos²α)
+Range = 2U²sin θ cos(θ+α)÷(g cos²α)	Tầm xa = 2U²sin θ cos(θ+α)÷(g cos²α)
+Greatest when 2θ-α = 90°	Lớn nhất khi 2θ-α = 90°
+Greatest when 2θ+α = 90°	Lớn nhất khi 2θ+α = 90°
+Greatest range	Tầm xa lớn nhất
+The speed, from the range	Tốc độ, từ tầm xa
+Range = 2U² sin θ cos(θ+α)÷(g cos²α)	Tầm xa = 2U² sin θ cos(θ+α)÷(g cos²α)
+Along the slope and at right angles to it	Dọc theo dốc và vuông góc với dốc
+Acceleration: g sin %s along, -g cos %s away from it	Gia tốc: g sin %s dọc dốc, -g cos %s ra xa dốc
+Acceleration: -g sin %s along, -g cos %s away from it	Gia tốc: -g sin %s dọc dốc, -g cos %s ra xa dốc
+Start speed: ⑥0 cos %s along, ⑥0 sin %s away from it	Tốc độ đầu: ⑥0 cos %s dọc dốc, ⑥0 sin %s ra xa dốc
+= ⑥0 along, ⑥1 away from it	= ⑥0 dọc dốc, ⑥1 ra xa dốc
+Time to hit the slope	Thời gian đến khi chạm dốc
+Away from the slope: s = ut+①1②2③at² = 0	Ra xa dốc: s = ut+①1②2③at² = 0
+Velocity just before it hits	Vận tốc ngay trước khi chạm
+Along: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1	Dọc dốc: v = u+at = ⑥0 cos %s+g sin %s×t = ⑥1
+Along: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1	Dọc dốc: v = u+at = ⑥0 cos %s-g sin %s×t = ⑥1
+Away from it: v = ⑥0 sin %s-g cos %s×t = ⑥1	Ra xa dốc: v = ⑥0 sin %s-g cos %s×t = ⑥1
+Along the slope	Dọc theo dốc
+Distance along the slope	Quãng đường dọc dốc
+Greatest distance as the angle changes	Quãng đường lớn nhất khi góc thay đổi
+Greatest when that sine is 1	Lớn nhất khi sin đó bằng 1
+Greatest angle after it bounces	Góc lớn nhất sau khi nảy
+Greatest when nothing is lost: e=1, so the speed away from the slope is the same	Lớn nhất khi không mất gì: e=1, nên tốc độ rời dốc giữ nguyên
+To the slope: tan = ⑥0÷⑥1, ⑥2°	So với dốc: tan = ⑥0÷⑥1, ⑥2°
+To the horizontal: ⑥0°%s⑥1° = ⑥2°	So với phương ngang: ⑥0°%s⑥1° = ⑥2°
+After, to the horizontal: up to	Sau đó, so với phương ngang: đến
+Fill in λ, l and m	Hãy điền λ, l và m
+Fill in the extension at the\nstart	Hãy điền độ giãn\nlúc đầu
+Elastic energy at the start	Năng lượng đàn hồi lúc đầu
+Potential energy gained	Thế năng tăng
+It has moved ⑥0-⑥1 = ⑥2	Nó đã đi ⑥0-⑥1 = ⑥2
+It has gone up ⑥0-⑥1 = ⑥2	Nó đã đi lên ⑥0-⑥1 = ⑥2
+PE gained	Thế năng tăng
+Speed there: energy	Tốc độ ở đó: năng lượng
+Extension there = ⑥0: elastic energy = ⑥1	Độ giãn ở đó = ⑥0: năng lượng đàn hồi = ⑥1
+The string is not stretched there: elastic energy = 0	Ở đó dây không giãn: năng lượng đàn hồi = 0
+KE gained = elastic energy lost	Động năng tăng = năng lượng đàn hồi mất
+KE gained = elastic energy lost - work against friction	Động năng tăng = năng lượng đàn hồi mất - công thắng ma sát
+KE gained = elastic energy lost - PE gained	Động năng tăng = năng lượng đàn hồi mất - thế năng tăng
+Less than 0: it stops before it gets there	Nhỏ hơn 0: nó dừng trước khi đến đó
+It does not get there	Nó không đến được đó
+Speeding up or slowing down there?	Ở đó nhanh dần hay chậm dần?
+T is the only force along the table, in the direction it moves: speeding up	T là lực duy nhất dọc mặt bàn, cùng chiều chuyển động: nhanh dần
+No force along the table: its speed stays the same	Không có lực dọc mặt bàn: tốc độ giữ nguyên
+T is bigger than the friction, so it is speeding up	T lớn hơn ma sát, nên nó nhanh dần
+T is less than the friction, so it is slowing down	T nhỏ hơn ma sát, nên nó chậm dần
+T is bigger, so the total force is up, the way it moves: it is speeding up	T lớn hơn, nên hợp lực hướng lên, cùng chiều chuyển động: nó nhanh dần
+T is smaller, so the total force is down, against its motion: it is slowing down	T nhỏ hơn, nên hợp lực hướng xuống, ngược chiều chuyển động: nó chậm dần
+They balance: this is its greatest speed	Chúng cân bằng: đây là tốc độ lớn nhất
+Its speed is increasing	Tốc độ của nó đang tăng
+Its speed is decreasing	Tốc độ của nó đang giảm
+It is at its greatest speed	Nó đang ở tốc độ lớn nhất
+The pull of the string is less than the greatest friction: it does not move	Lực kéo của dây nhỏ hơn ma sát lớn nhất: nó không chuyển động
+The pull of the string is less than its weight at the start, so it moves down	Lúc đầu lực kéo của dây nhỏ hơn trọng lượng, nên nó đi xuống
+It does not move	Nó không chuyển động
+Greatest speed: where the forces balance	Tốc độ lớn nhất: nơi các lực cân bằng
+λx÷l = %s: x = ⑥0, length ⑥1	λx÷l = %s: x = ⑥0, độ dài ⑥1
+When the string goes slack	Khi dây bị chùng
+A string: it stops before the string is slack, then goes back	Dây: nó dừng trước khi dây chùng, rồi quay lại
+Speed when slack	Tốc độ khi chùng
+It stops when friction has taken all the energy: %s×d = ⑥0, d = ⑥1	Nó dừng khi ma sát lấy hết năng lượng: %s×d = ⑥0, d = ⑥1
+At its highest all the energy is PE: %s×h = ⑥0, h = ⑥1	Ở chỗ cao nhất mọi năng lượng là thế năng: %s×h = ⑥0, h = ⑥1
+Slides	Trượt
+Rises by	Đi lên
+It goes past the fixed end	Nó đi quá đầu cố định
+Fill in the pull	Hãy điền lực kéo
+Forces along the table	Các lực dọc mặt bàn
+Along the table the pull is P cos %s = ⑥0	Dọc mặt bàn lực kéo là P cos %s = ⑥0
+Up: R = mg-P sin %s = ⑥0	Dọc: R = mg-P sin %s = ⑥0
+Pull-friction = ⑥0	Lực kéo-ma sát = ⑥0
+The pull is not more than the greatest friction	Lực kéo không lớn hơn ma sát lớn nhất
+Where the forces balance	Nơi các lực cân bằng
+Its length is ⑥0+⑥1, so it has moved ⑥0+⑥1-⑥2 = ⑥3	Độ dài của nó là ⑥0+⑥1, nên nó đã đi ⑥0+⑥1-⑥2 = ⑥3
+Moved by then	Đã đi đến lúc đó
+Greatest speed: there, by energy	Tốc độ lớn nhất: tại đó, theo năng lượng
+KE = work done by (pull-friction) - elastic energy gained	Động năng = công của (lực kéo-ma sát) - năng lượng đàn hồi tăng
+Does it get to that length?	Nó có đạt độ dài đó không?
+Work done by then = ⑥0×(⑥1-⑥2) = ⑥3	Công đến lúc đó = ⑥0×(⑥1-⑥2) = ⑥3
+Elastic energy gained = ⑥0	Năng lượng đàn hồi tăng = ⑥0
+That is more than the work done, so it stops before it gets there	Số đó lớn hơn công, nên nó dừng trước khi đến đó
+KE = ⑥0, so it gets there, with v = ⑥1	Động năng = ⑥0, nên nó đến đó, với v = ⑥1
+It gets there	Nó đến được đó
+v there	v ở đó
+How far it goes: at rest again	Nó đi bao xa: lại đứng yên
+Work done = elastic energy gained	Công = năng lượng đàn hồi tăng
+Greatest length	Độ dài lớn nhất
+μ here is for a level table	μ ở đây dùng cho bàn nằm ngang
+Hooke's law: T = kx	Định luật Hooke: T = kx
+At rest: T = mg = ⑥0	Đứng yên: T = mg = ⑥0
+Energy stored: E = \xe5\x52kx²	Năng lượng dự trữ: E = \xe5\x52kx²
+It stops before it gets there	Nó dừng trước khi đến đó
+Greatest extension: energy	Độ giãn lớn nhất: năng lượng
+At the lowest point it is at rest: KE and PE lost = elastic energy	Ở điểm thấp nhất nó đứng yên: động năng và thế năng mất = năng lượng đàn hồi
+At the lowest point it is at rest: PE lost = elastic energy	Ở điểm thấp nhất nó đứng yên: thế năng mất = năng lượng đàn hồi
+Greatest extension	Độ giãn lớn nhất
+Greatest height above the top end	Độ cao lớn nhất phía trên đầu trên
+Back at the top end its speed is ⑥0 again	Khi trở lại đầu trên tốc độ của nó lại là ⑥0
+v² = 2gs: s = ⑥0, and the string is slack	v² = 2gs: s = ⑥0, và dây chùng
+Greatest height above	Độ cao lớn nhất phía trên
+v² = 2gs would give ⑥0, more than l, so the string gets tight again	v² = 2gs sẽ cho ⑥0, lớn hơn l, nên dây lại căng
+At rest on the slope	Đứng yên trên dốc
+Hanging at rest	Treo đứng yên
+Along the slope: T = mg sin %s = ⑥0	Dọc dốc: T = mg sin %s = ⑥0
+Forces balance: T = mg = ⑥0	Các lực cân bằng: T = mg = ⑥0
+Hooke's law	Định luật Hooke
+Hooke's law: T = λx÷l	Định luật Hooke: T = λx÷l
+Elastic energy E = λx²÷(2l): ⑥0 = ①⑥1×⑥2②2×⑥3③	Năng lượng đàn hồi E = λx²÷(2l): ⑥0 = ①⑥1×⑥2②2×⑥3③
+Fill in the support's\nacceleration, in T	Hãy điền gia tốc của\ngiá đỡ, theo T
+How far P has gone up	P đã đi lên bao xa
+The top goes up y and the extension goes from the first one to x, so P goes up	Đầu trên đi lên y và độ giãn đi từ giá trị đầu đến x, nên P đi lên
+Up from the start	Đi lên từ lúc đầu
+Acceleration of P, upwards	Gia tốc của P, hướng lên
+Differentiate twice (the first extension is constant)	Lấy đạo hàm hai lần (độ giãn đầu là hằng số)
+Equation of motion: T-mg = ma	Phương trình chuyển động: T-mg = ma
+Divide by ⑥0: ⑥1x-g = ⑥2-①d²x②dt²③	Chia cho ⑥0: ⑥1x-g = ⑥2-①d²x②dt²③
+Verify the solution	Thử lại nghiệm
+= the right side, so it satisfies the equation	= vế phải, nên nó thỏa mãn phương trình
+That motion can't be solved here	Ở đây không giải được chuyển động đó
+At t=0: x = ⑥0, the first extension, and ①dx②dt③ = ⑥1	Tại t=0: x = ⑥0, độ giãn đầu, và ①dx②dt③ = ⑥1
+so the start is right too	nên lúc đầu cũng đúng
+How it moves	Nó chuyển động thế nào
+cos is never more than 1, so ①dx②dt③ ≥ 0 all the time: the extension never gets less	cos không bao giờ lớn hơn 1, nên ①dx②dt③ ≥ 0 mọi lúc: độ giãn không bao giờ giảm
+P is never nearer the ceiling than at the start: it is always moving away from it, or still	P không bao giờ gần trần hơn lúc đầu: nó luôn đi ra xa trần, hoặc đứng yên
+dx÷dt ≥ 0: it never moves nearer	dx÷dt ≥ 0: nó không bao giờ lại gần hơn
+Fill in its speed at the start,\nor how far it is pulled	Hãy điền tốc độ lúc đầu,\nhoặc nó được kéo bao xa
+Equation of motion, x down from the rest position	Phương trình chuyển động, x hướng xuống từ vị trí cân bằng
+At rest the weight balances the first extension, so those go	Khi đứng yên trọng lượng cân bằng với độ giãn đầu, nên hai phần đó triệt tiêu
+The acceleration is -(a constant)x: simple harmonic motion	Gia tốc bằng -(một hằng số)x: dao động điều hòa
+Heavy damping: it does not oscillate	Tắt dần mạnh: nó không dao động
+It does not oscillate	Nó không dao động
+Amplitude and period	Biên độ và chu kì
+Fastest at the rest position: ⑥0 = Aω, A = ⑥1	Nhanh nhất ở vị trí cân bằng: ⑥0 = Aω, A = ⑥1
+Let go from rest there, so A = ⑥0	Thả từ nghỉ ở đó, nên A = ⑥0
+Is it ever slack?	Có khi nào bị chùng không?
+It is slack ⑥0 above the rest position	Dây chùng khi ở trên vị trí cân bằng ⑥0
+The amplitude is not more than that: a string stays taut	Biên độ không lớn hơn số đó: dây luôn căng
+A string stays taut	Dây luôn căng
+Shortest length	Độ dài ngắn nhất
+The amplitude is more than that, so a string goes slack	Biên độ lớn hơn số đó, nên dây bị chùng
+There v² = ω²(A²-x²) = ⑥0, v = ⑥1	Ở đó v² = ω²(A²-x²) = ⑥0, v = ⑥1
+First slack at t	Chùng lần đầu tại t
+Slack: only gravity, up to its highest	Khi chùng: chỉ có trọng lực, đến chỗ cao nhất
+v² = 2g sin α×s: s = ⑥0 more	v² = 2g sin α×s: s = thêm ⑥0
+v² = 2gs: s = ⑥0 more	v² = 2gs: s = thêm ⑥0
+Distance from the fixed end = ⑥0-⑥1 = ⑥2	Khoảng cách đến đầu cố định = ⑥0-⑥1 = ⑥2
+Shortest distance	Khoảng cách ngắn nhất
+It would reach the fixed end	Nó sẽ chạm đầu cố định
+so it satisfies the equation	nên nó thỏa mãn phương trình
+Greatest distance, and is it ever slack?	Khoảng cách lớn nhất, và có khi nào bị chùng không?
+①dx②dt③ = 0 first at t = ⑥0: x = ⑥1	①dx②dt③ = 0 lần đầu tại t = ⑥0: x = ⑥1
+Then at t = ⑥0: x = ⑥1, its highest	Rồi tại t = ⑥0: x = ⑥1, chỗ cao nhất
+Slack only if it goes ⑥0 above rest; ⑥1 < ⑥0, so it stays taut	Chỉ chùng nếu lên trên vị trí cân bằng ⑥0; ⑥1 < ⑥0, nên dây luôn căng
+Slack when it goes ⑥0 above rest; ⑥1 > ⑥0, so it goes slack	Chùng khi lên trên vị trí cân bằng ⑥0; ⑥1 > ⑥0, nên dây bị chùng
+The string stays taut	Dây luôn căng
+The string goes slack	Dây bị chùng
+No value of t found	Không tìm được giá trị nào của t
+t = ⑥0: before the start, not used	t = ⑥0: trước lúc đầu, không dùng
+(the opposite direction, still parallel)	(ngược hướng, vẫn song song)
+Speed then	Tốc độ khi đó
+There is no such time	Không có thời điểm như vậy
+No such time	Không có thời điểm như vậy
+Acceleration: F=ma	Gia tốc: F=ma
+Velocity: differentiate r	Vận tốc: lấy đạo hàm r
+Velocity: integrate a	Vận tốc: lấy tích phân a
+That can't be integrated	Không lấy tích phân được
+Acceleration: differentiate v	Gia tốc: lấy đạo hàm v
+Position: integrate v	Vị trí: lấy tích phân v
+Check the parts	Hãy xem lại các thành phần
+Force: F=ma	Lực: F=ma
+At that time	Tại thời điểm đó
+v = \x070, speed = ⑥0	v = \x070, tốc độ = ⑥0
+a = \x070, size ⑥0	a = \x070, độ lớn ⑥0
+Size of a	Độ lớn của a
+Moving parallel to it	Chuyển động song song với nó
+The parts of v are in the same ratio	Các thành phần của v có cùng tỉ lệ
+Moving at right angles to it	Chuyển động vuông góc với nó
+The scalar product is 0	Tích vô hướng bằng 0
+Size of the acceleration	Độ lớn của gia tốc
+Path: take t out	Quỹ đạo: khử t
+Until x is that	Đến khi x bằng số đó
+Until t is that	Đến khi t bằng số đó
+Until the speed is that	Đến khi tốc độ bằng số đó
+Until the acceleration is that	Đến khi gia tốc bằng số đó
+It never has that speed	Nó không bao giờ có tốc độ đó
+It never has that acceleration	Nó không bao giờ có gia tốc đó
+t then	t khi đó
+v then	v khi đó
+Work done by the force = ∫(⑥0)dx, ⑥1 to ⑥2, = ⑥3	Công của lực = ∫(⑥0)dx, từ ⑥1 đến ⑥2, = ⑥3
+Forces in one of V, x or T only	Lực chỉ theo một trong V, x hoặc T
+F=ma, with the weight	F=ma, tính cả trọng lượng
+Fill in where it starts: x\n(or where its speed is known)	Hãy điền nơi bắt đầu: x\n(hoặc nơi đã biết tốc độ)
+At the start: c = ⑥0	Lúc đầu: c = ⑥0
+Separate and integrate	Tách biến rồi lấy tích phân
+At the start v = ⑥0: c = ⑥1	Lúc đầu v = ⑥0: c = ⑥1
+Make v² the subject	Rút v² ra
+Make v the subject	Rút v ra
+No speed found there	Không tìm được tốc độ ở đó
+PE lost = mgx = ⑥0	Thế năng mất = mgx = ⑥0
+Work of the other forces = ⑥0	Công của các lực khác = ⑥0
+Work done by the force = ⑥0	Công của lực = ⑥0
+Greatest speed: no acceleration	Tốc độ lớn nhất: gia tốc bằng 0
+Give the rope (string) a mass, or let it stretch	Cho dây có khối lượng, hoặc cho dây giãn được
+Give the blocks or the ball their real size, not a particle	Cho các vật hoặc quả bóng có kích thước thật, không là chất điểm
+Include friction at the pulley, or use a more accurate g	Tính cả ma sát ở ròng rọc, hoặc dùng g chính xác hơn
+Smooth spheres: why along the line of centres	Quả cầu nhẵn: vì sao dọc đường nối tâm
+The spheres are smooth, so there is no friction between them: the impulse is at right angles to the surfaces that touch, along the line of centres. So neither sphere's speed at right angles to that line changes	Các quả cầu nhẵn nên giữa chúng không có ma sát: xung lượng vuông góc với các mặt chạm nhau, tức là dọc đường nối tâm. Vậy tốc độ vuông góc với đường đó của mỗi quả không đổi
+Its size is ignored, so all its weight acts at one point	Bỏ qua kích thước, nên cả trọng lượng đặt tại một điểm
+It does not turn or spin, and there is no air resistance	Nó không quay, và không có lực cản không khí
+It has no mass, so the tension is the same all along it	Nó không có khối lượng, nên lực căng như nhau dọc theo nó
+It does not stretch, so both ends have the same speed and the same size of acceleration	Nó không giãn, nên hai đầu có cùng tốc độ và cùng độ lớn gia tốc
+Smooth pulley, peg or ring	Ròng rọc, chốt hoặc vòng nhẵn
+There is no friction, so the tension is the same on both sides	Không có ma sát, nên lực căng hai bên bằng nhau
+Not realistic: air resistance depends on the speed, so the resistance should get bigger as the speed does	Không thực tế: lực cản không khí phụ thuộc tốc độ, nên lực cản phải tăng khi tốc độ tăng
+Perfectly elastic (e=1)	Đàn hồi hoàn toàn (e=1)
+Not realistic: some kinetic energy is always lost in an impact, as heat and sound, so e is less than 1	Không thực tế: va chạm luôn mất một phần động năng thành nhiệt và âm thanh, nên e nhỏ hơn 1
+Spring or elastic: a bigger load	Lò xo hoặc dây đàn hồi: tải lớn hơn
+It may be past its elastic limit, so Hooke's law may not hold: the extension would not be in proportion	Có thể đã vượt giới hạn đàn hồi, nên định luật Hooke có thể không đúng: độ giãn không còn tỉ lệ thuận
+Its weight acts at its middle (its centre of symmetry)	Trọng lượng đặt ở điểm giữa (tâm đối xứng)
+Rigid or lamina	Vật cứng hoặc tấm mỏng
+Rigid: it does not bend. Lamina: it is flat, with no thickness	Vật cứng: không cong. Tấm mỏng: phẳng, bỏ qua độ dày
+Only three forces act and it is in equilibrium, so their total is 0: drawn end to end they make a closed triangle	Chỉ có ba lực và vật cân bằng, nên hợp lực bằng 0: vẽ nối tiếp nhau chúng tạo thành tam giác khép kín
+Friction not needed to know	Không cần biết ma sát
+Moments are taken about the edge where the friction acts, so friction has no moment: only where the weight acts matters	Lấy moment đối với cạnh mà ma sát đặt vào, nên ma sát không có moment: chỉ cần biết trọng lực đặt ở đâu
+No energy lost	Không mất năng lượng
+The surface is smooth and there is no air resistance, so only gravity does work and mechanical energy is conserved	Mặt nhẵn và không có lực cản không khí, nên chỉ trọng lực sinh công và cơ năng được bảo toàn
+There is also friction, along the surface	Có thêm ma sát, dọc theo mặt
+In an impact that is an impulse along the surface as well as the one at right angles, so the total impulse is bigger: ⑤I²+J²③ > I	Khi va chạm, đó là một xung lượng dọc mặt, thêm vào xung lượng vuông góc, nên xung lượng tổng lớn hơn: ⑤I²+J²③ > I
+Along the surface its speed gets less, so more energy is lost	Dọc theo mặt tốc độ giảm, nên mất nhiều năng lượng hơn
+The model has no air resistance and no friction	Mô hình không có lực cản không khí và ma sát
+In reality some energy is lost on the way, so it needs more speed at the start than the model gives	Thực tế có mất năng lượng trên đường, nên cần tốc độ đầu lớn hơn số mô hình cho
+So write u > (or ≥) the value found, not u = it	Vậy hãy viết u > (hoặc ≥) giá trị tìm được, không viết u = nó
+Greatest accel	Gia tốc lớn nhất
+Period: T = 2π÷ω	Chu kì: T = 2π÷ω
+Greatest speed (at the centre): vmax = aω	Tốc độ lớn nhất (ở tâm): vmax = aω
+Greatest acceleration (at the ends): amax = aω²	Gia tốc lớn nhất (ở hai biên): amax = aω²
+Speed at x: v² = ω²(a²-x²)	Tốc độ tại x: v² = ω²(a²-x²)
+Acceleration = -ω²x, x from the centre	Gia tốc = -ω²x, x tính từ tâm
+No answer: x is at most a, and v\nat most aω	Không có đáp án: x nhiều nhất là a, và v\nnhiều nhất là aω
+Fill in two of them	Hãy điền hai trong số đó
+Fill in the amplitude	Hãy điền biên độ
+The amplitude and the period\nare needed	Cần có biên độ và chu kì
+Starting from one end	Bắt đầu từ một biên
+Starting from the centre	Bắt đầu từ tâm
+First at x = ⑥0 when t = ⑥1	Lần đầu tại x = ⑥0 khi t = ⑥1
+Time from the end to x	Thời gian từ biên đến x
+Time from centre to x	Thời gian từ tâm đến x
+Fill in the rod's angle with\nthe horizontal	Hãy điền góc của thanh với\nphương ngang
+Fill in the rod's length	Hãy điền độ dài thanh
+Where the string is tied	Dây buộc ở đâu
+Where the peg is	Chốt ở đâu
+From A: height÷sin %s = ⑥0÷sin %s = ⑥1	Từ A: chiều cao÷sin %s = ⑥0÷sin %s = ⑥1
+String from A	Dây cách A
+That is past the end of the rod	Vị trí đó vượt quá đầu thanh
+Each force×its distance from A at right angles	Mỗi lực×khoảng cách vuông góc từ A đến nó
+Force at the peg	Lực tại chốt
+Force at the hinge: resolve	Lực tại bản lề: chiếu
+Forces at A: resolve	Các lực tại A: chiếu
+It tips up: R at A is below 0	Thanh bị lật: R tại A nhỏ hơn 0
+Up: %s = weight = ⑥1	Dọc: %s = trọng lượng = ⑥1
+Up: %s+T sin(%s-%s) = ⑥0, %s = ⑥1	Dọc: %s+T sin(%s-%s) = ⑥0, %s = ⑥1
+Up: %s+%s cos %s = ⑥0, %s = ⑥1	Dọc: %s+%s cos %s = ⑥0, %s = ⑥1
+X (across)	X (ngang)
+Friction F	Ma sát F
+Normal force R	Phản lực R
+Total force at A	Tổng lực tại A
+Force at the hinge	Lực tại bản lề
+below the horizontal by	dưới phương ngang
+above the horizontal by	trên phương ngang
+It does not slip: F ≤ μR	Nó không trượt: F ≤ μR
+⑥0 is enough: it rests there	⑥0 là đủ: nó đứng yên ở đó
+⑥0 is not enough: it slips	⑥0 không đủ: nó trượt
+It slips	Nó trượt
+Numbers for the speeds and\nheights	Các tốc độ và độ cao\nphải là số
+They never meet	Chúng không bao giờ gặp nhau
+One reaches the ground before\nthey meet	Một vật chạm đất trước khi\nchúng gặp nhau
+When and where they meet (up is +)	Chúng gặp nhau khi nào và ở đâu (lên là +)
+P: ⑥0t-①1②2③gt². Q: ⑥1t-①1②2③gt², from ⑥2 above P	P: ⑥0t-①1②2③gt². Q: ⑥1t-①1②2③gt², từ chỗ cao hơn P ⑥2
+Together they cover ⑥0 m: ⑥1t = ⑥0, t = ⑥2	Cùng nhau chúng đi ⑥0 m: ⑥1t = ⑥0, t = ⑥2
+Height above the ground = ⑥0	Độ cao so với mặt đất = ⑥0
+They meet at t	Chúng gặp nhau tại t
+Height then	Độ cao khi đó
+Speeds just before: v = u+at	Tốc độ ngay trước đó: v = u+at
+P before	P trước
+Q before	Q trước
+The collision (A: P, B: Q)	Va chạm (A: P, B: Q)
+P after	P sau
+Q after	Q sau
+Q down to the ground	Q xuống đến mặt đất
+P down to the ground	P xuống đến mặt đất
+t = ⑥0 after they collide	t = ⑥0 sau khi chúng va chạm
+Q: time to the ground	Q: thời gian đến mặt đất
+P: time to the ground	P: thời gian đến mặt đất
+Forces: T along the cone, R at right angles to it	Các lực: T dọc mặt nón, R vuông góc với nó
+Towards the axis: T sin %s-R cos %s = mrω²	Hướng vào trục: T sin %s-R cos %s = mrω²
+r = depth×tan %s = ⑥0	r = độ sâu×tan %s = ⑥0
+Take R out	Khử R
+First×cos %s+second×sin %s:	Thứ nhất×cos %s+thứ hai×sin %s:
+It stays on the cone while R ≥ 0	Nó còn ở trên mặt nón khi R ≥ 0
+Leaves at ω	Rời mặt tại ω
+and T = ⑥0	và T = ⑥0
+Times cos %s:	Nhân cos %s:
+Just in contact: R = 0	Vừa còn chạm: R = 0
+T sin %s = m×depth×tan %s×ω²	T sin %s = m×độ sâu×tan %s×ω²
+depth = T cos α÷(mω²) = ⑥0	độ sâu = T cos α÷(mω²) = ⑥0
+Greatest depth in contact	Độ sâu lớn nhất còn chạm
+On a smooth table: only T pulls it in	Trên bàn nhẵn: chỉ T kéo nó vào
+Up: the table's force = mg	Dọc: lực của bàn = mg
+Leave one of them empty	Hãy để trống một trong các ô
+Towards the centre: T = mrω²	Hướng vào tâm: T = mrω²
+Acceleration = rω² = ⑥0, towards the centre	Gia tốc = rω² = ⑥0, hướng vào tâm
+Then down to the floor: energy	Rồi xuống sàn: năng lượng
+Height to fall = ⑥0-⑥1×⑥2 = ⑥3	Độ cao rơi = ⑥0-⑥1×⑥2 = ⑥3
+Speed at the floor	Tốc độ khi đến sàn
+Where it lands	Nơi nó rơi xuống
+It leaves at ⑥0: down ⑥1, across ⑥2	Nó rời đi với ⑥0: xuống ⑥1, ngang ⑥2
+Across: ⑥0×⑥1 = ⑥2	Ngang: ⑥0×⑥1 = ⑥2
+O is r sin θ = ⑥0 across from there	Từ đó O cách theo phương ngang r sin θ = ⑥0
+Time to the floor	Thời gian đến sàn
+Distance across	Quãng đường ngang
+Nearly the same: it lands almost straight below O	Gần như nhau: nó rơi gần ngay dưới O
+It lands ⑥0 from straight below O	Nó rơi cách chỗ ngay dưới O ⑥0
+From straight below O	Cách chỗ ngay dưới O
+Fill in the upper part's angle	Hãy điền góc của phần trên
+Forces on the ring	Các lực lên vòng
+The ring is smooth: the same tension T in both parts	Vòng nhẵn: lực căng T ở hai phần bằng nhau
+Towards the centre: T sin %s+T = mrω²	Hướng vào tâm: T sin %s+T = mrω²
+Towards the centre: T sin %s+T sin %s = mrω²	Hướng vào tâm: T sin %s+T sin %s = mrω²
+The upper part must be nearer to\nthe vertical than the lower one	Phần trên phải gần phương\nthẳng đứng hơn phần dưới
+Fill in how far B is below A,\nor the circle's radius	Hãy điền B thấp hơn A bao nhiêu,\nhoặc bán kính đường tròn
+Divide: (1+sin θ)÷cos θ = rω²÷g, with r = ⑥0×①sin θ②cos θ③	Chia hai vế: (1+sin θ)÷cos θ = rω²÷g, với r = ⑥0×①sin θ②cos θ③
+What ω can be	ω có thể bằng bao nhiêu
+sin θ < 1, so ω² > ⑥0	sin θ < 1, nên ω² > ⑥0
+With that ω	Với ω đó
+Too slow for the lower part to\nbe level	Quá chậm để phần dưới\nnằm ngang
+Divide: ω² = ⑥0	Chia hai vế: ω² = ⑥0
+The box on it: contact force R	Hộp trên đó: lực tiếp xúc R
+Upwards: R-mg = ma = -mω²x, so R = m(g-ω²x)	Hướng lên: R-mg = ma = -mω²x, nên R = m(g-ω²x)
+Least at the top (x = a), greatest at the bottom (x = -a)	Nhỏ nhất ở trên cùng (x = a), lớn nhất ở dưới cùng (x = -a)
+Least: R = ⑥0	Nhỏ nhất: R = ⑥0
+Greatest: R = ⑥0	Lớn nhất: R = ⑥0
+Least R	R nhỏ nhất
+Greatest R	R lớn nhất
+Greatest : least	Lớn nhất : nhỏ nhất
+Greatest:least	Lớn nhất:nhỏ nhất
+It stays on when R ≥ 0 at the top	Nó còn ở trên khi R ≥ 0 ở chỗ cao nhất
+g ≥ aω², and ω = 2π÷T	g ≥ aω², và ω = 2π÷T
+Least period	Chu kì nhỏ nhất
+Here R is never below 0, so it stays on	Ở đây R không bao giờ nhỏ hơn 0, nên nó vẫn ở trên
+Here R would be below 0, so it leaves the platform	Ở đây R sẽ nhỏ hơn 0, nên nó rời bệ
+It stays on the platform	Nó vẫn ở trên bệ
+It leaves the platform	Nó rời bệ
+Fill in y too	Hãy điền cả y
+Fill in x too	Hãy điền cả x
+The least speed to reach it	Tốc độ nhỏ nhất để đến được đó
+On the edge of what it can reach	Ở biên của vùng nó đến được
+Least U	U nhỏ nhất
+Equation of the trajectory	Phương trình quỹ đạo
+Across: x = ⑥0 cos %s×t	Ngang: x = ⑥0 cos %s×t
+Across: x = ⑥0 cos α×t	Ngang: x = ⑥0 cos α×t
+From the first: t = ①x②⑥0 cos %s③	Từ phương trình thứ nhất: t = ①x②⑥0 cos %s③
+Range and greatest height	Tầm xa và độ cao lớn nhất
+Half way, x = ⑥0: y = ⑥1	Ở giữa, x = ⑥0: y = ⑥1
+At that x	Tại x đó
+Height there	Độ cao ở đó
+It goes through the point	Nó đi qua điểm đó
+It passes ⑥0 m above the point	Nó đi phía trên điểm đó ⑥0 m
+It passes ⑥0 m below the point	Nó đi phía dưới điểm đó ⑥0 m
+It passes above the point	Nó đi phía trên điểm đó
+It passes below the point	Nó đi phía dưới điểm đó
+1÷cos²α = 1+tan²α and 2×⑥0÷⑥1 = ⑥2	1÷cos²α = 1+tan²α và 2×⑥0÷⑥1 = ⑥2
+Which points it can reach	Nó đến được những điểm nào
+A quadratic in tan α. Real roots when b²-4ac ≥ 0	Phương trình bậc hai theo tan α. Có nghiệm thực khi b²-4ac ≥ 0
+Edge	Biên
+y < ⑥0: two values of tan α, two angles reach it	y < ⑥0: hai giá trị tan α, hai góc đến được
+y = ⑥0: one value, just one angle reaches it	y = ⑥0: một giá trị, chỉ một góc đến được
+y > ⑥0: no real root, it can't get there	y > ⑥0: không có nghiệm thực, không đến được
+Under the curve: two angles	Dưới đường cong: hai góc
+On the curve: one angle	Trên đường cong: một góc
+Above the curve: out of reach	Phía trên đường cong: không đến được
+Greatest range on level ground	Tầm xa lớn nhất trên mặt đất nằm ngang
+y = 0 on the edge: x² = ⑥0×⑥1, x = ⑥2	y = 0 ở biên: x² = ⑥0×⑥1, x = ⑥2
+⑥0 ≤ ⑥1, so it can reach ⑥0 m	⑥0 ≤ ⑥1, nên nó đến được ⑥0 m
+⑥0 > ⑥1, so it can't reach ⑥0 m	⑥0 > ⑥1, nên nó không đến được ⑥0 m
+Yes: it can reach that far	Có: nó đi được xa đến vậy
+No: it can't reach that far	Không: nó không đi được xa đến vậy
+As far as it can go at that height	Xa nhất có thể ở độ cao đó
+x = ⑥0, y = ⑥1, all ×⑥2	x = ⑥0, y = ⑥1, tất cả ×⑥2
+y = ⑥1, all ×⑥2	y = ⑥1, tất cả ×⑥2
+Edge of the region: put y back for that height	Biên của miền: trả y lại cho độ cao đó
+The angles that reach that point	Các góc đến được điểm đó
+b²-4ac < 0: no angle reaches it	b²-4ac < 0: không góc nào đến được
+No angle reaches it	Không góc nào đến được
+The next term by itself:\nV=3U-U²	Chỉ gõ số hạng tiếp theo:\nV=3U-U²
+The terms, one from the last	Các số hạng, tính từ số hạng trước
+Where it stays the same	Nơi nó giữ nguyên
+A constant sequence, or a limit x, has uₙ\xe5\xdb₁ = uₙ = x	Dãy hằng, hoặc giới hạn x, có uₙ\xe5\xdb₁ = uₙ = x
+Stays at	Giữ nguyên tại
+No exact value found	Không tìm được giá trị đúng
+Do the terms go there?	Các số hạng có tiến đến đó không?
+The slope of the rule: ⑥0	Hệ số góc của quy luật: ⑥0
+x = ⑥0: slope ⑥1, terms near it go to it if that is between -1 and 1	x = ⑥0: hệ số góc ⑥1, các số hạng ở gần tiến đến nó nếu hệ số nằm giữa -1 và 1
+x = ⑥0: slope ⑥1, between -1 and 1: terms near it go to it	x = ⑥0: hệ số góc ⑥1, giữa -1 và 1: các số hạng ở gần tiến đến nó
+x = ⑥0: slope ⑥1, not between -1 and 1: terms near it move away	x = ⑥0: hệ số góc ⑥1, không nằm giữa -1 và 1: các số hạng ở gần đi ra xa
+x = ⑥0: slope ⑥1: this doesn't say	x = ⑥0: hệ số góc ⑥1: chưa kết luận được
+For every term to be the first one	Để mọi số hạng bằng số hạng đầu
+Constant if	Không đổi nếu
+As n gets large	Khi n lớn dần
+The terms swing further and further apart: it diverges	Các số hạng dao động ngày càng xa nhau: phân kì
+The terms get larger without limit: it diverges	Các số hạng tăng không giới hạn: phân kì
+The terms go down without limit: it diverges	Các số hạng giảm không giới hạn: phân kì
+It diverges	Phân kì
+A term has no value: the rule stops there	Có số hạng không có giá trị: quy luật dừng ở đó
+It stops: no value	Nó dừng: không có giá trị
+Every term is the same	Mọi số hạng bằng nhau
+The terms are in turn above and below, closer each time	Các số hạng lần lượt ở trên và dưới, mỗi lần một gần hơn
+The terms settle	Các số hạng ổn định
+The terms go up all the time, by less and less	Các số hạng luôn tăng, mỗi lần tăng ít hơn
+The terms go down all the time, by less and less	Các số hạng luôn giảm, mỗi lần giảm ít hơn
+It goes round %d values: 	Nó lặp vòng qua %d giá trị: 
+so it doesn't settle to one value	nên không ổn định về một giá trị
+No limit and no short cycle after 3000 terms	Không có giới hạn và không có vòng ngắn sau 3000 số hạng
+No limit after 3000 terms	Không có giới hạn sau 3000 số hạng
+n: a whole number	n: số nguyên
+That term has no value	Số hạng đó không có giá trị
+It never goes past that	Nó không bao giờ vượt qua số đó
+When it passes the value	Khi nó vượt qua giá trị
+First %s %s: n=%s	%s %s lần đầu: n=%s
+Only numbers in front of\nU, V and W	Trước U, V và W chỉ\nđược có số
+Both first terms, or neither	Cả hai số hạng đầu, hoặc không số nào
+The first terms	Các số hạng đầu
+m = ⑥0 (twice)	m = ⑥0 (hai lần)
+Letters: only with real roots	Chữ: chỉ khi có nghiệm thực
+modulus r = ⑥0, argument θ = ⑥1	môđun r = ⑥0, acgumen θ = ⑥1
+Particular solution	Nghiệm riêng
+f(n): powers of n, numbers and\nkd^n	f(n): lũy thừa của n, số và\nkd^n
+⑥0 and n×⑥0 are in it already: times n²	Đã có ⑥0 và n×⑥0 trong nghiệm: nhân n²
+⑥0 is in it already: times n	Đã có ⑥0 trong nghiệm: nhân n
+Try uₙ = ⑥0	Thử uₙ = ⑥0
+Put it in and divide by ⑥0: ⑥1 = ⑥2	Thay vào và chia cho ⑥0: ⑥1 = ⑥2
+No particular solution found	Không tìm được nghiệm riêng
+numbers	số
+General solution	Nghiệm tổng quát
+Put in the first terms	Thay các số hạng đầu vào
+The first term doesn't fit	Số hạng đầu không khớp
+The first terms don't fit	Các số hạng đầu không khớp
+No exact formula found	Không tìm được công thức đúng
+Every power → 0, so uₙ → 0	Mọi lũy thừa → 0, nên uₙ → 0
+The powers → 0, so uₙ → ⑥0	Các lũy thừa → 0, nên uₙ → ⑥0
+The largest part is ⑥0	Phần lớn nhất là ⑥0
+uₙ oscillates and diverges	uₙ dao động và phân kì
+uₙ oscillates	uₙ dao động
+uₙ increases without limit	uₙ tăng không giới hạn
+uₙ decreases without limit	uₙ giảm không giới hạn
+The term asked for	Số hạng được hỏi
+In x, Y and Z: Z=x²Y-3xY,\nor x²+Y²-Z²=4	Theo x, Y và Z: Z=x²Y-3xY,\nhoặc x²+Y²-Z²=4
+Not the letter L: use A or K	Không dùng chữ L: hãy dùng A hoặc K
+Section: x=2, Y=0, Y=x,\nor Z=3 (a contour)	Mặt cắt: x=2, Y=0, Y=x,\nhoặc Z=3 (đường mức)
+The contour	Đường mức
+The section	Mặt cắt
+Put %s = ⑥0 in:	Thay %s = ⑥0:
+Where the section turns	Nơi mặt cắt có cực trị
+Nowhere	Không ở đâu
+Partial derivatives	Đạo hàm riêng
+Both are 0 at a stationary point	Cả hai bằng 0 tại điểm dừng
+and on the surface: ⑥0 = 0	và nằm trên mặt: ⑥0 = 0
+A whole line of stationary points	Có cả một đường gồm các điểm dừng
+The two equations have no exact\nsolution found	Không tìm được nghiệm đúng\ncủa hai phương trình
+No values do both	Không giá trị nào thỏa mãn cả hai
+There may be more, not found exactly	Có thể còn điểm khác, không tìm đúng được
+Which kind each one is	Mỗi điểm thuộc loại nào
+There ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, the others the same way	Ở đó ①\xe6\xb9²z②\xe6\xb9x²③ = -①\xe6\xb9²g②\xe6\xb9x²③÷①\xe6\xb9g②\xe6\xb9z③, các đạo hàm khác tương tự
+saddle point	điểm yên ngựa
+not a point	không là điểm
+less than 0: a saddle point; more than 0: a minimum if p > 0, a maximum if p < 0	nhỏ hơn 0: điểm yên ngựa; lớn hơn 0: cực tiểu nếu p > 0, cực đại nếu p < 0
+depends on %s	tùy theo %s
+less than 0: a saddle point	nhỏ hơn 0: điểm yên ngựa
+more than 0, and p less than 0: a maximum	lớn hơn 0, và p nhỏ hơn 0: cực đại
+more than 0, and p more than 0: a minimum	lớn hơn 0, và p lớn hơn 0: cực tiểu
+pq-s² less than 0, a saddle point	pq-s² nhỏ hơn 0, điểm yên ngựa
+pq-s² more than 0, p less than 0: a maximum	pq-s² lớn hơn 0, p nhỏ hơn 0: cực đại
+pq-s² more than 0, p more than 0: a minimum	pq-s² lớn hơn 0, p lớn hơn 0: cực tiểu
+0: this test doesn't say. Near it	0: chưa kết luận được. Ở gần đó
+z is higher at %s	z cao hơn tại %s
+z is lower at %s	z thấp hơn tại %s
+not decided	chưa xác định
+and nowhere lower: a minimum	và không đâu thấp hơn: cực tiểu
+and nowhere higher: a maximum	và không đâu cao hơn: cực đại
+higher and lower: a saddle point	có chỗ cao hơn và thấp hơn: điểm yên ngựa
+Normal: (1,2,-1), or the\nplane's numbers	Pháp tuyến: (1,2,-1), hoặc các\nsố của mặt phẳng
+grad g is along the normal there	Ở đó grad g cùng phương với pháp tuyến
+Put these in the surface's equation	Thay chúng vào phương trình của mặt
+No exact solution found	Không tìm được nghiệm đúng
+No such point	Không có điểm như vậy
+Tangent planes there	Các mặt phẳng tiếp xúc ở đó
+z = ⑥0 there	z = ⑥0 ở đó
+That point is not on the surface	Điểm đó không nằm trên mặt
+g = ⑥0 (0 on the surface)	g = ⑥0 (bằng 0 trên mặt)
+The normal at the point	Pháp tuyến tại điểm đó
+At (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)	Tại (⑥0, ⑥1, ⑥2): grad g = (⑥3, ⑥4, ⑥5)
+grad g is 0 there: no normal	Ở đó grad g bằng 0: không có pháp tuyến
+Normal line: r = (⑥0, ⑥1, ⑥2)+λ(⑥3, ⑥4, ⑥5)	Pháp tuyến: r = (⑥0, ⑥1, ⑥2)+λ(⑥3, ⑥4, ⑥5)
+Normal line r	Pháp tuyến r
+The tangent plane	Mặt phẳng tiếp xúc
+The changes in x and y:\n(0.01,-0.02), with z=f(x,y)	Độ thay đổi của x và y:\n(0.01,-0.02), với z=f(x,y)
+A small change	Một thay đổi nhỏ
+Change in z≈	Độ thay đổi của z≈
+New z≈	z mới≈
+n: the number for each place,\ne.g. 3,4	n: số cho mỗi vị trí,\nví dụ 3,4
+At most 24 elements	Tối đa 24 phần tử
+A whole number, 2 to 999	Số nguyên, 2 đến 999
+How many sides	Bao nhiêu cạnh
+mod n: the number after mod	mod n: số đứng sau mod
+At most 12 sides	Tối đa 12 cạnh
+As many rows as elements, up to 8	Số hàng bằng số phần tử, tối đa 8
+Each row: an entry for each\nelement, commas between	Mỗi hàng: mỗi phần tử một ô,\ncó dấu phẩy ở giữa
+An entry that is no element:\nnot closed, so not a group	Có ô không là phần tử:\nkhông đóng, nên không là nhóm
+The elements: 0,1,2,3	Các phần tử: 0,1,2,3
+The rule has no value for some\nof them	Phép toán không có giá trị với\nvài phần tử
+The rule must give whole\nnumbers	Phép toán phải cho\nsố nguyên
+Closure	Tính đóng
+which is not in the set: not closed	không thuộc tập: không đóng
+Not closed	Không đóng
+not a group	không là nhóm
+C%s, cyclic of order %d	C%s, nhóm xiclic cấp %d
+Klein four-group (C₂×C₂)	Nhóm bốn Klein (C₂×C₂)
+Quaternion group Q\xe5\xd8	Nhóm quaternion Q\xe5\xd8
+A₄, rotations of a tetrahedron	A₄, các phép quay của tứ diện đều
+D%s, symmetries of a%s	D%s, các phép đối xứng của %s
+n equilateral triangle	 tam giác đều
+ square	 hình vuông
+ regular pentagon	 ngũ giác đều
+ regular hexagon	 lục giác đều
+ regular polygon	 đa giác đều
+The group table	Bảng của nhóm
+r: a turn of 360°C÷n, s: a reflection. rs: s first, then r	r: quay 360°C÷n, s: đối xứng. rs: s trước, rồi r
+(x,y)*(u,v) = (x+u, y+v), each place with its own mod	(x,y)*(u,v) = (x+u, y+v), mỗi vị trí có mod riêng
+(more than 12 elements: not drawn)	(nhiều hơn 12 phần tử: không vẽ)
+Every entry of the table is in the set: closed	Mọi ô của bảng đều thuộc tập: đóng
+Associativity	Tính kết hợp
+Not the same: not associative, so not a group	Không bằng nhau: không kết hợp, nên không là nhóm
+Not associative	Không kết hợp
+Adding is associative, in each place	Phép cộng có tính kết hợp, ở mỗi vị trí
+%s of whole numbers mod %d is associative	%s số nguyên mod %d có tính kết hợp
+Addition	Phép cộng
+Multiplication	Phép nhân
+Doing one after another is associative	Làm lần lượt từng phép có tính kết hợp
+(x*y)*z = x*(y*z) for every three: associative	(x*y)*z = x*(y*z) với mọi bộ ba: kết hợp
+No row and column are the same as the header: no identity, so not a group	Không hàng và cột nào giống hàng đầu: không có phần tử đơn vị, nên không là nhóm
+No identity	Không có phần tử đơn vị
+The row and the column of %s are the header: the identity is %s	Hàng và cột của %s giống hàng đầu: phần tử đơn vị là %s
+Inverses	Phần tử nghịch đảo
+%s has no inverse: no %s in its row	%s không có nghịch đảo: không có %s ở hàng của nó
+So it is not a group	Vậy nó không là nhóm
+%s has no inverse:	%s không có nghịch đảo:
+All four hold: it is a group	Đủ cả bốn tính chất: nó là nhóm
+A group of order %d	Nhóm cấp %d
+Identity %s	Phần tử đơn vị %s
+Order of each element	Cấp của mỗi phần tử
+%sorder %d	%scấp %d
+Order %d: %s	Cấp %d: %s
+Abelian? Cyclic?	Abel? Xiclic?
+%s*%s = %s but %s*%s = %s: not abelian	%s*%s = %s nhưng %s*%s = %s: không Abel
+Adding gives the same in either order, in each place: abelian	Phép cộng theo thứ tự nào cũng như nhau, ở mỗi vị trí: Abel
+The table is symmetrical about its diagonal: x*y = y*x, so it is abelian	Bảng đối xứng qua đường chéo: x*y = y*x, nên là nhóm Abel
+Abelian	Abel
+Not abelian	Không Abel
+%s has order %d, the order of the group, so its powers are every element: cyclic	%s có cấp %d, bằng cấp của nhóm, nên các lũy thừa của nó là mọi phần tử: xiclic
+Generators	Phần tử sinh
+Cyclic	Xiclic
+No element has order %d: not cyclic	Không phần tử nào có cấp %d: không xiclic
+Not cyclic	Không xiclic
+Isomorphic to %s	Đẳng cấu với %s
+Pair k (adding mod %d) with k×%s:	Ghép k (cộng mod %d) với k×%s:
+Pair k (adding mod %d) with the power k of %s:	Ghép k (cộng mod %d) với lũy thừa k của %s:
+Another group is isomorphic to it if as many elements have each order (small groups): pair elements of the same order	Nhóm khác đẳng cấu với nó nếu số phần tử của mỗi cấp bằng nhau (nhóm nhỏ): ghép các phần tử cùng cấp
+Subgroups	Các nhóm con
+By Lagrange's theorem the order divides %d: %s	Theo định lí Lagrange, cấp là ước của %d: %s
+the whole group	cả nhóm
+A subgroup of prime order is cyclic (any element but the identity has that order), so it is abelian	Nhóm con có cấp nguyên tố là xiclic (mọi phần tử khác đơn vị có cấp đó), nên là Abel
+Here every smaller one has order 1 or a prime, so each is cyclic and abelian	Ở đây mọi nhóm con nhỏ hơn có cấp 1 hoặc nguyên tố, nên đều xiclic và Abel
+Which symmetry each one is	Mỗi phần tử là phép đối xứng nào
+Corners A, B, C, ... anticlockwise; s: the reflection in the line through A	Các đỉnh A, B, C, ... ngược chiều kim đồng hồ; s: đối xứng qua đường thẳng qua A
+r: a turn of %s°C anticlockwise	r: quay %s°C ngược chiều kim đồng hồ
+%s: reflection, line through %s	%s: đối xứng, trục qua %s
+%s: reflection, middles of %s and %s	%s: đối xứng, trục qua trung điểm %s và %s
+%s: reflection, line through %s and %s	%s: đối xứng, trục qua %s và %s
+In A and B: A+B+AB	Theo A và B: A+B+AB
+It is 0 only if a or b is ⑥0, so a*b is never ⑥0: closed	Nó chỉ bằng 0 nếu a hoặc b là ⑥0, nên a*b không bao giờ là ⑥0: đóng
+With a = ⑥0: a*b = ⑥1. Check that a*b can't be ⑥0	Với a = ⑥0: a*b = ⑥1. Hãy kiểm tra a*b không thể là ⑥0
+a*b = ⑥0: a value for every a and b, so closed (if the bottom of a fraction can't be 0)	a*b = ⑥0: có giá trị với mọi a và b, nên đóng (nếu mẫu không thể bằng 0)
+a=⑥0, b=⑥1, c=⑥2: ⑥3 and ⑥4	a=⑥0, b=⑥1, c=⑥2: ⑥3 và ⑥4
+The same: associative	Bằng nhau: kết hợp
+Not the same: not associative	Không bằng nhau: không kết hợp
+Associative	Kết hợp
+The same as a*b: commutative	Bằng a*b: giao hoán
+Not the same as a*b: not commutative	Không bằng a*b: không giao hoán
+Commutative	Giao hoán
+Not commutative	Không giao hoán
+Identity e	Phần tử đơn vị e
+so e = ⑥0, not the same for every a	nên e = ⑥0, không giống nhau với mọi a
+but e*a = ⑥0 is not a	nhưng e*a = ⑥0 khác a
+No one number does it for every a: no identity	Không số nào dùng được cho mọi a: không có phần tử đơn vị
+Not a group	Không là nhóm
+Inverse of a	Nghịch đảo của a
+No formula for the inverse found	Không tìm được công thức của nghịch đảo
+There is none if ⑥0 = 0: a = ⑥1	Không có nghịch đảo nếu ⑥0 = 0: a = ⑥1
+No inverse for	Không có nghịch đảo với
+which is left out: every element has an inverse	phần tử này đã bị loại: mọi phần tử đều có nghịch đảo
+so ⑥0 must be left out of the set for a group	nên phải loại ⑥0 khỏi tập thì mới là nhóm
+Every element has one	Mọi phần tử đều có
+Its own inverse: a*a = e	Tự nghịch đảo: a*a = e
+a = ⑥0: order 2	a = ⑥0: cấp 2
+a = ⑥0: the identity	a = ⑥0: phần tử đơn vị
+Is it a group?	Có là nhóm không?
+Some elements have no inverse: not a group unless they are left out	Có phần tử không có nghịch đảo: không là nhóm nếu không loại chúng
+Not a group as it is	Như thế này thì không là nhóm
+Closed, associative, an identity, an inverse for each: a group	Đóng, kết hợp, có đơn vị, mỗi phần tử có nghịch đảo: là nhóm
+An abelian group	Là nhóm Abel
+A group	Là nhóm
+The last remainder that is not 0 (here %s itself) is the highest common factor	Số dư cuối cùng khác 0 (ở đây chính là %s) là ước chung lớn nhất
+The last remainder that is not 0: %s	Số dư cuối cùng khác 0: %s
+Back through the lines	Đi ngược lại qua các dòng
+Both with N: 7N+4 and 5N+3\n(b: aN+b)	Cả hai chứa N: 7N+4 và 5N+3\n(b: aN+b)
+Whole numbers in front of N	Hệ số của N là số nguyên
+Take away multiples of them	Trừ bớt các bội của chúng
+Take away a multiple	Trừ bớt một bội
+No whole number is left over	Không còn lại số nguyên nào
+A number that divides both divides this too, so it divides %s	Số nào là ước của cả hai cũng là ước của số này, nên nó là ước của %s
+%s (hcf %s)	%s (ƯCLN %s)
+The highest common factor is 1 for every %s	Ước chung lớn nhất là 1 với mọi %s
+Tried with %s = 0 to %s (then it repeats): the hcf is 1 except for %s \xe6\xb2 %s (mod %s)	Đã thử với %s = 0 đến %s (sau đó lặp lại): ƯCLN bằng 1 trừ khi %s \xe6\xb2 %s (mod %s)
+HCF=1 unless %s \xe6\xb2 %s	ƯCLN=1 trừ khi %s \xe6\xb2 %s
+Not 0	Khác 0
+Euclid's algorithm	Thuật toán Euclid
+Lowest common multiple = %s×%s÷%s = %s	Bội chung nhỏ nhất = %s×%s÷%s = %s
+%s does not divide %s: no whole-number solutions	%s không là ước của %s: không có nghiệm nguyên
+%s divides %s: multiply the line above by %s	%s là ước của %s: nhân dòng trên với %s
+One solution: x = %s, y = %s	Một nghiệm: x = %s, y = %s
+Add %s to x and take %s from y as often as needed: x = %s, y = %s	Cộng %s vào x và trừ %s ở y bao nhiêu lần tùy ý: x = %s, y = %s
+All of them: x = %s + %st, y = %s %s %st, t a whole number	Mọi nghiệm: x = %s + %st, y = %s %s %st, t nguyên
+t: any whole number	t: số nguyên bất kì
+Neither below 0: t = 0 to %s, %s solution%s	Cả hai không âm: t = 0 đến %1, %2 nghiệm
+%s with x, y ≥ 0	%s với x, y ≥ 0
+%s divides %s and %s but not %s: no solution	%s là ước của %s và %s nhưng không là ước của %s: vô nghiệm
+Divide all three by their common factor %s: %s \xe6\xb2 %s (mod %s)	Chia cả ba cho ước chung %s: %s \xe6\xb2 %s (mod %s)
+%s×%s = %s = %s×%s + 1, so multiply by %s	%s×%s = %s = %s×%s + 1, nên nhân với %s
+The equation for this mod	Phương trình theo mod này
+mod: the number after mod	mod: số đứng sau mod
+Whole numbers only	Chỉ dùng số nguyên
+The congruence	Phương trình đồng dư
+Try every remainder	Thử mọi số dư
+Powers of x: mod up to 2000	Lũy thừa của x: mod đến 2000
+x%s for x = 0 to %s:	x%s với x = 0 đến %s:
+Its remainder for x = 0 to %s:	Số dư của nó với x = 0 đến %s:
+None fits: no solution	Không số nào thỏa mãn: vô nghiệm
+It is 0 for x \xe6\xb2 %s (mod %s)	Nó bằng 0 khi x \xe6\xb2 %s (mod %s)
+Several together: only with x,\nno powers	Nhiều phương trình: chỉ có x,\nkhông có lũy thừa
+Put them together	Ghép chúng lại
+%s and %s have no common factor, so there is one answer mod %s (Chinese remainder theorem)	%s và %s nguyên tố cùng nhau, nên có một nghiệm mod %s (định lí thặng dư Trung Hoa)
+So no x does both	Vậy không x nào thỏa mãn cả hai
+The equation: 5x=3	Phương trình: 5x=3
+The power	Lũy thừa
+%s is prime and doesn't divide %s, so by Fermat's little theorem	%s là số nguyên tố và không là ước của %s, nên theo định lí Fermat nhỏ
+%s = %s×%s + %s, so only the power %s is left	%s = %s×%s + %s, nên chỉ còn lũy thừa %s
+Multiply the ones that add up to %s: %s \xe6\xb2 %s	Nhân các lũy thừa có tổng số mũ là %s: %s \xe6\xb2 %s
+⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ chia cho ⑥3 dư ⑥2
+Remainder %s	Số dư %s
+The order of %s mod %s	Cấp của %s mod %s
+%s and %s have the common factor %s: no power is 1, so no order	%s và %s có ước chung %s: không lũy thừa nào bằng 1, nên không có cấp
+No order	Không có cấp
+The first power that is 1: the order is %s	Lũy thừa đầu tiên bằng 1: cấp là %s
+It divides %s-1 = %s, as Fermat's little theorem says	Nó là ước của %s-1 = %s, đúng như định lí Fermat nhỏ
+Order %s	Cấp %s
+Is %s a square mod %s?	%s có là số chính phương mod %s không?
+1: yes, %s \xe6\xb2 %s (mod %s)	1: có, %s \xe6\xb2 %s (mod %s)
+Residue: %s \xe6\xb2 %s	Thặng dư: %s \xe6\xb2 %s
+-1: no square has this remainder	-1: không số chính phương nào có số dư này
+Not a quadratic residue	Không là thặng dư bậc hai
+The quadratic residues mod %s: %s	Các thặng dư bậc hai mod %s: %s
+Residues: %s	Thặng dư: %s
+A digit that is too big for\nits base	Có chữ số quá lớn so với\ncơ số của nó
+%s in base %s = %s = %s	%s ở cơ số %s = %s = %s
+A base from 2 to 36	Cơ số từ 2 đến 36
+In base ten	Ở cơ số mười
+%s in base 10	%s ở cơ số 10
+The answer is below 0	Kết quả nhỏ hơn 0
+Into base %s	Sang cơ số %s
+%s ÷ %s = %s remainder %s	%s ÷ %s = %s dư %s
+The remainders from the last up: %s	Các số dư từ cuối lên: %s
+%s in base %s	%s ở cơ số %s
+Up to 17 digits	Tối đa 17 chữ số
+Digits, a letter for one that\nis not known: 52A4B	Các chữ số, chữ số chưa biết\nthì gõ chữ: 52A4B
+At most 3 letters	Tối đa 3 chữ
+Divisible by %s when the sum of its digits is: 10 \xe6\xb2 1 (mod %s)	Chia hết cho %s khi tổng các chữ số chia hết: 10 \xe6\xb2 1 (mod %s)
+Divisible by 11 when its digits, taken + and - in turn from the units, add to a multiple of 11: 10 \xe6\xb2 -1 (mod 11)	Chia hết cho 11 khi các chữ số, lần lượt lấy + và - từ hàng đơn vị, có tổng là bội của 11: 10 \xe6\xb2 -1 (mod 11)
+%s divides %s, so only the last %s to be tried: %s	%s là ước của %s, nên chỉ cần thử %s cuối: %s
+digit has	chữ số
+2 digits have	2 chữ số
+3 digits have	3 chữ số
+%s = %s×%s with no common factor: it must be divisible by both	%s = %s×%s không có ước chung: phải chia hết cho cả hai
+Divide by %s and look at the remainder	Chia cho %s và xét số dư
+In the number %s is worth %s, and %s = %s×%s	Trong số đó %s có giá trị %s, và %s = %s×%s
+The letters add nothing to the remainder: it is always %s	Các chữ không thêm gì vào số dư: luôn là %s
+Never: remainder %s	Không bao giờ: dư %s
+The same for each letter, so %s divides it whatever the digits are	Mỗi chữ cũng như vậy, nên nó chia hết cho %s dù các chữ số là gì
+Always divisible	Luôn chia hết
+Not divisible: rem. %s	Không chia hết: dư %s
+Divisible	Chia hết
+... %d in all	... tất cả có %d
+%d in all	tất cả có %d
+No digits do it	Không chữ số nào thỏa mãn
+How many things, or the word	Có bao nhiêu vật, hoặc từ đó
+A word, or a number	Một từ, hoặc một số
+The ones it is about: how many,\nor the letters	Các vật được nói đến: bao nhiêu,\nhoặc các chữ cái
+Letters of the word	Các chữ cái của từ
+No more than there are	Không nhiều hơn số đang có
+Any order	Thứ tự bất kì
+%s letters, some the same: %s!÷(%s) = %s	%s chữ cái, có chữ giống nhau: %s!÷(%s) = %s
+%s different things in a row: %s! = %s	%s vật khác nhau xếp hàng: %s! = %s
+%s ways	%s cách
+Together: count them as one	Đứng cạnh nhau: coi như một vật
+The group and the %s others: %s things%s: %s	Nhóm đó và %1 vật còn lại: %2 vật%3: %4
+Inside the group: %d!÷(%s) = %s	Bên trong nhóm: %d!÷(%s) = %s
+Inside the group: %d! = %s	Bên trong nhóm: %d! = %s
+Not all together: %s-%s = %s	Không phải tất cả cạnh nhau: %s-%s = %s
+Not all together: %s	Không phải tất cả cạnh nhau: %s
+No two next to each other	Không có hai vật nào cạnh nhau
+The %s others in a row: %s!÷(%s) = %s	Xếp %s vật còn lại thành hàng: %s!÷(%s) = %s
+The %s others in a row: %s! = %s	Xếp %s vật còn lại thành hàng: %s! = %s
+They leave %s gaps, ends too; %d of the gaps, one in each: %sC%d = %s	Chúng tạo ra %s khe, kể cả hai đầu; chọn %d khe, mỗi khe một vật: %sC%d = %s
+In order: %d!÷(%s) = %s	Theo thứ tự: %d!÷(%s) = %s
+In order: %d! = %s	Theo thứ tự: %d! = %s
+Apart: %s	Tách rời: %s
+As a probability	Dạng xác suất
+Only the places next to each other count: fix one, arrange the rest	Chỉ tính vật nào cạnh vật nào: cố định một vật, xếp các vật còn lại
+If it can be turned over (a ring of beads): ÷2 = %s	Nếu lật lại được (vòng hạt): ÷2 = %s
+Turned over the same: %s	Lật lại coi như nhau: %s
+Choose from each, then multiply	Chọn từ mỗi nhóm, rồi nhân
+Groups: 5,4   From each: 2,1	Các nhóm: 5,4   Từ mỗi nhóm: 2,1
+%s from %s: %sC%s = %s	%s từ %s: %sC%s = %s
+How many there are	Có bao nhiêu
+The groups have %s together	Các nhóm có tất cả %s
+From each: that is %s together	Từ mỗi nhóm: tổng cộng là %s
+Any %s from %s: %sC%s = %s	%s bất kì từ %s: %sC%s = %s
+The order doesn't count	Không tính thứ tự
+If the order counts	Nếu tính thứ tự
+In order: %s	Theo thứ tự: %s
+If each can be used again: %s = %s	Nếu được dùng lại: %s = %s
+Used again: %s	Dùng lại: %s
+Different things	Các vật khác nhau
+Each goes to one of %s: %s = %s	Mỗi vật vào một trong %s: %s = %s
+Different: %s	Khác nhau: %s
+None left empty, by inclusion-exclusion: %s = %s	Không nhóm nào trống, theo nguyên lí bù trừ: %s = %s
+None empty: %s	Không nhóm nào trống: %s
+The same as each other	Các vật giống nhau
+%s things and %s dividers in a row: %sC%s = %s	%s vật và %s vách ngăn xếp hàng: %sC%s = %s
+Identical: %s	Giống nhau: %s
+At least one each: %sC%s = %s	Mỗi nhóm ít nhất một: %sC%s = %s
+One or more each: %s	Mỗi nhóm một trở lên: %s
+Count each, take away the overlaps	Đếm từng loại, trừ phần trùng
+Divisible by %s: %s÷%s, %s of them	Chia hết cho %s: %s÷%s, có %s số
+One at a time, less the pairs%s: %s	Từng loại, trừ từng cặp%s: %s
+, plus the threes	, cộng từng bộ ba
+Divisible by one: %s	Chia hết cho ít nhất một: %s
+By none: %s-%s=%s	Không số nào: %s-%s=%s
+By none of them: %s-%s = %s	Không chia hết cho số nào: %s-%s = %s
+Its value from the series	Giá trị của nó từ chuỗi
+Up to the power 8	Đến số mũ 8
+Differentiate and put x=a in	Lấy đạo hàm rồi thay x=a
+No value there: no such series	Ở đó không có giá trị: không có chuỗi như vậy
+Taylor's series	Chuỗi Taylor
+Value≈	Giá trị≈
+(the true value is %s)	(giá trị đúng là %s)
+One of the two: y'' or dy/dx	Một trong hai: y'' hoặc dy/dx
+y at the start	y lúc đầu
+dy/dx at the start	dy/dx lúc đầu
+Differentiate the equation	Lấy đạo hàm phương trình
+(products and y by the chain rule: each y becomes y')	(tích, và y theo quy tắc hàm hợp: mỗi y thành y')
+Their values at the start	Giá trị của chúng lúc đầu
+No value at the start	Lúc đầu không có giá trị
+y' = 0 and y'' is less than 0: a maximum there	y' = 0 và y'' nhỏ hơn 0: cực đại ở đó
+y' = 0 and y'' is more than 0: a minimum there	y' = 0 và y'' lớn hơn 0: cực tiểu ở đó
+A maximum at the start	Cực đại ở lúc đầu
+A minimum at the start	Cực tiểu ở lúc đầu
+The series	Chuỗi
+n: 1 to 12, or empty for n	n: 1 đến 12, hoặc để trống để dùng n
+One of them a power of x (its\nderivatives stop at 0)	Một trong hai là lũy thừa của x (đạo\nhàm của nó dừng ở 0)
+Leibnitz's theorem	Công thức Leibniz
+and 0 after that	và sau đó bằng 0
+u: e\xe5\xca..., sin, cos, ln or 1/(ax+b),\nor give n a number	u: e\xe5\xca..., sin, cos, ln hoặc 1/(ax+b),\nhoặc cho n một số
+u differentiated r times	Đạo hàm cấp r của u
+sin x, cos x and tan x of the\nsame angle x (or tan(x/2))	sin x, cos x và tan x của cùng\nmột góc x (hoặc tan(x/2))
+The two sides are the same: proved	Hai vế bằng nhau: đã chứng minh
+Proved with t	Đã chứng minh bằng t
+Solve for t	Giải để tìm t
+No equation in t is left	Không còn phương trình theo t
+Multiply by the bottoms	Nhân với các mẫu
+t = ⑥0: x = 2tan\xe5\xca(⑥0) = ⑥1°C (+360°Cn)	t = ⑥0: x = 2tan\xe5\xca(⑥0) = ⑥1°C (+360°Cn)
+t = ⑥0: x = 2tan\xe5\xca(⑥0) = ⑥1 (+2πn)	t = ⑥0: x = 2tan\xe5\xca(⑥0) = ⑥1 (+2πn)
+x = 180°C has no t; put into the equation it fits too	x = 180°C không có t; thay vào phương trình thì cũng thỏa mãn
+x = π has no t; put into the equation it fits too	x = π không có t; thay vào phương trình thì cũng thỏa mãn
+(x = 180°C has no t; put into the equation it doesn't fit)	(x = 180°C không có t; thay vào phương trình thì không thỏa mãn)
+(x = π has no t; put into the equation it doesn't fit)	(x = π không có t; thay vào phương trình thì không thỏa mãn)
+In the range asked for	Trong khoảng được hỏi
+No solution in the range	Không có nghiệm trong khoảng
+sin x, cos x and tan x of the\nsame angle x	sin x, cos x và tan x của cùng\nmột góc x
+The integral in t	Tích phân theo t
+Both limits, or neither	Cả hai cận, hoặc để trống cả hai
+Put t = tan(x/2) back: ⑥0+c	Trả lại t = tan(x/2): ⑥0+c
+The limits in t	Các cận theo t
+x = ⑥0: t goes to infinity	x = ⑥0: t tiến đến vô cực
+x = ⑥0: t goes to -infinity	x = ⑥0: t tiến đến âm vô cực
+tan(x/2) has no value between\nthe limits: split it at π	tan(x/2) không có giá trị ở giữa\nhai cận: hãy tách tại π
+The integral has no value	Tích phân không có giá trị
+The numbers in front of y'', y'\nand y, or dy/dx	Các hệ số của y'', y'\nvà y, hoặc dy/dx
+One of the two ways only	Chỉ dùng một trong hai cách
+Leave y out: only what is in\nfront of it	Không gõ y: chỉ gõ phần\nđứng trước nó
+The substitution: x=e^T,\nY=xZ, Z=1/Y	Phép đổi biến: x=e^T,\nY=xZ, Z=1/Y
+Both start values, or neither	Cả hai giá trị đầu, hoặc để trống cả hai
+x0, y0, x1 and y1 (no dy/dx)	x0, y0, x1 và y1 (không có dy/dx)
+Two places: only with d²y/dx²	Hai vị trí: chỉ khi có d²y/dx²
+dy/dx at the start, or y at\nanother x	dy/dx lúc đầu, hoặc y tại\nmột x khác
+(Z is the question's %s)	(Z là %s của đề)
+In Z (the new y), or T (the\nnew x): Y=xZ, x=e^T	Theo Z (y mới), hoặc T (x\nmới): Y=xZ, x=e^T
+x can't be found from it: x=e^T	Không rút được x từ đó: x=e^T
+The derivatives in t	Các đạo hàm theo t
+The new equation	Phương trình mới
+Only when it becomes linear	Chỉ khi nó trở thành tuyến tính
+Back to x	Trở lại x
+y can't be found from it: Y=xZ	Không rút được y từ đó: Y=xZ
+The derivatives	Các đạo hàm
+y'': only with y = (something\nin x) times z	y'': chỉ khi y = (biểu thức\ntheo x) nhân z
+The new equation has no exact\nsolution here	Ở đây phương trình mới không có\nnghiệm đúng
+Back to y	Trở lại y
+No solution found	Không tìm được nghiệm
+The two values given	Hai giá trị đã cho
+No constants fit both	Không hằng số nào thỏa mãn cả hai
+2 rows of 2 or 3 rows of 3	2 hàng 2 số hoặc 3 hàng 3 số
+Power: a whole number to 40	Số mũ: số nguyên đến 40
+Characteristic equation	Phương trình đặc trưng
+M satisfies its own characteristic equation	M thỏa mãn phương trình đặc trưng của chính nó
+The inverse from it	Nghịch đảo từ đó
+det M = 0: M has no inverse	det M = 0: M không có nghịch đảo
+Multiply every term by M\xe5\xca	Nhân mọi số hạng với M\xe5\xca
+... each one times M, with the line for the highest power put in	... mỗi lần nhân thêm M, thay dòng của lũy thừa cao nhất vào
+M has no inverse	M không có nghịch đảo
+An equation: |Z|=2, Y=x, x=1	Một phương trình: |Z|=2, Y=x, x=1
+The line x = ⑥0	Đường thẳng x = ⑥0
+line u = ⑥0	đường thẳng u = ⑥0
+line v = %s	đường thẳng v = %s
+A circle, centre ⑥0, radius ⑥1	Đường tròn tâm ⑥0, bán kính ⑥1
+centre ⑥0	tâm ⑥0
+radius ⑥0	bán kính ⑥0
+Where z is: x=2, |Z|=3	z ở đâu: x=2, |Z|=3
+w: Z² with real numbers	w: Z² với các số thực
+Real and imaginary parts	Phần thực và phần ảo
+Put in where z is	Thay điều kiện của z vào
+a parabola	một parabol
+With Z²: x=k, Y=k or |Z|=k	Với Z²: x=k, Y=k hoặc |Z|=k
+Fixed points: w = z	Điểm bất động: w = z
+Fixed point z	Điểm bất động z
+Fixed: z	Bất động: z
+z in terms of w	z theo w
+The numbers in w: exact	Các số trong w: phải là số đúng
+w = u+\x7f\x50v, the bottom made real	w = u+\x7f\x50v, làm cho mẫu là số thực
+Put them in where z is	Thay chúng vào điều kiện của z
+z on a line or a circle	z trên đường thẳng hoặc đường tròn
+That point goes to infinity	Điểm đó tiến đến vô cực
+Which side	Phía nào
+z = ⑥0 goes to w = ⑥1	z = ⑥0 biến thành w = ⑥1
+so shade the side of the image with ⑥0	nên tô phía của ảnh có ⑥0
+Shade the side	Tô phía
+with w = ⑥0	có w = ⑥0
+An angle from -π to π	Góc từ -π đến π
+Two angles taken away	Hiệu của hai góc
+The same direction from both: on the line AB, outside AB	Cùng hướng từ cả hai: trên đường thẳng AB, ngoài đoạn AB
+Opposite directions: on the line AB, between A and B	Ngược hướng: trên đường thẳng AB, giữa A và B
+The line AB without AB itself	Đường thẳng AB trừ đoạn AB
+The straight line from A to B	Đoạn thẳng từ A đến B
+(A and B not included)	(không lấy A và B)
+AB is seen from z at this angle: equal angles stand on an arc of a circle	Từ z nhìn AB dưới góc này: các góc bằng nhau cùng chắn một dây nằm trên một cung tròn
+A right angle: a semicircle on AB	Góc vuông: nửa đường tròn đường kính AB
+Less than a right angle: the greater arc	Nhỏ hơn góc vuông: cung lớn
+More than a right angle: the smaller arc	Lớn hơn góc vuông: cung nhỏ
+The circle	Đường tròn
+The angle at the centre is twice as great, so sin ⑥0 = ①AB÷2②r③	Góc ở tâm gấp đôi, nên sin ⑥0 = ①AB÷2②r③
+Middle of AB (⑥0, ⑥1), then ①AB÷2②tan ⑥2③ at right angles	Trung điểm AB (⑥0, ⑥1), rồi đi ①AB÷2②tan ⑥2③ theo phương vuông góc
+Arc of a circle	Cung tròn
+centre (⑥0, ⑥1)	tâm (⑥0, ⑥1)
+above AB	phía trên AB
+below AB	phía dưới AB
+right of AB	bên phải AB
+left of AB	bên trái AB
+above the line AB	phía trên đường thẳng AB
+below the line AB	phía dưới đường thẳng AB
+Only the arc %s	Chỉ lấy cung %s
+Its middle: (⑥0, ⑥1)	Điểm giữa của nó: (⑥0, ⑥1)
+A and B are not included	Không lấy A và B
+The scalar triple product	Tích hỗn tạp
+(the same as u.(v×w) and as the determinant with rows u, v, w)	(bằng u.(v×w) và bằng định thức có các hàng u, v, w)
+0: the three are in one plane	0: ba vectơ đồng phẳng
+u, v, w are coplanar	u, v, w đồng phẳng
+0 when ⑥0 = ⑥1: then they are in one plane	Bằng 0 khi ⑥0 = ⑥1: khi đó chúng đồng phẳng
+Coplanar when	Đồng phẳng khi
+Volumes	Thể tích
+Parallelepiped with edges u, v, w: |⑥0|	Hình hộp có các cạnh u, v, w: |⑥0|
+Parallelepiped	Hình hộp
+Prism on the triangle u, v: ①1②2③ of it = ⑥0	Lăng trụ đáy là tam giác u, v: ①1②2③ số đó = ⑥0
+Tetrahedron with edges u, v, w: ①1②6③ of it = ⑥0	Tứ diện có các cạnh u, v, w: ①1②6③ số đó = ⑥0
+Tetrahedron	Tứ diện
+(corners given: first take one corner from each of the other three)	(khi cho các đỉnh: trước hết lấy ba đỉnh kia trừ một đỉnh)
+The vector triple product	Tích có hướng của ba vectơ
+Check: (u.w)v-(u.v)w, with u.w = ⑥0, u.v = ⑥1	Thử lại: (u.w)v-(u.v)w, với u.w = ⑥0, u.v = ⑥1
+The plane they are both in	Mặt phẳng chứa cả hai
+Normal d₁×%s = 	Pháp tuyến d₁×%s = 
+The same direction: n	Cùng hướng: n
+Plane of both	Mặt phẳng chung
+The vector or the angles,\nnot both	Vectơ hoặc các góc,\nkhông cả hai
+The vector is 0	Vectơ bằng 0
+Direction cosines	Cosin chỉ phương
+%s = cos(angle with the %s-axis) = ①⑥0②⑥1③ = ⑥2	%s = cos(góc với trục %s) = ①⑥0②⑥1③ = ⑥2
+Cosines	Các cosin
+The angles	Các góc
+With the %s-axis: %s°C	Với trục %s: %s°C
+%s-axis: %s°C	Trục %s: %s°C
+The cosines of the angles	Cosin của các góc
+An angle from 0 to 180 degrees\n(or with π)	Góc từ 0 đến 180 độ\n(hoặc có π)
+A vector, or two of the angles	Một vectơ, hoặc hai trong các góc
+Check: l²+m²+n² = 1	Thử lại: l²+m²+n² = 1
+Not 1: no line makes these three angles	Khác 1: không đường thẳng nào tạo ba góc này
+No such line	Không có đường thẳng như vậy
+Direction	Hướng
+The third from l²+m²+n² = 1	Số thứ ba từ l²+m²+n² = 1
+Less than 0: no line makes these two angles	Nhỏ hơn 0: không đường thẳng nào tạo hai góc này
+Angle with the %s-axis: %s°C	Góc với trục %s: %s°C
+Angle with the %s-axis: %s°C or %s°C	Góc với trục %s: %s°C hoặc %s°C
+%s-axis: %s°C or %s°C	Trục %s: %s°C hoặc %s°C
+The unit vectors that way	Các vectơ đơn vị theo hướng đó
+A vector of length k that way: k times it	Vectơ độ dài k theo hướng đó: k lần nó
+One other letter in a place,\nand not K	Mỗi vị trí một chữ khác,\nkhông dùng K
+One letter in two places:\nnot found	Một chữ ở hai vị trí:\nkhông tìm được
+When a vector product is 0	Khi nào tích có hướng bằng 0
+u×v = 0 when u = 0, when v = 0, or when one is a multiple of the other (parallel)	u×v = 0 khi u = 0, khi v = 0, hoặc khi vectơ này là bội của vectơ kia (song song)
+v has a number that is not 0: it can't be 0	v có một số khác 0: nó không thể bằng 0
+u has a number that is not 0: it can't be 0	u có một số khác 0: nó không thể bằng 0
+(%s: any number)	(%s: số bất kì)
+One a multiple of the other	Vectơ này là bội của vectơ kia
+v = ku, a place at a time	v = ku, xét từng vị trí
+Two places need different multiples: never	Hai vị trí cần hai bội khác nhau: không bao giờ
+⑥0 = k×0: never	⑥0 = k×0: không bao giờ
+Or, any k	Hoặc, k bất kì
+(k a whole number from -60 to 60)	(k nguyên từ -60 đến 60)
+None with k a whole number	Không có với k nguyên
+A number, not 0	Một số, khác 0
+Parabola: only a, or the focus,\nor the directrix	Parabol: chỉ a, hoặc tiêu điểm,\nhoặc đường chuẩn
+The parabola y² = 4ax	Parabol y² = 4ax
+Focus (a, 0), directrix x = -a, e = 1	Tiêu điểm (a, 0), đường chuẩn x = -a, e = 1
+Focus (⑥0, 0)	Tiêu điểm (⑥0, 0)
+Directrix x = ⑥0	Đường chuẩn x = ⑥0
+Any point: (at², 2at)	Điểm bất kì: (at², 2at)
+Two of a, b, e, the focus,\nthe directrix, the asymptote	Hai trong a, b, e, tiêu điểm,\nđường chuẩn, tiệm cận
+Two of them only	Chỉ hai trong số đó
+An ellipse has no asymptotes	Elip không có tiệm cận
+A hyperbola has e more than 1	Hypebol có e lớn hơn 1
+An ellipse has e less than 1	Elip có e nhỏ hơn 1
+Hyperbola: what is known	Hypebol: các dữ kiện đã biết
+Ellipse: what is known	Elip: các dữ kiện đã biết
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e, asymptotes y = \xe5\xbe(b÷a)x	Tiêu điểm (\xe5\xbeae, 0), đường chuẩn x = \xe5\xbea÷e, tiệm cận y = \xe5\xbe(b÷a)x
+Foci (\xe5\xbeae, 0), directrices x = \xe5\xbea÷e	Tiêu điểm (\xe5\xbeae, 0), đường chuẩn x = \xe5\xbea÷e
+Find a and b	Tìm a và b
+e and the asymptotes say the\nsame: one more length needed	e và tiệm cận cho cùng một\nđiều: cần thêm một độ dài
+The focus is too near for this b	Tiêu điểm quá gần so với b này
+No ellipse has these two	Không elip nào có hai số này
+e must be more than 1	e phải lớn hơn 1
+e must be less than 1	e phải nhỏ hơn 1
+The curve	Đường cong
+Foci (\xe5\xbe⑥0, 0)	Tiêu điểm (\xe5\xbe⑥0, 0)
+Directrices x = \xe5\xbe⑥0	Đường chuẩn x = \xe5\xbe⑥0
+Asymptotes y = \xe5\xbe⑥0	Tiệm cận y = \xe5\xbe⑥0
+Any point: (a sec θ, b tan θ) or (a cosh t, b sinh t)	Điểm bất kì: (a sec θ, b tan θ) hoặc (a cosh t, b sinh t)
+Any point: (a cos θ, b sin θ)	Điểm bất kì: (a cos θ, b sin θ)
+Eccentricity, foci, directrices	Tâm sai, tiêu điểm, đường chuẩn
+a from the vertex to the focus, and as far back to the directrix; e = 1	Từ đỉnh đến tiêu điểm là a, và lùi lại cũng a đến đường chuẩn; e = 1
+Focus (⑥0, ⑥1)	Tiêu điểm (⑥0, ⑥1)
+Directrix y = ⑥0	Đường chuẩn y = ⑥0
+Rectangular: e = √2	Hypebol vuông: e = √2
+c² = ⑥0, foci at a distance 2c from the centre	c² = ⑥0, các tiêu điểm cách tâm 2c
+Directrix x-y = ⑥0	Đường chuẩn x-y = ⑥0
+Directrix x+y = ⑥0	Đường chuẩn x+y = ⑥0
+a² = ⑥0 (the greater), b² = ⑥1	a² = ⑥0 (số lớn hơn), b² = ⑥1
+a² = ⑥0 (the positive one), b² = ⑥1	a² = ⑥0 (số dương), b² = ⑥1
+Focus: ae from the centre, (⑥0, ⑥1)	Tiêu điểm: cách tâm ae, (⑥0, ⑥1)
+Directrix: y = ⑥0	Đường chuẩn: y = ⑥0
+The distances from a point on it to the foci add up to 2a	Tổng khoảng cách từ một điểm trên nó đến hai tiêu điểm là 2a
+The distances from a point on it to the foci differ by 2a	Hiệu khoảng cách từ một điểm trên nó đến hai tiêu điểm là 2a
+The point, e.g. (4,3)	Điểm, ví dụ (4,3)
+The point, e.g. (4,3) or\n(5cos T,3sin T)	Điểm, ví dụ (4,3) hoặc\n(5cos T,3sin T)
+That point isn't on the curve	Điểm đó không nằm trên đường cong
+The gradient at the point	Hệ số góc tại điểm đó
+Differentiate each term with respect to x	Lấy đạo hàm từng số hạng theo x
+Not defined: the tangent is straight up	Không xác định: tiếp tuyến thẳng đứng
+At right angles to a level tangent: straight up	Vuông góc với tiếp tuyến nằm ngang: thẳng đứng
+Its gradient: -1÷(⑥0) = ⑥1	Hệ số góc của nó: -1÷(⑥0) = ⑥1
+It cuts the axes at (⑥0, 0) and (0, ⑥1)	Nó cắt các trục tại (⑥0, 0) và (0, ⑥1)
+Axes: (⑥0, 0), (0, ⑥1)	Các trục: (⑥0, 0), (0, ⑥1)
+dy/dx at the start, or the next y	dy/dx lúc đầu, hoặc y tiếp theo
+dy/dx (D) to the power 1 only	dy/dx (D) chỉ có số mũ 1
+A whole number of steps h must\nreach that x (30 at most)	Một số nguyên bước h phải đến\nđúng x đó (tối đa 30)
+The approximations	Các công thức gần đúng
+The first two values are given	Đã cho hai giá trị đầu
+The first step	Bước đầu tiên
+The steps after it	Các bước sau đó
+Put both in at xₙ and take yₙ\xe5\xdb₁ out	Thay cả hai vào tại xₙ rồi rút yₙ\xe5\xdb₁ ra
+No value on the way	Trên đường đi có chỗ không có giá trị
+M is symmetric: P orthogonal	M đối xứng: P trực giao
+λ = ⑥0 twice: make the second one at right angles to the first	λ = ⑥0 hai lần: làm cho vectơ thứ hai vuông góc với vectơ thứ nhất
+take away its part along the first: (⑥0, ⑥1, ⑥2)	bỏ phần của nó dọc theo vectơ thứ nhất: (⑥0, ⑥1, ⑥2)
+Its eigenvectors are at right angles. Divide each by its length	Các vectơ riêng của nó vuông góc nhau. Chia mỗi vectơ cho độ dài của nó
+P④T③P = I, so P\xe5\xca is P④T③: rows and columns swapped	P④T③P = I, nên P\xe5\xca là P④T③: đổi hàng thành cột
+P④T③MP = D, the λs in the same order	P④T③MP = D, các λ theo cùng thứ tự
+(P orthogonal, D as above)	(P trực giao, D như trên)
+The masses, or letters for\nthem: M, 2M	Các khối lượng, hoặc chữ\nthay cho chúng: M, 2M
+A's speed, or a letter: U	Tốc độ của A, hoặc một chữ: U
+Fill in the mass of C	Hãy điền khối lượng của C
+A must be faster than B\n(towards B is +)	A phải nhanh hơn B\n(hướng về B là +)
+A hits B	A chạm B
+B hits the wall	B chạm tường
+B comes back at e×its speed: ⑥0×(⑥1) = ⑥2	B bật lại với tốc độ nhân e: ⑥0×(⑥1) = ⑥2
+B back from the wall	B từ tường bật lại
+Do A and B meet again?	A và B có gặp lại nhau không?
+Towards the wall is +, so B now has minus that speed	Hướng về tường là +, nên bây giờ B có tốc độ đó với dấu trừ
+They meet again if A is not getting away from B faster than B comes: vA > -(B's speed back)	Chúng gặp lại nếu A không rời xa B nhanh hơn B đuổi theo: vA > -(tốc độ B bật lại)
+B hits C	B chạm C
+vB = ⑥0 is not more than C's speed ⑥1	vB = ⑥0 không lớn hơn tốc độ của C là ⑥1
+B never reaches C	B không bao giờ đến C
+Now B's speed after is wB, C's is wC. Momentum	Gọi tốc độ sau của B là wB, của C là wC. Động lượng
+Restitution: wC-wB = e(vB-uC)	Hệ số phục hồi: wC-wB = e(vB-uC)
+B after C	B sau khi chạm C
+They meet again if A is now faster than B: vA > wB	Chúng gặp lại nếu bây giờ A nhanh hơn B: vA > wB
+The wall's e (f here): f > ⑥0	e của tường (ở đây là f): f > ⑥0
+Again if f >	Gặp lại nếu f >
+f is from 0 to 1	f từ 0 đến 1
+Meet again if	Gặp lại nếu
+The same speed the same way: never closer	Cùng tốc độ, cùng chiều: không bao giờ gần hơn
+This is true: they meet again	Điều này đúng: chúng gặp lại nhau
+This is not true: they do not meet again	Điều này không đúng: chúng không gặp lại nhau
+Yes: A and B meet again	Có: A và B gặp lại nhau
+No: they don't meet again	Không: chúng không gặp lại nhau
+(e is from 0 to 1)	(e từ 0 đến 1)
+Where they meet again	Chúng gặp lại ở đâu
+B reaches the wall after ⑥0÷(⑥1) = ⑥2 s	B đến tường sau ⑥0÷(⑥1) = ⑥2 s
+A has gone vA×that = ⑥0, so it is ⑥1-(⑥0) = ⑥2 from the wall	A đã đi vA×thời gian đó = ⑥0, nên nó cách tường ⑥1-(⑥0) = ⑥2
+They close at vA+B's speed back = ⑥0	Chúng lại gần nhau với vA+tốc độ B bật lại = ⑥0
+so they meet after ⑥0÷(⑥1) = ⑥2 s more	nên chúng gặp nhau sau thêm ⑥0÷(⑥1) = ⑥2 s
+B has come back (⑥0)×(⑥1) = ⑥2	B đã bật lại được (⑥0)×(⑥1) = ⑥2
+From the wall	Cách tường
+Time after the first hit	Thời gian sau lần chạm đầu
+The velocity before, as a\nvector: 3\x7f\x50-4J	Vận tốc trước, dạng\nvectơ: 3\x7f\x50-4J
+The wall's direction, or both\nvelocities to find it	Hướng của tường, hoặc cả hai\nvận tốc để tìm nó
+The wall's direction	Hướng của tường
+The change of velocity is at right angles to a smooth wall	Độ biến thiên vận tốc vuông góc với tường nhẵn
+Swap the parts and change one sign: along \x070	Đổi chỗ hai phần và đổi dấu một phần: dọc theo \x070
+The wall is along	Tường dọc theo
+The wall's direction: not 0	Hướng của tường: khác 0
+Along the wall and into it	Dọc theo tường và vào tường
+w = \x070 is along the wall; w.w = ⑥0	w = \x070 dọc theo tường; w.w = ⑥0
+Along it: (⑥0÷⑥1)w = \x070	Dọc theo tường: (⑥0÷⑥1)w = \x070
+Into it: the rest, \x070	Hướng vào tường: phần còn lại, \x070
+Away from it: the rest, \x070	Rời xa tường: phần còn lại, \x070
+Smooth: the part along the wall does not change	Nhẵn: phần dọc theo tường không đổi
+It moves along the wall, so it\ndoes not hit it	Nó chuyển động dọc theo tường,\nnên không va vào tường
+The part along the wall changes:\ncheck the velocities	Phần dọc theo tường bị thay đổi:\nhãy xem lại các vận tốc
+After, away from it: v-(along) = \x070	Sau, rời xa tường: v-(phần dọc) = \x070
+That is -e×the part into it: e = ⑥0	Đó là -e×phần hướng vào tường: e = ⑥0
+After, away from it: -e×that = \x070	Sau, rời xa tường: -e×phần đó = \x070
+Before, into it: that÷(-e) = \x070	Trước, hướng vào tường: phần đó÷(-e) = \x070
+Speed, angle, energy	Tốc độ, góc, năng lượng
+Speed before	Tốc độ trước
+Angle with the wall before	Góc với tường trước
+Kinetic energy: before ①1②2③m×⑥0, after ①1②2③m×⑥1	Động năng: trước ①1②2③m×⑥0, sau ①1②2③m×⑥1
+Part lost = ⑥0	Phần bị mất = ⑥0
+Fraction of energy lost	Tỉ lệ năng lượng bị mất
