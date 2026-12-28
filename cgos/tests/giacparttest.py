@@ -163,6 +163,7 @@ def closed():
 def memory():
     """Most of the heap taken by a block of ours, so that giac can't start (176 KB of variables, 128 KB to begin with), or can but has no more"""
     eq, r = press(cmd('SOLVE') + 'XTT SQUARE MINUS 9 SHIFT LPAR 0 EXE wait=1500'), []       # (the symbolic maths is open then)
+    eq = [call('parts_close_one')] * 14 + eq        # (V210PACK: Casio's apps, which HOME opened ahead, would be closed for it and give their memory back)
     most = int(re.search(r'heap free \d+ largest (\d+)', A.drv('load=' + state(), *CALC, *eq, 'heap=%x' % LD1_START))[1])
     for left, what in ((200 << 10, 'too little memory to start it'), (420 << 10, 'enough to start it and not much more')):
         s, take = [pic() for _ in range(2)], call('kmalloc', most - left, '_ld1')
