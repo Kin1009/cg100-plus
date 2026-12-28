@@ -92,7 +92,7 @@ order	cấp
 expression	biểu thức
 from	từ
 command	lệnh
-fraction	phân thức
+fraction	phần
 equation	phương trình
 form	dạng
 right side	vế phải
@@ -1016,7 +1016,7 @@ Your Own File	Tệp của bạn
 Solid (least power)	Màu đen (ít tốn pin nhất)
 Your Screen (no animation)	Màn hình hiện tại (không hoạt hình)
 Start-up Animation	Hoạt hình khởi động
-Shape	Hình:
+Shape	Hình
 The calculator's own screen	Màn hình gốc của máy
  (size: + and -)	 (cỡ: + và -)
 while Power Mode is Battery Saver	khi Chế độ nguồn là Tiết kiệm pin
@@ -3049,7 +3049,7 @@ Add files	Thêm tệp
 [OK]:Next	[OK]:Tiếp
 Find Previous	Tìm lùi
 (cut: over 64 KB)	(bị cắt: quá 64 KB)
-Given	Cho:
+Given	Cho
 Learn	Học
 This note is empty.	Ghi chú này trống.
 Contents	Mục lục
@@ -3184,7 +3184,7 @@ Statistics Help	Trợ giúp thống kê
 Binomial Tables	Bảng nhị thức
 Stats in Words	Diễn đạt thống kê
 Numtrial	Số lần n
-DisplayZ	Hiện Z:
+DisplayZ	Hiện Z
 L.List	DS dưới
 U.List	DS trên
 List[1~26]:	DS[1~26]
@@ -3536,7 +3536,7 @@ mile	dặm
 Alpha	Alpha
 Select Category	Chọn nhóm
 Point Coordinates	Tọa độ điểm
-Test	Phép KĐ:
+Test	Phép KĐ
 1st Derivative (d/d\x90)	Đạo hàm cấp 1 (d/d\x90)
 2nd Derivative (d²/d\x90²)	Đạo hàm cấp 2 (d²/d\x90²)
 Integration (∫)	Tích phân (∫)
@@ -4231,13 +4231,13 @@ at %s	tại %s
 (Line)	(Đường thẳng)
 (days)	(ngày)
 (empty)	(trống)
-Find %s	Tìm %s:
+Find %s	Tìm %s
 1st higher	Số thứ nhất cao hơn
 Two equations for %s and %s	Hai phương trình với %s và %s
 H0: median = %s	H0: trung vị = %s
 H1: median ≠ %s	H1: trung vị ≠ %s
-%s (acute)	%s (góc nhọn)=
-%s (obtuse)	%s (góc tù)=
+%s (acute)	%s (góc nhọn)
+%s (obtuse)	%s (góc tù)
 C acute	C nhọn
 C obtuse	C tù
 Max volume	Thể tích lớn nhất
@@ -4762,7 +4762,7 @@ Insufficient evidence to suggest\na correlation between\n___ and ___	Không đ�
 It is	Đó là
 It is a	Đó là
 X is	X là
-SD is	SD là:
+SD is	SD là
 G is at	G ở
 a is	a là
 s is	s là
@@ -4777,7 +4777,7 @@ No.	Số
 To	Đến
 At	Tại
 Do	Làm
-Is	Là:
+Is	Là
 (if no x)	(nếu không có x)
 Third event	Biến cố thứ ba
 At A	Tại A
@@ -5045,7 +5045,7 @@ Write as: the acceleration as	Viết dạng: gia tốc dưới dạng
 Linked Rates	Tốc độ liên quan
 DE: Linked Rates	PTVP: tốc độ kéo theo
 Formula: one quantity from\nanother, e.g. V=πH² (letters)	Công thức: đại lượng này theo\nđại lượng kia, ví dụ V=πH²
-Rate known for	Đã biết v của:
+Rate known for	Đã biết v của
 Rate known for: the letter\nwhose rate is given, e.g. V	Đã biết tốc độ của: chữ có\ntốc độ đã cho, ví dụ V
 Its rate	Tốc độ của nó
 Its rate: how fast it changes\nwith time T, e.g. 5	Tốc độ của nó: thay đổi nhanh\nthế nào theo T, ví dụ 5
@@ -5078,7 +5078,7 @@ Form: the answer's shape, with\nletters, e.g. K ln A or A+B√2\n(empty: the exa
 Mean Value	Giá trị trung bình
 f(x): the function	f(x): hàm số
 From, To: the interval	Từ, đến: khoảng
-Show it is	CM nó bằng=
+Show it is	CM nó bằng
 Show it is: the answer the\nquestion gives (empty: none)	Chứng minh nó bằng: đáp án\nđề cho (trống: không có)
 RMS Value	Giá trị hiệu dụng
 Bracket	Dấu ngoặc
@@ -5266,27 +5266,27 @@ R: the normal reaction	R: phản lực pháp tuyến
 F: the friction	F: lực ma sát
 α: P's angle above the slope\n(empty: 0)	α: góc của P phía trên mặt\nnghiêng (trống: 0)
 Weight: in newtons, when the\nmass is not given	Trọng lượng: tính bằng niutơn,\nkhi không cho khối lượng
-Moving	Hướng:
+Moving	Hướng
 Moving: friction acts against it.\nFrom rest: the way it goes is found	Chuyển động: ma sát ngược chiều.\nTừ nghỉ: máy tìm chiều chuyển động
 From rest	Từ đứng yên
 Up the slope	Lên dốc
 Down the slope	Xuống dốc
-Given as	Dạng:
+Given as	Dạng
 Given as: masses in kg, or\nweights in newtons (4g too)	Cho dạng: khối lượng theo kg,\nhoặc trọng lượng theo N (cả 4g)
 Masses (kg)	Khối lượng (kg)
 Weights (N)	Trọng lượng (N)
 Fill in what is given; the\nrest are found	Điền những gì đã cho; máy\ntìm phần còn lại
-Beam's mass	KL của thanh=
+Beam's mass	KL của thanh
 The beam, rod or plank: uniform,\nso its weight is at its middle	Thanh hoặc tấm ván: đồng chất,\nnên trọng lực đặt ở chính giữa
 Support 1	Gối đỡ 1
 How far each support (pivot,\nstring) is from its end; one\nsupport: leave the other empty	Mỗi gối đỡ (trục, dây) cách đầu\nthanh bao xa; chỉ một gối: để\ntrống ô kia
 (m from left)	(m từ bên trái)
 Support 2	Gối đỡ 2
 (m from right)	(m từ bên phải)
-Load 1 mass	KL vật 1=
+Load 1 mass	KL vật 1
 Loads: objects on the beam\n(empty: none)	Các vật đặt trên thanh\n(trống: không có)
 Load 1 at	Vật 1 tại
-Load 2 mass	KL vật 2=
+Load 2 mass	KL vật 2
 Load 2 at	Vật 2 tại
 Reaction 1	Phản lực 1
 Reactions (or tensions) in N;\nabout to tilt: 0 at the other\nsupport	Phản lực (hoặc lực căng) theo N;\nsắp nghiêng: 0 ở gối đỡ kia
@@ -5308,7 +5308,7 @@ V: the landing speed	V: tốc độ khi chạm đất
 Lands at height	Rơi tại độ cao
 Caught, or lands, at a height\nabove the ground (h: the\nheight it starts at)	Bị bắt hoặc rơi ở một độ cao so\nvới mặt đất (h: độ cao lúc ném)
 At t: where it is then, and\nhow fast (empty: none)	Tại t: vật ở đâu và nhanh thế\nnào lúc đó (trống: không)
-Catcher from t	Đuổi từ t=
+Catcher from t	Đuổi từ t
 Someone runs from rest to\ncatch it: when they set off	Có người chạy từ trạng thái\nnghỉ để bắt: họ xuất phát lúc nào
 At height	Tại độ cao
 At height: how fast it moves\nthere (empty: none)	Tại độ cao: tốc độ của vật ở đó\n(trống: không)
@@ -5404,7 +5404,7 @@ Curve: its equation as printed,\ne.g. x²-3x	Đường cong: phương trình nh�
 At x: A's x; B's is x+h\n(empty: any x, for dy/dx)	Tại x: x của A; của B là x+h\n(trống: x bất kì, để ra dy/dx)
 (empty: any x)	(trống: x bất kì)
 Percentage Error	Sai số phần trăm
-Approximation	Gần đúng=
+Approximation	Gần đúng
 Approximation: the value found\nby the model or method	Giá trị gần đúng: tính từ mô\nhình hoặc phương pháp
 True value	Giá trị đúng
 True value: the exact one	Giá trị đúng: giá trị chính xác
@@ -5422,10 +5422,10 @@ Binomial Distribution	Phân phối nhị thức
 X~B(n, p): n trials, p the\nprobability of each (empty: found\nfrom the mean, variance below)	X~B(n, p): n phép thử, p xác suất\nmỗi lần (trống: tìm từ trung\nbình, phương sai ở dưới)
 Find P(X...) for (empty: none)	Tìm P(X...) với (trống: không)
 P(a≤X≤b) (empty: none)	P(a≤X≤b) (trống: không)
-Mean given	TB đã cho=
+Mean given	TB đã cho
 Mean, variance given: to find n\nor p (SD 1.5: type 1.5²)	Trung bình, phương sai đã cho: để\ntìm n hoặc p (độ lệch 1.5: gõ 1.5²)
-Variance given	P.sai đã cho=
-Same on each of	Giống nhau, lần=
+Variance given	P.sai đã cho
+Same on each of	Giống nhau, lần
 Same on each of: 5 for "at least\n3 on each of the 5 days"	Như nhau ở mỗi lần: 5 cho "ít\nnhất 3 trong mỗi ngày của 5 ngày"
 Correlation Hypothesis Test	Kiểm định tương quan
 Correlation Test	Kiểm định tương quan
@@ -5469,7 +5469,7 @@ u: the start velocity	u: vận tốc đầu
 t: for v=u+at (empty: none)	t: cho v=u+at (trống: không)
 Connected Particles: Pulley	Hệ vật nối nhau: ròng rọc
 Connected Particles	Hệ vật nối nhau
-Set-up	Bố trí:
+Set-up	Bố trí
 Set-up: as in the diagram	Cách bố trí: như hình vẽ
 Pulley: both hang	Ròng rọc: cùng treo
 Pulley: one on a table	Ròng rọc: 1 vật trên bàn
@@ -5480,7 +5480,7 @@ m1: falls, is on the table (or\nslope), or is in front; a letter\nif not given	m
 a, T: empty to find them	a, T: để trống để tìm
 μ: friction on the table, slope\n(tow bar: under both)	μ: ma sát trên bàn, dốc\n(thanh kéo: dưới cả hai)
 (empty: smooth)	(trống: trơn)
-Driving force	Lực kéo=
+Driving force	Lực kéo
 Tow bar: the driving force or\npull, the resistance on each	Thanh kéo: lực kéo của động cơ,\nlực cản lên mỗi vật
 (tow bar only)	(chỉ thanh kéo)
 Resistance m₁	Lực cản m₁
@@ -5504,10 +5504,10 @@ g: for gf(x) and fg(x)\n(empty: only f)	g: để tìm gf(x) và fg(x)\n(trống:
 (empty: only f)	(trống: chỉ có f)
 Range of	Tập giá trị của
 Range of: and its inverse	Tập giá trị của: và hàm ngược
-Show inverse	CM hàm ngược=
+Show inverse	CM hàm ngược
 The form the question gives,\nto check (empty: none)	Dạng đề cho, để kiểm tra\n(trống: không có)
 Discriminant: How Many Roots	Biệt thức: có mấy nghiệm
-Quadratic	Tam thức bậc 2:
+Quadratic	Tam thức bậc 2
 The quadratic in x; a letter\nstays, e.g. x²-6x+k=0	Tam thức theo x; giữ nguyên chữ,\nví dụ x²-6x+k=0
 Roots: what the question says	Nghiệm: đề nói gì
 Two different real roots	Hai nghiệm phân biệt
@@ -5581,7 +5581,7 @@ Points and Shapes	Điểm và hình
 Position vectors as printed:\ni+2j-k, or (1,2,-1)	Vectơ vị trí như đề:\ni+2j-k, hoặc (1,2,-1)
 A, B, C: are they in one line?	A, B, C: có thẳng hàng không?
 A, B, C, D: parallelogram,\nrhombus, trapezium?	A, B, C, D: hình bình hành,\nhình thoi, hình thang?
-AB parallel to	AB song song=
+AB parallel to	AB song song
 A direction: is AB parallel to\nit? A letter in A or B is found	Một hướng: AB có song song với nó?\nTìm được một chữ trong A hoặc B
 Transformations of a Graph	Biến đổi đồ thị
 f(x): the old curve, if printed	f(x): đường cong cũ, nếu đề cho
@@ -5659,7 +5659,7 @@ Frequency: of each value, in\nthe same order	Tần số: của mỗi giá trị,
 n: how many values	n: có bao nhiêu giá trị
 Σx, Σx²: the sums the question\ngives (or Σ(x-\xc2)² below)	Σx, Σx²: các tổng đề cho\n(hoặc Σ(x-\xc2)² ở dưới)
 Mean, SD: when the question\ngives them	Trung bình, độ lệch chuẩn: khi\nđề cho
-Outlier	Ngoại lệ:
+Outlier	Ngoại lệ
 Outlier: the question's own rule\nfor one	Giá trị ngoại lệ: quy tắc của đề
 over 2 SD from the mean	hơn 2 SD từ TB
 over 3 SD from the mean	hơn 3 SD từ TB
@@ -5669,17 +5669,17 @@ Quartiles, median: when the\nquestion gives them	Tứ phân vị, trung vị: kh
 (from data)	(từ số liệu)
 Other mean	Trung bình kia
 Other: a second group, to\ncompare the two, in sentences	Kia: nhóm thứ hai, để so sánh\nhai nhóm bằng lời
-Other SD	SD kia=
+Other SD	SD kia
 Model: a Formula Given	Mô hình: cho công thức
 Model: Formula Given	Mô hình: có công thức
 Formula: as printed, with its\nconstant's letter, e.g.\nθ=20(11-10e^(-kt))	Công thức: như đề, có chữ của\nhằng số, ví dụ\nθ=20(11-10e^(-kt))
-Fact: time	Dữ kiện: t=
+Fact: time	Dữ kiện: t
 Fact: a time and the value then,\nto find the constant (k)	Dữ kiện: một thời điểm và giá trị\nlúc đó, để tìm hằng số (k)
 value then	giá trị lúc đó
-Fact 2: time	Dữ kiện 2: t=
+Fact 2: time	Dữ kiện 2: t
 Fact 2: only with two letters\nto find (the start is time 0)	Dữ kiện 2: chỉ khi phải tìm hai\nchữ (lúc đầu là thời điểm 0)
 Value at time	Giá trị tại lúc
-Time for value	t để đạt trị=
+Time for value	t để đạt trị
 Within	Cách giới hạn
 Within: the time until it is this\nclose to its limit (maximum or\nminimum)	Cách giới hạn: thời gian cho đến\nkhi gần giới hạn như vậy (lớn\nnhất hoặc nhỏ nhất)
 Rate at time	Tốc độ tại lúc
@@ -5885,7 +5885,7 @@ Moved by: a translation, (2,-3)	Tịnh tiến theo: vectơ (2,-3)
 Matrix row 1	Ma trận hàng 1
 Matrix: the transformation of\nthe curve, its rows: 2,0	Ma trận: phép biến hình của đường\ncong, các hàng: 2,0
 Matrix row 2	Ma trận hàng 2
-Second curve	Đường thứ hai:
+Second curve	Đường thứ hai
 Second curve: to find what\nmoves the first to it	Đường cong thứ hai: để tìm phép\nđưa đường thứ nhất đến nó
 Point on it	Điểm trên nó
 Point: for the tangent and the\nnormal there, (4,3) or\n(5cos T,3sin T)	Điểm: để tìm tiếp tuyến và pháp\ntuyến ở đó, (4,3) hoặc\n(5cos T,3sin T)
@@ -5910,7 +5910,7 @@ y: the function in x (empty:\ntype its values below)	y: hàm số của x (trố
 (empty: y values)	(trống: giá trị y)
 Strips, or ordinates (one\nmore than the strips)	Số dải, hoặc số tung độ (hơn số\ndải một đơn vị)
 or ordinates	hoặc số tung độ
-or its y values	hoặc các y:
+or its y values	hoặc các y
 The y values of a table, in\norder: 1.2,3.4,5	Các giá trị y trong bảng, theo\nthứ tự: 1.2,3.4,5
 Further: Euler's Method	Nâng cao: phương pháp Euler
 Euler's Method	Phương pháp Euler
@@ -5967,7 +5967,7 @@ Surface: in x, Y, Z (ALPHA),\ne.g. Z=x²Y-3Y or\nx²+Y²-Z²=4	Mặt: theo x, Y,
 Point: on the surface, (1,2,3)\nor its x and y (1,2)	Điểm: trên mặt, (1,2,3)\nhoặc chỉ x và y (1,2)
 Normal: the direction wanted,\n(2,1,-1); of a plane\n2x+y-z=3 it is (2,1,-1)	Pháp tuyến: hướng cần có,\n(2,1,-1); của mặt phẳng\n2x+y-z=3 là (2,1,-1)
 Section x=2 or Y=1;\ncontour Z=3	Mặt cắt x=2 hoặc Y=1;\nđường mức Z=3
-Change in x, y	Độ dời x, y:
+Change in x, y	Độ dời x, y
 Small changes: 0.1,-0.2 for\nthe change in z	Thay đổi nhỏ: 0.1,-0.2 để tìm\nthay đổi của z
 Further: Groups, Cayley Table	Nâng cao: nhóm, bảng Cayley
 Groups	Nhóm
@@ -6055,7 +6055,7 @@ dy/dx: in x and Y	dy/dx: theo x và Y
 The values given at the start:\nx, y and dy/dx there	Các giá trị cho lúc đầu:\nx, y và dy/dx ở đó
 dy/dx there	dy/dx ở đó
 (for d²y/dx²)	(cho d²y/dx²)
-Estimate y at x	Tính y tại x=
+Estimate y at x	Tính y tại x
 Further: Leibnitz's Theorem	Nâng cao: công thức Leibnitz
 Leibnitz's Theorem	Công thức Leibnitz
 u, v: y is u×v. The power of\nx is best as v:\nu=e^(3x), v=x²	u, v: y là u×v. Nên chọn v là\nlũy thừa của x:\nu=e^(3x), v=x²
@@ -6118,7 +6118,7 @@ x\xe7\x30, x₁: the values to start with\n(a and b of the interval)	x\xe7\x30, 
 Steps: how many times	Số bước: lặp bao nhiêu lần
 (empty: until it settles)	(trống: đến khi ổn định)
 (empty: the best one)	(trống: giá trị tốt nhất)
-Decimal places	Số thập phân=
+Decimal places	Số thập phân
 Decimal places wanted: 3, or\nthe greatest error: 0.001	Số chữ số thập phân cần: 3, hoặc\nsai số lớn nhất: 0.001
 (empty: 5)	(trống: 5)
 Further: Ratio of Differences	Nâng cao: tỉ số các hiệu
@@ -6163,8 +6163,8 @@ Error of a value	Sai số của một giá trị
 Rounding or chopping	Làm tròn hoặc cắt bỏ
 Error in f(x)	Sai số của f(x)
 Exact	Giá trị đúng
-Approximate	Gần đúng=
-Numbers added	Số các số=
+Approximate	Gần đúng
+Numbers added	Số các số
 How many rounded numbers are\nadded up	Cộng bao nhiêu số đã làm tròn
 x and the most it can be out by:\n2.5 and 0.05	x và sai lệch lớn nhất của nó:\n2.5 và 0.05
 Error in x	Sai số của x
@@ -6185,7 +6185,7 @@ Population: does the question\nsay it is Normal?	Tổng thể: đề có nói l�
 not said	không nói
 (empty: 95)	(trống: 95)
 \xe5\xbe: the software's interval is\nmean \xe5\xbe this (fill in Mean too)	\xe5\xbe: khoảng của phần mềm là trung\nbình \xe5\xbe số này (điền cả Trung bình)
-Claimed	Giá trị nêu=
+Claimed	Giá trị nêu
 Claimed: the value; is it in the\ninterval?	Giá trị được nêu: có nằm trong\nkhoảng không?
 Lower end	Đầu dưới
 Lower, Upper end: the interval\nwhen it is given, to find the\nmean and SD (or n)	Đầu dưới, đầu trên: khi đề cho\nkhoảng, để tìm trung bình và độ\nlệch (hoặc n)
@@ -6194,7 +6194,7 @@ Width at most	Độ rộng tối đa
 Width at most: the smallest n\nfor an interval this narrow	Độ rộng tối đa: n nhỏ nhất để\nkhoảng hẹp như vậy
 Further: t Test, Wilcoxon Test	Nâng cao: kiểm định t, Wilcoxon
 t Test, Wilcoxon Test	Kiểm định t, Wilcoxon
-H0: mean, median	H0: TB, trung vị=
+H0: mean, median	H0: TB, trung vị
 H0: the value to test (pairs:\n0, no difference)	H0: giá trị cần kiểm định (cặp: 0,\nkhông có chênh lệch)
 H1: < less, > exceeds, more,\n≠ different	H1: < nhỏ hơn, > lớn hơn,\n≠ khác
 Test: the question's, or found\nfrom the plot and p-value below\n(neither given: t test)	Kiểm định: đề nêu, hoặc chọn theo\nđồ thị và giá trị p ở dưới (không\ncho gì: kiểm định t)
@@ -6203,7 +6203,7 @@ t test	kiểm định t
 Normal (z) test	chuẩn (z)
 Wilcoxon test	Wilcoxon
 p-value: of the test for\nNormality (Kolmogorov-Smirnov)	Giá trị p: của kiểm định tính chuẩn\n(Kolmogorov-Smirnov)
-Normal plot	Đồ thị:
+Normal plot	Đồ thị
 Normal probability plot: are\nits points nearly in a line?	Đồ thị xác suất chuẩn: các điểm có\ngần thẳng hàng không?
 not given	không cho
 nearly straight	gần thẳng
@@ -6225,7 +6225,7 @@ First x: the x of the first\nobserved number	x đầu tiên: x của số quan s
 (empty: 0, geometric 1)	(trống: 0, hình học 1)
 n: of B(n, p), the tries in\neach go	n: của B(n, p), số phép thử\nmỗi lượt
 (binomial only)	(chỉ nhị thức)
-p, or mean	p, hoặc TB=
+p, or mean	p, hoặc TB
 p, or mean: when the question\ngives it	p, hoặc trung bình: khi đề cho
 Last class	Nhóm cuối
 Last class: 5 or more, or 5\nonly	Nhóm cuối: từ 5 trở lên, hay\nchỉ 5
@@ -6239,7 +6239,7 @@ x data	Số liệu x
 x, y data: commas between, y\nin the same order as x	Số liệu x, y: cách nhau bằng dấu\nphẩy, y theo cùng thứ tự với x
 y data	Số liệu y
 Estimate: from the line	Ước lượng: từ đường hồi quy
-Estimate x at y	Tính x tại y=
+Estimate x at y	Tính x tại y
 Residual at	Phần dư tại
 Residual: a point of the data,\ne.g. 3,7.2	Phần dư: một điểm số liệu,\nví dụ 3,7.2
 Level: of the hypothesis test\nof r, e.g. 5	Mức ý nghĩa: của kiểm định r,\nví dụ 5
@@ -6247,9 +6247,9 @@ Level: of the hypothesis test\nof r, e.g. 5	Mức ý nghĩa: của kiểm địn
 Further: RSS, Line from Sxx	Nâng cao: RSS, đường từ Sxx
 Sxx, Sxy and RSS	Sxx, Sxy và RSS
 What the question gives; the\nrest empty	Những gì đề cho; còn lại để trống
-Mean of x	TB của x=
+Mean of x	TB của x
 The means: to find the line	Các trung bình: để tìm đường
-Mean of y	TB của y=
+Mean of y	TB của y
 The line y	Đường hồi quy y
 If it is given: 3.1+0.7x	Nếu đề cho: 3.1+0.7x
 RSS: residual sum of squares	RSS: tổng bình phương phần dư
@@ -6271,30 +6271,30 @@ H1: < negative, > positive,\n≠ any association	H1: < âm, > dương,\n≠ có 
 Level: of the hypothesis test,\ne.g. 5	Mức ý nghĩa: của kiểm định,\nví dụ 5
 Further: Total of Normal Values	Nâng cao: tổng các biến chuẩn
 Normal Values Added	Cộng các biến chuẩn
-Each is	Mỗi cái:
+Each is	Mỗi cái
 Each is: Normally distributed,\nor not said and n is large\n(Central Limit Theorem)	Mỗi cái: phân phối chuẩn, hoặc đề\nkhông nói và n lớn (định lí giới\nhạn trung tâm)
 not Normal, n large	khác chuẩn, n lớn
 Find: what the probability is\nabout	Tìm: xác suất của đại lượng nào
 total A+B+C	tổng A+B+C
 A less than B+C	A nhỏ hơn B+C
 mean of A's sample	trung bình mẫu của A
-Mean, SD of A	TB, SD của A:
+Mean, SD of A	TB, SD của A
 Mean, SD: with a comma, 3.1,0.03\nor as the question has it:\nN(25,4) B(9,0.3) Po(3) U(0,6)	Trung bình, độ lệch: có dấu phẩy,\n3.1,0.03 hoặc như đề viết:\nN(25,4) B(9,0.3) Po(3) U(0,6)
 How many A	Bao nhiêu A
 How many: 10 sheets, or the 10\nin 10A (-2 for the 2 in X-2Y)	Bao nhiêu: 10 tờ, hoặc số 10 trong\n10A (-2 cho số 2 trong X-2Y)
-Mean, SD of B	TB, SD của B:
+Mean, SD of B	TB, SD của B
 B, C, D: other kinds of item	B, C, D: các loại vật khác
 How many B	Bao nhiêu B
-Mean, SD of C	TB, SD của C:
+Mean, SD of C	TB, SD của C
 How many C	Bao nhiêu C
-Mean, SD of D	TB, SD của D:
+Mean, SD of D	TB, SD của D
 How many D	Bao nhiêu D
 They are: 10 different items,\nor one item cut, repeated or\nmultiplied	Chúng là: 10 vật khác nhau, hoặc\nmột vật được cắt, lặp lại hoặc\nnhân lên
 separate items	các vật riêng
 one item, times it	một vật, nhân lên
 From, To: at least 9.4 is From,\nless than 31 is To	Từ, đến: ít nhất 9.4 là Từ,\nnhỏ hơn 31 là Đến
 Probability: given, to find the\nvalue with it below (0.5: the\nmedian)	Xác suất: đã cho, để tìm giá trị\ncó xác suất đó ở dưới (0.5:\ntrung vị)
-Mean of n	TB của n=
+Mean of n	TB của n
 Mean of n: the mean of this\nmany values of the total	Trung bình của n: trung bình của\nbấy nhiêu giá trị của tổng
 Exactly: P(total=5), when they\nare all counts: B(6,0.4) Po(3)	Đúng bằng: P(tổng=5), khi tất cả\nlà số đếm: B(6,0.4) Po(3)
 Further: Uniform Distribution	Nâng cao: phân phối đều
@@ -6312,9 +6312,9 @@ Mean from	Trung bình từ
 Mean from, to: P(Y>26) is from\n26	Trung bình từ, đến: P(Y>26) là\ntừ 26
 Mean to	Trung bình đến
 P(X<...), P(X>...): with letters\ntoo, e.g. (N+25)/2	P(X<...), P(X>...): có thể có chữ,\nví dụ (N+25)/2
-Split: values	Chia: số trị=
+Split: values	Chia: số trị
 Split at, with more values: 3\nrolls, 1 of them below it and\n2 above	Chia tại, với nhiều giá trị hơn: 3\nlần gieo, 1 lần dưới và 2 lần\ntrên
-how many below	số ở dưới=
+how many below	số ở dưới
 SDs from mean	Cách trung bình
 SDs from mean: P(X is further\nthan this many SDs from it);\n1/2 for 2(X-μ)÷σ>1	Cách trung bình: P(X cách trung\nbình hơn bấy nhiêu độ lệch);\n1/2 cho 2(X-μ)÷σ>1
 Further: pdf f(x), cdf F(x)	Nâng cao: mật độ f(x), phân phối F(x)
@@ -6328,7 +6328,7 @@ Next part	Phần tiếp
 Next part: when it has another\nformula from there on	Phần tiếp: khi từ đó trở đi có\ncông thức khác
 E(X) given	E(X) đã cho
 E(X): when it is given, to find\ntwo letters	E(X): khi đề cho, để tìm hai chữ
-Check median	Thử trung vị=
+Check median	Thử trung vị
 Check: verify that the median\nis this	Kiểm tra: trung vị có đúng là\nsố này
 P: x from	P: x từ
 P: a probability, P(1<X<2)	P: một xác suất, P(1<X<2)
@@ -6388,7 +6388,7 @@ has a mean (Poisson)	có trung bình (Poisson)
 has probability p	có xác suất p
 Tries each	Số lần thử
 Tries each: n, how many times\neach one tries	Số lần thử: n, mỗi người thử bao\nnhiêu lần
-p (or mean)	p (hoặc TB)=
+p (or mean)	p (hoặc TB)
 p: the probability for each\ntry	p: xác suất của mỗi lần thử
 Counts if	Tính nếu
 Counts if: at least once is at\nleast 1	Tính nếu: ít nhất một lần là\nít nhất 1
@@ -6406,7 +6406,7 @@ Rows in all	Tổng số hàng
 Rows in all: how many times it\nwas simulated, e.g. 100	Tổng số hàng: đã mô phỏng bao nhiêu\nlần, ví dụ 100
 Further: Test, Type I and II	Nâng cao: sai lầm loại I và II
 Test, Type I and II	KĐ, sai lầm I và II
-Test of	KĐ của:
+Test of	KĐ của
 Test of: what H0 is about	Kiểm định về: H0 nói về gì
 Poisson mean λ	Poisson λ
 Binomial p	Nhị thức p
@@ -6478,12 +6478,12 @@ t, pooled variance	t, phương sai gộp
 Normal (z): σ known or large	Chuẩn z: biết σ, n lớn
 X data	Số liệu X
 X, Y: the two samples, or n,\nmean and variance of each	X, Y: hai mẫu, hoặc n, trung bình\nvà phương sai của mỗi mẫu
-Mean of X	TB của X=
-Variance of X	P.sai của X=
+Mean of X	TB của X
+Variance of X	P.sai của X
 Variance: s², or σ² if known	Phương sai: s², hoặc σ² nếu biết
 Y data	Số liệu Y
-Mean of Y	TB của Y=
-Variance of Y	P.sai của Y=
+Mean of Y	TB của Y
+Variance of Y	P.sai của Y
 H0: X-Y mean	H0: hiệu X-Y
 H0: the difference of the means	H0: hiệu hai trung bình
 (empty: 0, the same)	(trống: 0, bằng nhau)
@@ -6495,7 +6495,7 @@ Rank-sum: two separate samples.\nSign: one sample, or pairs	Tổng hạng: hai m
 Wilcoxon rank-sum	Wilcoxon, tổng hạng
 Sign test	Kiểm định dấu
 X, Y: the values, commas\nbetween, or the counts below	X, Y: các giá trị, cách nhau bằng\ndấu phẩy, hoặc số đếm ở dưới
-Median in H0	Trung vị H0=
+Median in H0	Trung vị H0
 W, or number +	W, hoặc số dấu +
 When there is no data: the rank\nsum of the smaller sample; or\nhow many are above	Khi không có số liệu: tổng hạng của\nmẫu nhỏ hơn; hoặc bao nhiêu cái\nở trên
 m, n: how many in the smaller\nsample, and in the other	m, n: có bao nhiêu trong mẫu nhỏ\nhơn, và trong mẫu kia
@@ -6513,7 +6513,7 @@ F(x): the cumulative function,\nx/A when X is uniform, 0 to A	F(x): hàm phân p
 Least x	x nhỏ nhất
 Greatest x	x lớn nhất
 n: a number, or N	n: một số, hoặc N
-How many of each	Mỗi loại mấy:
+How many of each	Mỗi loại mấy
 2,N-2: that many with each\nmultiplier. With a,b= in R: r is\n1 to this	2,N-2: bấy nhiêu cái với mỗi hệ\nsố. Với a,b= theo R: r từ 1 đến\nsố này
 Further: Explain, Comment	Nâng cao: giải thích, nhận xét
 Explain, Comment	Giải thích, nhận xét
@@ -6546,9 +6546,9 @@ Energy: work and moments too	Năng lượng: cả công và moment
 Angular speed or frequency	Tốc độ góc hoặc tần số góc
 Stiffness	Độ cứng
 Of a spring: force for each metre	Của lò xo: lực cho mỗi mét
-Mass÷length	KL÷độ dài:
+Mass÷length	KL÷độ dài
 Or another letter with its own\ndimensions in M, L, T: I=ML²	Hoặc chữ khác có thứ nguyên riêng\ntheo M, L, T: I=ML²
-No dimensions	Không đơn vị:
+No dimensions	Không đơn vị
 No dimensions: letters that are\nnumbers (one left out is found)	Không thứ nguyên: các chữ là số\n(bỏ sót một chữ thì máy tìm)
 Further: Collision in a Line	Nâng cao: va chạm trên đường thẳng
 Collision in a Line	Va chạm thẳng
@@ -6584,19 +6584,19 @@ Angle, surface	Góc, mặt phẳng
 With a speed: the angle between\nits path and the surface	Có tốc độ: góc giữa đường đi và\nmặt phẳng
 (empty: at 90°)	(trống: 90°)
 For the impulse and the energy	Để tính xung lượng và năng lượng
-Contact time	t tiếp xúc=
+Contact time	t tiếp xúc
 Contact time: for the average\nforce	Thời gian tiếp xúc: để tính lực\ntrung bình
 Falls from h	Rơi từ h
 Dropped from this height	Được thả từ độ cao này
 Rises to h	Nảy lên h
-Energy kept, %	NL còn, %=
+Energy kept, %	NL còn, %
 Its kinetic energy after, as a %\nof before	Động năng sau va chạm, theo % của\nlúc trước
 Stops after	Dừng sau
 Dropped, bouncing until it\nstops: the whole time	Thả rơi, nảy đến khi dừng: tổng\nthời gian
 Filled in (9.8 too): the times of\nthe bounces until it stops	Khi điền (cả 9.8): thời điểm các lần\nnảy cho đến khi dừng
 Further: Another Collision	Nâng cao: va chạm tiếp theo
 Another Collision	Va chạm tiếp theo
-B then hits	B rồi va:
+B then hits	B rồi va
 A hits B. Then B hits a wall,\nor a third ball C	A va vào B. Rồi B va vào tường,\nhoặc quả cầu thứ ba C
 a wall	bức tường
 a third ball C	quả cầu C
@@ -6608,7 +6608,7 @@ e, the wall	e, tường
 e: between B and the wall	e: giữa B và tường
 To the wall	Đến tường
 To the wall: the distance when A\nhits B, to find where they\nmeet again	Đến tường: khoảng cách khi A va vào\nB, để tìm nơi chúng gặp lại
-Mass of C	KL của C=
+Mass of C	KL của C
 C before: u	C trước: u
 e, B and C	e, B và C
 e: between B and C	e: giữa B và C
@@ -6652,12 +6652,12 @@ Ramp's angle	Góc của dốc
 μ: coefficient of friction	μ: hệ số ma sát
 B: hangs from the pulley	B: treo vào ròng rọc
 How far each one moves	Mỗi vật đi được bao xa
-A moves	A đi:
+A moves	A đi
 Up the ramp	Lên dốc
 Down the ramp	Xuống dốc
 Further: Horizontal Circle	Nâng cao: chuyển động tròn ngang
 Horizontal Circle	Chuyển động tròn đều
-Held by	Giữ bởi:
+Held by	Giữ bởi
 Outside a cone: a string from its\ntop. Ring: threaded on a string	Ngoài mặt nón: dây buộc từ đỉnh.\nVòng: xâu vào dây
 String or strings	Dây
 Inside a bowl or cone	Trong bát, nón
@@ -6674,7 +6674,7 @@ Tension, or the bowl's or\ntrack's force	Lực căng, hoặc lực của bát ha
 2nd angle	Góc thứ 2
 A second string: its angle with\nthe vertical (level: 90)	Dây thứ hai: góc với phương thẳng\nđứng (nằm ngang: 90)
 Its tension	Lực căng của nó
-Depth below top	Sâu dưới đỉnh=
+Depth below top	Sâu dưới đỉnh
 How far the circle is below a\ncone's top (a ring: below A)	Đường tròn cách đỉnh nón bao nhiêu\n(vòng: dưới A)
 Hanging mass	Khối lượng treo
 The string goes through a hole\nto this mass, hanging at rest	Dây luồn qua một lỗ đến vật này,\nđang treo đứng yên
@@ -6702,7 +6702,7 @@ At angle: from the downward\nvertical, where it is asked	Tại góc: tính từ 
 Force there	Lực ở đó
 Tension or contact force there,\nto find u (leaves it: 0)	Lực căng hoặc phản lực ở đó, để\ntìm u (rời ra: 0)
 How much more the force at P is\nthan the force where it starts	Lực tại P lớn hơn lực ở điểm xuất\nphát bao nhiêu
-From the	Từ:
+From the	Từ
 Which line At angle= is\nmeasured from	Tại góc= được đo từ đường nào
 Downward vertical	Thẳng đứng xuống
 Horizontal, below	Ngang, ở dưới
@@ -6729,7 +6729,7 @@ A mass; a radius; radius,height;\nor corners (0,0),(4,0),(4,3)	Một khối lư�
 (x,y) or (x,y,z) of the mass, or\nof its centre or flat end	(x,y) hoặc (x,y,z) của khối lượng,\nhoặc của tâm hay mặt phẳng
 (empty: at 0)	(trống: tại 0)
 To the other side (a cone\npointing left): height -	Về phía kia (nón quay sang trái):\nchiều cao -
-Densities	KL riêng:
+Densities	KL riêng
 One for each part: 1,2. A part\ncut away: -1	Mỗi phần một số: 1,2. Phần bị cắt\nbỏ: -1
 (empty: all the same)	(trống: như nhau)
 Hung from	Treo tại
@@ -6744,7 +6744,7 @@ Rod, density varies	Thanh không đều
 In x, e.g. 4-x². About the\ny-axis: x= in Y	Theo x, ví dụ 4-x². Quanh trục y:\nx= theo Y
 Letters too: K	Có thể có chữ: K
 (empty: meets the axis)	(trống: cắt trục)
-Lower curve y	Đường dưới y=
+Lower curve y	Đường dưới y
 Between two curves: the lower	Giữa hai đường cong: đường dưới
 (empty: the x-axis)	(trống: trục x)
 A second curve or line, from\nwhere the first one ends	Đường thứ hai, từ chỗ đường thứ\nnhất kết thúc
@@ -6782,7 +6782,7 @@ Points A to D typed	Gõ điểm A đến D
 Rhombus or square: AC, BD	Hình thoi: AC, BD
 Rectangle: AB, BC	Chữ nhật: AB, BC
 Rhombus: its two diagonals.\nRectangle: its two sides	Hình thoi: hai đường chéo.\nHình chữ nhật: hai cạnh
-Forces on sides	Lực trên cạnh:
+Forces on sides	Lực trên cạnh
 2AB,4BC: 2 N from A to B and\n4 N from B to C	2AB,4BC: 2 N từ A đến B và\n4 N từ B đến C
 Force at A	Lực tại A
 Force at B	Lực tại B
@@ -6833,7 +6833,7 @@ Empty with a point below: the\nleast speed to reach it	Trống và có điểm �
 Empty: every angle, and which\npoints can be reached	Trống: mọi góc, và những điểm nào\ntới được
 (empty: α)	(trống: α)
 A point to hit or pass over:\nhow far across, how high	Điểm cần trúng hoặc bay qua: ngang\nbao xa, cao bao nhiêu
-Range to check	Tầm xa thử=
+Range to check	Tầm xa thử
 Can it get this far along level\nground?	Có bay xa được như vậy trên mặt\nngang không?
 Further: Springs, Elastic Strings	Nâng cao: lò xo, dây đàn hồi
 Springs, Elastic	Lò xo, dây đàn hồi
@@ -6842,7 +6842,7 @@ Modulus of elasticity, in N\n(letters too: 4MG)	Môđun đàn hồi, theo N\n(c�
 Natural length	Độ dài tự nhiên
 Mass: of what hangs from it	Khối lượng: của vật treo vào nó
 Extension: length minus natural\nlength	Độ giãn: độ dài trừ độ dài tự nhiên
-Elastic energy	NL đàn hồi=
+Elastic energy	NL đàn hồi
 What happens to the mass	Điều gì xảy ra với vật
 It stays at rest	Vật đứng yên
 Set moving from rest	Chuyển động từ nghỉ
@@ -6853,7 +6853,7 @@ Pulled along a table	Kéo trên mặt bàn
 Downwards, at the start	Hướng xuống, lúc đầu
 Resistance ÷ v	Lực cản ÷ v
 Resistance 3v: 3	Lực cản 3v: 3
-Top's accel	a của đầu trên=
+Top's accel	a của đầu trên
 Top end moved: its acceleration\nupwards, in T, e.g. KT	Đầu trên di chuyển: gia tốc hướng\nlên, theo T, ví dụ KT
 Stiffness: in N/m, T=kx	Độ cứng: theo N/m, T=kx
 It rests on a smooth slope\n(0: a smooth table)	Nằm trên mặt nghiêng trơn\n(0: mặt bàn trơn)
@@ -6890,7 +6890,7 @@ Start position	Vị trí đầu
 Parallel to	Song song với
 When it moves parallel to this:\n\x7f\x50+J or (1,1)	Khi chuyển động song song với:\n\x7f\x50+J hoặc (1,1)
 When speed	Khi tốc độ
-When size of a	Khi |a|=
+When size of a	Khi |a|
 Start is at t	Lúc đầu là t
 When it has the start velocity\nand position	Khi nó có vận tốc đầu và vị trí đầu
 When it moves at right angles\nto this: \x7f\x50+J or (1,1)	Khi chuyển động vuông góc với:\n\x7f\x50+J hoặc (1,1)
@@ -6909,22 +6909,22 @@ Up or down: its weight is put in\nfor you	Lên hoặc xuống: máy tự thêm t
 Falling	Rơi
 Until v	Đến khi v
 And the work done up to there	Và công thực hiện cho đến lúc đó
-Until accel	Đến khi a=
-Until x or t	Đến x hoặc t=
+Until accel	Đến khi a
+Until x or t	Đến x hoặc t
 Further: Rod, Peg or Hinge	Nâng cao: thanh, chốt hoặc bản lề
 Rod, Peg or Hinge	Thanh, chốt, bản lề
-End A on	Đầu A ở:
+End A on	Đầu A ở
 What the rod's lower or fixed\nend is on	Đầu dưới hoặc đầu cố định của thanh\nđặt ở đâu
 Rough ground	Đất nhám
 A smooth hinge	Bản lề trơn
-Angle, level	Góc với ngang=
+Angle, level	Góc với ngang
 The rod's angle with the\nhorizontal: 25 or tan(θ)=3/4	Góc của thanh với phương ngang:\n25 hoặc tan(θ)=3/4
 Rod's length	Độ dài thanh
 Not given: fill in G and where\nthe peg is	Không cho: điền G và vị trí chốt
 In N; a mass of 3 kg: 3G	Theo N; khối lượng 3 kg: 3G
 A weight hung on it, in N or 2G	Vật nặng treo vào thanh, N hoặc 2G
 (empty: at B)	(trống: tại B)
-Held up by	Đỡ bởi:
+Held up by	Đỡ bởi
 A smooth peg	Chốt trơn
 Angled string	Dây xiên
 Level string	Dây ngang
@@ -6938,13 +6938,13 @@ Or how high the peg is	Hoặc chốt cao bao nhiêu
 μ: to check that it is enough	μ: để kiểm tra có đủ không
 Further: Two Meet in the Air	Nâng cao: hai vật gặp nhau trên không
 Two in the Air	Hai vật trên không
-Mass of P	KL của P=
+Mass of P	KL của P
 P is the lower one	P là vật ở dưới
-P's speed up	P đi lên, v=
-Mass of Q	KL của Q=
+P's speed up	P đi lên, v
+Mass of Q	KL của Q
 Q above P	Q cao hơn P
 How far above P it starts	Lúc đầu cao hơn P bao nhiêu
-Q's speed up	Q đi lên, v=
+Q's speed up	Q đi lên, v
 Down: -	Đi xuống: -
 P above ground	P cách mặt đất
 Further: Explain, Mechanics	Nâng cao: giải thích, cơ học
@@ -6977,9 +6977,9 @@ Fill in what is given (letters\ntoo); the rest are found	Điền những gì đ�
 θ: in radians	θ: theo radian
 Pair beside	Hai quạt cạnh
 Pair beside: two equal sectors\nthat fill the straight line with\nit: their r	Hai quạt cạnh: hai hình quạt bằng\nnhau cùng nó lấp đầy nửa mặt\nphẳng: r của chúng
-Other circle r	r vòng kia=
+Other circle r	r vòng kia
 Other circle: two circles that\ncross, for the perimeter of both\ntogether (give r, not θ)	Đường tròn kia: hai đường tròn cắt\nnhau, để tính chu vi chung\n(cho r, không cho θ)
-Centres apart	Hai tâm cách=
+Centres apart	Hai tâm cách
 Centres apart: from one centre to\nthe other	Khoảng cách hai tâm: từ tâm này đến\ntâm kia
 Vectors A, B, C, D	Vectơ A, B, C, D
 Given: points (their position\nvectors), or two sides of the\ntriangle	Đã cho: các điểm (vectơ vị trí),\nhoặc hai cạnh của tam giác
@@ -6996,7 +6996,7 @@ Given: the slope's angle, as\nthe question has it	Đã cho: góc nghiêng, như 
 (0: level)	(0: nằm ngang)
 m: the mass, in kg	m: khối lượng, theo kg
 (empty: the letter m)	(trống: chữ m)
-Motion	Kiểu:
+Motion	Kiểu
 Motion: what it does (it says\nwhich way friction acts)	Chuyển động: vật làm gì (để biết\nchiều của ma sát)
 At rest (equilibrium)	Đứng yên
 Let go: does it slide?	Thả ra: có trượt?
@@ -7071,7 +7071,7 @@ Rod length: as printed, e.g. 2a\n(ALPHA A), and so every length	Độ dài thanh
 Peg from A	Chốt cách A
 Peg from A: along the rod. Given\nits height? Use Further: Rod,\nPeg or Hinge	Chốt cách A: dọc theo thanh. Cho độ\ncao? Dùng Nâng cao: thanh, chốt\nhoặc bản lề
 (along the rod)	(dọc theo thanh)
-Rod's weight	P của thanh=
+Rod's weight	P của thanh
 (empty: Mg)	(trống: Mg)
 Its place	Vị trí của nó
 Its place: the centre of mass,\nmeasured from A	Vị trí của nó: trọng tâm, tính từ A
@@ -7085,7 +7085,7 @@ The motion in straight stages, as\nthe graph has them	Chuyển động theo từ
 3 (empty: none)	3 (trống: không có)
 Total time	Tổng thời gian
 Total time, distance: if given\n(a letter, e.g. V, may be used)	Tổng thời gian, quãng đường: nếu cho\n(có thể dùng chữ, ví dụ V)
-Total distance	Tổng q.đường=
+Total distance	Tổng q.đường
 Point on a Line	Điểm trên đường thẳng
 D's line goes through (empty: O)	Đường chứa D đi qua (trống: O)
 D is on this line (for OB: O and\nB, extended or not)	D nằm trên đường này (với OB: O và B,\nkéo dài hay không)
@@ -7095,19 +7095,19 @@ CD is parallel to	CD song song với
 The vector CD is parallel to	Vectơ mà CD song song với
 Image of a Point	Ảnh của một điểm
 Point: on y=f(x), as (x,y);\nletters too, e.g. (3k/2,k)	Điểm: trên y=f(x), dạng (x,y); có thể\ncó chữ, ví dụ (3k/2,k)
-New curve y	Đường mới y=
+New curve y	Đường mới y
 New curve: with F for f, e.g.\n3F(x-2)+2 or Abs(F(x))	Đường cong mới: viết F cho f, ví dụ\n3F(x-2)+2 hoặc Abs(F(x))
 Functions f and g	Hàm số f và g
 Find: what this part asks	Tìm: câu này hỏi gì
 Range of f\xe5\xca	Tập giá trị của f\xe5\xca
 Range of fg	Tập giá trị của fg
 Range of fg\xe5\xca	Tập giá trị của fg\xe5\xca
-f's domain	TXĐ của f:
+f's domain	TXĐ của f
 Domain: as printed, e.g. x>2\nor 0<x<4	Tập xác định: như đề, ví dụ x>2\nhoặc 0<x<4
 (empty: all x)	(trống: mọi x)
 g: done first in fg, second in gf	g: tính trước trong fg, tính sau trong\ngf
 (only with g)	(chỉ khi có g)
-g's domain	TXĐ của g:
+g's domain	TXĐ của g
 Value: put into f, fg, gf or f\xe5\xca	Giá trị: thay vào f, fg, gf hoặc f\xe5\xca
 (only for a value)	(chỉ khi tìm giá trị)
 Model: Find Its Constants	Mô hình: tìm các hằng số
@@ -7130,7 +7130,7 @@ Range of k: Meets, Roots	Khoảng của k: cắt nhau, nghiệm
 Range of k	Khoảng của k
 Equations: of the two curves (or\none equation to have roots),\nthe unknown letter as K	Phương trình: của hai đường cong (hoặc\nmột phương trình có nghiệm), chữ\ncần tìm là K
 (empty: roots of 1)	(trống: nghiệm của 1)
-They meet	Cắt nhau:
+They meet	Cắt nhau
 They meet: two points or roots,\none (a tangent), none	Chúng cắt nhau: hai điểm hoặc nghiệm,\nmột (tiếp xúc), không có
 Twice	Hai lần
 Never	Không
@@ -7147,7 +7147,7 @@ Three terms one after another,\nwith their letter (K, θ or x)	Ba số hạng li
 Letter's value	Giá trị của chữ
 Letter's value: when the question\ngives or picks one	Giá trị của chữ: khi đề cho hoặc chọn\nmột giá trị
 (empty: every one)	(trống: mọi giá trị)
-Add n terms: n	Cộng n số, n=
+Add n terms: n	Cộng n số, n
 n: for the sum of n terms	n: để tính tổng n số hạng
 (empty: no sum)	(trống: không tính tổng)
 Sequence u(n+1): Find k	Dãy số u(n+1): tìm k
@@ -7176,7 +7176,7 @@ Integral of a	Tích phân của a
 Integral of a: its given value,\nand its limits	Tích phân của a: giá trị đã cho và\nhai cận
 Proof: Sums, No Solutions	Chứng minh: tổng, vô nghiệm
 Proof: Sums	Chứng minh: tổng
-Prove	CM:
+Prove	CM
 Prove: the statement	Chứng minh: mệnh đề
 pq even: p or q even	pq chẵn: p, q chẵn
 n² even: n even	n² chẵn: n chẵn
@@ -7184,7 +7184,7 @@ Sum of arithmetic terms	Tổng cấp số cộng
 Sum of geometric terms	Tổng cấp số nhân
 No whole-number solutions	Không nghiệm nguyên
 One inequality from another	BĐT từ BĐT
-Two curves meet at x	Hai đường cắt tại x=
+Two curves meet at x	Hai đường cắt tại x
 Bracket 1	Ngoặc 1
 (3x+2Y)(2x-5Y)=28: its brackets\nand number. 4P²-Q²=25: all of the\nleft side in Bracket 1	(3x+2Y)(2x-5Y)=28: hai ngoặc và số.\n4P²-Q²=25: gõ cả vế trái vào\nNgoặc 1
 (not for this one)	(không dùng ở đây)
@@ -7195,7 +7195,7 @@ From, To: where to look (empty:\neverywhere; a sin or cos: one turn)	Từ, đế
 (empty: everywhere)	(trống: khắp nơi)
 Stationary at	Cực trị tại
 Stationary at: the turning point's\nx, to find a letter such as k	Cực trị tại: x của điểm cực trị, để\ntìm một chữ như k
-Show it is at	CM nó tại=
+Show it is at	CM nó tại
 Show it is at: the x to verify, 1,\nor the formula dy/dx=0 is to be\nwritten as (after x=)	Chứng minh nó tại: x cần kiểm tra, 1,\nhoặc công thức mà dy/dx=0 được\nviết thành (sau x=)
 Small angles: Yes when the question\nsays to use the approximation	Góc nhỏ: chọn Có khi đề yêu cầu dùng\ncông thức gần đúng
 At x: the point's x, e.g. 2	Tại x: hoành độ điểm, ví dụ 2
@@ -7218,16 +7218,16 @@ Find it	Tìm nó
 Times: what multiplies the bracket\nin the integral, e.g. 6x	Nhân với: phần nhân với ngoặc trong\ntích phân, ví dụ 6x
 Given as: the substitution, u=x²+1\nor x=2sin θ	Cho dạng: phép đổi biến, u=x²+1\nhoặc x=2sin θ
 The substitution as printed\n(x typed in x=2sin x is the angle θ)	Phép đổi biến như đề\n(x gõ trong x=2sin x là góc θ)
-Root to show	Nghiệm cần CM=
+Root to show	Nghiệm cần CM
 Root to show: as printed, 0.432 (to\n3 d.p.); its interval is found	Nghiệm cần chỉ ra: như đề, 0.432 (đến\n3 chữ số tp); máy tìm khoảng
 Start value and rate	Giá trị đầu và tốc độ
 Two points (x, y) on the model	Hai điểm (x, y) của mô hình
 Rate at x=0	Tốc độ tại x=0
 Rate at x=0: how fast y changes at\nthe start, e.g. cooling at 7.5	Tốc độ tại x=0: lúc đầu y thay đổi\nnhanh thế nào, ví dụ nguội đi 7.5
 (Start value, rate)	(Giá trị đầu, tốc độ)
-2nd model A	Mô hình 2: A=
+2nd model A	Mô hình 2: A
 2nd model: when the two are equal,\ne.g. y=500e^(1.4kx): A is 500 and\nk is 1.4K (K: the first one's k)	Mô hình thứ 2: khi hai mô hình bằng\nnhau, ví dụ y=500e^(1.4kx): A là 500\nvà k là 1.4K (K: k của mô hình đầu)
-2nd model k	Mô hình 2: k=
+2nd model k	Mô hình 2: k
 (1.4K, or a number)	(1.4K, hoặc một số)
 Its other side, in the same letters\n(ALPHA for each); k: to be found	Vế kia, theo cùng các chữ (ALPHA cho\nmỗi chữ); k: cần tìm
 Rate then	Tốc độ lúc đó
@@ -7240,17 +7240,17 @@ Meets again	Cắt lại
 Meets again: whether the line at the\npoint meets the curve again	Cắt lại: đường thẳng tại điểm đó có\ncắt đường cong lần nữa không
 The normal	Pháp tuyến
 The tangent	Tiếp tuyến
-Its normal	Pháp tuyến:
+Its normal	Pháp tuyến
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	Pháp tuyến của nó: khi cho phương\ntrình, để tìm chữ p, q trong đường\ncong
-Its tangent	Tiếp tuyến:
+Its tangent	Tiếp tuyến
 Its tangent: when its equation\nis given, to find the letters	Tiếp tuyến của nó: khi cho phương\ntrình, để tìm các chữ
 Max, min of: made from it,\nthe model as printed, such as\n3+4cos(0.5t)-2sin(0.5t)	GTLN, GTNN của: tạo từ nó, mô hình như\nđề, như 3+4cos(0.5t)-2sin(0.5t)
-Its greatest is	Lớn nhất là=
+Its greatest is	Lớn nhất là
 Its greatest is: when it is given,\nto find a letter such as A	Giá trị lớn nhất là: khi đề cho, để\ntìm một chữ như A
 x stands for	x thay cho
 x stands for: the angle in the\nmodel, e.g. 30t (to find when)	x thay cho: góc trong mô hình, ví dụ\n30t (để tìm lúc nào)
 Value at t	Giá trị tại t
-Time below	Thời gian dưới=
+Time below	Thời gian dưới
 Time below: a level, 0 for the\nwater: how long it is under it in\neach turn	Thời gian ở dưới: một mức, 0 là mặt\nnước: mỗi vòng nó ở dưới mức đó\nbao lâu
 Rates of Change	Tốc độ biến thiên
 Given: the rate the question gives\n(none: how fast y changes at x)	Đã cho: tốc độ đề cho (không có: y\nthay đổi nhanh thế nào tại x)
@@ -7284,10 +7284,10 @@ Given X to	Biết X đến
 "Given that" X is one of these,\nboth ends included: given more\nthan 2 is from 3	"Biết rằng" X là một trong các số này,\nkể cả hai đầu: biết nhiều hơn 2 là\ntừ 3
 Whole circles	Cả vòng
 Independent? The two events the\nquestion names: "B and not A"\nwith C (or test whole circles)	Độc lập? Hai biến cố đề nêu:\n"B và không A" với C (hoặc xét cả\nđường tròn)
-Test event 1	Biến cố 1:
-Test event 2	Biến cố 2:
+Test event 1	Biến cố 1
+Test event 2	Biến cố 2
 Independent? The two events the\nquestion names: "2nd and not 1st"\nwith 3rd (or test whole circles)	Độc lập? Hai biến cố đề nêu: "thứ 2 và\nkhông thứ 1" với thứ 3 (hoặc xét cả\nđường tròn)
-Class ends	Đầu mút nhóm:
+Class ends	Đầu mút nhóm
 Grouped data: 0,5,10 for 0-5 and\n5-10 (0-4, 5-9 rounded: type\n-0.5,4.5,9.5), and Frequency	Số liệu ghép nhóm: 0,5,10 cho 0-5 và\n5-10 (0-4, 5-9 đã làm tròn: gõ\n-0.5,4.5,9.5), và Tần số
 (not grouped)	(không ghép nhóm)
 Percentile	Bách phân vị
@@ -7298,7 +7298,7 @@ Typed are	Đã gõ là
 Typed are: the numbers above are\nof y (the coded one) or of x	Đã gõ là: các số ở trên là của y (đã\nmã hóa) hay của x
 The coded (y)	Đã mã hóa (y)
 The original (x)	Ban đầu (x)
-Letters are	Chữ là:
+Letters are	Chữ là
 Letters are: if the question says\nthey are integers, or distinct	Các chữ là: nếu đề nói chúng là số\nnguyên, hoặc phân biệt
 Any numbers	Số bất kì
 Whole, different	Nguyên, khác nhau
@@ -7366,7 +7366,7 @@ No point found that fits all	Không tìm được điểm thỏa mãn tất cả
 Type an equation, with	Gõ một phương trình, có
 More letters than equations:\ntype another equation	Nhiều chữ hơn số phương trình:\ngõ thêm một phương trình
 Type the equation as printed	Gõ phương trình như đề
-Solution %d	Nghiệm %d:
+Solution %d	Nghiệm %d
 More solutions	Thêm nghiệm
 Check each entry	Hãy kiểm tra từng ô
 f(x): a bracket to a power	f(x): một ngoặc có số mũ
@@ -7495,10 +7495,10 @@ All money in one unit:\n5p and 0.50 pounds: 5 and 50	Tiền cùng một đơn v�
 Between, sold for	Giữa, giá bán
 Between: or all the rest	Giữa: hoặc tất cả phần còn lại
 Above, sold for	Trên, giá bán
-Below, extra cost	Dưới, phí thêm=
+Below, extra cost	Dưới, phí thêm
 Extra cost: only for those,\ne.g. to shorten them	Chi phí thêm: chỉ cho loại đó, ví dụ\nđể cắt ngắn
-Between, extra	Giữa, thêm=
-Above, extra cost	Trên, phí thêm=
+Between, extra	Giữa, thêm
+Above, extra cost	Trên, phí thêm
 Cost of each	Chi phí mỗi cái
 Cost of each: to make one	Chi phí mỗi cái: để làm một cái
 How many: 'per 500'	Bao nhiêu: 'mỗi 500'
@@ -8382,7 +8382,7 @@ It is not made of those logs	Không tạo được từ các logarit đó
 The laws of logs	Tính chất của logarit
 log of a product: add. Of a quotient: subtract	log của tích: cộng. Của thương: trừ
 A power comes in front	Số mũ đưa ra phía trước
-Only for one known integral:\nleave b= empty	Chỉ dùng cho một tích phân đã biết:\nđể trống b=
+Only for one known integral:\nleave b= empty	Chỉ dùng cho một tích phân đã biết:\nđể trống b
 Fill in From and To	Hãy điền Từ và Đến
 Inside	Bên trong
 Integrate each part from the known one	Tính từng phần từ tích phân đã biết
@@ -10283,7 +10283,7 @@ Diverges	Phân kì
 The function is undefined between the limits	Hàm số không xác định giữa hai cận
 No exact integral found	Không tìm được tích phân đúng
 The expression is too large to work on	Biểu thức quá lớn để tính
-min	cực tiểu
+min	min
 inflection	điểm uốn
 Area (crosses the x-axis)	Diện tích (cắt trục x)
 Area (crosses at	Diện tích (cắt tại
@@ -11814,7 +11814,7 @@ T₁ is %s% %s than T₂	T₁ %2 T₂ %1%
 The tensions are equal	Hai lực căng bằng nhau
 A number above 0	Một số lớn hơn 0
 Up: the pulls hold the weight	Phương đứng: các lực kéo giữ trọng lượng
-An equation: with = in it	Một phương trình: phải có dấu =
+An equation: with = in it	Một phương trình: phải có dấu
 The letter is in the power: take ln	Chữ nằm ở số mũ: lấy ln
 The logs' base: a number	Cơ số của logarit: một số
 Logs of one base, and numbers	Các logarit cùng cơ số, và các số
@@ -14578,7 +14578,7 @@ cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, và c÷s = cot θ
 Divide, top and bottom by cₙ	Chia cả tử và mẫu cho cₙ
 Use s² = 1-c²	Dùng s² = 1-c²
 Use c² = 1-s²	Dùng c² = 1-s²
-Equation: with = in it	Phương trình: phải có dấu =
+Equation: with = in it	Phương trình: phải có dấu
 Equation: in x	Phương trình: theo x
 Use the exponential definitions	Dùng định nghĩa theo hàm mũ
 The left side	Vế trái
@@ -15052,7 +15052,7 @@ mass per length	khối lượng trên độ dài
 1 (no dimensions)	1 (không có thứ nguyên)
 Type it as I=ML²	Hãy gõ như I=ML²
 Letters only, commas between	Chỉ dùng chữ, có dấu phẩy ở giữa
-Formula: with its = sign	Công thức: phải có dấu =
+Formula: with its = sign	Công thức: phải có dấu
 Say what more of the letters are	Hãy cho biết thêm các chữ là gì
 Dimensions of %s	Thứ nguyên của %s
 Terms that are equal or added have the same dimensions	Các số hạng bằng nhau hoặc cộng nhau thì có cùng thứ nguyên
@@ -16779,7 +16779,7 @@ Energy available	Năng lượng có sẵn
 (level below)	(bậc dưới)
 Energy transferred	Năng lượng truyền lên
 (level above)	(bậc trên)
-Energy lost	NL mất đi=
+Energy lost	NL mất đi
 Efficiency	Hiệu suất
 % efficiency	% hiệu suất
 Starting amount	Lượng ban đầu
@@ -16903,7 +16903,7 @@ a circle	hình tròn
 of known area	đã biết diện tích
 Side of the square	Cạnh hình vuông
 Area of each	Diện tích mỗi ô
-Density	Mật độ
+Density	KL riêng
 Area of the habitat	Diện tích môi trường sống
 (for a total)	(nếu cần tổng số)
 Number in all of it	Số cá thể trong cả vùng
@@ -17666,7 +17666,7 @@ Exterior angle	Góc ngoài
 Interior angle	Góc trong
 Sum of interior angles	Tổng các góc trong
 Number of x	Số lần x
-They are	Các góc:
+They are	Các góc
 In a triangle	Trong tam giác
 On a straight line	Trên đường thẳng
 In a quadrilateral	Trong tứ giác
@@ -18299,7 +18299,7 @@ Vertical at launch	Vận tốc dọc khi ném
 Vertical when it lands	Vận tốc dọc khi chạm đất
 g (or acceleration)	g (hoặc gia tốc)
 Acceleration used: %s m s⁻²	Gia tốc đã dùng: %s m s⁻²
-It moves	Vật đi:
+It moves	Vật đi
 on the level	trên mặt ngang
 down (a down)	đi xuống (a hướng xuống)
 up a slope	lên dốc
@@ -18312,7 +18312,7 @@ Friction and drag	Ma sát và lực cản
 No friction or drag taken	Bỏ qua ma sát và lực cản
 Acceleration	Gia tốc
 (steady speed: 0)	(tốc độ đều: 0)
-Slope's angle	Góc dốc=
+Slope's angle	Góc dốc
 After it they	Sau đó chúng
 move together	dính vào nhau
 Mass 1	Khối lượng 1
@@ -18905,7 +18905,7 @@ Angular impulse on 1	Xung lượng moment lên 1
 Torque between them	Moment lực giữa chúng
 Time slipping	Thời gian trượt
 Constant pressure	Áp suất không đổi
-Volume at start	V lúc đầu=
+Volume at start	V lúc đầu
 Volume at end	Thể tích lúc cuối
 Work done by the gas	Công khí thực hiện
 (on the gas: -)	(lên khí: -)
@@ -21066,7 +21066,7 @@ Left side	Vế trái
 Right side	Vế phải
 Type both sides	Hãy gõ cả hai vế
 One side in each row	Mỗi hàng một vế
-Leave the = sign out	Không gõ dấu =
+Leave the = sign out	Không gõ dấu
 Can't compare these	Không so sánh được hai vế này
 Only powers of x	Chỉ các lũy thừa của x
 Always equal	Luôn bằng nhau
@@ -21096,7 +21096,7 @@ It would divide by 0, or root a negative	Phải chia cho 0, hoặc lấy căn s�
 The inverse	Hàm ngược
 (as printed: fg(6), f(x)=g(x))	(như đề in: fg(6), f(x)=g(x))
 Work out: as printed, eg fg(x)	Cần tính: như đề in, ví dụ fg(x)
-Only what comes after the = sign	Chỉ phần sau dấu =
+Only what comes after the = sign	Chỉ phần sau dấu
 For f(x)=x+3 type x+3	Với f(x)=x+3 hãy gõ x+3
 Not used: %s(x)	Không dùng: %s(x)
 Can't do this here	Ở đây không làm được dạng này
@@ -21253,7 +21253,7 @@ The 2 short sides, then the hypotenuse	2 cạnh góc vuông, rồi cạnh huyề
 Lengths missing	Thiếu độ dài
 Type the 1st shape's lengths	Hãy gõ các độ dài của hình 1
 Choose what it is	Hãy chọn nó là gì
-Only the number, no = sign	Chỉ gõ số, không gõ dấu =
+Only the number, no = sign	Chỉ gõ số, không gõ dấu
 Not used: Value	Không dùng: Giá trị
 Type all three lengths	Hãy gõ cả ba độ dài
 One triangle at a time: 2nd shape (none)	Mỗi lần một tam giác: Hình 2 (không có)
@@ -21528,7 +21528,7 @@ change in y for each 1 of x	độ thay đổi của y khi x tăng 1
 Negative: moving back, at a speed of %s	Âm: đang đi lùi, với tốc độ %s
 Negative: slowing down	Âm: đang chậm lại
 Your tangent gives a value near this: mark schemes accept a range	Tiếp tuyến của bạn cho giá trị gần số này: thang điểm chấp nhận một khoảng
-2nd equation	PT thứ 2:
+2nd equation	PT thứ 2
 The letters are	Các chữ là
 Type a point on it	Hãy gõ một điểm trên đó
 Which letter goes across? Use x and y	Chữ nào ở trục ngang? Hãy dùng x và y
@@ -21935,7 +21935,7 @@ Ratio: One Gives	Tỉ lệ: một người cho
 1 : 20000 means 1 cm on the map is 20000 cm really	1 : 20000 nghĩa là 1 cm trên bản đồ là 20000 cm ngoài thực tế
 y for that x	y với x đó
 or new y	hoặc y mới
-cube root of %s	căn bậc ba của %s=
+cube root of %s	căn bậc ba của %s
 square root	căn bậc hai
 cube root	căn bậc ba
 square both sides	bình phương cả hai vế
@@ -22516,7 +22516,7 @@ Opposite angles of a cyclic quadrilateral	Hai góc đối của tứ giác nội
 The angle between a tangent and	Góc giữa tiếp tuyến và
     a radius is 90°	    bán kính là 90°
 Tangents from a point to a circle are equal	Hai tiếp tuyến từ một điểm thì bằng nhau
-Alternate segment theorem: the angle	Góc tạo bởi tiếp tuyến và dây cung:
+Alternate segment theorem: the angle	Góc tạo bởi tiếp tuyến và dây cung
     between a tangent and a chord is equal	    góc giữa tiếp tuyến và dây bằng
 The perpendicular from the centre	Đường vuông góc kẻ từ tâm
 Radius\tcentre to edge	Bán kính\ttừ tâm đến đường tròn
@@ -23456,7 +23456,7 @@ Median: better with extreme values	Trung vị: tốt hơn khi có giá trị r�
 Mode: the only one for words (colours)	Mốt: cách duy nhất cho chữ (màu sắc)
 Mean for each day: count the days open	Trung bình mỗi ngày: chỉ đếm ngày
    only. Fewer days, higher mean	   mở cửa. Ít ngày hơn, trung bình cao hơn
-1 The higher median (or mean): on average	1 Trung vị (hoặc trung bình) lớn hơn:
+1 The higher median (or mean): on average	1 Trung vị (hoặc trung bình) lớn hơn
    its ... are higher	   tính trung bình thì ... cao hơn
 2 The smaller interquartile range (or	2 Khoảng tứ phân vị (hoặc khoảng biến
    range): its ... are more consistent, less	   thiên) nhỏ hơn: ... đồng đều hơn, ít
@@ -23570,7 +23570,7 @@ yes: stop	đúng: dừng
 Linear search: O(n), at most %d here. The list can be in any order	Tìm kiếm tuần tự: O(n), ở đây nhiều nhất %d. Danh sách có thứ tự nào cũng được
 %s comes before %s: sort it first	%s đứng trước %s: hãy sắp xếp trước
 Binary search: a list in order	Tìm kiếm nhị phân: danh sách phải có thứ tự
-Low	Đầu
+Low	Thấp
 Mid	Giữa
 lower: High=Mid-1	nhỏ hơn: Cuối=Giữa-1
 higher: Low=Mid+1	lớn hơn: Đầu=Giữa+1
@@ -23675,7 +23675,7 @@ linear search, tree traversal	tìm kiếm tuần tự, duyệt cây
 bubble sort, 2 nested loops	sắp xếp nổi bọt, 2 vòng lặp lồng nhau
 3 nested loops	3 vòng lặp lồng nhau
 travelling salesman, brute force	người du lịch, vét cạn
-Order	Độ phức tạp
+Order	Bậc
 Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Giải được trong thực tế: thời gian đa thức hoặc nhanh hơn. Không giải được trong thực tế: chưa biết lời giải thời gian đa thức, nên dùng phương pháp heuristic
 From steps to order: keep the fastest growing term, drop its multiplier. 3n²+5n+2 is O(n²)	Từ số bước đến độ phức tạp: giữ số hạng tăng nhanh nhất, bỏ hệ số của nó. 3n²+5n+2 là O(n²)
 The Halting problem (will this program stop for this input?) is non-computable: no algorithm can answer it for every program	Bài toán dừng (chương trình này có dừng với đầu vào này không?) là không tính được: không thuật toán nào trả lời được cho mọi chương trình
@@ -23765,7 +23765,7 @@ Text %s	Văn bản %s
 Key %s	Khóa %s
 XOR: 1 where the bits differ. The same key on the result gives the text back	XOR: 1 ở chỗ hai bit khác nhau. Dùng lại khóa đó với kết quả thì được văn bản ban đầu
 Perfect security only if the key is truly random, at least as long as the text, used once and kept secret (a one-time pad)	Chỉ an toàn tuyệt đối nếu khóa thật sự ngẫu nhiên, dài ít nhất bằng văn bản, dùng một lần và được giữ bí mật (one-time pad)
-Method	Cách:
+Method	Cách
 Run-Length Encoding	Mã hóa độ dài loạt (RLE)
 Dictionary (Words)	Từ điển (các từ)
 Bits for a Value	Số bit mỗi giá trị
@@ -23861,7 +23861,7 @@ Type the rules, one on a line	Hãy gõ các quy tắc, mỗi dòng một quy t�
 It starts with a <name>	Quy tắc bắt đầu bằng <tên>
 A shorter name, please	Hãy dùng tên ngắn hơn
 At most 16 rules	Nhiều nhất 16 quy tắc
-::= is missing	Thiếu ::=
+::= is missing	Thiếu
 %s has no rule	%s không có quy tắc
 Text: at most 24 characters	Văn bản: nhiều nhất 24 kí tự
 Is It a: one of the names	Có phải là: một trong các tên
@@ -23998,7 +23998,7 @@ Table Size	Kích thước bảng
 Hash	Hàm băm
 Key MOD Size	Khóa MOD kích thước
 ASCII Codes Added, MOD Size	Tổng mã ASCII, MOD kích thước
-Collision	Xung đột
+Collision	Va chạm
 Next Free Place	Chỗ trống kế tiếp
 A List at Each Place	Mỗi chỗ một danh sách
 or choose ASCII Codes for words	hoặc chọn mã ASCII nếu là từ
@@ -24425,8 +24425,8 @@ generation	thế hệ
 introns	intron
 control	đối chứng
 dilution	pha loãng
-bases	bazơ
-kilobases	kilobazơ
+bases	base
+kilobases	kilobase
 dose	liều
 dominant	trội
 codominant	đồng trội
@@ -24715,3 +24715,60 @@ Midpoint (@geom)	Trung điểm
 Periodic Table (@home)	Tuần hoàn
 Server boost	Giúp máy chủ
 Variance=np(1-p)=%s	P.sai=np(1-p)=%s
+Equations & Expressions	Phương trình & biểu thức
+Functions & Graphs	Hàm số & đồ thị
+Inequalities	Bất phương trình
+Matrices & Complex	Ma trận & số phức
+Stats & Probability	Thống kê & xác suất
+A: any constant	A: hằng số bất kì
+Further	Nâng cao
+[OK]: Show coordinates	[OK]: Hiện tọa độ
+[TOOLS][OK]: Edit/View Value	[TOOLS][OK]: Sửa/xem giá trị
+F%d's direction=%s	Hướng của F%d=%s
+%s, negative x-axis: dy/dx = %s	%s, phần âm của trục x: dy/dx = %s
+Iron (@db)	Iron (sắt)
+Copper (@db)	Copper (đồng)
+Silver (@db)	Silver (bạc)
+Gold (@db)	Gold (vàng)
+Lead (@db)	Lead (chì)
+Tin (@db)	Tin (thiếc)
+Zinc (@db)	Zinc (kẽm)
+Aluminium (@db)	Aluminium (nhôm)
+Aluminum (@db)	Aluminum (nhôm)
+Mercury (@db)	Mercury (thủy ngân)
+Sulfur (@db)	Sulfur (lưu huỳnh)
+Platinum (@db)	Platinum (bạch kim)
+Density (@biology)	Mật độ
+density (@biology)	mật độ
+Side (@chemistry)	Vế
+Cells (@physics)	Pin
+Bonds (@chemistry)	Liên kết
+Product (@chemistry)	Sản phẩm
+Broken (@chemistry)	Bị phá vỡ
+fraction (@physics)	tỉ lệ
+Turns (@physics)	Số vòng
+Factor (@physics)	Hệ số
+Displacement (@physics)	Độ dịch chuyển
+series (@physics)	nối tiếp
+Mode (@biology)	Mốt
+Mode (@gcse)	Mốt
+Range (@biology)	Khoảng biến thiên
+Range (@gcse)	Khoảng biến thiên
+Cube (@biology)	Hình lập phương
+Geometric (@gcse)	Cấp số nhân
+geometric (@gcse)	cấp số nhân
+population (@gcse)	dân số
+Low (@computing)	Đầu
+High (@computing)	Cuối
+Order (@computing)	Độ phức tạp
+Collision (@computing)	Xung đột
+Data (@computing)	Dữ liệu
+Shape (@physics)	Hình dạng
+Shape (@biology)	Hình dạng
+Shape (@gcse)	Hình dạng
+Recursion (@computing)	Đệ quy
+Method (@physics)	Phương pháp
+Method (@computing)	Phương pháp
+Method (@gcse)	Phương pháp
+Given (@gcse)	Biết
+At 90° to it	Theo phương vuông góc

@@ -285,6 +285,8 @@ static char const *our_sense(char const *s)
     static char const *const words[] = { "Weight", "Period", "Frequency", "Range", "Side", "Perimeter", "Broken", "High", "Order", "Argument", "Equation", "Input" };
     for(unsigned i = 0; i < sizeof words / sizeof *words; i++) if(*s == *words[i] && !strcmp(s, words[i])) {
         char k[24];
+        char const *t = lang_sense(s);
+        if(t) return t;
         snprintf(k, sizeof k, "%s (ours)", s);
         return lang_own(k, lang_cur);
     }

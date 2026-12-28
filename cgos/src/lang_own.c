@@ -13,6 +13,7 @@
 #include "lang.h"
 #include "unlz.h"
 #include "os.h"
+#include "subject.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -469,15 +470,16 @@ static char const *joined(char const *s, int lang)
 }
 
 /* V200VI: one English word, two in Vietnamese ("Degree" of an angle, of a polynomial): a line "Degree (@equation)" in lang/vi.tsv is what it
-   is in that app, "(@set)" in the settings, "(@cat)" in the Catalog, "(@home)" on HOME. (Casio's languages have this from the OS's table) */
+   is in that app, "(@set)" in the settings, "(@cat)" in the Catalog, "(@home)" on HOME, "(@physics)" in that subject. (Casio's languages have this from the OS's table) */
 static char const *sense(char const *en, int n)
 {
     static char const *const app[] = { "calc", "equation", "dist", "stat", "gt", "numineq", "recur", "conic", "g3d", "dyna", "sheet", "db", "python",
         "basen", "fin", "geom", "probsim", "memory", "system" };
-    int end = n, a = os_cur_app;
+    static char const *const subject[NSJ] = { "maths", "further", "biology", "chemistry", "physics", "computing", "gcse" };
+    int end = n, a = os_cur_app, sj = os_cur_subject;
     while(end > 2 && strchr(" :.,=", en[end - 1])) end--;
     if(end > 26 || (*en >= '0' && *en <= '9')) return NULL;
-    char const *at = lang_page == LANG_SETTINGS ? "set" : lang_page != LANG_APP ? "cat" : a < 0 ? "home" : a < (int)(sizeof app / sizeof *app) ? app[a] : NULL;
+    char const *at = lang_page == LANG_SETTINGS ? "set" : lang_page != LANG_APP ? "cat" : sj >= 0 && sj < NSJ ? subject[sj] : a < 0 ? "home" : a < (int)(sizeof app / sizeof *app) ? app[a] : NULL;
     char key[48], *o;
     if(!at || !(o = out())) return NULL;
     snprintf(key, sizeof key, "%.26s", en);
@@ -487,6 +489,8 @@ static char const *sense(char const *en, int n)
     snprintf(o + k, (size_t)(OUT - k), "%s", en + end);
     return o;
 }
+
+char const *lang_sense(char const *en) { return pack && lang_cur == LANG_VI ? sense(en, (int)strlen(en)) : NULL; }
 
 char const *lang_own(char const *en, int lang)
 {
