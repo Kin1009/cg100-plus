@@ -341,11 +341,11 @@ if part('off'):
     OS, TIME = {'import os', 'from os import *', 'os.', 'chdir()', 'getcwd()', 'listdir()', 'makedirs()', 'mkdir()', 'remove()', 'rename(,)', 'replace(,)', 'rmdir()', 'stat()', 'walk()'}, \
                {'import time', 'from time import *', 'time.', 'time()', 'localtime()', 'strftime()', 'asctime()', 'ctime()', 'monotonic()', 'perf_counter()', 'sleep()', 'sleep_ms()', 'ticks_ms()', 'ticks_diff(,)'}
     FILE = {'open(,)', 'with open:', '.close()', '.read()', '.readline()', '.readlines()', '.write()'}
-    o, t = words('CATALOG 9', 15), words('CATALOG 0', 8)
+    o, t = words('CATALOG 7', 15), words('CATALOG 8', 8)
     check('on: os has its words and open()\'s', OS | FILE <= o and not o & TIME, o)
     check('on: time has its words only', TIME <= t and not t & (OS | FILE), t)
     for i, n in enumerate(('Built-in', 'math', 'random', 'matplotlib.pyplot', 'turtle', 'casioplot', 'Symbol'), 1):
-        a, b = (re.findall(r'TEXT 6\d \d+ (\S.*)\n', Run('', plus=p, keys='CATALOG %d' % i + ' DOWN' * 170).log) for p in (False, True))
+        a, b = (re.findall(r'TEXT 6\d \d+ (\S.*)\n', Run('', plus=p, keys=('CATALOG UP UP OK' if p and n == 'Symbol' else 'CATALOG %d' % i) + ' DOWN' * 170).log) for p in (False, True))    # (the + has Symbol at the bottom)
         more = set(MODS.get(n.upper(), []))
         a, b = list(dict.fromkeys(a)), list(dict.fromkeys(b))
         check('on: %s is as with the + off%s' % (n, ', and what 1.29 has more' if more else ''), [x for x in b if x not in more or x in a] == a and set(b) - set(a) == more - set(a) and len(set(a)) > 5, set(a) ^ set(b))
@@ -358,7 +358,7 @@ if part('off'):
     r = Run(q + 'T[0].write("bad:"+" ".join(bad))\n')
     check('on: the modules have the words of their lists', r.out == 'bad:', r.out or r.log[-400:])
     # ... and a word goes into the Editor whole
-    r = Run('', keys='ALPHA ALPHA CATALOG 0 OK TOOLS 2 3')
+    r = Run('', keys='ALPHA ALPHA CATALOG 8 OK TOOLS 2 3')
     check('on: a word goes into the script', b'import *' in r.tree['module.py'] or len(r.tree['module.py']) > 2, r.tree)
 
 #--- 7. builds -------------------------------------------------------------------------------------------

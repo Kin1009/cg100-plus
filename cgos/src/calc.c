@@ -1828,6 +1828,14 @@ static action_t const *lookup(action_t const *t, int n, int key)
     return NULL;
 }
 
+/* CG100+: the braces a list, set or dict is written with, after SHIFT on 6 and on × (nothing on the OS) */
+static action_t const *lookup_shifted(int k)
+{
+    static action_t const braces[] = { { K_6, A_TEXT, "{" }, { K_MUL, A_TEXT, "}" } };
+    action_t const *a = lookup(shifted, sizeof shifted / sizeof *shifted, k);
+    return a || !os_extras ? a : lookup(braces, 2, k);
+}
+
 /* Typing an operator first on a new line puts Ans in front of it */
 static bool ans_fresh;      /* HIST1 (measured): only straight after a result; typing or moving into the history ends it */
 static void auto_ans(action_t const *a)
@@ -4278,7 +4286,7 @@ os_next_t calc_run(void)
         action_t const *a = NULL;
         int m = mod;
         if(m == MOD_SHIFT || m == MOD_ALOCK_SHIFT)
-            a = lookup(shifted, sizeof shifted / sizeof *shifted, k);
+            a = lookup_shifted(k);
         else if(m == MOD_ALPHA || m == MOD_ALOCK)
             a = lookup(alpha, sizeof alpha / sizeof *alpha, k);
         else
@@ -4606,7 +4614,7 @@ bool keypad_type(cursor_t *c, int k)
         m2_insert_string(c, k == K_FRAC ? "\xbb" : k == K_SQRT ? "\x86(" : k == K_EXP ? "e^(" : set_x10() == 0 ? CH_MUL "10^" : "\x0f");      /* (V110KEYS, measured: ×10 Key on Power) */
         return true;
     }
-    if(m == MOD_SHIFT || m == MOD_ALOCK_SHIFT) a = lookup(shifted, sizeof shifted / sizeof *shifted, k);
+    if(m == MOD_SHIFT || m == MOD_ALOCK_SHIFT) a = lookup_shifted(k);
     else if(m == MOD_ALPHA || m == MOD_ALOCK) a = lookup(alpha, sizeof alpha / sizeof *alpha, k);
     else a = lookup(plain, sizeof plain / sizeof *plain, k);
     mod = (m == MOD_ALOCK || m == MOD_ALOCK_SHIFT) ? MOD_ALOCK : MOD_NONE;
