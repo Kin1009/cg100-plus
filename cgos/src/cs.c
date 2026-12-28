@@ -279,6 +279,7 @@ void cs_cell(char const *fmt, ...)
 {
     char b[200];
     va_list a; va_start(a, fmt); vsnprintf(b, sizeof b, fmt, a); va_end(a);
+    if(lang_cur && !strchr(fmt, '%')) snprintf(b, sizeof b, "%s", TR(fmt));     /* (a word of ours; what comes through a % is the student's) */
     int n = (int)strlen(b) + 1;
     if(tb_n + n > tb_size) {
         char *t = realloc(tb, tb_size * 2 + 1024 + n);

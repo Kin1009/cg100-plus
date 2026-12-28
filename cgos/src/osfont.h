@@ -30,6 +30,10 @@ int os_text_raw_width(osfont_t font, char const *str);
 int os_text_height(osfont_t font);
 /* Maths-font cell of the Casio character at s (one or two bytes, *len set). */
 int math_cell(unsigned char const *s, int *len);
+/* V200VI: the letter E9 n as rows of 32 dots (the first the leftmost), the first row VI_UP over the text's: its width, 0 if there is none */
+#define VI_UP 2
+#define VI_ROWS 28
+int os_vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS]);
 
 /* Casio character codes used in Calculate */
 #define CH_MUL    "\xA9"

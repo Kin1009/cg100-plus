@@ -1448,3 +1448,7 @@ zLow
 ⑥3×cos %s×⑥4
 My files\\%s
 My files\\*
+(element %d)
+*.mpy
+Chữ của CG100+ bằng tiếng Anh
+(thiếu CGLANGVI.CGP)

@@ -319,8 +319,16 @@ static void glyph1(int x, int y, uint16_t code, int small)
     if(code < 0x100) { s[0] = code; s[1] = 0; }
     cell = math_cell(s, &len);
 #ifdef M2_HOST
-    if(cell < 0) m2_blank = code;
+    if(cell == -1) m2_blank = code;
 #endif
+    if(cell == -2) {                        /* V200VI: a word in an answer or a Working line ("Phương sai=4.8"): the letters were left out */
+        uint32_t r[VI_ROWS];
+        int w = os_vi_rows(small ? OSF_MENU : OSF_MATH, code & 0xFF, r), at = small && w < SMALL_ADV ? x + (SMALL_ADV - w) / 2 : x;
+        for(int i = 0; w && i < VI_ROWS; i++)
+            for(int j = 0; j < 32; j++) if(r[i] >> (31 - j) & 1) px(at + j, y - VI_UP + i);
+        ink = saved;
+        return;
+    }
     if(cell < 0) { ink = saved; return; }
     /* OPT1: the cell's bytes found once (they lie in one block of the font, os_rom), and each row's
        bits walked only up to its last set one: the same pixels */

@@ -494,7 +494,19 @@ static void draw_detail(void)
     ctext(0, y + 76, config(cur), 30);
     /* V200LANG: the OS has two lines to an element, in their order */
     char const *line[2];
-    for(int i = 0; i < 2; i++) line[i] = lang_cur ? lang_after(caption(1, 0), 2 * (cur - 1) + i) : NULL;
+    for(int i = 0; i < 2; i++) line[i] = lang_cur && lang_cur < LANG_OS_COUNT ? lang_after(caption(1, 0), 2 * (cur - 1) + i) : NULL;
+    if(lang_cur >= LANG_OS_COUNT) {          /* a language the OS doesn't have (Vietnamese): its own table's "(element 1)", two lines at most */
+        static char own[96];
+        char key[20], *cut;
+        snprintf(key, sizeof key, "(element %d)", cur);
+        char const *w = lang_own(key, lang_cur);
+        if(w) {
+            snprintf(own, sizeof own, "%s", w);
+            if((cut = strchr(own, '\n'))) *cut++ = 0;
+            line[0] = own;
+            line[1] = cut ? cut : "";
+        }
+    }
     if(line[0]) os_text_raw(FR_X + 0, FR_Y + y + 96, OSF_MENU, OS_BLACK, line[0]);
     else os_text(FR_X + 0, FR_Y + y + 96, OSF_MENU, OS_BLACK, caption(cur, 0));      /* (a pixel lower: measured) */
     if(line[1]) os_text_raw(FR_X + 0, FR_Y + y + 115, OSF_MENU, OS_BLACK, line[1]);

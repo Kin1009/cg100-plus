@@ -198,150 +198,156 @@ static __attribute__((noinline)) int own_char(int x, int y, unsigned c, uint16_t
     return w;
 }
 
-/* V200VI: Vietnamese (E9 80 on, chars_vi.h): the plain letter of the font in use with its marks drawn on it, a letter squeezed
-   shorter where the font's line has no room over it. r[0..23]: a row's columns from bit 31 */
+/* V200VI: Vietnamese (E9 80 on, chars_vi.h): the plain letter of the font in use with its marks drawn on it, measured from where that
+   letter stands. A tone goes beside a circumflex or a breve, up on the right, as Vietnamese is set in print; a tilde goes over it. A
+   small letter keeps its height, so a word stays level: its marks may stand a row or two over the line (VI_UP). A capital is made shorter,
+   as CASIO's own with an accent are. r[0]: VI_UP rows over the line; a row's columns from bit 31 */
 typedef struct { uint8_t w, h; uint16_t bits[4]; } vimark_t;      /* (the leftmost column is bit w - 1) */
-static vimark_t const vi_mods[5] = { { 0, 0, { 0 } },
-    { 5, 2, { 0x0E, 0x1B } },                   /* circumflex */
-    { 5, 2, { 0x11, 0x0E } },                   /* breve */
-    { 3, 3, { 0x3, 0x1, 0x2 } },                /* horn */
-    { 5, 1, { 0x1F } } };                       /* the bar of d */
-static vimark_t const vi_tones[6] = { { 0, 0, { 0 } },
-    { 3, 2, { 0x6, 0x3 } },                     /* grave */
-    { 3, 2, { 0x3, 0x6 } },                     /* acute */
-    { 3, 3, { 0x6, 0x1, 0x2 } },                /* hook */
-    { 6, 2, { 0x1A, 0x2C } },                   /* tilde */
-    { 2, 2, { 0x3, 0x3 } } };                   /* dot below */
-/* (the maths font's strokes are three pixels wide: marks of its own) */
-static vimark_t const vi_big_mods[5] = { { 0, 0, { 0 } },
-    { 8, 3, { 0x18, 0x7E, 0xC3 } }, { 8, 3, { 0xC3, 0x7E, 0x3C } }, { 4, 4, { 0x3, 0x7, 0x6, 0xC } }, { 8, 2, { 0xFF, 0xFF } } };
-static vimark_t const vi_big_tones[6] = { { 0, 0, { 0 } },
-    { 5, 3, { 0x18, 0x0E, 0x03 } }, { 5, 3, { 0x03, 0x0E, 0x18 } }, { 5, 4, { 0x1E, 0x03, 0x0E, 0x0C } },
-    { 8, 3, { 0x73, 0xFF, 0xCE } }, { 3, 3, { 0x7, 0x7, 0x7 } } };
+enum { VM_CIRC, VM_BREVE, VM_CIRC2, VM_BREVE2, VM_GRAVE, VM_ACUTE, VM_HOOK, VM_TILDE, VM_DOT,      /* (2: lower, under a tilde) */
+    VM_SGRAVE, VM_SACUTE, VM_SHOOK, VM_TILDE2, VM_HORN, VM_BAR, VM_ALL };                            /* (S: beside a circumflex) */
+static vimark_t const vi_marks[4][VM_ALL] = {
+    {   /* strokes two wide: the menu font and the bold one */
+        { 6, 3, { 0x0C, 0x1E, 0x33 } }, { 6, 3, { 0x33, 0x33, 0x1E } }, { 6, 2, { 0x1E, 0x33 } }, { 6, 2, { 0x33, 0x1E } },
+        { 4, 3, { 0xC, 0x6, 0x3 } }, { 4, 3, { 0x3, 0x6, 0xC } }, { 4, 3, { 0xE, 0x3, 0x6 } }, { 7, 2, { 0x3B, 0x6E } }, { 2, 2, { 3, 3 } },
+        { 3, 3, { 6, 2, 1 } }, { 3, 3, { 3, 2, 4 } }, { 3, 3, { 6, 1, 2 } }, { 7, 2, { 0x3B, 0x6E } }, { 3, 3, { 3, 3, 6 } }, { 6, 1, { 0x3F } } },
+    {   /* the narrow one: three rows over its small letters */
+        { 5, 2, { 0x0E, 0x1B } }, { 5, 2, { 0x1B, 0x0E } }, { 5, 2, { 0x0E, 0x1B } }, { 5, 2, { 0x1B, 0x0E } },
+        { 3, 2, { 6, 3 } }, { 3, 2, { 3, 6 } }, { 4, 3, { 0xE, 0x3, 0x6 } }, { 7, 2, { 0x3B, 0x6E } }, { 2, 2, { 3, 3 } },
+        { 3, 2, { 6, 3 } }, { 3, 2, { 3, 6 } }, { 3, 3, { 6, 1, 2 } }, { 7, 2, { 0x3B, 0x6E } }, { 3, 3, { 3, 3, 6 } }, { 5, 1, { 0x1F } } },
+    {   /* three wide: the maths font */
+        { 9, 3, { 0x038, 0x0FE, 0x1C7 } }, { 9, 3, { 0x1C7, 0x0FE, 0x07C } }, { 9, 2, { 0x07C, 0x1EF } }, { 9, 2, { 0x1EF, 0x07C } },
+        { 6, 4, { 0x38, 0x1C, 0x0E, 0x07 } }, { 6, 4, { 0x07, 0x0E, 0x1C, 0x38 } }, { 5, 4, { 0x1E, 0x03, 0x0E, 0x0C } }, { 9, 3, { 0x0E3, 0x1FF, 0x18E } }, { 3, 3, { 7, 7, 7 } },
+        { 4, 3, { 0xC, 0x6, 0x3 } }, { 4, 3, { 0x3, 0x6, 0xC } }, { 4, 3, { 0xE, 0x3, 0x6 } }, { 9, 2, { 0x0E7, 0x1CE } }, { 5, 4, { 0x07, 0x07, 0x0E, 0x1C } }, { 8, 2, { 0xFF, 0xFF } } },
+    {   /* one wide: the two of 11 rows */
+        { 3, 2, { 2, 5 } }, { 4, 2, { 0x9, 0x6 } }, { 3, 2, { 2, 5 } }, { 4, 2, { 0x9, 0x6 } },
+        { 2, 2, { 2, 1 } }, { 2, 2, { 1, 2 } }, { 2, 3, { 3, 1, 2 } }, { 4, 2, { 0x5, 0xA } }, { 1, 1, { 1 } },
+        { 2, 2, { 2, 1 } }, { 2, 2, { 1, 2 } }, { 2, 3, { 3, 1, 2 } }, { 4, 2, { 0x5, 0xA } }, { 2, 2, { 1, 2 } }, { 3, 1, { 7 } } } };
+/* which marks; the highest row they may have; the columns free after a letter */
+static struct { uint8_t set; int8_t min, gap; } const vi_font[] = {
+    [OSF_MENU] = { 0, -1, 1 }, [OSF_BOLD] = { 0, 0, 1 }, [OSF_SMALL] = { 3, -2, 1 }, [OSF_SERIF] = { 3, -2, 1 }, [OSF_NARROW] = { 1, -2, 0 },
+    [OSF_MATH] = { 2, -1, 1 }, [OSF_LARGE] = { 2, -1, 1 } };
 
 /* mark m, its top left at (x, y) of r */
-static void vi_put(uint32_t r[24], vimark_t const *m, int x, int y)
+static void vi_put(uint32_t r[VI_ROWS], vimark_t const *m, int x, int y)
 {
-    for(int j = 0; j < m->h; j++) for(int i = 0; i < m->w; i++)
-        if(m->bits[j] >> (m->w - 1 - i) & 1 && (unsigned)(y + j) < 24 && (unsigned)(x + i) < 32) r[y + j] |= 0x80000000u >> (x + i);
+    for(int j = 0; j < m->h; j++)
+        if((unsigned)(y + j) < VI_ROWS && x >= 0) r[y + j] |= (uint32_t)m->bits[j] << (32 - m->w) >> x;
 }
 
 /* the columns in use: *a to *b */
-static void vi_ink(uint32_t const r[24], int *a, int *b)
+static void vi_ink(uint32_t const r[VI_ROWS], int *a, int *b)
 {
     uint32_t all = 0;
-    for(int i = 0; i < 24; i++) all |= r[i];
+    for(int i = 0; i < VI_ROWS; i++) all |= r[i];
     *a = 0; *b = 31;
     while(*a < 31 && !(all << *a & 0x80000000u)) ++*a;
     while(*b > 0 && !(all >> (31 - *b) & 1)) --*b;
 }
 
-/* the letter of E9 n in font: its rows, its width (0: none) */
-static int vi_rows(osfont_t font, unsigned n, uint32_t r[24])
+/* base with modifier mod and tone (chars_vi.h) in font: its rows, its width (0: none) */
+static int vi_make(osfont_t font, unsigned char base, int mod, int tone, uint32_t r[VI_ROWS])
 {
-    memset(r, 0, 24 * sizeof *r);
-    if(n < VI_FIRST || n >= VI_FIRST + VI_ALL) return 0;
-    n -= VI_FIRST;
-    bool math = font == OSF_MATH || font == OSF_LARGE;
-    unsigned char base = (unsigned char)vi_letter[n].base;
-    int mod = vi_letter[n].mod, tone = vi_letter[n].tone, rows, w;
-    vimark_t const *mods = math ? vi_big_mods : vi_mods, *tones = math ? vi_big_tones : vi_tones;
-    if(math) {
+    enum { LEFT = 4 };                      /* (columns for a mark that is wider than its letter) */
+    vimark_t const *set = vi_marks[vi_font[font].set];
+    int rows, w;
+    memset(r, 0, VI_ROWS * sizeof *r);
+    if(font == OSF_MATH || font == OSF_LARGE) {
         uint8_t const *g = OS_AT(os_rom(MATH_BASE + 72 * base));
-        for(int i = 0; i < 24; i++, g += 3) r[i] = (uint32_t)g[0] << 24 | (uint32_t)g[1] << 16 | (uint32_t)g[2] << 8;
-        rows = 24; w = 18;
+        for(int i = 0; i < 24; i++, g += 3) r[VI_UP + i] = ((uint32_t)g[0] << 24 | (uint32_t)g[1] << 16 | (uint32_t)g[2] << 8) >> LEFT;
+        rows = 24; w = MATH_ADV;
     } else {
         propfont_t const *f = &fonts[font];
         uint8_t const *e = OS_AT(os_rom(f->index + 4 * base));
         w = e[2] << 8 | e[3]; rows = f->rows;
         uint8_t const *g = OS_AT(os_rom(f->data + (e[0] << 8 | e[1])));
-        int bpr = (w + 7) / 8;
         if(!w || w > 16) return 0;
-        for(int i = 0; i < rows; i++) for(int j = 0; j < bpr; j++) r[i] |= (uint32_t)*g++ << (24 - 8 * j);
+        for(int i = 0; i < rows; i++) for(int j = 0; j < (w + 7) / 8; j++) r[VI_UP + i] |= (uint32_t)*g++ << (24 - 8 * j) >> LEFT;
     }
-    int top = 0, bot = rows - 1;
-    while(top < rows - 1 && !r[top]) top++;
+    int top = VI_UP, bot = VI_UP + rows - 1, a, b;
+    while(top < bot && !r[top]) top++;
     while(bot > top && !r[bot]) bot--;
-    if(base == 'i' && tone != 5) {          /* (its dot goes, but under a dot below: the blank row under it ends it) */
+    if(base == 'i' && tone && tone != 5) {      /* (its dot goes, but over a dot below) */
         while(top < bot && r[top]) r[top++] = 0;
         while(top < bot && !r[top]) top++;
     }
-    int a, b;
     vi_ink(r, &a, &b);
-    /* a column free on the left and room on the right for what stands over the letter */
-    int left = math ? 5 : 3;
-    for(int i = 0; i < 24; i++) r[i] >>= left;
-    a += left; b += left;
 
-    vimark_t const *over = mod == 1 || mod == 2 ? &mods[mod] : NULL, *t = tone && tone < 5 ? &tones[tone] : NULL;
-    int mh = over ? over->h : 0, th = t ? t->h : 0;
-    /* one mark over the other where there is room for both, else the tone to the right of the other */
-    bool stack = over && t && (top >= mh + th || (math && base >= 'a'));
-    int need = stack ? mh + th : mh > th ? mh : th;
-    if(need) need += math || top > need || base < 'a' ? 1 : 0;      /* (a row between, where one can be had) */
-    if(need > rows - 1) need = rows - 1;
-    while(top < need && top < bot) {        /* rows out of its long strokes, the rest one lower */
-        int at = (top + bot) / 2, d = 0;
+    vimark_t const *over = mod == 1 ? &set[VM_CIRC] : mod == 2 ? &set[VM_BREVE] : NULL, *t = tone && tone < 5 ? &set[VM_GRAVE + tone - 1] : NULL;
+    bool stack = over && tone == 4, beside = over && t && !stack;
+    if(stack) { over += 2; t = &set[VM_TILDE2]; }
+    if(beside) t += VM_SGRAVE - VM_GRAVE;
+    int mh = over ? over->h : 0, th = t ? t->h : 0, need = stack ? mh + th : mh > th ? mh : th, min = VI_UP + vi_font[font].min;
+    /* a capital: rows out of its long strokes, the rest one lower */
+    while(need && top < min + need + 1 && top < bot) {
+        int d = 0;
         for(int s = 0; s < bot - top; s++) {
-            int c = at + (s & 1 ? (s + 1) / 2 : -(s / 2));
+            int c = (top + bot) / 2 + (s & 1 ? (s + 1) / 2 : -(s / 2));
             if(c > top + 1 && c < bot - 1 && r[c] == r[c - 1] && r[c] == r[c + 1]) { d = c; break; }
         }
         if(!d) d = top + 2 < bot ? top + 2 : bot;
         for(; d > top; d--) r[d] = r[d - 1];
         r[top++] = 0;
     }
-    int mid = (a + b + 1) / 2;
-    int high = over && t ? (stack ? mh + th : mh > th ? mh : th) : mh + th;       /* (the rows the marks take) */
-    int my = top - mh - (need > high ? 1 : 0);
-    if(my < 0) my = 0;
-    if(over) vi_put(r, over, mid - (over->w + 1) / 2, my);
-    if(t) {
-        int x = mid - t->w / 2, y = top - th - (need > th ? 1 : 0);
-        if(over) {
-            if(stack) y = my - th;
-            else { x = mid + (over->w + 1) / 2 - (math ? 1 : 0); if(x > b + 2 - t->w) x = b + 2 - t->w; y = my + mh - th; }
+    int low = top - 1, mid = a + b + 1;             /* (the marks end over low, a row free; twice the letter's middle) */
+    if(beside) {
+        int x = (mid - over->w - 1 - t->w + 1) / 2, y = low - mh;
+        vi_put(r, over, x, y);
+        vi_put(r, t, x + over->w + 1, th == mh && y > min ? y - 1 : low - th > min && th < mh ? y : low - th);
+    } else {
+        if(over) vi_put(r, over, (mid - over->w) / 2, low - mh);
+        if(t) {
+            int y = low - th - mh;
+            if(stack && y > min) y--;               /* (a row between the two) */
+            vi_put(r, t, (mid - t->w) / 2, y);
         }
-        vi_put(r, t, x, y < 0 ? 0 : y);
     }
-    if(tone == 5) {
-        /* two pixels square (three in the maths font), a row clear of the letter where the line has it; y: right of its tail */
-        vimark_t const *dot = &tones[5];
-        int y = bot + 2, x = mid - dot->w / 2;
-        if(y + dot->h > rows + 1) y = rows + 1 - dot->h;      /* (a row past the line, as a tail may be, rather than on the letter) */
-        if(base == 'y') x = b;
+    if(tone == 5) {                                 /* a row clear of the letter; y: right of its tail */
+        vimark_t const *dot = &set[VM_DOT];
+        int y = bot + 2, x = (mid - dot->w) / 2;
+        if(base == 'y') { y = bot + 1 - dot->h; x = b + 1 - dot->w; }
         vi_put(r, dot, x, y);
     }
-    if(mod == 3) vi_put(r, &mods[3], b - (math ? 2 : 1), top > 1 ? top - (math ? 2 : 1) : 0);
-    if(mod == 4) {                          /* d: across its stem, on the right; D: on the left */
-        if(base == 'd') vi_put(r, &mods[4], b - (math ? 6 : 3), top + (math ? 3 : 2));
-        else vi_put(r, &mods[4], a - (math ? 2 : 1), (top + bot) / 2);
+    if(mod == 3) {                                  /* out of the letter's right shoulder */
+        vimark_t const *horn = &set[VM_HORN];
+        int c = 31;
+        while(c > 0 && !(r[top + 1] >> (31 - c) & 1)) c--;
+        vi_put(r, horn, vi_font[font].set == 3 ? c + 1 : c, top + 2 - horn->h);
     }
-
-    /* from column 0 again, one free */
-    int a2, b2;
-    vi_ink(r, &a2, &b2);
-    int shift = a2 - (math ? 3 : 1);
-    if(shift > 0) for(int i = 0; i < 24; i++) r[i] <<= shift; else if(shift < 0) for(int i = 0; i < 24; i++) r[i] >>= -shift;
-    b2 -= shift;
-    return math || b2 + 1 > w ? b2 + (mod || tone != 5 ? 1 : 2) : w;
+    if(mod == 4) {                                  /* d: across its stem; D: its left side */
+        vimark_t const *bar = &set[VM_BAR];
+        if(base == 'd') vi_put(r, bar, b + 2 - bar->w, top + (vi_font[font].set == 3 ? 1 : 2));
+        else vi_put(r, bar, a - bar->w / 3, (top + bot) / 2);
+    }
+    /* back to column 0, but for what a mark has left of it (a column free there, as beside every letter) */
+    vi_ink(r, &a, &b);
+    int left = a > LEFT ? LEFT : a > 0 ? a - 1 : 0;
+    for(int i = 0; i < VI_ROWS; i++) r[i] <<= left;
+    b += 1 - left + vi_font[font].gap;
+    return b > w ? b : w;
 }
-
-static void vi_draw(int x, int y, uint32_t const r[24], uint16_t color)
+/* the letter E9 n */
+static int vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS])
 {
-    for(int i = 0; i < 24; i++) {
+    memset(r, 0, VI_ROWS * sizeof *r);
+    if(n < VI_FIRST || n >= VI_FIRST + VI_ALL) return 0;
+    n -= VI_FIRST;
+    return vi_make(font, (unsigned char)vi_letter[n].base, vi_letter[n].mod, vi_letter[n].tone, r);
+}
+
+/* (math2d.c: for a letter among a formula's signs; the rows start VI_UP over the line) */
+int os_vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS]) { return vi_rows(font, n, r); }
+static void vi_draw(int x, int y, uint32_t const r[VI_ROWS], uint16_t color)
+{
+    for(int i = 0; i < VI_ROWS; i++) {
         uint32_t bits = r[i];
-        for(int j = 0; bits; j++, bits <<= 1) if(bits & 0x80000000u) plot(x + j, y + i, color);
+        for(int j = 0; bits; j++, bits <<= 1) if(bits & 0x80000000u) plot(x + j, y - VI_UP + i, color);
     }
 }
 
-/* a character in one of the proportional fonts: the two smallest (11 rows) have no room for the marks: the plain letter */
+/* a character in one of the proportional fonts */
 static __attribute__((noinline)) int vi_char(int x, int y, osfont_t font, unsigned n, uint16_t color, int draw)
 {
-    if(font == OSF_SMALL || font == OSF_SERIF) {
-        if(n < VI_FIRST || n >= VI_FIRST + VI_ALL) return 0;
-        return prop_char(x, y, &fonts[font], (unsigned char)vi_letter[n - VI_FIRST].base, color, draw);
-    }
-    uint32_t r[24];
+    uint32_t r[VI_ROWS];
     int w = vi_rows(font, n, r);
     if(draw && w) vi_draw(x, y, r, color);
     return w;
@@ -403,8 +409,15 @@ static int accented(int x, int y, propfont_t const *f, bool capital, int code, u
     static uint8_t const bits[7][2] = { { 4, 2 }, { 1, 2 }, { 2, 5 }, { 5, 10 }, { 0, 5 }, { 2, 2 }, { 2, 4 } };
     int c = code == 0x1F ? 's' : code == 0x20 ? 'Y' : code == 0x25 ? 'O' : code <= 0x1C ? base[code] : ' ';
     if(!capital && c >= 'A' && c <= 'Z') c += 32;
+    /* V200VI: in Vietnamese as its other letters are (the tones' numbers of chars_vi.h) */
+    static uint8_t const tone[] = { 1, 2, 0, 4 };
+    if(lang_cur == LANG_VI && code >= 1 && code <= 0x1C && mark[code] >= '0' && mark[code] <= '3') {
+        uint32_t r[VI_ROWS];
+        int k = mark[code] - '0', wide = vi_make((osfont_t)(f - fonts), (unsigned char)c, k == 2, tone[k], r);
+        if(draw && wide) vi_draw(x, y, r, color);
+        return wide;
+    }
     int w = prop_char(x, y, f, (unsigned)c, color, draw), m = code <= 0x1C ? mark[code] - '0' : -1;
-    if(lang_cur == LANG_VI) m = -1;      /* (V200VI: here its own letters have no marks, so none has: not half a word's) */
     if(!draw || m < 0 || m > 6 || w < 3) return w;
     int top = f->rows == 11 ? (capital ? -2 : 1) : (capital ? 1 : 3), at = x + (w - 4) / 2;
     if(m == 6) top = f->rows - (f->rows == 11 ? 1 : 3);
@@ -419,7 +432,7 @@ static int run(int x, int y, osfont_t font, uint16_t color, char const *s, int d
         while(*s) {
             int len, lo, cell = math_cell((unsigned char const *)s, &len);
             if(cell == -2) {
-                uint32_t r[24];
+                uint32_t r[VI_ROWS];
                 int a = 0, b = 0, got = vi_rows(font, (unsigned char)s[1], r);
                 if(got) vi_ink(r, &a, &b);
                 if(got && draw) vi_draw(x - a, y, r, color);
@@ -438,7 +451,7 @@ static int run(int x, int y, osfont_t font, uint16_t color, char const *s, int d
         while(*s) {
             int len, cell = math_cell((unsigned char const *)s, &len);
             if(cell == -2) {
-                uint32_t r[24];
+                uint32_t r[VI_ROWS];
                 if(vi_rows(font, (unsigned char)s[1], r) && draw) vi_draw(x, y, r, color);
             } else if(draw)
                 math_char(x, y, cell, color);
