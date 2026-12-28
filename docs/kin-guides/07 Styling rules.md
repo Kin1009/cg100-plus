@@ -108,3 +108,10 @@ Never give a Casio key a new meaning on a Casio screen.
 - Grey is for what can't be used now, such as Exam Mode on HOME.
 
 More in [08 Theme rules](08%20Theme%20rules.md).
+
+## Added 29 December 2026 (small menu fixes)
+
+- A page that only shows things (Main Memory entries, `memview.c`) still looks like Casio's lists: `OSF_MATH` rows 24 px high, the whole row lit (`drect` black, then `theme_sel_rect`), the thin scroll bar. Small `OSF_MENU` text with no lit row looks unfinished; Kin called it ugly.
+- A table of numbers (a matrix) is ruled like a sheet, with the column and row numbers in blue.
+- `cg100-plus`'s `main` is upstream's newer code; `casio-latest` has Kin's extras. A menu fix may need porting by hand, not a cherry-pick.
+- Python's CATALOG needs the OS image for its words. To look at the menu's order without it, lift the `py_words()` check for one picture, then put it back.
