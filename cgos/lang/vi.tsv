@@ -4238,8 +4238,8 @@ Find %s	Tìm %s
 Two equations for %s and %s	Hai phương trình với %s và %s
 H0: median = %s	H0: trung vị = %s
 H1: median ≠ %s	H1: trung vị ≠ %s
-%s (acute)	%s (nhọn)
-%s (obtuse)	%s (tù)
+%s (acute)	%s (nhọn)=
+%s (obtuse)	%s (tù)=
 C acute	C nhọn
 C obtuse	C tù
 Max volume	Thể tích lớn nhất
@@ -11190,7 +11190,7 @@ Code: hex digits	Mã: các chữ số hex
 0-31 and 127: control codes, not printed	0-31 và 127: mã điều khiển, không in ra
 Fill in the numbers	Hãy điền các số
 (whole numbers)	(số nguyên)
-%d bit%s	%d bit%s
+%d bit%s	%1 bit
 not enough	không đủ
 2^%d = %s: enough for %s	2^%d = %s: đủ cho %s
 At most 64 bits here	Ở đây tối đa 64 bit
@@ -11211,7 +11211,7 @@ One more address line: twice the memory. A wider data bus: more bits moved at a 
 Operand: %s values or addresses	Toán hạng: %s giá trị hoặc địa chỉ
 Instruction: %d + %d + %d = %d bits	Lệnh: %d + %d + %d = %d bit
 Opcode %d bits: 2^%d = %s instructions	Mã lệnh %d bit: 2^%d = %s lệnh
-Addressing mode %d bit%s: 2^%d = %s modes	Chế độ địa chỉ %d bit%s: 2^%d = %s chế độ
+Addressing mode %d bit%s: 2^%d = %s modes	Chế độ địa chỉ %1 bit: 2^%3 = %4 chế độ
 Operand %d bits: 2^%d = %s	Toán hạng %d bit: 2^%d = %s
 Immediate: a value from 0 to %s	Tức thì: giá trị từ 0 đến %s
 Direct: an address from 0 to %s	Trực tiếp: địa chỉ từ 0 đến %s
@@ -11410,7 +11410,7 @@ m or its weight: not both	m hoặc trọng lượng: không điền cả hai
 Its mass from its weight	Khối lượng từ trọng lượng
 Flat ground: θ=0	Mặt đất nằm ngang: θ=0
 (EXE: type them)	(EXE: để gõ chúng)
-%d row%s, %d column%s	%d hàng%s, %d cột%s
+%d row%s, %d column%s	%1 hàng, %3 cột
 2 or more	từ 2 trở lên
 How many places?	Có bao nhiêu nơi?
 How many rows?	Có bao nhiêu hàng?
@@ -11489,3 +11489,779 @@ Var(X) is never below 0. It is 0 when X is certain to be one value: one probabil
 Two values of X	Hai giá trị của X
 P(both the same) = ΣP(X=x)² = ⑥0	P(hai giá trị bằng nhau) = ΣP(X=x)² = ⑥0
 P(first is greater) = (1-⑥0)÷2 = ⑥1	P(giá trị thứ nhất lớn hơn) = (1-⑥0)÷2 = ⑥1
+At most 12 corners	Tối đa 12 góc
+To sketch it: the acceleration is the gradient	Khi vẽ: gia tốc là hệ số góc của đồ thị
+Constant acceleration (constant forces): a straight line, because the acceleration is constant	Gia tốc không đổi (các lực không đổi): đường thẳng, vì gia tốc không đổi
+A straight line	Đường thẳng
+From rest it starts at the origin (0,0); else at the starting speed	Từ nghỉ thì bắt đầu ở gốc tọa độ (0,0); nếu không thì ở tốc độ đầu
+Starts at (0,0)	Bắt đầu ở (0,0)
+Constant speed: level. Slowing steadily: a straight line down	Tốc độ không đổi: nằm ngang. Chậm dần đều: đường thẳng đi xuống
+Air resistance growing with speed: a curve, less and less steep, towards the terminal speed	Lực cản không khí tăng theo tốc độ: đường cong, càng lúc càng ít dốc, tiến tới tốc độ giới hạn
+Label t across, v up, and each speed and time given	Ghi t ở trục ngang, v ở trục đứng, và mỗi tốc độ, thời gian đã cho
+With the numbers of each corner, fill in Times and Velocity	Có số ở mỗi góc thì điền Thời gian và Vận tốc
+One speed for each time	Mỗi thời điểm một tốc độ
+One velocity for each time, at each corner of the graph	Mỗi thời điểm một vận tốc, ở mỗi góc của đồ thị
+The distance, to find the letter	Quãng đường, để tìm chữ
+Total distance or displacement: to find the letter	Tổng quãng đường hoặc độ dời: để tìm chữ
+Area under the graph = distance	Diện tích dưới đồ thị = quãng đường
+No value of the letter fits	Không giá trị nào của chữ phù hợp
+Numbers (one letter at most)	Các số (nhiều nhất một chữ)
+The times go up	Thời gian phải tăng dần
+A speed is not negative	Tốc độ không âm
+ (constant speed)	 (tốc độ không đổi)
+Resultant force then: F=ma, so mass×%s N	Hợp lực khi đó: F=ma, nên là khối lượng×%s N
+Sketch: straight lines from %s	Vẽ: các đoạn thẳng từ %s
+Displacement = area (below the axis: minus)	Độ dời = diện tích (dưới trục: dấu trừ)
+%s to %s: triangle %s×%s÷2=%s	%s đến %s: tam giác %s×%s÷2=%s
+%s to %s: trapezium %s×%s÷2=%s	%s đến %s: hình thang %s×%s÷2=%s
+Distance: every area as a plus	Quãng đường: mọi diện tích đều lấy dấu cộng
+The graph does not give that distance: check it all	Đồ thị không cho quãng đường đó: hãy xem lại tất cả
+Back where it started: areas cancel	Trở lại chỗ xuất phát: các diện tích triệt tiêu
+At t=%s s the area so far is 0	Tại t=%s s tổng diện tích đến lúc đó bằng 0
+A time	Một thời điểm
+A time on the graph	Một thời điểm trên đồ thị
+all real %s	mọi %s thực
+x is where %s is %s, so the %s root	x là nơi %s là %s, nên lấy nghiệm %s
+e to the power of both sides	e mũ hai vế
+f(x): with x in it	f(x): phải có x
+From is less than To	Từ phải nhỏ hơn Đến
+Composite functions	Hàm số hợp
+gf(x) = g(f(x)): f first, then g: ⑥0	gf(x) = g(f(x)): f trước, rồi g: ⑥0
+fg(x) = f(g(x)): g first, then f: ⑥0	fg(x) = f(g(x)): g trước, rồi f: ⑥0
+Domain: the x it can take	Tập xác định: các x dùng được
+ ≥ 0 (under a root)	 ≥ 0 (dưới dấu căn)
+ ≠ 0 (on the bottom)	 ≠ 0 (ở mẫu)
+and the x the question gives	và các x mà đề cho
+No x works	Không x nào dùng được
+It repeats every turn: not where a bottom is 0	Nó lặp lại sau mỗi vòng: trừ nơi mẫu bằng 0
+x: all real values	x: mọi giá trị thực
+Range: the values it takes	Tập giá trị: các giá trị nó nhận
+It turns at (%s, %s)	Nó đổi chiều tại (%s, %s)
+Near x=%s: near %s	Gần x=%s: gần %s
+Near x=%s: it goes to %s	Gần x=%s: tiến đến %s
+sin and cos are between −1 and 1, so sin², cos² are between 0 and 1	sin và cos nằm giữa −1 và 1, nên sin², cos² nằm giữa 0 và 1
+%s(x)=A has real solutions only for %s	%s(x)=A chỉ có nghiệm thực khi %s
+Solutions if %s	Có nghiệm nếu %s
+Two x can give the same value of %s: it is not one-to-one	Hai x có thể cho cùng giá trị %s: không là đơn ánh
+so it has no inverse	nên không có hàm ngược
+%s turns at x=%s, so two x give the same value: it has no inverse	%s đổi chiều tại x=%s, nên hai x cho cùng một giá trị: không có hàm ngược
+With only the x from %s it would have one	Nếu chỉ lấy các x từ %s thì có hàm ngược
+Inverse: make x the subject	Hàm ngược: rút x ra
+Complete the square: y = ⑥0	Đưa về bình phương: y = ⑥0
+No inverse found in this form	Không tìm được hàm ngược ở dạng này
+Swap the letters: y is now x	Đổi chữ: y bây giờ là x
+Not the one typed: check it	Khác với biểu thức đã gõ: hãy xem lại
+Its domain is the range of %s: %s	Tập xác định của nó là tập giá trị của %s: %s
+They add to -b÷a	Tổng của chúng là -b÷a
+They multiply to c÷a	Tích của chúng là c÷a
+Both positive: their sum and product are more than 0 too	Cả hai dương: tổng và tích của chúng cũng lớn hơn 0
+, never more than 0	, không bao giờ lớn hơn 0
+No range found for the letter	Không tìm được khoảng nào của chữ
+Always	Luôn đúng
+True for every value	Đúng với mọi giá trị
+No value makes all three so	Không giá trị nào làm cả ba điều đó đúng
+A quadratic in x, e.g. x²-6x+k=0	Phương trình bậc hai theo x, ví dụ x²-6x+k=0
+Discriminant b²-4ac	Biệt thức b²-4ac
+Equal roots (one repeated, it touches): b²-4ac = 0	Nghiệm kép (một nghiệm lặp lại, tiếp xúc): b²-4ac = 0
+No real roots (it never meets): b²-4ac < 0	Không có nghiệm thực (không cắt): b²-4ac < 0
+Two different positive roots: b²-4ac > 0	Hai nghiệm dương phân biệt: b²-4ac > 0
+How many roots	Có bao nhiêu nghiệm
+two different real roots	hai nghiệm thực phân biệt
+no real roots	không có nghiệm thực
+equal roots (one, repeated)	nghiệm kép
+Two real roots	Hai nghiệm thực
+Equal roots	Nghiệm kép
+%s ≠ ⑥0: then there is no x² term	%s ≠ ⑥0: vì khi đó không có số hạng x²
+True for every other value	Đúng với mọi giá trị khác
+No value makes it so	Không giá trị nào thỏa mãn
+Assume √2 is rational: √2=a÷b, a and b whole numbers with no common factor	Giả sử √2 là số hữu tỉ: √2=a÷b, a và b nguyên không có ước chung
+Square: 2=a²÷b², so a²=2b²	Bình phương: 2=a²÷b², nên a²=2b²
+So a² is even, so a is even: a=2c	Vậy a² chẵn, nên a chẵn: a=2c
+Then 4c²=2b², so b²=2c²: b is even too	Khi đó 4c²=2b², nên b²=2c²: b cũng chẵn
+So 2 is a factor of both a and b: a contradiction	Vậy 2 là ước của cả a và b: mâu thuẫn
+Hence √2 is irrational	Vậy √2 là số vô tỉ
+Assume √3 is rational: √3=a÷b, a and b whole numbers with no common factor	Giả sử √3 là số hữu tỉ: √3=a÷b, a và b nguyên không có ước chung
+Square: 3=a²÷b², so a²=3b²	Bình phương: 3=a²÷b², nên a²=3b²
+So a² is a multiple of 3, so a is: a=3c	Vậy a² là bội của 3, nên a cũng vậy: a=3c
+Then 9c²=3b², so b²=3c²: b is a multiple of 3 too	Khi đó 9c²=3b², nên b²=3c²: b cũng là bội của 3
+So 3 is a factor of both a and b: a contradiction	Vậy 3 là ước của cả a và b: mâu thuẫn
+Hence √3 is irrational	Vậy √3 là số vô tỉ
+Assume there are only n primes: p₁, p₂, ..., pₙ	Giả sử chỉ có n số nguyên tố: p₁, p₂, ..., pₙ
+Let N=p₁×p₂×...×pₙ+1	Đặt N=p₁×p₂×...×pₙ+1
+N divided by any of them leaves 1, so none of them is a factor of N	N chia cho số nào trong đó cũng dư 1, nên không số nào là ước của N
+So N is a prime, or has a prime factor not in the list	Vậy N là số nguyên tố, hoặc có ước nguyên tố không nằm trong danh sách
+This is a contradiction: the list had every prime	Mâu thuẫn: danh sách đã có mọi số nguyên tố
+Hence there are infinitely many primes	Vậy có vô hạn số nguyên tố
+Let r be rational and x irrational: r=a÷b (a, b integers, b≠0)	Cho r hữu tỉ và x vô tỉ: r=a÷b (a, b nguyên, b≠0)
+Assume r+x (or r-x) is rational: r+x=c÷d (c, d integers, d≠0)	Giả sử r+x (hoặc r-x) hữu tỉ: r+x=c÷d (c, d nguyên, d≠0)
+Then x=c÷d-a÷b=(bc-ad)÷(bd)	Khi đó x=c÷d-a÷b=(bc-ad)÷(bd)
+bc-ad and bd are integers and bd≠0, so x is rational	bc-ad và bd nguyên và bd≠0, nên x hữu tỉ
+This is a contradiction: x is irrational	Mâu thuẫn: x là số vô tỉ
+Hence the sum (or difference) is irrational	Vậy tổng (hoặc hiệu) là số vô tỉ
+Let r be rational, not 0, and x irrational: r=a÷b (a, b integers, not 0)	Cho r hữu tỉ, khác 0, và x vô tỉ: r=a÷b (a, b nguyên, khác 0)
+Assume rx is rational: rx=c÷d (c, d integers, d≠0)	Giả sử rx hữu tỉ: rx=c÷d (c, d nguyên, d≠0)
+Then x=c÷d÷r=(bc)÷(ad)	Khi đó x=c÷d÷r=(bc)÷(ad)
+bc and ad are integers and ad≠0, so x is rational	bc và ad nguyên và ad≠0, nên x hữu tỉ
+Hence the product is irrational	Vậy tích là số vô tỉ
+Copy the lines below	Hãy chép các dòng dưới đây
+The interval's end: a number	Đầu mút của khoảng: một số
+Expression: the number	Biểu thức: gõ số đó
+Expression, Number: the interval's ends	Biểu thức, Số: hai đầu mút của khoảng
+A whole number from 2 to 100000	Số nguyên từ 2 đến 100000
+Is it prime? Divide by each prime up to its root	Có phải số nguyên tố không? Chia cho từng số nguyên tố đến căn bậc hai của nó
+√%s=%s, so only the primes up to %d are needed	√%s=%s, nên chỉ cần thử các số nguyên tố đến %d
+: not whole	: không nguyên
+%d is a factor: %s is not prime	%d là ước: %s không là số nguyên tố
+Not prime: %d×%s	Không nguyên tố: %d×%s
+No prime up to its root is a factor, so %s is prime	Không số nguyên tố nào đến căn bậc hai của nó là ước, nên %s là số nguyên tố
+%s is prime	%s là số nguyên tố
+Expression, Number: the interval's two ends	Biểu thức, Số: hai đầu mút của khoảng
+The interval's other end	Đầu mút kia của khoảng
+Assume there is a %s number in %s<x<%s: call it x.	Giả sử có một số %s trong %s<x<%s: gọi nó là x.
+Let y=(x+%s)÷2, halfway from x to %s.	Đặt y=(x+%s)÷2, điểm giữa của x và %s.
+Then x<y<%s, so y is in the interval and is larger than x.	Khi đó x<y<%s, nên y thuộc khoảng và lớn hơn x.
+Then %s<y<x, so y is in the interval and is smaller than x.	Khi đó %s<y<x, nên y thuộc khoảng và nhỏ hơn x.
+This is a contradiction: x was the %s.	Mâu thuẫn: x là số %s.
+Hence there is no %s number in %s<x<%s.	Vậy không có số %s trong %s<x<%s.
+a multiple of %d	bội của %d
+Is: even, odd or a multiple of, for what is given	Là: chẵn, lẻ hoặc bội của, cho phần đã cho
+Number: a multiple of 2 to 12	Số: bội của một số từ 2 đến 12
+Too many cases to write	Có quá nhiều trường hợp để viết
+It is never %s:\ncheck the expression	Nó không bao giờ là %s:\nhãy xem lại biểu thức
+Given: ⑥0 is %s. To show: %s is %s	Cho: ⑥0 là %s. Chứng minh: %s là %s
+Assume the opposite: %s is %s	Giả sử ngược lại: %s là %s
+Assume the opposite: %s is not %s	Giả sử ngược lại: %s không là %s
+Case %d: %s	Trường hợp %d: %s
+So %s, %s a whole number	Vậy %s, %s là số nguyên
+Whole numbers times powers of the letter only	Chỉ dùng số nguyên nhân với lũy thừa của chữ
+This is %s, and %s=%d is not %s: what the question says is not always true	Đây là %s, mà %s=%d không là %s: mệnh đề không phải lúc nào cũng đúng
+False: try %s=%d	Sai: thử %s=%d
+So it is not %s	Vậy nó không là %s
+The bracket is whole, so it is %s, not %s	Số trong ngoặc là số nguyên, nên nó là %s, không là %s
+Every case contradicts what is given	Mọi trường hợp đều mâu thuẫn với giả thiết
+This contradicts what is given	Mâu thuẫn với giả thiết
+So the assumption is wrong: %s is %s	Vậy điều giả sử là sai: %s là %s
+Letter from, to: one letter only	Chữ từ, đến: chỉ một chữ
+Letter from, to: not for this Is	Chữ từ, đến: không dùng với kiểu Là này
+Letter to: the last number	Chữ đến: số cuối cùng
+Whole numbers, at most 25 cases	Số nguyên, tối đa 25 trường hợp
+Proof by exhaustion: every case	Chứng minh bằng cách xét mọi trường hợp
+No value in one of the cases	Có trường hợp không có giá trị
+not	không
+No such number from there to there	Không có số như vậy trong khoảng đó
+It is false for %s=%s, so the statement is not true	Sai khi %s=%s, nên mệnh đề không đúng
+It is true in every case, so it is true for %s=%s to %s	Đúng trong mọi trường hợp, nên đúng với %s=%s đến %s
+Expression: e.g. n²+n, or choose a standard proof	Biểu thức: ví dụ n²+n, hoặc chọn một chứng minh mẫu
+Expression: with a letter in it (n, or a and b)	Biểu thức: phải có chữ (n, hoặc a và b)
+Given it: one letter only	Biết trước: chỉ một chữ
+Consecutive: two letters, e.g. a+b	Liên tiếp: hai chữ, ví dụ a+b
+Use the letters a and b	Hãy dùng các chữ a và b
+Two consecutive odd numbers	Hai số lẻ liên tiếp
+Two consecutive even numbers	Hai số chẵn liên tiếp
+Let %s = ⑥0 and %s = ⑥1, n an integer	Đặt %s = ⑥0 và %s = ⑥1, n nguyên
+Difference of two squares	Hiệu hai bình phương
+It is 2 more than a multiple of 4: a difference of two squares never is	Nó bằng bội của 4 cộng 2: hiệu hai bình phương không bao giờ như vậy
+Not true	Không đúng
+No proof found this way	Cách này không tìm được chứng minh
+Write it as (  )²-(  )²	Viết thành (  )²-(  )²
+Try (⑥0)² - (⑥1)²	Thử (⑥0)² - (⑥1)²
+= ⑥0: the same	= ⑥0: giống nhau
+So it is always (⑥0)² - (⑥1)², the difference of two squares	Vậy nó luôn là (⑥0)² - (⑥1)², hiệu hai bình phương
+Number: a multiple of, more than, ... what?	Số: bội của, lớn hơn, ... số nào?
+One letter; Number: a digit 0 to 9	Một chữ; Số: một chữ số từ 0 đến 9
+By exhaustion: every last digit it can have	Xét mọi trường hợp: mọi chữ số tận cùng có thể có
+By exhaustion: every last digit 0 to 9	Xét mọi trường hợp: mọi chữ số tận cùng từ 0 đến 9
+A number ending in 0, 2, 4, 6 or 8 is a multiple of 2, one ending in 5 is a multiple of 5	Số tận cùng là 0, 2, 4, 6 hoặc 8 là bội của 2, số tận cùng là 5 là bội của 5
+So a prime greater than 5 ends in 1, 3, 7 or 9	Vậy số nguyên tố lớn hơn 5 có tận cùng là 1, 3, 7 hoặc 9
+The last digit of the answer comes only from the last digit put in	Chữ số tận cùng của kết quả chỉ phụ thuộc chữ số tận cùng của số thay vào
+%s=%d: %s, last digit %d	%s=%d: %s, chữ số tận cùng %d
+The last digit is %d every time, so it always ends in %d	Chữ số tận cùng lần nào cũng là %d, nên nó luôn tận cùng là %d
+It does not end in %d when %s ends in %d	Nó không tận cùng là %d khi %s tận cùng là %d
+Not true: %s ends in %d	Không đúng: %s tận cùng là %d
+%d is never the last digit, so none ends in %d	%d không bao giờ là chữ số tận cùng, nên không số nào tận cùng là %d
+It can be %d: at %s=%d	Có thể là %d: khi %s=%d
+A counter example: one case that fails	Phản ví dụ: một trường hợp sai
+Try %s=%s, %s=%s	Thử %s=%s, %s=%s
+Try %s=%s	Thử %s=%s
+%s is not %s, so the statement is false	%s không %s, nên mệnh đề sai
+None found among small numbers: it may be true	Không tìm thấy trong các số nhỏ: có thể mệnh đề đúng
+A multiple of 2 to 12	Bội của một số từ 2 đến 12
+Write it as the number times an integer	Viết thành số đó nhân với một số nguyên
+Write it as 2×(integer)+1	Viết thành 2×(số nguyên)+1
+Write it as 2×(integer)	Viết thành 2×(số nguyên)
+Assume it is not always %s	Giả sử nó không phải lúc nào cũng là %s
+The bracket is an integer, so it is %s	Trong ngoặc là số nguyên, nên nó là %s
+This contradicts the assumption, so the statement is true	Mâu thuẫn với điều giả sử, nên mệnh đề đúng
+Let %s (whole numbers p%s)	Đặt %s (%s là các số nguyên p)
+The bracket is odd, so it is not a multiple of %d	Trong ngoặc là số lẻ, nên nó không là bội của %d
+This is not %s	Đây không là %s
+So it is always %s, k an integer	Vậy nó luôn là %s, k nguyên
+So it is not always %s: it depends on %s	Vậy không phải lúc nào cũng là %s: tùy theo %s
+If the question GIVES this as a fact and asks about the letter, choose Do: Given it	Nếu đề CHO điều này là đúng và hỏi về chữ, hãy chọn Làm: Biết trước
+If the question GIVES this as a fact, this case can't happen: it is the contradiction	Nếu đề CHO điều này là đúng thì trường hợp này không xảy ra: đó là mâu thuẫn
+It depends on %s	Tùy theo %s
+The statement is false when %s	Mệnh đề sai khi %s
+Always %s	Luôn là %s
+The brackets are integers, so it is always %s	Trong các ngoặc là số nguyên, nên nó luôn là %s
+Start from a square	Bắt đầu từ một bình phương
+%s and %s are different	%s và %s khác nhau
+Assume ⑥0 %s ⑥1	Giả sử ⑥0 %s ⑥1
+Multiply by ⑥0 (positive): ⑥1 %s ⑥2	Nhân với ⑥0 (dương): ⑥1 %s ⑥2
+But ⑥0 is not 0, so ⑥1 > 0	Nhưng ⑥0 khác 0, nên ⑥1 > 0
+This is a contradiction	Đây là mâu thuẫn
+But a square is never negative: ⑥0 ≥ 0. This is a contradiction	Nhưng bình phương không bao giờ âm: ⑥0 ≥ 0. Đây là mâu thuẫn
+⑥0 > 0, as ⑥1 is not 0	⑥0 > 0, vì ⑥1 khác 0
+⑥0 ≥ 0: a square is never negative	⑥0 ≥ 0: bình phương không bao giờ âm
+Divide by ⑥0 (positive): ⑥1 %s 0	Chia cho ⑥0 (dương): ⑥1 %s 0
+Hence ⑥0 %s ⑥1	Vậy ⑥0 %s ⑥1
+A square is never negative, so this is at least %s, which is %s 0	Bình phương không bao giờ âm, nên biểu thức này ít nhất bằng %s, mà số đó %s 0
+Hence ⑥0 %s ⑥1 for all ⑥2	Vậy ⑥0 %s ⑥1 với mọi ⑥2
+Multiply out: only even powers are left	Khai triển: chỉ còn các lũy thừa chẵn
+An even power is never negative, so every term is %s 0	Lũy thừa chẵn không bao giờ âm, nên mọi số hạng đều %s 0
+No proof found. Is it true? Do: counter example	Không tìm được chứng minh. Mệnh đề có đúng không? Làm: phản ví dụ
+A length: above 0	Độ dài: lớn hơn 0
+The area	Diện tích
+No triangle: the area is too big for these sides	Không có tam giác: diện tích quá lớn so với hai cạnh này
+%s=%s° (acute) or 180°-%s°=%s° (obtuse)	%s=%s° (nhọn) hoặc 180°-%s°=%s° (tù)
+%s acute=	%s nhọn=
+%s obtuse=	%s tù=
+Cosine rule: the side %s	Định lí côsin: cạnh %s
+If %s is obtuse:	Nếu %s tù:
+If %s is acute:	Nếu %s nhọn:
+The line: put it in the circle's equation	Đường thẳng: thay vào phương trình đường tròn
+Line: like y=2x+1 or x+3y=10	Đường thẳng: như y=2x+1 hoặc x+3y=10
+It touches the circle (a tangent) when b²-4ac = 0	Nó tiếp xúc với đường tròn (tiếp tuyến) khi b²-4ac = 0
+No value makes it 0	Không giá trị nào làm nó bằng 0
+Touches: %s=	Tiếp xúc: %s=
+One letter at most in the line	Đường thẳng có nhiều nhất một chữ
+Less than 0: no real solutions, so they never meet	Nhỏ hơn 0: không có nghiệm thực, nên chúng không cắt nhau
+Line misses circle	Đường thẳng không cắt đường tròn
+More than 0: two solutions, so it cuts the circle twice	Lớn hơn 0: hai nghiệm, nên nó cắt đường tròn tại hai điểm
+It is 0: one (repeated) solution, so the line touches: a tangent	Bằng 0: một nghiệm (kép), nên đường thẳng tiếp xúc: là tiếp tuyến
+Cuts it twice	Cắt tại hai điểm
+Touches: a tangent	Tiếp xúc: là tiếp tuyến
+Factor: like x-3 or 2x+1	Nhân tử: như x-3 hoặc 2x+1
+Factor theorem: the factor's root makes p(x) = 0	Định lí Bézout: nghiệm của nhân tử làm p(x) = 0
+Factor theorem: put its root in p(x)	Định lí Bézout: thay nghiệm của nó vào p(x)
+⑥0 = 0 when x = ⑥1	⑥0 = 0 khi x = ⑥1
+= ⑥0 = 0, as ⑥1 is a factor	= ⑥0 = 0, vì ⑥1 là nhân tử
+= 0, whatever the letters are, so ⑥0 is a factor	= 0 với mọi giá trị của các chữ, nên ⑥0 là nhân tử
+p(⑥0) = 0, so ⑥1 is a factor	p(⑥0) = 0, nên ⑥1 là nhân tử
+Also a factor	Cũng là nhân tử
+It is a factor	Nó là nhân tử
+This is not 0, so ⑥0 is not a factor. The remainder is ⑥1	Số này khác 0, nên ⑥0 không là nhân tử. Số dư là ⑥1
+Not a factor	Không là nhân tử
+Too many letters for two factors	Quá nhiều chữ cho hai nhân tử
+No values found for the letters	Không tìm được giá trị của các chữ
+From the first: %s = ⑥0	Từ phương trình thứ nhất: %s = ⑥0
+In the second: ⑥0 = 0	Thay vào phương trình thứ hai: ⑥0 = 0
+No value found for the letter	Không tìm được giá trị của chữ
+No value makes it a factor	Không giá trị nào làm nó là nhân tử
+Divide by the factor	Chia cho nhân tử
+⑥0: b²-4ac = ⑥1 < 0, so it has no real roots	⑥0: b²-4ac = ⑥1 < 0, nên không có nghiệm thực
+So x = ⑥0 is the only real root	Vậy x = ⑥0 là nghiệm thực duy nhất
+Other roots: b²-4ac of the quadratic	Các nghiệm khác: b²-4ac của tam thức bậc hai
+All its roots real: b²-4ac ≥ 0	Mọi nghiệm đều thực: b²-4ac ≥ 0
+No more real roots: b²-4ac < 0	Không còn nghiệm thực nào: b²-4ac < 0
+All roots real: always	Mọi nghiệm thực: luôn đúng
+Only one real root: always	Chỉ một nghiệm thực: luôn đúng
+All roots real: never	Mọi nghiệm thực: không bao giờ
+Only one real root: never	Chỉ một nghiệm thực: không bao giờ
+All roots real	Mọi nghiệm thực
+Only one real root	Chỉ một nghiệm thực
+Roots: p(x) = 0	Nghiệm: p(x) = 0
+Only real root	Nghiệm thực duy nhất
+It changes with t: use Variable Acceleration	Nó thay đổi theo t: hãy dùng Gia tốc thay đổi
+A vector: like 3i+4j or (3,4)	Một vectơ: như 3i+4j hoặc (3,4)
+Angle with %si: tan\xe5\xca(%s÷%s)=%s° %s	Góc với %si: tan\xe5\xca(%s÷%s)=%s° %s
+Time: a number above 0	Thời gian: một số lớn hơn 0
+Fill in the velocity, or the end position and the time	Hãy điền vận tốc, hoặc vị trí cuối và thời gian
+Speed: the size of the velocity	Tốc độ: độ lớn của vận tốc
+Time: from the start to the end position	Thời gian: từ lúc đầu đến vị trí cuối
+Displacement: end - start	Độ dời: cuối - đầu
+Constant velocity: displacement÷time	Vận tốc không đổi: độ dời÷thời gian
+Fill in the velocity at the start	Hãy điền vận tốc lúc đầu
+Speed at the start	Tốc độ lúc đầu
+Angle between the two velocities	Góc giữa hai vận tốc
+A velocity of 0 has no direction	Vận tốc 0 không có hướng
+θ=%s°: the direction turns by this	θ=%s°: hướng quay đi một góc như vậy
+Turns by	Quay đi
+Angle between the two paths, where it turns: 180°-%s°=%s°	Góc giữa hai đoạn đường, ở chỗ rẽ: 180°-%s°=%s°
+Angle of the paths	Góc của hai đoạn đường
+The other speed	Tốc độ kia
+Other speed	Tốc độ kia
+Velocity: v=u+at	Vận tốc: v=u+at
+Position: start+ut+at²÷2	Vị trí: đầu+ut+at²÷2
+Position: start+velocity×time	Vị trí: đầu+vận tốc×thời gian
+The others don't lead to this:\ncheck them	Các giá trị khác không dẫn đến số này:\nhãy xem lại
+Integrate each term: power+1, divide by it	Lấy tích phân từng số hạng: số mũ+1, rồi chia cho nó
+Multiply out: ⑥0 = ⑥1	Khai triển: ⑥0 = ⑥1
+Here: sin or cos of x, 2x, 3x	Ở đây: sin hoặc cos của x, 2x, 3x
+Gradient of the line AB (radians)	Hệ số góc của đường thẳng AB (radian)
+(cos %s-1)÷h∞0 and sin %s÷h∞%s	(cos %s-1)÷h∞0 và sin %s÷h∞%s
+So the gradient (the limit) is ⑥0 = ⑥1	Vậy hệ số góc (giới hạn) là ⑥0 = ⑥1
+Limit (gradient)	Giới hạn (hệ số góc)
+Each string's length	Độ dài mỗi dây
+Each string's angle	Góc của mỗi dây
+How far below the ceiling it hangs	Vật treo thấp hơn trần bao nhiêu
+A string is longer than the depth	Dây phải dài hơn khoảng cách từ trần
+The angles, from the lengths	Các góc, tính từ độ dài
+String %d: sin θ=%s÷%s, θ=%s° to the ceiling	Dây %d: sin θ=%s÷%s, θ=%s° so với trần
+An angle between 0 and 90°	Góc giữa 0 và 90°
+Angle 1	Góc 1
+Angle 2	Góc 2
+Across: the two pulls balance	Ngang: hai lực kéo cân bằng
+(angles from the vertical taken from 90°)	(góc so với phương đứng: lấy 90° trừ)
+T₁ is %s% %s than T₂	T₁ %2 T₂ %1%
+The tensions are equal	Hai lực căng bằng nhau
+A number above 0	Một số lớn hơn 0
+Up: the pulls hold the weight	Phương đứng: các lực kéo giữ trọng lượng
+An equation: with = in it	Một phương trình: phải có dấu =
+The letter is in the power: take ln	Chữ nằm ở số mũ: lấy ln
+The logs' base: a number	Cơ số của logarit: một số
+Logs of one base, and numbers	Các logarit cùng cơ số, và các số
+Power law: n log A = log(A^n)	Công thức lũy thừa: n log A = log(A^n)
+No log of a letter in it	Không có logarit nào chứa chữ
+Subtract: log A - log B = log(A÷B)	Trừ: log A - log B = log(A÷B)
+Add: log A + log B = log(AB)	Cộng: log A + log B = log(AB)
+One log	Một logarit
+Undo the log: the base to each side	Khử logarit: lấy cơ số mũ hai vế
+No letter in it	Không có chữ
+This letter is not in it	Chữ này không có trong đó
+Can't find the letter from this	Không tìm được chữ từ biểu thức này
+%s = ⑥0: no, ⑥1 would not be above 0, and it has no log	%s = ⑥0: loại, vì ⑥1 sẽ không lớn hơn 0 nên không có logarit
+No value works	Không giá trị nào thỏa mãn
+A point: like (1,2) or i+2j	Một điểm: như (1,2) hoặc i+2j
+So no value of %s makes them parallel	Vậy không giá trị nào của %s làm chúng song song
+Parallel: one is a number times the other	Song song: vectơ này bằng một số nhân vectơ kia
+k×0 is never ⑥0	k×0 không bao giờ bằng ⑥0
+but ⑥0 ≠ ⑥1 × ⑥2	nhưng ⑥0 ≠ ⑥1 × ⑥2
+but then ⑥0 ≠ ⑥1 × ⑥2	nhưng khi đó ⑥0 ≠ ⑥1 × ⑥2
+Fill in A and B	Hãy điền A và B
+Fill in C	Hãy điền C
+Fill in C, or what AB is parallel to	Hãy điền C, hoặc hướng song song với AB
+One letter, in one part	Một chữ, ở một thành phần
+Is it parallel?	Có song song không?
+Never parallel	Không bao giờ song song
+AB = ⑥0 times the direction, so it is parallel	AB = ⑥0 lần hướng đó, nên song song
+AB is parallel	AB song song
+Not the same number, so AB is not parallel to it: A and B are not on one line in this direction	Không cùng một số, nên AB không song song với nó: A và B không nằm trên một đường thẳng theo hướng này
+Not parallel	Không song song
+Are A, B and C in one line?	A, B và C có thẳng hàng không?
+Never in one line	Không bao giờ thẳng hàng
+AB = ⑥0 BC: parallel, and B is on both	AB = ⑥0 BC: song song, và B nằm trên cả hai
+so A, B and C are in one line (collinear)	nên A, B và C thẳng hàng
+In one line	Thẳng hàng
+AB is not a number times BC: not in one line	AB không bằng một số nhân BC: không thẳng hàng
+Not in one line	Không thẳng hàng
+If ABCD is a parallelogram, DC=AB	Nếu ABCD là hình bình hành thì DC=AB
+Corner D=%s	Đỉnh D=%s
+ABCD: numbers only	ABCD: chỉ dùng số
+Which shape is ABCD?	ABCD là hình gì?
+AB, BC and DC are all parallel: A, B, C and D are in one line	AB, BC và DC đều song song: A, B, C và D thẳng hàng
+No shape: one line	Không tạo thành hình: thẳng hàng
+AB=DC: those sides are equal and parallel, so ABCD is a parallelogram	AB=DC: hai cạnh đó bằng nhau và song song, nên ABCD là hình bình hành
+Sides next to each other are equal, so it is a rhombus	Hai cạnh kề bằng nhau, nên là hình thoi
+Sides next to each other are not equal, so it is not a rhombus	Hai cạnh kề không bằng nhau, nên không là hình thoi
+AB.BC = ⑥0: a right angle	AB.BC = ⑥0: góc vuông
+AB.BC = ⑥0, not 0: no right angle, so not a rectangle	AB.BC = ⑥0, khác 0: không có góc vuông, nên không là hình chữ nhật
+ABCD is a square	ABCD là hình vuông
+It is a rectangle	Là hình chữ nhật
+It is a rhombus	Là hình thoi
+A parallelogram	Hình bình hành
+AB = ⑥0 DC, so AB and DC are parallel	AB = ⑥0 DC, nên AB và DC song song
+BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, nên BC và AD song song
+but they go opposite ways: two sides cross, so A, B, C, D is not the order round the shape	nhưng chúng ngược hướng: hai cạnh cắt nhau, nên A, B, C, D không phải thứ tự các đỉnh của hình
+a trapezium	hình thang
+but they are not equal: ABCD is a trapezium, not a parallelogram	nhưng chúng không bằng nhau: ABCD là hình thang, không là hình bình hành
+A trapezium	Hình thang
+AB is not a number times DC, nor BC times AD: no parallel sides	AB không bằng một số nhân DC, BC cũng không bằng một số nhân AD: không có cạnh song song
+No parallel sides	Không có cạnh song song
+The numbers in y=af(bx+c)+d	Các số trong y=af(bx+c)+d
+From y=f(x), in this order	Từ y=f(x), theo thứ tự này
+Translation by (⑥0, 0)	Tịnh tiến theo (⑥0, 0)
+(x minus a number: to the right)	(x trừ một số: sang phải)
+(x plus a number: to the left)	(x cộng một số: sang trái)
+Stretch, scale factor ⑥0, parallel to the x-axis (1÷b)	Giãn, hệ số ⑥0, song song với trục x (1÷b)
+Stretch, scale factor ⑥0, parallel to the y-axis	Giãn, hệ số ⑥0, song song với trục y
+Translation by (0, ⑥0)	Tịnh tiến theo (0, ⑥0)
+%d moves: see below	%d phép: xem bên dưới
+One move: see below	Một phép: xem bên dưới
+The new equation: bx+c for each x	Phương trình mới: thay mỗi x bằng bx+c
+In the x-direction instead	Làm theo phương x
+The curve is a power of x, so one stretch does it either way	Đường cong là lũy thừa của x, nên một phép giãn theo phương nào cũng được
+scale factor ⑥0 parallel to the y-axis, or ⑥1 parallel to the x-axis	hệ số ⑥0 song song với trục y, hoặc ⑥1 song song với trục x
+x÷⑥0 for x: y = ⑥1	Thay x bằng x÷⑥0: y = ⑥1
+Both are correct	Cả hai đều đúng
+The numbers on the integral signs, and their values	Các cận của tích phân, và giá trị của chúng
+These don't join up to give it	Các tích phân này không ghép lại được thành nó
+Join or take away the integrals	Cộng hoặc trừ các tích phân
+From %s to %s: %s=%s	Từ %s đến %s: %s=%s
+From %s to %s: %s	Từ %s đến %s: %s
+The other way round: a minus	Đổi hai cận: thêm dấu trừ
+Of kf(x)+c: k×integral + c×(width)	Của kf(x)+c: k×tích phân + c×(độ rộng)
+Find what the question says really changes. Its number in the model must not be constant: put a function of t in its place	Tìm đại lượng mà đề nói là thực ra có thay đổi. Trong mô hình nó không được là hằng số: hãy thay bằng một hàm của t
+y=a+b sin(kt): a is the middle level. The water level changes: a must vary	y=a+b sin(kt): a là mức ở giữa. Mực nước thay đổi: a phải thay đổi
+y=a+b sin(kt): the swings get smaller: b must get smaller with time	y=a+b sin(kt): dao động nhỏ dần: b phải giảm theo thời gian
+Growth for ever: use one with a limit, y=L-Ae^(-kt)	Tăng mãi mãi: hãy dùng mô hình có giới hạn, y=L-Ae^(-kt)
+Motion: put in air resistance that increases with the speed	Chuyển động: thêm lực cản không khí tăng theo tốc độ
+y=a+bx: a is y when x=0; b is how much y changes when x goes up by 1	y=a+bx: a là y khi x=0; b là y thay đổi bao nhiêu khi x tăng 1
+y=ax^b: a is y when x=1	y=ax^b: a là y khi x=1
+y=ab^x: a is y when x=0; b is what y is multiplied by when x goes up by 1	y=ab^x: a là y khi x=0; b là số nhân vào y khi x tăng 1
+y=Ae^(kx): A is y when x=0	y=Ae^(kx): A là y khi x=0
+Say it in the question's words, with its units	Hãy nói bằng từ của đề, kèm đơn vị
+It is inextensible (does not stretch), so both objects have the same acceleration	Dây không giãn, nên hai vật có cùng gia tốc
+It is light: its own weight is ignored, so the tension is the same all along it	Dây nhẹ: bỏ qua trọng lượng của dây, nên lực căng như nhau dọc theo dây
+It stays taut and in line with the motion	Dây luôn căng và cùng phương với chuyển động
+The rod is rigid: it does not bend or stretch, so both parts have the same acceleration	Thanh cứng: không cong, không giãn, nên hai phần có cùng gia tốc
+The rod is light: its own weight is ignored	Thanh nhẹ: bỏ qua trọng lượng của thanh
+The rod is horizontal, in line with the motion	Thanh nằm ngang, cùng phương với chuyển động
+It is uniform: its weight acts at its middle (centre)	Thanh đồng chất: trọng lực đặt ở điểm giữa
+It is rigid: it does not bend	Thanh cứng: không bị cong
+The objects on it are particles: each weight acts at one point	Các vật trên nó là chất điểm: mỗi trọng lực đặt tại một điểm
+Ball, stone, thrown or falling	Bóng, hòn đá, ném hoặc rơi
+It is a particle: its size does not matter and it does not spin	Vật là chất điểm: bỏ qua kích thước và vật không xoay
+There is no air resistance: its weight is the only force	Không có lực cản không khí: trọng lực là lực duy nhất
+g is constant (9.8)	g không đổi (9.8)
+It starts at the height given (ground level if none is given)	Vật bắt đầu ở độ cao đã cho (mặt đất nếu đề không cho)
+Pulley, peg, smooth surface	Ròng rọc, chốt, mặt nhẵn
+The pulley is smooth: no friction, so the tension is the same on both sides	Ròng rọc trơn: không ma sát, nên lực căng hai bên bằng nhau
+The pulley is light (no mass)	Ròng rọc nhẹ (không có khối lượng)
+The surface is smooth: no friction	Mặt nhẵn: không có ma sát
+The object does not reach the pulley	Vật không chạm đến ròng rọc
+Friction when it is at rest	Ma sát khi vật đứng yên
+At rest, friction is only as big as it needs to be: F≤μR	Khi đứng yên, ma sát chỉ lớn vừa đủ: F≤μR
+F=μR is true only when it is moving, or about to move	F=μR chỉ đúng khi vật đang chuyển động, hoặc sắp chuyển động
+So μ found from F=μR may be wrong: it is the least value μ can have	Vậy μ tìm từ F=μR có thể sai: đó là giá trị nhỏ nhất của μ
+Constant acceleration or speed	Gia tốc hoặc tốc độ không đổi
+The acceleration would not stay constant: the speed cannot increase for ever	Gia tốc sẽ không giữ nguyên: tốc độ không thể tăng mãi mãi
+Resistance (drag) increases as the speed increases, so the acceleration gets smaller	Lực cản tăng khi tốc độ tăng, nên gia tốc nhỏ dần
+The driving force changes: a person gets tired, a driver changes gear	Lực kéo thay đổi: người bị mệt, lái xe đổi số
+The average velocity is known, but the velocity may have changed on the way	Biết vận tốc trung bình, nhưng vận tốc có thể thay đổi trên đường
+Include air resistance that increases with the speed	Tính cả lực cản không khí tăng theo tốc độ
+Let the driving force (or resistance) change with time or speed	Cho lực kéo (hoặc lực cản) thay đổi theo thời gian hoặc tốc độ
+Use its size and shape: it is not a particle	Dùng kích thước và hình dạng của vật: không coi là chất điểm
+Include the mass and the stretch of the string	Tính cả khối lượng và độ giãn của dây
+The prediction is outside the years (values) of the data: extrapolation. The pattern may not continue	Dự đoán nằm ngoài các năm (giá trị) của số liệu: ngoại suy. Quy luật có thể không còn đúng
+___ may suddenly rise or fall for another reason: a pandemic, a shortage, a new law, new technology, a change of price. Say which, with the question's own words for ___	___ có thể tăng hoặc giảm đột ngột vì lí do khác: đại dịch, khan hiếm, luật mới, công nghệ mới, đổi giá. Hãy nói rõ lí do nào, dùng từ của đề thay cho ___
+A growth model for a long time	Mô hình tăng trưởng trong thời gian dài
+The model says ___ grows for ever. In reality there is a limit: space, food, people, money	Mô hình nói ___ tăng mãi mãi. Thực tế có giới hạn: chỗ ở, thức ăn, số người, tiền
+The rate may change: weather, disease, season, competition	Tốc độ có thể thay đổi: thời tiết, bệnh dịch, mùa, cạnh tranh
+___ is a whole number, but the model gives decimals	___ là số nguyên, nhưng mô hình cho số thập phân
+A decay or cooling model	Mô hình phân rã hoặc nguội dần
+The model never reaches 0 (or goes below the room's temperature), but ___ does	Mô hình không bao giờ đạt 0 (hoặc xuống dưới nhiệt độ phòng), nhưng ___ thì có
+The conditions change: the room's temperature, someone opens it, more is added	Điều kiện thay đổi: nhiệt độ phòng, có người mở ra, có thêm vào
+For large times the model's value is too small to measure	Khi thời gian lớn, giá trị của mô hình quá nhỏ để đo được
+A model that gives a negative	Mô hình cho giá trị âm
+Put the value in: the model gives a negative ___, which is impossible, so it can't be used there	Thay giá trị vào: mô hình cho ___ âm, điều này không thể, nên ở đó không dùng được mô hình
+Say for which values it is valid: where it is 0 or more	Hãy nói mô hình đúng với các giá trị nào: khi nó từ 0 trở lên
+The interest rate may change	Lãi suất có thể thay đổi
+Money may be paid in or taken out	Có thể gửi thêm hoặc rút tiền
+Prices may go up or down for another reason (inflation, demand)	Giá có thể tăng hoặc giảm vì lí do khác (lạm phát, nhu cầu)
+Mistake with an expansion	Lỗi khi dùng khai triển
+The expansion of (1+x)^n is valid only for |x|<1 (n not a positive integer)	Khai triển (1+x)^n chỉ đúng khi |x|<1 (n không là số nguyên dương)
+The value put in is not in this range (|x|≥1), so the expansion is not valid	Giá trị thay vào không nằm trong khoảng này (|x|≥1), nên khai triển không đúng
+Mistake with small angles	Lỗi khi dùng góc nhỏ
+sin x→x and cos x→1-x²÷2 are valid only for small x, in radians	sin x→x và cos x→1-x²÷2 chỉ đúng với x nhỏ, theo radian
+The value used is not small (or is in degrees), so the approximation is not valid	Giá trị đã dùng không nhỏ (hoặc theo độ), nên phép xấp xỉ không đúng
+Trapezium rule: too big, small?	Công thức hình thang: lớn hay nhỏ hơn?
+Convex curve (like a cup, d²y/dx²>0): the tops of the trapezia are above it: an overestimate	Đường cong lồi xuống (như cái chén, d²y/dx²>0): cạnh trên của các hình thang nằm phía trên nó: ước lượng thừa
+Concave curve (like a cap, d²y/dx²<0): they are below it: an underestimate	Đường cong lồi lên (như cái mũ, d²y/dx²<0): các cạnh nằm phía dưới nó: ước lượng thiếu
+More strips (ordinates) give a better estimate	Nhiều dải (tung độ) hơn thì ước lượng tốt hơn
+It is a particle: its size does not matter, it does not turn or tip over	Vật là chất điểm: bỏ qua kích thước, vật không quay hay lật
+There is no air resistance	Không có lực cản không khí
+The surface is equally rough (or smooth) all the way	Mặt phẳng nhám (hoặc nhẵn) như nhau ở mọi chỗ
+The slope is a straight line at the same angle all the way	Dốc là đường thẳng có cùng một góc từ đầu đến cuối
+A proof from a few cases	Chứng minh từ vài trường hợp
+Checking some cases proves it for those cases only, not for every number	Thử vài trường hợp chỉ chứng minh cho các trường hợp đó, không phải cho mọi số
+A pattern is not a proof: use a letter, e.g. 2n and 2n+1, so that it is every number	Quy luật không phải là chứng minh: hãy dùng chữ, ví dụ 2n và 2n+1, để đúng với mọi số
+The graph has sharp corners: the acceleration can't change suddenly like that. A real graph is a smooth curve	Đồ thị có góc nhọn: gia tốc không thể thay đổi đột ngột như vậy. Đồ thị thực là đường cong trơn
+The acceleration would not be exactly constant (a straight line): resistance changes with speed	Gia tốc sẽ không đúng là không đổi (đường thẳng): lực cản thay đổi theo tốc độ
+One mark each: give the one the question asks about	Mỗi ý một điểm: hãy nêu ý mà đề hỏi
+The curve has x>0 only, so %s of dy/dx is %s 0: dy/dx %s 0, never 0	Đường cong chỉ có x>0, nên %s của dy/dx %s 0: dy/dx %s 0, không bao giờ bằng 0
+each term	mỗi số hạng
+the value	giá trị
+Even powers of x are never negative, so each term is %s 0: dy/dx %s 0, never 0	Lũy thừa chẵn của x không bao giờ âm, nên mỗi số hạng %s 0: dy/dx %s 0, không bao giờ bằng 0
+b²-4ac = ⑥0 < 0: dy/dx = 0 has no real roots	b²-4ac = ⑥0 < 0: dy/dx = 0 không có nghiệm thực
+Collect: dy/dx = ⑥0	Gom lại: dy/dx = ⑥0
+Points of inflection: d²y/dx²=0	Các điểm uốn: d²y/dx²=0
+Divide by sin(⑥0) and ⑥1	Chia cho sin(⑥0) và ⑥1
+To sketch it: where it meets the axes	Để vẽ: nơi nó cắt các trục
+Crosses y-axis	Cắt trục y
+x = ⑥0: it crosses the x-axis	x = ⑥0: cắt trục x
+x = ⑥0: from a squared factor, so it only touches the x-axis	x = ⑥0: từ một nhân tử bình phương, nên chỉ tiếp xúc với trục x
+Crosses x-axis	Cắt trục x
+Touches x-axis	Tiếp xúc trục x
+Stationary points: dy/dx=0	Điểm dừng: dy/dx=0
+x=0 is the y-axis: the curve crosses it there	x=0 là trục y: đường cong cắt trục ở đó
+Nature: d²y/dx²	Loại: d²y/dx²
+ (letters more than 0)	 (các chữ lớn hơn 0)
+Three different real roots	Ba nghiệm thực phân biệt
+The maximum is above the x-axis, the minimum below it	Cực đại nằm trên trục x, cực tiểu nằm dưới trục x
+⑥0 > 0 and ⑥1 < 0	⑥0 > 0 và ⑥1 < 0
+The curve has no gradient at this x	Đường cong không có hệ số góc tại x này
+Is it stationary there?	Ở đó có phải điểm dừng không?
+dy/dx = 0, so it is a stationary point	dy/dx = 0, nên là điểm dừng
+Not stationary	Không phải điểm dừng
+⑥0 > 0, so it is a minimum	⑥0 > 0, nên là cực tiểu
+⑥0 < 0, so it is a maximum	⑥0 < 0, nên là cực đại
+More than 0: the curve is convex here	Lớn hơn 0: ở đây đường cong lồi xuống
+Less than 0: the curve is concave here	Nhỏ hơn 0: ở đây đường cong lồi lên
+Convex	Lồi xuống
+Concave	Lồi lên
+0 decides nothing: look just before and just after	Bằng 0 thì chưa kết luận được: hãy xét ngay trước và ngay sau
+d²y/dx² goes from %s to %s: it changes sign	d²y/dx² đi từ %s đến %s: đổi dấu
+So it is a point of inflection (a stationary one)	Vậy đây là điểm uốn (và là điểm dừng)
+So it is a point of inflection	Vậy đây là điểm uốn
+Point of inflection	Điểm uốn
+dy/dx goes + to -: a maximum	dy/dx đổi từ + sang -: cực đại
+dy/dx goes - to +: a minimum	dy/dx đổi từ - sang +: cực tiểu
+No change of sign: not a point of inflection	Không đổi dấu: không phải điểm uốn
+Not an inflection	Không phải điểm uốn
+x is in radians	x theo radian
+No letter to find: leave these empty	Không có chữ để tìm: hãy để trống các ô này
+Stationary there: dy/dx=0	Có điểm dừng ở đó: dy/dx=0
+No values of the letters fit	Không giá trị nào của các chữ phù hợp
+The three terms, in order	Ba số hạng, theo thứ tự
+One letter at most	Nhiều nhất một chữ
+The same ratio: 2nd÷1st = 3rd÷2nd	Cùng công bội: số hạng 2÷số hạng 1 = số hạng 3÷số hạng 2
+The same difference: 2nd-1st = 3rd-2nd	Cùng công sai: số hạng 2-số hạng 1 = số hạng 3-số hạng 2
+True%s: they are three terms of %s sequence	Đúng%s: chúng là ba số hạng của một %s
+ for every value	 với mọi giá trị
+a geometric	cấp số nhân
+an arithmetic	cấp số cộng
+This is never true: a contradiction	Không bao giờ đúng: mâu thuẫn
+So %sthey can't be consecutive terms of %s sequence	Vậy %schúng không thể là các số hạng liên tiếp của một %s
+there is no such value	không có giá trị như vậy
+No value of %s	Không giá trị nào của %s
+Common ratio r = ①⑥0②⑥1③ = ⑥2	Công bội r = ①⑥0②⑥1③ = ⑥2
+Common difference d = (⑥0) - (⑥1) = ⑥2	Công sai d = (⑥0) - (⑥1) = ⑥2
+× ⑥0: ⑥1 = 0, a quadratic in ⑥0	× ⑥0: ⑥1 = 0, phương trình bậc hai theo ⑥0
+No real value	Không có giá trị thực
+Common ratio r = ⑥0	Công bội r = ⑥0
+Common difference d = ⑥0	Công sai d = ⑥0
+Values: 0 or more, commas\nbetween	Các giá trị: từ 0 trở lên, có\ndấu phẩy ở giữa
+Which ones: 1 is the first	Những giá trị nào: 1 là giá trị đầu
+Not all of them: that is\ncertain	Không chọn tất cả: khi đó\nchắc chắn xảy ra
+Two rows or more	Từ hai hàng trở lên
+No empty row between	Không để hàng trống ở giữa
+As many values in each row	Mỗi hàng có số giá trị như nhau
+Two columns or more	Từ hai cột trở lên
+A total for each column	Mỗi cột một tổng
+A total is less than a number\nin its column	Có tổng nhỏ hơn một số\ntrong cột đó
+The table adds up to 0	Tổng của bảng bằng 0
+Probabilities: they must add\nup to 1	Xác suất: tổng phải\nbằng 1
+Totals	Tổng
+(the totals typed are left out)	(không tính các tổng đã gõ)
+One row, when one person can be\nin two rows	Một hàng, khi một người có thể\nở hai hàng
+P(%s) = its total = %s	P(%s) = tổng của nó = %s
+Both: P(%s∩%s)	Cả hai: P(%s∩%s)
+%s = %s, from the table	%s = %s, từ bảng
+Either or both: P(%s∪%s)	Một trong hai hoặc cả hai: P(%s∪%s)
+Mutually exclusive?	Có xung khắc không?
+Rows %d and %d, column %d: %s+%s = %s, more than its total %s.	Hàng %d và %d, cột %d: %s+%s = %s, lớn hơn tổng của cột là %s.
+So some are in both: not mutually exclusive	Vậy có phần tử thuộc cả hai: không xung khắc
+Rows %d, %d overlap	Hàng %d, %d có phần chung
+Given %s: P(%s	Biết %s: P(%s
+Independent? P(%s)×P(%s)=P(%s∩%s)?	Có độc lập không? P(%s)×P(%s)=P(%s∩%s)?
+They are equal, so %s and %s are independent.	Chúng bằng nhau, nên %s và %s độc lập.
+They are not equal, so %s and %s are not independent.	Chúng không bằng nhau, nên %s và %s không độc lập.
+Not independent	Không độc lập
+How many of each kind, commas\nbetween: 6,4	Mỗi loại bao nhiêu, có dấu phẩy\nở giữa: 6,4
+1: the first in the list	1: loại đầu trong danh sách
+Whole numbers of each, or\nPut back: Yes for probabilities	Số nguyên cho mỗi loại, hoặc\nTrả lại: Có để dùng xác suất
+Not that many there	Không có nhiều như vậy
+Put back: the probabilities stay the same each time	Có trả lại: xác suất mỗi lần không đổi
+All %d of one kind	Cả %d cùng một loại
+Kind %d: 	Loại %d: 
+All kind %d=	Tất cả loại %d=
+Same kind	Cùng loại
+All the same	Tất cả giống nhau
+Not all the same	Không phải tất cả giống nhau
+How many of kind %d	Bao nhiêu cái loại %d
+%d of them: %s(%s)^%d×(%s)^%d = %s	%d cái: %s(%s)^%d×(%s)^%d = %s
+%d of them: %s	%d cái: %s
+Exactly %d=	Đúng %d=
+At least one of kind %d	Ít nhất một cái loại %d
+= 1-P(none) = 1-%s = %s	= 1-P(không có) = 1-%s = %s
+All kind %d, given at least one	Tất cả loại %d, biết có ít nhất một
+at least 1)	ít nhất 1)
+Total: above 0	Tổng: lớn hơn 0
+These numbers don't fit	Các số này không khớp
+The missing number	Số còn thiếu
+Inside the circles: %s-%s = %s	Bên trong các hình tròn: %s-%s = %s
+The sets added, less the pairs (counted twice): the missing one, %s, is %s	Cộng các tập hợp, trừ các phần chung từng cặp (đếm hai lần): phần thiếu, %s, là %s
+Fill in every region but one\n(0 for an empty one)	Hãy điền mọi miền trừ một\n(miền trống thì điền 0)
+Fill in each number (0 if none)	Hãy điền từng số (không có thì điền 0)
+The regions	Các miền
+They add up to more than the\ntotal	Cộng lại lớn hơn\ntổng
+All the regions add up to %s	Tổng mọi miền bằng %s
+Missing one: %s-%s = %s	Miền thiếu: %s-%s = %s
+Missing region	Miền còn thiếu
+They don't add up to the total	Cộng lại không bằng tổng
+The regions, from the middle out	Các miền, từ giữa ra ngoài
+These numbers don't fit: a\nregion would be below 0	Các số này không khớp: có\nmiền sẽ nhỏ hơn 0
+%s and %s only: %s-%s = %s	Chỉ %s và %s: %s-%s = %s
+%s, %s only=%s	Chỉ %s, %s=%s
+%s only: %s	Chỉ %s: %s
+%s only=%s	Chỉ %s=%s
+Name both events to test	Hãy điền tên cả hai biến cố cần kiểm tra
+The 3rd set has no numbers	Tập hợp thứ 3 không có số
+One picked at random	Chọn ngẫu nhiên một phần tử
+P(%s only)	P(chỉ %s)
+P(exactly one)	P(đúng một)
+P(exactly two)	P(đúng hai)
+P(at least two)	P(ít nhất hai)
+P(at least one)	P(ít nhất một)
+Given: divide by that one's total	Có điều kiện: chia cho tổng của điều kiện
+Independent?	Có độc lập không?
+Independent means P(first)×P(second) = P(both)	Độc lập nghĩa là P(thứ nhất)×P(thứ hai) = P(cả hai)
+P(%s∩%s) = %s: %s, so %s and %s are %sindependent.	P(%s∩%s) = %s: %s, nên %s và %s %sđộc lập.
+not equal	không bằng nhau
+not independent	không độc lập
+For a part of a circle: name it in Test event 1, 2	Với một phần của hình tròn: gõ tên nó ở Biến cố kiểm tra 1, 2
+A part? Test event 1	Là một phần? Biến cố kiểm tra 1
+Coding: one letter in terms of the\nother, y=(x-1000)/10, with numbers\nfor the rest	Mã hóa: một chữ theo chữ\nkia, y=(x-1000)/10, phần còn lại\nlà số
+Coding: a straight-line one only,\ny=ax+b or y=(x-a)÷b	Mã hóa: chỉ dạng bậc nhất,\ny=ax+b hoặc y=(x-a)÷b
+Mean and SD of %s, from %s	Trung bình và độ lệch chuẩn của %s, từ %s
+%s = %s, so mean of %s = %s = %s	%s = %s, nên trung bình của %s = %s = %s
+Adding or subtracting a number doesn't change the spread: SD of %s = SD of %s = %s	Cộng hay trừ một số không làm đổi độ phân tán: độ lệch chuẩn của %s = của %s = %s
+Only the multiplying changes the spread: SD of %s = %s = %s	Chỉ phép nhân làm đổi độ phân tán: độ lệch chuẩn của %s = %s = %s
+%s: %s = %s, in the class %s to %s (%s are below it)	%s: %s = %s, thuộc nhóm %s đến %s (có %s giá trị ở dưới nhóm)
+Compare: leave the coding out and\ntype both groups' means and SDs	So sánh: bỏ phần mã hóa và gõ\ntrung bình, độ lệch chuẩn của hai nhóm
+Percentile: fill in Class ends and\nFrequency	Phân vị: hãy điền Đầu mút nhóm và\nTần số
+Frequency: one for each class	Tần số: mỗi nhóm một số
+Class ends: going up, 0,5,10	Đầu mút nhóm: tăng dần, 0,5,10
+Class ends: both ends of each\nclass, 0,5,10	Đầu mút nhóm: hai đầu của mỗi\nnhóm, 0,5,10
+One midpoint for each class	Mỗi nhóm một giá trị đại diện
+One frequency for each class:\none fewer than the class ends	Mỗi nhóm một tần số:\nít hơn số đầu mút một số
+A frequency for each value	Mỗi giá trị một tần số
+Frequency: 0 or more	Tần số: từ 0 trở lên
+Frequencies: more than 0	Tần số: lớn hơn 0
+The data, or its sums, or its\nmean and SD	Số liệu, hoặc các tổng, hoặc\ntrung bình và độ lệch chuẩn
+Midpoints	Giá trị đại diện
+Mean of %s = Σ%s÷n = %s÷%s = %s	Trung bình của %s = Σ%s÷n = %s÷%s = %s
+Σ(x-\xc2)²: 0 or more	Σ(x-\xc2)²: từ 0 trở lên
+Variance = Σ%s²÷n-(mean of %s)²	Phương sai = Σ%s²÷n-(trung bình của %s)²
+Variance	Phương sai
+(an estimate: the values themselves are not known)	(ước lượng: không biết chính các giá trị)
+(an estimate for the whole population from a sample, ÷(n-1): s = %s)	(ước lượng cho cả tổng thể từ một mẫu, ÷(n-1): s = %s)
+Leave out an empty first or last\nclass	Hãy bỏ nhóm đầu hoặc nhóm cuối\nnếu trống
+Linear interpolation	Nội suy tuyến tính
+Median%s	Trung vị%s
+Percentile %s	Phân vị %s
+In order: median=%s, lower quartile=%s, upper quartile=%s	Theo thứ tự: trung vị=%s, tứ phân vị dưới=%s, tứ phân vị trên=%s
+Median%s=%s	Trung vị%s=%s
+Undo the coding on each: median of %s = %s, IQR of %s = %s	Đảo mã hóa cho từng số: trung vị của %s = %s, IQR của %s = %s
+Fill in the mean and the SD	Hãy điền trung bình và độ lệch chuẩn
+Fill in the lower quartile	Hãy điền tứ phân vị dưới
+Fill in the upper quartile	Hãy điền tứ phân vị trên
+Fill in the median	Hãy điền trung vị
+Q1 is below Q3	Q1 nhỏ hơn Q3
+Lower limit	Giới hạn dưới
+Upper limit	Giới hạn trên
+Every value is between %s and %s: no outliers.	Mọi giá trị nằm giữa %s và %s: không có ngoại lệ.
+No outliers	Không có ngoại lệ
+The other values are between %s and %s, so %s is the only outlier.	Các giá trị khác nằm giữa %s và %s, nên %s là ngoại lệ duy nhất.
+Outliers: %s. The other values are between %s and %s.	Ngoại lệ: %s. Các giá trị khác nằm giữa %s và %s.
+Outliers: %s	Ngoại lệ: %s
+A value below %s or above %s is an outlier.	Giá trị dưới %s hoặc trên %s là ngoại lệ.
+Compare the two groups	So sánh hai nhóm
+On average ___ is the same in both: mean %s.	Tính trung bình, ___ của hai nhóm như nhau: trung bình %s.
+On average, ___ is %s in the first group than in the other: mean %s %s %s.	Tính trung bình, ___ ở nhóm thứ nhất %s nhóm kia: trung bình %s %s %s.
+= other	= nhóm kia
+___ varies the same amount in both: SD %s.	___ phân tán như nhau ở hai nhóm: độ lệch chuẩn %s.
+___ varies %s in the first group than in the other: SD %s %s %s.	___ phân tán %s ở nhóm thứ nhất so với nhóm kia: độ lệch chuẩn %s %s %s.
+(So the %s is more consistent.)	(Vậy %s đồng đều hơn.)
+first group	nhóm thứ nhất
+other group	nhóm kia
+Spread: 1st %s	Độ phân tán: nhóm 1 %s
+Say what ___ and the groups are, in the question's words	Hãy nói ___ và các nhóm là gì, bằng từ của đề
+Is a Normal distribution suitable?	Phân phối chuẩn có phù hợp không?
+Mean\xe5\xbe2SD: %s to %s, which holds about 95% of a Normal distribution	Trung bình\xe5\xbe2 độ lệch chuẩn: %s đến %s, chứa khoảng 95% của phân phối chuẩn
+Mean\xe5\xbe3SD: %s to %s, nearly all of it	Trung bình\xe5\xbe3 độ lệch chuẩn: %s đến %s, gần như toàn bộ
+If ___ can't be negative: %s is below 0, so not suitable: it would give negative values.	Nếu ___ không thể âm: %s nhỏ hơn 0, nên không phù hợp: mô hình sẽ cho giá trị âm.
+If the question's 95% (or nearly all) limits are close to these and ___ is continuous (measured): suitable	Nếu các giới hạn 95% (hoặc gần như toàn bộ) của đề gần các số này và ___ là đại lượng liên tục (đo được): phù hợp
+A power is always above 0: no value	Lũy thừa luôn lớn hơn 0: không có giá trị
+Take ln: ⑥0 = ln %s = %s	Lấy ln: ⑥0 = ln %s = %s
+Take ln: ⑥0 = ①ln %s②ln %s③ = %s	Lấy ln: ⑥0 = ①ln %s②ln %s③ = %s
+%s %s=%s, so %s=%s to the power %s	%s %s=%s, nên %s=%s mũ %s
+Two equations, from the two facts	Hai phương trình, từ hai dữ kiện
+Subtract: the letter on its own goes	Trừ hai vế: chữ đứng riêng bị triệt tiêu
+Type it as the question has it:\na letter = its formula	Hãy gõ như trong đề:\nmột chữ = công thức của nó
+No letter in the formula	Công thức không có chữ
+Two letters to find: fill in\nboth facts (the start: time 0)	Tìm hai chữ: hãy điền cả\nhai dữ kiện (lúc đầu: thời gian 0)
+Find %s: %s=%s, %s=%s	Tìm %s: %s=%s, %s=%s
+A power 0 is 1: e⁰=1	Số mũ 0 cho 1: e⁰=1
+No constant gives that value	Không hằng số nào cho giá trị đó
+%s from the first fact: %s=%s, %s=%s	%s từ dữ kiện thứ nhất: %s=%s, %s=%s
+No working found for those\nconstants	Không tìm được lời giải cho\ncác hằng số đó
+One letter only: leave the 2nd\nfact empty	Chỉ một chữ: hãy để trống\ndữ kiện thứ 2
+The fact: both numbers	Dữ kiện: điền cả hai số
+One letter to find: put the\nothers in as numbers	Tìm một chữ: các chữ khác\nhãy thay bằng số
+No other letter to find	Không còn chữ nào để tìm
+No working found for that\nconstant	Không tìm được lời giải cho\nhằng số đó
+In the long run: %s gets very large	Về lâu dài: %s rất lớn
+⑥0 gets close to 0 (never 0)	⑥0 tiến gần 0 (không bao giờ bằng 0)
+So %s gets close to ⑥0, never past it	Vậy %s tiến gần ⑥0, không bao giờ vượt qua
+(That is the room's temperature: in another place it may be different, so the model would change.)	(Đó là nhiệt độ phòng: ở nơi khác có thể khác, nên mô hình sẽ thay đổi.)
+%s gets larger for ever, which is not realistic: the model can't be right in the long run.	%s tăng mãi mãi, điều này không thực tế: về lâu dài mô hình không thể đúng.
+No limit: %s keeps growing	Không có giới hạn: %s tăng mãi
+First its constant: the fact the\nquestion gives	Trước hết là hằng số của nó: dữ kiện\nmà đề cho
+%s when %s=%s	%s khi %s=%s
+= %s, with %s=%s	= %s, với %s=%s
+It has no limit to be close to	Nó không có giới hạn để tiến gần đến
+Within: above 0	Cách không quá: lớn hơn 0
+Within %s of %s	Cách %2 không quá %1
+No working found for that value	Không tìm được lời giải cho giá trị đó
+(before the start)	(trước lúc đầu)
+%s never gets there.	%s không bao giờ đến đó.
+Never %s=%s	Không bao giờ %s=%s
+Rate of change when %s=%s	Tốc độ thay đổi khi %s=%s
+Nothing found from this formula	Không tìm được gì từ công thức này
+Perimeter = 2r + arc = ⑥0	Chu vi = 2r + cung = ⑥0
+Chord %s, perimeter %s	Dây cung %s, chu vi %s
+Your exam board's large data set\nis another one: this is the cars	Bộ số liệu lớn của tổ chức khảo thí\nbạn chọn là bộ khác: đây là bộ ô tô
+Cars, first registered in 2002 or in 2016 only: no other year	Ô tô, chỉ đăng kí lần đầu năm 2002 hoặc 2016: không có năm khác
+5 makes only: BMW, Ford, Toyota, Vauxhall, Volkswagen	Chỉ 5 hãng: BMW, Ford, Toyota, Vauxhall, Volkswagen
+3 regions of England only: London, North West, South West	Chỉ 3 vùng của nước Anh: London, Tây Bắc, Tây Nam
+Fuel: petrol or diesel; a few are electric or electric/petrol	Nhiên liệu: xăng hoặc dầu diesel; vài xe chạy điện hoặc điện/xăng
+Engine size in cm³, mass in kg (with a 75 kg driver), CO2, CO, NOx, particulates and hydrocarbons in g/km	Dung tích động cơ theo cm³, khối lượng theo kg (gồm người lái 75 kg), CO2, CO, NOx, hạt bụi và hiđrocacbon theo g/km
+It is a sample (3827 cars), not all the cars in the UK	Đây là một mẫu (3827 xe), không phải mọi ô tô ở Vương quốc Anh
+It has only 2002 and 2016, so it can't show what happened every year between	Chỉ có năm 2002 và 2016, nên không cho biết từng năm ở giữa
+It is only a sample, so it may not represent all cars	Đây chỉ là một mẫu, nên có thể không đại diện cho mọi ô tô
+It has only 5 makes, so it can't speak for every make	Chỉ có 5 hãng, nên không nói được cho mọi hãng
+It has only 3 regions, so it can't speak for all of England or the UK	Chỉ có 3 vùng, nên không nói được cho cả nước Anh hay Vương quốc Anh
+It has only cars: no vans, buses or lorries, so not all vehicles	Chỉ có ô tô con: không có xe tải nhỏ, xe buýt hay xe tải, nên không phải mọi loại xe
+Some values are missing (not recorded), so ___ does not use every car	Vài giá trị bị thiếu (không được ghi), nên ___ không dùng mọi xe
+Give the ones that go against the claim	Hãy nêu những ý trái với nhận định
+Mass 0 is an error, or not recorded: a car can't have no mass	Khối lượng 0 là lỗi, hoặc không được ghi: ô tô phải có khối lượng
+A blank is not always an error: some emissions were not recorded for every car	Ô trống không phải lúc nào cũng là lỗi: có khí thải không được ghi cho mọi xe
+Particulates are measured for diesel cars only, so a petrol car's is blank	Hạt bụi chỉ được đo ở xe dầu diesel, nên ở xe xăng để trống
+CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 bằng 0 hoặc dung tích động cơ 0 là đúng với xe điện, còn lại là lỗi
+A year other than 2002 or 2016, another make or another region is an error	Năm khác 2002 hoặc 2016, hãng khác hoặc vùng khác là lỗi
+Take out a wrong value (clean the data) before finding a mean	Bỏ giá trị sai (làm sạch số liệu) trước khi tính trung bình
+CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: trung bình 171 g/km năm 2002, 120 g/km năm 2016: thấp hơn
+CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: trung bình 0.41 g/km năm 2002, 0.31 g/km năm 2016: thấp hơn
+Mass: mean about 1380 kg in 2002, 1420 kg in 2016: a little heavier	Khối lượng: trung bình khoảng 1380 kg năm 2002, 1420 kg năm 2016: nặng hơn một chút
+Diesel cars: no CO value is above 0.5 g/km, so a car with more is not diesel	Xe dầu diesel: không giá trị CO nào trên 0.5 g/km, nên xe có nhiều hơn không phải xe dầu
+Diesel: 23% of the 2002 cars, 43% of the 2016 cars	Xe dầu: 23% số xe năm 2002, 43% số xe năm 2016
+Petrol is the most common fuel, then diesel	Xăng là nhiên liệu phổ biến nhất, rồi đến dầu diesel
+Take a sample of its cars	Lấy một mẫu các xe trong đó
+Quota: 2 years and 5 makes give 10 groups. For 200 cars: 200÷10=20 from each group	Hạn ngạch: 2 năm và 5 hãng cho 10 nhóm. Với 200 xe: 200÷10=20 xe mỗi nhóm
+Take cars of each group until it has its 20; not at random, so it may be biased	Lấy xe của mỗi nhóm đến khi đủ 20; không ngẫu nhiên, nên có thể bị chệch
+Stratified: the same groups, but each in proportion to its size, and picked at random	Phân tầng: cùng các nhóm đó, nhưng mỗi nhóm theo tỉ lệ cỡ nhóm, và chọn ngẫu nhiên
+Simple random: number the cars from 1, get random numbers, ignore repeats, take those cars	Ngẫu nhiên đơn giản: đánh số các xe từ 1, lấy số ngẫu nhiên, bỏ số lặp, lấy các xe đó
+Clean the data first: leave out cars with errors or missing values	Làm sạch số liệu trước: bỏ các xe có lỗi hoặc thiếu giá trị
+Rmdr	SốDư
+On average, ___ is lower in the first group than in the other: mean %s %s %s.	Tính trung bình, ___ ở nhóm thứ nhất thấp hơn nhóm kia: trung bình %s %s %s.
+On average, ___ is higher in the first group than in the other: mean %s %s %s.	Tính trung bình, ___ ở nhóm thứ nhất cao hơn nhóm kia: trung bình %s %s %s.
+Mean: 1st lower	Trung bình: nhóm 1 thấp hơn
+Mean: 1st higher	Trung bình: nhóm 1 cao hơn
+Mean: 1st = other	Trung bình: hai nhóm bằng nhau
+___ varies less in the first group than in the other: SD %s %s %s.	___ phân tán ít hơn ở nhóm thứ nhất so với nhóm kia: độ lệch chuẩn %s %s %s.
+___ varies more in the first group than in the other: SD %s %s %s.	___ phân tán nhiều hơn ở nhóm thứ nhất so với nhóm kia: độ lệch chuẩn %s %s %s.
+Assume there is a largest number in %s<x<%s: call it x.	Giả sử có số lớn nhất trong %s<x<%s: gọi nó là x.
+Assume there is a smallest number in %s<x<%s: call it x.	Giả sử có số nhỏ nhất trong %s<x<%s: gọi nó là x.
+Hence there is no largest number in %s<x<%s.	Vậy không có số lớn nhất trong %s<x<%s.
+Hence there is no smallest number in %s<x<%s.	Vậy không có số nhỏ nhất trong %s<x<%s.
