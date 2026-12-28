@@ -73,6 +73,14 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - The full public run needs `numpy` and `sympy` (`pip install numpy sympy`), or `wa1test` gets no score.
 - To know whether a failing suite is yours, run the same suites in a worktree of the branch without your change and compare `results.json`.
 
+## Learned while redoing Vietnamese (28 December)
+
+- One English word is often two Vietnamese ones. `cgos/lang/vi.tsv` can say which: `Degree (@equation)` is the word in that app only, the plain line is for everywhere else. `(element 26)` is an element's name.
+- To find what is still English, run any keys with `SIM_LANG=vi SIM_LANGMISS=file`: the file gets every text drawn without a translation. Replaying the science and Question suites that way found what reading the code did not.
+- A text has to be looked up whole before it is wrapped. Science notes were cut first, so they were English in all six languages. The same for two-line messages, where one pattern swallowed both lines.
+- A word can be right and still not fit: a form's label has 16 cells, a list row 18 letters, a heading 21. `v200langtexttest.py` with `ONLY=vi ROUTES=1` checks all of them in under a minute.
+- Suites that draw pictures rewrite tracked files in `cgos/tests/*_frames`. After a run, never `git add -A` or `commit -a`: name the files. Pictures drawn with the real OS image must not go to GitHub.
+
 ## Python os and time (28 December 2026)
 
 - The fork's `main` has newer upstream Python code than `casio-latest` (V210NUMPY: `time.monotonic` is already there). A small PR made by cherry-pick can conflict: regenerate `genhdr/` with `cgos/tools/mkmpy129.py`, don't merge it by hand.
