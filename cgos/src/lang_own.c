@@ -12,6 +12,7 @@
    No file: these texts stay in English, and choosing the language says so (sysapp.c). */
 #include "lang.h"
 #include "unlz.h"
+#include "os.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -380,7 +381,7 @@ static char const *labelled(char const *en, int n, int lang)
                 w4 = 0;
                 if(!*p) break;
             }
-            if(words >= 3) return NULL;
+            if(words >= (lang == LANG_VI ? 1 : 3)) return NULL;
         }
         snprintf(o + at, (size_t)(OUT - at), "%s", s ? s : r);
         return o;
@@ -457,11 +458,33 @@ static char const *joined(char const *s, int lang)
     return o;
 }
 
+/* V200VI: one English word, two in Vietnamese ("Degree" of an angle, of a polynomial): a line "Degree (@equation)" in lang/vi.tsv is what it
+   is in that app, "(@set)" in the settings, "(@cat)" in the Catalog, "(@home)" on HOME. (Casio's languages have this from the OS's table) */
+static char const *sense(char const *en, int n)
+{
+    static char const *const app[] = { "calc", "equation", "dist", "stat", "gt", "numineq", "recur", "conic", "g3d", "dyna", "sheet", "db", "python",
+        "basen", "fin", "geom", "probsim", "memory", "system" };
+    int end = n, a = os_cur_app;
+    while(end > 2 && strchr(" :.,=", en[end - 1])) end--;
+    if(end > 26 || (*en >= '0' && *en <= '9')) return NULL;
+    char const *at = lang_page == LANG_SETTINGS ? "set" : lang_page != LANG_APP ? "cat" : a < 0 ? "home" : a < (int)(sizeof app / sizeof *app) ? app[a] : NULL;
+    char key[48], *o;
+    if(!at || !(o = out())) return NULL;
+    snprintf(key, sizeof key, "%.26s", en);
+    snprintf(key + end, sizeof key - (size_t)end, " (@%s)", at);
+    int k = whole(key, (int)strlen(key), o, OUT);
+    if(k < 0) return NULL;
+    snprintf(o + k, (size_t)(OUT - k), "%s", en + end);
+    return o;
+}
+
 char const *lang_own(char const *en, int lang)
 {
     if(!pack) return NULL;
     int n = (int)strlen(en);
     if(n < 2) return NULL;
+    char const *other = lang == LANG_VI ? sense(en, n) : NULL;
+    if(other) return other;
     uint32_t h = SEED;
     for(int i = 0; i < n; i++) h = step(h, en[i]);
     if(!asked) asked = calloc(ASKED, sizeof *asked);
