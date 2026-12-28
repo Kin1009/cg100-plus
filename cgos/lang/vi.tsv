@@ -9555,8 +9555,8 @@ Data: Variable; σ = standard deviation = √variance	Số liệu: Đại lượ
 Compare the r given with the critical value given: nothing to calculate	So sánh r đã cho với giá trị tới hạn đã cho: không cần tính gì
 r < -(critical value) for H₁: ρ<0, r > critical value for ρ>0, either for ρ≠0, or p < level: reject H₀: ρ=0	r < -(giá trị tới hạn) với H₁: ρ<0, r > giá trị tới hạn với ρ>0, một trong hai với ρ≠0, hoặc p < mức ý nghĩa: bác bỏ H₀: ρ=0
 H₁: ρ<0 if it says negative (1-tailed), ρ>0 positive (1-tailed), ρ≠0 any correlation (2-tailed)	H₁: ρ<0 nếu đề nói âm (1 phía), ρ>0 dương (1 phía), ρ≠0 có tương quan (2 phía)
-Reject H₀: Sufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Bác bỏ H₀: Có đủ bằng chứng ở mức ý nghĩa __%% để cho rằng có tương quan âm (dương) giữa ___ và ___
-Do not reject H₀: Insufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Chưa bác bỏ H₀: Không đủ bằng chứng ở mức ý nghĩa __%% để cho rằng có tương quan âm (dương) giữa ___ và ___
+Reject H₀: Sufficient evidence at the __% level to suggest a negative (positive) correlation between ___ and ___	Bác bỏ H₀: Có đủ bằng chứng ở mức ý nghĩa __% để cho rằng có tương quan âm (dương) giữa ___ và ___
+Do not reject H₀: Insufficient evidence at the __% level to suggest a negative (positive) correlation between ___ and ___	Chưa bác bỏ H₀: Không đủ bằng chứng ở mức ý nghĩa __% để cho rằng có tương quan âm (dương) giữa ___ và ___
 not close	không gần nhau
 min and max	nhỏ nhất và lớn nhất
 roughly symmetrical	gần đối xứng
@@ -17932,8 +17932,8 @@ of a different kind	một loại khác nhau
 same kind, repeats	cùng loại, được lặp
 same kind, no repeats	cùng loại, không lặp
 a pair, any order	một cặp, không thứ tự
-1st: how many	1: có bao nhiêu
-2nd: how many	2: có bao nhiêu
+1st: how many	Thứ 1: số lượng
+2nd: how many	Thứ 2: số lượng
 3rd: how many	3: có bao nhiêu
 4th: how many	4: có bao nhiêu
 5th: how many	5: có bao nhiêu
@@ -19542,7 +19542,7 @@ It is there twice: on the way out and on the way back	Nó ở đó hai lần: l�
 Two starts fit: choose the one the question means	Có hai giá trị đầu phù hợp: hãy chọn giá trị đúng ý đề
 1st time	Lần 1
 Time, 1st answer	Thời gian, đáp án 1
-2nd time	Lần 2
+2nd time	Thời gian thứ 2
 Time, 2nd answer	Thời gian, đáp án 2
 Check the forces	Hãy xem lại các lực
 Fill in the resultant torque, or the driving one and friction	Hãy điền moment tổng hợp, hoặc moment phát động và ma sát
@@ -20028,7 +20028,7 @@ Let the abundance of %s be x %: %s is 100-%s-x=%s-x	Gọi độ phổ biến c�
 An abundance would be negative	Một độ phổ biến sẽ âm
 Fill in the atomic number	Hãy điền số hiệu nguyên tử
 The charge is more than the protons	Điện tích lớn hơn số proton
-Protons=atomic number=%s	Số proton=số hiệu nguyên tử=%s
+Protons=atomic number=%s	Proton=số hiệu nguyên tử=%s
 Protons	Số proton
 The mass number is less than the protons	Số khối nhỏ hơn số proton
 Neutrons=mass number-protons=%s-%s=%s	Số neutron=số khối-số proton=%s-%s=%s
@@ -20533,7 +20533,7 @@ The second % is of the first part, not of the rest	% thứ hai là của phần 
 Fill in the starting amount	Hãy điền lượng ban đầu
 Carbohydrate 1.0, protein about 0.9, lipid about 0.7	Carbohydrate 1.0, protein khoảng 0.9, lipid khoảng 0.7
 Over 1: some respiration is anaerobic	Trên 1: có một phần hô hấp kị khí
-mass burned	khối lượng đã đốt
+mass burned	khối lượng đốt
 energy in 1 g	năng lượng trong 1 g
 and per	và mỗi
 refractory period	thời gian trơ
@@ -20559,7 +20559,7 @@ Allele a, q	Allele a, q
 Expected AA	AA dự đoán
 Expected Aa	Aa dự đoán
 Expected aa	aa dự đoán
-all A	toàn A
+all A	tất cả A
 half A, half a	một nửa A, một nửa a
 all a	toàn a
 all B	toàn B
@@ -21241,7 +21241,7 @@ Perimeter: all sides	Chu vi: mọi cạnh
 Volume: cuboid	Thể tích: hình hộp chữ nhật
 Right angle: a, b, hyp	Góc vuông: a, b, cạnh huyền
 1st shape	Hình 1
-2nd shape	Hình 2
+2nd shape	Hình thứ 2
 (the number given)	(số đề cho)
 Show the equation	Chứng tỏ phương trình
 Length and width, with a comma	Chiều dài và chiều rộng, có dấu phẩy
@@ -21704,7 +21704,7 @@ To go back (%)	Để trở lại (%)
 % less	% bớt đi
 Back to %s: ①%s②%s②×100=%s % of the new amount	Trở lại %s: ①%s②%s②×100=%s % của số mới
 A decrease must be less than 100 %	Mức giảm phải nhỏ hơn 100 %
-100 %%s %=%s %, so multiply by %s	100 %%s %=%s %, nên nhân với %s
+100 %s %=%s %, so multiply by %s	100 %s %=%s %, nên nhân với %s
 Original×%s=%s	Số ban đầu×%s=%s
 Each rounded on its own: they are %s and %s	Làm tròn riêng từng số: chúng là %s và %s
 Counted as %s of %s %	Tính là %s, %s %
@@ -22261,9 +22261,9 @@ Proportion, Best Buy	Tỉ lệ, mua lợi nhất
 Proportion	Tỉ lệ
 Speed, Density, Rates	Tốc độ, khối lượng riêng
 Speed, Density	Tốc độ, KL riêng
-per s	mỗi s
-per min	mỗi min
-per h	mỗi h
+per s	mỗi giây
+per min	mỗi phút
+per h	mỗi giờ
 litres per s (cm)	lít mỗi s (cm)
 litres per min (cm)	lít mỗi min (cm)
 litres per h (cm)	lít mỗi h (cm)
@@ -24072,7 +24072,7 @@ Distributive law: X+Y④Z = (X+Y)④(X+Z)	Luật phân phối: X+Y④Z = (X+Y)�
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: hai giá trị như nhau, X④Y+①X②④①Y②
 This is %s③%s	Đây là %s③%s
 This is ①%s③%s②: 1 when they are the same	Đây là ①%s③%s②: bằng 1 khi chúng như nhau
-  (nothing to simplify)	  (không rút gọn được)
+  (nothing to simplify)	  (không rút gọn được nữa)
 The shortest with the same truth table	Dạng ngắn nhất có cùng bảng chân trị
 At most 5 different letters	Nhiều nhất 5 chữ cái khác nhau
 in a table	trong một bảng
@@ -24772,3 +24772,431 @@ Method (@computing)	Phương pháp
 Method (@gcse)	Phương pháp
 Given (@gcse)	Biết
 At 90° to it	Theo phương vuông góc
+The 1st share is %s parts	Phần thứ 1 gồm %s phần
+The 2nd share is %s parts	Phần thứ 2 gồm %s phần
+The 3rd share is %s parts	Phần thứ 3 gồm %s phần
+The 4th share is %s parts	Phần thứ 4 gồm %s phần
+1st share=%s×%s=%s	Phần thứ 1=%s×%s=%s
+2nd share=%s×%s=%s	Phần thứ 2=%s×%s=%s
+3rd share=%s×%s=%s	Phần thứ 3=%s×%s=%s
+4th share=%s×%s=%s	Phần thứ 4=%s×%s=%s
+1st share split: ①%s②%s②=%s	Phần thứ 1 chia ra: ①%s②%s②=%s
+2nd share split: ①%s②%s②=%s	Phần thứ 2 chia ra: ①%s②%s②=%s
+3rd share split: ①%s②%s②=%s	Phần thứ 3 chia ra: ①%s②%s②=%s
+4th share split: ①%s②%s②=%s	Phần thứ 4 chia ra: ①%s②%s②=%s
+1st share ÷ %s	Phần thứ 1 ÷ %s
+2nd share ÷ %s	Phần thứ 2 ÷ %s
+3rd share ÷ %s	Phần thứ 3 ÷ %s
+4th share ÷ %s	Phần thứ 4 ÷ %s
+1st number=%s	Số thứ 1=%s
+2nd number=%s	Số thứ 2=%s
+3rd number=%s	Số thứ 3=%s
+4th number=%s	Số thứ 4=%s
+1st share	Phần thứ 1
+2nd share	Phần thứ 2
+3rd share	Phần thứ 3
+4th share	Phần thứ 4
+The 1st does not change	Phần thứ 1 không đổi
+The 2nd does not change	Phần thứ 2 không đổi
+The 3rd does not change	Phần thứ 3 không đổi
+The 4th does not change	Phần thứ 4 không đổi
+or	hoặc
+P(in)	P(vào)
+%s  (nothing to simplify)	%s  (không rút gọn được nữa)
+2nd distance	Quãng đường thứ 2
+3rd distance	Quãng đường thứ 3
+4th distance	Quãng đường thứ 4
+1st: distance	Thứ 1: quãng đường
+2nd: distance	Thứ 2: quãng đường
+distance ratio: 1st	Tỉ số quãng đường: thứ 1
+distance ratio: 2nd	Tỉ số quãng đường: thứ 2
+distance 1st : 2nd=%s : %s	quãng đường thứ 1 : thứ 2=%s : %s
+3rd time	Thời gian thứ 3
+4th time	Thời gian thứ 4
+1st: time	Thứ 1: thời gian
+2nd: time	Thứ 2: thời gian
+time ratio: 1st	Tỉ số thời gian: thứ 1
+time ratio: 2nd	Tỉ số thời gian: thứ 2
+time 1st : 2nd=%s : %s	thời gian thứ 1 : thứ 2=%s : %s
+2nd speed	Tốc độ thứ 2
+3rd speed	Tốc độ thứ 3
+4th speed	Tốc độ thứ 4
+1st: speed	Thứ 1: tốc độ
+2nd: speed	Thứ 2: tốc độ
+speed ratio: 1st	Tỉ số tốc độ: thứ 1
+speed ratio: 2nd	Tỉ số tốc độ: thứ 2
+speed 1st : 2nd=%s : %s	tốc độ thứ 1 : thứ 2=%s : %s
+2nd mass	Khối lượng thứ 2
+3rd mass	Khối lượng thứ 3
+4th mass	Khối lượng thứ 4
+1st: mass	Thứ 1: khối lượng
+2nd: mass	Thứ 2: khối lượng
+mass ratio: 1st	Tỉ số khối lượng: thứ 1
+mass ratio: 2nd	Tỉ số khối lượng: thứ 2
+mass 1st : 2nd=%s : %s	khối lượng thứ 1 : thứ 2=%s : %s
+2nd volume	Thể tích thứ 2
+3rd volume	Thể tích thứ 3
+4th volume	Thể tích thứ 4
+1st: volume	Thứ 1: thể tích
+2nd: volume	Thứ 2: thể tích
+volume ratio: 1st	Tỉ số thể tích: thứ 1
+volume ratio: 2nd	Tỉ số thể tích: thứ 2
+volume 1st : 2nd=%s : %s	thể tích thứ 1 : thứ 2=%s : %s
+2nd density	KL riêng thứ 2
+3rd density	KL riêng thứ 3
+4th density	KL riêng thứ 4
+1st: density	Thứ 1: KL riêng
+2nd: density	Thứ 2: KL riêng
+density ratio: 1st	Tỉ số KL riêng: thứ 1
+density ratio: 2nd	Tỉ số KL riêng: thứ 2
+density 1st : 2nd=%s : %s	KL riêng thứ 1 : thứ 2=%s : %s
+2nd force	Lực thứ 2
+3rd force	Lực thứ 3
+4th force	Lực thứ 4
+1st: force	Thứ 1: lực
+2nd: force	Thứ 2: lực
+force ratio: 1st	Tỉ số lực: thứ 1
+force ratio: 2nd	Tỉ số lực: thứ 2
+force 1st : 2nd=%s : %s	lực thứ 1 : thứ 2=%s : %s
+2nd area	Diện tích thứ 2
+3rd area	Diện tích thứ 3
+4th area	Diện tích thứ 4
+1st: area	Thứ 1: diện tích
+2nd: area	Thứ 2: diện tích
+area ratio: 1st	Tỉ số diện tích: thứ 1
+area ratio: 2nd	Tỉ số diện tích: thứ 2
+area 1st : 2nd=%s : %s	diện tích thứ 1 : thứ 2=%s : %s
+2nd pressure	Áp suất thứ 2
+3rd pressure	Áp suất thứ 3
+4th pressure	Áp suất thứ 4
+1st: pressure	Thứ 1: áp suất
+2nd: pressure	Thứ 2: áp suất
+pressure ratio: 1st	Tỉ số áp suất: thứ 1
+pressure ratio: 2nd	Tỉ số áp suất: thứ 2
+pressure 1st : 2nd=%s : %s	áp suất thứ 1 : thứ 2=%s : %s
+2nd population	Dân số thứ 2
+3rd population	Dân số thứ 3
+4th population	Dân số thứ 4
+1st: population	Thứ 1: dân số
+2nd: population	Thứ 2: dân số
+population ratio: 1st	Tỉ số dân số: thứ 1
+population ratio: 2nd	Tỉ số dân số: thứ 2
+population 1st : 2nd=%s : %s	dân số thứ 1 : thứ 2=%s : %s
+2nd population density	Mật độ dân số thứ 2
+3rd population density	Mật độ dân số thứ 3
+4th population density	Mật độ dân số thứ 4
+1st: population density	Thứ 1: mật độ dân số
+2nd: population density	Thứ 2: mật độ dân số
+population density ratio: 1st	Tỉ số mật độ dân số: thứ 1
+population density ratio: 2nd	Tỉ số mật độ dân số: thứ 2
+population density 1st : 2nd=%s : %s	mật độ dân số thứ 1 : thứ 2=%s : %s
+2nd rate	Tốc độ thứ 2
+3rd rate	Tốc độ thứ 3
+4th rate	Tốc độ thứ 4
+1st: rate	Thứ 1: tốc độ
+2nd: rate	Thứ 2: tốc độ
+rate ratio: 1st	Tỉ số tốc độ: thứ 1
+rate ratio: 2nd	Tỉ số tốc độ: thứ 2
+rate 1st : 2nd=%s : %s	tốc độ thứ 1 : thứ 2=%s : %s
+2nd amount	Lượng thứ 2
+3rd amount	Lượng thứ 3
+4th amount	Lượng thứ 4
+1st: amount	Thứ 1: lượng
+2nd: amount	Thứ 2: lượng
+amount ratio: 1st	Tỉ số lượng: thứ 1
+amount ratio: 2nd	Tỉ số lượng: thứ 2
+amount 1st : 2nd=%s : %s	lượng thứ 1 : thứ 2=%s : %s
+2nd total	Tổng thứ 2
+3rd total	Tổng thứ 3
+4th total	Tổng thứ 4
+1st: total	Thứ 1: tổng
+2nd: total	Thứ 2: tổng
+total ratio: 1st	Tỉ số tổng: thứ 1
+total ratio: 2nd	Tỉ số tổng: thứ 2
+total 1st : 2nd=%s : %s	tổng thứ 1 : thứ 2=%s : %s
+2nd how many	Số lượng thứ 2
+3rd how many	Số lượng thứ 3
+4th how many	Số lượng thứ 4
+how many ratio: 1st	Tỉ số số lượng: thứ 1
+how many ratio: 2nd	Tỉ số số lượng: thứ 2
+how many 1st : 2nd=%s : %s	số lượng thứ 1 : thứ 2=%s : %s
+3rd shape	Hình thứ 3
+4th shape	Hình thứ 4
+1st: shape	Thứ 1: hình
+2nd: shape	Thứ 2: hình
+shape ratio: 1st	Tỉ số hình: thứ 1
+shape ratio: 2nd	Tỉ số hình: thứ 2
+shape 1st : 2nd=%s : %s	hình thứ 1 : thứ 2=%s : %s
+1st: Adjacent	Thứ 1: Cạnh kề
+2nd: Adjacent	Thứ 2: Cạnh kề
+1st: Angle	Thứ 1: Góc
+2nd: Angle	Thứ 2: Góc
+1st: Hypotenuse	Thứ 1: Cạnh huyền
+2nd: Hypotenuse	Thứ 2: Cạnh huyền
+1st: Opposite	Thứ 1: Cạnh đối
+2nd: Opposite	Thứ 2: Cạnh đối
+1st: that is	Thứ 1: tức là
+2nd: that is	Thứ 2: tức là
+Group A, son	Nhóm A, con trai
+Group A, daughter	Nhóm A, con gái
+Group A negative	Nhóm A âm
+Group A negative, son	Nhóm A âm, con trai
+Group A negative, daughter	Nhóm A âm, con gái
+Group A positive	Nhóm A dương
+Group A positive, son	Nhóm A dương, con trai
+Group A positive, daughter	Nhóm A dương, con gái
+Group B, son	Nhóm B, con trai
+Group B, daughter	Nhóm B, con gái
+Group B negative	Nhóm B âm
+Group B negative, son	Nhóm B âm, con trai
+Group B negative, daughter	Nhóm B âm, con gái
+Group B positive	Nhóm B dương
+Group B positive, son	Nhóm B dương, con trai
+Group B positive, daughter	Nhóm B dương, con gái
+Group AB, son	Nhóm AB, con trai
+Group AB, daughter	Nhóm AB, con gái
+Group AB negative	Nhóm AB âm
+Group AB negative, son	Nhóm AB âm, con trai
+Group AB negative, daughter	Nhóm AB âm, con gái
+Group AB positive	Nhóm AB dương
+Group AB positive, son	Nhóm AB dương, con trai
+Group AB positive, daughter	Nhóm AB dương, con gái
+Group O, son	Nhóm O, con trai
+Group O, daughter	Nhóm O, con gái
+Group O negative	Nhóm O âm
+Group O negative, son	Nhóm O âm, con trai
+Group O negative, daughter	Nhóm O âm, con gái
+Group O positive	Nhóm O dương
+Group O positive, son	Nhóm O dương, con trai
+Group O positive, daughter	Nhóm O dương, con gái
+Daughter, A shows	Con gái, biểu hiện A
+%s: %s, a daughter, A shows	%s: %s, con gái, biểu hiện A
+Daughter, a shows	Con gái, biểu hiện a
+%s: %s, a daughter, a shows	%s: %s, con gái, biểu hiện a
+Daughter, A and a show	Con gái, biểu hiện A và a
+%s: %s, a daughter, A and a show	%s: %s, con gái, biểu hiện A và a
+Daughter, hidden	Con gái, mang gene ẩn
+%s: %s, a daughter, hidden	%s: %s, con gái, mang gene ẩn
+Daughter, with it	Con gái, mắc
+%s: %s, a daughter, with it	%s: %s, con gái, mắc
+Daughter, without it	Con gái, không mắc
+%s: %s, a daughter, without it	%s: %s, con gái, không mắc
+Son, A shows	Con trai, biểu hiện A
+%s: %s, a son, A shows	%s: %s, con trai, biểu hiện A
+Son, a shows	Con trai, biểu hiện a
+%s: %s, a son, a shows	%s: %s, con trai, biểu hiện a
+Son, A and a show	Con trai, biểu hiện A và a
+%s: %s, a son, A and a show	%s: %s, con trai, biểu hiện A và a
+Son, hidden	Con trai, mang gene ẩn
+%s: %s, a son, hidden	%s: %s, con trai, mang gene ẩn
+Son, with it	Con trai, mắc
+%s: %s, a son, with it	%s: %s, con trai, mắc
+Son, without it	Con trai, không mắc
+%s: %s, a son, without it	%s: %s, con trai, không mắc
+1  %s: given	1  %s: giả thiết
+2  %s: given	2  %s: giả thiết
+3  %s: given	3  %s: giả thiết
+1  %s: common to both triangles	1  %s: cạnh chung
+2  %s: common to both triangles	2  %s: cạnh chung
+3  %s: common to both triangles	3  %s: cạnh chung
+1  %s: both are radii	1  %s: cùng là bán kính
+2  %s: both are radii	2  %s: cùng là bán kính
+3  %s: both are radii	3  %s: cùng là bán kính
+1  %s: equal lengths added to, or taken from, equal lengths	1  %s: cộng hoặc trừ các đoạn bằng nhau
+2  %s: equal lengths added to, or taken from, equal lengths	2  %s: cộng hoặc trừ các đoạn bằng nhau
+3  %s: equal lengths added to, or taken from, equal lengths	3  %s: cộng hoặc trừ các đoạn bằng nhau
+1  %s: tangents from a point to a circle are equal	1  %s: tiếp tuyến cắt nhau
+2  %s: tangents from a point to a circle are equal	2  %s: tiếp tuyến cắt nhau
+3  %s: tangents from a point to a circle are equal	3  %s: tiếp tuyến cắt nhau
+Area, 1st: %s	Diện tích, hình 1: %s
+Area, 1st	Diện tích, hình 1
+Area, 2nd: %s	Diện tích, hình 2: %s
+Area, 2nd	Diện tích, hình 2
+Area, circle: %s	Diện tích, hình tròn: %s
+Area, circle	Diện tích, hình tròn
+Area, quarter circle: %s	Diện tích, phần tư đường tròn: %s
+Area, quarter circle	Diện tích, phần tư đường tròn
+Area, sector: %s	Diện tích, hình quạt: %s
+Area, sector	Diện tích, hình quạt
+Area, semicircle: %s	Diện tích, nửa đường tròn: %s
+Area, semicircle	Diện tích, nửa đường tròn
+Area, rectangle: %s	Diện tích, hình chữ nhật: %s
+Area, rectangle	Diện tích, hình chữ nhật
+Area, trapezium: %s	Diện tích, hình thang: %s
+Area, trapezium	Diện tích, hình thang
+Area, triangle: %s	Diện tích, tam giác: %s
+Area, triangle	Diện tích, tam giác
+Area, straight sides: %s	Diện tích, các cạnh thẳng: %s
+Area, straight sides	Diện tích, các cạnh thẳng
+Perimeter, 1st: %s	Chu vi, hình 1: %s
+Perimeter, 1st	Chu vi, hình 1
+Perimeter, 2nd: %s	Chu vi, hình 2: %s
+Perimeter, 2nd	Chu vi, hình 2
+Perimeter, circle: %s	Chu vi, hình tròn: %s
+Perimeter, circle	Chu vi, hình tròn
+Perimeter, quarter circle: %s	Chu vi, phần tư đường tròn: %s
+Perimeter, quarter circle	Chu vi, phần tư đường tròn
+Perimeter, sector: %s	Chu vi, hình quạt: %s
+Perimeter, sector	Chu vi, hình quạt
+Perimeter, semicircle: %s	Chu vi, nửa đường tròn: %s
+Perimeter, semicircle	Chu vi, nửa đường tròn
+Perimeter, rectangle: %s	Chu vi, hình chữ nhật: %s
+Perimeter, rectangle	Chu vi, hình chữ nhật
+Perimeter, trapezium: %s	Chu vi, hình thang: %s
+Perimeter, trapezium	Chu vi, hình thang
+Perimeter, triangle: %s	Chu vi, tam giác: %s
+Perimeter, triangle	Chu vi, tam giác
+Perimeter, straight sides: %s	Chu vi, các cạnh thẳng: %s
+Perimeter, straight sides	Chu vi, các cạnh thẳng
+Arc, quarter circle: %s	Cung, phần tư đường tròn: %s
+Arc, quarter circle	Cung, phần tư đường tròn
+Arc, sector: %s	Cung, hình quạt: %s
+Arc, sector	Cung, hình quạt
+Arc, semicircle: %s	Cung, nửa đường tròn: %s
+Arc, semicircle	Cung, nửa đường tròn
+Strip %s, trapezium: %s	Dải %s, hình thang: %s
+Strip %s, triangle: %s	Dải %s, tam giác: %s
+2.00=2.00④1②: order 1 for A	2.00=2.00④1②: bậc 1 với A
+ %s=%s: order %s for %s	 %s=%s: bậc %s với %s
+=%s=%s bases	=%s=%s base
+which?	loại nào?
+(which?)	(loại nào?)
+0 or more of what is before it	0 lần trở lên
+%s is greater than %s	%s lớn hơn %s
+%s is less than %s	%s nhỏ hơn %s
+%s is a decrease of %s %	%s là giảm %s %
+%s is an increase of %s %	%s là tăng %s %
+1 cm² represents %s	1 cm² ứng với %s
+%d collision, load factor %s	%d xung đột, hệ số tải %s
+%d collisions, load factor %s	%d xung đột, hệ số tải %s
+%d item looked at	Đã xét %d phần tử
+%d items looked at	Đã xét %d phần tử
+%d instructions run	Đã chạy %d lệnh
+%s right, %s up	%s sang phải, %s lên trên
+%s right, %s down	%s sang phải, %s xuống dưới
+%s left, %s up	%s sang trái, %s lên trên
+%s left, %s down	%s sang trái, %s xuống dưới
+%s: the recurring parts cancel	%s: phần tuần hoàn triệt tiêu
+%s: true, the point fits	%s: đúng, điểm này thỏa mãn
+%s out of the total=%s	%s so với tổng=%s
+%d different signals = 2^%d: %d bit in each signal	%d tín hiệu khác nhau = 2^%d: mỗi tín hiệu %d bit
+%d different signals = 2^%d: %d bits in each signal	%d tín hiệu khác nhau = 2^%d: mỗi tín hiệu %d bit
+2 in a row: %s	2 lần liên tiếp: %s
+2 picked, not put back: %s make 10	Lấy 2, không trả lại: %s có tổng 10
+%s=%s more	%s=nhiều hơn %s
+A \\ B (difference) = {%s}, %d item	A \\ B (hiệu) = {%s}, %d phần tử
+A \\ B (difference) = {%s}, %d items	A \\ B (hiệu) = {%s}, %d phần tử
+A \\ B (difference) = {}, 0 items	A \\ B (hiệu) = {}, 0 phần tử
+B \\ A = {%s}, %d item	B \\ A = {%s}, %d phần tử
+B \\ A = {%s}, %d items	B \\ A = {%s}, %d phần tử
+B \\ A = {}, 0 items	B \\ A = {}, 0 phần tử
+%s (intersection) = {%s}, %d item	%s (giao) = {%s}, %d phần tử
+%s (intersection) = {%s}, %d items	%s (giao) = {%s}, %d phần tử
+%s (intersection) = {}, 0 items	%s (giao) = {}, 0 phần tử
+%s needed=%s	Cần %s=%s
+%s formed=%s	%s tạo thành=%s
+A needs %s of B	A cần %s B
+AA, homozygous: %s	AA, đồng hợp: %s
+Aa, carriers: %s	Aa, mang gene: %s
+aa, homozygous: %s	aa, đồng hợp: %s
+Above %s: %s	Trên %s: %s
+Below %s: %s	Dưới %s: %s
+Absorption: %s	Hấp thụ: %s
+After %d: %s	Sau lượt %d: %s
+Alphas=%s	Số hạt alpha=%s
+Amount=%s	Lượng=%s
+Average speed=%s	Tốc độ trung bình=%s
+Density of it all=%s	KL riêng của tất cả=%s
+Rate of it all=%s	Tốc độ của tất cả=%s
+B in its gas=%s	B trong khí của nó=%s
+%s : %s, divide by the smallest, %s: %s	%s : %s, chia cho số nhỏ nhất, %s: %s
+Circumference of a circle=2πr=πd	Chu vi đường tròn=2πr=πd
+Circumference of a circle=%s	Chu vi đường tròn=%s
+Edge-triggered D-type flip-flop: remembers 1 bit	Flip-flop D kích theo sườn: nhớ 1 bit
+Full adder: adds 2 bits and a carry in	Bộ cộng đủ: cộng 2 bit và bit nhớ vào
+Half adder: adds 2 bits	Bộ cộng nửa: cộng 2 bit
+Gates, as drawn	Các cổng, như hình vẽ
+Electrons=protons-charge=%s	Electron=proton-điện tích=%s
+Neutrons=mass number-protons=%s	Neutron=số khối-proton=%s
+%s atoms=%s	Số nguyên tử %s=%s
+%s (liquid)	%s (lỏng)
+%s (gas)	%s (khí)
+Hemisphere cut out: r: %s	Khoét nửa hình cầu: r: %s
+In a year: %s more	Trong một năm: thêm %s
+Mean Â=%s	Trung bình Â=%s
+Mean=%s: total=%s	TB=%s: tổng=%s
+Multiplier=%s	Hệ số nhân=%s
+Newton's second law: F=ma	Định luật 2 Newton: F=ma
+Of the %s in %s to %s, above %s: %s	Trong %s giá trị từ %s đến %s, trên %s: %s
+Original=%s	Ban đầu=%s
+P(second) if it did=P(both)÷P(first)=%s	P(thứ hai) nếu đã xảy ra=P(cả hai)÷P(thứ nhất)=%s
+P(both)=%s	P(cả hai)=%s
+P(neither)=%s	P(không cái nào)=%s
+P(not)=%s	P(không)=%s
+P(second)=%s	P(thứ hai)=%s
+P(all A)=%s	P(toàn A)=%s
+P(ind)	P(cảm ứng)
+Percentage increase=①change②original②×100	Phần trăm tăng=①biến thiên②ban đầu②×100
+Percentage decrease=①change②original②×100	Phần trăm giảm=①biến thiên②ban đầu②×100
+Percentage=①part②whole②×100=%s	Phần trăm=①phần②toàn bộ②×100=%s
+Power (diverging: -): %s	Độ tụ (phân kì: -): %s
+Prism: V=area of cross section×length	Lăng trụ: V=diện tích mặt cắt×chiều dài
+Quadratic equations	Phương trình bậc hai
+Rank each variable, the smallest 1:	Xếp hạng từng biến, nhỏ nhất là 1:
+Result, bottom	Kết quả, dưới
+Result, top	Kết quả, trên
+Vector b, bottom	Vectơ b, dưới
+Vector b, top	Vectơ b, trên
+Reversed: K becomes %s	Đảo chiều: K thành %s
+Scaled: %s	Theo tỉ lệ: %s
+Set comprehension: %s	Tập hợp theo tính chất: %s
+Strand %s: %s: %s	Mạch %s: %s: %s
+The total is the charge, %s	Tổng bằng điện tích, %s
+Total area	Tổng diện tích
+Total population	Tổng dân số
+Two numbers that multiply to %s	Hai số có tích bằng %s
+x=①-b\xe5\xbe③b④2②-4ac②②2a②	x=①-b\xe5\xbe③b④2②-4ac②②2a②
+experiment 1	thí nghiệm 1
+%s (experiment %d)	%s (thí nghiệm %d)
+%s: A to B is %s, 1 part	%s: A đến B là %s, 1 phần
+%s to %s is 1 part: %s	%s đến %s là 1 phần: %s
+%s, and x=%s gives %s, so a=%s	%s, và x=%s cho %s, nên a=%s
+%s, so it does not	%s, nên không thỏa mãn
+sine rule: %s	định lí sin: %s
+cosine rule: %s	định lí cos: %s
+sin θ is at most 1: n=%s	sin θ lớn nhất là 1: n=%s
+litres per min	lít mỗi phút
+kg per min	kg mỗi phút
+g per min	g mỗi phút
+per year	mỗi năm
+in litres	theo lít
+background	phông nền
+bit rate	tốc độ bit
+opposite	đối
+t(point)	t(điểm)
+x(point)	x(điểm)
+y(point)	y(điểm)
+x(top)	x(đỉnh)
+density(product)	KL riêng(SP)
+conc.	C
+spot	vết
+ratio	tỉ số
+lines	số vạch
+load	tải trọng
+%d values × %d = %d bits	%d giá trị × %d = %d bit
+rate(1)	tốc độ(1)
+rate(2)	tốc độ(2)
+, n any whole number	, n nguyên bất kì
+the salt bridge	cầu muối
+%s, the salt bridge %s	%s, cầu muối %s
+!Check the value: %s	!Hãy xem lại giá trị: %s
+%s. Is it in %s?	%s. Có phải là %s không?
+%s is <%s> → %s	%s là <%s> → %s
+%s is a <%s>	%s là một <%s>
+Mr of %s=%s	Mr của %s=%s
+!Angle with the base: of the line from a bottom corner to the top corner diagonally opposite	!Góc với đáy: của đường từ một đỉnh đáy đến đỉnh trên đối diện qua đường chéo
+!Angle with the base: of the line from a corner of the base to the top	!Góc với đáy: của đường từ một đỉnh đáy đến đỉnh trên
+!Angle with the base: of the line from P (or the corner) to the top T, with A at the end where T is	!Góc với đáy: của đường từ P (hoặc đỉnh đáy) đến đỉnh T, với A ở đầu có T
+1st=%s	Thứ 1=%s
+2nd=%s	Thứ 2=%s
+3rd=%s	Thứ 3=%s

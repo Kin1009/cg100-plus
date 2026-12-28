@@ -254,7 +254,7 @@ static char const *composed(char const *s)
     if(lab) {
         if(lab == col) len = (int)strlen(tl);           /* (measured: "S\xe6\x0aparateur d\xe6\x0a" "cimal :" keeps its own space) */
         at = put(o, 0, tl, len);
-        for(int k = chars(tl, len); k < chars(s, col) && *v; k++) at = put(o, at, " ", 1);
+        for(int k = chars(tl, len); k < chars(s, col) && *v && (*v != ' ' || lab < col); k++) at = put(o, at, " ", 1);     /* ("Number of divisions: n=..." is a sentence, no column) */
     }
     at = put(o, at, ":", 1);
     if(!tv) tv = v;

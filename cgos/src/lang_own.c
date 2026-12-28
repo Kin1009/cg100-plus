@@ -201,8 +201,9 @@ static bool match(char const *p, char const *s, char const *end, char const **at
                 s += l;
                 continue;
             }
-            if(!*p) { len[n] = (int)(end - s); return end > s; }
-            for(char const *e = s; e < end; e++) {              /* (the shortest first, on whole characters) */
+            /* (never over a line's end: "The values don't agree\nHarmonic would be 1.33" is two texts, not one with a long name) */
+            if(!*p) { len[n] = (int)(end - s); return end > s && !memchr(s, '\n', (size_t)(end - s)); }
+            for(char const *e = s; e < end && *e != '\n'; e++) {         /* (the shortest first, on whole characters) */
                 if((*e == '\xe5' || *e == '\xe6' || *e == '\xe7' || *e == '\xe9' || *e == '\x7f') && e + 1 < end) e++;
                 len[n] = (int)(e + 1 - s);
                 if((e[1] == *p || *p == '%') && match(p, e + 1, end, at, len, n + 1)) return true;
