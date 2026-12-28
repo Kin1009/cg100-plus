@@ -4233,7 +4233,7 @@ at %s	tại %s
 (Line)	(Đường thẳng)
 (days)	(ngày)
 (empty)	(trống)
-Find %s	Tìm %s
+Find %s	Tìm %s:
 1st higher	Số thứ nhất cao hơn
 Two equations for %s and %s	Hai phương trình với %s và %s
 H0: median = %s	H0: trung vị = %s
@@ -23538,3 +23538,701 @@ Charts and Averages	Biểu đồ và số trung bình
 Chart Averages	Trung bình biểu đồ
 Averages and Charts	Số trung bình và biểu đồ
 Averages, Charts	Trung bình, biểu đồ
+At most 24 items	Nhiều nhất 24 phần tử
+Type the list	Hãy gõ danh sách
+19 letters or digits each	Mỗi phần tử tối đa 19 chữ hoặc số
+with commas: 7,3,9,1	có dấu phẩy: 7,3,9,1
+An item is empty	Có một phần tử trống
+two commas together	hai dấu phẩy liền nhau
+Bubble Sort	Sắp xếp nổi bọt
+Merge Sort	Sắp xếp trộn
+Show	Hiện
+After Each Pass	Sau mỗi lượt
+Every Comparison	Mọi phép so sánh
+Split in half until each list has one item	Chia đôi đến khi mỗi danh sách có một phần tử
+Merge pairs: take the smaller front item each time	Trộn từng cặp: mỗi lần lấy phần tử nhỏ hơn ở đầu
+%d comparisons. Merge sort: O(n log n), needs extra memory for the lists	%d phép so sánh. Sắp xếp trộn: O(n log n), cần thêm bộ nhớ cho các danh sách
+Pass	Lượt
+Compare	So sánh
+Compared	Đã so sánh
+Swaps	Đổi chỗ
+ swap	 đổi chỗ
+%d passes, %d comparisons, %d swaps	%d lượt, %d phép so sánh, %d lần đổi chỗ
+Each pass compares neighbours and swaps them if they are the wrong way round; the largest left goes to the end, so the next pass is one shorter	Mỗi lượt so sánh hai phần tử kề nhau và đổi chỗ nếu sai thứ tự; số lớn nhất còn lại về cuối, nên lượt sau ngắn hơn một bước
+It stops after a pass with no swaps. Bubble sort: O(n%s)	Dừng sau một lượt không có đổi chỗ. Sắp xếp nổi bọt: O(n%s)
+Binary Search	Tìm kiếm nhị phân
+Linear Search	Tìm kiếm tuần tự
+First Position	Vị trí đầu tiên
+Find: one item	Tìm: một phần tử
+Found at position %d	Tìm thấy ở vị trí %d
+Not in the list	Không có trong danh sách
+Item	Phần tử
+yes: stop	đúng: dừng
+%d compared	đã so sánh %d
+Linear search: O(n), at most %d here. The list can be in any order	Tìm kiếm tuần tự: O(n), ở đây nhiều nhất %d. Danh sách có thứ tự nào cũng được
+%s comes before %s: sort it first	%s đứng trước %s: hãy sắp xếp trước
+Binary search: a list in order	Tìm kiếm nhị phân: danh sách phải có thứ tự
+Low	Đầu
+Mid	Giữa
+lower: High=Mid-1	nhỏ hơn: Cuối=Giữa-1
+higher: Low=Mid+1	lớn hơn: Đầu=Giữa+1
+Low is past High: it is not there	Đầu vượt qua Cuối: không có phần tử đó
+%d item%s looked at	Đã xét %1 phần tử
+Mid = (Low + High) DIV 2. Each step halves what is left: O(log n), at most %d for %d items	Giữa = (Đầu + Cuối) DIV 2. Mỗi bước giảm một nửa: O(log n), nhiều nhất %d với %d phần tử
+two letters, then the distance	hai chữ cái, rồi khoảng cách
+At most %d nodes	Nhiều nhất %d đỉnh
+Too many	Quá nhiều
+Two letters, then the distance	Hai chữ cái, rồi khoảng cách
+Some edges have a distance	Có cạnh ghi khoảng cách
+and some have none	và có cạnh không ghi
+Edges	Các cạnh
+Undirected	Vô hướng
+Directed (arrows)	Có hướng (mũi tên)
+Dijkstra, Shortest Path	Dijkstra, đường đi ngắn nhất
+Breadth-First	Duyệt theo chiều rộng
+Depth-First	Duyệt theo chiều sâu
+Adjacency Matrix, List	Ma trận kề, danh sách kề
+Adjacency matrix%s	Ma trận kề%s
+ (from the row to the column)	 (từ hàng đến cột)
+Adjacency list	Danh sách kề
+Node	Đỉnh
+Neighbours, distance	Đỉnh kề, khoảng cách
+Neighbours	Các đỉnh kề
+Matrix: quick to see if an edge is there, but room for every pair. List: only the edges there are, better for a sparse graph (few edges)	Ma trận: biết ngay có cạnh hay không, nhưng tốn chỗ cho mọi cặp. Danh sách: chỉ lưu các cạnh có thật, hợp với đồ thị thưa (ít cạnh)
+Start: one of the nodes	Xuất phát: một trong các đỉnh
+End: one of the nodes	Đích: một trong các đỉnh
+(empty: all of them)	(để trống: tất cả)
+Dijkstra needs distances	Dijkstra cần có khoảng cách
+Visit	Thăm
+No way from %s to %s	Không có đường từ %s đến %s
+[ ]: visited, its distance is final. 8(B): 8, coming from B. Next is always the unvisited node with the smallest distance	[ ]: đã thăm, khoảng cách là cuối cùng. 8(B): 8, đi từ B. Tiếp theo luôn là đỉnh chưa thăm có khoảng cách nhỏ nhất
+Shortest from %s:	Ngắn nhất từ %s:
+%s: no way there	%s: không có đường đến
+Queue	Hàng đợi
+Stack	Ngăn xếp
+Visited	Đã thăm
+Order: %s	Thứ tự: %s
+%s is not reached	Không đến được %s
+Path to %s: %s	Đường đến %s: %s
+Neighbours are taken in alphabetical order (another order is as right, if the question gives none)	Các đỉnh kề được lấy theo thứ tự chữ cái (thứ tự khác cũng đúng nếu đề không quy định)
+Breadth-first: every neighbour first, with a queue. Use: the shortest path in an unweighted graph	Theo chiều rộng: thăm hết các đỉnh kề trước, dùng hàng đợi. Ứng dụng: đường đi ngắn nhất trong đồ thị không trọng số
+Depth-first: as far as it goes, then back, with a stack. Use: getting through a maze	Theo chiều sâu: đi xa nhất có thể rồi quay lui, dùng ngăn xếp. Ứng dụng: tìm đường ra khỏi mê cung
+Tree	Cây
+Items Added in Order	Thêm các nút theo thứ tự
+Rows, - for a Gap	Theo hàng, - là chỗ trống
+Items	Các nút
+The first item is the root	Phần tử đầu tiên là gốc
+Too many items	Quá nhiều phần tử
+the ones above have two each	mỗi nút ở trên chỉ có hai nút con
+Pre-order	Duyệt trước
+In-order	Duyệt giữa
+Post-order	Duyệt sau
+Find %s: %s: %s	Tìm %s: %s: %s
+not there	không có ở đó
+At each node: smaller goes left, larger goes right	Ở mỗi nút: nhỏ hơn thì sang trái, lớn hơn thì sang phải
+Left	Trái
+Added to a binary search tree: from the root, left if smaller, right if not, until there is a gap	Thêm vào cây tìm kiếm nhị phân: từ gốc, sang trái nếu nhỏ hơn, sang phải nếu không, đến khi gặp chỗ trống
+Pre-order: node, left, right (copying a tree). In-order: left, node, right (a search tree's items in order). Post-order: left, right, node (RPN from an expression, emptying a tree)	Duyệt trước: nút, trái, phải (sao chép cây). Duyệt giữa: trái, nút, phải (các phần tử của cây tìm kiếm theo thứ tự). Duyệt sau: trái, phải, nút (đổi biểu thức sang RPN, xóa cây)
+Token	Kí hiệu
+A value needs numbers	Muốn tính giá trị thì cần số
+not letters	không phải chữ
+push %s	đẩy %s vào
+Not RPN: an operator	Không phải RPN: phép toán
+without two numbers before it	không có hai số đứng trước
+Divided by 0	Chia cho 0
+Not RPN: more than one	Không phải RPN: còn hơn một
+number is left on the stack	số trong ngăn xếp
+Value %s	Giá trị %s
+A number is pushed; an operator pops two (the second popped goes first) and pushes the result	Gặp số thì đẩy vào ngăn xếp; gặp phép toán thì lấy ra hai số (số lấy ra sau đứng trước) rồi đẩy kết quả vào
+Infix to RPN	Trung tố sang RPN
+Value of an RPN	Giá trị của RPN
+RPN to Infix	RPN sang trung tố
+Infix	Trung tố
+Type the expression	Hãy gõ biểu thức
+a comma between numbers: 3,4,+	có dấu phẩy giữa các số: 3,4,+
+Letters, numbers, brackets	Chỉ chữ cái, số, dấu ngoặc
+and + - × ÷ ^ only	và + - × ÷ ^
+RPN has no brackets	RPN không có dấu ngoặc
+The expression is too long	Biểu thức quá dài
+part is left	còn dư một phần
+Operators	Các phép toán
+Output	Đầu ra
+Two operators together	Hai phép toán liền nhau
+or one at the start	hoặc một phép toán ở đầu
+Type × before a bracket	Hãy gõ × trước dấu ngoặc
+Something is missing	Thiếu gì đó
+before a )	trước dấu )
+There is a ) too many	Thừa một dấu )
+An operator is missing	Thiếu phép toán
+between two values	giữa hai giá trị
+at the end	ở cuối
+A bracket is not closed	Có dấu ngoặc chưa đóng
+A value goes to the output. An operator waits on the stack until one that does not bind more tightly comes; ) empties the stack back to its (	Giá trị thì đưa ra đầu ra. Phép toán chờ trong ngăn xếp đến khi gặp phép toán không ưu tiên hơn nó; dấu ) lấy hết ngăn xếp về đến dấu ( của nó
+By hand: put a bracket round every operation, then move each operator to its closing bracket	Làm tay: đặt ngoặc quanh mọi phép toán, rồi chuyển mỗi phép toán đến dấu đóng ngoặc của nó
+Its value	Giá trị của nó
+Compare with n	So với n
+array item, hash table	phần tử mảng, bảng băm
+binary search, tree search	tìm kiếm nhị phân, tìm trên cây
+linear search, tree traversal	tìm kiếm tuần tự, duyệt cây
+bubble sort, 2 nested loops	sắp xếp nổi bọt, 2 vòng lặp lồng nhau
+3 nested loops	3 vòng lặp lồng nhau
+travelling salesman, brute force	người du lịch, vét cạn
+Order	Độ phức tạp
+Tractable: polynomial time or better. Intractable: no polynomial time solution is known, so use a heuristic	Giải được trong thực tế: thời gian đa thức hoặc nhanh hơn. Không giải được trong thực tế: chưa biết lời giải thời gian đa thức, nên dùng phương pháp heuristic
+From steps to order: keep the fastest growing term, drop its multiplier. 3n²+5n+2 is O(n²)	Từ số bước đến độ phức tạp: giữ số hạng tăng nhanh nhất, bỏ hệ số của nó. 3n²+5n+2 là O(n²)
+The Halting problem (will this program stop for this input?) is non-computable: no algorithm can answer it for every program	Bài toán dừng (chương trình này có dừng với đầu vào này không?) là không tính được: không thuật toán nào trả lời được cho mọi chương trình
+Sort a List	Sắp xếp danh sách
+Graphs, Dijkstra	Đồ thị, Dijkstra
+Graphs	Đồ thị
+Trees	Cây
+Reverse Polish (RPN)	Kí pháp Ba Lan ngược (RPN)
+Reverse Polish	Ba Lan ngược
+Big-O	O lớn
+Algorithms	Thuật toán
+IP Address	Địa chỉ IP
+Mask/Bits	Mặt nạ/bit
+Other IP	IP kia
+IP Address: four numbers	Địa chỉ IP: bốn số
+Mask: 255.255.255.0, or how	Mặt nạ: 255.255.255.0, hoặc
+many bits the network ID has	số bit của phần mạng
+Not a subnet mask	Không phải mặt nạ mạng con
+in binary it is 1s, then 0s	ở hệ nhị phân nó gồm các số 1 rồi các số 0
+Network ID %s	Phần mạng %s
+Other IP: four numbers	IP kia: bốn số
+Same subnet: sent directly	Cùng mạng con: gửi trực tiếp
+Another subnet: sent to the router	Khác mạng con: gửi đến bộ định tuyến
+IP address	Địa chỉ IP
+Subnet mask %s:	Mặt nạ mạng con %s:
+AND, network ID %s:	AND, phần mạng %s:
+%s AND the mask = %s	%s AND mặt nạ = %s
+The same network ID: on the same subnet, so the packet goes straight there	Cùng phần mạng: cùng mạng con, nên gói tin đến thẳng đó
+A different network ID: not on this subnet, so the packet goes to the router (the gateway)	Khác phần mạng: không cùng mạng con, nên gói tin đến bộ định tuyến (cổng mặc định)
+Network ID: %d bits. Host ID: %d bits	Phần mạng: %d bit. Phần máy: %d bit
+Hosts: 2^%d - 2 = %s	Số máy: 2^%d - 2 = %s
+From %s to %s	Từ %s đến %s
+Broadcast address: %s	Địa chỉ quảng bá: %s
+- 2: all 0s is the network itself, all 1s is the broadcast address	- 2: toàn số 0 là chính mạng đó, toàn số 1 là địa chỉ quảng bá
+A private (non-routable) address: NAT swaps it for the router's public one	Địa chỉ riêng (không định tuyến ra ngoài): NAT đổi nó thành địa chỉ công khai của bộ định tuyến
+Bit Rate from Baud Rate	Tốc độ bit từ tốc độ baud
+Time to Send a File	Thời gian gửi một tệp
+Fastest Bit Rate Needed	Tốc độ bit tối thiểu cần có
+File In	Đơn vị tệp
+Rate In	Đơn vị tốc độ
+Baud Rate	Tốc độ baud
+Different Signals	Số mức tín hiệu
+File Size	Kích thước tệp
+Bit Rate	Tốc độ bit
+Seconds	Số giây
+Fill in both	Hãy điền cả hai
+with numbers more than 0	bằng số lớn hơn 0
+(a power of 2)	(một lũy thừa của 2)
+Bit rate %s bit/s	Tốc độ bit %s bit/s
+%s different signals = 2^%d: %d bit%s in each signal	%1 mức tín hiệu khác nhau = 2^%2: %3 bit trong mỗi tín hiệu
+Bit rate = baud rate × bits per signal	Tốc độ bit = tốc độ baud × số bit mỗi tín hiệu
+Baud rate: signal changes a second. Bit rate: bits a second. Bandwidth: the range of frequencies the medium can carry; more bandwidth, a higher bit rate	Tốc độ baud: số lần tín hiệu thay đổi mỗi giây. Tốc độ bit: số bit mỗi giây. Băng thông: khoảng tần số mà đường truyền mang được; băng thông lớn hơn thì tốc độ bit cao hơn
+%s seconds	%s giây
+File: %s bits	Tệp: %s bit
+Rate: %s bit/s	Tốc độ: %s bit/s
+Time = bits ÷ bit rate = %s s	Thời gian = số bit ÷ tốc độ bit = %s s
+= %s minutes	= %s phút
+Latency, the delay before the first bit arrives, is added to it	Độ trễ, tức thời gian chờ trước khi bit đầu tiên đến, được cộng thêm vào
+Bit rate = bits ÷ seconds = %s bit/s	Tốc độ bit = số bit ÷ số giây = %s bit/s
+Encrypt	Mã hóa
+Decrypt	Giải mã
+Try Every Key	Thử mọi khóa
+Type the text	Hãy gõ văn bản
+ALPHA, then a letter's key	ALPHA, rồi phím của chữ cái
+The one that reads as words is the message	Dòng nào đọc được thành lời thì đó là thông điệp
+Only 25 keys: a Caesar cipher is broken by trying them all, or by counting letters (E is the commonest in English)	Chỉ có 25 khóa: mật mã Caesar bị phá bằng cách thử hết, hoặc đếm chữ cái (trong tiếng Anh E gặp nhiều nhất)
+Key: how many places	Khóa: dịch bao nhiêu vị trí
+Each letter goes back %d; before A it goes on from Z	Mỗi chữ cái lùi %d; trước A thì tiếp từ Z
+Each letter goes on %d; past Z it goes on from A	Mỗi chữ cái tiến %d; sau Z thì tiếp từ A
+In code: ((code - 65 - key + 26) MOD 26) + 65	Trong mã lệnh: ((mã - 65 - khóa + 26) MOD 26) + 65
+In code: ((code - 65 + key) MOD 26) + 65	Trong mã lệnh: ((mã - 65 + khóa) MOD 26) + 65
+Text Is	Văn bản là
+Letters	Chữ cái
+Binary	Nhị phân
+Key Is	Khóa là
+Code	Mã
+7-bit ASCII	ASCII 7 bit
+8-bit ASCII	ASCII 8 bit
+5-bit, A=0	5 bit, A=0
+Binary: 0s and 1s	Nhị phân: các số 0 và 1
+5-bit: letters A to Z only	5 bit: chỉ chữ cái từ A đến Z
+Type the text and the key	Hãy gõ văn bản và khóa
+The key must be at least	Khóa phải dài ít nhất
+as long as the text	bằng văn bản
+As characters: %s	Dạng kí tự: %s
+Text %s	Văn bản %s
+Key %s	Khóa %s
+XOR: 1 where the bits differ. The same key on the result gives the text back	XOR: 1 ở chỗ hai bit khác nhau. Dùng lại khóa đó với kết quả thì được văn bản ban đầu
+Perfect security only if the key is truly random, at least as long as the text, used once and kept secret (a one-time pad)	Chỉ an toàn tuyệt đối nếu khóa thật sự ngẫu nhiên, dài ít nhất bằng văn bản, dùng một lần và được giữ bí mật (one-time pad)
+Method	Phương pháp
+Run-Length Encoding	Mã hóa độ dài loạt (RLE)
+Dictionary (Words)	Từ điển (các từ)
+Bits for a Value	Số bit mỗi giá trị
+Bits for a Run	Số bit mỗi loạt
+Type the data	Hãy gõ dữ liệu
+words with spaces: ALPHA, then the . key	các từ cách nhau: ALPHA, rồi phím .
+AAABBBBBC, or 24,24,253,7,7	AAABBBBBC, hoặc 24,24,253,7,7
+(a character: 8)	(một kí tự: 8)
+Before %d bytes, after %d bytes	Trước %d byte, sau %d byte
+%d runs: how many times it comes in a row, then the value	%d loạt: số lần lặp liên tiếp, rồi đến giá trị
+Before: %d values × %d = %d bits	Trước: %d giá trị × %d = %d bit
+After: %d × (%d + %d) = %d bits	Sau: %d × (%d + %d) = %d bit
+Saved %d bits, %s%	Tiết kiệm %d bit, %s%
+Not smaller: most runs are too short, a run of 1 takes twice the room	Không nhỏ hơn: phần lớn các loạt quá ngắn, loạt dài 1 tốn gấp đôi chỗ
+Lossless: the data comes back exactly. Good for long runs of one value (a drawing), bad for photos and text	Không mất dữ liệu: khôi phục lại chính xác. Tốt với các loạt dài cùng một giá trị (hình vẽ), kém với ảnh chụp và văn bản
+%d runs: a value and how many times it comes in a row (also written %s)	%d loạt: một giá trị và số lần lặp liên tiếp của nó (cũng viết là %s)
+Before: %d × %d = %d bits	Trước: %d × %d = %d bit
+Not smaller: the runs are too short	Không nhỏ hơn: các loạt quá ngắn
+At most 24 different words	Nhiều nhất 24 từ khác nhau
+Word	Từ
+Before: %d characters × %d = %d bits	Trước: %d kí tự × %d = %d bit
+%d words, %d different: %d bits a token are enough	%d từ, %d từ khác nhau: %d bit mỗi mã là đủ
+After: %d × %d + the dictionary, %d × %d = %d bits	Sau: %d × %d + từ điển, %d × %d = %d bit
+Good for text: the same words come again, but not next to each other, where run-length encoding would need them	Tốt với văn bản: các từ giống nhau lặp lại, nhưng không liền nhau như mã hóa độ dài loạt đòi hỏi
+The dictionary has to be sent too, so a short text can get larger. Lossless: the text comes back exactly	Phải gửi cả từ điển, nên văn bản ngắn có thể thành lớn hơn. Không mất dữ liệu: khôi phục lại chính xác
+IP and Subnet Mask	IP và mặt nạ mạng con
+Bit Rate, Baud Rate	Tốc độ bit, tốc độ baud
+Bit and Baud Rate	Tốc độ bit và baud
+Caesar Cipher	Mật mã Caesar
+Vernam Cipher	Mật mã Vernam
+Compression	Nén dữ liệu
+Input	Đầu vào
+Start State	Trạng thái đầu
+Accepting	Chấp nhận
+Type the transitions	Hãy gõ các phép chuyển
+S0,1,S1 is from S0, input 1, to S1	S0,1,S1 là từ S0, đầu vào 1, sang S1
+state,input,next state	trạng thái,đầu vào,trạng thái sau
+That state and input are there already	Trạng thái và đầu vào đó đã có rồi
+Accepting: at most 12	Chấp nhận: nhiều nhất 12
+states, commas between	trạng thái, cách nhau bằng dấu phẩy
+A machine with outputs	Máy có đầu ra
+has no accepting states	thì không có trạng thái chấp nhận
+Accepting: no transition has	Chấp nhận: không phép chuyển nào có
+Start State: no transition	Trạng thái đầu: không phép chuyển nào
+starts there	bắt đầu từ đó
+Input: too long	Đầu vào: quá dài
+State	Trạng thái
+Next State	Trạng thái sau
+Accepted: it ends in %s	Chấp nhận: kết thúc ở %s
+Rejected: it ends in %s	Bác bỏ: kết thúc ở %s
+Rejected: no way on from %s with %s	Bác bỏ: không đi tiếp được từ %s với %s
+It ends in %s	Kết thúc ở %s
+State transition table	Bảng chuyển trạng thái
+ (accept)	 (chấp nhận)
+A string is accepted if the machine is in an accepting state (two circles) when the input ends	Xâu được chấp nhận nếu máy ở trạng thái chấp nhận (hai vòng tròn) khi hết đầu vào
+Tape	Băng
+Head At	Đầu đọc ở
+Halts In	Dừng ở
+Type the rules	Hãy gõ các quy tắc
+S0,1,S1,0,R: state,read,next,write,move	S0,1,S1,0,R: trạng thái,đọc,sau,ghi,dời
+state,read,next state,write,L or R	trạng thái,đọc,trạng thái sau,ghi,L hoặc R
+Read and write one symbol each	Đọc và ghi mỗi lần một kí hiệu
+Move is L or R (N: stay)	Dời là L (trái) hoặc R (phải) (N: đứng yên)
+That state and symbol are there already	Trạng thái và kí hiệu đó đã có rồi
+Halts In: at most 8 states	Dừng ở: nhiều nhất 8 trạng thái
+Head At: 1 is the first	Đầu đọc ở: 1 là
+symbol of Tape	kí hiệu đầu tiên của Băng
+Tape, head [ ]	Băng, đầu đọc [ ]
+Rule	Quy tắc
+write %s, %s	ghi %s, %s
+Still running after %d steps	Vẫn chạy sau %d bước
+Stops in %s after %d steps	Dừng ở %s sau %d bước
+No rule for %s reading %s: the machine stops there	Không có quy tắc cho %s khi đọc %s: máy dừng tại đó
+As a function: δ(S0, 1) = (S1, 0, →) is the rule S0,1,S1,0,R	Dạng hàm: δ(S0, 1) = (S1, 0, →) là quy tắc S0,1,S1,0,R
+A universal Turing machine reads another machine's rules and its input from the tape: it can compute anything that is computable	Máy Turing phổ dụng đọc các quy tắc và đầu vào của một máy khác từ băng: nó tính được mọi thứ tính được
+The pattern is too long	Mẫu quá dài
+* + ? follow what they repeat	* + ? đứng sau phần mà chúng lặp
+Pattern	Mẫu
+Strings	Các xâu
+Type the pattern	Hãy gõ mẫu
+* 0 or more, + 1 or more, ? 0 or 1	* 0 lần trở lên, + 1 lần trở lên, ? 0 hoặc 1
+Strings: at most 16	Các xâu: nhiều nhất 16
+19 letters each, commas between	mỗi xâu tối đa 19 chữ, có dấu phẩy
+String	Xâu
+Matches %s	Khớp %s
+Shortest that match: %s	Các xâu ngắn nhất khớp: %s
+* 0 or more of what is before it, + 1 or more, ? 0 or 1	* phần đứng trước lặp 0 lần trở lên, + 1 lần trở lên, ? 0 hoặc 1 lần
+ one side or the other, ( ) a group	 một trong hai bên, ( ) là một nhóm
+A language is regular if a regular expression, or a finite state machine, describes it	Ngôn ngữ là chính quy nếu mô tả được bằng biểu thức chính quy, hoặc máy trạng thái hữu hạn
+At most 28	Nhiều nhất 28
+ parts in a rule	 phần trong một quy tắc
+Type the rules, one on a line	Hãy gõ các quy tắc, mỗi dòng một quy tắc
+It starts with a <name>	Quy tắc bắt đầu bằng <tên>
+A shorter name, please	Hãy dùng tên ngắn hơn
+At most 16 rules	Nhiều nhất 16 quy tắc
+::= is missing	Thiếu ::=
+%s has no rule	%s không có quy tắc
+Text: at most 24 characters	Văn bản: nhiều nhất 24 kí tự
+Is It a: one of the names	Có phải là: một trong các tên
+that have a rule	đã có quy tắc
+Yes: %s is a <%s>	Đúng: %s là một <%s>
+No: %s is not a <%s>	Sai: %s không phải là một <%s>
+What parts of it are	Các phần của nó là gì
+no part of it follows a rule	không phần nào theo một quy tắc
+A rule that uses its own name is recursive: that is how BNF says any number of times. It can count matching brackets, which no regular expression can	Quy tắc dùng chính tên của nó là đệ quy: nhờ vậy BNF diễn tả được số lần bất kì. Nó đếm được các dấu ngoặc khớp nhau, điều mà biểu thức chính quy không làm được
+List: at most 24 numbers	Danh sách: nhiều nhất 24 số
+List: whole numbers	Danh sách: số nguyên
+Type what is done to it	Hãy gõ việc cần làm với nó
+MAP *2, FILTER >5 or FOLD + 0	MAP *2, FILTER >5 hoặc FOLD + 0
+FOLD gave one value: no list is left	FOLD cho một giá trị: không còn danh sách nào
+A whole number belongs here	Ở đây phải là số nguyên
+FOLD + 0, FOLD * 1 or FOLD - 0	FOLD + 0, FOLD * 1 hoặc FOLD - 0
+fold (%s) %d: start with %d, take one item each time	fold (%s) %d: bắt đầu từ %d, mỗi lần lấy một phần tử
+From the left: %d; from the right: %d	Từ bên trái: %d; từ bên phải: %d
+With - the two ways differ: from the right it is a - (b - (c - %d))	Với - thì hai cách khác nhau: từ bên phải là a - (b - (c - %d))
+Result: %d	Kết quả: %d
+MAP *2, MAP +3 or MAP SQUARE	MAP *2, MAP +3 hoặc MAP SQUARE
+map square: every item squared	map square: bình phương mọi phần tử
+map (%s %d): done to every item	map (%s %d): làm với mọi phần tử
+filter %s: only those are kept	filter %s: chỉ giữ lại các số đó
+filter (%s %d): only those are kept	filter (%s %d): chỉ giữ lại các số đó
+Head: %d   Tail: %s	Đầu: %d   Đuôi: %s
+map, filter and fold are higher-order functions: they take a function as an argument (or give one back)	map, filter và fold là hàm bậc cao: chúng nhận một hàm làm đối số (hoặc trả về một hàm)
+State Machine	Máy trạng thái
+from,input,to	từ,đầu vào,đến
+Turing Machine	Máy Turing
+_ (blank)\t_	_ (ô trống)\t_
+state,read,next,write,L/R	trạng thái,đọc,sau,ghi,L/R
+* (0 or more)\t*	* (0 lần trở lên)\t*
++ (1 or more)\t+	+ (1 lần trở lên)\t+
+Theory of Computation	Lí thuyết tính toán
+Computation Theory	Lí thuyết tính toán
+Line %d:	Dòng %d:
+Registers	Thanh ghi
+Denary	Thập phân
+Unsigned	Không dấu
+Two's Complement	Bù 2
+Register Size	Cỡ thanh ghi
+Memory: address=value	Bộ nhớ: địa chỉ=giá trị
+Registers: R1=34,R2=6	Thanh ghi: R1=34,R2=6
+(what they hold at the start)	(giá trị lúc bắt đầu)
+Type the program	Hãy gõ chương trình
+one instruction on each line	mỗi dòng một lệnh
+It starts with an instruction	Dòng phải bắt đầu bằng một lệnh
+Too many labels	Quá nhiều nhãn
+Not an AQA instruction	Không phải lệnh của AQA
+Branch to which label?	Rẽ nhánh đến nhãn nào?
+Which register? R0 to R12	Thanh ghi nào? R0 đến R12
+It needs a second register	Cần thêm thanh ghi thứ hai
+Too many memory locations	Quá nhiều ô nhớ
+Which memory location?	Ô nhớ nào?
+Last part: #5 (a number) or R5	Phần cuối: #5 (một số) hoặc R5
+Something is left over at the end	Còn dư gì đó ở cuối
+No line has that label	Không dòng nào có nhãn đó
+Memory %s has no value yet	Ô nhớ %s chưa có giá trị
+Stopped after %d instructions: it does not reach HALT. Check the branches	Đã dừng sau %d lệnh: không đến HALT. Hãy xem lại các lệnh rẽ nhánh
+%d instructions run%s	Đã chạy %d lệnh%s
+ (no HALT: it stopped at the end)	 (không có HALT: dừng ở cuối)
+At the end: %s	Khi kết thúc: %s
+Memory %d: %s	Ô nhớ %d: %s
+CMP and the branches change no register: nothing is written for them	CMP và các lệnh rẽ nhánh không đổi thanh ghi nào: không ghi gì cho chúng
+Too much text	Quá nhiều chữ
+Too many different names	Quá nhiều tên khác nhau
+It goes on calling itself: check where it stops	Nó gọi lại chính mình mãi: hãy xem lại chỗ dừng
+F(N-1): F needs a bracket	F(N-1): F cần dấu ngoặc
+F needs a number	F cần một số
+At most 24 items in a list	Nhiều nhất 24 phần tử trong một danh sách
+A ] is missing	Thiếu dấu ]
+- needs a number	- cần một số
+NOT needs True or False	NOT cần True hoặc False
+No more Inputs for USERINPUT	Hết giá trị nhập cho USERINPUT
+LEN needs a bracket	LEN cần dấu ngoặc
+INT needs a number	INT cần một số
+LEN needs text or a list	LEN cần văn bản hoặc danh sách
+%s has no value yet	%s chưa có giá trị
+There is no item with that number	Không có phần tử mang số đó
+It is not a list	Nó không phải là danh sách
+It has no value yet	Nó chưa có giá trị
+A number compared with text	So sánh số với văn bản
+Too many brackets	Quá nhiều dấu ngoặc
+OR needs True or False	OR cần True hoặc False
+AND needs True or False	AND cần True hoặc False
++ and - need two numbers	+ và - cần hai số
+It needs two numbers	Cần hai số
+Type the algorithm	Hãy gõ thuật toán
+one step on each line	mỗi dòng một bước
+with commas between	có dấu phẩy ở giữa
+It starts with a word or a name	Dòng phải bắt đầu bằng một từ khóa hoặc một tên
+There is no IF for it	Không có IF nào cho nó
+The start of this loop is missing	Thiếu lệnh mở đầu vòng lặp này
+ENDWHILE is missing	Thiếu ENDWHILE
+UNTIL is missing	Thiếu UNTIL
+ENDFOR is missing	Thiếu ENDFOR
+ENDIF is missing	Thiếu ENDIF
+IF needs something true or false	IF cần điều kiện đúng hoặc sai
+What follows THEN goes on the next line	Phần sau THEN viết ở dòng kế tiếp
+WHILE needs something true or false	WHILE cần điều kiện đúng hoặc sai
+UNTIL needs something true or false	UNTIL cần điều kiện đúng hoặc sai
+FOR which name?	FOR cho tên nào?
+TO is missing	Thiếu TO
+STEP can't be 0	STEP không thể bằng 0
+FOR counts with numbers	FOR đếm bằng số
+<- is missing (it gives a value)	Thiếu <- (dấu gán giá trị)
+Stopped after %d steps: the loop does not end. Check its condition	Đã dừng sau %d bước: vòng lặp không kết thúc. Hãy xem lại điều kiện
+A List (X:XS)	Danh sách (X:XS)
+A Number N	Một số N
+Called With	Gọi với
+Stops at N	Dừng khi N
+There F	Khi đó F
+Called With: a list	Gọi với: một danh sách
+at most 12 numbers: 4,1,3	nhiều nhất 12 số: 4,1,3
+Called With, Stops at N	Gọi với, Dừng khi N
+whole numbers	là số nguyên
+Type what F gives	Hãy gõ giá trị của F
+for [ ], and for (X:XS)	cho [ ], và cho (X:XS)
+where it stops, and for N	khi nó dừng, và cho N
+Call	Lời gọi
+Value Returned	Giá trị trả về
+Down the table each call waits for the next one. The last call is the base case; then the values are worked out from the bottom row up	Từ trên xuống, mỗi lời gọi chờ lời gọi kế tiếp. Lời gọi cuối là trường hợp cơ sở; rồi các giá trị được tính từ hàng cuối trở lên
+X is the head, the first item; XS is the tail, the list of the others	X là đầu, tức phần tử đầu tiên; XS là đuôi, tức danh sách các phần tử còn lại
+B (branch)\tB |BEQ (equal)\tBEQ |BNE (not equal)\tBNE |BGT (greater)\tBGT |BLT (less)\tBLT |AND R|ORR R	B (rẽ nhánh)\tB |BEQ (bằng)\tBEQ |BNE (khác)\tBNE |BGT (lớn hơn)\tBGT |BLT (nhỏ hơn)\tBLT |AND R|ORR R
+: (label)\t	: (nhãn)\t
+Pseudocode	Mã giả
+<- (gets a value)\t<- |WHILE |ENDWHILE	<- (nhận giá trị)\t<- |WHILE |ENDWHILE
+OK: words  \xbb: <-	OK: từ khóa  \xbb: <-
+Recursive Function	Hàm đệ quy
+OK: words  \xbb: F(XS)	OK: từ khóa  \xbb: F(XS)
+Keys	Các khóa
+Table Size	Kích thước bảng
+Hash	Hàm băm
+Key MOD Size	Khóa MOD kích thước
+ASCII Codes Added, MOD Size	Tổng mã ASCII, MOD kích thước
+Collision	Xung đột
+Next Free Place	Chỗ trống kế tiếp
+A List at Each Place	Mỗi chỗ một danh sách
+or choose ASCII Codes for words	hoặc chọn mã ASCII nếu là từ
+Keys: at most 24	Các khóa: nhiều nhất 24
+Type the keys	Hãy gõ các khóa
+with commas: 27,18,29	có dấu phẩy: 27,18,29
+More keys than places	Nhiều khóa hơn số chỗ
+in the table	trong bảng
+A key is empty	Có một khóa trống
+collision: added to the list at %d	xung đột: thêm vào danh sách ở %d
+collision: %d is full, the next free place is %d	xung đột: %d đã có, chỗ trống kế tiếp là %d
+Place	Chỗ
+Key	Khóa
+%d collision%s, load factor %s	%1 xung đột, hệ số tải %3
+Load factor = keys ÷ places = %d ÷ %d = %s	Hệ số tải = số khóa ÷ số chỗ = %d ÷ %d = %s
+Find: one key	Tìm: một khóa
+look at %s	xem %s
+: found	: tìm thấy
+place %d holds %s	chỗ %d chứa %s
+The list ends: it is not there	Hết danh sách: không có nó
+An empty place, or all looked at: it is not there	Gặp chỗ trống, hoặc đã xem hết: không có nó
+When the table gets full: rehash. Make a larger table, a new hash function, and put every key in again	Khi bảng gần đầy: băm lại. Tạo bảng lớn hơn, hàm băm mới, rồi đưa mọi khóa vào lại
+Scalar	Số vô hướng
+Combine: a	Tổ hợp: a
+v: its parts with commas	v: các thành phần, có dấu phẩy
+u: its parts with commas	u: các thành phần, có dấu phẩy
+e.g. 3,-1,2 (at most 8)	ví dụ 3,-1,2 (nhiều nhất 8)
+v: numbers with commas	v: các số, có dấu phẩy
+u: numbers with commas	u: các số, có dấu phẩy
+u and v need	u và v cần có
+the same number of parts	cùng số thành phần
+Scalar: one number	Số vô hướng: một số
+both 0 or more	cả hai từ 0 trở lên
+one is negative	có một số âm
+a convex combination	là tổ hợp lồi
+not a convex combination	không phải tổ hợp lồi
+It is a point on the line between u and v	Đó là một điểm trên đoạn thẳng nối u và v
+u④v = 0: at right angles	u④v = 0: vuông góc
+Adding moves (translates), multiplying by a scalar stretches (scales), the dot product gives the angle and, for bits, parity	Phép cộng là tịnh tiến, nhân với số vô hướng là co giãn, tích vô hướng cho góc và, với các bit, cho tính chẵn lẻ
+%s = {%s}, %d item%s	%1 = {%2}, %3 phần tử
+At most 16 items in a set	Nhiều nhất 16 phần tử trong một tập hợp
+commas between	có dấu phẩy ở giữa
+(A set holds each item once: repeats dropped)	(Tập hợp chứa mỗi phần tử một lần: đã bỏ các phần tử lặp)
+A ∪ B (union)	A ∪ B (hợp)
+A ∩ B (intersection)	A ∩ B (giao)
+A \\ B (difference)	A \\ B (hiệu)
+A × B (Cartesian product) = {%s}, %d × %d = %d pairs	A × B (tích Descartes) = {%s}, %d × %d = %d cặp
+A = B. Each is a subset of the other, not a proper subset	A = B. Mỗi tập là tập con của tập kia, không phải tập con thực sự
+A is a proper subset of B: all of A is in B, and B has more	A là tập con thực sự của B: mọi phần tử của A thuộc B, và B có nhiều hơn
+B is a proper subset of A: all of B is in A, and A has more	B là tập con thực sự của A: mọi phần tử của B thuộc A, và A có nhiều hơn
+Neither is a subset of the other	Không tập nào là tập con của tập kia
+Set comprehension: {x	Cho tập hợp bằng tính chất: {x
+ x \xe6\xbd N \xe6\xcf x < 5} is {0, 1, 2, 3, 4}. AQA counts 0 as a natural number	 x \xe6\xbd N \xe6\xcf x < 5} là {0, 1, 2, 3, 4}. AQA coi 0 là số tự nhiên
+Finite: its items can be counted off 0, 1, 2... to an end. Countably infinite: they can be counted off with no end, as N. The real numbers cannot be counted	Hữu hạn: đếm hết được các phần tử 0, 1, 2... Vô hạn đếm được: đếm được nhưng không bao giờ hết, như N. Không đếm được các số thực
+Hash Table	Bảng băm
+Vectors, Dot Product	Vectơ, tích vô hướng
+Vectors	Vectơ
+Sets	Tập hợp
+At most 6 different letters	Nhiều nhất 6 chữ cái khác nhau
+Something is missing at the end	Thiếu gì đó ở cuối
+A bracket has nothing in it	Có dấu ngoặc không chứa gì
+Two signs next to each other	Hai phép toán liền nhau
++ is OR, × is AND, - is NOT, ÷ is XOR	+ là OR, × là AND, - là NOT, ÷ là XOR
+There is a bracket too many	Thừa một dấu ngoặc
+Double NOT: the two bars cancel	NOT hai lần: hai gạch ngang triệt tiêu nhau
+De Morgan: break the bar, AND becomes OR	De Morgan: tách gạch ngang, AND thành OR
+De Morgan: break the bar, OR becomes AND	De Morgan: tách gạch ngang, OR thành AND
+Expand the brackets	Khai triển các ngoặc
+Take out what both have (distributive law)	Đặt thừa số chung (luật phân phối)
+Distributive law: X+Y④Z = (X+Y)④(X+Z)	Luật phân phối: X+Y④Z = (X+Y)④(X+Z)
+NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: hai giá trị như nhau, X④Y+①X②④①Y②
+This is %s③%s	Đây là %s③%s
+This is ①%s③%s②: 1 when they are the same	Đây là ①%s③%s②: bằng 1 khi chúng như nhau
+  (nothing to simplify)	  (không rút gọn được)
+The shortest with the same truth table	Dạng ngắn nhất có cùng bảng chân trị
+At most 5 different letters	Nhiều nhất 5 chữ cái khác nhau
+in a table	trong một bảng
+Columns	Các cột
+Each Part, then Q	Từng phần, rồi Q
+Only Q	Chỉ Q
+As a circuit: a gate for each column, in this order, the last one goes to Q	Dạng mạch: mỗi cột một cổng, theo thứ tự này, cổng cuối nối ra Q
+AND or OR, then NOT on it: one NAND or NOR gate does both	AND hoặc OR rồi NOT: chỉ cần một cổng NAND hoặc NOR
+Always 1	Luôn bằng 1
+Always 0	Luôn bằng 0
+Type both expressions	Hãy gõ cả hai biểu thức
+Yes: they are equal	Đúng: hai biểu thức bằng nhau
+No: they are not equal	Sai: hai biểu thức không bằng nhau
+With %s: 1 is %d, 2 is %d	Với %s: biểu thức 1 là %d, biểu thức 2 là %d
+The last two columns are the same in every row	Hai cột cuối giống nhau ở mọi hàng
+The last two columns differ	Hai cột cuối khác nhau
+Inputs	Các đầu vào
+Q Column	Cột Q
+Q: 0s and 1s	Q: các số 0 và 1
+the output of each row from the top	đầu ra của từng hàng từ trên xuống
+%d rows: %d digits, not %d	%d hàng: %d chữ số, không phải %d
+Q: one digit for each row	Q: mỗi hàng một chữ số
+Every row gives %d	Hàng nào cũng cho %d
+Each row with Q = 1 gives a term: the letter if it is 1, with a bar if it is 0	Mỗi hàng có Q = 1 cho một số hạng: chữ cái nếu nó là 1, có gạch ngang nếu nó là 0
+Simplified	Đã rút gọn
+Truth Table	Bảng chân trị
+Expression from a Table	Biểu thức từ bảng
+From a Truth Table	Từ bảng chân trị
+Boolean Algebra	Đại số Boole
+n full adders in a row, each carry out into the next carry in, add two n-bit numbers	n bộ cộng đầy đủ nối tiếp, bit nhớ ra của bộ này là bit nhớ vào của bộ sau, cộng được hai số n bit
+AND: flat back, round front. OR: curved back, pointed front. XOR: OR with a second curve behind. NOT: a triangle with a circle at its tip. NAND, NOR: AND, OR with that circle	AND: lưng phẳng, mặt tròn. OR: lưng cong, mặt nhọn. XOR: như OR có thêm một đường cong phía sau. NOT: tam giác có vòng tròn nhỏ ở đỉnh. NAND, NOR: AND, OR có thêm vòng tròn đó
+Inputs: data and clock. On the clock's edge the output takes the value of the data input, and keeps it until the next edge	Đầu vào: dữ liệu và xung nhịp. Ở sườn xung, đầu ra nhận giá trị của đầu vào dữ liệu và giữ đến sườn xung kế tiếp
+Analogue: changes continuously and can take any value. Digital: separate values only, with gaps between them	Tương tự: thay đổi liên tục, nhận mọi giá trị. Số: chỉ các giá trị rời rạc, có khoảng cách giữa chúng
+ADC: measures the signal at regular intervals (samples) and codes each measurement in binary. DAC: turns the codes back into a voltage	ADC: đo tín hiệu sau những khoảng thời gian đều nhau (lấy mẫu) và mã hóa mỗi số đo thành nhị phân. DAC: đổi các mã trở lại thành điện áp
+Nyquist: sample at least twice the highest frequency, or the sound can't be rebuilt	Nyquist: lấy mẫu ít nhất gấp đôi tần số cao nhất, nếu không thì không khôi phục được âm thanh
+Stores event messages, not sound: note on, note off, pitch, velocity (loudness), channel, instrument. Smaller files, notes easy to edit, instrument easy to change, no quality lost; but no voices, and it sounds different on other devices	Lưu các thông điệp sự kiện, không lưu âm thanh: bắt đầu nốt, kết thúc nốt, cao độ, lực gõ (độ to), kênh, nhạc cụ. Tệp nhỏ hơn, dễ sửa nốt, dễ đổi nhạc cụ, không giảm chất lượng; nhưng không có giọng hát, và nghe khác nhau trên mỗi thiết bị
+Bitmap: a colour for each pixel. Vector: a list of objects with their properties (centre, radius, fill, line width...)	Bitmap: mỗi pixel một màu. Vectơ: danh sách các đối tượng và thuộc tính (tâm, bán kính, màu tô, độ rộng nét...)
+Vector: scales with no loss of quality, usually smaller, objects edited one by one. Bitmap: right for photos	Vectơ: phóng to không giảm chất lượng, thường nhỏ hơn, sửa được từng đối tượng. Bitmap: hợp với ảnh chụp
+Data about the file: width, height, colour depth, date	Dữ liệu về tệp: chiều rộng, chiều cao, độ sâu màu, ngày
+Floating: a much greater range in the same bits. Fixed: simpler, faster sums, the same precision all through. Normalised: the most precision for the bits, one form for each number	Chấm động: phạm vi lớn hơn nhiều với cùng số bit. Chấm tĩnh: đơn giản, tính nhanh, độ chính xác như nhau ở mọi nơi. Chuẩn hóa: chính xác nhất với số bit đó, mỗi số chỉ có một dạng
+ASCII: 7 bits, 128 characters. Unicode: more bits, so every alphabet and symbol; larger files. The first 128 are the same	ASCII: 7 bit, 128 kí tự. Unicode: nhiều bit hơn, nên có mọi bảng chữ cái và kí hiệu; tệp lớn hơn. 128 kí tự đầu giống nhau
+1. MAR takes the PC's value	1. MAR nhận giá trị của PC
+2. The address bus carries it to memory, the data bus brings the instruction to the MBR; meanwhile PC goes up by 1	2. Bus địa chỉ đưa nó đến bộ nhớ, bus dữ liệu đưa lệnh về MBR; trong lúc đó PC tăng 1
+3. CIR takes the MBR's value	3. CIR nhận giá trị của MBR
+Control unit: fetches and decodes instructions, sends the signals that carry them out in order. ALU: sums, comparisons, logic. Clock: a signal that keeps everything in step	Bộ điều khiển: nạp và giải mã lệnh, gửi tín hiệu để thực hiện theo thứ tự. ALU: phép tính, so sánh, logic. Xung nhịp: tín hiệu giữ cho mọi thứ đồng bộ
+General purpose registers: very fast storage for the values instructions work on and their results; the programmer chooses what each is for	Thanh ghi đa năng: nơi lưu rất nhanh cho các giá trị mà lệnh xử lí và kết quả; người lập trình chọn mỗi thanh ghi dùng làm gì
+Status register: a bit for each fact about the last result (zero, negative, carry, overflow); branches look at them	Thanh ghi trạng thái: mỗi bit cho biết một điều về kết quả vừa rồi (bằng 0, âm, có nhớ, tràn); các lệnh rẽ nhánh dựa vào nó
+4. The control unit decodes the CIR: opcode and operand	4. Bộ điều khiển giải mã CIR: mã lệnh và toán hạng
+5. Data is fetched if it is needed, the ALU works, the result is stored, the status register is updated	5. Nạp dữ liệu nếu cần, ALU tính, lưu kết quả, cập nhật thanh ghi trạng thái
+Address bus: which memory location. Data bus: the data or instruction itself. Control bus: signals such as memory read, memory write, clock, interrupt	Bus địa chỉ: ô nhớ nào. Bus dữ liệu: chính dữ liệu hoặc lệnh. Bus điều khiển: các tín hiệu như đọc bộ nhớ, ghi bộ nhớ, xung nhịp, ngắt
+I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Bộ điều khiển vào/ra: ở giữa bộ xử lí và thiết bị. Nó đổi tín hiệu sang dạng mỗi bên dùng được, giữ dữ liệu đến khi cần, và cho mọi thiết bị một cách kết nối chuẩn
+A signal to the processor that something needs its attention now, so the program that is running is suspended	Tín hiệu báo cho bộ xử lí rằng có việc cần xử lí ngay, nên chương trình đang chạy bị tạm dừng
+Checked for at the end of each cycle. The registers (volatile environment) are pushed on the stack, the service routine (ISR) runs, the registers are put back and the program goes on	Được kiểm tra ở cuối mỗi chu kì. Các thanh ghi (môi trường khả biến) được đẩy vào ngăn xếp, chương trình phục vụ ngắt (ISR) chạy, các thanh ghi được trả lại và chương trình chạy tiếp
+Saved because the ISR uses the same registers, and would overwrite them	Phải lưu vì ISR dùng chính các thanh ghi đó và sẽ ghi đè lên chúng
+More cores (if the program can be split), more cache (recent data and instructions kept close, fewer slow reads of main memory), faster clock, longer word, wider address bus (more memory) or data bus (more bits at a time)	Nhiều nhân hơn (nếu chia được chương trình), nhiều bộ nhớ đệm hơn (dữ liệu và lệnh vừa dùng ở gần, ít phải đọc bộ nhớ chính chậm), xung nhịp nhanh hơn, từ máy dài hơn, bus địa chỉ rộng hơn (nhiều bộ nhớ hơn) hoặc bus dữ liệu rộng hơn (nhiều bit mỗi lần)
+Von Neumann: one memory and bus for instructions and data. Harvard: separate ones, so both are fetched at once, may differ in word length, and a program can't be overwritten; used in embedded systems and signal processors	Von Neumann: một bộ nhớ và một bus chung cho lệnh và dữ liệu. Harvard: tách riêng, nên nạp được cả hai cùng lúc, độ dài từ có thể khác nhau, và chương trình không bị ghi đè; dùng trong hệ thống nhúng và bộ xử lí tín hiệu
+Machine code instructions in main memory are fetched and executed one after another by a processor	Các lệnh mã máy trong bộ nhớ chính được bộ xử lí nạp và thực hiện lần lượt
+Immediate: the operand is the value. Direct: the operand is the address of the value	Tức thời: toán hạng là chính giá trị. Trực tiếp: toán hạng là địa chỉ của giá trị
+Platters spin; an arm moves the head to the track; magnetised spots are 0s and 1s, in tracks and sectors. Large, cheap for each byte, moving parts	Các đĩa từ quay; cần đưa đầu đọc đến rãnh; các điểm nhiễm từ là 0 và 1, xếp theo rãnh và cung từ. Dung lượng lớn, giá mỗi byte rẻ, có bộ phận chuyển động
+NAND flash: floating-gate transistors trap electrons to hold bits, read and written in pages, erased in blocks; a controller spreads the wear. Fast, low power, silent, no moving parts, dearer	NAND flash: transistor cổng nổi giữ electron để lưu bit, đọc và ghi theo trang, xóa theo khối; bộ điều khiển phân đều độ mòn. Nhanh, ít tốn điện, êm, không có bộ phận chuyển động, đắt hơn
+One spiral track of pits and lands. A low-power laser is focused on it by a lens; lands reflect it back, the edge of a pit scatters it; a sensor (photodiode) picks up what comes back: a change is 1, no change 0	Một rãnh xoắn ốc gồm các hốc và mặt phẳng. Thấu kính hội tụ tia laser yếu lên rãnh; mặt phẳng phản xạ lại, mép hốc làm tán xạ; cảm biến (điôt quang) thu ánh sáng trở về: có thay đổi là 1, không là 0
+The disk spins faster when the head is near the middle, so the track passes at the same speed. Slower and holds less than SSD or the cloud, easily scratched	Đĩa quay nhanh hơn khi đầu đọc ở gần tâm, để rãnh đi qua với tốc độ như nhau. Chậm hơn và chứa ít hơn SSD hoặc đám mây, dễ xước
+A drum is charged; a laser discharges it where the image goes; toner sticks there; it rolls onto charged paper; heat and pressure fuse it	Trống được tích điện; tia laser khử điện ở chỗ có hình; mực bột bám vào đó; mực lăn lên giấy tích điện; nhiệt và lực ép làm mực dính chặt
+Light through the lens falls on a sensor of photosites (CCD or CMOS); each gives a voltage; an ADC makes it a number; red, green and blue filters (Bayer) give colour	Ánh sáng qua ống kính đến cảm biến gồm các ô cảm quang (CCD hoặc CMOS); mỗi ô cho một điện áp; ADC đổi nó thành số; các bộ lọc đỏ, lục, lam (Bayer) cho màu sắc
+Light is reflected more by white than by black; a photodiode turns it into a voltage, then a digital signal	Màu trắng phản xạ ánh sáng nhiều hơn màu đen; điôt quang đổi thành điện áp, rồi thành tín hiệu số
+The reader sends a radio signal; its energy powers a passive tag's coil; the chip sends its data back. No line of sight, many at once, can be written; dearer, privacy	Đầu đọc phát tín hiệu vô tuyến; năng lượng của nó cấp điện cho cuộn dây của thẻ thụ động; chip gửi dữ liệu trở lại. Không cần nhìn thẳng, đọc nhiều thẻ cùng lúc, ghi được; đắt hơn, có vấn đề riêng tư
+Operating system (hides the hardware's complexity; shares out processor time, memory, input and output), utilities (backup, compression, defragmenter), libraries, translators	Hệ điều hành (che đi sự phức tạp của phần cứng; chia sẻ thời gian xử lí, bộ nhớ, vào và ra), phần mềm tiện ích (sao lưu, nén, chống phân mảnh), thư viện, chương trình dịch
+Assembler: assembly to machine code, one to one. Compiler: all at once into object code that runs alone and fast and hides the source. Interpreter: a line at a time, source needed each run, slower, easier to find errors	Hợp dịch: hợp ngữ sang mã máy, một đổi một. Biên dịch: dịch hết một lần thành mã đích, chạy độc lập, nhanh và giấu mã nguồn. Thông dịch: từng dòng một, mỗi lần chạy đều cần mã nguồn, chậm hơn, dễ tìm lỗi hơn
+Bytecode: a compiler makes it, a virtual machine on each platform runs it, so it is portable	Bytecode: trình biên dịch tạo ra, máy ảo trên mỗi nền tảng chạy nó, nên dùng được ở nhiều nơi
+Machine code, assembly: controls registers and memory directly, small and fast (it may need fewer instructions than a compiler makes); hard to write, one kind of processor. High-level: like English, one statement is many instructions, portable	Mã máy, hợp ngữ: điều khiển trực tiếp thanh ghi và bộ nhớ, nhỏ và nhanh (có thể cần ít lệnh hơn trình biên dịch tạo ra); khó viết, chỉ cho một loại bộ xử lí. Bậc cao: gần với tiếng Anh, một câu lệnh là nhiều lệnh máy, dùng được ở nhiều nơi
+The program says how, step by step. Object-oriented: classes, with inheritance, encapsulation, polymorphism. Functional: functions applied to arguments, no changing state	Chương trình nói cách làm, từng bước một. Hướng đối tượng: các lớp, có kế thừa, đóng gói, đa hình. Lập trình hàm: áp dụng hàm lên đối số, không thay đổi trạng thái
+A class is the pattern: attributes and methods. An object is one made from it (instantiation)	Lớp là khuôn mẫu: thuộc tính và phương thức. Đối tượng được tạo ra từ lớp (khởi tạo)
+Attributes and methods together in one object, the inside hidden: private (-), public (+), protected (#)	Thuộc tính và phương thức ở chung trong một đối tượng, bên trong được che đi: private (-), public (+), protected (#)
+A subclass has all of its parent's attributes and methods, and can add or override them: is a	Lớp con có mọi thuộc tính và phương thức của lớp cha, có thể thêm hoặc ghi đè: quan hệ "là một"
+One method name, done in the way of each object's class	Cùng một tên phương thức, được thực hiện theo cách của lớp mỗi đối tượng
+Has a. Aggregation (empty diamond): the part lives on without the whole. Composition (black diamond): it does not	Quan hệ "có một". Kết tập (hình thoi rỗng): phần vẫn tồn tại khi không còn toàn thể. Hợp thành (hình thoi đen): thì không
+Encapsulate what varies; favour composition over inheritance; program to interfaces, not implementation	Đóng gói phần hay thay đổi; ưu tiên hợp thành hơn kế thừa; lập trình theo giao diện, không theo cách cài đặt
+Parameters pass data in; local variables exist only while it runs. A stack frame holds the return address, parameters and local variables	Tham số truyền dữ liệu vào; biến cục bộ chỉ tồn tại khi nó chạy. Khung ngăn xếp chứa địa chỉ trả về, tham số và biến cục bộ
+A subroutine that calls itself, with a base case that stops it. Too deep: stack overflow	Chương trình con gọi lại chính nó, có trường hợp cơ sở để dừng. Quá sâu: tràn ngăn xếp
+Static: fixed size, memory may be wasted. Dynamic: grows on the heap, needs pointers. Stack: last in, first out. Queue: first in, first out; circular: the pointers wrap round, no shuffling	Tĩnh: kích thước cố định, có thể phí bộ nhớ. Động: lớn dần trên heap, cần con trỏ. Ngăn xếp: vào sau, ra trước. Hàng đợi: vào trước, ra trước; vòng: con trỏ quay về đầu, không phải dời dữ liệu
+Tree: connected, undirected, no cycles. Rooted: one node is the root	Cây: liên thông, vô hướng, không có chu trình. Cây có gốc: một nút là gốc
+ASC smallest first, DESC largest first. Text and dates in quotes. Ranges: AND, or BETWEEN 5 AND 9	ASC từ nhỏ đến lớn, DESC từ lớn đến nhỏ. Văn bản và ngày đặt trong dấu nháy. Khoảng: AND, hoặc BETWEEN 5 AND 9
+Key of two fields: PRIMARY KEY (A, B) as a last line	Khóa gồm hai trường: PRIMARY KEY (A, B) ở dòng cuối
+1NF: no repeating groups, every attribute atomic. 2NF: nothing depends on part of a composite key. 3NF: nothing depends on an attribute that is not a key	1NF: không có nhóm lặp, mọi thuộc tính là nguyên tố. 2NF: không gì phụ thuộc vào một phần của khóa ghép. 3NF: không gì phụ thuộc vào thuộc tính không phải khóa
+In short: every attribute depends on the key, the whole key and nothing but the key	Nói gọn: mọi thuộc tính phụ thuộc vào khóa, toàn bộ khóa và chỉ khóa
+If not: the same data is stored more than once, which wastes space; one copy may be changed and not the other (inconsistent); something can't be added, or is lost, with another record	Nếu không: cùng dữ liệu được lưu nhiều lần, tốn chỗ; có thể sửa bản này mà không sửa bản kia (không nhất quán); có thứ không thêm được, hoặc bị mất, cùng với bản ghi khác
+Primary: identifies each record. Composite: more than one attribute. Foreign: the primary key of another relation, makes the link	Khóa chính: xác định mỗi bản ghi. Khóa ghép: gồm nhiều thuộc tính. Khóa ngoài: khóa chính của quan hệ khác, tạo liên kết
+A relation for each thing that has details of its own, with its key. One-to-many: the key of the one goes in the many as a foreign key. Many-to-many: a relation in between with both keys, together its primary key	Mỗi thứ có chi tiết riêng là một quan hệ, có khóa của nó. Một-nhiều: khóa của bên một đặt ở bên nhiều làm khóa ngoài. Nhiều-nhiều: một quan hệ ở giữa có cả hai khóa, cùng làm khóa chính
+Referential integrity: a foreign key must match a record that exists, so a record can't be deleted while others point to it	Toàn vẹn tham chiếu: khóa ngoài phải khớp với một bản ghi có thật, nên không xóa được bản ghi khi còn bản ghi khác trỏ đến
+An update can be lost. Record locks: nobody else can change it until it is released (may deadlock)	Một cập nhật có thể bị mất. Khóa bản ghi: không ai khác sửa được đến khi mở khóa (có thể bế tắc)
+Serialisation: one after another. Timestamp ordering: each transaction gets a timestamp, each record keeps the times of its last read and write, and a transaction that would break the order is stopped. Commitment ordering: by dependency and time	Tuần tự hóa: từng cái một. Thứ tự nhãn thời gian: mỗi giao dịch có nhãn thời gian, mỗi bản ghi giữ thời điểm đọc và ghi cuối, giao dịch làm sai thứ tự thì bị dừng. Thứ tự cam kết: theo sự phụ thuộc và thời gian
+CRUD: Create, Retrieve, Update, Delete are SQL's INSERT, SELECT, UPDATE, DELETE and HTTP's POST, GET, PUT, DELETE (REST: each resource has its own URL, and the request goes to that URL). The server answers with JSON or XML	CRUD: Create, Retrieve, Update, Delete (tạo, lấy, sửa, xóa) là INSERT, SELECT, UPDATE, DELETE của SQL và POST, GET, PUT, DELETE của HTTP (REST: mỗi tài nguyên có URL riêng, yêu cầu gửi đến URL đó). Máy chủ trả lời bằng JSON hoặc XML
+JSON: easier to read, shorter, quicker to parse, easier to make. XML: more flexible	JSON: dễ đọc hơn, ngắn hơn, phân tích nhanh hơn, dễ tạo hơn. XML: linh hoạt hơn
+Volume: too big for one server. Velocity: streams in and must be answered fast. Variety: structured, unstructured, text, video	Khối lượng: quá lớn cho một máy chủ. Tốc độ: đến liên tục và phải trả lời nhanh. Đa dạng: có cấu trúc, không có cấu trúc, văn bản, video
+The lack of structure is the hardest part: it doesn't fit rows and columns, so relational databases don't suit	Thiếu cấu trúc là phần khó nhất: không xếp vào hàng và cột được, nên cơ sở dữ liệu quan hệ không phù hợp
+Spread over many servers, so the processing is too: functional programming fits (immutable data, no state, higher-order functions), as the order doesn't matter	Trải trên nhiều máy chủ nên việc xử lí cũng vậy: lập trình hàm phù hợp (dữ liệu bất biến, không có trạng thái, hàm bậc cao), vì thứ tự không quan trọng
+Machine learning finds the patterns	Học máy tìm ra các quy luật
+Each fact holds one piece of information, with a timestamp, never changed or deleted. Graph schema: nodes, edges, properties	Mỗi sự kiện giữ một mẩu thông tin, có nhãn thời gian, không bao giờ sửa hoặc xóa. Lược đồ đồ thị: đỉnh, cạnh, thuộc tính
+Consent and privacy, bias in algorithms, who can see it, how long it is kept, false conclusions, one country's data under another's law; Data Protection, Computer Misuse, Copyright, RIPA	Sự đồng ý và quyền riêng tư, thiên lệch trong thuật toán, ai được xem, lưu bao lâu, kết luận sai, dữ liệu nước này theo luật nước khác; các luật của Anh: Data Protection, Computer Misuse, Copyright, RIPA
+Hard to make and enforce laws: technology changes faster than law, crimes come from other countries, culprits hide (proxies, encryption), evidence is hard to gather	Khó làm luật và thi hành luật: công nghệ thay đổi nhanh hơn luật, tội phạm từ nước khác, thủ phạm ẩn mình (proxy, mã hóa), khó thu thập chứng cứ
+Application: chooses the protocol (HTTP, FTP, SMTP...). Transport: sets up an end-to-end connection, splits the data into segments, adds sequence and port numbers, asks again for lost ones. Network: adds IP addresses, routes. Link: adds MAC addresses, sends on the hardware	Tầng ứng dụng: chọn giao thức (HTTP, FTP, SMTP...). Tầng giao vận: tạo kết nối đầu cuối, chia dữ liệu thành các đoạn, thêm số thứ tự và số cổng, yêu cầu gửi lại đoạn bị mất. Tầng mạng: thêm địa chỉ IP, định tuyến. Tầng liên kết: thêm địa chỉ MAC, gửi đi qua phần cứng
+Each packet has source and destination address, sequence number, checksum, time to live. The receiver checks and puts them in order, asks again for lost ones	Mỗi gói tin có địa chỉ nguồn và đích, số thứ tự, tổng kiểm tra, thời gian sống. Bên nhận kiểm tra và xếp lại thứ tự, yêu cầu gửi lại gói bị mất
+A router joins networks: it reads the destination IP address, sends the packet on by the best way now and keeps its routing table up to date. A gateway joins networks that use different protocols and converts between them	Bộ định tuyến nối các mạng: nó đọc địa chỉ IP đích, gửi gói tin theo đường tốt nhất lúc đó và cập nhật bảng định tuyến. Cổng nối (gateway) nối các mạng dùng giao thức khác nhau và chuyển đổi giữa chúng
+HTTP 80, HTTPS 443: web pages. FTP 20, 21: files. SSH 22: remote login. SMTP 25: sends email. POP3 110, IMAP 143: fetch email from the server	HTTP 80, HTTPS 443: trang web. FTP 20, 21: tệp. SSH 22: đăng nhập từ xa. SMTP 25: gửi email. POP3 110, IMAP 143: lấy email từ máy chủ
+Well-known port: reserved for one service, so a client knows which one to ask for. Socket: an IP address and a port	Cổng thông dụng: dành cho một dịch vụ, nên máy khách biết phải hỏi cổng nào. Socket: một địa chỉ IP và một cổng
+Star: a cable each to a central switch; one fails, the others go on; no collisions; if the switch fails, all stop. Logical bus: every device sees the data	Hình sao: mỗi máy một dây đến bộ chuyển mạch ở giữa; một dây hỏng, các máy khác vẫn chạy; không va chạm; nếu bộ chuyển mạch hỏng thì tất cả dừng. Bus logic: mọi thiết bị đều thấy dữ liệu
+Client-server: a central server holds files, accounts, security, backups. Peer-to-peer: all equal, share directly; cheap, simple, for a few	Khách-chủ: máy chủ trung tâm giữ tệp, tài khoản, bảo mật, sao lưu. Ngang hàng: các máy như nhau, chia sẻ trực tiếp; rẻ, đơn giản, cho ít máy
+Thin: the server does the work; cheap clients, easy to update; needs a fast network and a strong server	Mỏng: máy chủ làm mọi việc; máy khách rẻ, dễ cập nhật; cần mạng nhanh và máy chủ mạnh
+DHCP gives out addresses from a pool, with mask, DNS server and gateway. A server needs an address that stays the same	DHCP cấp địa chỉ từ một dải, cùng mặt nạ, máy chủ DNS và cổng mặc định. Máy chủ cần địa chỉ không đổi
+Public address: unique in the world, reached from the Internet. Private: unique only inside its own network, not routed outside; many networks use the same ones	Địa chỉ công khai: duy nhất trên thế giới, truy cập được từ Internet. Địa chỉ riêng: chỉ duy nhất trong mạng của nó, không định tuyến ra ngoài; nhiều mạng dùng các địa chỉ giống nhau
+NAT, out: the router puts its public address and a new port in place of the private ones and notes both in a table. Back: it looks the port up in the table and sends the data to that private address	NAT, chiều ra: bộ định tuyến thay địa chỉ và cổng riêng bằng địa chỉ công khai của nó và một cổng mới, rồi ghi cả hai vào bảng. Chiều về: nó tìm cổng trong bảng và gửi dữ liệu đến địa chỉ riêng đó
+Port forwarding: requests from outside come to the router's public address; its table sends those for one port (80 for a web server) to one private address	Chuyển tiếp cổng: yêu cầu từ ngoài đến địa chỉ công khai của bộ định tuyến; bảng của nó gửi yêu cầu ở một cổng (80 với máy chủ web) đến một địa chỉ riêng
+Turns a domain name into an IP address; a server that doesn't know asks another. A name is a hierarchy, read from the right: top level (uk, com), second level (co, org), organisation, host	Đổi tên miền thành địa chỉ IP; máy chủ không biết thì hỏi máy chủ khác. Tên miền có thứ bậc, đọc từ bên phải: cấp cao nhất (uk, com), cấp hai (co, org), tổ chức, máy
+Registries: register names, so that each is unique, and put them in the DNS	Nhà đăng kí: đăng kí tên miền sao cho mỗi tên là duy nhất, và đưa vào DNS
+A full-duplex connection between browser and server that stays open: both can send at any time	Kết nối song công giữa trình duyệt và máy chủ, luôn mở: cả hai gửi được bất cứ lúc nào
+128 bits: IPv4's 32 give too few addresses. Enough for every device to have a public one	128 bit: 32 bit của IPv4 cho quá ít địa chỉ. Đủ để mọi thiết bị có địa chỉ công khai
+1. Listen: is the channel idle?	1. Nghe: kênh có rảnh không?
+2. Busy: wait (a random back-off time), listen again	2. Bận: chờ (một thời gian ngẫu nhiên), nghe lại
+3. Idle: send Request to Send (RTS)	3. Rảnh: gửi Request to Send (RTS)
+4. The access point answers Clear to Send (CTS); the others hear it and wait	4. Điểm truy cập trả lời Clear to Send (CTS); các máy khác nghe thấy và chờ
+5. Send the data	5. Gửi dữ liệu
+6. The receiver sends an acknowledgement (ACK)	6. Bên nhận gửi xác nhận (ACK)
+7. No CTS or no ACK in time: wait a random time and start again	7. Không kịp nhận CTS hoặc ACK: chờ một thời gian ngẫu nhiên rồi bắt đầu lại
+RTS/CTS solves the hidden node: two that can't hear each other	RTS/CTS giải quyết nút ẩn: hai máy không nghe thấy nhau
+WPA2 encryption, SSID broadcast off, MAC address allow list	Mã hóa WPA2, tắt phát SSID, danh sách địa chỉ MAC được phép
+Serial: a bit at a time on one line; no skew or crosstalk, long distances, cheaper. Parallel: several at once on several lines, short distances	Nối tiếp: từng bit một trên một dây; không lệch hoặc nhiễu xuyên âm, đi xa, rẻ hơn. Song song: nhiều bit cùng lúc trên nhiều dây, khoảng cách ngắn
+Synchronous: a common clock. Asynchronous: a start bit wakes the receiver and starts its clock, a stop bit gives it time for the next. One character: start bit 0, its bits, the parity bit, stop bit 1	Đồng bộ: xung nhịp chung. Không đồng bộ: bit bắt đầu đánh thức bên nhận và khởi động xung nhịp của nó, bit kết thúc cho nó thời gian chuẩn bị. Một kí tự: bit bắt đầu 0, các bit của nó, bit chẵn lẻ, bit kết thúc 1
+Caesar: only 25 keys, so try them all. Any substitution cipher: a letter always turns into the same letter, so how often each one comes gives it away (frequency analysis)	Caesar: chỉ có 25 khóa, nên thử hết được. Mọi mật mã thay thế: một chữ cái luôn đổi thành cùng một chữ cái, nên tần số xuất hiện làm lộ nó (phân tích tần số)
+One key for both; the key must be sent, and could be caught	Một khóa cho cả hai bên; phải gửi khóa đi và nó có thể bị lấy trộm
+A sends to B: encrypt with B's public key, decrypt with B's private key	A gửi cho B: mã hóa bằng khóa công khai của B, giải mã bằng khóa bí mật của B
+1. A hashes the message: a digest	1. A băm thông điệp: được bản tóm lược
+2. A encrypts it with A's private key: the signature	2. A mã hóa nó bằng khóa bí mật của A: được chữ kí
+3. Sent with the message, all encrypted with B's public key	3. Gửi cùng thông điệp, tất cả mã hóa bằng khóa công khai của B
+4. B decrypts with B's private key, the signature with A's public key	4. B giải mã bằng khóa bí mật của B, giải mã chữ kí bằng khóa công khai của A
+5. B hashes the message: the same digest shows it came from A and was not changed	5. B băm thông điệp: bản tóm lược giống nhau chứng tỏ nó đến từ A và không bị sửa
+Certificate: an authority says whose public key it is	Chứng thư: cơ quan có thẩm quyền xác nhận khóa công khai đó của ai
+Packet filtering: blocks by address, port or protocol. Stateful inspection: looks at the contents and the connection. Proxy server: goes between, hides addresses, keeps a log	Lọc gói tin: chặn theo địa chỉ, cổng hoặc giao thức. Kiểm tra trạng thái: xem nội dung và kết nối. Máy chủ proxy: đứng ở giữa, giấu địa chỉ, ghi nhật kí
+Virus: attaches to a file, spreads when it runs. Worm: spreads by itself through a network. Trojan: looks useful, isn't	Virus: gắn vào tệp, lây khi tệp chạy. Sâu (worm): tự lây qua mạng. Trojan: trông có ích nhưng không phải
+Against it: anti-virus, software kept up to date, firewall, downloads only from known sources with their signature checked, email filtered, macros off, few access rights, users trained	Phòng chống: phần mềm diệt virus, cập nhật phần mềm, tường lửa, chỉ tải từ nguồn đã biết và kiểm tra chữ kí, lọc email, tắt macro, ít quyền truy cập, hướng dẫn người dùng
+Natural: 0, 1, 2, 3... Integer: whole, below 0 too. Rational: a fraction of two integers. Irrational: not a fraction (root 2, pi). Real: any real-world quantity, rational or irrational. Ordinal: a place in an order (1st, 2nd)	Tự nhiên: 0, 1, 2, 3... Nguyên: số nguyên, cả âm. Hữu tỉ: phân số của hai số nguyên. Vô tỉ: không viết được thành phân số (căn 2, pi). Thực: mọi đại lượng ngoài đời, hữu tỉ hoặc vô tỉ. Thứ tự: vị trí trong một dãy (thứ 1, thứ 2)
+Natural numbers count, real numbers measure	Số tự nhiên để đếm, số thực để đo
+f: A → B. A is the domain: the set the inputs come from. B is the co-domain: the set the outputs are chosen from; not all of it need be used	f: A → B. A là miền xác định: tập các đầu vào. B là đối miền: tập để chọn đầu ra; không nhất thiết dùng hết
+First-class object: can be an argument, be given back by a function, be kept in a variable. Higher-order function: takes or gives back a function	Đối tượng hạng nhất: có thể làm đối số, được hàm trả về, được lưu trong biến. Hàm bậc cao: nhận hoặc trả về một hàm
+Partial application: some arguments given, the result is a function that takes the rest. Composition: one function, then another on its result	Áp dụng một phần: cho một số đối số, kết quả là hàm nhận các đối số còn lại. Hàm hợp: áp dụng một hàm, rồi hàm khác lên kết quả
+Rounding error: can't be stored exactly in the bits there are. Underflow: so close to 0 that 0 is stored. Overflow: too large for the bits there are	Sai số làm tròn: không lưu được chính xác với số bit đang có. Tràn dưới: quá gần 0 nên lưu thành 0. Tràn trên: quá lớn so với số bit đang có
+In the same bits: more precise with bits moved from the exponent to the mantissa, a larger range the other way	Cùng số bit: chuyển bit từ phần mũ sang phần định trị thì chính xác hơn, ngược lại thì phạm vi lớn hơn
+Adders, Flip-Flop, Laws	Bộ cộng, flip-flop, định luật
+Adders, Flip-Flop	Bộ cộng, flip-flop
+Sound, Images, Coding	Âm thanh, hình ảnh, mã hóa
+Sound, Images	Âm thanh, hình ảnh
+Numbers, Functions	Số, hàm
+Processor	Bộ xử lí
+Software, Translators	Phần mềm, chương trình dịch
+Software	Phần mềm
+Programming	Lập trình
+Databases	Cơ sở dữ liệu
+Big Data, Ethics	Dữ liệu lớn, đạo đức
+Networks	Mạng
+WiFi, Transmission	WiFi, truyền dữ liệu
+Security, Encryption	Bảo mật, mã hóa
+Security	Bảo mật
