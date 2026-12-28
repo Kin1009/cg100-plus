@@ -11,10 +11,12 @@ bat2test 86 18 94 image loader
 batlogtest 84 15 3 image loader
 boot1test 63 0 6
 boot2test 17 1 2 image loader
+bracetest 4 0 0
 calctest 15 93 9 image
 catalogtest 19 294 18 image
 cleartest 28 0 2
 clk1test 64 4 1 image loader private
+cntrytest 10 3 2 image
 costtest 0 1 2 image
 cplxtest 2526 52 5 image
 cqtest 398 0 57
@@ -229,7 +231,7 @@ v200caretemutest 0 1 0 emulator
 v200carettest 331 0 114
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
-v200countrytest 53 0 3 emulator
+v200countrytest 56 0 2 emulator
 v200crashtest 71 0 698
 v200cstest 1933 0 4
 v200dimtest 1496 24 71 image
