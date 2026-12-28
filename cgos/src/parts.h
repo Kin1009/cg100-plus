@@ -54,6 +54,7 @@ void giac_file_again(void);                             /* it may have come: loo
 bool giac_file_there(void);                             /* giac's file (giac_run.h) is there: part_there_ of the part that runs in place */
 /* V200REAL: for memroom.c (a malloc that would fail does the same by itself) and for the error log */
 bool parts_close_one(void);                             /* the one used least recently that nothing runs in; false: there is none */
+bool parts_spare_room(uint32_t size);                   /* MEMKEEP: idle parts are closed until there is a block of so many bytes, nothing else is given up */
 uint32_t parts_idle(void);                              /* the bytes that would free */
 int parts_missed(char *t, int size);                    /* V200SELFTEST: asked for since the start and not there: how many, their titles */
 int parts_open_names(char *t, int size);                /* the files' titles of those that are open, and " (in use)" */

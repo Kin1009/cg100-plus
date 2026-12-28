@@ -434,6 +434,23 @@ void m2_free(expr_t *e)
     free(e);
 }
 
+/* MEMKEEP: a line grows by doubling, from 8 places on, and each slot of a template is a line. Calculate keeps 30 answers with their Working:
+   up to half a megabyte, most of it empty places */
+void m2_fit(expr_t *e)
+{
+    if(!e) return;
+    for(int i = 0; i < e->n; i++) {
+        m2_fit(e->it[i].a);
+        m2_fit(e->it[i].b);
+        m2_fit(e->it[i].c);
+        m2_fit(e->it[i].d);
+    }
+    if(e->cap == e->n) return;
+    if(!e->n) { free(e->it); e->it = NULL; e->cap = 0; return; }
+    item_t *p = realloc(e->it, e->n * sizeof *p);
+    if(p) { e->it = p; e->cap = e->n; }
+}
+
 bool m2_empty(expr_t const *e)
 {
     return e->n == 0;

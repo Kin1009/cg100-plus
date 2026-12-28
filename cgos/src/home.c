@@ -54,6 +54,7 @@ enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "database.h"
 #include "db_assets.h"
 #include "sci.h"
+#include "backpic.h"
 #include "gt.h"         /* keypad_type */
 void keypad_mod_clear(void);
 
@@ -826,6 +827,7 @@ static int home_pick(void)
     link_watch(true);
     while(1) {
         cas_free();
+        if(back_again()) was = -1;  /* MEMKEEP */
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
         if(was >= 0 && was_scroll == scroll && !OS_SLOW) cells(was);
         else draw();

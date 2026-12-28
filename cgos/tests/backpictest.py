@@ -177,6 +177,14 @@ for what, keys, v in (('Background', ROUTE, '0'), ('Background, a picture on', O
 check('no Documents part: the picture\'s file is as it was', open(os.path.join(d, 'CG100P.BGP'), 'rb').read() == good)
 
 #--- 5, 6. Light, the + off, every theme
+# 6. MEMKEEP: a part that finds no memory takes the picture's: the app goes on over the plain page, HOME has the picture again
+d = store('lowmem')
+open(os.path.join(d, 'CG100P.BGP'), 'wb').write(bgp(to565(colours)))
+low = lambda keys, on='1': run(keys, SIM_STORE=d, SIM_BACKPIC=on, SIM_THEME='22')[:2]
+check('its memory taken in an app: the plain page there', low('1 1 LOWMEM 2')[1] == low('1 1 2', '0')[1] != low('1 1 2')[1])
+check('... HOME has it again', low('1 1 LOWMEM 2 HOME')[1] == low('1 1 2 HOME')[1] != low('1 1 2 HOME', '0')[1])
+check('... and the app after that', low('1 1 LOWMEM 2 HOME 1 3')[1] == low('1 1 2 HOME 1 3')[1])
+check('no picture to take: nothing changes', low('1 1 LOWMEM 2 HOME', '0') == low('1 1 2 HOME', '0'))
 r = subprocess.run([SIM, '--palettes'], capture_output=True).stdout.decode('latin-1')
 NAMES = [l[4:].split('|')[1] for l in r.splitlines() if l.startswith('PAL ')]
 check('the themes are listed', len(NAMES) >= 12, len(NAMES))

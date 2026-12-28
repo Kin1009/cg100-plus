@@ -62,6 +62,7 @@ typedef struct { expr_t *e; int pos; } cursor_t;
 extern bool m2_value_line;      /* V110KEYS (measured): the line edited is a value written out: its ×10 is the thin one */
 expr_t *m2_new(expr_t *parent, int parent_item, bool small);
 void m2_free(expr_t *e);
+void m2_fit(expr_t *e);                          /* MEMKEEP: a line that is kept: no more memory than it needs (NULL: nothing) */
 void m2_clear(expr_t *e);
 extern expr_t *m2_watch;                        /* V110DAILY: the undo's line (calc.c) */
 extern void (*m2_watch_clear)(expr_t *e);       /* ... told before m2_clear empties it */

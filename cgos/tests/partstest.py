@@ -287,15 +287,26 @@ damaged = os.path.join(A.WORK, 'cas_damaged.CGP')
 bad = tuple((damaged if n == 'CGMATHS.CGP' else p, n) for p, n in FILES)
 MEM = {'quiet': mem_state('quiet', dict(THEME=OLED, MENUANIM=0)), 'dark': mem_state('dark', dict(THEME=OLED, MENUANIM=1)), 'light': mem_state('light', {}),
        'full': mem_state('full', dict(THEME=dict(A.THEMES)['Femboy Dark'], MENUANIM=1, full=1)), 'bad': mem_state('bad', dict(THEME=OLED, MENUANIM=1), bad)}
+# MEMKEEP: with a picture of one's own behind every screen (Background), 177 KB more
+PICTURE = os.path.join(A.WORK, 'back.BGP')
+def bgp():
+    px = [(i * 37 + (i // 396) * 911) & 0xffff for i in range(396 * 224)]
+    a, b = 1, 0
+    for v in px: a = (a + v) & 0xffffffff; b = (b + a) & 0xffffffff
+    return struct.pack('>III52s', 0x43474250, a ^ (b << 7) & 0xffffffff, 1, b'x.png') + struct.pack('>%dH' % len(px), *px)
+open(PICTURE, 'wb').write(bgp())
+MEM['picture'] = mem_state('picture', dict(THEME=OLED, MENUANIM=1, BACKPIC=1), FILES + ((PICTURE, 'CG100P.BGP'),))
 slow = lambda s: press(s, 1300)
 FIND = lambda w: 'HOME CATALOG ' + Q30.WORD(w) + ' EXE'
+back = {}                               # the picture's memory at the end, 0: none
 def little(job):
     name, before = job
     shot = os.path.join(A.WORK, 's_mem_%s_%d' % (name, bool(before)))
     o = A.drv('load=' + MEM[name], *slow(before), 'wait=4000', *press(FIND('de moivre') + ' ' + Q30.keys('s5x);')), 'bpt=%s:20' % SAID, 't0', *press('NEXTTAB'), 'wait=4000', 'panel=%s_1.png' % shot,
               *DONE, *WHYS, 'peek=8C7FE00C:3000', *press('PREVTAB'), 'wait=1500', 'press=CATALOG', 'wait=2500', 'panel=%s_2.png' % shot, *press('BACK'), 'wait=2000', 'panel=%s_3.png' % shot,
-              *(slow('HOME POW 1 PLUS 1 EXE') if 'POW' in before else []), 'wait=2000', 'panel=%s_4.png' % shot)
+              *(slow('HOME POW 1 PLUS 1 EXE') if 'POW' in before else []), 'wait=2000', 'panel=%s_4.png' % shot, *(slow('HOME') if name == 'picture' else []), 'peek=%x:4' % sym('back_px'))
     raw = [bytes.fromhex(x.replace(' ', '')) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
+    back[job] = int.from_bytes(raw.pop(), 'big')
     return o, [int.from_bytes(x, 'big') for x in raw[:n + 1]], raw[-1], [open(shot + '_%d.png' % i, 'rb').read() for i in (1, 2, 3, 4)]
 def shell_rows(png):                     # the Shell's rows with something on them: two of its name, the script's two, "* SHELL Initialized *", the line, its answer, the prompt
     import io
@@ -304,7 +315,7 @@ def shell_rows(png):                     # the Shell's rows with something on th
     ink = [min(p.crop((0, y, p.width, y + 1)).tobytes()) < 200 for y in range(p.height)]
     return sum(ink[y] and not ink[y - 1] for y in range(1, len(ink))) + ink[0]
 CS = FIND('turing') + ' ' + FIND('kruskal')
-JOBS = [('quiet', ''), ('dark', ''), ('dark', CS), ('light', ''), ('light', 'HOME POW NEXTTAB'), ('dark', 'HOME POW NEXTTAB'), ('full', ''), ('bad', '')]
+JOBS = [('quiet', ''), ('dark', ''), ('dark', CS), ('light', ''), ('light', 'HOME POW NEXTTAB'), ('dark', 'HOME POW NEXTTAB'), ('full', ''), ('picture', ''), ('picture', CS), ('picture', 'HOME POW NEXTTAB'), ('bad', '')]
 with ThreadPoolExecutor(8) as ex8: LITTLE = dict(zip(JOBS, ex8.map(little, JOBS)))
 for job in JOBS[:-1]:
     o, v, log, s = LITTLE[job]
@@ -313,7 +324,8 @@ for job in JOBS[:-1]:
     check(label + ': de Moivre opens the three it needs, no message, no crash', {'solve', 'furth', 'cas'} <= set(opened(v[:n])) and not calls(o) and b'no memory' not in log and 'FAULT' not in o, (opened(v[:n]), calls(o), log[:600], o[-200:]))
     upto = 2 if 'POW' in job[1] else 3          # (HOME behind the search: scrolled to Python there)
     same = [a == b for a, b in zip(s[:upto], like[3])]
-    if job[0] != 'full': check(label + ': the answer, the form again and the search over HOME as where there is memory enough', all(same), same)
+    if job[0] == 'picture': check(label + ': HOME has the picture again', back[job], back)
+    elif job[0] != 'full': check(label + ': the answer, the form again and the search over HOME as where there is memory enough', all(same), same)
 check('memory, after Python: its Shell starts anew at the next line, and there is an answer', LITTLE[('light', 'HOME POW NEXTTAB')][3][3] != LITTLE[('light', 'HOME POW NEXTTAB')][3][2] and shell_rows(LITTLE[('light', 'HOME POW NEXTTAB')][3][3]) == 8, shell_rows(LITTLE[('light', 'HOME POW NEXTTAB')][3][3]))
 o, v, log, s = LITTLE[('bad', '')]
 check('memory, dark, the symbolic maths damaged: that is said, once, not the memory', why(v[n], 'cas') == 3 and len(calls(o)) == 1 and b'block cas: damaged: sum' in log and 'FAULT' not in o, (v, calls(o), log[:600]))

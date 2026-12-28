@@ -110,7 +110,7 @@ bool py_live(void) { return live(); }
 char *mpy129_heap;
 uint8_t *mpy129_pystack;
 int mpy129_heap_n;
-unsigned py_held(void) { return on && plus && mpy129_heap && !py_waiting && os_cur_app != 12 ? (unsigned)mpy129_heap_n : 0; }
+unsigned py_held(void) { return on && plus && mpy129_heap && !py_waiting && os_cur_app != 12 ? (unsigned)mpy129_heap_n + (canvas ? DRAW_W * DRAW_H * 2 : 0) : 0; }
 bool py_give(void)
 {
     if(!py_held()) return false;
@@ -118,7 +118,9 @@ bool py_give(void)
     free(mpy129_pystack);
     mpy129_heap = NULL;
     mpy129_pystack = NULL;
-    on = false;
+    free(canvas);           /* MEMKEEP: a drawing's 150 KB went on being held */
+    canvas = NULL;
+    on = py_drawn = false;
 #ifndef M2_HOST
     if(stack) kfree(stack);
     stack = NULL;

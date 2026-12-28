@@ -5,6 +5,7 @@
 #include "subject.h"
 #include "notes.h"
 #include "elog.h"
+#include "backpic.h"
 #include "menuanim.h"
 #include "memroom.h"
 #include "theme.h"
@@ -245,7 +246,7 @@ static void shut(int i)
 }
 
 /* the open part used least recently that nothing runs in; false: there is none */
-static bool shut_one(int keep)
+static bool shut_idle(int keep)
 {
     int best = -1;
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++)
@@ -253,8 +254,17 @@ static bool shut_one(int keep)
     uint32_t when;
     if(giac_idle(&when) && (best < 0 || when < open_[best].used)) { giac_close(); return true; }
     if(best >= 0) shut(best);
-    /* V210PARTERR: then the pictures the screen keeps, and what a script left */
-    return best >= 0 || theme_give() || anim_give() || py_give();
+    return best >= 0;
+}
+/* V210PARTERR: then the pictures the screen keeps (MEMKEEP: the Background too), and what a script left */
+static bool shut_one(int keep) { return shut_idle(keep) || theme_give() || anim_give() || back_give() || py_give(); }
+/* MEMKEEP: room for something that is nice to have: only parts are closed for it, nothing else is given up. false: there is none */
+bool parts_spare_room(uint32_t size)
+{
+    mem_area_t a;
+    if(!mem_big(&a)) return false;
+    while(a.largest < size) if(!shut_idle(-1) || !mem_big(&a)) return false;
+    return true;
 }
 
 static void *room(uint32_t size, int keep)
@@ -270,7 +280,7 @@ uint32_t parts_idle(void)
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if(open_[i].raw && !busy(&part_list[i])) n += (uint32_t)part_list[i].len;
     uint32_t when;
     if(giac_idle(&when)) n += giac_held();      /* (V200GIAC: shut_one closes it too) */
-    return n + (uint32_t)(theme_held() + anim_held()) + py_held();
+    return n + (uint32_t)(theme_held() + anim_held() + back_held()) + py_held();
 }
 int parts_open_names(char *t, int size)
 {
@@ -543,6 +553,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
 bool parts_close_one(void) { return false; }
+bool parts_spare_room(uint32_t size) { (void)size; return true; }
 uint32_t parts_idle(void) { return 0; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
 #ifdef CG_LATE_TEST
