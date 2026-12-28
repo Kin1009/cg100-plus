@@ -44,9 +44,16 @@ The language is the OS's own setting. Every text goes through `os_text()`, which
 OS's tables in flash if there is one, else CG100+'s from `CGLANGxx.CGP` (`lang_own.c`), else the English. In English nothing is looked up.
 
 Vietnamese is the one language the OS has not: it is chosen in System > Language only (`LANG_VI`, past `LANG_OS_COUNT`), nothing is written to the
-OS's setting, and every word comes from `CGLANGVI.CGP`. It has the menus, settings and messages; the subjects' own pages stay in English, and
-`langpack.py --check` does not ask for them. Its letters are bytes E9 80 up (`tools/vichars.py`, `tools/mkchars.py`): the calculator's own plain
-letter with marks drawn over it at run time (`osfont.c`, `vi_rows`). The two 11-row fonts have no room, so there they are plain letters.
+OS's setting, and every word comes from `CGLANGVI.CGP`: CASIO's menus, settings and messages, and all the subjects' own pages (25,000 lines).
+`langpack.py --check` does not ask for a new text in it. Its letters are bytes E9 80 up (`tools/vichars.py`, `tools/mkchars.py`): the
+calculator's own plain letter with marks of ours drawn over it at run time (`osfont.c`, `vi_rows`; in formulas `os_vi_rows` from `math2d.c`).
+The two 11-row fonts have no room, so there they are plain letters.
+
+One English word is often two in Vietnamese (`Degree` of an angle, of a polynomial). Two kinds of line in `vi.tsv` say which:
+- `Degree (@equation)`: what the word is in that app or subject only (`sense()` in `lang_own.c` has the names: calc, equation, stat ... physics,
+  computing, gcse; `@set`, `@cat` and `@home` for Settings, the CATALOG and HOME). The plain line is what it is everywhere else.
+- `(element 26)`: the two lines of an element in the Periodic Table, for a language CASIO's table has no names in.
+School words follow the 2018 textbooks: element names in English spelling, `hệ số góc`, `vectơ`, `căn bậc hai`. Physical keys keep their names.
 
 The sources are `cgos/lang/`: `fr.tsv` ... (a line: the English text, a tab, the translation), `extra.txt` (English texts that are put together from
 pieces, so `tools/langlist.py` can't see them in the code), `same.txt` (texts that stay as they are in every language), `words.tsv` (what people type in a
@@ -61,7 +68,12 @@ A new English text needs a line in each of the five files, or in `same.txt`: `to
 - `LANG_RAW("x")` around a text that is the same in every language; `os_text_raw()` draws without looking anything up.
 - Never split a translated text at `'\n'` or `'\t'` with `strchr()`: Casio's é is E6 0A and its è E6 09. `lang_break()` finds a real line end.
 - The exam's own sheets (the booklet, Must Know, the Large Data Set) stay in English, with a line that says so.
-`tests/v200langtexttest.py` draws the screens in the five languages: nothing cut, nothing left in English, the numbers of the English.
+- A text is looked up whole, then wrapped. A piece of a sentence is in no table, so code that cuts the English first shows English in every language
+  (the sciences' notes did). A pattern's `%s` never runs over a line's end.
+- In Computer Science a table's cell with no `%` in it is a word of ours and is translated; what comes through a `%` is the student's.
+
+`tests/v200langtexttest.py` draws the screens in the six languages (`ONLY=vi`: one of them): nothing cut, nothing left in English, the numbers of the
+English. To see what is left on any keys: `SIM_LANG=vi SIM_LANGMISS=file` writes each text drawn that has no translation.
 
 ## Adding a subject or a big app: how to add one
 

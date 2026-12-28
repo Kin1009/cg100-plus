@@ -88,7 +88,7 @@
   `SIM_LANG=en|fr|es|it|pt|nl`: CG100+ in that language; `SIM_OSLANG=..`: the language the OS is in;
   `SIM_LANGMISS=file`: every text drawn with no translation is added to the file.
 
-- v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the five languages (`lang/xx.tsv`): nothing cut on any form or search row, no text over
+- v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the six languages (`lang/xx.tsv`; `ONLY=vi`: one of them): nothing cut on any form or search row, no text over
   another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
   characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and

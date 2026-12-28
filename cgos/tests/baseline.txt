@@ -281,7 +281,7 @@ critsubjectsfixtest 76 76
 v200readingtest 1208 1208
 costtest 579 579
 v103perftest 93 93
-v200langtexttest 161 161
+v200langtexttest 191 191
 v200onbtest 389 389
 v200pridetest 409 409
 questtopictest 140 140

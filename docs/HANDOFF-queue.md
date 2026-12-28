@@ -35,7 +35,6 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
 
 - `femboytest` 420 of 427 (record 421): HOME's splash line is not drawn; a heart sits between a lit Catalog row's name and value.
 - `v103themetest` 112 of 118: the search popup (`pt_search_name`) keeps 250 pixels that are not the page in dark themes; "Database keys as the OS" differs.
-- `v200langtexttest` 38 of 161 (record 43): names that no longer fit in other languages, first "CxHy from Gas Volumes  Chemistry" in search.
 - Without the OS image (`--public`), also red before and after the .mpy work, not looked into: `v101filestest` and `v211usbtest` stop with no score, `opt1test` 175 (record 178),
   `v210viewtest` 106 of 108, `v200qpicstest` 583 of 584, `v101pythontest` 12 fewer passing than its record.
 
@@ -45,11 +44,10 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   `lib/` needs the same line). The choice is bit 8 of `SI_OSSAVE`: `main`'s CG100P.CFG has no value left for a new setting. The simulator does not check names as `lib/files.c` does, so test such things against `valid_path` (memfilestest's `names`).
 
 - **Main Memory explorer: done** (`cgos/src/memview.c`; OK on a Main Memory entry, with the + on, read only). The stand-in image has no glyph for the OS's small "x10" signs or italic y, so they are boxes in cloud screenshots. Only Calculate's history, functions, variables, lists, matrices and setup are words; app state and Geometry drawings are hex.
-- **Vietnamese: done** (System > Language > Tiếng Việt; `CGLANGVI.CGP`; "Languages" in docs/ARCHITECTURE.md). Glyphs are drawn by us onto the
-  calculator's own letters; nothing was taken from h.20142022.xyz (that table is CASIO's font). Not translated: the subjects' pages (science, further maths,
-  computer science and so on). The 11-row fonts show plain letters. A new interface text wants a line in `cgos/lang/vi.tsv` too (nothing fails without).
-  A new two-byte lead (E9 here) has to be added wherever 0xE8 is listed, tests included (`v200charstest.py`, `cells()`). Not run on a calculator;
-  Kin has not reviewed the words yet.
+- **Vietnamese: done, then redone on 28 December** (System > Language > Tiếng Việt; `CGLANGVI.CGP`; "Languages" in docs/ARCHITECTURE.md). Every text a
+  user sees is translated now, by where it is used (`(@app)` lines); marks redrawn in every font. English on purpose: function and command names,
+  Norm/Fix/Sci, statistics symbols, pseudocode, element names, sample documents, the exam sheets, the Periodic Table's legend (a picture of CASIO's),
+  key names. To look for leftovers, replay a suite with `SIM_LANG=vi SIM_LANGMISS=file`. Not run on a calculator; Kin has not reviewed the words yet.
 - **Installer apps on OS 2.00 / 2.20 for the 875** is in the queue for the installer thread's side, not here.
 - **More Python os and time: done** (`cgos/mpy129/modfiles.c`, `modtime_cg.h`; the + only, so OS 02.00 has it through the Python 1.29 pack and 1.29 has it too). os: chdir (open and os follow it, import does not), a real getcwd, replace, makedirs, walk, sync, stat by name, path.abspath and path.split. time: strftime, asctime, ctime, monotonic(_ns), perf_counter(_ns), localtime() by name (tm_year...). Not possible: file times (the storage keeps none), time zones, free space (no call for it). Not run on a calculator.
 - **Python json: done** (`cgos/mpy129/pylib/json.py`, `cgos/mpy129/modjson.c`; the + only, so OS 02.00 and Python 1.29 have it too). MicroPython's own module was already on but took `[1 2]`, wrote `{1: 2}` and had no `indent` or `sort_keys`; it is replaced, at 12 bytes of core. Different from CPython: a str is bytes (`\uXXXX` above 255 reads as its UTF-8), dict order is not kept, decimals print to 16 figures, no `cls` / `JSONEncoder` / `JSONDecoder` / `parse_float` / `parse_int` / `parse_constant`. MicroPython's `dict` being unordered is why tests use `sort_keys`. The PC's Python words a trailing comma differently from 3.13 on, so no test has one. A new module of `pylib/` needs `tools/mkpylib.py` with 7z installed (else every module comes out bigger); in the cloud `apt-get update` comes before installing it. Not run on a calculator.
