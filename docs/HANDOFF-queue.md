@@ -20,8 +20,8 @@ has run on a calculator.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,048,952 bytes, **48,200 left** of 2,097,152 (.mpy files took 308 of them, and 5.5 KB of `CGPYTHON.CGP`).
-- The fork's `main` with Background pictures: 2,055,564 bytes, **41,588 left** (Hide Hidden Files, pull request 5, comes on top).
+- `casio-latest`: CGOS.g3a 2,052,168 bytes, **44,984 left** of 2,097,152 (28 December, after the memory work).
+- The fork's `main`: 2,066,764 bytes, **30,388 left** (same day, pull request 12 in).
 - Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
   - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
   - The app's `x_run` stays in `apps.c` as `PART_READY(part, NULL) ? x_main() : GO_HOME`. What others use of it stays in the core: Prob Sim's generator (`probsim_rng.c`), and
@@ -54,6 +54,9 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
 - **More Python os and time: done** (`cgos/mpy129/modfiles.c`, `modtime_cg.h`; the + only, so OS 02.00 has it through the Python 1.29 pack and 1.29 has it too). os: chdir (open and os follow it, import does not), a real getcwd, replace, makedirs, walk, sync, stat by name, path.abspath and path.split. time: strftime, asctime, ctime, monotonic(_ns), perf_counter(_ns), localtime() by name (tm_year...). Not possible: file times (the storage keeps none), time zones, free space (no call for it). Not run on a calculator.
 - **Python json: done** (`cgos/mpy129/pylib/json.py`, `cgos/mpy129/modjson.c`; the + only, so OS 02.00 and Python 1.29 have it too). MicroPython's own module was already on but took `[1 2]`, wrote `{1: 2}` and had no `indent` or `sort_keys`; it is replaced, at 12 bytes of core. Different from CPython: a str is bytes (`\uXXXX` above 255 reads as its UTF-8), dict order is not kept, decimals print to 16 figures, no `cls` / `JSONEncoder` / `JSONDecoder` / `parse_float` / `parse_int` / `parse_constant`. MicroPython's `dict` being unordered is why tests use `sort_keys`. The PC's Python words a trailing comma differently from 3.13 on, so no test has one. A new module of `pylib/` needs `tools/mkpylib.py` with 7z installed (else every module comes out bigger); in the cloud `apt-get update` comes before installing it. Not run on a calculator.
 - **Python .mpy files: done** (`cgos/mpy129/mpyload.c`, in the `pyplus` part; the + only). MicroPython's own loader trusts the file, so ours checks every function's bytecode (a kind for each place of the stack, along every path) before it runs; with the check off, damaged files crash it at once. Run `mpytest.py` after any change to `py/vm.c`, `py/bc.h` or an update of MicroPython: a new opcode or a changed stack effect has to be told to `step()` too. Refused though valid: `async with` / `async for` files, which don't run from a .py either, and a class whose body sets `__class__` (MicroPython's compiler gives it a place of the stack that isn't its own). A sanitizer build of `pyharness129.c` needs `ASAN_OPTIONS=detect_stack_use_after_return=0`, or the interpreter prints nothing and every test seems to pass. File > Open runs an .mpy. Not run on a calculator.
+- **"Not enough memory": done** (`docs/reports/REPORT-memkeep.md`; `memkeeptest`). Something new that keeps more than 20 KB when its app closes needs `x_held`/`x_give` in `shut_one`, `cgos/src/parts.c`.
+  Still to run, with CASIO's OS in the emulator: `cgos/tests/partstest.py`. Its three new cases have a Background picture; when they pass, put the real count in `baseline.txt` (377 now, without them).
+- **Version:** this branch is 2.0.2.1 (`cgos/parts-info.json`). The installer prefers the online CG100+ when that is the same or later, so raise ours when upstream releases something newer.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)
