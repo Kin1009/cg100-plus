@@ -1529,7 +1529,9 @@ int theme_held(void)
 bool theme_give(void)
 {
     if(!theme_held()) return false;
+#ifndef M2_HOST             /* (never here on a PC, which has no kfree) */
     kfree(behind);
+#endif
     behind = NULL;
     return true;
 }
