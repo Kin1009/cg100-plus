@@ -1,13 +1,15 @@
 /* CG100+: a Main Memory entry opened (Memory app, with the + only; the OS shows no more than its size).
    Read only. Values, lists, matrices, functions, Calculate's history and the setup are shown as such;
    what CG100+ has no words for (an app's saved state, a drawing) as its bytes in hex.
-   UP/DOWN and PGUP/PGDN scroll, LEFT/RIGHT the columns of a matrix or a row too wide, BACK returns. */
+   Drawn as Memory's own lists (big rows, one lit, the same scroll bar), a matrix as a table.
+   UP/DOWN and PGUP/PGDN move, LEFT/RIGHT the columns of a matrix or a row too wide, BACK returns. */
 #include "memview.h"
 #include "os.h"
 #include "osfont.h"
 #include "vars.h"
 #include "settings.h"
 #include "parts.h"
+#include "theme.h"
 #include "apps.h"
 #include "gt.h"
 #include <stdio.h>
@@ -26,13 +28,33 @@ void mem_status_line(char const *text);             /* memory.c */
 
 typedef struct { uint8_t kind, a, b; int n, left; uint8_t const *bytes; uint32_t len; } view_t;
 
-/* a row: what it is (at the left) and its value (at the right), in the menus' font, which has every
-   sign the values are written with (the Variable menu's) */
-static void right_text(int y, char const *s)
+/* a row: what it is (at the left) and its value (at the right), in the big font as Memory's lists have them;
+   what doesn't fit goes in the menus' font */
+static uint16_t fg;                 /* the row's ink: white on the lit one */
+static osfont_t font_for(int w) { return w > at_right(362) ? OSF_MENU : OSF_MATH; }
+static int font_y(int y, osfont_t font) { return FR_Y + y + (font == OSF_MATH ? 0 : 3); }
+static void pair(int y, char const *l, char const *r, bool raw)
 {
-    os_text_raw(FR_X + at_right(372) - os_text_raw_width(OSF_MENU, s), FR_Y + y + 3, OSF_MENU, OS_BLACK, s);
+    int (*width)(osfont_t, char const *) = raw ? os_text_raw_width : os_text_width;
+    osfont_t font = font_for(width(OSF_MATH, l) + 18 + width(OSF_MATH, r));
+    if(raw) {
+        os_text_raw(FR_X + 4, font_y(y, font), font, fg, l);
+        os_text_raw(FR_X + at_right(366) - width(font, r), font_y(y, font), font, fg, r);
+    }
+    else {
+        os_text(FR_X + 4, font_y(y, font), font, fg, l);
+        os_text(FR_X + at_right(366) - width(font, r), font_y(y, font), font, fg, r);
+    }
 }
-static void left_text(int x, int y, char const *s) { os_text_raw(FR_X + x, FR_Y + y + 3, OSF_MENU, OS_BLACK, s); }
+static void line(int y, char const *s) { os_text_raw(FR_X + 4, font_y(y, OSF_MATH), OSF_MATH, fg, s); }
+
+/* a matrix's table: the columns' numbers in blue over their values, ruled as a sheet is */
+static void grid(int rows)
+{
+    int right = COL_X + COLS * COL_W, bottom = 48 + rows * 24;
+    for(int y = 48; y <= bottom; y += 24) drect(FR_X, FR_Y + y, FR_X + right, FR_Y + y, OS_BLACK);
+    for(int k = 0; k <= COLS; k++) drect(FR_X + COL_X + k * COL_W, FR_Y + 48, FR_X + COL_X + k * COL_W, FR_Y + bottom, OS_BLACK);
+}
 
 static void number(double v, char *out, int size) { (void)size; vars_value_text(v, out, size); }
 
@@ -97,7 +119,8 @@ static void draw_row(view_t const *v, int i, int y)
     case MV_ALPHA: {
         if(i < 26) snprintf(s, sizeof s, "%c", 'A' + i);
         else strcpy(s, i == VA_R ? "r" : i == VA_THETA ? "\xE6\x47" : "Ans");
-        left_text(4, y, s);
+        char name[8];
+        strcpy(name, s);
         value_t x = vars_alpha(i);
         number(x.d, s, sizeof s);
         if(x.im) {
@@ -107,14 +130,13 @@ static void draw_row(view_t const *v, int i, int y)
             strcat(s, t);
             strcat(s, "\x7F\x50");
         }
-        right_text(y, s);
+        pair(y, name, s, true);
         break;
     }
     case MV_SETUP: {
         char const *label;
         if(!settings_text(setup_item(i), &label, t, sizeof t)) break;
-        os_text(FR_X + 4, FR_Y + y + 3, OSF_MENU, OS_BLACK, label);
-        os_text(FR_X + at_right(372) - os_text_width(OSF_MENU, t), FR_Y + y + 3, OSF_MENU, OS_BLACK, t);
+        pair(y, label, t, false);
         break;
     }
     case MV_LFILE:
@@ -122,37 +144,36 @@ static void draw_row(view_t const *v, int i, int y)
             int n = vars_list_len_in(v->a, l);
             if(!n || i--) continue;
             snprintf(s, sizeof s, "LIST %d", l + 1);
-            left_text(4, y, s);
-            snprintf(s, sizeof s, "%d", n);
-            right_text(y, s);
+            snprintf(t, sizeof t, "%d", n);
+            pair(y, s, t, true);
             break;
         }
         break;
     case MV_LIST: {
         double const *d = vars_list_data_in(v->a, v->b);
         if(!d) break;
-        snprintf(s, sizeof s, "%d", i + 1);
-        left_text(4, y, s);
+        snprintf(t, sizeof t, "%d", i + 1);
         number(d[i], s, sizeof s);
-        right_text(y, s);
+        pair(y, t, s, true);
         break;
     }
     case MV_MAT: case MV_VCT: {
         vars_mat_t const *m = v->kind == MV_MAT ? vars_mat(v->a) : vars_vct(v->a);
         if(!m) break;
-        if(i) { snprintf(s, sizeof s, "%d", i); left_text(4, y, s); }
+        if(i) { snprintf(s, sizeof s, "%d", i); os_text_raw(FR_X + 4, FR_Y + y + 4, OSF_MENU, 0x001f, s); }
         for(int k = 0; k < COLS && v->left + k < m->cols; k++) {
             if(!i) snprintf(s, sizeof s, "%d", v->left + k + 1);
             else vars_element_text(m->v[(i - 1) * m->cols + v->left + k], s, sizeof s);
-            os_text_raw(FR_X + COL_X + (k + 1) * COL_W - os_text_raw_width(OSF_MENU, s), FR_Y + y + 3, OSF_MENU,
+            os_text_raw(FR_X + COL_X + (k + 1) * COL_W - 3 - os_text_raw_width(OSF_MENU, s), FR_Y + y + 4, OSF_MENU,
                         i ? OS_BLACK : 0x001f, s);
         }
         break;
     }
     case MV_SYSTEM:
         calc_mem_line(i, s, sizeof s);
-        if(i & 1 && os_text_raw_width(OSF_MENU, s) < at_right(368)) right_text(y, s);      /* (a long one: from the left, to scroll) */
-        else left_text(4, y, from(v, s));
+        if(i & 1 && os_text_raw_width(OSF_MATH, s) < at_right(362))         /* (a long one: from the left, to scroll) */
+            os_text_raw(FR_X + at_right(366) - os_text_raw_width(OSF_MATH, s), FR_Y + y, OSF_MATH, fg, s);
+        else line(y, from(v, s));
         break;
     case MV_FUNCS: {
         int f = fn_nth(i);
@@ -170,14 +191,14 @@ static void draw_row(view_t const *v, int i, int y)
             at = strlen(s);
             vars_fn_text(f, 1, s + at, sizeof s - at);
         }
-        left_text(4, y, from(v, s));
+        line(y, from(v, s));
         break;
     }
     default: {
         int at = i * PER, n = snprintf(s, sizeof s, "%04X:", (unsigned)at);
         for(int k = 0; k < PER && at + k < (int)v->len; k++)
             n += snprintf(s + n, sizeof s - n, " %02X", v->bytes[at + k]);
-        left_text(4, y, s);
+        os_text_raw(FR_X + 4, FR_Y + y + 3, OSF_MENU, fg, s);
     }
     }
 }
@@ -190,26 +211,48 @@ bool memview_run(char const *title, char const *status, int kind, int a, int b)
     if(kind == MV_GFILE && PART_QUIET(apps)) v.bytes = owned = geom_file_g4m(a, &v.len);
     if(!v.bytes) v.len = 0;
     v.n = count(&v);
-    int top = 0, last = v.n > ROWS ? v.n - ROWS : 0;
+    bool table = kind == MV_MAT || kind == MV_VCT;
+    int sel = 0, top = 0, last = v.n > ROWS ? v.n - ROWS : 0;
     bool stay = true;
     while(1) {
         os_clear();
         mem_status_line(status);
         os_text_raw(FR_X, FR_Y + 24, OSF_MATH, 0x001f, title);
-        if(!v.n) os_text(FR_X + 4, FR_Y + 51, OSF_MENU, OS_BLACK, "No Data");
-        for(int i = top, y = 48; i < v.n && i < top + ROWS; i++, y += 24) draw_row(&v, i, y);
-        if(v.n > ROWS) {
-            int t = 48 + 168 * top / v.n, e = 48 + 168 * (top + ROWS) / v.n - 1, x = FR_X + LIST_SB_X;
-            drect(x - 1, FR_Y + t, x + 1, FR_Y + e, OS_BLACK);
+        if(!v.n) os_text(FR_X + (at_right(384) - os_text_width(OSF_MATH, "No Data")) / 2 - 3, FR_Y + at_mid_y(96),
+                         OSF_MATH, 0x8c51, "No Data");
+        if(table && v.n) grid(v.n - top < ROWS ? v.n - top : ROWS);
+        for(int i = top, y = 48; i < v.n && i < top + ROWS; i++, y += 24) {
+            bool lit = !table && i == sel;
+            fg = lit ? OS_WHITE : OS_BLACK;
+            if(lit) {
+                drect(FR_X, FR_Y + y, FR_X + list_end(v.n > ROWS), FR_Y + y + 23, OS_BLACK);
+                theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(v.n > ROWS), FR_Y + y + 23);
+            }
+            draw_row(&v, i, y);
+        }
+        if(v.n > ROWS) {                /* as Memory's scroll bar (memory.c), over these rows */
+            int t = 48 + 167 * top / v.n, e = 48 + 167 * (top + ROWS) / v.n - 1, x = FR_X + LIST_SB_X;
+            drect(x, FR_Y + t, x, FR_Y + e, OS_BLACK);
+            drect(x - 1, FR_Y + t + 1, x + 1, FR_Y + e - 1, OS_BLACK);
         }
         dupdate();
         int k = key_wait();
         if(k == K_HOME) { stay = false; break; }
         if(k == K_BACK) break;
-        if(k == K_UP) top--;
-        if(k == K_DOWN) top++;
-        if(k == K_PGUP) top -= ROWS;
-        if(k == K_PGDOWN) top += ROWS;
+        if(table) {                     /* (no lit row: the table scrolls) */
+            if(k == K_UP) top--;
+            if(k == K_DOWN) top++;
+        }
+        else if(v.n) {                  /* (the lit row, round the ends as Casio's lists go) */
+            if(k == K_UP) sel = sel ? sel - 1 : v.n - 1;
+            if(k == K_DOWN) sel = sel < v.n - 1 ? sel + 1 : 0;
+        }
+        if(k == K_PGUP) { top -= ROWS; sel -= ROWS; }
+        if(k == K_PGDOWN) { top += ROWS; sel += ROWS; }
+        if(sel > v.n - 1) sel = v.n - 1;
+        if(sel < 0) sel = 0;
+        if(!table && sel < top) top = sel;
+        if(!table && sel >= top + ROWS) top = sel - ROWS + 1;
         if(top > last) top = last;
         if(top < 0) top = 0;
         if(k == K_LEFT && v.left) v.left--;

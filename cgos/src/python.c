@@ -953,17 +953,23 @@ static int np_key(int k)
 static bool catalog(py_word_t *out)
 {
     static struct { char const *name; int mask; } const groups[] = { { "Built-in", PW_BUILTIN }, { "math", PW_MATH }, { "random", PW_RANDOM },
-        { "matplotlib.pyplot", PW_PYPLOT }, { "turtle", PW_TURTLE }, { "casioplot", PW_CASIOPLOT }, { "Symbol", PW_SYMBOL }, { "All", 0 },
+        { "matplotlib.pyplot", PW_PYPLOT }, { "turtle", PW_TURTLE }, { "casioplot", PW_CASIOPLOT },
         /* PY129: the + only: what a script needs most, then by letter */
         { "os", PW_OS }, { "time", PW_TIME }, { "statistics", PW_STATISTICS }, { "fractions", PW_FRACTIONS }, { "itertools", PW_ITERTOOLS },
         { "datetime", PW_DATETIME }, { "cmath", PW_CMATH }, { "array", PW_ARRAY }, { "binascii", PW_BINASCII },
         { "collections", PW_COLLECTIONS }, { "errno", PW_ERRNO }, { "functools", PW_FUNCTOOLS }, { "gc", PW_GC }, { "heapq", PW_HEAPQ },
         { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS },
-        { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 } };
-    enum { GROUPS = sizeof groups / sizeof *groups };
+        { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 },
+        /* Casio's last two stay at the bottom, under the modules of the + */
+        { "Symbol", PW_SYMBOL }, { "All", 0 } };
+    enum { GROUPS = sizeof groups / sizeof *groups, G_NUMPY = GROUPS - 3, G_SYMBOL, G_ALL, G_CASIO = 6 };
     bool const np = py_np_there();
-    int const n_groups = os_extras ? GROUPS - !np : 8;
-    #define GROUP_AT(i) (!np || (i) < 10 ? (i) : (i) == 10 ? GROUPS - 1 : (i) - 1)     /* (numpy after os and time) */
+    int n_groups = 0, at[GROUPS];           /* a row's group */
+    for(int i = 0; i < GROUPS; i++) {
+        if(i == G_NUMPY || (!os_extras && i >= G_CASIO && i < G_SYMBOL)) continue;
+        at[n_groups++] = i;
+        if(i == G_CASIO + 1 && os_extras && np) at[n_groups++] = G_NUMPY;    /* (numpy after os and time) */
+    }
     int gr = 0;
     if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
     popitem_t root[GROUPS], *it = malloc((py_words() + 200) * sizeof *it);
@@ -971,18 +977,18 @@ static bool catalog(py_word_t *out)
     found = malloc(py_words() * sizeof *found);
     bool ok = false, leave = !it || !found;
     int g = 0, lt = 0;
-    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[GROUP_AT(i)].name, NULL, POP_CHEVRON };
+    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[at[i]].name, NULL, POP_CHEVRON };
     popup_exit_also = K_CATALOG;
     popup_whole_frame = true;           /* (the titles' chevrons) */
     while(!leave) {
         gr = popup_list("Catalog", root, n_groups, gr, screen_behind);
         if(gr < 0) break;
-        g = GROUP_AT(gr);
+        g = at[gr];
         lt = 0;
         while(1) {
             char title[48];
             int l = -1;
-            if(g == 7) {                /* All: a list of letters first */
+            if(g == G_ALL) {            /* All: a list of letters first */
                 n_letters = 0;
                 for(int c = 0; c < 26; c++) {
                     bool has = false;
@@ -1006,7 +1012,7 @@ static bool catalog(py_word_t *out)
             }
             else snprintf(title, sizeof title, "Catalog > %s", groups[g].name);
             n_found = 0;
-            bool const nps = g == GROUPS - 1;
+            bool const nps = g == G_NUMPY;
             np_example = NULL;
             np_left = false;
             if(nps) {
@@ -1028,7 +1034,7 @@ static bool catalog(py_word_t *out)
                 if(os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
                 found[n_found++] = w;
             }
-            bool rings = l < 0 && g != 6;
+            bool rings = l < 0 && g != G_SYMBOL;
             popup_art = nps ? np_art : rings ? ring_art : number_art;
             popup_key = nps ? np_key : rings ? ring_key : number_key;
             int r = popup_list(title, it, n_found, 0, screen_behind);

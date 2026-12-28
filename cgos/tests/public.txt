@@ -11,6 +11,7 @@ bat2test 86 18 94 image loader
 batlogtest 84 15 3 image loader
 boot1test 63 0 6
 boot2test 17 1 2 image loader
+bracetest 4 0 0
 calctest 15 93 9 image
 catalogtest 19 294 18 image
 cleartest 28 0 2

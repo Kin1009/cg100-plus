@@ -479,6 +479,7 @@ static char const *typed(int k, bool sh)
         { K_POW, "^", NULL }, { K_SQRT, "√", NULL }, { K_EXP, "e", "ln" }, { K_SIN, "sin", NULL }, { K_COS, "cos", NULL },
         { K_TAN, "tan", NULL },
     };
+    if(sh && os_extras && (k == K_6 || k == K_MUL)) return k == K_6 ? "{" : "}";     /* CG100+ */
     for(unsigned i = 0; i < sizeof t / sizeof *t; i++) if(t[i].k == k) return sh ? t[i].shifted : t[i].plain;
     return NULL;
 }

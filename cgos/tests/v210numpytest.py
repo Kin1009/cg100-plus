@@ -121,7 +121,7 @@ if part('app'):
             e.update(env)
             r = subprocess.run([SIM, 'POW'] + keys.split(), capture_output=True, env=e, timeout=120)
             return r.returncode, r.stderr.decode('latin1'), Image.open(io.BytesIO(r.stdout)).convert('RGB') if r.stdout else None, open(d + '/module.py').read(), open(d + '/out.txt').read() if os.path.exists(d + '/out.txt') else ''
-    ten = 'CATALOG' + ' DOWN' * 10
+    ten = 'CATALOG' + ' DOWN' * 8
     rc, log = app('', ten + ' OK' + ' DOWN' * len(NPW))[:2]
     seen = set(re.findall(r'TEXT 6\d \d+ (\S.*)\n', log))
     label = lambda w: w if ' ' in w or w[0] == '.' else w.split('(')[0].split('.')[-1] + w[len(w.split('(')[0]):]
