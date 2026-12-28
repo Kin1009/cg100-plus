@@ -7732,7 +7732,7 @@ s=%s m above the start	s=%s m so với chỗ ném
 H=%s m above where it lands	H=%s m so với nơi rơi
 Landing speed: v²=u²+2as	Tốc độ chạm đất: v²=u²+2as
 Times d%s/d%s=	Nhân d%s/d%s=
-%s when %s=	%s khi %s=
+%s when %s=	%s khi %s
 and when %s=	và khi %s=
 Find %s when %s=	Tìm %s khi %s=
 When %s=	Khi %s=
@@ -20900,3 +20900,2641 @@ Genetics, Populations	Di truyền, quần thể
 Genes, Populations	Gene, quần thể
 Percentages, Graphs	Phần trăm, đồ thị
 Maths Skills	Kĩ năng toán
+Check how it is typed: brackets, signs	Hãy xem lại cách gõ: dấu ngoặc, các dấu
+needs an = sign (SHIFT, then the ( key)	cần có dấu = (SHIFT, rồi phím ()
+the last line below	dòng cuối bên dưới
+%s exactly	đúng bằng %s
+A square is never negative: no solutions	Bình phương không bao giờ âm: vô nghiệm
+It does not factorise: b④2②-4ac=%s is not a square number	Không phân tích được thành nhân tử: b④2②-4ac=%s không là số chính phương
+Divide by %s: %s=0	Chia cho %s: %s=0
+Formula: %s=①-b\xe5\xbe③b④2②-4ac②②2a② with a=%s, b=%s, c=%s	Công thức nghiệm: %s=①-b\xe5\xbe③b④2②-4ac②②2a② với a=%s, b=%s, c=%s
+Multiply both sides by %s:	Nhân cả hai vế với %s:
+Both sides are the same: true for every %s	Hai vế giống nhau: đúng với mọi %s
+But not where you would divide by 0	Nhưng trừ chỗ phải chia cho 0
+Simplified, both sides are the same: true for every %s where they have a value	Rút gọn thì hai vế giống nhau: đúng với mọi %s mà cả hai vế có giá trị
+Change the Subject may rearrange it	Rút một chữ từ công thức có thể biến đổi được nó
+Tried values close in on %s:	Các giá trị thử tiến dần đến %s:
+%s is left: no value of %s works	Còn lại %s: không giá trị nào của %s thỏa mãn
+More than one letter	Có nhiều hơn một chữ
+Two letters need two equations. Or: Change the Subject	Hai chữ cần hai phương trình. Hoặc: Rút một chữ từ công thức
+An even power is never negative: no solutions	Lũy thừa bậc chẵn không bao giờ âm: vô nghiệm
+A root in front of x, and too high a power	Hệ số của x có căn, và lũy thừa quá cao
+By trying values: %s=%s	Bằng cách thử giá trị: %s=%s
+%s=%s makes a denominator 0: not a solution	%s=%s làm mẫu bằng 0: không phải nghiệm
+The answer did not check	Đáp án thử lại không đúng
+Then work out	Rồi tính
+Printed answer	Đáp án in sẵn
+As printed	Như đề in
+=%s, as required	=%s, điều phải chứng minh
+Show that it is	Chứng tỏ nó bằng
+(if printed)	(nếu đề in sẵn)
+Multiply top and bottom by %s:	Nhân cả tử và mẫu với %s:
+That is an equation	Đó là phương trình
+Type one side, or use Solve an Equation	Hãy gõ một vế, hoặc dùng Giải phương trình
+Can't expand this	Không khai triển được biểu thức này
+Try Algebraic Fractions	Hãy thử Phân thức đại số
+Each part to the power: %s	Lũy thừa từng phần: %s
+Expanded	Đã khai triển
+Factorised	Đã phân tích
+A power of %d is even, so these are odd; they are 2 apart: consecutive odd numbers	Lũy thừa của %d là số chẵn, nên hai số này lẻ; chúng cách nhau 2: hai số lẻ liên tiếp
+Two numbers that multiply to %sd and add to %sd: %sd and %sd	Hai số có tích %sd và tổng %sd: %sd và %sd
+Group the terms that share a bracket	Nhóm các số hạng có chung dấu ngoặc
+Common factor %s: %s	Nhân tử chung %s: %s
+Solve an Equation factorises it	Giải phương trình sẽ phân tích nó thành nhân tử
+It comes to 0	Kết quả bằng 0
+R and r are the same letter here	Ở đây R và r là cùng một chữ
+A number's factors: HCF and LCM, Primes	Ước của một số: ƯCLN, BCNN, nguyên tố
+Can't factorise this	Không phân tích được biểu thức này
+Only powers with whole numbers	Chỉ lũy thừa với số nguyên
+No common factor, no difference of two squares, no two numbers that fit	Không có nhân tử chung, không là hiệu hai bình phương, không có hai số phù hợp
+Use Solve an Equation	Hãy dùng Giải phương trình
+Dividing by a fraction: turn it upside down and multiply	Chia cho phân số: nhân với phân số nghịch đảo
+Factorise the top and the bottom	Phân tích tử và mẫu thành nhân tử
+Cancel %s:	Rút gọn %s:
+Common denominator: %s	Mẫu chung: %s
+Can't do these fractions	Không tính được các phân thức này
+The top	Tử
+That letter is not there	Chữ đó không có ở đây
+Choose a letter of the formula	Hãy chọn một chữ trong công thức
+Add %s to both sides:	Cộng %s vào cả hai vế:
+Subtract %s from both sides:	Trừ %s ở cả hai vế:
+Divide both sides by %s:	Chia cả hai vế cho %s:
+Can't rearrange this	Không biến đổi được công thức này
+The letter is in a power	Chữ đó nằm ở số mũ
+Turn both sides upside down	Nghịch đảo cả hai vế
+Cube both sides	Lập phương cả hai vế
+Raise both sides to the power %d:	Nâng cả hai vế lên lũy thừa %d:
+Square root of both sides	Lấy căn bậc hai cả hai vế
+Cube root of both sides	Lấy căn bậc ba cả hai vế
+Take the root, power %d, of both sides:	Lấy căn bậc %d cả hai vế:
+The letter is under a root and outside it	Chữ đó vừa ở trong căn vừa ở ngoài
+Multiply out the brackets	Nhân phá các dấu ngoặc
+That letter cancels	Chữ đó triệt tiêu
+Choose another letter	Hãy chọn chữ khác
+The letter is there squared and not squared	Ở đây chữ đó vừa có bình phương vừa không
+%s on one side, the rest on the other:	Chuyển %s về một vế, phần còn lại về vế kia:
+Take %s out as a factor:	Đặt %s làm nhân tử chung:
+So %s : %s=%d : %d when both are more than 0	Vậy %s : %s=%d : %d khi cả hai lớn hơn 0
+Not checked with numbers	Chưa thử lại bằng số
+(with its = sign)	(có cả dấu =)
+Make the subject	Rút chữ
+(a letter)	(một chữ)
+Type the formula	Hãy gõ công thức
+Which letter is to be the subject?	Cần rút chữ nào ra?
+The formula	Công thức
+needs one letter	cần một chữ
+A length, a time or a speed: only the + sign	Độ dài, thời gian hoặc tốc độ: chỉ lấy dấu +
+No letter to find	Không có chữ nào để tìm
+Type the equation with its letter	Hãy gõ phương trình có chữ
+One equation finds one. Or: Change the Subject	Một phương trình tìm một chữ. Hoặc: Rút một chữ từ công thức
+No positive solution	Không có nghiệm dương
+Look at the working, or choose any number	Hãy xem lời giải, hoặc chọn số bất kì
+%s=%s can't be: it must be more than 0	Loại %s=%s: nó phải lớn hơn 0
+Not used: Then work out	Không dùng: Rồi tính
+(empty: nothing)	(để trống: không có)
+Type the equation	Hãy gõ phương trình
+The equation	Phương trình
+No single solution	Không có nghiệm duy nhất
+The two lines are parallel, or the same	Hai đường thẳng song song, hoặc trùng nhau
+Add them	Cộng hai phương trình
+Subtract them	Trừ hai phương trình
+Put it into %s: %s=%s	Thay vào %s: %s=%s
+Equation 1	Phương trình 1
+Equation 2	Phương trình 2
+Both true at x	Cả hai đúng tại x
+(if the question says)	(nếu đề cho)
+Type both equations	Hãy gõ cả hai phương trình
+Can't do these at one x	Không giải được tại một x
+Type both as y	Hãy gõ cả hai dạng y
+The y is the same: %s=%s	y như nhau: %s=%s
+Solve them without an x	Hãy giải chúng không cần x
+Only one letter	Chỉ có một chữ
+Two equations find two letters	Hai phương trình tìm hai chữ
+Can't solve these	Không giải được hệ này
+Only lines and curves with squares	Chỉ đường thẳng và đường cong có bình phương
+(%d) times %s: %s	(%d) nhân %s: %s
+One of them must be a line	Một trong hai phải là đường thẳng
+From (%d): %s=%s	Từ (%d): %s=%s
+Put it into (%d): %s	Thay vào (%d): %s
+The line and the curve do not meet	Đường thẳng và đường cong không cắt nhau
+A denominator would be 0	Một mẫu sẽ bằng 0
+%s solution	%s nghiệm
+every %s	mọi %s
+The letter is in a denominator	Chữ đó nằm ở mẫu
+One letter, and at most its square	Một chữ, và nhiều nhất là bình phương của nó
+Divide by %s: a minus turns the sign round	Chia cho %s: số âm làm đổi chiều bất đẳng thức
+First where it is 0	Trước hết tìm chỗ bằng 0
+The curve never meets 0: it is always above	Đường cong không bao giờ chạm 0: luôn ở phía trên
+The curve is a U: above 0 outside the two values	Đường cong hình chữ U: trên 0 ở ngoài hai giá trị
+The curve is a U: below 0 between the two values	Đường cong hình chữ U: dưới 0 ở giữa hai giá trị
+(TOOLS has < ≤ > ≥)	(TOOLS có < ≤ > ≥)
+And a 2nd one	Và cái thứ 2
+(empty: only one)	(để trống: chỉ có một)
+Type the inequality	Hãy gõ bất phương trình
+needs a sign < or >: TOOLS has them	cần có dấu < hoặc >: lấy ở TOOLS
+Two letters	Hai chữ
+For x and y together: Region of Inequalities	Cho cả x và y: Miền nghiệm của bất phương trình
+no first or last	không có đầu hoặc cuối
+%s, %s, %s, ... (down)	%s, %s, %s, ... (giảm dần)
+Smallest	Nhỏ nhất
+Number line: %s circle at %s, %s circle at %s, a line between	Trục số: vòng tròn %s tại %s, vòng tròn %s tại %s, nối bằng đoạn thẳng
+Number line: %s circle at %s, an arrow to the %s	Trục số: vòng tròn %s tại %s, mũi tên sang %s
+1st inequality	Bất phương trình 1
+(empty: none)	(để trống: không có)
+Type the inequalities	Hãy gõ các bất phương trình
+must be a line in x and y	phải là đường thẳng theo x và y
+%s: %s line %s	%s: đường %s %s
+through (0, %s) and (%s, 0)	qua (0, %s) và (%s, 0)
+through (0, 0) and (%s, %s)	qua (0, 0) và (%s, %s)
+upright, through (%s, 0)	thẳng đứng, qua (%s, 0)
+level, through (0, %s)	nằm ngang, qua (0, %s)
+Keep the side below it	Giữ phía dưới đường
+Keep the side above it	Giữ phía trên đường
+Keep the side to the left of it	Giữ phía bên trái đường
+Keep the side to the right of it	Giữ phía bên phải đường
+Region R	Miền R
+none: no point fits them all	không có: không điểm nào thỏa mãn tất cả
+The sides to keep have nothing in common	Các phía cần giữ không có phần chung
+Corner %d of R	Đỉnh %d của R
+no corners	không có đỉnh
+R is where every one is true. TOOLS > Graph draws it	R là nơi mọi bất phương trình đều đúng. TOOLS > Đồ thị vẽ nó
+the numbers	các số
+From %s: %s=%s	Từ %s: %s=%s
+Put it into %s:	Thay vào %s:
+No values make them equal	Không giá trị nào làm chúng bằng nhau
+Check the two sides	Hãy xem lại hai vế
+Each pair fits: choose the one the question allows	Cặp nào cũng phù hợp: hãy chọn cặp đúng với đề
+Left side	Vế trái
+Right side	Vế phải
+Type both sides	Hãy gõ cả hai vế
+One side in each row	Mỗi hàng một vế
+Leave the = sign out	Không gõ dấu =
+Can't compare these	Không so sánh được hai vế này
+Only powers of x	Chỉ các lũy thừa của x
+Always equal	Luôn bằng nhau
+yes, an identity	có, là hằng đẳng thức
+x=%d: %s on the left, %s on the right	x=%d: vế trái là %s, vế phải là %s
+never, whatever the letters are	không bao giờ, dù các chữ là gì
+Two values fit: choose the one the question allows	Hai giá trị phù hợp: hãy chọn giá trị đúng với đề
+Can't find every letter	Không tìm được mọi chữ
+The lines give too few equations	Các dòng cho quá ít phương trình
+The function	Hàm số
+Use another letter	Hãy dùng chữ khác
+y is needed for the inverse	y cần dùng cho hàm ngược
+Inverse of %s: put y=%s and make x the subject	Hàm ngược của %s: đặt y=%s rồi rút x ra
+The inverse takes the + root	Hàm ngược lấy căn dấu +
+x for y: (%s)⁻¹(x)=%s	Thay y bằng x: (%s)⁻¹(x)=%s
+x for y: %s⁻¹(x)=%s	Thay y bằng x: %s⁻¹(x)=%s
+f, g and h are functions	f, g và h là các hàm số
+Type them as fg(x) or f(x)g(x)	Hãy gõ dạng fg(x) hoặc f(x)g(x)
+Too many functions	Quá nhiều hàm số
+Too long	Quá dài
+%s(x) is empty	%s(x) còn trống
+Type its formula first	Hãy gõ công thức của nó trước
+No value there	Ở đó không có giá trị
+It would divide by 0, or root a negative	Phải chia cho 0, hoặc lấy căn số âm
+%s(x) is never %s	%s(x) không bao giờ bằng %s
+%s first, then put it into %s: %s	%s trước, rồi thay vào %s: %s
+The inverse	Hàm ngược
+(as printed: fg(6), f(x)=g(x))	(như đề in: fg(6), f(x)=g(x))
+Work out: as printed, eg fg(x)	Cần tính: như đề in, ví dụ fg(x)
+Only what comes after the = sign	Chỉ phần sau dấu =
+For f(x)=x+3 type x+3	Với f(x)=x+3 hãy gõ x+3
+Not used: %s(x)	Không dùng: %s(x)
+Can't do this here	Ở đây không làm được dạng này
+Use Inequality	Hãy dùng Bất phương trình
+First terms	Các số hạng đầu
+Or its nth term	Hoặc số hạng thứ n
+(if it is given)	(nếu đề cho)
+Find term number	Tìm số hạng thứ
+(empty: no)	(để trống: không)
+Is this a term?	Số này có là số hạng?
+Added from: nth term	Dãy cộng vào: số hạng thứ n
+needs one letter, n	cần một chữ, n
+The terms and the nth term	Các số hạng và số hạng thứ n
+do not agree: clear one of them	không khớp nhau: hãy xóa một trong hai
+First five terms	Năm số hạng đầu
+Not enough terms	Không đủ số hạng
+Type at least 3, with commas	Hãy gõ ít nhất 3 số, có dấu phẩy
+Letters in the terms	Các số hạng có chữ
+Use Sequence with Letters	Hãy dùng Dãy số có chữ
+linear (arithmetic)	cấp số cộng
+So it starts %s; the term before the first is %s-%s=%s	Vậy bắt đầu bằng %s; số hạng trước số hạng đầu là %s-%s=%s
+Each term is the one before ×%s: %s÷%s=%s	Mỗi số hạng bằng số hạng trước ×%s: %s÷%s=%s
+cube numbers	các số lập phương
+Second differences: %s	Hiệu bậc hai: %s
+Half of %s is %s: it starts %s	Nửa của %s là %s: bắt đầu bằng %s
+Take them away: %s, which has nth term %s	Trừ chúng đi: %s, có số hạng thứ n là %s
+Fibonacci type	dạng Fibonacci
+Each term is the two before it added	Mỗi số hạng bằng tổng hai số hạng trước
+Third differences are all %s	Hiệu bậc ba đều bằng %s
+No rule found	Không tìm được quy luật
+Type at least 4 for a quadratic rule	Quy luật bậc hai cần gõ ít nhất 4 số
+Not linear, quadratic, geometric or Fibonacci	Không là cấp số cộng, bậc hai, cấp số nhân hay Fibonacci
+nth term	số hạng thứ n
+Next two terms	Hai số hạng tiếp theo
+These are the triangular numbers: ①n(n+1)②2②	Đây là các số tam giác: ①n(n+1)②2②
+These are the square numbers	Đây là các số chính phương
+These are the cube numbers	Đây là các số lập phương
+This one needs an nth term too	Ô này cũng cần số hạng thứ n
+Only the letter n	Chỉ dùng chữ n
+Other sequence: take away: %s-(%s)=%s	Dãy kia: trừ đi: %s-(%s)=%s
+Other sequence: nth term	Dãy kia: số hạng thứ n
+Its first terms	Các số hạng đầu của nó
+must be a whole number from 1	phải là số nguyên từ 1
+Too far	Quá xa
+Term numbers up to 70 here	Ở đây chỉ đến số hạng thứ 70
+Term %sd	Số hạng thứ %sd
+n is a whole number: yes	n là số nguyên: có
+n is not a whole number from 1: no	n không là số nguyên từ 1: không
+Is %s a term?	%s có là số hạng không?
+yes, term %s	có, số hạng thứ %s
+Terms in order	Các số hạng theo thứ tự
+Term number	Số thứ tự của số hạng
+(if one more is given)	(nếu cho thêm một số)
+Type the terms with commas	Hãy gõ các số hạng, có dấu phẩy
+Type at least 2, with commas	Hãy gõ ít nhất 2 số, có dấu phẩy
+The same difference: %s-%s=%s-%s	Cùng một hiệu: %s-%s=%s-%s
+The same ratio: %s=%s	Cùng một tỉ số: %s=%s
+Term %d, the same difference: %s=%s	Số hạng %d, cùng một hiệu: %s=%s
+Term %d, the same ratio: %s=%s	Số hạng %d, cùng một tỉ số: %s=%s
+Term %d: %s=%s	Số hạng %d: %s=%s
+A term's number and its value	Số thứ tự của số hạng và giá trị của nó
+must be a whole number, 1 to 60	phải là số nguyên, từ 1 đến 60
+Use nth Term of a Sequence	Hãy dùng Số hạng thứ n của dãy
+Not enough given	Chưa đủ dữ kiện
+Two letters need two facts	Hai chữ cần hai dữ kiện
+Give a 3rd term, or a term's number and value	Hãy cho số hạng thứ 3, hoặc số thứ tự và giá trị của một số hạng
+The two facts are not linear	Hai dữ kiện không là bậc nhất
+But then %s is not %s	Nhưng khi đó %s không bằng %s
+%s=%s does not fit %s=%s	%s=%s không phù hợp với %s=%s
+%s=%s makes a term 0: no ratio, so not geometric	%s=%s làm một số hạng bằng 0: không có tỉ số, nên không là cấp số nhân
+Not geometric	Không là cấp số nhân
+A term would be 0	Một số hạng sẽ bằng 0
+Terms%s: %s, ...	Các số hạng%s: %s, ...
+Common difference	Công sai
+Common ratio	Công bội
+First value	Giá trị đầu
+Next value	Giá trị tiếp theo
+(x for the value before)	(x là giá trị trước)
+2nd value	Giá trị thứ 2
+(to find a letter)	(để tìm một chữ)
+3rd value	Giá trị thứ 3
+(to find two)	(để tìm hai chữ)
+Type the first value	Hãy gõ giá trị đầu
+Type the rule for the next value	Hãy gõ quy luật của giá trị tiếp theo
+x for the value before	x là giá trị trước
+needs the value before: type x for it	cần có giá trị trước: hãy gõ x cho nó
+Which letter is the value before?	Chữ nào là giá trị trước?
+Type x for it, the others as they are	Hãy gõ x cho nó, các chữ khác giữ nguyên
+must be a number	phải là một số
+A letter in the rule	Quy luật có chữ
+Fill in the 2nd and the 3rd value	Hãy điền giá trị thứ 2 và thứ 3
+Fill in the 2nd value to find it	Hãy điền giá trị thứ 2 để tìm nó
+at most 40	nhiều nhất là 40
+The rule does not give that one	Quy luật không cho số đó
+It has no next value	Nó không có giá trị tiếp theo
+A root of a negative, a division by 0, or too big	Căn của số âm, chia cho 0, hoặc quá lớn
+Answer to %d d.p.	Đáp án đến %d c.s.t.p.
+x%s and x%s are both %s to %d d.p., and so are all after them	x%s và x%s đều bằng %s đến %d c.s.t.p., và mọi giá trị sau cũng vậy
+They settle	Chúng ổn định
+x%s has no value: a division by 0, or a root of a negative	x%s không có giá trị: chia cho 0, hoặc căn của số âm
+The values get bigger and bigger	Các giá trị ngày càng lớn
+The values do not come together	Các giá trị không tiến lại gần nhau
+(as printed)	(như đề in)
+Between	Nằm giữa
+(empty: not asked)	(để trống: không hỏi)
+Rearranged to x is	Biến đổi thành x bằng
+needs both numbers	cần cả hai số
+What is asked?	Đề hỏi gì?
+Two numbers, or the rearranged form	Hai số, hoặc dạng đã biến đổi
+needs two different numbers	cần hai số khác nhau
+The equation has none at one end	Phương trình không có giá trị ở một đầu
+The curve breaks in between	Ở giữa đường cong bị đứt
+It divides by 0 there: a change of sign proves nothing	Ở đó nó chia cho 0: đổi dấu không chứng tỏ được gì
+One is negative and one is positive: a change of sign	Một giá trị âm và một giá trị dương: có đổi dấu
+The curve has no break, so it crosses 0 between %s and %s	Đường cong liền nét, nên nó cắt 0 giữa %s và %s
+A root in between	Có nghiệm ở giữa
+at the 2nd number	tại số thứ 2
+at the 1st number	tại số thứ 1
+Both have the same sign: this shows nothing	Cả hai cùng dấu: không chứng tỏ được gì
+not shown: no change of sign	chưa chứng tỏ được: không đổi dấu
+Only what comes after x	Chỉ phần sau x
+Can't show this one by lines	Không chứng tỏ được từng dòng
+It does hold at a root of the equation	Nó đúng tại một nghiệm của phương trình
+Not a rearrangement of it	Không phải là biến đổi của nó
+Check the equation and the form	Hãy xem lại phương trình và dạng đó
+The next value uses the one before: xₙ\xe5\xdb₁=%s, in Iteration	Giá trị tiếp theo dùng giá trị trước: xₙ\xe5\xdb₁=%s, ở Phép lặp
+Rearranged	Đã biến đổi
+yes, line by line	có, từng dòng một
+Divide by %s:	Chia cho %s:
+%s, as required	%s, điều phải chứng minh
+The printed equation	Phương trình đề in
+no, not the same	không, không giống nhau
+%s=%s can't be: %s would be %s	Loại %s=%s: khi đó %s bằng %s
+No possible answer	Không có đáp án phù hợp
+Both make a length 0 or negative	Cả hai làm một độ dài bằng 0 hoặc âm
+It makes a length 0 or negative	Nó làm một độ dài bằng 0 hoặc âm
+Area: rectangle	Diện tích: hình chữ nhật
+Area: triangle	Diện tích: tam giác
+Area: trapezium	Diện tích: hình thang
+Perimeter: rectangle	Chu vi: hình chữ nhật
+Perimeter: all sides	Chu vi: mọi cạnh
+Volume: cuboid	Thể tích: hình hộp chữ nhật
+Right angle: a, b, hyp	Góc vuông: a, b, cạnh huyền
+1st shape	Hình 1
+2nd shape	Hình 2
+(the number given)	(số đề cho)
+Show the equation	Chứng tỏ phương trình
+Length and width, with a comma	Chiều dài và chiều rộng, có dấu phẩy
+Base and height, with a comma	Đáy và chiều cao, có dấu phẩy
+The 2 parallel sides, then the height	2 cạnh đáy, rồi chiều cao
+Every side, with commas	Mọi cạnh, có dấu phẩy
+Length, width and height	Chiều dài, chiều rộng và chiều cao
+The 2 short sides, then the hypotenuse	2 cạnh góc vuông, rồi cạnh huyền
+Lengths missing	Thiếu độ dài
+Type the 1st shape's lengths	Hãy gõ các độ dài của hình 1
+Choose what it is	Hãy chọn nó là gì
+Only the number, no = sign	Chỉ gõ số, không gõ dấu =
+Not used: Value	Không dùng: Giá trị
+Type all three lengths	Hãy gõ cả ba độ dài
+One triangle at a time: 2nd shape (none)	Mỗi lần một tam giác: Hình 2 (không có)
+Choose it as the 1st shape	Hãy chọn nó làm hình 1
+Type the 2nd shape's lengths	Hãy gõ các độ dài của hình 2
+They are equal, or choose another row	Chúng bằng nhau, hoặc hãy chọn hàng khác
+The number the question gives	Số mà đề cho
+Each one, with x	Từng cái, theo x
+Type each one, with commas	Hãy gõ từng cái, có dấu phẩy
+Only one part	Chỉ có một phần
+Type each one, with commas between	Hãy gõ từng cái, có dấu phẩy ở giữa
+Two parts only	Chỉ hai phần
+for this choice of They	cho lựa chọn này của Chúng
+Multiplied	Nhân lại
+Each one	Từng cái
+Ratio 1 : n	Tỉ lệ 1 : n
+(a is the 1st, b the 2nd)	(a là số 1, b là số 2)
+Choose what the question says	Hãy chọn điều đề cho
+Type the number	Hãy gõ số đó
+Type how far apart they are	Hãy gõ chúng cách nhau bao nhiêu
+Whole numbers from 2 to 1000	Số nguyên từ 2 đến 1000
+Only the expression	Chỉ gõ biểu thức
+No = sign: choose what to prove below	Không có dấu =: hãy chọn điều cần chứng minh ở dưới
+One letter	Một chữ
+n is any whole number	n là số nguyên bất kì
+Call it n: %s	Gọi nó là n: %s
+%s, n any whole number	%s, n là số nguyên bất kì
+Letters in the expression	Các chữ trong biểu thức
+a is the 1st number, b the 2nd, c the 3rd	a là số thứ 1, b là số thứ 2, c là số thứ 3
+Two numbers only	Chỉ hai số
+a and b	a và b
+Let the numbers be %s	Gọi các số là %s
+(n and m are any whole numbers)	(n và m là số nguyên bất kì)
+(n is a whole number)	(n là số nguyên)
+Only brackets, powers and + - ×	Chỉ dấu ngoặc, lũy thừa và + - ×
+Can't prove this one	Không chứng minh được điều này
+The power is too high	Lũy thừa quá cao
+a multiple of	bội của
+a square number	số chính phương
+%s gives %s, which is not %s	%s cho %s, không phải là %s
+One that breaks it	Một số làm nó sai
+%s is a whole number	%s là số nguyên
+2×a whole number, add 1, is odd	2×số nguyên, cộng 1, là số lẻ
+2×a whole number is even	2×số nguyên là số chẵn
+%sd×a whole number is a multiple of %sd	%sd×số nguyên là bội của %sd
+n is even or odd	n chẵn hoặc lẻ
+n divided by %d leaves 0 to %d:	n chia cho %d dư 0 đến %d:
+Every time it is %s	Lần nào cũng là %s
+%s is a whole number, so it is a square number	%s là số nguyên, nên đó là số chính phương
+A square is 0 or more, so this is at least %s: always positive	Bình phương lớn hơn hoặc bằng 0, nên nó ít nhất là %s: luôn dương
+%s is more than 0	%s lớn hơn 0
+True for every number tried. No proof found	Đúng với mọi số đã thử. Chưa tìm được chứng minh
+Too many points	Quá nhiều điểm
+Type it as (3,7)	Hãy gõ dạng (3,7)
+Too many letters: x, y and one more	Quá nhiều chữ: chỉ x, y và một chữ nữa
+A point on it finds %s	Một điểm trên đường tìm được %s
+Through %s: %s	Qua %s: %s
+The point does not give its letter	Điểm đó không cho biết chữ
+Not a straight line in x and y	Không là đường thẳng theo x và y
+%s, through %s:	%s, qua %s:
+Its equation	Phương trình của nó
+(or two points)	(hoặc hai điểm)
+Points on it	Các điểm trên đó
+Or its gradient	Hoặc hệ số góc
+(and one point)	(và một điểm)
+Or x changes, y changes	Hoặc x thay đổi, y thay đổi
+2nd line	Đường thứ 2
+It goes through	Nó đi qua
+On the line, when	Trên đường, khi
+Two numbers: 4 more, 5 less is 4, -5	Hai số: thêm 4, bớt 5 là 4, -5
+Too much typed	Gõ thừa dữ kiện
+The gradient, or the changes	Hệ số góc, hoặc các độ thay đổi
+x must change	x phải thay đổi
+Gradient=①change in y②change in x②=①%s②%s②=%s	Hệ số góc=①độ thay đổi của y②độ thay đổi của x②=①%s②%s②=%s
+The equation, or the gradient and a point	Phương trình, hoặc hệ số góc và một điểm
+The equation, or two points	Phương trình, hoặc hai điểm
+One point, with numbers	Một điểm, bằng số
+A 2nd point, the gradient or the equation	Điểm thứ 2, hệ số góc hoặc phương trình
+The equation, or two points on it	Phương trình, hoặc hai điểm trên đó
+Numbers only, without an equation	Chỉ dùng số, không có phương trình
+They are the same point	Hai điểm trùng nhau
+The x is the same: the line is upright, x=%s	x như nhau: đường thẳng đứng, x=%s
+none, it is upright	không có, nó thẳng đứng
+Crosses the y-axis at	Cắt trục y tại
+Crosses the x-axis at	Cắt trục x tại
+Middle: add the points, halve each	Trung điểm: cộng hai điểm, chia đôi từng số
+Length between them	Độ dài giữa chúng
+Choose parallel or at right angles	Hãy chọn song song hoặc vuông góc
+A point on the 2nd line	Một điểm trên đường thứ 2
+Numbers only	Chỉ dùng số
+It is upright: x=%s	Nó thẳng đứng: x=%s
+Parallel: the same gradient, %s	Song song: cùng hệ số góc, %s
+At right angles to an upright line: it is level	Vuông góc với đường thẳng đứng: nó nằm ngang
+At right angles: gradient=-1÷%s=%s	Vuông góc: hệ số góc=-1÷%s=%s
+2nd line, no fractions	Đường thứ 2, không phân số
+That point is on the 1st line: they are the same line	Điểm đó nằm trên đường thứ 1: hai đường trùng nhau
+The 2nd line's, as printed	Của đường thứ 2, như đề in
+The 1st line needs its equation	Đường thứ 1 cần có phương trình
+Gradient, 2nd line	Hệ số góc, đường thứ 2
+not parallel, not at 90\xe6\xc0	không song song, không vuông góc 90\xe6\xc0
+the same line	trùng nhau
+at right angles	vuông góc
+The gradients are equal: %s	Hai hệ số góc bằng nhau: %s
+it is the same line	hai đường trùng nhau
+the lines are parallel	hai đường song song
+The gradients multiply to -1: at right angles	Tích hai hệ số góc bằng -1: vuông góc
+The gradients are not equal and do not multiply to -1	Hai hệ số góc không bằng nhau và tích không bằng -1
+%s>%s: the 1st line has the greater gradient	%s>%s: đường thứ 1 có hệ số góc lớn hơn
+%s<%s: the 2nd line has the greater gradient	%s<%s: đường thứ 2 có hệ số góc lớn hơn
+Greater gradient	Hệ số góc lớn hơn
+1st line	đường thứ 1
+The two lines are	Hai đường thẳng
+Type it as x=4 or y=0	Hãy gõ dạng x=4 hoặc y=0
+Not on this line	Không nằm trên đường này
+On the 2nd line, %s=%s: %s=%s	Trên đường thứ 2, %s=%s: %s=%s
+Circle's equation	Phương trình đường tròn
+Or its radius	Hoặc bán kính
+(centre (0, 0))	(tâm (0, 0))
+Point on the circle	Điểm trên đường tròn
+Tangent goes through	Tiếp tuyến đi qua
+(a point to check)	(điểm cần kiểm tra)
+The equation, or the radius	Phương trình, hoặc bán kính
+x²+y²=r², its centre at (0, 0)	x²+y²=r², tâm tại (0, 0)
+Not a circle	Không phải đường tròn
+r² must be more than 0	r² phải lớn hơn 0
+%s: centre (0, 0)	%s: tâm (0, 0)
+A number more than 0	Một số lớn hơn 0
+Numbers, without the equation	Dùng số, không có phương trình
+The centre is (0, 0): r④2②=%s④2②+%s④2②=%s	Tâm là (0, 0): r④2②=%s④2②+%s④2②=%s
+That is the centre	Đó là tâm
+The equation, the radius or a point	Phương trình, bán kính hoặc một điểm
+Where the tangent touches it	Tiếp điểm
+One letter only	Chỉ một chữ
+Two points fit: choose the one the question shows	Hai điểm phù hợp: hãy chọn điểm như hình của đề
+Less than %s: inside the circle	Nhỏ hơn %s: trong đường tròn
+More than %s: outside the circle	Lớn hơn %s: ngoài đường tròn
+The point is	Điểm đó
+inside the circle	trong đường tròn
+outside the circle	ngoài đường tròn
+It is not on the circle: no tangent there	Nó không nằm trên đường tròn: ở đó không có tiếp tuyến
+on the circle	trên đường tròn
+The radius is level, so the tangent is upright: x=%s	Bán kính nằm ngang, nên tiếp tuyến thẳng đứng: x=%s
+The radius is upright, so the tangent is level	Bán kính thẳng đứng, nên tiếp tuyến nằm ngang
+Gradient of the radius: ①%s②%s②%s	Hệ số góc của bán kính: ①%s②%s②%s
+The tangent is at right angles to it: gradient=-1÷%s=%s	Tiếp tuyến vuông góc với nó: hệ số góc=-1÷%s=%s
+Tangent, no fractions	Tiếp tuyến, không phân số
+It crosses the axes at	Nó cắt các trục tại
+so it does	nên có đi qua
+so it does not	nên không đi qua
+Through %s	Qua %s
+Type it as y	Hãy gõ dạng y
+It crosses the x-axis at	Nó cắt trục x tại
+(from a sketch: -2, 8)	(từ hình vẽ: -2, 8)
+It crosses the y-axis at	Nó cắt trục y tại
+(from a sketch)	(từ hình vẽ)
+(from a sketch: (3,-4))	(từ hình vẽ: (3,-4))
+Solve with the graph	Giải bằng đồ thị
+(an equation to solve)	(phương trình cần giải)
+The equation, or what the sketch shows	Phương trình, hoặc những gì hình vẽ cho
+One or two numbers	Một hoặc hai số
+The turning point and one other point	Đỉnh và một điểm khác
+The turning point is halfway between the roots	Đỉnh nằm chính giữa hai nghiệm
+The turning point and the roots do not fit	Đỉnh và các nghiệm không khớp nhau
+The turning point is halfway between: x=①%s+%s②2②=%s	Đỉnh nằm chính giữa: x=①%s+%s②2②=%s
+y=a%s, and x=%s gives a×%s=%s, so a=%s	y=a%s, và x=%s cho a×%s=%s, nên a=%s
+That is the turning point itself	Đó chính là đỉnh
+The turning point is not the only one at that height	Không chỉ đỉnh mới ở độ cao đó
+x=%s and x=%s	x=%s và x=%s
+The roots are where the graph crosses the x-axis	Nghiệm là chỗ đồ thị cắt trục x
+Type where it crosses the y-axis too	Hãy gõ cả chỗ nó cắt trục y
+Turning point, x	Đỉnh, x
+It goes through (0, 0): this gives nothing more	Nó đi qua (0, 0): không cho biết thêm gì
+Not 0 with these roots	Với các nghiệm này thì không bằng 0
+y=a%s, and x=0 gives a×%s=%s, so a=%s	y=a%s, và x=0 cho a×%s=%s, nên a=%s
+For y=x④2②+bx+c. If it starts with another number, type the y-axis crossing too	Cho y=x④2②+bx+c. Nếu hệ số đầu là số khác, hãy gõ cả chỗ cắt trục y
+Powers of x and numbers only	Chỉ lũy thừa của x và số
+Its highest power must be the graph's	Lũy thừa cao nhất phải giống của đồ thị
+No straight line does this	Không đường thẳng nào làm được
+Make one side the graph's %s:	Biến một vế thành %s của đồ thị:
+Line to draw	Đường cần vẽ
+Read x where the line crosses the curve	Đọc x ở chỗ đường thẳng cắt đường cong
+To check	Để thử lại
+none, they do not meet	không có, chúng không cắt nhau
+That is a straight line	Đó là đường thẳng
+Not a quadratic	Không phải bậc hai
+Use Straight Line	Hãy dùng Đường thẳng
+Only x², x and numbers	Chỉ x², x và số
+Half of %s is %s: (%s)④2②-%s④2②%s	Nửa của %s là %s: (%s)④2②-%s④2②%s
+The square is 0 when x=%s: the turning point	Bình phương bằng 0 khi x=%s: đỉnh
+Completed square	Dạng bình phương
+Roots, y=0: %s=0	Nghiệm, y=0: %s=0
+none: it misses the x-axis	không có: nó không cắt trục x
+2nd root	Nghiệm thứ 2
+1st root	Nghiệm thứ 1
+Line of symmetry	Trục đối xứng
+Vector, top (x)	Vectơ, số trên (x)
+Vector, bottom (y)	Vectơ, số dưới (y)
+New graph	Đồ thị mới
+Point on the old graph	Điểm trên đồ thị cũ
+((2,5), empty: none)	((2,5), để trống: không có)
+It moves to	Nó đến
+(only if the question says)	(chỉ khi đề cho)
+Equation before	Phương trình trước
+Equation after	Phương trình sau
+x%s in place of x: %s to the right	x%s thay cho x: sang phải %s
+x+%s in place of x: %s to the left	x+%s thay cho x: sang trái %s
+-x in place of x: reflection in the y-axis	-x thay cho x: đối xứng qua trục y
+- in front of f: reflection in the x-axis	- trước f: đối xứng qua trục x
+%s after it: %s down	%s ở sau: xuống %s
++%s after it: %s up	+%s ở sau: lên %s
+Reflection in the	Đối xứng qua
+Move across first, then reflect, then move up or down	Dịch ngang trước, rồi đối xứng, rồi dịch lên hoặc xuống
+Reflect first, then translate	Đối xứng trước, rồi tịnh tiến
+none, the same graph	không có, cùng một đồ thị
+One point, and where it moves to	Một điểm, và nơi nó đến
+Two points say how it moves	Hai điểm cho biết nó dịch thế nào
+The same point	Cùng một điểm
+Reflection in the x-axis, y	Đối xứng qua trục x, y
+Reflection in the y-axis, y	Đối xứng qua trục y, y
+Half turn about O, y	Quay nửa vòng quanh O, y
+%s to %s fits %s: y=%s	%s đến %s khớp với %s: y=%s
+a reflection in the x-axis	phép đối xứng qua trục x
+a reflection in the y-axis	phép đối xứng qua trục y
+a half turn about O	phép quay nửa vòng quanh O
+Then y	Khi đó y
+!One point fits more than one: turned over is a reflection, the same way up a translation	!Một điểm khớp với nhiều phép: bị lật là đối xứng, giữ nguyên chiều là tịnh tiến
+From %s to %s: a translation	Từ %s đến %s: phép tịnh tiến
+%s to the %s: %s in place of x	%s về phía %s: %s thay cho x
+New graph, y	Đồ thị mới, y
+New equation, y	Phương trình mới, y
+f is the graph before: for tan x write tan, for sin x sin	f là đồ thị trước: với tan x viết tan, với sin x viết sin
+The new graph, or the equation before and after	Đồ thị mới, hoặc phương trình trước và sau
+Only powers of x and numbers	Chỉ lũy thừa của x và số
+Before: y=%s	Trước: y=%s
+After: y=%s	Sau: y=%s
+A line can move in many ways: this is one	Đường thẳng có thể dịch theo nhiều cách: đây là một cách
+Not a move or a reflection	Không phải tịnh tiến hay đối xứng
+GCSE graphs only slide or reflect	Đồ thị GCSE chỉ tịnh tiến hoặc đối xứng
+f only once: f(-x)+2	f chỉ một lần: f(-x)+2
+Type it as f(x+3) or f(-x)+2	Hãy gõ dạng f(x+3) hoặc f(-x)+2
+A stretch	Phép giãn
+Not in GCSE: only moves and reflections	Không có trong GCSE: chỉ tịnh tiến và đối xứng
+f(x+3), -f(x), f(-x)+2: no number before f	f(x+3), -f(x), f(-x)+2: không có số trước f
+The new graph with f, or both equations	Đồ thị mới theo f, hoặc cả hai phương trình
+%s goes to %s	%s đến %s
+%s goes to	%s đến
+1st point	Điểm thứ 1
+2nd point	Điểm thứ 2
+Read y at each strip's edge, with commas	Đọc y ở mép mỗi dải, có dấu phẩy
+Numbers, 0 or more	Các số từ 0 trở lên
+Area, estimate	Diện tích, ước lượng
+It represents	Nó biểu thị
+nothing on this graph	không có ý nghĩa trên đồ thị này
+distance travelled	quãng đường đi được
+unit of y × unit of x	đơn vị của y × đơn vị của x
+Distance is the area under a speed and time graph	Quãng đường là diện tích dưới đồ thị tốc độ và thời gian
+The strips' tops are under the curve	Đỉnh các dải nằm dưới đường cong
+The strips' tops are above the curve	Đỉnh các dải nằm trên đường cong
+The curve's points at both ends	Các điểm của đường cong ở hai đầu
+Draw the tangent, read two points on it	Vẽ tiếp tuyến, đọc hai điểm trên đó
+Points	Các điểm
+They need different x values	Chúng phải có x khác nhau
+Join the two points on the curve	Nối hai điểm trên đường cong
+Draw a tangent at the point: a ruler that just touches the curve	Vẽ tiếp tuyến tại điểm đó: đặt thước vừa chạm đường cong
+Two points on the tangent, far apart: %s, %s	Hai điểm trên tiếp tuyến, xa nhau: %s, %s
+Gradient, estimate	Hệ số góc, ước lượng
+average speed	tốc độ trung bình
+speed at that time	tốc độ tại lúc đó
+average acceleration	gia tốc trung bình
+acceleration at that time	gia tốc tại lúc đó
+change in y for each 1 of x	độ thay đổi của y khi x tăng 1
+Negative: moving back, at a speed of %s	Âm: đang đi lùi, với tốc độ %s
+Negative: slowing down	Âm: đang chậm lại
+Your tangent gives a value near this: mark schemes accept a range	Tiếp tuyến của bạn cho giá trị gần số này: thang điểm chấp nhận một khoảng
+2nd equation	Phương trình thứ 2
+The letters are	Các chữ là
+Type a point on it	Hãy gõ một điểm trên đó
+Which letter goes across? Use x and y	Chữ nào ở trục ngang? Hãy dùng x và y
+Points are (%s, %s)	Các điểm có dạng (%s, %s)
+Its points need it	Các điểm của nó cần có số đó
+true, the point fits	đúng, điểm đó phù hợp
+not true, the point does not fit	không đúng, điểm đó không phù hợp
+No value fits	Không giá trị nào phù hợp
+Check the equation and the points	Hãy xem lại phương trình và các điểm
+No positive value	Không có giá trị dương
+Check the points, or choose any number	Hãy xem lại các điểm, hoặc chọn số bất kì
+Two values fit	Hai giá trị phù hợp
+Choose Positive if the question says so	Hãy chọn Dương nếu đề cho như vậy
+From (1): %s=%s	Từ (1): %s=%s
+Put it into (2): %s=%s	Thay vào (2): %s=%s
+Not enough points	Không đủ điểm
+Two letters are still unknown	Còn hai chữ chưa biết
+It has a letter that was not found	Nó có một chữ chưa tìm được
+3 more than x\tx+3	hơn x là 3\tx+3
+3 less than x\tx-3	kém x là 3\tx-3
+twice x, double x\t2x	hai lần x, gấp đôi x\t2x
+half of x\t①x②2②	một nửa của x\t①x②2②
+x shared between 5\t①x②5②	x chia đều cho 5\t①x②5②
+3 less than twice x\t2x-3	kém hai lần x là 3\t2x-3
+the product\tmultiply them	tích\tnhân chúng lại
+the sum\tadd them	tổng\tcộng chúng lại
+the difference\ttake away	hiệu\ttrừ đi
+x in 5 years\tx+5	x sau 5 năm nữa\tx+5
+x, 5 years ago\tx-5	x, 5 năm trước\tx-5
+x tickets, 7 each\t7x	x vé, mỗi vé 7\t7x
+x pence in pounds\t①x②100②	x penny đổi ra bảng\t①x②100②
+x an hour, each minute\t①x②60②	x mỗi giờ, trong một phút\t①x②60②
+or say a=3k, b=5k	hoặc đặt a=3k, b=5k
+Whole number\tn	Số nguyên\tn
+Even\t2n	Số chẵn\t2n
+Odd\t2n+1	Số lẻ\t2n+1
+Next even\t2n+2	Số chẵn tiếp theo\t2n+2
+Next odd\t2n+3	Số lẻ tiếp theo\t2n+3
+Multiple of 5\t5n	Bội của 5\t5n
+Consecutive\tn, n+1, n+2	Liên tiếp\tn, n+1, n+2
+Square number\tn④2②	Số chính phương\tn④2②
+y=3\tlevel line	y=3\tđường nằm ngang
+x=3\tupright line	x=3\tđường thẳng đứng
+y=2x+1\tstraight, going up	y=2x+1\tthẳng, đi lên
+y=-2x+1\tstraight, going down	y=-2x+1\tthẳng, đi xuống
+y=-x④2②\tupside-down U	y=-x④2②\tchữ U úp ngược
+y=x④3②\tup, flat at 0, up again	y=x④3②\tlên, ngang tại 0, lại lên
+y=-x④3②\tdown, flat at 0, down	y=-x④3②\txuống, ngang tại 0, xuống
+\ttouch the axes	\tchạm các trục
+y=2④x②\tclimbs faster and faster	y=2④x②\ttăng ngày càng nhanh
+\tthrough (0, 1)	\tqua (0, 1)
+y=0.5④x②\tfalls to 0, through (0, 1)	y=0.5④x②\tgiảm về 0, qua (0, 1)
+\tradius 5	\tbán kính 5
+y=sin x\twave from 0, top at 90	y=sin x\tsóng từ 0, đỉnh tại 90
+y=cos x\twave from 1, 0 at 90	y=cos x\tsóng từ 1, bằng 0 tại 90
+\tboth repeat every 360	\tcả hai lặp lại mỗi 360
+y=tan x\t0 at 0, 180, 360;	y=tan x\t0 tại 0, 180, 360;
+\tnever at 90, 270	\tkhông có tại 90, 270
+y=kx\tline through (0, 0)	y=kx\tđường thẳng qua (0, 0)
+y=①k②x②\tfalls, never touches 0	y=①k②x②\tgiảm, không chạm 0
+Distance and time\tspeed	Quãng đường, thời gian\ttốc độ
+Speed and time\tacceleration	Tốc độ, thời gian\tgia tốc
+Cost and number\tcost of one more	Giá tiền và số lượng\tgiá thêm một cái
+Cost and time\tcost of each hour	Giá tiền và thời gian\tgiá mỗi giờ
+\tday or minute	\tngày hoặc phút
+Volume and time\trate of flow	Thể tích, thời gian\ttốc độ chảy
+Steeper\tfaster	Dốc hơn\tnhanh hơn
+Level\tstopped, or steady	Nằm ngang\tđứng yên, hoặc đều
+Going down\tgetting less	Đi xuống\tgiảm dần
+Cost\tfixed charge: cost at 0	Giá tiền\tphí cố định: giá tại 0
+Volume, distance\tamount at the start	Thể tích, quãng đường\tlượng ban đầu
+Speed and time\tdistance	Tốc độ, thời gian\tquãng đường
+\tshared out	\tchia đều
+y=kx\tk is y for each 1 of x	y=kx\tk là y khi x tăng 1
+In y=mx+c\tm gradient, c start	Trong y=mx+c\tm hệ số góc, c ban đầu
+Roots of f(x)=0\tx where it crosses	Nghiệm của f(x)=0\tx ở chỗ cắt
+\tthe x-axis	\ttrục x
+Turning point\tlowest or highest point	Đỉnh\tđiểm thấp nhất hoặc cao nhất
+Solve f(x)=3\tx where the height is 3	Giải f(x)=3\tx ở chỗ có độ cao 3
+Two graphs cross\tboth equations true	Hai đồ thị cắt nhau\tcả hai pt đúng
+Another curve\tother values between	Đường cong khác\tcác giá trị khác ở giữa
+Open circle\tnot included: < or >	Vòng tròn rỗng\tkhông lấy: < hoặc >
+Filled circle\tincluded: ≤ or ≥	Vòng tròn đặc\tcó lấy: ≤ hoặc ≥
+Arrow to the left\tless than	Mũi tên sang trái\tnhỏ hơn
+Arrow to the right\tmore than	Mũi tên sang phải\tlớn hơn
+Between two circles\t-4≤x<1	Giữa hai vòng tròn\t-4≤x<1
+x>3\tmore than 3, not 3	x>3\tlớn hơn 3, không lấy 3
+x≥3\t3 or more, at least 3	x≥3\ttừ 3 trở lên, ít nhất là 3
+x≤3\t3 or less, at most 3	x≤3\ttừ 3 trở xuống, nhiều nhất là 3
+x<3\tless than 3, not 3	x<3\tnhỏ hơn 3, không lấy 3
+greatest n\t4, as 5 is not in	n lớn nhất\t4, vì không lấy 5
+< or >\tdashed line	< hoặc >\tđường nét đứt
+≤ or ≥\tsolid line	≤ hoặc ≥\tđường nét liền
+y>...\tabove the line	y>...\tphía trên đường
+y<...\tbelow the line	y<...\tphía dưới đường
+x>3\tright of x=3	x>3\tbên phải x=3
+Square\t1, 4, 9, 16, 25, 36	Chính phương\t1, 4, 9, 16, 25, 36
+Cube\t1, 8, 27, 64, 125	Lập phương\t1, 8, 27, 64, 125
+Triangular\t1, 3, 6, 10, 15, 21, 28	Tam giác\t1, 3, 6, 10, 15, 21, 28
+Prime\t2, 3, 5, 7, 11, 13, 17	Nguyên tố\t2, 3, 5, 7, 11, 13, 17
+Powers of 2\t1, 2, 4, 8, 16, 32	Lũy thừa của 2\t1, 2, 4, 8, 16, 32
+Arithmetic (linear)\tadd the same	Cấp số cộng\tcộng cùng một số
+nth term\tdn+(1st-d)	số hạng thứ n\tdn+(số đầu-d)
+Geometric\tmultiply by the same	Cấp số nhân\tnhân cùng một số
+Quadratic\t2nd differences same	Bậc hai\thiệu bậc 2 bằng nhau
+Term-to-term\thow to get the next	Theo số trước\tcách tìm số tiếp theo
+Position-to-term\tnth term, uses n	Theo vị trí\tsố hạng thứ n, dùng n
+Count each picture, find	Đếm từng hình, tìm
+the nth term, check picture 1	số hạng thứ n, thử với hình 1
+Two brackets first, then the answer times the third	Nhân hai dấu ngoặc trước, rồi nhân kết quả với dấu ngoặc thứ ba
+Show that it is: type the printed answer, and the last line says so	Chứng tỏ nó bằng: gõ đáp án in sẵn, và dòng cuối sẽ cho biết
+Fully: take out every common factor first	Phân tích hết: đặt mọi nhân tử chung ra trước
+Factorise the top and the bottom, then cancel	Phân tích tử và mẫu thành nhân tử, rồi rút gọn
+To add: the same denominator first	Để cộng: quy đồng mẫu trước
+Algebra Fractions	Phân thức đại số
+When the letter comes twice: get both on one side, then take it out as a factor	Khi chữ đó có hai lần: chuyển cả hai về một vế, rồi đặt nó làm nhân tử chung
+Accuracy sets decimal places: Give your answers to 2 decimal places	Độ chính xác đặt số chữ số thập phân: Cho đáp án đến 2 chữ số thập phân
+Positive drops an answer that can't be a length	Dương loại đáp án không thể là độ dài
+Letters other than x and y are fine	Có thể dùng chữ khác x và y
+Both true at x: when the question says two graphs meet at x=5	Cả hai đúng tại x: khi đề nói hai đồ thị cắt nhau tại x=5
+TOOLS in a row has < ≤ > ≥	TOOLS ở một hàng có < ≤ > ≥
+TOOLS > Graph draws the number line	TOOLS > Đồ thị vẽ trục số
+× or ÷ by a negative number turns the sign round	× hoặc ÷ với số âm thì đổi chiều bất đẳng thức
+R is where every inequality is true	R là nơi mọi bất phương trình đều đúng
+< and > dashed, ≤ and ≥ solid	< và > nét đứt, ≤ và ≥ nét liền
+Inequality Region	Miền nghiệm
+Multiply both sides out. The numbers in front of x², x and on their own must match	Khai triển cả hai vế. Hệ số của x², của x và số tự do phải khớp nhau
+Identity: a and b	Tìm a và b
+An L-shape is two rectangles that add up to the area	Hình chữ L là hai hình chữ nhật có tổng diện tích đó
+A shape cut out: 1st is more by the area left	Hình bị cắt: hình 1 lớn hơn một khoảng bằng diện tích còn lại
+A length can't be negative: that x is dropped	Độ dài không thể âm: loại x đó
+Call one of them x and write the others with x: see Words to Algebra	Gọi một số là x và viết các số khác theo x: xem Đổi lời ra đại số
+No value: the total with x	Không có giá trị: tổng theo x
+a is the 1st number, b the 2nd, c the 3rd. The sum of the squares of two numbers is a²+b²	a là số thứ 1, b là số thứ 2, c là số thứ 3. Tổng bình phương của hai số là a²+b²
+6 apart: A gap apart, 6	Cách nhau 6: Cách nhau một khoảng, 6
+fg(x) is g first, then f	fg(x) là g trước, rồi f
+Type what the question prints: fg(6), gf(x), f⁻¹(4), or an equation	Hãy gõ đúng như đề in: fg(6), gf(x), f⁻¹(4), hoặc một phương trình
+Quadratic: half of the second difference is the number in front of n²	Bậc hai: nửa của hiệu bậc hai là hệ số của n²
+Two sequences were added, term by term: type the total's terms, and the nth term of the one you know. It gives the other	Hai dãy được cộng từng số hạng: hãy gõ các số hạng của tổng, và số hạng thứ n của dãy đã biết. Máy cho dãy kia
+nth Term	Số hạng thứ n
+Geometric: next÷this is always the same. Arithmetic: next-this is always the same	Cấp số nhân: số sau÷số này luôn như nhau. Cấp số cộng: số sau-số này luôn như nhau
+Letter Sequence	Dãy số có chữ
+Type the rule with x for the value before	Hãy gõ quy luật với x là giá trị trước
+The first value is x₁; if the paper starts from x₀, choose that	Giá trị đầu là x₁; nếu đề bắt đầu từ x₀ thì chọn nó
+Iterate twice: 2 after it	Lặp hai lần: 2 giá trị sau nó
+Iteration	Phép lặp
+Two numbers with values of different signs: say change of sign	Hai số có giá trị trái dấu: hãy viết là có đổi dấu
+Two points: both in one row, (1,3),(4,9)	Hai điểm: cả hai trong một hàng, (1,3),(4,9)
+x 4 more and y 5 less: 4, -5 in x changes, y changes	x thêm 4 và y bớt 5: 4, -5 ở x thay đổi, y thay đổi
+Parallel: equal gradients. At right angles: they multiply to -1	Song song: hệ số góc bằng nhau. Vuông góc: tích bằng -1
+The tangent is at right angles to the radius	Tiếp tuyến vuông góc với bán kính
+From a sketch: where it crosses the axes is enough	Từ hình vẽ: chỗ nó cắt các trục là đủ
+Solve with the graph: an equation, and the line to draw	Giải bằng đồ thị: một phương trình, và đường cần vẽ
+f(x+3) goes 3 to the LEFT	f(x+3) dịch sang TRÁI 3
+Write the vector as a column, 3 over 4, with no fraction line	Viết vectơ thành cột, 3 trên 4, không có gạch phân số
+Speed is the gradient of distance and time. Acceleration is the gradient, and distance the area, of speed and time	Tốc độ là hệ số góc của đồ thị quãng đường và thời gian. Với đồ thị tốc độ và thời gian, gia tốc là hệ số góc, quãng đường là diện tích
+Gradient, Area	Hệ số góc, S
+A point can have a letter: (2,p)	Điểm có thể có chữ: (2,p)
+Letters found are used for the points after	Các chữ đã tìm được dùng cho những điểm sau
+Find the Letters	Tìm các chữ
+Functions, Sequences	Hàm số, dãy số
+Sequences, f(x)	Dãy số, f(x)
+%s: %s % is less than 1 %. Type %s for %s %	%s: %s % nhỏ hơn 1 %. Hãy gõ %s cho %s %
+!%s taken as %s %	!%s được lấy là %s %
+There is no change	Không có thay đổi
+The two amounts are the same	Hai số bằng nhau
+Percentage decrease	Phần trăm giảm
+Percentage increase	Phần trăm tăng
+Amount taken off	Lượng bớt đi
+Amount added	Lượng thêm vào
+To go back (%)	Để trở lại (%)
+% more	% tăng thêm
+% less	% bớt đi
+Back to %s: ①%s②%s②×100=%s % of the new amount	Trở lại %s: ①%s②%s②×100=%s % của số mới
+A decrease must be less than 100 %	Mức giảm phải nhỏ hơn 100 %
+100 %%s %=%s %, so multiply by %s	100 %%s %=%s %, nên nhân với %s
+Original×%s=%s	Số ban đầu×%s=%s
+Each rounded on its own: they are %s and %s	Làm tròn riêng từng số: chúng là %s và %s
+Counted as %s of %s %	Tính là %s, %s %
+a decrease	giảm
+an increase	tăng
+In standard form: %s	Dạng chuẩn: %s
+Fill in two of: whole, percentage, part	Hãy điền hai trong: toàn bộ, phần trăm, phần
+Another %	% khác
+The other part	Phần khác
+Then %	Rồi %
+As a % of the whole: %s×%s=%s, that is %s %	Theo % của toàn bộ: %s×%s=%s, tức là %s %
+Percentage of the whole	Phần trăm của toàn bộ
+In the end	Cuối cùng
+Fill in the percentage of each row	Hãy điền phần trăm của mỗi hàng
+Too many unknowns	Quá nhiều ẩn
+Leave one percentage empty	Hãy để trống một phần trăm
+must be 1, 2, 3	phải là 1, 2, 3
+You chose multipliers: 1.2 for 20 % more	Bạn đã chọn hệ số nhân: 1.2 cho tăng 20 %
+has a multiplier less than 1	có hệ số nhân nhỏ hơn 1
+Is it a % or a multiplier?	Đó là % hay hệ số nhân?
+Choose at: A rate like 1.13 is	Hãy chọn ở: Tỉ lệ kiểu 1.13 là
+Fill in the percentage and the years	Hãy điền phần trăm và số năm
+Fill in the start value	Hãy điền giá trị đầu
+Fill in the end value	Hãy điền giá trị cuối
+No start value: it starts as 1, so the end value is how many times as much (2: doubled)	Không có giá trị đầu: bắt đầu từ 1, nên giá trị cuối là gấp bao nhiêu lần (2: gấp đôi)
+Years left empty count as 1	Số năm để trống được tính là 1
+%s after each year, not only at the end	%s sau mỗi năm, không chỉ lúc cuối
+%s of %s %: multiply by 1%s①%s②100②=%s	%s %s %: nhân với 1%s①%s②100②=%s
+Decrease in total	Tổng mức giảm
+Increase in total	Tổng mức tăng
+The amount runs out before the end	Số tiền hết trước lúc cuối
+Work back from %s:	Tính ngược từ %s:
+The start value would be 0 or less	Giá trị đầu sẽ bằng 0 hoặc nhỏ hơn
+Leave the % you want empty	Hãy để trống % cần tìm
+The percentage typed was not used	Phần trăm đã gõ không được dùng
+No percentage gives that end value	Không phần trăm nào cho giá trị cuối đó
+Found by trial: with a multiplier of %s the end value is %s	Tìm bằng cách thử: với hệ số nhân %s giá trị cuối là %s
+Decrease each year	Giảm mỗi năm
+Increase each year	Tăng mỗi năm
+Only if it must be at least %s: %s %, to 1 d.p.	Chỉ khi nó phải ít nhất là %s: %s %, đến 1 c.s.t.p.
+After %s years	Sau %s năm
+Not used: the years in the last row	Không dùng: số năm ở hàng cuối
+It is there at the start	Lúc đầu đã đạt rồi
+Year %d: %s×%s=%s	Năm %d: %s×%s=%s
+Go on year by year	Tiếp tục từng năm một
+After %d years it is %s %s, after %d it is not.	Sau %d năm nó %s %s, sau %d năm thì không.
+at least	ít nhất là
+A bigger multiplier would get there in the same time or sooner, a smaller one in the same time or later	Hệ số nhân lớn hơn thì đạt được trong cùng thời gian hoặc sớm hơn, nhỏ hơn thì cùng thời gian hoặc muộn hơn
+Value then	Giá trị khi đó
+A year before	Một năm trước
+It never gets there	Nó không bao giờ đạt đến đó
+Check the change and the end value	Hãy xem lại mức thay đổi và giá trị cuối
+Interest in 1 year=①%s②100②×%s=%s	Tiền lãi 1 năm=①%s②100②×%s=%s
+Interest in 1 year=①%s②%s②=%s	Tiền lãi 1 năm=①%s②%s②=%s
+Total=amount invested+interest	Tổng=số tiền gửi+tiền lãi
+must be more than the amount invested	phải lớn hơn số tiền gửi
+must be more than the interest	phải lớn hơn tiền lãi
+Interest=amount×rate×years	Tiền lãi=số tiền×lãi suất×số năm
+Interest is %s×%s=%s % of the amount	Tiền lãi là %s×%s=%s % số tiền
+Total is 100+%s×%s=%s % of the amount invested	Tổng là 100+%s×%s=%s % số tiền gửi
+Fill in three (or the total and two)	Hãy điền ba số (hoặc tổng và hai số)
+Simple interest: the same amount each year	Lãi đơn: mỗi năm cùng một số tiền
+tax-free part	phần miễn thuế
+Taxed part=①%s②%s②×100=%s	Phần chịu thuế=①%s②%s②×100=%s
+Salary, or all three of one tax	Lương, hoặc cả ba số của một loại thuế
+2nd: fill in two of its three rows	Thứ 2: hãy điền hai trong ba hàng của nó
+Tax: fill in two of its three rows	Thuế: hãy điền hai trong ba hàng của nó
+%s is below %s: nothing to pay	%s thấp hơn %s: không phải nộp
+The salary is below the tax-free part	Lương thấp hơn phần miễn thuế
+Check the 2nd tax	Hãy xem lại thuế thứ 2
+Check the tax paid	Hãy xem lại thuế đã nộp
+Nothing is taxed	Không có gì chịu thuế
+Tax-free part=%s-%s=%s	Phần miễn thuế=%s-%s=%s
+More is taxed than the salary	Phần chịu thuế lớn hơn lương
+Left to take home=%s-%s=%s	Còn mang về=%s-%s=%s
+Left after this	Còn lại sau khoản này
+The same money for less in the box: fill in the old and the new price; To go back is how much less	Cùng số tiền mà ít hàng hơn: hãy điền giá cũ và giá mới; Để trở lại là ít hơn bao nhiêu
+Original price: leave it empty, fill in the percentage and the new amount	Giá ban đầu: để trống nó, điền phần trăm và số mới
+Profit: original is the cost price, new is the selling price	Lãi: số ban đầu là giá vốn, số mới là giá bán
+A quantity can be typed as a sum: 5+9	Số lượng có thể gõ dạng tổng: 5+9
+More than one change: Repeated % Change	Nhiều lần thay đổi: Tăng, giảm % liên tiếp
+68 % of 800 people, 2 cups each, 10.6 g a cup: whole 800, percentage 68, then multiply by 2×10.6	68 % của 800 người, mỗi người 2 cốc, 10.6 g một cốc: toàn bộ 800, phần trăm 68, rồi nhân với 2×10.6
+80 % of the 70 % who said yes: whole 100, percentage 70, then 80 %	80 % của 70 % người trả lời có: toàn bộ 100, phần trăm 70, rồi 80 %
+To write 12 out of 50 as a percentage: part 12, whole 50	Để viết 12 trên 50 theo phần trăm: phần 12, toàn bộ 50
+x is 200 % of y: y is the whole, x the part	x là 200 % của y: y là toàn bộ, x là phần
+% of an Amount	% của một số
+One row for each rate, in the order they happen: 12.5 % for 1 year, then 10 % for 2 years	Mỗi lãi suất một hàng, theo thứ tự xảy ra: 12.5 % trong 1 năm, rồi 10 % trong 2 năm
+A fall: OK on Increase makes it Decrease	Giảm: OK ở Tăng đổi nó thành Giảm
+Then + or -: money put in (+) or taken out (-) after each year's change	Rồi + hoặc -: tiền gửi thêm (+) hoặc rút ra (-) sau thay đổi của mỗi năm
+How many years: the last row goes on until the end value is reached. To double: no start value, end value 2	Bao nhiêu năm: hàng cuối tiếp tục đến khi đạt giá trị cuối. Để gấp đôi: không có giá trị đầu, giá trị cuối 2
+A multiplier may be typed as it is: 1.13 is 13 % more	Có thể gõ nguyên hệ số nhân: 1.13 là tăng 13 %
+0 % of the first 12570, 20 % of the rest: tax-free 12570, 20 %	0 % của 12570 đầu, 20 % phần còn lại: miễn thuế 12570, 20 %
+National Insurance goes in the 2nd rows	Bảo hiểm quốc gia (NI) ghi ở các hàng thứ 2
+The ratio	Tỉ lệ
+Fill in its parts from the first on	Hãy điền các phần từ phần đầu tiên
+Fill in the ratio: at least two parts	Hãy điền tỉ lệ: ít nhất hai phần
+Ratio: 1st part	Tỉ lệ: phần thứ 1
+2nd part	Phần thứ 2
+3rd part	Phần thứ 3
+4th part	Phần thứ 4
+Fill in the amount the question gives	Hãy điền số lượng đề cho
+Fill in the total	Hãy điền tổng
+Amount	Số lượng
+Amount shared	Số lượng đem chia
+Parts in total=%s=%s	Tổng số phần=%s=%s
+It has no such part	Nó không có phần như vậy
+The %s share is %s parts	Phần thứ %s gồm %s phần
+It has no 3rd part	Nó không có phần thứ 3
+The two parts are equal	Hai phần bằng nhau
+Their difference is 0	Hiệu của chúng bằng 0
+Difference=%s-%s=%s parts	Hiệu=%s-%s=%s phần
+%s share=%s×%s=%s	Phần thứ %s=%s×%s=%s
+%s share	Phần thứ %s
+%s share split: ①%s②%s②=%s	Phần thứ %s chia ra: ①%s②%s②=%s
+%s share ÷ %s	Phần thứ %s ÷ %s
+1st number	Số thứ 1
+3rd number	Số thứ 3
+4th number	Số thứ 4
+Simplest form	Dạng tối giản
+1st as a % of the 2nd	Số 1 theo % của số 2
+2nd as a % of the 1st	Số 2 theo % của số 1
+%s as a % of the total	%s theo % của tổng
+1st total=2nd total ×	Tổng 1=tổng 2 ×
+The ratios	Các tỉ lệ
+Each row is a ratio: two numbers or more	Mỗi hàng là một tỉ lệ: từ hai số trở lên
+Type two ratios, one in each row	Hãy gõ hai tỉ lệ, mỗi hàng một tỉ lệ
+%s is in both: make its number the same	%s có ở cả hai: làm cho số của nó bằng nhau
+The ratios don't agree	Các tỉ lệ không khớp nhau
+The ratios have no letter in common	Các tỉ lệ không có chữ chung
+Fill in how the two totals compare	Hãy điền quan hệ giữa hai tổng
+%s=%s parts, %s=%s parts	%s=%s phần, %s=%s phần
+%s=%s×(%s), so %s must be ①%s②%s②=%s of the first parts	%s=%s×(%s), nên %s phải bằng ①%s②%s②=%s phần loại thứ nhất
+Multiply the second ratio by ①%s②%s②=%s	Nhân tỉ lệ thứ hai với ①%s②%s②=%s
+Only for ratios with no letter in common	Chỉ cho các tỉ lệ không có chữ chung
+Before: 1st part	Trước: phần thứ 1
+1st changes by	Phần 1 thay đổi
+2nd changes by	Phần 2 thay đổi
+After: 1st part	Sau: phần thứ 1
+Fill in both ratios and what changes	Hãy điền cả hai tỉ lệ và số thay đổi
+Fill in what is added (+) or taken (-)	Hãy điền số thêm vào (+) hoặc bớt đi (-)
+The %s does not change	Phần thứ %s không đổi
+The two ratios are the same	Hai tỉ lệ giống nhau
+Before: %sx and %sx	Trước: %sx và %sx
+An amount would be 0 or less	Một số lượng sẽ bằng 0 hoặc nhỏ hơn
+1st before	Phần 1 trước
+2nd before	Phần 2 trước
+1st after	Phần 1 sau
+2nd after	Phần 2 sau
+or its number	hoặc số của nó
+Rest in ratio: 1st	Còn lại theo tỉ lệ: 1
+(no ratio)	(không có tỉ lệ)
+1st: its fraction of the total or its number	1: phân số của tổng hoặc số của nó
+The fractions of the total	Các phân số của tổng
+must be less than 1 together	cộng lại phải nhỏ hơn 1
+One part's number is enough	Chỉ cần số của một phần
+%s of the total is %s: total=%s÷%s=%s	%s của tổng là %s: tổng=%s÷%s=%s
+Rest: %s+%s=%s parts	Còn lại: %s+%s=%s phần
+The rest is 1-%s=%s of the total	Còn lại là 1-%s=%s của tổng
+%s of the total=%s+%s=%s	%s của tổng=%s+%s=%s
+One number is needed: the total or a part's	Cần một số: tổng hoặc số của một phần
+Check the fractions and numbers	Hãy xem lại các phân số và các số
+1st as a % of the total	Phần 1 theo % của tổng
+The parts are more than the total	Các phần lớn hơn tổng
+Rest=%s-%s-%s=%s	Còn lại=%s-%s-%s=%s
+Rest=%s-%s=%s	Còn lại=%s-%s=%s
+Check the ratio's number	Hãy xem lại số trong tỉ lệ
+%s of the ratio=%s×%s=%s	%s của tỉ lệ=%s×%s=%s
+Ratio's %s part	Phần %s của tỉ lệ
+The table	Bảng
+can't have a 0 or a - here	ở đây không thể có 0 hoặc số âm
+A row for each kind: at least two	Mỗi loại một hàng: ít nhất hai loại
+One lot of the ratio costs %s=%s	Một bộ theo tỉ lệ giá %s=%s
+How many lots: ①%s②%s②=%s	Có bao nhiêu bộ: ①%s②%s②=%s
+%s total=%s×%s=%s	Tổng của %s=%s×%s=%s
+%s price each=①%s②%s②=%s	Giá mỗi cái của %s=①%s②%s②=%s
+how many	số lượng
+The numbers are not in that ratio	Các số không theo tỉ lệ đó
+How many×price each=total price	Số lượng×giá mỗi cái=tổng tiền
+%s: price each	%s: giá mỗi cái
+%s: how many	%s: số lượng
+%s: total price	%s: tổng tiền
+The rows don't add up to the totals	Các hàng không cộng đúng bằng tổng
+Fill in another number, price or total	Hãy điền thêm một số lượng, giá hoặc tổng
+Not everything could be found: fill in more	Chưa tìm được hết: hãy điền thêm
+How many is not a whole number: check the values if it counts things	Số lượng không là số nguyên: hãy xem lại các giá trị nếu nó đếm đồ vật
+Ratio of how many	Tỉ lệ số lượng
+Ratio of total prices	Tỉ lệ tổng tiền
+Total prices, %s : %s=%s	Tổng tiền, %s : %s=%s
+(not given)	(không cho)
+Fill in what part is given away	Hãy điền phần đem cho
+In parts: %s	Theo số phần: %s
+The part given	Phần đem cho
+must be a fraction: 1/4, or 0.125 for 12.5 %	phải là phân số: 1/4, hoặc 0.125 cho 12.5 %
+can't give to themselves: change To	không thể tự cho mình: hãy đổi Cho ai
+%s gives %s×%s=%s to the %s	%s cho %s×%s=%s sang %s
+Ratio at the end	Tỉ lệ lúc cuối
+%s has %s	%s có %s
+They all have the same now	Bây giờ mọi người có bằng nhau
+They do not have the same	Họ không có bằng nhau
+Fill in two of: scale, map, real length	Hãy điền hai trong: tỉ lệ, bản đồ, độ dài thật
+Map: %s %s=%s cm	Bản đồ: %s %s=%s cm
+Real: %s %s=%s cm	Thật: %s %s=%s cm
+1 cm on the map is %s	1 cm trên bản đồ là %s
+Real=%s×%s=%s	Thật=%s×%s=%s
+On the map	Trên bản đồ
+!Lengths only. An area: Scale Drawing, Map	!Chỉ cho độ dài. Diện tích: Bản vẽ, bản đồ
+The question gives: the total, one person's share, or how much more one gets than another	Đề cho: tổng, phần của một người, hoặc người này hơn người kia bao nhiêu
+57 % of 800 kg shared: total 800, only 57 % of it shared	57 % của 800 kg đem chia: tổng 800, chỉ chia 57 % của nó
+Four brothers share the 2nd part equally: each share split by 4	Bốn anh em chia đều phần thứ 2: mỗi phần chia tiếp theo 4
+Both in the same unit first: 2 m : 40 cm is 200 : 40	Trước hết đổi cùng đơn vị: 2 m : 40 cm là 200 : 40
+One ratio in each row, each number under its letter: a : b=2 : 3 is 2 under a and 3 under b	Mỗi hàng một tỉ lệ, mỗi số ở dưới chữ của nó: a : b=2 : 3 là 2 dưới a và 3 dưới b
+2a : 5c=6 : 25 means a : c=6/2 : 25/5: type 6÷2 under a and 25÷5 under c	2a : 5c=6 : 25 nghĩa là a : c=6/2 : 25/5: gõ 6÷2 dưới a và 25÷5 dưới c
+No letter in both: a+b is twice c+d: 1st total=2nd total ×2	Không có chữ chung: a+b gấp đôi c+d: tổng 1=tổng 2 ×2
+Each gets 1.50 more: 1.50 in both rows	Mỗi người thêm 1.50: 1.50 ở cả hai hàng
+6 are taken from the 2nd: -6	Bớt 6 ở phần thứ 2: -6
+Ages in 5 years: 5 in both rows	Tuổi sau 5 năm: 5 ở cả hai hàng
+Ratio Changes	Tỉ lệ thay đổi
+A probability is a fraction of the total: P(yellow)=0.16 is 0.16	Xác suất là phân số của tổng: P(vàng)=0.16 là 0.16
+One number is enough: the total, a fraction's number or a part's	Một số là đủ: tổng, số của một phân số hoặc của một phần
+Angles: total 360 (quadrilateral) or 180 (triangle), the known ones as numbers, the rest in the ratio	Góc: tổng 360 (tứ giác) hoặc 180 (tam giác), các góc đã biết ghi bằng số, còn lại theo tỉ lệ
+Fraction to Ratio	Phân số ra tỉ lệ
+One row for each kind; leave empty what you don't know	Mỗi loại một hàng; để trống số chưa biết
+Coins: price each is the coin, 0.02 for 2p	Đồng xu: giá mỗi cái là mệnh giá, 0.02 cho 2p
+In ratio is the ratio of how many there are	Theo tỉ lệ là tỉ lệ của số lượng
+Ratio and Price	Tỉ lệ và giá
+Tina (3rd) gives 3/7 of hers to Andy (1st), then 12.5 % of the rest to Luke (2nd): 3/7 to the 1st, then 0.125 to the 2nd	Tina (3) cho Andy (1) 3/7 của mình, rồi cho Luke (2) 12.5 % phần còn lại: 3/7 cho người 1, rồi 0.125 cho người 2
+Ratio: One Gives	Tỉ lệ: một người cho
+1 : 20000 means 1 cm on the map is 20000 cm really	1 : 20000 nghĩa là 1 cm trên bản đồ là 20000 cm ngoài thực tế
+y for that x	y với x đó
+or new y	hoặc y mới
+cube root of %s	căn bậc ba của %s=
+square root	căn bậc hai
+cube root	căn bậc ba
+square both sides	bình phương cả hai vế
+cube both sides	lập phương cả hai vế
+x changes by %	x thay đổi %
+must be more than -100 %	phải lớn hơn -100 %
+x is multiplied by %s	x được nhân với %s
+so y is multiplied by %s=%s	nên y được nhân với %s=%s
+y is multiplied by	y được nhân với
+y decreases by	y giảm
+y increases by	y tăng
+Fill in x or y	Hãy điền x hoặc y
+Fill in x and its y	Hãy điền x và y của nó
+y is %s: the equation is right for this point	y là %s: phương trình đúng với điểm này
+y is %s: the equation is not right for this point	y là %s: phương trình không đúng với điểm này
+Right for this point	Đúng với điểm này
+(cube root of x)	(căn bậc ba của x)
+Clear the new x or the new y ([DEL])	Hãy xóa x mới hoặc y mới ([DEL])
+New y	y mới
+Difference in y	Hiệu của y
+New y : new x	y mới : x mới
+or new time	hoặc thời gian mới
+Fill in the people and the time they take	Hãy điền số người và thời gian làm
+Fill in the new number of people, or time	Hãy điền số người mới, hoặc thời gian
+Clear the new people or time ([DEL])	Hãy xóa số người mới hoặc thời gian mới ([DEL])
+Fill in the hours each day at first	Hãy điền số giờ mỗi ngày lúc đầu
+Fill in the amount they do at first	Hãy điền lượng việc lúc đầu
+People	Số người
+Work=%s×%s×%s=%s	Công việc=%s×%s×%s=%s
+Work=%s×%s=%s: 1 alone takes %s %s	Công việc=%s×%s=%s: 1 người làm mất %s %s
+New time	Thời gian mới
+Longer by	Lâu hơn
+Shorter by	Nhanh hơn
+More people take less time, fewer take more	Nhiều người thì tốn ít thời gian hơn, ít người thì tốn nhiều hơn
+People needed	Số người cần có
+%s is not enough people for that time, so round up: %s	%s người không đủ cho thời gian đó, nên làm tròn lên: %s
+Everyone is taken to work at the same rate	Coi mọi người làm nhanh như nhau
+How many are needed	Cần bao nhiêu
+Which number is the price?	Số nào là giá?
+Price first, then +0: 2.5×2+0 for 3	Giá trước, rồi +0: 2.5×2+0 cho 3
+!%s: an offer, 1 alone is %s	!%s: khuyến mãi, mua lẻ 1 cái là %s
+must be from 0 to 99	phải từ 0 đến 99
+%s: % off taken as %s %	%s: % giảm được lấy là %s %
+%s: %s % off %s: %s×%s=%s	%s: giảm %s % của %s: %s×%s=%s
+Each row: a price and for how many	Mỗi hàng: một giá và cho bao nhiêu
+Fill in the price and for how many	Hãy điền giá và cho bao nhiêu
+%s: the same for each as %s: ①%s②%s②=%s	%s: cùng đơn giá với %s: ①%s②%s②=%s
+%s: the same for each as %s: %s×%s=%s	%s: cùng đơn giá với %s: %s×%s=%s
+%s: for how many	%s: cho bao nhiêu
+%s: price	%s: giá
+%s: %s÷%s=%s, so %s packs	%s: %s÷%s=%s, nên %s gói
+%s: whole packs, %s in all	%s: số gói nguyên, tất cả %s
+A price for every row, or for none	Ghi giá cho mọi hàng, hoặc không ghi hàng nào
+%s: packs needed	%s: số gói cần mua
+Packs needed	Số gói cần mua
+Fill in at least two rows	Hãy điền ít nhất hai hàng
+!Offers: 3 for 2 is price×2 for 3, 2nd half price is price×1.5 for 2	!Khuyến mãi: mua 2 được 3 là giá×2 cho 3, cái thứ 2 nửa giá là giá×1.5 cho 2
+Best buy	Mua lợi nhất
+all the same	đều như nhau
+Cheapest	Rẻ nhất
+Best buy (least for 1)	Mua lợi nhất (rẻ nhất cho 1)
+%s costs	%s giá
+%s: for 1	%s: cho 1
+y is the first letter of the question, x the second: f is inversely proportional to d²: y is f, x is d	y là chữ đầu của đề, x là chữ sau: f tỉ lệ nghịch với d²: y là f, x là d
+Is y=36/x right for a point: constant k 36, and the point's x and y	y=36/x có đúng với một điểm không: hằng số k 36, và x, y của điểm
+Two rules in a chain: find x with the first, then use it in the second	Hai quy luật nối tiếp: tìm x từ quy luật đầu, rồi dùng nó ở quy luật sau
+G : H=3 : 2 when H=16: G is 16×3/2	G : H=3 : 2 khi H=16: G là 16×3/2
+More people, less time: people×time stays the same	Nhiều người hơn, ít thời gian hơn: số người×thời gian không đổi
+The rows are A, B, C in their order: price, and for how many, how much or how many grams	Các hàng lần lượt là A, B, C: giá, và cho bao nhiêu cái hoặc bao nhiêu gam
+Euros: 1 of it=0.85 turns the price into pounds	Euro: 1 đơn vị=0.85 đổi giá ra bảng
+Same unit in both: 8 gallons of 4.5 litres is 8×4.5	Cùng đơn vị ở cả hai: 8 gallon, mỗi gallon 4.5 lít là 8×4.5
+How many tins or bags are needed: one row, and how many are needed (it rounds up)	Cần bao nhiêu hộp hoặc túi: một hàng, và cần bao nhiêu (máy làm tròn lên)
+Area per person: area in the first column, people in the second	Diện tích mỗi người: diện tích ở cột một, số người ở cột hai
+A row with one empty: what makes it the same value as A	Hàng có một ô trống: tìm số làm nó có giá trị như A
+sq. miles	dặm vuông
+per km²	mỗi km²
+per sq. mile	mỗi dặm vuông
+per day	mỗi ngày
+population density	mật độ dân số
+2nd part of the trip	chặng thứ 2 của chuyến đi
+another, same speed	chuyến khác, cùng tốc độ
+another, same distance	chuyến khác, cùng quãng đường
+another, same time	chuyến khác, cùng thời gian
+mixed with a 2nd	trộn với chất thứ 2
+another, same density	vật khác, cùng khối lượng riêng
+another, same mass	vật khác, cùng khối lượng
+another, same volume	vật khác, cùng thể tích
+a 2nd one added	thêm một cái thứ 2
+another, same pressure	cái khác, cùng áp suất
+another, same force	cái khác, cùng lực
+another, same area	cái khác, cùng diện tích
+Population	Dân số
+Population density	Mật độ dân số
+a 2nd place, together	nơi thứ 2, tính chung
+another, same population	nơi khác, cùng dân số
+the same area, later	cùng diện tích, về sau
+a 2nd part	phần thứ 2
+another, same rate	cái khác, cùng tốc độ
+another, same amount	cái khác, cùng lượng
+Total %s=%s+%s=%s %s	Tổng %s=%s+%s=%s %s
+Fill in what the question gives	Hãy điền những gì đề cho
+Two kinds of unit	Hai loại đơn vị khác nhau
+Litres and kg can't be mixed: check the rows	Không trộn được lít với kg: hãy xem lại các hàng
+%s: no unit chosen, counted as %s	%s: chưa chọn đơn vị, tính là %s
+!The rate is counted in %s (see: Rate is in)	!Tốc độ tính theo %s (xem: Tốc độ tính bằng)
+The area, or the length and width	Diện tích, hoặc chiều dài và chiều rộng
+!%s h is %s. For hours and minutes type 5+20/60	!%s h là %s. Với giờ và phút hãy gõ 5+20/60
+Same %s: %s %s	Cùng %s: %s %s
+The total is less than one part	Tổng nhỏ hơn một phần
+The two parts don't add up to the total	Hai phần không cộng đúng bằng tổng
+Fill in two of: %s, %s, %s	Hãy điền hai trong: %s, %s, %s
+that is	tức là
+Leaves at	Khởi hành lúc
+Type 9.30 for 9:30, 14.05 for 14:05	Gõ 9.30 cho 9:30, 14.05 cho 14:05
+ (next day)	 (hôm sau)
+Leaves %s:%s, %s later: %s	Khởi hành %s:%s, sau %s: %s
+Arrives at	Đến lúc
+Used 1 mile=1.6 km (5 miles=8 km)	Đã dùng 1 dặm=1.6 km (5 dặm=8 km)
+Used 1 square mile=2.6 km²	Đã dùng 1 dặm vuông=2.6 km²
+ ratio: 1st	 tỉ lệ: số 1
+ ratio: 2nd	 tỉ lệ: số 2
+A ratio needs both its numbers	Tỉ lệ cần cả hai số
+Fill in two of the three ratios	Hãy điền hai trong ba tỉ lệ
+Two of the three ratios are enough	Hai trong ba tỉ lệ là đủ
+%s=%s×%s: %s×%s and %s×%s	%s=%s×%s: %s×%s và %s×%s
+Ratio of the third	Tỉ lệ của đại lượng thứ ba
+The third is %s, 1st : 2nd	Đại lượng thứ ba là %s, 1 : 2
+Check the 1st one's values	Hãy xem lại các giá trị của cái thứ 1
+Two of the three give the third; each row has its own unit (LEFT, RIGHT)	Hai trong ba số cho số thứ ba; mỗi hàng có đơn vị riêng (LEFT, RIGHT)
+45 minutes is 45 min, or 45/60 h; 2 hours 30 minutes is 2.5 h	45 phút là 45 min, hoặc 45/60 h; 2 giờ 30 phút là 2.5 h
+Two-part trip: And then=2nd part of the trip. Its average speed is total distance÷total time	Chuyến đi hai chặng: Rồi tiếp=chặng thứ 2 của chuyến đi. Tốc độ trung bình là tổng quãng đường÷tổng thời gian
+A slower speed over the same distance takes more time	Cùng quãng đường mà chậm hơn thì tốn nhiều thời gian hơn
+Speed, Distance	Tốc độ, quãng đường
+A volume can be typed as a sum: 1000-700, 4×3×6	Thể tích có thể gõ dạng phép tính: 1000-700, 4×3×6
+Two things mixed: And then=mixed with a 2nd. The mix's density is total mass÷total volume	Trộn hai chất: Rồi tiếp=trộn với chất thứ 2. Khối lượng riêng hỗn hợp là tổng khối lượng÷tổng thể tích
+Less mass or more volume: the density is less	Khối lượng nhỏ hơn hoặc thể tích lớn hơn: khối lượng riêng nhỏ hơn
+Density, Mass	Khối lượng riêng
+A rectangular face: its length and width instead of the area; leave the one you want empty	Mặt hình chữ nhật: ghi chiều dài và chiều rộng thay cho diện tích; để trống số cần tìm
+Pressure, Force	Áp suất, lực
+Two towns: compare them in the same unit, per km²	Hai thành phố: so sánh theo cùng đơn vị, mỗi km²
+If the question gives another size for a square mile, type the area as 7×2.59 and leave km²	Nếu đề cho số khác cho một dặm vuông, hãy gõ diện tích là 7×2.59 và để km²
+416 words in 8 minutes, then 1534 words: And then=another, same rate	416 từ trong 8 phút, rồi 1534 từ: Rồi tiếp=cái khác, cùng tốc độ
+Pay: the amount is the money, the rate is per h	Tiền lương: lượng là số tiền, tốc độ là mỗi h
+Hours and minutes: 2 h 15 min is 2+15/60 h	Giờ và phút: 2 h 15 min là 2+15/60 h
+Rate: Flow, Pay	Tốc độ chảy, lương
+Pressure Ratios	Tỉ số áp suất
+Density Ratios	Tỉ số KL riêng
+d.p. cut off	c.s.t.p. bị cắt
+first digits	chữ số đầu
+Rounded to: which way?	Làm tròn đến: cách nào?
+s.f., d.p., nearest, cut off: RIGHT	c.s.c.n., c.s.t.p., gần nhất, cắt bỏ: RIGHT
+Rounded to	Làm tròn đến
+the nearest must be more than 0	số gần nhất phải lớn hơn 0
+0 has no significant figures	0 không có chữ số có nghĩa
+%s is not rounded to %s %s	%s không được làm tròn đến %s %s
+Check the rounding	Hãy xem lại cách làm tròn
+%s: cut off, so from %s up to %s+%s	%s: cắt bỏ, nên từ %s đến %s+%s
+%s: half of %s is %s	%s: nửa của %s là %s
+The value, and how it was rounded	Giá trị, và nó được làm tròn thế nào
+Error interval	Khoảng giá trị đúng
+Lower bound (least)	Cận dưới (nhỏ nhất)
+Upper bound	Cận trên
+%s is in it, %s is not	%s có thuộc, %s thì không
+%s is in it, %s is not: x can be as near to it as you like, %s ...	%s có thuộc, %s thì không: x có thể gần nó tùy ý, %s ...
+So x can be more than %s.	Vậy x có thể lớn hơn %s.
+A square root is not negative	Căn bậc hai không âm
+x is the square root, so square both ends	x là căn bậc hai, nên bình phương cả hai đầu
+x is the cube root, so cube both ends	x là căn bậc ba, nên lập phương cả hai đầu
+Number n	Số n
+%s rounded to	%s làm tròn đến
+Type the formula, with its letters	Hãy gõ công thức, có các chữ
+Fill in %s and how it was rounded	Hãy điền %s và cách nó được làm tròn
+%s=%s taken as exact	%s=%s được coi là chính xác
+Fill in how each value was rounded	Hãy điền cách làm tròn của mỗi giá trị
+Choose the unit of the answer	Hãy chọn đơn vị của đáp án
+Choose each value's unit	Hãy chọn đơn vị của từng giá trị
+On its row: LEFT and RIGHT	Ở hàng của nó: LEFT và RIGHT
+!The answer is in the units you typed	!Đáp án theo các đơn vị bạn đã gõ
+between these bounds (dividing by 0?)	giữa hai cận này (chia cho 0?)
+These units do not give %s	Các đơn vị này không cho %s
+Check each value's unit	Hãy xem lại đơn vị của từng giá trị
+Can't do this formula	Không tính được công thức này
+Its most or least is not at the bounds	Giá trị lớn nhất hoặc nhỏ nhất không nằm ở các cận
+%s bound of the answer: %s	Cận %s của đáp án: %s
+Error interval: %s ≤ answer < %s	Khoảng giá trị đúng: %s ≤ đáp án < %s
+The bounds do not agree even to 1 s.f	Hai cận không giống nhau dù chỉ đến 1 c.s.c.n
+Suitable accuracy	Độ chính xác phù hợp
+Both bounds are %s to %d s.f., so that is a suitable degree of accuracy.	Cả hai cận bằng %s đến %d c.s.c.n., nên đó là độ chính xác phù hợp.
+Type the calculation as it is printed	Hãy gõ phép tính đúng như đề in
+Check the calculation	Hãy xem lại phép tính
+Rounded down: %s	Làm tròn xuống: %s
+Rounded up: %s	Làm tròn lên: %s
+Nothing to round	Không có gì để làm tròn
+The estimate is	Giá trị ước lượng
+too big	quá lớn
+too small	quá nhỏ
+Why: %s rounded %s	Vì sao: %s làm tròn %s
+the numbers were all	các số đều được
+the number was	số đó được
+, and dividing by (or taking away) less gives more	, và chia cho (hoặc trừ đi) số nhỏ hơn thì được nhiều hơn
+, and dividing by (or taking away) more gives less	, và chia cho (hoặc trừ đi) số lớn hơn thì được ít hơn
+Type the number or the calculation	Hãy gõ số hoặc phép tính
+Too big, or dividing by 0	Quá lớn, hoặc chia cho 0
+must be 1 to 9	phải từ 1 đến 9
+To %s s.f.: %s becomes %s	Đến %s c.s.c.n.: %s thành %s
+Ordinary number	Số thường
+Check the number	Hãy xem lại số đó
+Standard form: one digit from 1 to 9 before the point	Dạng chuẩn: một chữ số từ 1 đến 9 trước dấu thập phân
+The point moves %d place%s to the %s: 10④%d②	Dấu thập phân dời %1 chữ số sang %3: 10④%4②
+Fraction, decimal, %	Phân số, thập phân, %
+Type a fraction, a decimal or a %	Hãy gõ phân số, số thập phân hoặc %
+Fraction	Phân số
+%s%d and %d/%d	%s%d và %d/%d
+Mixed number	Hỗn số
+Reciprocal (1 ÷ it)	Nghịch đảo (1 ÷ nó)
+Reciprocal: the fraction upside down, %s	Nghịch đảo: đảo ngược phân số, %s
+Type at least two numbers	Hãy gõ ít nhất hai số
+%s (row %d)	%s (hàng %d)
+Biggest	Lớn nhất
+Fill in the digits that recur	Hãy điền chu kì
+Type it with its point	Hãy gõ có dấu thập phân
+0.2 for 0.2777..., 2. for 2.777	0.2 cho 0.2777..., 2. cho 2.777
+Read as 0.%s... For 0.0%s... type 0.0	Đọc là 0.%s... Với 0.0%s... hãy gõ 0.0
+Only digits here	Ở đây chỉ gõ chữ số
+0.12323... is 0.1 and 23	0.12323... là 0.1 và 23
+Too many digits	Quá nhiều chữ số
+At most 9 after the point	Nhiều nhất 9 chữ số sau dấu thập phân
+can't all be 0	không thể toàn là 0
+%sx-%sx=%s-%s: the recurring parts cancel	%sx-%sx=%s-%s: phần tuần hoàn triệt tiêu
+1st power	Số mũ 1
+2nd power	Số mũ 2
+3rd power	Số mũ 3
+or 1st number	hoặc số thứ 1
+Fill in the prime's powers	Hãy điền các số mũ của số nguyên tố
+Only one prime can be unknown	Chỉ một số nguyên tố được chưa biết
+%s is not a prime number	%s không là số nguyên tố
+Each prime in one row	Mỗi số nguyên tố một hàng
+The powers	Các số mũ
+must be 0, 1, 2	phải là 0, 1, 2
+The table, or the numbers	Bảng, hoặc các số
+1st×2nd=HCF×LCM	Số 1×số 2=ƯCLN×BCNN
+No number has that HCF and LCM	Không số nào có ƯCLN và BCNN đó
+The other number	Số kia
+The numbers, or their primes in the table	Các số, hoặc các thừa số nguyên tố trong bảng
+With one number: the HCF and the LCM	Với một số: cả ƯCLN và BCNN
+The numbers	Các số
+At most 1 000 000 000	Nhiều nhất là 1 000 000 000
+Too many primes	Quá nhiều số nguyên tố
+%s number=%s	Số thứ %s=%s
+HCF: the lowest power of each prime that is in all: %s	ƯCLN: số mũ nhỏ nhất của mỗi thừa số nguyên tố chung: %s
+LCM: the highest power of each prime: %s	BCNN: số mũ lớn nhất của mỗi thừa số nguyên tố: %s
+Fill in the HCF or the LCM	Hãy điền ƯCLN hoặc BCNN
+Fill in the LCM: a is not in the HCF	Hãy điền BCNN: a không có trong ƯCLN
+The unknown would not be a prime	Số chưa biết sẽ không là số nguyên tố
+The unknown is a prime of the table	Số chưa biết là một số nguyên tố trong bảng
+The unknown prime a	Số nguyên tố chưa biết a
+Check the HCF or LCM and the table	Hãy xem lại ƯCLN hoặc BCNN và bảng
+It is not their HCF or LCM	Đó không là ƯCLN hoặc BCNN của chúng
+The same number of each: %s÷%s=%s	Số lượng mỗi loại bằng nhau: %s÷%s=%s
+%s number	Số thứ %s
+In primes	Theo thừa số nguyên tố
+The number	Số đó
+It is a prime number	Nó là số nguyên tố
+Fill in how many of each kind, from the 1st	Hãy điền có bao nhiêu mỗi loại, từ loại thứ 1
+How many to choose from, how many chosen	Chọn từ bao nhiêu, chọn bao nhiêu
+At most 20	Nhiều nhất là 20
+More are chosen than there are	Chọn nhiều hơn số đang có
+One less to choose from each time	Mỗi lần có ít hơn một cái để chọn
+Over 1 000 000 000 000	Trên 1 000 000 000 000
+Each pair is counted twice: ①%s②2②=%s	Mỗi cặp bị đếm hai lần: ①%s②2②=%s
+More than all the ways	Nhiều hơn tổng số cách
+Take away the ones not allowed: %s-%s=%s	Trừ đi các cách không được phép: %s-%s=%s
+Number of ways	Số cách
+More than one case (this OR that)? Work out each case, then add them	Có nhiều trường hợp (cái này HOẶC cái kia)? Hãy tính từng trường hợp, rồi cộng lại
+Chance that two picked at random are the same: ①1②%s②	Xác suất hai cái chọn ngẫu nhiên giống nhau: ①1②%s②
+Repeats allowed	Được lặp lại
+No repeats; the order matters	Không lặp; có xét thứ tự
+The order does not matter	Không xét thứ tự
+Fill in the base and a power	Hãy điền cơ số và một số mũ
+Fill in the power outside	Hãy điền số mũ bên ngoài
+Fill in its first power	Hãy điền số mũ thứ nhất của nó
+%s: divide the power by %d: %s④%s÷%d②=%s④%s②	%s: chia số mũ cho %d: %s④%s÷%d②=%s④%s②
+A power of a power: multiply the powers (not the power of the power)	Lũy thừa của lũy thừa: nhân các số mũ (không phải lũy thừa của số mũ)
+As one power	Viết thành một lũy thừa
+A minus power is 1 over it: ①1②%s④%s②②	Số mũ âm là 1 chia cho nó: ①1②%s④%s②②
+Type the value; LEFT and RIGHT change its unit	Hãy gõ giá trị; LEFT và RIGHT đổi đơn vị của nó
+1 m=100 cm, so 1 m²=100×100=10000 cm², not 100	1 m=100 cm, nên 1 m²=100×100=10000 cm², không phải 100
+1 m=100 cm, so 1 m³=100×100×100=1000000 cm³; 1 litre=1000 cm³	1 m=100 cm, nên 1 m³=100×100×100=1000000 cm³; 1 lít=1000 cm³
+To the nearest 10: type 10 and choose (nearest). To the nearest metre, in metres: 1 (nearest)	Đến hàng chục: gõ 10 và chọn (gần nhất). Đến mét gần nhất, theo mét: 1 (gần nhất)
+Truncated to 1 d.p.: d.p. cut off	Cắt bỏ đến 1 c.s.t.p.: c.s.t.p. bị cắt
+Wrote down only the first two digits: 2 first digits	Chỉ viết hai chữ số đầu: 2 chữ số đầu
+A cube root that rounds to 3: value 3, 1 (nearest), its cube root	Căn bậc ba làm tròn thành 3: giá trị 3, 1 (gần nhất), căn bậc ba của nó
+A calculation with rounded values: Bounds of a Formula	Phép tính với các giá trị làm tròn: Cận của công thức
+Type the formula with the question's letters: ALPHA, then the key with the letter. Each letter gets two rows	Hãy gõ công thức với các chữ của đề: ALPHA, rồi phím có chữ đó. Mỗi chữ có hai hàng
+A story with no letters: use your own, a×b for a rectangle's area	Bài toán không có chữ: hãy tự đặt, a×b cho diện tích hình chữ nhật
+A bound that decides (must be at least 6.51): compare the lower bound with it	Cận để quyết định (phải ít nhất 6.51): so sánh cận dưới với số đó
+Bounds	Các cận
+Powers and roots stay as they are	Lũy thừa và căn giữ nguyên
+Dividing by a number that was rounded down gives more	Chia cho số đã làm tròn xuống thì được kết quả lớn hơn
+Type 5.3×10 to a power with the ×10 key	Hãy gõ 5.3×10 mũ bằng phím ×10
+In Calculate: SHIFT FORMAT has Standard Form too	Trong Tính toán: SHIFT FORMAT cũng có Dạng chuẩn
+RIGHT makes the number typed a percentage	RIGHT biến số đã gõ thành phần trăm
+Fractions and %	Phân số và %
+4.3 with a dot over the 3 is 4.3333333, or 4+1/3	4.3 có dấu chấm trên số 3 là 4.3333333, hoặc 4+1/3
+OK on Number makes it a percentage	OK ở Số biến nó thành phần trăm
+0.12323...: the 23 recurs. Before the dots 0.1, recurring 23	0.12323...: chu kì là 23. Trước chu kì 0.1, chu kì 23
+0.777...: before the dots 0, recurring 7	0.777...: trước chu kì 0, chu kì 7
+Numbers: type them below the table	Các số: hãy gõ chúng ở dưới bảng
+In prime form: one row for each prime, with its power in each number	Dạng thừa số nguyên tố: mỗi số nguyên tố một hàng, với số mũ của nó trong từng số
+A prime you don't know (a): leave Prime empty and fill in the HCF or the LCM	Số nguyên tố chưa biết (a): để trống Số nguyên tố và điền ƯCLN hoặc BCNN
+HCF, LCM, Primes	ƯCLN, BCNN, ng. tố
+A 4-digit code of odd digits, none repeated: 5 to choose from, 4 chosen	Mã 4 chữ số gồm các chữ số lẻ, không lặp: chọn từ 5, chọn 4
+A place with fewer choices (first digit not 0): of a different kind, with the choices of each place	Vị trí có ít lựa chọn hơn (chữ số đầu khác 0): một loại khác nhau, ghi số lựa chọn của từng vị trí
+Two teams or people out of a group: a pair, any order	Hai đội hoặc hai người từ một nhóm: một cặp, không thứ tự
+Product Rule	Quy tắc nhân
+The reciprocal is the power -1: 8⁵ has 8⁻⁵	Nghịch đảo là số mũ -1: của 8⁵ là 8⁻⁵
+2³×2⁵ has base 2 and powers 3 and 5	2³×2⁵ có cơ số 2 và số mũ 3 và 5
+Too big for Calculate? The powers are enough here	Quá lớn cho Tính toán? Ở đây chỉ cần các số mũ
+Speeds, densities and pressures change their unit on their own forms	Tốc độ, khối lượng riêng và áp suất đổi đơn vị ở trang riêng của chúng
+An area changes twice, a volume three times: 1 m²=10000 cm²	Diện tích đổi hai lần, thể tích ba lần: 1 m²=10000 cm²
+Percentages	Phần trăm
+Proportion, Best Buy	Tỉ lệ, mua lợi nhất
+Proportion	Tỉ lệ
+Speed, Density, Rates	Tốc độ, khối lượng riêng
+Speed, Density	Tốc độ, KL riêng
+per s	mỗi s
+per min	mỗi min
+per h	mỗi h
+litres per s (cm)	lít mỗi s (cm)
+litres per min (cm)	lít mỗi min (cm)
+litres per h (cm)	lít mỗi h (cm)
+(lengths in cm)	(độ dài theo cm)
+(lengths in m)	(độ dài theo m)
+cube root of (	căn bậc ba của (
+Check the bearing	Hãy xem lại góc phương vị
+It is from 000° to 360°	Nó từ 000° đến 360°
+A side with the angle facing it, and one more	Một cạnh cùng góc đối diện, và một giá trị nữa
+How many of a, how many of b (1: just a)	Bao nhiêu a, bao nhiêu b (1: chỉ a)
+The hemisphere is too big for it	Nửa hình cầu quá lớn so với nó
+Frustum cut from it? Subtract the volumes	Khoét hình cụt? Hãy trừ các thể tích
+These values can't be right	Các giá trị này không thể đúng
+Check them	Hãy xem lại chúng
+One letter, in every length	Một chữ, ở mọi độ dài
+Type them all as 3a, 2a, or all as numbers	Hãy gõ tất cả dạng 3a, 2a, hoặc tất cả bằng số
+Every length with its letter	Mọi độ dài đều có chữ
+%s=cube root of %s=%s	%s=căn bậc ba của %s=%s
+%s=%s gives %s, %s gives %s	%s=%s cho %s, %s cho %s
+Largest whole %s for less	%s nguyên lớn nhất để nhỏ hơn
+These two don't give the rest	Hai số này không cho các số còn lại
+Type the radius too	Hãy gõ cả bán kính
+%s in terms of π	%s theo π
+For the rest	Để tìm phần còn lại
+type one more value	hãy gõ thêm một giá trị
+Fill in two of: hypotenuse, opposite, adjacent, angle	Hãy điền hai trong: cạnh huyền, cạnh đối, cạnh kề, góc
+Hypotenuse	Cạnh huyền
+longest side	cạnh dài nhất
+Opposite	Cạnh đối
+facing the angle	đối diện góc đó
+Adjacent	Cạnh kề
+next to the angle	nằm cạnh góc đó
+The angle must be less than 90°	Góc phải nhỏ hơn 90°
+It is not the right angle	Đó không phải góc vuông
+Check the hypotenuse	Hãy xem lại cạnh huyền
+It is the longest side, facing the right angle	Nó là cạnh dài nhất, đối diện góc vuông
+They are equal, so by Pythagoras there is a right angle	Chúng bằng nhau, nên theo định lí Pythagore đảo có góc vuông
+They are not equal, so by Pythagoras there is no right angle	Chúng không bằng nhau, nên theo định lí Pythagore không có góc vuông
+Right-angled	Là tam giác vuông
+Bounds: %s to %s and %s to %s	Các cận: %s đến %s và %s đến %s
+Not that rounded	Không làm tròn đến mức đó
+The hypotenuse may be the shorter side	Cạnh huyền có thể thành cạnh ngắn hơn
+Upper bound of angle	Cận trên của góc
+Lower bound of angle	Cận dưới của góc
+The rounding was not used: it needs two sides	Chưa dùng cách làm tròn: nó cần hai cạnh
+The hypotenuse is the longest side	Cạnh huyền là cạnh dài nhất
+Two in one triangle and one in the other	Hai giá trị ở một tam giác và một ở tam giác kia
+2nd triangle	Tam giác 2
+1st triangle	Tam giác 1
+Its other angle: 90-%s=%s°	Góc nhọn kia của nó: 90-%s=%s°
+The shared side is %s: it is in the other triangle too	Cạnh chung là %s: nó cũng ở tam giác kia
+Shared side	Cạnh chung
+Check the angles	Hãy xem lại các góc
+They add up to 180° in a triangle	Trong tam giác chúng có tổng 180°
+The angle is between the sides	Góc nằm giữa hai cạnh
+Cosine rule: Solve a Question > Triangle	Định lí côsin: Giải bài tập > Tam giác
+Sine rule: ①%s②sin %s②=①%s②sin %s②	Định lí sin: ①%s②sin %s②=①%s②sin %s②
+Angle %s	Góc %s
+Trapezium? The next triangle has one of these angles too: alternate angles are equal	Hình thang? Tam giác kế tiếp cũng có một trong các góc này: hai góc so le trong bằng nhau
+Sine rule: ①sin %s②%s②=①sin %s②%s②	Định lí sin: ①sin %s②%s②=①sin %s②%s②
+No triangle has these values	Không tam giác nào có các giá trị này
+The sine of the angle would be more than 1	sin của góc sẽ lớn hơn 1
+The two angles would add up to 180° or more	Hai góc sẽ có tổng từ 180° trở lên
+It can't be obtuse here	Ở đây nó không thể là góc tù
+The angles would add up to more than 180°	Các góc sẽ có tổng lớn hơn 180°
+Obtuse: 180-%s=%s°	Góc tù: 180-%s=%s°
+If the question says it is obtuse	Nếu đề nói đó là góc tù
+Angle C	Góc C
+All its angles: %s=%s°, %s=%s°, C=%s°	Các góc của nó: %s=%s°, %s=%s°, C=%s°
+Equal sides	Các cạnh bằng nhau
+Equal sides: Area=①1②2②a④2②sin C, turned round	Hai cạnh bằng nhau: S=①1②2②a④2②sin C, biến đổi lại
+Half of side c, and the height 2×area÷c: Pythagoras	Nửa cạnh c, và chiều cao 2×diện tích÷c: Pythagore
+Area=①1②2②ab sin C, C is between a and b	S=①1②2②ab sin C, C nằm giữa a và b
+Area=①1②2②ab sin C, turned round	S=①1②2②ab sin C, biến đổi lại
+Check the angle	Hãy xem lại góc
+It is less than 180° in a triangle	Trong tam giác nó nhỏ hơn 180°
+If the angle is obtuse	Nếu góc đó là góc tù
+The other angles: %s° facing a, %s° facing b	Các góc kia: %s° đối diện a, %s° đối diện b
+If you want bounds: over 90°, a larger angle makes the area smaller	Nếu cần các cận: trên 90° thì góc lớn hơn cho diện tích nhỏ hơn
+Two sides and the angle, or the third side	Hai cạnh và góc, hoặc cạnh thứ ba
+No triangle has them	Không tam giác nào như vậy
+Pythagoras in the upright triangle	Pythagore trong tam giác thẳng đứng
+Pythagoras in the side face	Pythagore trong mặt bên
+From the far corner of the base	Từ đỉnh đáy phía xa
+P is this far along	P cách đó dọc theo cạnh
+The top is above the middle: half the width	Đỉnh ở ngay trên chính giữa: nửa chiều rộng
+The angle between the line and the base	Góc giữa đường thẳng và đáy
+Half the diagonal: the top is above the middle	Nửa đường chéo: đỉnh ở ngay trên chính giữa
+The angle is between the diagonal of the base and the line	Đó là góc giữa đường chéo đáy và đường thẳng
+The angle is between the base and the edge	Đó là góc giữa đáy và cạnh bên
+The angle between the edge and the base	Góc giữa cạnh bên và đáy
+The upright edge is at right angles to the base	Cạnh đứng vuông góc với đáy
+P (or the corner) to the top T, with A at the end where T is	P (hoặc đỉnh đáy) đến đỉnh T, với A ở đầu có T
+!Angle with the base: of the line from %s	!Góc với đáy: của đường thẳng từ %s
+Length, width and one more, as height (a ratio: both)	Chiều dài, chiều rộng và một giá trị nữa, như chiều cao (tỉ số: cả hai số)
+The longest is the line through the solid	Dài nhất là đường chéo xuyên qua hình
+SSS\t3 sides equal	SSS (c.c.c)\t3 cạnh bằng nhau
+SAS\t2 sides and the angle between them	SAS (c.g.c)\t2 cạnh và góc xen giữa
+ASA (AAS)\t2 angles and a matching side	ASA (AAS)\t2 góc và một cạnh tương ứng
+RHS\tright angle, hypotenuse, a side	RHS\tgóc vuông, cạnh huyền, một cạnh
+Angle not between the sides\t2 can fit	Góc không xen giữa\tcó thể có 2 tam giác
+3 angles\tonly similar	3 góc\tchỉ đồng dạng
+Say why each pair of angles is equal	Nói rõ vì sao từng cặp góc bằng nhau
+3 pairs of equal angles\tsimilar	3 cặp góc bằng nhau\tđồng dạng
+(not known)	(chưa biết)
+Common to both	Chung cho cả hai
+Both radii	Đều là bán kính
+Equal lengths added	Thêm độ dài bằng nhau
+Equal tangents	Hai tiếp tuyến bằng nhau
+Parallelogram's sides	Cạnh hình bình hành
+Regular shape	Hình đều
+Vertically opposite	Đối đỉnh
+Alternate	So le trong
+Corresponding	Đồng vị
+Isosceles triangle	Tam giác cân
+Same segment	Cùng chắn một cung
+Opposite, parallelogram	Góc đối hình bình hành
+Tangent and radius	Tiếp tuyến và bán kính
+Letters in matching order: which corner is which?	Các chữ theo thứ tự tương ứng: đỉnh nào ứng với đỉnh nào?
+common to both triangles	chung cho cả hai tam giác
+both are radii	đều là bán kính
+equal lengths added to, or taken from, equal lengths	thêm hoặc bớt độ dài bằng nhau ở các độ dài bằng nhau
+tangents from a point to a circle are equal	hai tiếp tuyến cắt nhau tại một điểm thì bằng nhau
+opposite sides of a parallelogram are equal	các cạnh đối của hình bình hành bằng nhau
+the midpoint cuts the line in half	trung điểm chia đôi đoạn thẳng
+sides of a regular shape are equal	các cạnh của hình đều bằng nhau
+both are 90°	đều bằng 90°
+vertically opposite angles are equal	hai góc đối đỉnh bằng nhau
+alternate angles are equal	hai góc so le trong bằng nhau
+corresponding angles are equal	hai góc đồng vị bằng nhau
+base angles of an isosceles triangle are equal	hai góc ở đáy của tam giác cân bằng nhau
+angles in the same segment are equal	các góc nội tiếp cùng chắn một cung bằng nhau
+opposite angles of a parallelogram are equal	các góc đối của hình bình hành bằng nhau
+Their letters in matching order: ABC, DEF	Các chữ theo thứ tự tương ứng: ABC, DEF
+A letter is there twice	Có một chữ xuất hiện hai lần
+This is one triangle, not two	Đây là một tam giác, không phải hai
+%s and %s are not one side	%s và %s không là một cạnh
+%s and %s: from one point?	%s và %s: từ cùng một điểm?
+%s and %s are not one angle	%s và %s không là một góc
+%s and %s: not opposite	%s và %s: không đối nhau
+Two right angles	Hai góc vuông
+A triangle can have only one	Tam giác chỉ có thể có một
+%d  Angle %s=angle %s: %s	%d  Góc %s=góc %s: %s
+Triangles %s, %s	Tam giác %s, %s
+Not a proof yet	Chưa đủ để chứng minh
+The angle must be between the two sides	Góc phải nằm xen giữa hai cạnh
+Not enough facts	Chưa đủ dữ kiện
+3 sides, 2 and their angle, or 2 angles and 1	3 cạnh, 2 cạnh và góc xen giữa, hoặc 2 góc và 1 cạnh
+Two pairs of equal angles, so the third pair is equal: similar	Hai cặp góc bằng nhau, nên cặp thứ ba cũng bằng nhau: đồng dạng
+similar (no side: not congruent)	đồng dạng (không có cạnh: chưa bằng nhau)
+So triangles %s and %s are congruent (%s)	Vậy tam giác %s và %s bằng nhau (%s)
+Their other sides and angles are then equal too	Khi đó các cạnh và góc còn lại cũng bằng nhau
+Condition	Trường hợp
+Exterior angles add up to 360°	Tổng các góc ngoài bằng 360°
+Interior and exterior: angles on a straight line	Góc trong và góc ngoài: hai góc kề bù
+n-2 triangles	n-2 tam giác
+No regular polygon has this	Không đa giác đều nào như vậy
+The number of sides must be whole, 3 or more	Số cạnh phải là số nguyên, từ 3 trở lên
+More sides: the exterior angle is smaller, the interior angle greater	Nhiều cạnh hơn: góc ngoài nhỏ hơn, góc trong lớn hơn
+Fill in one of them	Hãy điền một trong số đó
+An angle here is less than 180°	Ở đây góc phải nhỏ hơn 180°
+Angles in a quadrilateral add up to 360°	Tổng các góc của tứ giác bằng 360°
+Angles around a point add up to 360°	Tổng các góc quanh một điểm bằng 360°
+Angles in a pentagon add up to 3×180=540°	Tổng các góc của ngũ giác bằng 3×180=540°
+Angles in a hexagon add up to 4×180=720°	Tổng các góc của lục giác bằng 4×180=720°
+Co-interior angles add up to 180°	Hai góc trong cùng phía có tổng 180°
+The angles are equal	Các góc bằng nhau
+A row for each angle: 2x+15 is 2 and 15	Mỗi góc một hàng: 2x+15 là 2 và 15
+Too many angles	Quá nhiều góc
+Fill in %d rows, one for each angle	Hãy điền %d hàng, mỗi góc một hàng
+They are not equal	Chúng không bằng nhau
+Give an angle with x in it	Hãy cho một góc có x
+Not possible	Không thể
+They add up to %s, not %d	Chúng có tổng %s, không phải %d
+Angle %d would be %s°	Góc %d sẽ là %s°
+Angle %d	Góc %d
+Two angles are equal, so the triangle is isosceles	Hai góc bằng nhau, nên tam giác cân
+(base angles of an isosceles triangle are equal)	(hai góc ở đáy của tam giác cân bằng nhau)
+equilateral: all angles are 60°	đều: mọi góc bằng 60°
+right-angled	vuông
+scalene: no equal angles	thường: không có góc nào bằng nhau
+Angle 2+angle 3=%s+%s=180: co-interior angles add up to 180°, so two sides are parallel	Góc 2+góc 3=%s+%s=180: hai góc trong cùng phía có tổng 180°, nên hai cạnh song song
+Angle 1+angle 2=%s+%s=180: co-interior angles add up to 180°, so two sides are parallel	Góc 1+góc 2=%s+%s=180: hai góc trong cùng phía có tổng 180°, nên hai cạnh song song
+Opposite angles	Hai góc đối
+add up to 180°: cyclic	có tổng 180°: nội tiếp được
+rectangle or square	hình chữ nhật hoặc hình vuông
+parallelogram or rhombus	hình bình hành hoặc hình thoi
+may be a kite	có thể là hình diều
+no parallel sides	không có cạnh song song
+Angles in order round the shape	Các góc theo thứ tự quanh hình
+Vertically opposite angles are equal	Hai góc đối đỉnh bằng nhau
+Base angles of an isosceles triangle	Hai góc ở đáy của tam giác cân
+    are equal	    bằng nhau
+Exterior angle of a triangle=sum of the	Góc ngoài của tam giác=tổng hai
+Z\talternate angles are equal	Z\thai góc so le trong bằng nhau
+F\tcorresponding angles are equal	F\thai góc đồng vị bằng nhau
+C\tco-interior angles add up to 180°	C\ttrong cùng phía có tổng 180°
+1 Move each angle into the triangle	1 Đưa từng góc vào trong tam giác
+    (Z, F, C or a straight line)	    (Z, F, C hoặc góc kề bù)
+2 Two of its angles are equal	2 Hai góc của nó bằng nhau
+3 So it is isosceles	3 Vậy nó là tam giác cân
+Exterior angles\tadd up to 360°	Các góc ngoài\tcó tổng 360°
+Interior angles\tadd up to 180(n-2)°	Các góc trong\tcó tổng 180(n-2)°
+Kite\t1 pair of opposite angles equal	Hình diều\t1 cặp góc đối bằng nhau
+Parallelogram\topposite angles equal	Hình bình hành\tcác góc đối bằng nhau
+Trapezium\t2 pairs side by side: 180°	Hình thang\t2 cặp góc kề cạnh bên: 180°
+to 2nd angle	đến góc thứ 2
+Angle reflex %s	Góc lớn %s
+Reflex, at the centre	Góc lớn hơn 180°, ở tâm
+The angle at the centre of a circle is twice the angle at the circumference	Góc ở tâm gấp đôi góc nội tiếp cùng chắn một cung
+Opposite angles of a cyclic quadrilateral add up to 180°	Hai góc đối của tứ giác nội tiếp có tổng 180°
+At the circumference	Góc nội tiếp
+Opposite that, on the circle	Đối diện nó, trên đường tròn
+At the centre	Ở tâm
+In the same segment	Cùng chắn một cung
+Opposite, on the circle	Đối diện, trên đường tròn
+Opposite angle	Góc đối
+Outside the opposite corner	Góc ngoài ở đỉnh đối diện
+Third angle of the triangle	Góc thứ ba của tam giác
+Between the radii, at the centre	Giữa hai bán kính, ở tâm
+Inside, next to it	Góc trong, kề với nó
+Opposite that, far corner	Đối diện nó, ở đỉnh xa
+Angles in a triangle add up to 180° (the large one)	Tổng các góc của tam giác bằng 180° (tam giác lớn)
+The other two: 180-%s=%s°	Hai góc kia: 180-%s=%s°
+%s+%s=%s parts, 1 part=%s°	%s+%s=%s phần, 1 phần=%s°
+Other far corner	Đỉnh xa kia
+Where the sides meet	Chỗ hai cạnh gặp nhau
+Opposite the other far corner	Đối diện đỉnh xa kia
+%d letters here: see Notes	Ở đây cần %d chữ: xem Ghi chú
+Leave them empty here	Ở đây hãy để trống chúng
+Leave out the centre O: see Notes	Không ghi tâm O: xem Ghi chú
+Both numbers of the ratio	Cả hai số của tỉ lệ
+The angle or the ratio	Góc hoặc tỉ lệ
+%s+%s=%s parts, 1 part=180÷%s=%s°	%s+%s=%s phần, 1 phần=180÷%s=%s°
+1st angle	Góc thứ 1
+Fill in the angle you know	Hãy điền góc đã biết
+It must be less than 90°	Nó phải nhỏ hơn 90°
+It must be less than 360°	Nó phải nhỏ hơn 360°
+It must be less than 180°	Nó phải nhỏ hơn 180°
+The angle at A, and where the sides meet	Góc ở A, và góc ở chỗ hai cạnh gặp nhau
+Together less than 90° with a diameter	Có đường kính thì tổng nhỏ hơn 90°
+The ratio, or the angle where they meet	Tỉ lệ, hoặc góc ở chỗ chúng gặp nhau
+!As ABCDE: diameter AC; AD and BC meet at E	!Theo ABCDE: đường kính AC; AD và BC cắt nhau tại E
+!Your angle: outside the circle, between a side and the next one made longer	!Góc của bạn: ngoài đường tròn, giữa một cạnh và cạnh kế tiếp kéo dài
+!You typed: %s=%s°	!Bạn đã gõ: %s=%s°
+It is the angle that faces the chord	Đó là góc chắn dây cung
+The angle at the centre is twice	Góc ở tâm gấp đôi góc nội tiếp
+Opposite angles of a cyclic quadrilateral	Hai góc đối của tứ giác nội tiếp
+    add up to 180°	    có tổng 180°
+The angle between a tangent and	Góc giữa tiếp tuyến và
+    a radius is 90°	    bán kính là 90°
+Tangents from a point to a circle are equal	Hai tiếp tuyến từ một điểm thì bằng nhau
+Alternate segment theorem: the angle	Góc tạo bởi tiếp tuyến và dây cung:
+    between a tangent and a chord is equal	    góc giữa tiếp tuyến và dây bằng
+The perpendicular from the centre	Đường vuông góc kẻ từ tâm
+Radius\tcentre to edge	Bán kính\ttừ tâm đến đường tròn
+Diameter\tedge to edge through the centre	Đường kính\tdây đi qua tâm
+Chord\tline from edge to edge	Dây cung\tđoạn nối hai điểm trên đó
+Arc\tpart of the edge	Cung\tmột phần đường tròn
+Tangent\ttouches the circle once	Tiếp tuyến\tchạm đường tròn một lần
+Sector\tslice between two radii	Hình quạt\tphần giữa hai bán kính
+Segment\tcut off by a chord	Viên phân\tphần bị dây cung cắt ra
+Fill in the bearing	Hãy điền góc phương vị
+The other way is a half turn: %s180°	Chiều ngược lại là nửa vòng: %s180°
+add	cộng
+take away	trừ
+Bearing of A from B (back)	Phương vị từ B về A
+The angle of the triangle at B is between this and the way on from B	Góc của tam giác tại B nằm giữa hướng này và hướng đi tiếp từ B
+Fill in the two distances	Hãy điền hai khoảng cách
+B is %s of A, so A is %s of B and of C's line	B ở phía %s của A, nên A ở phía %s của B và của đường qua C
+From %s: %s %s and %s %s	Từ %s: %s %s và %s %s
+the start	điểm đầu
+Angle with the %s line: tan x=①%s②%s②	Góc với đường hướng %s: tan x=①%s②%s②
+Clockwise from north: %s°	Cùng chiều kim đồng hồ từ hướng bắc: %s°
+Clockwise from north: %s=%s°	Cùng chiều kim đồng hồ từ hướng bắc: %s=%s°
+Bearing of A from C	Phương vị từ C đến A
+Bearing of C from A	Phương vị từ A đến C
+Bearing back	Phương vị quay về
+Distance A to C	Khoảng cách A đến C
+Both distances and bearings (north is 0)	Cả hai khoảng cách và phương vị (bắc là 0)
+Angle BAC	Góc BAC
+Angle ABC	Góc ABC
+Bearing of A from B: %s180=%s°	Phương vị từ B đến A: %s180=%s°
+A, B and C are in a line	A, B và C thẳng hàng
+Add or take away the distances	Hãy cộng hoặc trừ các khoảng cách
+Distance B to C	Khoảng cách B đến C
+Distance C to A	Khoảng cách C đến A
+Bearing of C from B	Phương vị từ B đến C
+Bearing of B from C	Phương vị từ C đến B
+Angle BCA: cos C=①%s④2②+%s-%s④2②②2×%s×%s②, C=%s°	Góc BCA: cos C=①%s④2②+%s-%s④2②②2×%s×%s②, C=%s°
+Past 360°: %s-360=%s°	Quá 360°: %s-360=%s°
+Below 0°: %s+360=%s°	Dưới 0°: %s+360=%s°
+Angle CAB=180-%s-%s=%s°	Góc CAB=180-%s-%s=%s°
+Angle BCA	Góc BCA
+Fill in one: radius, diameter or another	Hãy điền một: bán kính, đường kính hoặc số khác
+Two radii and the arc	Hai bán kính và cung tròn
+Segment: the sector without its triangle	Viên phân: hình quạt trừ tam giác của nó
+The angle would be more than 360°	Góc sẽ lớn hơn 360°
+Fill in two: radius, angle, arc, area	Hãy điền hai trong: bán kính, góc, cung, diện tích
+the volume needed	thể tích cần có
+Nothing more	Không tính thêm
+Time to fill it	Thời gian đổ đầy
+Mass, density	Khối lượng, KL riêng
+Litres	Lít
+How many needed	Cần bao nhiêu cái
+Time=volume÷rate	Thời gian=thể tích÷tốc độ
+Rate=volume÷time	Tốc độ=thể tích÷thời gian
+Volume=rate×time	Thể tích=tốc độ×thời gian
+Mass=density×volume	Khối lượng=khối lượng riêng×thể tích
+Density=mass÷volume	Khối lượng riêng=khối lượng÷thể tích
+Volume=mass÷density	Thể tích=khối lượng÷khối lượng riêng
+How many=volume needed÷volume=%s÷%s=%s	Số cái=thể tích cần có÷thể tích=%s÷%s=%s
+To hold it all: round up to %s	Để chứa hết: làm tròn lên %s
+Needed to hold it all	Số cái cần để chứa hết
+Filled right up	Đổ đầy hẳn
+litres=%s÷%s=%s	số lít=%s÷%s=%s
+!Lengths as in %s. 1 litre=1000 cm³=0.001 m³	!Độ dài tính theo %s. 1 lít=1000 cm³=0.001 m³
+!The rate counts the volume's units. In litres? Choose litres per min	!Tốc độ tính theo đơn vị của thể tích. Theo lít? Hãy chọn lít mỗi min
+!Over 100%: it is full before that, the rest runs over	!Trên 100%: nó đầy trước lúc đó, phần còn lại tràn ra
+  =%s minutes	  =%s phút
+%s of them: %s×%s=%s	%s cái: %s×%s=%s
+Volume of all	Thể tích của tất cả
+Litres in all	Số lít của tất cả
+!Time and rate: for one of them	!Thời gian và tốc độ: cho một cái
+Curved surface and two circles	Mặt xung quanh và hai hình tròn
+Radius and height, or one and the volume	Bán kính và chiều cao, hoặc một số và thể tích
+Pythagoras	Định lí Pythagore
+Curved surface and one circle	Mặt xung quanh và một hình tròn
+Two of: radius, height, slant height, volume	Hai trong: bán kính, chiều cao, đường sinh, thể tích
+The slant height is the longest	Đường sinh dài nhất
+Half of a sphere	Một nửa hình cầu
+Half of 4πr④2②	Một nửa của 4πr④2②
+Curved surface and the flat circle	Mặt cong và mặt tròn phẳng
+Fill in one: radius, volume or area	Hãy điền một: bán kính, thể tích hoặc diện tích
+The other two edges: their sum and product are known, a quadratic	Hai cạnh kia: đã biết tổng và tích, được phương trình bậc hai
+Each face is a square	Mỗi mặt là hình vuông
+6 equal faces	6 mặt bằng nhau
+12 equal edges	12 cạnh bằng nhau
+Regular polygon: n triangles, each ①1②2②a×height	Đa giác đều: n tam giác, mỗi tam giác ①1②2②a×chiều cao
+Two ends, and perimeter of the end×length	Hai đáy, và chu vi đáy×chiều dài
+Volume of a prism=area of the end×length	Thể tích lăng trụ=diện tích đáy×chiều dài
+6 faces, 3 pairs	6 mặt, 3 cặp
+4 edges of each length	Mỗi độ dài có 4 cạnh
+The end's sides (or its area) and the length	Các cạnh của đáy (hoặc diện tích đáy) và chiều dài
+Volume of a pyramid=①1②3②×area of base×height	Thể tích hình chóp=①1②3②×diện tích đáy×chiều cao
+Pythagoras, half the base	Pythagore, nửa cạnh đáy
+The base and 4 triangles, each ①1②2②al	Đáy và 4 tam giác, mỗi tam giác ①1②2②al
+The base and the height, or the volume	Đáy và chiều cao, hoặc thể tích
+Similar solids: the lengths are in the same ratio	Hai hình đồng dạng: các độ dài có cùng tỉ số
+Large cone-small cone	Nón lớn-nón nhỏ
+Large pyramid-small pyramid	Chóp lớn-chóp nhỏ
+With the hollow: +2πx④2②-πx④2②	Có phần lõm: +2πx④2②-πx④2②
+Frustum-hemisphere	Hình cụt-nửa hình cầu
+Volume cut out=①2②3②πx④3②	Thể tích khoét ra=①2②3②πx④3②
+The small one must be smaller	Hình nhỏ phải nhỏ hơn
+Curved surfaces: %s-%s=%s	Các mặt xung quanh: %s-%s=%s
+A base, and heights or slants of both cones	Một đáy, và chiều cao hoặc đường sinh của cả hai hình nón
+Total height=cone+radius	Tổng chiều cao=nón+bán kính
+Total height=cylinder+radius	Tổng chiều cao=trụ+bán kính
+Hemisphere: half of ①4②3②πr④3②	Nửa hình cầu: một nửa của ①4②3②πr④3②
+Cone=total-hemisphere	Nón=tổng-nửa cầu
+Cylinder=total-hemisphere	Trụ=tổng-nửa cầu
+Cylinder=total-cone	Trụ=tổng-nón
+Cone=total-cylinder	Nón=tổng-trụ
+Curved surfaces only	Chỉ các mặt cong
+Curved surfaces and one circle	Các mặt cong và một hình tròn
+The radius, and heights or the total volume	Bán kính, và các chiều cao hoặc tổng thể tích
+The parts would be too big	Các phần sẽ quá lớn
+The edges	Các cạnh
+Length, width and height, with commas	Dài, rộng và cao, có dấu phẩy
+Check the edges	Hãy xem lại các cạnh
+Numbers more than 0	Các số lớn hơn 0
+It does not go in	Không bỏ vào được
+An edge of the small box is too long	Một cạnh của hộp nhỏ quá dài
+%s÷%s=%s, so %s whole boxes	%s÷%s=%s, nên %s hộp nguyên
+Multiply the three: %s	Nhân ba số: %s
+All turned the same way, so that the most fit	Tất cả xoay cùng một chiều, sao cho xếp được nhiều nhất
+Boxes that fit	Số hộp xếp được
+4 edges of each length: a+b+length=%s÷4=%s	Mỗi độ dài có 4 cạnh: a+b+chiều dài=%s÷4=%s
+a+b+length	a+b+chiều dài
+Any three with that total will do. Different whole numbers, volume as great as can be: %d×%d×%d=%d	Ba số bất kì có tổng đó đều được. Ba số nguyên khác nhau, thể tích lớn nhất: %d×%d×%d=%d
+Edges could be	Các cạnh có thể là
+Their volume	Thể tích của chúng
+Volume: more than %s	Thể tích: lớn hơn %s
+Volume: not more than %s	Thể tích: không lớn hơn %s
+Fill in every number of the ratio	Hãy điền mọi số của tỉ lệ
+The end is not right-angled	Đáy không phải tam giác vuông
+a²+b² is not c²: c is the longest	a²+b² khác c²: c là cạnh dài nhất
+The volume, surface area or total of the edges	Thể tích, diện tích bề mặt hoặc tổng các cạnh
+Edges %sk, %sk, %sk	Các cạnh %sk, %sk, %sk
+All edges=%sk=%s, k=%s	Tổng các cạnh=%sk=%s, k=%s
+k (one part)	k (một phần)
+Edge a	Cạnh a
+Edge c	Cạnh c
+All edges=2×(%s+%s+%s)+3×%s=%s	Tổng các cạnh=2×(%s+%s+%s)+3×%s=%s
+All edges=4×(%s+%s+%s)=%s	Tổng các cạnh=4×(%s+%s+%s)=%s
+Plan\twhat you see from above	Hình chiếu bằng\tnhìn từ trên xuống
+Front elevation\tfrom the front	Hình chiếu đứng\tnhìn từ phía trước
+Side elevation\tfrom the side	Hình chiếu cạnh\tnhìn từ bên cạnh
+Every edge you can see is a line	Mỗi cạnh nhìn thấy là một nét liền
+An edge hidden behind\tdashed line	Cạnh bị khuất phía sau\tnét đứt
+A slope seen from the side: a rectangle	Mặt nghiêng nhìn từ bên: hình chữ nhật
+    as high as the solid, not as the slope	    cao bằng khối, không bằng mặt nghiêng
+Cuboid\trectangle; rectangle	Hộp chữ nhật\tchữ nhật; chữ nhật
+Cylinder\tcircle; rectangle	Trụ\ttròn; chữ nhật
+Cone\tcircle with a dot; triangle	Nón\ttròn có chấm; tam giác
+Sphere\tcircle; circle	Cầu\ttròn; tròn
+Hemisphere\tcircle; half circle	Nửa cầu\ttròn; nửa tròn
+Pyramid\tsquare, diagonals; triangle	Chóp\tvuông, đường chéo; tam giác
+Triangular prism\trectangle(s); triangle	Lăng trụ tam giác\tchữ nhật; tam giác
+Front elevation\twidth × height	Hình chiếu đứng\trộng × cao
+Side elevation\tdepth × height	Hình chiếu cạnh\tsâu × cao
+Plan\twidth × depth	Hình chiếu bằng\trộng × sâu
+Depth of a cuboid\tvolume ÷ front area	Chiều sâu hình hộp\tV ÷ diện tích mặt trước
+Most\tfill each place both views allow	Nhiều nhất\txếp mọi chỗ cả hai hình cho phép
+Fewest\tif cubes must share a face, an L	Ít nhất\tnếu phải chung mặt, hình chữ L
+Narrow part\theight goes up fast: steep	Chỗ hẹp\tnước dâng nhanh: dốc
+Wide part\theight goes up slowly	Chỗ rộng\tnước dâng chậm
+Straight up (cylinder)\tstraight line	Thành thẳng đứng (trụ)\tđường thẳng
+Gets steeper\tnarrower towards the top	Dốc dần\tcàng lên càng hẹp
+Gets less steep\twider towards the top	Bớt dốc dần\tcàng lên càng rộng
+Steepest halfway\tnarrow in the middle	Dốc nhất ở giữa\thẹp ở giữa
+Least steep halfway\twide in the middle	Ít dốc nhất ở giữa\trộng ở giữa
+Two straight lines\tsteeper: narrower	Hai đoạn thẳng\tdốc hơn: hẹp hơn
+Why\teach second brings the same volume	Vì sao\tmỗi giây cùng một thể tích
+A set distance from P\tcircle, centre P	Cách P một khoảng cho trước\tđường tròn tâm P
+Less than 7 cm from P\tinside that circle	Cách P dưới 7 cm\ttrong đường tròn đó
+Equidistant from P and Q (as far)	Cách đều P và Q
+    the perpendicular bisector of PQ	    đường trung trực của PQ
+Closer to Q than to P\tQ's side of it	Gần Q hơn P\tphía Q của đường đó
+As far from two lines\tangle bisector	Cách đều hai đường thẳng\tphân giác
+Set distance from a line\tparallel lines	Cách đường thẳng một khoảng\tsong song
+Two rules at once: shade where both fit	Hai điều kiện: tô chỗ thỏa mãn cả hai
+Use the scale first: 14 km at 2 km	Dùng tỉ lệ trước: 14 km với 2 km
+Point on P, as wide as the distance	Mũi nhọn tại P, mở bằng khoảng cách
+Why: they keep that distance from P	Vì sao: luôn cách P đúng khoảng đó
+1 Compasses wider than half of PQ	1 Mở compa rộng hơn nửa PQ
+2 Point on P: an arc above, an arc below	2 Mũi nhọn tại P: vẽ cung trên, cung dưới
+3 Same width, point on Q: cross both arcs	3 Cùng độ mở, tâm Q: cắt cả hai cung
+4 Ruler: a line through the two crossings	4 Thước: nối hai giao điểm
+Why: a crossing is as far from P	Vì sao: giao điểm cách P
+    as it is from Q	    bằng cách Q
+1 Point on the corner: cut both lines	1 Mũi nhọn tại đỉnh: cắt cả hai cạnh
+2 Same width from each cut: two arcs	2 Cùng độ mở từ mỗi chỗ cắt: hai cung
+3 A line from the corner to where they meet	3 Nối đỉnh với chỗ hai cung cắt nhau
+Why: it is as far from both lines	Vì sao: nó cách đều hai cạnh
+1 Point on it: cut the line twice	1 Mũi nhọn tại điểm: cắt đường hai lần
+2 Bisect between the two cuts	2 Vẽ trung trực giữa hai chỗ cắt
+From both ends: arcs as wide as the line	Từ hai đầu: cung mở bằng đoạn thẳng
+Leave every arc on the paper: marks	Giữ mọi cung trên giấy: có điểm
+All but one of the lengths and the area	Mọi độ dài trừ một, và diện tích
+A side would be 0 or less	Một cạnh sẽ bằng 0 hoặc nhỏ hơn
+Circle: radius	Hình tròn: bán kính
+Semicircle: radius	Nửa hình tròn: bán kính
+Quarter circle: radius	Một phần tư hình tròn: bán kính
+Sector: radius, angle	Hình quạt: bán kính, góc
+Straight sides	Các cạnh thẳng
+ shape	 hình
+Total, if given	Tổng, nếu cho
+(then x is found)	(khi đó tìm được x)
+quarter circle	một phần tư hình tròn
+straight sides	các cạnh thẳng
+Not for this shape	Không dùng cho hình này
+Straight sides are for a perimeter	Các cạnh thẳng dùng cho chu vi
+A perimeter: all 3 sides	Chu vi: cả 3 cạnh
+A perimeter: all 4 sides	Chu vi: cả 4 cạnh
+Check the sides	Hãy xem lại các cạnh
+The radius, then the angle	Bán kính, rồi góc
+Only the radius: half the diameter	Chỉ bán kính: nửa đường kính
+Every outside side, with commas	Mọi cạnh ngoài, có dấu phẩy
+The radius first, then an angle under 360°	Bán kính trước, rồi góc nhỏ hơn 360°
+All round: and 2 radii, 2×%s: %s	Cả vòng: cộng 2 bán kính, 2×%s: %s
+Only outside sides count	Chỉ tính các cạnh ngoài
+For the other shapes too: Straight sides	Cho cả các hình khác: Các cạnh thẳng
+Straight sides, and a curve	Cạnh thẳng, và một đường cong
+Pick Arc only: its straight edges are not outside	Hãy chọn Chỉ cung tròn: các cạnh thẳng của nó không nằm ngoài
+A circle has no straight side to share	Hình tròn không có cạnh thẳng để ghép
+One shared side for each shape after the 1st	Mỗi hình sau hình 1 có một cạnh chung
+!%s is taken as the radius. If it is the diameter, type half of it	!%s được lấy là bán kính. Nếu đó là đường kính, hãy gõ một nửa
+A shared side is inside: take it from both shapes	Cạnh chung nằm bên trong: trừ nó ở cả hai hình
+%s, 1st shape	%s, hình 1
+It is longer than a side of the shapes	Nó dài hơn một cạnh của các hình
+Check the lengths	Hãy xem lại các độ dài
+Nothing would be left	Sẽ không còn lại gì
+%s÷%s=%s, round up: %s	%s÷%s=%s, làm tròn lên: %s
+How many to buy	Cần mua bao nhiêu
+Total cost	Tổng tiền
+A length	Một độ dài
+Another length	Độ dài khác
+Price by volume	Giá theo thể tích
+Price by area	Giá theo diện tích
+Each must be more than 0	Mỗi số phải lớn hơn 0
+%s: scale factor %s to %s=%s÷%s=%s	%s: tỉ số %s với %s=%s÷%s=%s
+%s factor, %s to %s: %s	Tỉ số %s, %s với %s: %s
+Volume (and mass, price)	Thể tích (và khối lượng, giá)
+Length factor=③%s②=%s	Tỉ số độ dài=③%s②=%s
+Length factor=cube root of %s=%s	Tỉ số độ dài=căn bậc ba của %s=%s
+One row filled in for two shapes	Một hàng điền cho cả hai hình
+These shapes are not similar	Các hình này không đồng dạng
+Similar	Đồng dạng
+no: the factors are not equal	không: các tỉ số không bằng nhau
+yes if %s goes with %s	có nếu %s ứng với %s
+Paired: %s with %s, %s with %s	Ghép cặp: %s với %s, %s với %s
+The other way: %s÷%s=%s and %s÷%s=%s, equal	Cách kia: %s÷%s=%s và %s÷%s=%s, bằng nhau
+The letters pair the sides: ABC and AED: AB with AE, AC with AD	Các chữ ghép cặp các cạnh: ABC và AED: AB với AE, AC với AD
+The sides are in the same ratio, so the shapes are similar	Các cạnh có cùng tỉ số, nên hai hình đồng dạng
+yes: the factors are equal	có: các tỉ số bằng nhau
+A shape has no row in common with another	Một hình không có hàng chung với hình khác
+Scale factor, %s to %s	Tỉ số đồng dạng, %s với %s
+Lengths %s	Độ dài %s
+Areas %s	Diện tích %s
+Volumes %s	Thể tích %s
+Lengths %s=%s	Độ dài %s=%s
+Areas (square them) %s=%s	Diện tích (bình phương) %s=%s
+Volumes (cube them) %s=%s	Thể tích (lập phương) %s=%s
+If A is inside B and B inside C, the areas A : between A and B : between B and C are %s	Nếu A nằm trong B và B trong C, các diện tích A : giữa A và B : giữa B và C là %s
+%s, shape %s: %s×(%s)%s=%s	%s, hình %s: %s×(%s)%s=%s
+%s, shape %s	%s, hình %s
+1 cm represents	1 cm ứng với
+1 cm represents %s÷%s=%s %s	1 cm ứng với %s÷%s=%s %s
+Area factor=%s÷%s=%s	Tỉ số diện tích=%s÷%s=%s
+The scale, and a length or an area	Tỉ lệ, và một độ dài hoặc một diện tích
+Scale 1	Tỉ lệ 1
+1 cm represents %s cm=%s m	1 cm ứng với %s cm=%s m
+Real length: %s is counted in metres	Độ dài thật: %s được tính theo mét
+Real area: %s is counted in m²	Diện tích thật: %s được tính theo m²
+Length on drawing	Độ dài trên bản vẽ
+Area on drawing	Diện tích trên bản vẽ
+A length or an area, on the drawing or real	Một độ dài hoặc diện tích, trên bản vẽ hoặc thật
+The centre (O is 0, 0)	Tâm (O là 0, 0)
+The scale factor and the centre (O is 0, 0)	Tỉ số và tâm (O là 0, 0)
+Turned, x across and y up become %s	Sau phép quay, x ngang và y dọc thành %s
+-x and -y	-x và -y
+y and -x	y và -x
+-y and x	-y và x
+Check the scale factor	Hãy xem lại tỉ số
+It can't be 0	Nó không thể bằng 0
+From the centre to each corner, times %s	Từ tâm đến mỗi đỉnh, nhân %s
+Each corner needs its x and its y	Mỗi đỉnh cần có x và y
+%s: from the centre %s in x, %s in y; %s: %s and %s; image %s	%s: từ tâm x là %s, y là %s; %s: %s và %s; ảnh %s
+times %s	nhân %s
+Vector back to %s	Vectơ để về %s
+%s top, %s bottom	trên %s, dưới %s
+Then translated by its vector back, a corner is invariant	Rồi tịnh tiến theo vectơ quay về của nó thì đỉnh đó bất biến
+Negative: on the other side of the centre, upside down	Âm: ở phía bên kia của tâm, lộn ngược
+Between 0 and 1: smaller, nearer the centre	Giữa 0 và 1: nhỏ hơn, gần tâm hơn
+Fill in the corners of the shape	Hãy điền các đỉnh của hình
+1st mirror line	Trục đối xứng thứ 1
+(x=2: only if two)	(x=2: chỉ khi có hai)
+2nd mirror line	Trục đối xứng thứ 2
+In %s: %s goes to %s	Qua %s: %s đến %s
+Type it as x=2, y=-1 or y=x	Hãy gõ dạng x=2, y=-1 hoặc y=x
+The corners, or the two mirror lines	Các đỉnh, hoặc hai trục đối xứng
+Follow three points through both mirrors	Theo dõi ba điểm qua cả hai trục
+Each corner and where it went	Mỗi đỉnh và nơi nó đến
+A corner and where it went, 3 of them	Đỉnh và nơi nó đến, cần 3 đỉnh
+Nothing has moved	Không có gì di chuyển
+These corners are invariant	Các đỉnh này bất biến
+Translation by the vector with %s on top and %s below	Phép tịnh tiến theo vectơ có %s ở trên và %s ở dưới
+!From %d corner%s: right if the shape has not turned, flipped or changed size	!Từ %1 đỉnh: đúng nếu hình không quay, không lật và không đổi kích thước
+Check the corners	Hãy xem lại các đỉnh
+Two different corners are needed	Cần hai đỉnh khác nhau
+Each corner goes through the centre to the other side: a half turn	Mỗi đỉnh đi qua tâm sang phía bên kia: quay nửa vòng
+Centre: half way, %s	Tâm: chính giữa, %s
+Side of the image÷side of the shape: %s÷%s=%s	Cạnh của ảnh÷cạnh của hình: %s÷%s=%s
+The image is upside down: the scale factor is negative	Ảnh lộn ngược: tỉ số âm
+The lines through matching corners meet at %s	Các đường qua những đỉnh tương ứng cắt nhau tại %s
+The same size and not flipped: a rotation of %s about %s	Cùng kích thước và không lật: phép quay %s quanh %s
+The same size and flipped: a reflection	Cùng kích thước và bị lật: phép đối xứng trục
+The mirror line goes half way between matching corners, as %s: %s	Trục đối xứng đi qua chính giữa các đỉnh tương ứng, như %s: %s
+Corners on the mirror line don't move: they are invariant	Các đỉnh nằm trên trục đối xứng không di chuyển: chúng bất biến
+Mirror line	Trục đối xứng
+Not one transformation	Không phải một phép biến hình
+The corners don't match: check them, in order	Các đỉnh không khớp: hãy xem lại, theo thứ tự
+Give a third corner	Hãy cho đỉnh thứ ba
+Two can't tell a turn from a reflection	Hai đỉnh không phân biệt được phép quay với phép đối xứng
+Vector a	Vectơ a
+Vector b	Vectơ b
+The result is	Kết quả thì
+Equal to it	Bằng nó
+Only parallel	Chỉ song song
+Put it into the other: %sm=%s	Thay vào phương trình kia: %sm=%s
+Put it into the other: %sm=%s, m=%s	Thay vào phương trình kia: %sm=%s, m=%s
+Top ×%s: %s	Dòng trên ×%s: %s
+Bottom ×%s: %s	Dòng dưới ×%s: %s
+Subtract	Trừ đi
+Put it into the %s one: %sn=%s	Thay vào phương trình %s: %sn=%s
+Put it into the %s one: %sn=%s, n=%s	Thay vào phương trình %s: %sn=%s, n=%s
+The result is counted once	Kết quả được tính một lần
+Leave its "How many" empty	Hãy để trống "Bao nhiêu" của nó
+No rule between a and b	Không có quy luật giữa a và b
+One of the vectors is parallel to it already	Một trong hai vectơ đã song song với nó
+b in terms of a	b theo a
+a in terms of b	a theo b
+a and b are how many of each vector	a và b là số lần của mỗi vectơ
+a and b are parallel	a và b song song
+There is no single answer	Không có đáp án duy nhất
+How many of a	Bao nhiêu a
+How many of b	Bao nhiêu b
+Leave one vector empty, the one you want	Hãy để trống một vectơ, vectơ cần tìm
+Clear the vector you want ([DEL])	Hãy xóa vectơ cần tìm ([DEL])
+How many of it can't be 0	Số lần của nó không thể bằng 0
+To draw it: %s %s, %s %s, with an arrow	Để vẽ nó: %s %s, %s %s, có mũi tên
+Its length	Độ dài của nó
+a / ratio	a / tỉ lệ
+b / ratio	b / tỉ lệ
+3rd column is	Cột thứ 3 là
+A parallelogram? Type its 4 letters as a row	Hình bình hành? Hãy gõ 4 chữ của nó thành một hàng
+%s: two different values	%s: hai giá trị khác nhau
+The rows don't agree	Các hàng không khớp nhau
+Check the letters	Hãy xem lại các chữ
+Row %d: 2 letters, 3 in a line, 4 a parallelogram	Hàng %d: 2 chữ, 3 chữ là thẳng hàng, 4 chữ là hình bình hành
+Check the ratio	Hãy xem lại tỉ lệ
+%s: its ratio is two numbers	%s: tỉ lệ của nó gồm hai số
+A row for each vector given: OA, 1 in a	Mỗi vectơ đã cho một hàng: OA, 1 ở a
+%s=%s=%s: opposite sides of a parallelogram	%s=%s=%s: các cạnh đối của hình bình hành
+A row with the two letters you want, no numbers	Một hàng có hai chữ cần tìm, không có số
+%s=%s: parallel and the same length, so it is a parallelogram	%s=%s: song song và cùng độ dài, nên là hình bình hành
+%s and %s are not the same vector	%s và %s không là cùng một vectơ
+%s a parallelogram	%s là hình bình hành
+yes, %s=%s	có, %s=%s
+No way from %s to %s with these vectors	Không có đường đi từ %s đến %s bằng các vectơ này
+%s is not a multiple of %s: not parallel	%s không là bội của %s: không song song
+%s=%s(%s)=%s, a multiple: %s and %s are parallel	%s=%s(%s)=%s, là bội: %s và %s song song
+They have the same length	Chúng có cùng độ dài
+%s is %s times as long as %s	%s dài gấp %s lần %s
+parallel, %s=%s	song song, %s=%s
+%s=%s(%s), a multiple of %s: parallel to it	%s=%s(%s), là bội của %s: song song với nó
+%s is not a multiple of %s: not parallel to %s	%s không là bội của %s: không song song với %s
+No way along %s with these vectors	Không có đường đi dọc %s bằng các vectơ này
+%s=%s×%s, a multiple, so %s and %s are parallel	%s=%s×%s, là bội, nên %s và %s song song
+Both go through %s, so %s, %s and %s are on a straight line	Cả hai đi qua %s, nên %s, %s và %s thẳng hàng
+In a straight line	Thẳng hàng
+A, first	A, đầu tiên
+B, middle	B, ở giữa
+C, last	C, cuối cùng
+AB : BC, 1st number	AB : BC, số thứ 1
+2nd number	Số thứ 2
+Each point needs its x and its y	Mỗi điểm cần có x và y
+Two points, and the ratio AB : BC	Hai điểm, và tỉ số AB : BC
+Not in a straight line	Không thẳng hàng
+The steps A to B and B to C are not parallel	Hai bước A đến B và B đến C không song song
+B is not between A and C	B không nằm giữa A và C
+Type them in order along the line	Hãy gõ chúng theo thứ tự trên đường thẳng
+The ratio AB : BC (middle point: 1 : 1)	Tỉ số AB : BC (trung điểm: 1 : 1)
+%s: %s to %s is %s-%s=%s, %s part%s	%1: %2 đến %3 là %4-%5=%6, %7 phần
+  %s to %s is %s part%s: %s÷%s×%s=%s	  %1 đến %2 là %3 phần: %5÷%6×%7=%8
+B (between)	B (ở giữa)
+C (beyond B)	C (ngoài B)
+1st line: at	Đường thứ 1: tại
+   and at	   và tại
+New line: at	Đường mới: tại
+Check the points	Hãy xem lại các điểm
+The gradient is not that of the two points	Hệ số góc không phải là của hai điểm
+The 1st line is vertical	Đường thứ 1 thẳng đứng
+Two points of the 1st line, or its gradient	Hai điểm của đường thứ 1, hoặc hệ số góc của nó
+The point that the new line goes through	Điểm mà đường mới đi qua
+At right angles to a horizontal line: vertical	Vuông góc với đường nằm ngang: thẳng đứng
+At right angles to a vertical line: horizontal, gradient 0	Vuông góc với đường thẳng đứng: nằm ngang, hệ số góc 0
+Gradient at right angles=-1÷(%s)=%s	Hệ số góc vuông góc=-1÷(%s)=%s
+Gradient of new line	Hệ số góc đường mới
+y=mx+c through (%s, %s): %s=%s×%s+c	y=mx+c qua (%s, %s): %s=%s×%s+c
+New line	Đường mới
+The new line is vertical	Đường mới thẳng đứng
+Every y is on it, or none	Mọi y đều thuộc nó, hoặc không y nào
+Missing y	y còn thiếu
+The new line is horizontal	Đường mới nằm ngang
+Every x is on it, or none	Mọi x đều thuộc nó, hoặc không x nào
+Missing x	x còn thiếu
+The other point is on it	Điểm kia nằm trên nó
+All lengths in the same unit: change them first	Mọi độ dài cùng đơn vị: hãy đổi trước
+A volume may be typed as it is worked out: 6³, or 120π	Thể tích có thể gõ như khi tính: 6³, hoặc 120π
+Then: the time to fill it, its mass, or litres	Rồi: thời gian đổ đầy, khối lượng, hoặc số lít
+Letters: 3a goes in as it is, every length with the same letter. An area or volume typed as a number then gives a	Chữ: cứ gõ 3a, mọi độ dài cùng một chữ. Khi đó diện tích hoặc thể tích gõ bằng số sẽ cho a
+The hypotenuse faces the right angle (the little square) and is the longest side	Cạnh huyền đối diện góc vuông (ô vuông nhỏ) và là cạnh dài nhất
+Opposite faces the angle you know or want; adjacent is next to it	Cạnh đối ở đối diện góc đã biết hoặc cần tìm; cạnh kề nằm cạnh nó
+Only two short sides? Type them as opposite and adjacent	Chỉ có hai cạnh góc vuông? Hãy gõ chúng là cạnh đối và cạnh kề
+The diagonal of a rectangle is the hypotenuse of a right-angled triangle	Đường chéo hình chữ nhật là cạnh huyền của một tam giác vuông
+Sides rounded to the nearest 0.1: type 0.1 for the bounds of the angle	Các cạnh làm tròn đến 0.1: gõ 0.1 để tìm các cận của góc
+Right Triangle	Tam giác vuông
+Two Right Triangles	Hai tam giác vuông
+For two right-angled triangles with one side in common	Cho hai tam giác vuông có một cạnh chung
+First say what that side is in each: the hypotenuse, facing the angle, or next to it	Trước hết cho biết cạnh đó là gì trong mỗi tam giác: cạnh huyền, đối diện góc, hay kề góc
+Then the two values of one triangle and the one of the other	Rồi hai giá trị của một tam giác và một giá trị của tam giác kia
+2 Right Triangles	2 tam giác vuông
+Side a faces angle A, side b faces angle B	Cạnh a đối diện góc A, cạnh b đối diện góc B
+Two sides with the angle between them, or three sides: the cosine rule, in Solve a Question > Triangle	Hai cạnh và góc xen giữa, hoặc ba cạnh: định lí côsin, ở Giải bài tập > Tam giác
+Two sides and an angle that is not between them can fit two triangles: an acute and an obtuse angle	Hai cạnh và một góc không xen giữa có thể cho hai tam giác: góc nhọn và góc tù
+The angle is between the two sides	Góc nằm xen giữa hai cạnh
+Any one of the four can be found	Tìm được bất kì số nào trong bốn số
+In a regular polygon two sides and a diagonal make an isosceles triangle	Trong đa giác đều, hai cạnh và một đường chéo tạo thành tam giác cân
+The angle between a line and the base is in the upright triangle: height, line, and its shadow on the base	Góc giữa đường thẳng và đáy nằm trong tam giác thẳng đứng: chiều cao, đường thẳng, và hình chiếu của nó trên đáy
+Tent shape, its top T above the middle: type the whole width, it is halved for you. P on the edge AB of the base, A at T's end: AP : PB=5 : 2 is 5 and 2	Dạng lều, đỉnh T ở trên chính giữa: gõ cả chiều rộng, máy tự chia đôi. P trên cạnh AB của đáy, A ở phía T: AP : PB=5 : 2 là 5 và 2
+Any other line, or a wedge: length and width are how far it goes along and across, height how far up	Đường thẳng khác, hoặc hình nêm: chiều dài và chiều rộng là nó đi dọc và ngang bao xa, chiều cao là lên bao nhiêu
+Matching order: in ACE and DBE, A goes with D, C with B	Thứ tự tương ứng: trong ACE và DBE, A ứng với D, C với B
+For each side or angle you know is equal, pick why	Với mỗi cạnh hoặc góc biết là bằng nhau, hãy chọn vì sao
+A row for each angle: 2x+15 is 2 and 15; a plain 70 is only a Number; an angle you want is 1 in Number of x	Mỗi góc một hàng: 2x+15 là 2 và 15; góc 70 chỉ ghi ở Số; góc cần tìm là 1 ở Số lần x
+Equal: alternate, corresponding, vertically opposite, or the base angles of an isosceles triangle	Bằng nhau: so le trong, đồng vị, đối đỉnh, hoặc hai góc ở đáy tam giác cân
+A quadrilateral's angles in order round the shape	Các góc của tứ giác theo thứ tự quanh hình
+Angles in the ratio 2 : 1 are 2x and x: 2 and 1 in Number of x	Các góc theo tỉ lệ 2 : 1 là 2x và x: 2 và 1 ở Số lần x
+Pick what the diagram shows, type the angle	Hãy chọn điều hình vẽ cho thấy, rồi gõ góc
+At the edge: its corner is on the circle	Góc nội tiếp: đỉnh của nó nằm trên đường tròn
+Write the theorem's words as the working shows them: they are a mark	Hãy viết lời định lí như trong lời giải: có điểm cho phần này
+Letters name the angles, the corner in the middle. Centre, edge: ACB, C at the edge. Semicircle: your angle. Two tangents from P: APB. Cyclic: ABCD in order round it, your angle is at A	Các chữ gọi tên góc, đỉnh ở giữa. Tâm, nội tiếp: ACB, C trên đường tròn. Nửa đường tròn: góc của bạn. Hai tiếp tuyến từ P: APB. Tứ giác nội tiếp: ABCD theo thứ tự, góc của bạn ở A
+Cyclic, sides meet: AB and ED of ABDE meet at C: ABDEC. The angle is DBC, the ratio EAB : BCD	Nội tiếp, hai cạnh gặp nhau: AB và ED của ABDE cắt nhau tại C: ABDEC. Góc là DBC, tỉ lệ EAB : BCD
+Diameter AC: ABCDE, AD and BC meet at E, the angle is CAD	Đường kính AC: ABCDE, AD và BC cắt nhau tại E, góc là CAD
+Circle Angle	Góc đường tròn
+Bearings	Góc phương vị
+A bearing is measured clockwise from north, with three figures	Góc phương vị đo cùng chiều kim đồng hồ từ hướng bắc, viết ba chữ số
+"B is south of A and west of C": pick B from both A and C	"B ở phía nam của A và phía tây của C": hãy chọn B từ cả A và C
+Journey, Two Bearings	Hành trình, 2 hướng
+Ship 1 and ship 2 leave the same port: both lines start at A	Tàu 1 và tàu 2 rời cùng một cảng: cả hai đường bắt đầu tại A
+A to B, then B to C, each with its distance and bearing; due north is 0	A đến B, rồi B đến C, mỗi chặng có khoảng cách và phương vị; chính bắc là 0
+It gives the angle of the triangle, the way back and its bearing	Máy cho góc của tam giác, đường về và phương vị của nó
+Two Bearings	Hai phương vị
+Rate and time and radius: how full it is	Tốc độ, thời gian và bán kính: nó đầy đến đâu
+A frustum is a large cone or pyramid with a small one taken off its top	Hình cụt là hình nón hoặc chóp lớn bị cắt bỏ phần nhỏ ở trên
+Both have the same radius	Cả hai có cùng bán kính
+A volume in terms of π: type 120π	Thể tích theo π: gõ 120π
+For the edges a : b : c : d of a solid, with its volume, surface area or the total of its edges	Cho các cạnh a : b : c : d của một khối, với thể tích, diện tích bề mặt hoặc tổng các cạnh
+Triangular prism: a and b meet at the right angle, c is the longest side of the end	Lăng trụ tam giác: a và b gặp nhau tại góc vuông, c là cạnh dài nhất của đáy
+Filling a Container	Đổ đầy bình
+Fill a Container	Đổ đầy bình
+Two shapes joined: Joined Shapes adds them	Ghép hai hình: Ghép các hình sẽ cộng chúng
+Rectangle: length, width. Triangle: base, height. Trapezium: both parallel sides, height. Circle, its parts: radius. Sector: radius, angle	Chữ nhật: dài, rộng. Tam giác: đáy, cao. Hình thang: hai cạnh đáy, cao. Hình tròn và các phần: bán kính. Hình quạt: bán kính, góc
+Perimeter: every side of a triangle or trapezium. A semicircle counts all round, or pick Arc only	Chu vi: mọi cạnh của tam giác hoặc hình thang. Nửa hình tròn tính cả vòng, hoặc chọn Chỉ cung tròn
+Joined along: a semicircle on a side of 8 shares 8. Or Arc only, and the outside edges as Straight sides	Ghép dọc theo: nửa hình tròn trên cạnh 8 thì chung 8. Hoặc Chỉ cung tròn, và các cạnh ngoài là Các cạnh thẳng
+A rectangle in a circle: its diagonal is the diameter (Right-Angled Triangle)	Hình chữ nhật trong đường tròn: đường chéo của nó là đường kính (Tam giác vuông)
+Part of a circle: Arc and Sector	Một phần hình tròn: Cung và hình quạt
+Semicircle: 180°. Quarter circle: 90°	Nửa hình tròn: 180°. Một phần tư: 90°
+Any two of radius, angle, arc, area	Hai số bất kì trong bán kính, góc, cung, diện tích
+Arc and Sector	Cung và hình quạt
+Fill in one row for two shapes: the scale factor follows	Điền một hàng cho hai hình: sẽ ra tỉ số đồng dạng
+Then what you know of a shape gives the same of the other	Rồi điều đã biết của một hình cho điều tương tự của hình kia
+Two rows of lengths: it says if the shapes are similar	Hai hàng độ dài: máy cho biết các hình có đồng dạng không
+A ratio of lengths 1 : 3 : 6 may be typed as lengths	Tỉ lệ độ dài 1 : 3 : 6 có thể gõ là các độ dài
+Same price per cm³: Price by volume. Paint, foil, cloth: Price by area	Cùng giá mỗi cm³: Giá theo thể tích. Sơn, giấy bạc, vải: Giá theo diện tích
+A region to shade: Loci, Constructions	Miền cần tô: Quỹ tích, dựng hình
+Loci, Constructions	Quỹ tích, dựng hình
+Constructions	Dựng hình
+The corners of the shape, the scale factor and the centre (the origin O is 0, 0)	Các đỉnh của hình, tỉ số và tâm (gốc tọa độ O là 0, 0)
+To find the scale factor or the centre: Describe the Move	Để tìm tỉ số hoặc tâm: Mô tả phép biến hình
+Rotate a Shape	Quay một hình
+The corners of the shape and the centre (the origin O is 0, 0)	Các đỉnh của hình và tâm (gốc tọa độ O là 0, 0)
+Three corners of the shape, each with the corner it went to	Ba đỉnh của hình, mỗi đỉnh với nơi nó đến
+A corner that does not move is invariant: in a reflection, one on the mirror line	Đỉnh không di chuyển là bất biến: với phép đối xứng, đỉnh nằm trên trục
+Reflected twice? Type only the two mirror lines, in order	Đối xứng hai lần? Chỉ gõ hai trục đối xứng, theo thứ tự
+3a-2b: 3 and -2 in How many; just a is 1	3a-2b: 3 và -2 ở Bao nhiêu; chỉ a là 1
+Leave empty the vector you want	Để trống vectơ cần tìm
+Only parallel: gives b in terms of a	Chỉ song song: cho b theo a
+A row for each vector given: OA is 1 in a	Mỗi vectơ đã cho một hàng: OA là 1 ở a
+A point on a line: three letters and the ratio. OM : MR=2 : 3 is OMR, 2, 3; a midpoint is 1, 1	Điểm trên đoạn thẳng: ba chữ và tỉ lệ. OM : MR=2 : 3 là OMR, 2, 3; trung điểm là 1, 1
+A row with letters and no numbers is what you want: MT. Three letters: are they in a straight line?	Hàng có chữ mà không có số là điều cần tìm: MT. Ba chữ: chúng có thẳng hàng không?
+A parallelogram: its four letters in order. Opposite sides are the same vector, PQ=SR. To show one: make it the last row, with nothing else to find	Hình bình hành: bốn chữ theo thứ tự. Hai cạnh đối là cùng một vectơ, PQ=SR. Để chứng minh: ghi nó ở hàng cuối, không tìm gì khác
+Congruent shapes: give the matching side the same vector	Các hình bằng nhau: cho cạnh tương ứng cùng một vectơ
+A, B and C in order along the line. Leave empty the point you want: C is beyond B	A, B và C theo thứ tự trên đường thẳng. Để trống điểm cần tìm: C ở ngoài B
+Equal steps: each step is one part	Các bước bằng nhau: mỗi bước là một phần
+Two points of the first line (or its gradient), then the point the new line goes through	Hai điểm của đường thứ nhất (hoặc hệ số góc của nó), rồi điểm mà đường mới đi qua
+In the last row type an x or a y of the new line: the other is found	Ở hàng cuối gõ một x hoặc một y của đường mới: sẽ tìm được số kia
+Angles, Circle Theorems	Góc, định lí về đường tròn
+Angles, Circles	Góc, đường tròn
+Solids: Volume, Area	Hình khối: thể tích, diện tích
+Solids, Volume	Hình khối, thể tích
+Shapes and Scale	Hình và tỉ lệ
+A probability is from 0 to 1 (30 % is 0.3)	Xác suất từ 0 đến 1 (30 % là 0.3)
+Type A	Loại A
+Type B	Loại B
+Type C	Loại C
+Type D	Loại D
+Type E	Loại E
++ x lots	+ x phần
++ x lots in total	+ tổng số phần x
+Type the numbers or the ratio, without x	Hãy gõ các số hoặc tỉ lệ, không có x
+P(none of A in n picks)=(①%s②%s②)④n②	P(không có A trong n lần)=(①%s②%s②)④n②
+P(at least one A)=1-P(none of A)	P(ít nhất một A)=1-P(không có A)
+P(at least one of each)=1-P(all A)-P(all B)	P(mỗi loại ít nhất một)=1-P(toàn A)-P(toàn B)
+Only: at least one A, or two types and all the same or at least one of each	Chỉ: ít nhất một A, hoặc hai loại và tất cả giống nhau hoặc mỗi loại ít nhất một
+n picks, put back each time: the same chances every time	n lần lấy, mỗi lần trả lại: xác suất lần nào cũng như nhau
+Type it as a fraction	Hãy gõ dạng phân số
+Cross-multiply: %s=%s	Nhân chéo: %s=%s
+Any x fits	x nào cũng phù hợp
+Check the probability	Hãy xem lại xác suất
+x is not 0, so divide by x: %s=0	x khác 0, nên chia cho x: %s=0
+No whole number x fits	Không số nguyên x nào phù hợp
+Check the table and the probability	Hãy xem lại bảng và xác suất
+x counts things: a whole number more than 0 that leaves no type below 0	x đếm đồ vật: một số nguyên lớn hơn 0 và không làm loại nào nhỏ hơn 0
+Number of type %s	Số lượng loại %s
+must be whole numbers	phải là số nguyên
+Choose Numbers for rows with x	Hãy chọn Số lượng cho các hàng có x
+Fill in how many of each type	Hãy điền có bao nhiêu mỗi loại
+With a ratio type the total without x	Với tỉ lệ, hãy gõ tổng không có x
+This total does not fit	Tổng này không phù hợp
+the ratio in whole numbers	tỉ lệ theo số nguyên
+Type %s: %s×%s=%s	Loại %s: %s×%s=%s
+The ratio gives %s, ... of each type; type the total if you know it	Tỉ lệ cho %s, ... mỗi loại; hãy gõ tổng nếu biết
+is less than the table adds up to	nhỏ hơn tổng của bảng
+The rest, type %s: %s	Còn lại, loại %s: %s
+x is the letter in your question	x là chữ trong đề của bạn
+The rest (%s) counted as one type, %s	Phần còn lại (%s) tính là một loại, %s
+is less than the number picked	nhỏ hơn số lần lấy
+must add up to the number picked	phải có tổng bằng số lần lấy
+This one needs types A and B in numbers	Dạng này cần loại A và B bằng số
+Total even	Tổng chẵn
+Type A: the even numbers, type B: the odd ones	Loại A: các số chẵn, loại B: các số lẻ
+With them put back nothing changes	Nếu trả lại thì không có gì thay đổi
+There are more types than picks	Có nhiều loại hơn số lần lấy
+Only one type	Chỉ có một loại
+Fill in the others, or the total	Hãy điền các loại kia, hoặc tổng
+Put back: the same chances each time	Có trả lại: xác suất lần nào cũng như nhau
+Not put back: one fewer each time	Không trả lại: mỗi lần ít đi một
+There are only %s that are not A, so one A is certain	Chỉ có %s cái không phải A, nên chắc chắn có một A
+P(at least one A)	P(ít nhất một A)
+At least one A is everything but no A	Ít nhất một A là mọi trường hợp trừ không có A
+%s in any order: %d orders, %d×%s=%s	%s theo thứ tự bất kì: %d thứ tự, %d×%s=%s
+There are not enough of a type for this	Không đủ một loại cho trường hợp này
+0 (it can't happen)	0 (không thể xảy ra)
+Add them: P=%s=%s	Cộng lại: P=%s=%s
+Divide top and bottom by %s: %s	Chia tử và mẫu cho %s: %s
+Fill in P(first happens)	Hãy điền P(lần 1 xảy ra)
+Three stages with the same chance each time	Ba giai đoạn, lần nào xác suất cũng như nhau
+P(all three)=%s×%s×%s=%s	P(cả ba)=%s×%s×%s=%s
+P(exactly two)=3×%s×%s×%s=%s (3 orders)	P(đúng hai)=3×%s×%s×%s=%s (3 thứ tự)
+P(exactly one)=3×%s×%s×%s=%s (3 orders)	P(đúng một)=3×%s×%s×%s=%s (3 thứ tự)
+P(at least one)=1-P(none)=1-%s=%s	P(ít nhất một)=1-P(không có)=1-%s=%s
+At least one	Ít nhất một
+All three	Cả ba
+Exactly two	Đúng hai
+Exactly one	Đúng một
+P(first)=P(both)÷P(second if it did)=①%s②%s②=%s	P(lần 1)=P(cả hai)÷P(lần 2 nếu lần 1 có)=①%s②%s②=%s
+P(not first, then second)=%s-%s×%s=%s	P(lần 1 không, rồi lần 2 có)=%s-%s×%s=%s
+P(first, then second)=%s-%s×%s=%s	P(lần 1 có, rồi lần 2 có)=%s-%s×%s=%s
+With P(first)=p: %s×p+%s×(1-p)=%s, so p=%s	Với P(lần 1)=p: %s×p+%s×(1-p)=%s, nên p=%s
+Fill in the first and the second	Hãy điền lần 1 và lần 2
+These don't go together	Các số này không đi cùng nhau được
+A branch would be below 0 or above 1	Một nhánh sẽ nhỏ hơn 0 hoặc lớn hơn 1
+is not first x second: clear one value	không bằng lần 1 x lần 2: hãy xóa một giá trị
+does not fit the others: clear one value	không khớp với các số kia: hãy xóa một giá trị
+The second has the same chance both times: independent	Lần 2 có cùng xác suất trong cả hai trường hợp: độc lập
+Branches: each pair adds to 1	Các nhánh: mỗi cặp có tổng 1
+First: %s and 1-%s=%s	Lần 1: %s và 1-%s=%s
+Second, if it did: %s and %s; if not: %s and %s	Lần 2, nếu lần 1 có: %s và %s; nếu không: %s và %s
+Along the branches multiply	Dọc theo các nhánh thì nhân
+P(first only)=%s×%s=%s	P(chỉ lần 1)=%s×%s=%s
+P(second only)=%s×%s=%s	P(chỉ lần 2)=%s×%s=%s
+P(at least one)=1-P(neither)=1-%s=%s	P(ít nhất một)=1-P(không lần nào)=1-%s=%s
+Both	Cả hai
+First only	Chỉ lần 1
+Second only	Chỉ lần 2
+Neither	Không lần nào
+Second altogether	Lần 2 tính chung
+P(first, given second)=①P(both)②P(second)②=①%s②%s②=%s	P(lần 1, biết lần 2)=①P(cả hai)②P(lần 2)②=①%s②%s②=%s
+First, given second	Lần 1, biết lần 2
+Fill in the table's probabilities	Hãy điền các xác suất trong bảng
+They add up to	Chúng có tổng
+There is a mistake: probabilities must add up to 1, these add up to %s	Có lỗi: các xác suất phải có tổng 1, ở đây tổng là %s
+The table is short of 1: the rest is one more outcome	Bảng chưa đủ 1: phần còn lại là một kết quả nữa
+All of them add up to 1: %s=1	Tất cả có tổng 1: %s=1
+x does not fit	x không phù hợp
+A probability would be below 0 or above 1	Một xác suất sẽ nhỏ hơn 0 hoặc lớn hơn 1
+Row 1 has the probability 0	Hàng 1 có xác suất 0
+does not fit the number in row 1	không khớp với số ở hàng 1
+Row %d: %s	Hàng %d: %s
+P(the one left)	P(kết quả còn lại)
+P(row %d)	P(hàng %d)
+The one left	Kết quả còn lại
+Number, the one left	Số lượng, kết quả còn lại
+Number, row %d	Số lượng, hàng %d
+is more than the number of trials	lớn hơn số phép thử
+Relative frequency=①times it happened②trials②=①%s②%s②=%s	Tần suất=①số lần xảy ra②số phép thử②=①%s②%s②=%s
+Relative frequency	Tần suất
+Number of trials	Số phép thử
+Times it did not=%s-%s=%s   or   (1-%s)×%s	Số lần không xảy ra=%s-%s=%s   hoặc   (1-%s)×%s
+Times it happens	Số lần xảy ra
+Times it does not	Số lần không xảy ra
+%s is not a whole number: as a count from %s trials it is impossible	%s không là số nguyên: không thể là số đếm từ %s phép thử
+Fill in two of the first three	Hãy điền hai trong ba ô đầu
+Happened : did not	Xảy ra : không xảy ra
+Before: the times and the trials	Trước: số lần và số phép thử
+Fill in the number of trials in all	Hãy điền tổng số phép thử
+Before is more than the whole	Trước lớn hơn toàn bộ
+After that: %s-%s=%s times in %s-%s=%s trials	Sau đó: %s-%s=%s lần trong %s-%s=%s phép thử
+It did not: %s-%s=%s times	Không xảy ra: %s-%s=%s lần
+Times after that	Số lần sau đó
+After that, ratio	Sau đó, tỉ lệ
+Expected=probability×trials=%s×%s=%s	Số dự đoán=xác suất×số phép thử=%s×%s=%s
+Expected next time	Dự đoán lần sau
+Expected not to	Dự đoán không xảy ra
+Fill in the number of trials	Hãy điền số phép thử
+must be 50 or less	phải từ 50 trở xuống
+P(every time)	P(lần nào cũng xảy ra)
+must be 1 or more	phải từ 1 trở lên
+If it is fair the probability is ①1②%s②=%s	Nếu cân đối thì xác suất là ①1②%s②=%s
+is the same as	bằng
+is greater than	lớn hơn
+is less than	nhỏ hơn
+Expected if fair: %s×①1②%s②=%s, it was %s	Dự đoán nếu cân đối: %s×①1②%s②=%s, thực tế là %s
+Theoretical, if fair	Lí thuyết, nếu cân đối
+The relative frequency %s the theoretical probability	Tần suất %s xác suất lí thuyết
+More trials give a better, more reliable estimate: use the results with the most trials	Nhiều phép thử hơn cho ước lượng tốt hơn, đáng tin hơn: hãy dùng kết quả có nhiều phép thử nhất
+Call one part x, write the others with it and add them all up	Gọi một phần là x, viết các phần kia theo nó rồi cộng tất cả
+A part would be less than 0	Một phần sẽ nhỏ hơn 0
+given that	biết rằng
+Both A and B	Cả A và B
+Everyone	Tất cả
+In the circles: %s-%s=%s	Trong các vòng: %s-%s=%s
+A+B+C counts the overlaps twice, so take them off: %s-%s=%s	A+B+C tính phần chung hai lần, nên trừ đi: %s-%s=%s
+That leaves out the middle: all three=%s-%s=%s	Như vậy thiếu phần giữa: cả ba=%s-%s=%s
+Still open	Còn chưa biết
+Fill in one more number (0 counts too)	Hãy điền thêm một số (0 cũng tính)
+Nobody outside the circles: type it if there are some	Không có ai ngoài các vòng: hãy gõ nếu có
+not A	không A
+not B	không B
+only A	chỉ A
+only B	chỉ B
+exactly one	đúng một
+all three	cả ba
+not C	không C
+exactly two	đúng hai
+at least two	ít nhất hai
+at least one	ít nhất một
+There is nobody in that group	Không có ai trong nhóm đó
+Those that count	Những người được tính
+Given that: only the %s in %s count, so divide by %s	Biết rằng: chỉ tính %s trong %s, nên chia cho %s
+P(%s, given %s)	P(%s, biết %s)
+equal, so A and B are independent	bằng nhau, nên A và B độc lập
+not equal, so they are not independent	không bằng nhau, nên chúng không độc lập
+Row 1	Hàng 1
+Row 2	Hàng 2
+Row 3	Hàng 3
+Total of all	Tổng tất cả
+Column %d total	Tổng cột %d
+Row %d total	Tổng hàng %d
+Row %d, column %d	Hàng %d, cột %d
+Row 3 is filled in	Hàng 3 đã có số
+Column 3 is filled in	Cột 3 đã có số
+Say 3 below, or clear it	Hãy chọn 3 ở dưới, hoặc xóa nó
+Fill in what the table gives	Hãy điền những gì bảng cho
+column 1	cột 1
+column 2	cột 2
+column 3	cột 3
+row 1	hàng 1
+row 2	hàng 2
+row 3	hàng 3
+The numbers for this are still open	Chưa biết các số cho phần này
+That row or column is empty	Hàng hoặc cột đó trống
+Given that: only %s counts, so divide by its total %s	Biết rằng: chỉ tính %s, nên chia cho tổng %s của nó
+Fill in one more number	Hãy điền thêm một số
+%d cells are still open: one more number is needed	Còn %d ô chưa biết: cần thêm một số
+Choose the probability asked for	Hãy chọn xác suất cần tìm
+the same	như nhau
+Fill in the numbers of set 1	Hãy điền các số của tập 1
+Set 2 is empty	Tập 2 trống
+Fill it in, or pick two from set 1	Hãy điền nó, hoặc lấy hai số từ tập 1
+Set 2 is filled in	Tập 2 đã có số
+Clear it to pick two from set 1	Hãy xóa nó để lấy hai số từ tập 1
+needs two numbers or more	cần từ hai số trở lên
+Fill in the number	Hãy điền số đó
+goes with The same or Different	đi cùng với Giống nhau hoặc Khác nhau
+goes with Add and Exactly	đi cùng với Cộng và Đúng bằng
+Expected number	Số lần dự đoán
+!Two are picked. If more may be, choose Any number	!Lấy hai số. Nếu có thể nhiều hơn, hãy chọn Số bất kì
+Even or odd	Chẵn hoặc lẻ
+Only whole numbers are even or odd	Chỉ số nguyên mới chẵn hoặc lẻ
+The first card is not put back; each pair counted once	Không trả lại thẻ thứ nhất; mỗi cặp tính một lần
+The first is put back; (1, 2) and (2, 1) are two outcomes	Trả lại thẻ thứ nhất; (1, 2) và (2, 1) là hai kết quả
+Pairs from %d: ①%d×%d②2②=%d	Số cặp từ %d: ①%d×%d②2②=%d
+Outcomes: %d×%d=%d	Số kết quả: %d×%d=%d
+and %d more	và %d nữa
+The result is %s %s: %d of them	Kết quả %s %s: có %d
+The result is %s: %d of them	Kết quả %s: có %d
+Ways that count	Số cách thuận lợi
+Ways in all	Tổng số cách
+Only one can be missing	Chỉ được thiếu một
+Fill in the values	Hãy điền các giá trị
+Fill in the frequencies, or none of them	Hãy điền mọi tần số, hoặc không điền số nào
+Leave it empty with frequencies	Khi có tần số thì để trống nó
+Two things are missing	Thiếu hai số
+The mean	Số trung bình
+is that value: any frequency fits	bằng chính giá trị đó: tần số nào cũng phù hợp
+No whole frequency fits	Không tần số nguyên nào phù hợp
+Check the mean and the table	Hãy xem lại số trung bình và bảng
+Call the missing frequency x	Gọi tần số còn thiếu là x
+Sum=%s=%s, and %sx	Tổng=%s=%s, và %sx
+Missing frequency	Tần số còn thiếu
+of the missing value is 0	của giá trị còn thiếu là 0
+%s values, so the total must be %s×%s=%s	%s giá trị, nên tổng phải là %s×%s=%s
+The ones given: %s=%s	Các số đã cho: %s=%s
+Missing: %s-%s=%s	Còn thiếu: %s-%s=%s
+Missing, together	Còn thiếu, cộng lại
+Each, if equal	Mỗi số, nếu bằng nhau
+Missing value	Giá trị còn thiếu
+One value is missing, so the mean is of %s values	Thiếu một giá trị, nên số trung bình là của %s giá trị
+Fill in the mean, and it is found	Hãy điền số trung bình, và sẽ tìm được nó
+Fill in the mean too	Hãy điền cả số trung bình
+Median: the middle one in order, number ①%s+1②2②=%s	Trung vị: số ở giữa khi xếp thứ tự, số thứ ①%s+1②2②=%s
+between %s and %s: %s	giữa %s và %s: %s
+How many values	Có bao nhiêu giá trị
+Lower quartile: number ①%s+1②4②=%s in order: %s	Tứ phân vị dưới: số thứ ①%s+1②4②=%s theo thứ tự: %s
+Upper quartile: number 3×%s=%s: %s	Tứ phân vị trên: số thứ 3×%s=%s: %s
+Lower quartile	Tứ phân vị dưới
+Upper quartile	Tứ phân vị trên
+Interquartile range	Khoảng tứ phân vị
+Each value counted once	Mỗi giá trị tính một lần
+Group 3	Nhóm 3
+Together	Gộp lại
+Fill in each group's number and mean	Hãy điền số lượng và trung bình của mỗi nhóm
+%s: total=%s×%s=%s	%s: tổng=%s×%s=%s
+%s has x: %sx=%s(%s+x)	%s có x: %sx=%s(%s+x)
+A group would not have a whole number	Một nhóm sẽ không có số lượng nguyên
+has fewer than one of the groups	có ít hơn một trong các nhóm
+%s: how many×mean is not the total	%s: số lượng×trung bình không bằng tổng
+Together is not the groups added	Gộp lại không bằng tổng các nhóm
+Clear the one you want	Hãy xóa số cần tìm
+(Don't take the mean of the means: the groups can have different sizes.)	(Đừng lấy trung bình của các trung bình: các nhóm có thể khác số lượng.)
+Fill in where each class ends	Hãy điền chỗ kết thúc của mỗi nhóm
+Fill in where the first class starts	Hãy điền chỗ bắt đầu của nhóm đầu
+must be more than From	phải lớn hơn Từ
+The classes overlap	Các nhóm chồng lên nhau
+Put them in order, each From after the last To	Hãy xếp chúng theo thứ tự, mỗi Từ sau Đến trước đó
+There is a gap between classes	Có khoảng trống giữa các nhóm
+Write 0-9, 10-19 as 0-9.5, 9.5-19.5	Hãy viết 0-9, 10-19 thành 0-9.5, 9.5-19.5
+Fill in the table's classes	Hãy điền các nhóm của bảng
+Only an estimate: all %s in %s could be on one side of %s	Chỉ là ước lượng: cả %s giá trị trong %s có thể ở một phía của %s
+Below	Dưới
+Above	Trên
+More than %s	Lớn hơn %s
+  as a percentage	  theo phần trăm
+Less than %s	Nhỏ hơn %s
+How many more than	Có bao nhiêu lớn hơn
+Fill in one for each class (0 counts too)	Hãy điền một số cho mỗi nhóm (0 cũng tính)
+Midpoint×frequency for each class	Giá trị đại diện×tần số của mỗi nhóm
+%s: midpoint %s, %s×%s=%s	%s: giá trị đại diện %s, %s×%s=%s
+Estimate of the mean	Ước lượng số trung bình
+Modal class	Nhóm chứa mốt
+Modal class: the highest frequency, %s	Nhóm chứa mốt: tần số lớn nhất, %s
+none: a tie	không có: bằng nhau
+Median: number ①%s+1②2②=%s when in order, counting up the frequencies	Trung vị: số thứ ①%s+1②2②=%s khi xếp thứ tự, cộng dồn các tần số
+Median is in the class	Trung vị nằm trong nhóm
+Median is between	Trung vị nằm giữa
+two classes	hai nhóm
+Total frequency	Tổng tần số
+is outside the classes	nằm ngoài các nhóm
+An estimate: the exact values inside each class are not known	Là ước lượng: không biết chính xác các giá trị trong mỗi nhóm
+If a few values are very big or small they pull the mean: then the median is the better average	Nếu vài giá trị rất lớn hoặc rất nhỏ, chúng kéo lệch số trung bình: khi đó trung vị đại diện tốt hơn
+Frequency: points at the midpoints	Tần số: các điểm ở giá trị đại diện
+Fill in the frequency or the cumulative one	Hãy điền tần số hoặc tần số tích lũy
+Cumulative frequency	Tần số tích lũy
+can't go down	không thể giảm
+Frequency and Cumul	Tần số và tích lũy
+don't agree: fill in one of them	không khớp nhau: hãy chỉ điền một trong hai
+Plot at the top end of each class: (	Chấm điểm ở đầu trên của mỗi nhóm: (
+%s, and join them	%s, rồi nối lại
+On the graph: read across at %s, %s and %s	Trên đồ thị: đọc ngang tại %s, %s và %s
+Median, about	Trung vị, khoảng
+Lower quartile, about	Tứ phân vị dưới, khoảng
+Upper quartile, about	Tứ phân vị trên, khoảng
+Interquartile range, about	Khoảng tứ phân vị, gần bằng
+!A curve printed in the question? Read your answers off it: these are about right, from straight lines	!Đề có in sẵn đường cong? Hãy đọc đáp án trên đó: các số này chỉ gần đúng, từ các đoạn thẳng
+%s to %s: width×density=%s=%s	%s đến %s: độ rộng×mật độ=%s=%s
+Frequency and Height	Tần số và chiều cao
+Frequency or Height	Tần số hoặc chiều cao
+Fill in one of them for each class	Hãy điền một trong hai cho mỗi nhóm
+One of them is 0, the other is not	Một số bằng 0, số kia thì không
+The heights don't fit	Các chiều cao không khớp
+Two bars disagree: check them, or clear one	Hai cột không khớp nhau: hãy xem lại, hoặc xóa một
+Frequency density=①frequency②class width②	Mật độ tần số=①tần số②độ rộng nhóm②
+The area shows the frequency. %s: area %s×%s=%s is %s, so 1 of area is ①%s②%s②=%s	Diện tích biểu thị tần số. %s: diện tích %s×%s=%s ứng với %s, nên 1 đơn vị diện tích là ①%s②%s②=%s
+Heights in your own units: scaled by the bar %s	Chiều cao theo đơn vị của bạn: tính tỉ lệ theo cột %s
+Heights taken as frequency density	Lấy chiều cao là mật độ tần số
+%s: frequency=%s×%s=%s	%s: tần số=%s×%s=%s
+%s: frequency	%s: tần số
+height: %s÷%s=%s	chiều cao: %s÷%s=%s
+%s: height	%s: chiều cao
+%s: density	%s: mật độ
+If that is n	Nếu số đó là n
+Fill in from and to	Hãy điền từ và đến
+How many from ... to	Bao nhiêu từ ... đến
+must be inside the classes, in order	phải nằm trong các nhóm, theo thứ tự
+Fill in the part that is n first	Hãy điền phần bằng n trước
+If that is n: from ... to	Nếu số đó là n: từ ... đến
+That part is empty	Phần đó trống
+Only the bars' areas are compared: the total of the class is not needed	Chỉ so sánh diện tích các cột: không cần tổng của lớp
+Fill in the part (How many from, to)	Hãy điền phần đó (Bao nhiêu từ, đến)
+Scaled up	Đã nhân lên
+Total in the histogram	Tổng trong biểu đồ tần số
+is less than the histogram's total	nhỏ hơn tổng của biểu đồ tần số
+Not in the histogram	Không có trong biểu đồ tần số
+Median (an estimate)	Trung vị (ước lượng)
+Frequency density	Mật độ tần số
+Lowest	Nhỏ nhất
+Highest	Lớn nhất
+does not fit the other two	không khớp với hai số kia
+is less than the one before it	nhỏ hơn số trước nó
+Fill in both medians to compare	Hãy điền cả hai trung vị để so sánh
+%s can't be drawn yet: needs %s	Chưa vẽ được %s: cần có %s
+The second	Biểu đồ thứ hai
+The first	Biểu đồ thứ nhất
+Second: draw lines at %s, %s and %s for the box, whiskers to %s and %s	Thứ hai: kẻ vạch tại %s, %s và %s làm hộp, râu đến %s và %s
+First: draw lines at %s, %s and %s for the box, whiskers to %s and %s	Thứ nhất: kẻ vạch tại %s, %s và %s làm hộp, râu đến %s và %s
+To draw lines at %s, %s and %s for the box, whiskers to %s and %s	Để vẽ: kẻ vạch tại %s, %s và %s làm hộp, râu đến %s và %s
+TOOLS: Graph draws it	TOOLS: Đồ thị sẽ vẽ nó
+Fill in the five values, or the range or IQR	Hãy điền năm giá trị, hoặc khoảng biến thiên hoặc IQR
+A quarter (25 %) of the data is in each part: half (50 %) is in the box, between the quartiles	Mỗi phần có một phần tư (25 %) số liệu: một nửa (50 %) ở trong hộp, giữa hai tứ phân vị
+Medians: %s in both, so on average the %s are the same	Trung vị: %s ở cả hai, nên tính trung bình thì %s như nhau
+Median: first %s, second %s. On average the %s in the first are %s	Trung vị: thứ nhất %s, thứ hai %s. Tính trung bình thì %s ở thứ nhất %s
+%s: %s in both, so the %s are equally spread out	%s: %s ở cả hai, nên %s phân tán như nhau
+%s: first %s, second %s. The %s in the %s are more consistent (less spread out)	%s: thứ nhất %s, thứ hai %s. %s ở %s đồng đều hơn (ít phân tán hơn)
+To compare the spread fill in both quartiles, or the ranges	Để so sánh độ phân tán hãy điền cả hai tứ phân vị, hoặc khoảng biến thiên
+Higher median	Trung vị lớn hơn
+More consistent	Đồng đều hơn
+Say it with the question's own words: write the names of the two groups for first and second	Hãy viết bằng lời của đề: ghi tên hai nhóm thay cho thứ nhất và thứ hai
+Needs all five values	Cần đủ năm giá trị
+is not possible	không thể có
+Fill in the numbers or the angles	Hãy điền các số hoặc các góc
+The total, or row 1 minus row 2	Tổng, hoặc hàng 1 trừ hàng 2
+They add up to more than 360 °	Chúng có tổng lớn hơn 360 °
+Row 1 must have the bigger angle	Hàng 1 phải có góc lớn hơn
+Total=%s, each angle=①number②%s②×360	Tổng=%s, mỗi góc=①số②%s②×360
+Percentages: for the numbers type the total or one of them	Phần trăm: để tìm các số hãy gõ tổng hoặc một trong số đó
+Type the total, or a row with both	Hãy gõ tổng, hoặc một hàng có cả hai
+The angles add up to more than 360°	Các góc có tổng lớn hơn 360°
+The rows are more than the total	Các hàng lớn hơn tổng
+The angles add up to %s °, not 360	Các góc có tổng %s °, không phải 360
+A number and its angle don't fit the others	Một số và góc của nó không khớp với các hàng khác
+To the nearest whole one: %s	Đến số nguyên gần nhất: %s
+Fill in three of the four	Hãy điền ba trong bốn số
+can't be more than were marked or caught	không thể lớn hơn số đã đánh dấu hoặc bắt được
+is less than were caught	nhỏ hơn số bắt được
+The marked fraction is the same in the sample and in all of them	Tỉ lệ có dấu trong mẫu và trong tất cả là như nhau
+An estimate. Assumed: none born, died, came or left in between	Là ước lượng. Giả sử: không có sinh, chết, đến hay đi trong khoảng đó
+Assumed: the marks stay on, and the marked ones have mixed in with the rest	Giả sử: dấu không mất, và những con có dấu đã trộn đều với số còn lại
+Fill in the groups	Hãy điền các nhóm
+is less than the groups added up	nhỏ hơn tổng các nhóm
+is more than there are	lớn hơn số hiện có
+Fraction sampled=①%s②%s②	Tỉ lệ lấy mẫu=①%s②%s②
+Fill in the sample size, or one group's sample	Hãy điền cỡ mẫu, hoặc mẫu của một nhóm
+must be more than 0, and not more than the group	phải lớn hơn 0, và không lớn hơn nhóm
+A sample is not the same fraction of its group	Có mẫu không cùng tỉ lệ với nhóm của nó
+Group %d	Nhóm %d
+Group %d: %s×%s=%s	Nhóm %d: %s×%s=%s
+Group %d in the sample	Nhóm %d trong mẫu
+!They add up to %d: %d must go %s	!Chúng có tổng %d: %d phải làm tròn %s
+Rounded to whole numbers: they add up to %s	Làm tròn thành số nguyên: chúng có tổng %s
+Stratified: each group has the same share of the sample as of everyone; inside a group pick at random	Phân tầng: mỗi nhóm chiếm phần trong mẫu bằng phần trong tất cả; trong mỗi nhóm thì chọn ngẫu nhiên
+Index number=①value now②value in the base year②×100	Chỉ số=①giá trị hiện nay②giá trị năm gốc②×100
+Value now=①%s②100②×%s=%s	Giá trị hiện nay=①%s②100②×%s=%s
+100: no change since the base year	100: không thay đổi so với năm gốc
+%s since the base year: %s %s %	%s so với năm gốc: %s %s %
+an increase of	tăng
+a decrease of	giảm
+Everyone has the same chance to be	Mọi người có cơ hội được chọn
+   picked	   như nhau
+Number them all, use random numbers	Đánh số tất cả, dùng số ngẫu nhiên
+Some had no chance to be picked: only one	Có người không thể được chọn: chỉ một
+   place, floor, time, day or age	   nơi, tầng, giờ, ngày hoặc tuổi
+It is too small	Mẫu quá nhỏ
+People chose themselves: only some reply	Người ta tự chọn mình: chỉ vài người đáp
+One group is a bigger share of the sample	Một nhóm chiếm phần trong mẫu lớn hơn
+   than of everyone, so it counts too much	   trong tất cả, nên được tính quá nhiều
+If that group says yes more often, the	Nếu nhóm đó trả lời có nhiều hơn, thì
+   estimate for everyone is too high	   ước lượng cho tất cả bị quá cao
+The one from the most trials: more	Số từ nhiều phép thử nhất: càng nhiều
+   trials, closer to the true probability	   phép thử, càng gần xác suất thật
+Add all the results together, use them	Cộng mọi kết quả lại, dùng
+   all	   tất cả
+For a better estimate n must be greater	Để ước lượng tốt hơn, n phải lớn hơn
+Relative frequency x trials is a count	Tần suất x số phép thử là một số đếm
+   it must be a whole number	   nó phải là số nguyên
+The sample is typical of everyone	Mẫu đại diện cho tất cả
+Positive: as one goes up, so does the	Dương: cái này tăng thì cái kia
+   other	   cũng tăng
+Negative: as one goes up, the other goes	Âm: cái này tăng thì cái kia
+   down	   giảm
+None: no pattern in the points	Không có: các điểm không theo quy luật
+Strong: the points are close to a line	Mạnh: các điểm gần một đường thẳng
+Say it with the names on the axes	Hãy viết bằng tên ghi trên các trục
+Straight, through the middle of the	Thẳng, đi qua giữa các
+   points, about as many above it as below	   điểm, số điểm trên và dưới gần bằng nhau
+Only if the points lie close to a line	Chỉ khi các điểm gần một đường thẳng
+   Points on a curve: no straight line	   Điểm theo đường cong: không vẽ thẳng
+One point far away from the pattern of	Một điểm nằm xa quy luật của
+   all the others	   các điểm khác
+Inside the data: reliable	Trong khoảng số liệu: đáng tin
+Outside the data (extrapolation): not	Ngoài khoảng số liệu (ngoại suy): không
+   reliable, the pattern may not go on	   đáng tin, quy luật có thể không còn đúng
+How much y changes when x goes up by 1	y thay đổi bao nhiêu khi x tăng 1
+One need not make the other happen	Cái này không nhất thiết gây ra cái kia
+Mean: uses every value, but a few very	Trung bình: dùng mọi giá trị, nhưng vài
+Median: better with extreme values	Trung vị: tốt hơn khi có giá trị rất lớn
+Mode: the only one for words (colours)	Mốt: cách duy nhất cho chữ (màu sắc)
+Mean for each day: count the days open	Trung bình mỗi ngày: chỉ đếm ngày
+   only. Fewer days, higher mean	   mở cửa. Ít ngày hơn, trung bình cao hơn
+1 The higher median (or mean): on average	1 Trung vị (hoặc trung bình) lớn hơn:
+   its ... are higher	   tính trung bình thì ... cao hơn
+2 The smaller interquartile range (or	2 Khoảng tứ phân vị (hoặc khoảng biến
+   range): its ... are more consistent, less	   thiên) nhỏ hơn: ... đồng đều hơn, ít
+   spread out	   phân tán hơn
+A quarter of the data is below the lower	Một phần tư số liệu dưới tứ phân vị
+   quartile, a quarter above the upper one	   dưới, một phần tư trên tứ phân vị trên
+   Half (50 %) is between them	   Một nửa (50 %) nằm giữa chúng
+A share is the top minus the bottom of	Một phần là đầu trên trừ đầu dưới của
+Totals not known: you cannot tell which	Không biết tổng: không biết được số
+   number is bigger, only which share	   nào lớn hơn, chỉ biết phần nào lớn hơn
+The scale goes up in unequal steps, or	Thang chia không đều, hoặc
+   does not start at 0	   không bắt đầu từ 0
+No title, no labels on the axes	Không có tên, không ghi tên các trục
+Bars with different widths or gaps	Các cột khác độ rộng hoặc khoảng cách
+Frequency polygon: points not at the	Đa giác tần số: điểm không ở
+   middle of each class; last point joined	   chính giữa mỗi nhóm; điểm cuối nối
+   to the first	   với điểm đầu
+Cumulative frequency: points not at the	Tần số tích lũy: điểm không ở
+Histogram: height not frequency / width	Biểu đồ tần số: cao không bằng tần số / rộng
+The values inside a class are not known	Không biết các giá trị trong nhóm
+   the mean is an estimate, and all of a	   trung bình là ước lượng, và cả một
+Type A, B, C: one row for each colour. Total in the bag: only if the question gives it	Loại A, B, C: mỗi màu một hàng. Tổng số trong túi: chỉ khi đề cho
+One red and two blue: write 1 and 2 under Wanted, then Find: The Wanted column	Một đỏ và hai xanh: ghi 1 và 2 ở Cần tìm, rồi Tìm: Cột Cần tìm
+x red counters: x lots 1. 2x+3: how many 3, x lots 2	x viên đỏ: x phần 1. 2x+3: bao nhiêu 3, x phần 2
+If the probability is given it finds x, with the quadratic	Nếu cho xác suất, máy tìm x bằng phương trình bậc hai
+Cards 1 to 9, total even: A how many are even, B how many are odd	Thẻ 1 đến 9, tổng chẵn: A có bao nhiêu số chẵn, B có bao nhiêu số lẻ
+Along the branches multiply, between them add. Each pair of branches adds up to 1	Dọc theo nhánh thì nhân, giữa các nhánh thì cộng. Mỗi cặp nhánh có tổng 1
+At least one is 1 - neither	Ít nhất một là 1 - không lần nào
+Leave P(second) if not empty when the first makes no difference (independent)	Để trống P(lần 2) nếu lần 1 không, khi lần 1 không ảnh hưởng (độc lập)
+Counters from a bag: Picking Counters	Lấy viên từ túi: Lấy vật từ túi
+One row for each outcome. 2x: x lots 2. 2x-0.1: probability -0.1, x lots 2	Mỗi kết quả một hàng. 2x: x phần 2. 2x-0.1: xác suất -0.1, x phần 2
+Blue twice as likely as green: x lots 2 and 1. A ratio 5:4 of what is left: x lots 5 and 4	Xanh dương có khả năng gấp đôi xanh lá: x phần 2 và 1. Tỉ lệ 5:4 của phần còn lại: x phần 5 và 4
+24 yellow with probability 0.16: put yellow in row 1 and 24 in How many in row 1	24 viên vàng với xác suất 0.16: ghi vàng ở hàng 1 và 24 ở Có bao nhiêu ở hàng 1
+Relative frequency = times it happened / trials	Tần suất = số lần xảy ra / số phép thử
+Expected number = probability x trials	Số dự đoán = xác suất x số phép thử
+More trials give a better estimate of the probability	Nhiều phép thử hơn cho ước lượng xác suất tốt hơn
+Fair: every outcome has the same chance, 1/6 for a dice, 1/2 for a coin	Cân đối: mọi kết quả đồng khả năng, 1/6 với xúc xắc, 1/2 với đồng xu
+The upside-down U sign is and: in both. The U sign is or: in one of them or in both. A' is not A	Dấu U úp ngược là và: thuộc cả hai. Dấu U là hoặc: thuộc một trong hai hoặc cả hai. A' là không A
+8 use A and B but not C: the row A and B, not C	8 người dùng A và B nhưng không C: hàng A và B, không C
+All 20 who use C also use A or B: Only C is 0	Cả 20 người dùng C cũng dùng A hoặc B: Chỉ C là 0
+Given that A: only those in A count, divide by A	Biết A: chỉ tính những người thuộc A, chia cho A
+Every row and every column adds up to its total	Mỗi hàng và mỗi cột cộng lại bằng tổng của nó
+Given that: only that row or column counts, divide by its total	Biết rằng: chỉ tính hàng hoặc cột đó, chia cho tổng của nó
+All the pairs, one by one: the ones that count over all of them	Mọi cặp, lần lượt từng cặp: số cặp thuận lợi trên tổng số cặp
+Two dice: 1 to 6 in both sets	Hai xúc xắc: 1 đến 6 ở cả hai tập
+Two cards from one set without putting back: Two from set 1	Hai thẻ từ một tập, không trả lại: Hai từ tập 1
+To compare two games work out each probability and compare them as decimals	Để so sánh hai trò chơi: tính từng xác suất rồi so sánh dạng số thập phân
+A value is missing and the mean is given: type the others and the mean	Thiếu một giá trị và đã cho trung bình: hãy gõ các số kia và trung bình
+A frequency is missing: leave it empty and type the mean	Thiếu một tần số: để trống nó và gõ trung bình
+Mean x how many = total	Trung bình x số lượng = tổng
+How many x mean = total. The totals add up, the means don't	Số lượng x trung bình = tổng. Các tổng thì cộng được, các trung bình thì không
+A new person joins: group 1 the old ones, group 2 how many 1	Có người mới vào: nhóm 1 là người cũ, nhóm 2 số lượng 1
+Someone leaves: Together is everyone, group 1 the ones who stay, group 2 how many 1	Có người rời đi: Gộp lại là tất cả, nhóm 1 là người ở lại, nhóm 2 số lượng 1
+The middle of each class x its frequency, added up, then divided by the total frequency	Giá trị đại diện của mỗi nhóm x tần số, cộng lại, rồi chia cho tổng tần số
+From can stay empty after the first row: it is the last To	Sau hàng đầu có thể để trống Từ: nó là Đến trước đó
+TOOLS, Graph on the result: the frequency polygon	TOOLS, Đồ thị ở kết quả: đa giác tần số
+Grouped Mean	TB ghép nhóm
+Plot at the top end of each class, not the middle	Chấm điểm ở đầu trên của mỗi nhóm, không phải ở giữa
+Median: read across at half of the total. Quartiles: at a quarter and three quarters	Trung vị: đọc ngang tại một nửa tổng. Tứ phân vị: tại một phần tư và ba phần tư
+More than: the total minus what you read at that value	Lớn hơn: tổng trừ số đọc được tại giá trị đó
+Cumulative Freq	Tần số tích lũy
+Frequency density = frequency / class width. Frequency = width x density: the area of the bar	Mật độ tần số = tần số / độ rộng nhóm. Tần số = độ rộng x mật độ: diện tích của cột
+No scale on the drawing: type the heights in cm or squares, and the frequency of one bar you know	Hình vẽ không có thang chia: hãy gõ chiều cao theo cm hoặc số ô, và tần số của một cột đã biết
+A part of a class: its width x the density	Một phần của nhóm: độ rộng của nó x mật độ
+Type what the question gives; the rest is worked out. Upper quartile = lower quartile + interquartile range	Hãy gõ những gì đề cho; phần còn lại máy tính. Tứ phân vị trên = tứ phân vị dưới + khoảng tứ phân vị
+A second box plot: the column Second. Then it compares them	Biểu đồ hộp thứ hai: cột Thứ hai. Khi đó máy so sánh chúng
+Half of the data is in the box, a quarter in each whisker	Một nửa số liệu ở trong hộp, mỗi râu có một phần tư
+Angle = number / total x 360. Measure the angles if they are not given	Góc = số / tổng x 360. Hãy đo các góc nếu đề không cho
+Numbers to draw it: type only the numbers	Số liệu để vẽ: chỉ gõ các số
+A sample scaled up to a crowd: the angles and the total of the crowd. It assumes the sample is typical	Nhân mẫu lên thành đám đông: các góc và tổng của đám đông. Giả sử mẫu có tính đại diện
+Marked / all = marked in the sample / sample	Đã đánh dấu / tất cả = có dấu trong mẫu / mẫu
+It assumes that none were born, died, came or left, that marks stay on and that they mixed again	Giả sử không có sinh, chết, đến hay đi, dấu không mất và chúng đã trộn đều lại
+Each group: its number / all x the sample size	Mỗi nhóm: số lượng của nó / tất cả x cỡ mẫu
+The base year is 100. 108 is 8 % more than then, 95 is 5 % less	Năm gốc là 100. 108 là cao hơn khi đó 8 %, 95 là thấp hơn 5 %
+Sample Estimates	Ước lượng từ mẫu
+Charts and Averages	Biểu đồ và số trung bình
+Chart Averages	Trung bình biểu đồ
+Averages and Charts	Số trung bình và biểu đồ
+Averages, Charts	Trung bình, biểu đồ
