@@ -104,6 +104,32 @@ static bool stack_make(void)
 
 bool py_live(void) { return live(); }
 
+/* V210PARTERR: HOME leaves the interpreter as it is, with its megabyte, until another app opens; a form opened from HOME's search is none, and
+   Further Maths found no memory. What it holds is the core's to free: its part may be closed. The Shell keeps its lines and starts anew at the
+   next one (python.c, shell_line). Not a script that waits at input() */
+char *mpy129_heap;
+uint8_t *mpy129_pystack;
+int mpy129_heap_n;
+unsigned py_held(void) { return on && plus && mpy129_heap && !py_waiting && os_cur_app != 12 ? (unsigned)mpy129_heap_n + (canvas ? DRAW_W * DRAW_H * 2 : 0) : 0; }
+bool py_give(void)
+{
+    if(!py_held()) return false;
+    free(mpy129_heap);
+    free(mpy129_pystack);
+    mpy129_heap = NULL;
+    mpy129_pystack = NULL;
+    free(canvas);           /* MEMKEEP: a drawing's 150 KB went on being held */
+    canvas = NULL;
+    on = py_drawn = false;
+#ifndef M2_HOST
+    if(stack) kfree(stack);
+    stack = NULL;
+#endif
+    PART_FORGET(pyplus);
+    PART_FORGET(numpy);
+    return true;
+}
+
 /* V200REAL: a script that can't start says in CG100P.LOG which piece of memory it was, and how large (elog.h adds what there is) */
 static bool refused(char const *what)
 {

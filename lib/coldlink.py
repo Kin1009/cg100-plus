@@ -377,10 +377,10 @@ def link(z):
     if part_file:
         if len(part_table(z)) > 32: sys.exit('coldlink: %d packs in parts, and parts.c has room for 32 (PARTS_MAX)' % len(part_table(z)))
         a += ['    .global _part_list, _part_set', '_part_list:']
-        a += ['    .long _late_%s, part_n%d, part_t%d, %d, %d, %d, %d, %d, _vars_%s_ram, _vars_%s_end' % (n, i, i, at, raw, len(d), word_sum(d), users(n), n, n) for i, (n, f, at, raw, d) in enumerate(part_table(z))] + ['    .long 0']
+        a += ['    .long _late_%s, part_n%d, part_t%d, %d, %d, %d, %d, %d, _vars_%s_ram, _vars_%s_end, part_b%d' % (n, i, i, at, raw, len(d), word_sum(d), users(n), n, n, i) for i, (n, f, at, raw, d) in enumerate(part_table(z))] + ['    .long 0']
         a += ['_part_set: .asciz "CGSET:%s"' % set_id(z)]
         info = note().get('parts', {})
-        for i, (_, f, *_) in enumerate(part_table(z)): a += ['part_n%d: .asciz "%s"' % (i, f), 'part_t%d: .asciz "%s"' % (i, info.get(f, {}).get('title', f))]
+        for i, (n, f, *_) in enumerate(part_table(z)): a += ['part_b%d: .asciz "%s"' % (i, n), 'part_n%d: .asciz "%s"' % (i, f), 'part_t%d: .asciz "%s"' % (i, info.get(f, {}).get('title', f))]
         a += ['    .balign 4']
     fixed, texts = kept(keep_list)
     a += fixed

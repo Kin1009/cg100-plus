@@ -17,6 +17,7 @@
 #include "os.h"
 #include "elog.h"
 #include "giac_run.h"
+#include "parts.h"
 #include "batlog.h"                     /* os_rtc_s() */
 #include "osfont.h"
 #include "lang.h"
@@ -243,6 +244,19 @@ static void record(char const *what)
 }
 
 void elog_error(char const *what) { record(what); }
+/* (V210PARTERR: also when the reading of its file was noted at this key: this says which part, and that is what counts) */
+void elog_part(char const *file, char const *block, int why, int got, int of, uint32_t sum, uint32_t want)
+{
+    char t[128];
+    int n = snprintf(t, sizeof t, "part %s, block %s: ", file, block);
+    if(why == PART_MEMORY) snprintf(t + n, sizeof t - n, "no memory, %d bytes", of);
+    else if(why == PART_OTHER) snprintf(t + n, sizeof t - n, "of another version");
+    else if(got != of) snprintf(t + n, sizeof t - n, "damaged: cut short, %d of %d bytes", got, of);
+    else if(sum != want) snprintf(t + n, sizeof t - n, "damaged: sum %08X, not %08X", (unsigned)sum, (unsigned)want);
+    else snprintf(t + n, sizeof t - n, "damaged: does not unpack");
+    this_key = false;
+    record(t);
+}
 
 void elog_message(char const *l1, char const *l2)
 {

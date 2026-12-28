@@ -163,7 +163,11 @@ def emu():
         # next to nothing left: everything that could be closed for it is closed, and the rest is in use
         k = ('Light', 0)
         ready = os.path.join(A.WORK, 'ready.state')
-        A.drv('load=' + ST[k], *P('9', 1200), *P(CONE), *GO, *P(AGAIN), 'save=' + ready)
+        # (V210PARTERR: animations off, for their kept pictures are given back too: with them there is a picture even with nothing left)
+        bare = A.installed('g3b-bare', {'THEME': THEMES[k[0]], 'ANGLE': 1, 'LINES': k[1], 'HOMEQ': 1, 'MENUANIM': 0, 'full': 1}, g3a=g3a)
+        A.drv('load=' + bare, *P('9', 1200), *P(CONE), *GO, *P(AGAIN),
+              # (V210PACK: Casio's other apps, which HOME opened ahead: they would be closed for the memory's sake, so there was never nothing left)
+              *['call=%x@%x:' % (A.sym('parts_close_one'), A.sym('key_wait_timeout'))] * 14, 'save=' + ready)
         o = A.drv('load=' + ready, 'peek=%x:%d' % (HEAP, 0x5F0000))
         heap = bytes.fromhex(re.search(r'^peek \w+ ((?:[0-9a-f]{2} )+)', o, re.M).group(1))
         KEEP = [400000, 200000, 150000, 110000, 80000, 70000, 65000, 60000, 57500, 55000, 52500, 50000, 45000, 40000, 20000, 6000]

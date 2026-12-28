@@ -1258,6 +1258,7 @@ static void draw_screen(void)
 
 static void error_popup(char const *msg)
 {
+    if(part_told) return;       /* V210PARTERR */
     draw_screen();
     popup_dim();
     anim_shake();
@@ -1984,6 +1985,17 @@ static void entry_free(entry_t *h)
     m2_free(h->filled);
     h->ans = h->filled = NULL;
     h->nwork = 0;
+}
+
+/* MEMKEEP: what the history keeps of a line, without the places it was built in */
+static void entry_fit(entry_t *h)
+{
+    m2_fit(h->expr);
+    m2_fit(h->res);
+    m2_fit(h->exact);
+    m2_fit(h->ans);
+    m2_fit(h->filled);
+    for(int i = 0; i < h->nwork; i++) m2_fit(h->work[i]);
 }
 
 static void clear_history(void)
@@ -3207,6 +3219,7 @@ static int evaluate(expr_t *e_line, entry_t *h, bool fresh, bool active, bool *m
     }
     if(matwin) *matwin = matres && (matval.kind == EVK_MAT || matval.kind == EVK_VCT) && res->it[0].kind != IT_GRID;
     if(matwin && matres && lst_big(&matval)) *matwin = true;     /* LST1: "List Result" */
+    entry_fit(h);
     return 0;
 }
 

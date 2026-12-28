@@ -23,9 +23,18 @@
 #define PYSTACK (mpy_pystack * (int)(sizeof(void *) / 4))
 #define STACK_MAX ((MPY_STACK - 4096) * (sizeof(void *) / 4))
 
-static char *heap;
-static int heap_n;
-static uint8_t *pystack;
+/* (py_run.c has them: it can give them back while this part is closed) */
+extern char *mpy129_heap;
+extern int mpy129_heap_n;
+extern uint8_t *mpy129_pystack;
+#ifndef __sh__          /* (the PC's test programs have the interpreter without py_run.c) */
+__attribute__((weak)) char *mpy129_heap;
+__attribute__((weak)) int mpy129_heap_n;
+__attribute__((weak)) uint8_t *mpy129_pystack;
+#endif
+#define heap mpy129_heap
+#define heap_n mpy129_heap_n
+#define pystack mpy129_pystack
 static char *stack_top;
 static bool err_out;
 void mpy129_files_settle(char const *path);

@@ -72,6 +72,7 @@ void anim_step_free(void)
     step = NULL;
     step_on = false;
 }
+int anim_step_held(void) { return step ? DWIDTH * DHEIGHT * 2 : 0; }
 /* pixels that went to the panel past the steps */
 void anim_note(int x0, int y, int n, uint16_t const *s) { if(step && step_ok[y]) memcpy(step + DWIDTH * y + x0, s, n * 2); }
 

@@ -57,6 +57,8 @@ enum { PY_DONE, PY_INPUT };
 bool py_start(void);                    /* a fresh interpreter; false: no memory */
 void py_stop(void);
 bool py_live(void);
+bool py_give(void);                     /* parts.c, shut_one: memory is short and another app or form needs it: the scripts' megabyte given back */
+unsigned py_held(void);                 /* ... its bytes, 0: it is in use */
 /* a line of the Shell; PY_INPUT: input() waits for py_answer (NULL: AC) */
 int py_run_line(char const *line);
 int py_answer(char const *s);

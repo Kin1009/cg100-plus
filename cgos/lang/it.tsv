@@ -567,6 +567,7 @@
 %s is at most 1: a + %s = %s, a = %s	%s è al massimo 1: a + %s = %s, a = %s
 %s is below %s: nothing to pay	%s è sotto %s: nulla da pagare
 %s is between %s and %s	%s è tra %s e %s
+%s is damaged	%s: file danneggiato
 %s is in both: make its number the same	%s è in entrambi: rendere uguale il suo numero
 %s is in it, %s is not	%s è incluso, %s no
 %s is in it, %s is not: x can be as near to it as you like, %s ...	%s è incluso, %s no: x può avvicinarsi quanto si vuole, %s ...
@@ -2044,6 +2045,8 @@
 > < ≥ ≤ |x|: SHIFT CATALOG, then the list	> < ≥ ≤ |x|: SHIFT CATALOG, poi l'elenco
 >1, not possible	>1, impossibile
 ? Find this	? Trova
+A-level Maths is damaged:\n%s	A-level Maths: file danneggiato\n%s
+Repair it with Casio Unlocked	Ripararlo con Casio Unlocked
 [CATALOG]: Search	[CATALOG]: Cerca
 A (reactant)	A (reagente)
 A 0 for each: %s	Uno 0 per ognuno: %s

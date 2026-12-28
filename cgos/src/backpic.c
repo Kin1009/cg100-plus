@@ -7,13 +7,15 @@
 #include "os.h"
 #include "backpic.h"
 #include "explorer.h"
+#include "parts.h"
 #include "settings.h"
 #include "theme.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
-static uint16_t *shown;                 /* what theme.c has, or NULL */
+static uint16_t *back_px;               /* what theme.c has, or NULL */
+static bool reading, gave;              /* its file is being read into it; it was given to a part */
 bphead_t back_head;                     /* the file's; magic 0: there is none */
 bool back_head_read;
 
@@ -40,22 +42,41 @@ int back_file_write(int at, void const *p, int n) { return file_write_part(BP_FI
 void back_none(void)
 {
     theme_back(NULL, 0);
-    free(shown);
-    shown = NULL;
+    free(back_px);
+    back_px = NULL;
+    gave = false;
+}
+
+int back_held(void) { return back_px && !reading ? BP_BYTES : 0; }
+bool back_give(void)
+{
+    if(!back_held()) return false;
+    back_none();
+    return gave = true;
+}
+bool back_again(void)
+{
+    if(!gave || !parts_spare_room(BP_BYTES + 65536)) return false;      /* (and some for what reads it) */
+    gave = false;
+    back_load();
+    return true;
 }
 
 void back_load(void)
 {
     if(PIC_ON && os_extras) back_head_get();
-    if(!PIC_ON || !os_extras || !theme_cur || !back_head.magic) { if(shown) back_none(); return; }
-    uint16_t *px = shown ? shown : malloc(BP_BYTES);
+    if(!PIC_ON || !os_extras || !theme_cur || !back_head.magic) { if(back_px) back_none(); return; }
+    uint16_t *px = back_px ? back_px : malloc(BP_BYTES);
     if(!px) return;
-    shown = px;
+    back_px = px;
+    gave = false;
+    reading = true;                     /* (reading takes memory too: not this) */
     bool ok = true;
     for(int at = 0; at < BP_BYTES && ok; at += BP_PART) {
         int n = BP_BYTES - at < BP_PART ? BP_BYTES - at : BP_PART;
         ok = file_read_part(BP_FILE, (int)sizeof back_head + at, (uint8_t *)px + at, n) == n;
     }
+    reading = false;
     if(ok && back_sum(px) == back_head.sum) theme_back(px, set_v[SI_BACKPIC] >> 1);
     else back_none();
 }

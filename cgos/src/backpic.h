@@ -5,6 +5,11 @@
 /* the picture shown as the settings and the theme say, or taken away. After theme_set (which takes it away), and never at every key:
    it reads a file */
 void back_load(void);
+/* MEMKEEP: its bytes if a part that finds no memory can have them, and that done (parts.c). back_again: HOME has it again, when there is
+   room; true: it was read, and all of the screen is to be drawn */
+int back_held(void);
+bool back_give(void);
+bool back_again(void);
 /* the row's value: "Off", or the picture's name */
 char const *back_name(void);
 /* Picture Level: its row is there while a picture is on */
