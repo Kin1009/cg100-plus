@@ -252,7 +252,7 @@ v200kin173test 225 0 19
 v200kinbigtest 7248 0 4
 v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
-v200langtexttest 43 118 78 image
+v200langtexttest 48 143 49 image
 v200notefindtest 48 0 5
 v200onbtest 394 0 26
 v200paperstest 97 0 6
