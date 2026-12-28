@@ -48,6 +48,7 @@ extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_ho
 #include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
+#include "backpic.h"
 
 
 #define COLS 4
@@ -598,6 +599,7 @@ static int home_pick(void)
     bool alpha = false;         /* ALPHA was the last key */
     while(1) {
         cas_free();
+        if(back_again()) was = -1;  /* MEMKEEP */
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
         if(was >= 0 && was_scroll == scroll && !OS_SLOW) cells(was);
         else draw();

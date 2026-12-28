@@ -302,7 +302,8 @@ v210numpyemutest 24 24
 v210notestest 157 157
 v210notesemutest 9 9
 v210landtest 22 22
-backpictest 4993 4993
+backpictest 4997 4997
+memkeeptest 11 11
 v210recvtest 239 239
 v210viewtest 108 108
 v211usbtest 320 320

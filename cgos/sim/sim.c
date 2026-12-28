@@ -1955,6 +1955,7 @@ static int sim_key(void)
         if(textlog) fprintf(stderr, "KEY %s\n", k);
         if(*k == '!') k++;
         if(!strcmp(k, "IDLE")) { os_save_now(); continue; }     /* SAVE1: a pause in the keys (keywait.c) */
+        if(!strcmp(k, "LOWMEM")) { back_give(); continue; }     /* MEMKEEP: a part found no memory and took the Background's picture (parts.c, shut_one) */
         if(!strncmp(k, "PAUSE=", 6)) { pause_tok = atol(k + 6); return SIM_PAUSE; }   /* BAT1 */
         if(!strcmp(k, "BLINK")) {               /* INP2: the shared blink (math2d.h); nothing blinks: nothing happens */
             if(m2_blink_live()) m2_blink_set(!m2_blink.off);

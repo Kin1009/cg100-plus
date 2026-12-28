@@ -5,6 +5,8 @@
 #include "subject.h"
 #include "notes.h"
 #include "elog.h"
+#include "formio.h"
+#include "backpic.h"
 #include "menuanim.h"
 #include "memroom.h"
 #include "theme.h"
@@ -29,10 +31,10 @@ static __attribute__((unused)) void can_not(char const *title, int why, void (*b
 {
     void popup_message(char const *l1, char const *l2, void (*behind)(void));
     static char t[48];
-    if(part_told) return;
+    if(part_told && !FIO_ON) return;
     snprintf(t, sizeof t, why == PART_DAMAGED ? "%s is damaged" : "Can't open %s", title);
     popup_message(t, why == PART_DAMAGED ? PART_REPAIR : part_why(why), behind);
-    part_told = true;           /* (after it: the message waits for a key itself) */
+    part_told = !FIO_ON;        /* (after it: the message waits for a key itself; whoever fills a form in gets the first words said: formio.h) */
 }
 
 #ifdef CG_LATE_TEST
@@ -245,7 +247,7 @@ static void shut(int i)
 }
 
 /* the open part used least recently that nothing runs in; false: there is none */
-static bool shut_one(int keep)
+static bool shut_idle(int keep)
 {
     int best = -1;
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++)
@@ -253,8 +255,17 @@ static bool shut_one(int keep)
     uint32_t when;
     if(giac_idle(&when) && (best < 0 || when < open_[best].used)) { giac_close(); return true; }
     if(best >= 0) shut(best);
-    /* V210PARTERR: then the pictures the screen keeps, and what a script left */
-    return best >= 0 || theme_give() || anim_give() || py_give();
+    return best >= 0;
+}
+/* V210PARTERR: then the pictures the screen keeps (MEMKEEP: the Background too), and what a script left */
+static bool shut_one(int keep) { return shut_idle(keep) || theme_give() || anim_give() || back_give() || py_give(); }
+/* MEMKEEP: room for something that is nice to have: only parts are closed for it, nothing else is given up. false: there is none */
+bool parts_spare_room(uint32_t size)
+{
+    mem_area_t a;
+    if(!mem_big(&a)) return false;
+    while(a.largest < size) if(!shut_idle(-1) || !mem_big(&a)) return false;
+    return true;
 }
 
 static void *room(uint32_t size, int keep)
@@ -270,7 +281,7 @@ uint32_t parts_idle(void)
     for(int i = 0; i < PARTS_MAX && part_list[i].pack; i++) if(open_[i].raw && !busy(&part_list[i])) n += (uint32_t)part_list[i].len;
     uint32_t when;
     if(giac_idle(&when)) n += giac_held();      /* (V200GIAC: shut_one closes it too) */
-    return n + (uint32_t)(theme_held() + anim_held()) + py_held();
+    return n + (uint32_t)(theme_held() + anim_held() + back_held()) + py_held();
 }
 int parts_open_names(char *t, int size)
 {
@@ -319,13 +330,8 @@ static int open_part(int i)
     part_t const *q = &part_list[i];
     uint32_t size = ((uint32_t)q->len + PAGE - 1) & ~(uint32_t)(PAGE - 1);
     uint32_t at = (uint32_t)(q->len + (q->zlen >> 8) + 64 - q->zlen + 3) & ~3u, all = at + (uint32_t)q->zlen;
-    /* V200DIM: the variables of every part at the first opening of any, side by side while the memory is still empty. Taken one by one,
-       those of a part opened late lay in the place A-level Maths had left, and its 1.5 MB fitted nowhere any more: "Not enough memory" */
-    static bool all_vars;
-    if(!all_vars) {
-        all_vars = true;
-        for(int k = 0; k < PARTS_MAX && part_list[k].pack; k++) if(k != i) vars(k);
-    }
+    /* (V200DIM took the variables of every part at the first opening of any, 246 KB, as one taken later lay in the way of a part in one block.
+       V210PARTERR: it can be in several now, and nobody pays for what isn't opened) */
     uint32_t const most = all > size ? all : size;
     uint8_t *raw = NULL, *io = NULL;
     if(vars(i)) while(1) {
@@ -543,6 +549,7 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void))
 bool part_need(late_t const *p) { (void)p; return true; }
 void parts_make_room(uint32_t size) { (void)size; }
 bool parts_close_one(void) { return false; }
+bool parts_spare_room(uint32_t size) { (void)size; return true; }
 uint32_t parts_idle(void) { return 0; }
 int parts_open_names(char *t, int size) { (void)size; t[0] = 0; return 0; }
 #ifdef CG_LATE_TEST

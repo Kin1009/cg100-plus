@@ -1383,7 +1383,7 @@ static void shake_if_wrong(char const *l1)
 
 void popup_message(char const *l1, char const *l2, void (*behind)(void))
 {
-    if(work_no_message(l1) || part_told) return;     /* V200STOP: what a stopped work would say is not so; V210PARTERR: nor what comes of a part that can't be opened */
+    if(work_no_message(l1) || (part_told && !FIO_ON)) return;     /* V200STOP: what a stopped work would say is not so; V210PARTERR: nor what comes of a part that can't be opened */
     if(FIO_ON) { fio_said(l1, l2, NULL); return; }      /* V210FORMS: whoever asked gets the words */
     ELOG(elog_message, l1, l2);     /* V101CRASH: "File damaged", no memory: a record in CG100P.LOG */
     if(behind) behind();        /* NB1, V1SMALL: NULL = over what is on screen (gt_func's Linear Equation passed NULL: a jump to 0) */
@@ -1410,7 +1410,7 @@ void popup_message(char const *l1, char const *l2, void (*behind)(void))
 /* CG100+ (UX5): the same panel with three lines (the Formula Solver's reasons) */
 void popup_message3(char const *l1, char const *l2, char const *l3, void (*behind)(void))
 {
-    if(work_no_message(l1) || part_told) return;
+    if(work_no_message(l1) || (part_told && !FIO_ON)) return;
     if(FIO_ON) { fio_said(l1, l2, l3); return; }
     if(behind) behind();
     popup_dim();
