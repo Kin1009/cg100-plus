@@ -734,12 +734,14 @@ static void build(list_t *l, level_t const *v)
         bool intl = root_menu == CM_ROOT_INT;       /* (International's, Portugal's) */
         if(v->id == root_menu && intl && country_os200()) international_root(l);
         if(v->id == root_menu && root_menu != CM_BASEN && os_extras) {         /* CG100+'s own categories */
-            /* Algebra and Calculus just before All; Sci Constants on row A, on row 6 for
-               International, the rows after it one on */
+            /* Algebra and Calculus just before All; Sci Constants and Formulae after Unit Conversions,
+               wherever the country's order has it (row A on the UK's, 6 on OS 02.00's International) */
             static uint16_t const own[4] = { CM_ALGEBRA, CM_CALCULUS, CM_SCICONST, CAT_FORMULAE };
             for(int k = 0; k < 4; k++) {
                 if(k < 2 && adv_hidden(CAT_SUB | own[k])) continue;
-                int at = k >= 2 && l->n > 10 ? (intl ? 5 : 10) + k - 2 : l->n - 1;
+                int at = l->n - 1;
+                for(int i = 0; k >= 2 && i < l->n; i++)
+                    if(l->name[i] && !strcmp(row_name(l->name[i]), "Unit Conversions")) { at = i + k - 1; break; }
                 add(l, l->name[l->n - 1], l->ref[l->n - 1]);
                 for(int j = l->n - 2; j > at; j--) { l->name[j] = l->name[j - 1]; l->ref[j] = l->ref[j - 1]; }
                 l->name[at] = k < 3 ? cat_menus[own[k]].title : 0;

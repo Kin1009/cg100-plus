@@ -61,6 +61,7 @@ static char const *typed(int k, bool sh)
         { K_POW, "**", NULL }, { K_SQRT, "sqrt(|)", NULL }, { K_EXP, "exp(|)", "log(|)" }, { K_SIN, "sin(|)", "asin(|)" },
         { K_COS, "cos(|)", "acos(|)" }, { K_TAN, "tan(|)", "atan(|)" },
     };
+    if(sh && os_extras && (k == K_6 || k == K_MUL)) return k == K_6 ? "{" : "}";     /* CG100+ */
     for(unsigned i = 0; i < sizeof t / sizeof *t; i++) if(t[i].k == k) return sh ? t[i].shifted : t[i].plain;
     return NULL;
 }
@@ -937,21 +938,25 @@ static void cut_art(int i, int y, bool sel)
 static bool catalog(py_word_t *out)
 {
     static struct { char const *name; int mask; } const groups[] = { { "Built-in", PW_BUILTIN }, { "math", PW_MATH }, { "random", PW_RANDOM },
-        { "matplotlib.pyplot", PW_PYPLOT }, { "turtle", PW_TURTLE }, { "casioplot", PW_CASIOPLOT }, { "Symbol", PW_SYMBOL }, { "All", 0 },
+        { "matplotlib.pyplot", PW_PYPLOT }, { "turtle", PW_TURTLE }, { "casioplot", PW_CASIOPLOT },
         /* PY129: the + only: what a script needs most, then by letter */
         { "os", PW_OS }, { "time", PW_TIME }, { "statistics", PW_STATISTICS }, { "fractions", PW_FRACTIONS }, { "itertools", PW_ITERTOOLS },
         { "datetime", PW_DATETIME }, { "cmath", PW_CMATH }, { "array", PW_ARRAY }, { "binascii", PW_BINASCII },
         { "collections", PW_COLLECTIONS }, { "errno", PW_ERRNO }, { "functools", PW_FUNCTOOLS }, { "gc", PW_GC }, { "heapq", PW_HEAPQ },
-        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS } };
-    enum { GROUPS = sizeof groups / sizeof *groups };
-    int const n_groups = os_extras ? GROUPS : 8;
+        { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS },
+        /* Casio's last two stay at the bottom, under the modules of the + */
+        { "Symbol", PW_SYMBOL }, { "All", 0 } };
+    enum { GROUPS = sizeof groups / sizeof *groups, G_SYMBOL = GROUPS - 2, G_ALL = GROUPS - 1, G_CASIO = 6 };
+    int const n_groups = os_extras ? GROUPS : G_CASIO + 2;      /* (+ off: Casio's six, Symbol and All) */
+    int at[GROUPS];                 /* a row's group */
+    for(int i = 0; i < n_groups; i++) at[i] = os_extras || i < G_CASIO ? i : G_SYMBOL + i - G_CASIO;
     if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
     popitem_t root[GROUPS], *it = malloc(py_words() * sizeof *it);
     char low[26][2];
     found = malloc(py_words() * sizeof *found);
     bool ok = false, leave = !it || !found;
     int g = 0, lt = 0;
-    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[i].name, NULL, POP_CHEVRON };
+    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[at[i]].name, NULL, POP_CHEVRON };
     popup_exit_also = K_CATALOG;
     popup_whole_frame = true;           /* (the titles' chevrons) */
     while(!leave) {
@@ -961,7 +966,7 @@ static bool catalog(py_word_t *out)
         while(1) {
             char title[48];
             int l = -1;
-            if(g == 7) {                /* All: a list of letters first */
+            if(at[g] == G_ALL) {        /* All: a list of letters first */
                 n_letters = 0;
                 for(int c = 0; c < 26; c++) {
                     bool has = false;
@@ -983,12 +988,12 @@ static bool catalog(py_word_t *out)
                 l = all_letter[lt];
                 snprintf(title, sizeof title, "Catalog > All > %c", 'a' + l);
             }
-            else snprintf(title, sizeof title, "Catalog > %s", groups[g].name);
+            else snprintf(title, sizeof title, "Catalog > %s", groups[at[g]].name);
             n_found = 0;
             for(int i = 0; i < py_words(); i++) {
                 py_word_t w;
                 py_word(i, &w);
-                if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[g].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
+                if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[at[g]].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
                 bool twin = false;      /* (sqrt() of math and of cmath: once) */
                 for(int j = n_found - 1; l >= 0 && w.mask & PW_OWN && j >= 0 && j >= n_found - 4; j--) twin |= !strcmp(found[j].all, w.all);
                 if(twin) continue;
@@ -996,7 +1001,7 @@ static bool catalog(py_word_t *out)
                 if(os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
                 found[n_found++] = w;
             }
-            bool rings = l < 0 && g != 6;
+            bool rings = l < 0 && at[g] != G_SYMBOL;
             popup_art = rings ? ring_art : number_art;
             popup_key = rings ? ring_key : number_key;
             int r = popup_list(title, it, n_found, 0, screen_behind);

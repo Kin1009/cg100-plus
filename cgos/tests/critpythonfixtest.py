@@ -63,7 +63,7 @@ def catalog():
             w, _, _ = run('POW NEXTTAB CATALOG ' + ('UP ' * up or 'DOWN ' * -up) + 'OK ' + 'DOWN ' * d)
             got += [t.strip() for x, y, t in w if y > 60]
         return set(got)
-    for name, up, want in (('sys', 1, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', 2, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
+    for name, up, want in (('sys', 3, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', 4, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
                            ('os', None, ('path.exists()', 'listdir()', 'remove()'))):
         if up is None:
             for up in range(-14, -4):
