@@ -8094,7 +8094,7 @@ Independent? %s, %s	Độc lập? %s, %s
 equal, so independent	bằng nhau nên độc lập
 not equal, so not independent	không bằng nhau nên không độc lập
 No overlap: they are mutually exclusive	Không có phần chung: chúng xung khắc
-%s and %s:	%s và %s:
+%s and %s:	%s và %s
 Total: more than 0	Tổng: lớn hơn 0
 Given: pick what this is	Đã cho: hãy chọn đây là gì
 C has no regions: fill them in	C chưa có miền nào: hãy điền
@@ -12265,3 +12265,2782 @@ Assume there is a largest number in %s<x<%s: call it x.	Giả sử có số lớ
 Assume there is a smallest number in %s<x<%s: call it x.	Giả sử có số nhỏ nhất trong %s<x<%s: gọi nó là x.
 Hence there is no largest number in %s<x<%s.	Vậy không có số lớn nhất trong %s<x<%s.
 Hence there is no smallest number in %s<x<%s.	Vậy không có số nhỏ nhất trong %s<x<%s.
+Arcs	Các cạnh
+Arcs of graph 2	Các cạnh của đồ thị 2
+Adjacency matrix	Ma trận kề
+No arcs typed yet	Chưa gõ cạnh nào
+Two nodes have the same name	Hai đỉnh có cùng tên
+Matrix: whole numbers of arcs	Ma trận: số cạnh, là số nguyên
+a loop counts 2	một khuyên tính là 2
+0 or 1, 2 for two arcs	0 hoặc 1, 2 nếu có hai cạnh
+names of 1 to 5 letters	tên gồm 1 đến 5 chữ cái
+It has a subgraph that is %s %s: %s	Nó có đồ thị con %s %s: %s
+a subdivision of	là phép chia nhỏ của
+isomorphic to	đẳng cấu với
+The 5 nodes, each joined to all others: %s	5 đỉnh, mỗi đỉnh nối với mọi đỉnh khác: %s
+The two sets of 3, each joined to all of the other: {%s} and {%s}	Hai tập 3 đỉnh, mỗi đỉnh nối với mọi đỉnh của tập kia: {%s} và {%s}
+So by Kuratowski's theorem it is not planar	Vậy theo định lí Kuratowski nó không phẳng
+Graph as	Nhập đồ thị bằng
+Arcs (A to B)	Cạnh (A đến B)
+Eulerian	Đồ thị Euler
+Semi-Eulerian	Nửa Euler
+Not Eulerian (nor semi-)	Không Euler (cả nửa Euler)
+Hamiltonian	Đồ thị Hamilton
+Hamiltonian: not settled	Hamilton: chưa kết luận được
+not Hamiltonian	không Hamilton
+Planar, %d face%s	Phẳng, %1 mặt
+Planar	Phẳng
+Not planar	Không phẳng
+%d vertices, %d edges, %s	%d đỉnh, %d cạnh, %s
+not simple	không là đơn đồ thị
+a tree	là cây
+They add up to %d = 2 x %d edges	Tổng bậc là %d = 2 x %d cạnh
+A graph with the same degrees may be isomorphic to this one, but need not be	Đồ thị có cùng các bậc có thể đẳng cấu với đồ thị này, nhưng không nhất thiết
+Eulerian: a closed trail along every edge once	Euler: chu trình đi qua mỗi cạnh đúng một lần
+Not connected: %s can't be reached from %s	Không liên thông: không đến được %s từ %s
+Connected and every vertex has even degree, so it is Eulerian	Liên thông và mọi đỉnh có bậc chẵn, nên là đồ thị Euler
+Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Liên thông và có đúng hai đỉnh bậc lẻ (%s), nên là nửa Euler
+%d vertices have odd degree (%s): Eulerian needs 0, semi-Eulerian exactly 2	%d đỉnh có bậc lẻ (%s): Euler cần 0, nửa Euler cần đúng 2
+A trail: %s	Một đường đi: %s
+Hamiltonian: a cycle through every vertex once	Hamilton: chu trình đi qua mỗi đỉnh đúng một lần
+A Hamiltonian cycle: %s	Một chu trình Hamilton: %s
+Too many ways to try them all	Quá nhiều cách để thử hết
+There is none (all ways tried)	Không có (đã thử mọi cách)
+Ore's theorem: every two vertices not adjacent have degrees adding to n = %d or more:	Định lí Ore: hai đỉnh bất kì không kề nhau có tổng bậc từ n = %d trở lên:
+(all are adjacent)	(mọi đỉnh đều kề nhau)
+%s and %s: %d + %d = %d	%s và %s: %d + %d = %d
+So it is Hamiltonian	Vậy nó là đồ thị Hamilton
+(Ore's theorem doesn't show it: two that are not adjacent have degrees adding to less than %d)	(Định lí Ore không chứng tỏ được: có hai đỉnh không kề nhau có tổng bậc nhỏ hơn %d)
+Planar: can be drawn without edges crossing	Phẳng: vẽ được mà không có cạnh nào cắt nhau
+Euler's formula, connected and planar: v - e + f = 2	Công thức Euler, liên thông và phẳng: v - e + f = 2
+Each part can be drawn so	Mỗi phần đều vẽ được như vậy
+A simple planar graph has e ≤ 3v - 6 = %d, this has %d	Đơn đồ thị phẳng có e ≤ 3v - 6 = %d, đồ thị này có %d
+Other properties	Tính chất khác
+Not simple: it has %s	Không là đơn đồ thị: nó có %s
+a loop	một khuyên
+more than one edge between two vertices	nhiều hơn một cạnh giữa hai đỉnh
+Simple: no loops, no two edges between the same vertices	Đơn đồ thị: không có khuyên, không có hai cạnh nối cùng hai đỉnh
+Connected%s	Liên thông%s
+, with v - 1 edges: a tree	, có v - 1 cạnh: là cây
+Bipartite: {%s} and {%s}	Hai phía: {%s} và {%s}
+Every pair across is joined: complete bipartite, K%d,%d	Mọi cặp giữa hai phía đều được nối: hai phía đầy đủ, K%d,%d
+Not bipartite: it has a cycle of odd length	Không hai phía: nó có chu trình độ dài lẻ
+Every two are adjacent: the complete graph K%d	Mọi cặp đỉnh đều kề nhau: đồ thị đầy đủ K%d
+Complement: %d - %d = %d edges: %s	Đồ thị bù: %d - %d = %d cạnh: %s
+ (a loop counts 2)	 (một khuyên tính là 2)
+Graph 1	Đồ thị 1
+Graph 2	Đồ thị 2
+Isomorphic	Đẳng cấu
+Not isomorphic	Không đẳng cấu
+Vertices	Các đỉnh
+Cycles of %d	Chu trình độ dài %d
+Match the vertices so	Ghép các đỉnh như sau
+Each edge of graph 1 is then an edge of graph 2	Khi đó mỗi cạnh của đồ thị 1 là một cạnh của đồ thị 2
+Adjacent vertices stay adjacent, one to one: that is an isomorphism	Hai đỉnh kề nhau vẫn kề nhau, một đối một: đó là phép đẳng cấu
+Isomorphic graphs have the same number of vertices and edges and the same degrees: these don't	Hai đồ thị đẳng cấu có cùng số đỉnh, số cạnh và cùng các bậc: hai đồ thị này thì không
+The degrees agree, but no way of matching the vertices keeps every edge (all tried)	Các bậc giống nhau, nhưng không cách ghép đỉnh nào giữ được mọi cạnh (đã thử hết)
+Vertices v	Số đỉnh v
+Edges e	Số cạnh e
+Faces f	Số mặt f
+Vertices: a number, or with x, y	Đỉnh: một số, hoặc có x, y
+Edges: a number, or with x, y	Cạnh: một số, hoặc có x, y
+Faces: a number, or with x, y	Mặt: một số, hoặc có x, y
+Fill in two of the three	Hãy điền hai trong ba
+the empty one is found	máy tìm ô để trống
+With letters all three are needed	Khi có chữ thì cần cả ba
+No connected planar graph	Không có đồ thị phẳng liên thông
+has these numbers	nào có các số này
+Euler's formula for a connected planar graph: v - e + f = 2	Công thức Euler cho đồ thị phẳng liên thông: v - e + f = 2
+v - e + f = 2: it fits	v - e + f = 2: khớp
+v - e + f = %sd, not 2	v - e + f = %sd, khác 2
+A connected planar graph can have these	Đồ thị phẳng liên thông có thể có các số này
+So it isn't a connected planar graph	Vậy nó không là đồ thị phẳng liên thông
+No positive whole numbers fit	Không số nguyên dương nào phù hợp
+(with e over 3v - 6 = %sd it can't be simple)	(vì e lớn hơn 3v - 6 = %sd nên không thể là đơn đồ thị)
+Whole numbers over 0 only. Use what else the question says: in an Eulerian graph every degree is even	Chỉ lấy số nguyên lớn hơn 0. Hãy dùng thêm dữ kiện của đề: trong đồ thị Euler mọi bậc đều chẵn
+Whole numbers over 0 only	Chỉ lấy số nguyên lớn hơn 0
+Degrees are given	Cho các bậc
+Complete graph Kn	Đồ thị đầy đủ Kn
+Complete bipartite Km,n	Hai phía đầy đủ Km,n
+Tree with n vertices	Cây có n đỉnh
+Simple, v and e	Đơn đồ thị, v và e
+Degrees: 2,3,3,4	Các bậc: 2,3,3,4
+at most 20	tối đa 20
+a comma between them	có dấu phẩy ở giữa
+Degrees: whole numbers	Các bậc: số nguyên
+No graph has these degrees	Không đồ thị nào có các bậc này
+They add up to %d, an odd number. The sum of the degrees is 2 x edges, so it is even	Tổng của chúng là %d, một số lẻ. Tổng các bậc bằng 2 x số cạnh, nên phải chẵn
+%d edges	%d cạnh
+Eulerian (if connected)	Euler (nếu liên thông)
+Semi-Eulerian (if connected)	Nửa Euler (nếu liên thông)
+Not Eulerian, not semi-Eulerian	Không Euler, không nửa Euler
+Sum of the degrees = %d = 2e, so e = %d	Tổng các bậc = %d = 2e, nên e = %d
+%d of odd degree%s	%d đỉnh bậc lẻ%s
+: Eulerian	: Euler
+: semi-Eulerian	: nửa Euler
+ (0: Eulerian, 2: semi-Eulerian)	 (0: Euler, 2: nửa Euler)
+A connected graph with %d vertices has %d edges or more: it isn't connected	Đồ thị liên thông có %d đỉnh phải có từ %d cạnh trở lên: nó không liên thông
+e = v - 1: if it is connected, it is a tree	e = v - 1: nếu liên thông thì nó là cây
+A simple graph with these degrees (there may be others, connected or not)	Một đơn đồ thị có các bậc này (có thể có đồ thị khác, liên thông hoặc không)
+No simple graph has these degrees: it needs loops or double edges	Không đơn đồ thị nào có các bậc này: cần có khuyên hoặc cạnh kép
+n: a whole number from 1	n: số nguyên từ 1
+K%d: %d edges, each degree %d	K%d: %d cạnh, mỗi bậc %d
+No cycle	Không có chu trình
+Not Eulerian	Không Euler
+not planar	không phẳng
+Edges: n(n - 1)/2 = %d x %d/2 = %d	Số cạnh: n(n - 1)/2 = %d x %d/2 = %d
+Every degree is %d, even: Eulerian	Mọi bậc là %d, chẵn: đồ thị Euler
+All 4 vertices have degree %d, odd: not Eulerian	Cả 4 đỉnh có bậc %d, lẻ: không Euler
+Every degree is %d, odd: not Eulerian	Mọi bậc là %d, lẻ: không Euler
+Hamiltonian: every two vertices are adjacent	Hamilton: hai đỉnh bất kì đều kề nhau
+Hamiltonian cycles: (n - 1)!/2 = %sd	Số chu trình Hamilton: (n - 1)!/2 = %sd
+Not planar: a simple planar graph has e ≤ 3v - 6 = 9, K5 has 10	Không phẳng: đơn đồ thị phẳng có e ≤ 3v - 6 = 9, K5 có 10
+Not planar: K5 is a subgraph of K%d (any 5 of its vertices), so by Kuratowski's theorem	Không phẳng: K5 là đồ thị con của K%d (5 đỉnh bất kì), nên theo định lí Kuratowski
+(or e ≤ 3v - 6 = %d fails: e = %d)	(hoặc e ≤ 3v - 6 = %d không đúng: e = %d)
+A spanning tree has n - 1 = %d edges	Cây khung có n - 1 = %d cạnh
+m: a whole number from 1	m: số nguyên từ 1
+K%d,%d: %d vertices, %d edges	K%d,%d: %d đỉnh, %d cạnh
+Edges: m x n = %d	Số cạnh: m x n = %d
+Degrees: %d vertices of degree %d, %d of degree %d	Các bậc: %d đỉnh bậc %d, %d đỉnh bậc %d
+Eulerian when m and n are both even; Hamiltonian when m = n (from 2): a cycle changes sides at every step	Euler khi m và n đều chẵn; Hamilton khi m = n (từ 2): chu trình đổi phía ở mỗi bước
+Planar: a side with 1 or 2 vertices	Phẳng: có một phía chỉ 1 hoặc 2 đỉnh
+Not planar: it has K3,3 as a subgraph (Kuratowski's theorem)	Không phẳng: nó có đồ thị con K3,3 (định lí Kuratowski)
+Exactly two vertices of odd degree: semi-Eulerian	Đúng hai đỉnh bậc lẻ: nửa Euler
+A tree is connected and has no cycles	Cây thì liên thông và không có chu trình
+With %d vertices: v - 1 = %d edges. One fewer and it is not connected, one more makes a cycle	Với %d đỉnh: v - 1 = %d cạnh. Bớt một cạnh thì không liên thông, thêm một cạnh thì có chu trình
+It is planar with 1 face: %d - %d + 1 = 2	Nó phẳng và có 1 mặt: %d - %d + 1 = 2
+No simple graph has so many edges	Không đơn đồ thị nào có nhiều cạnh như vậy
+It is not connected	Nó không liên thông
+It must be connected	Nó phải liên thông
+It may be connected	Nó có thể liên thông
+Complement: %d edges	Đồ thị bù: %d cạnh
+Most edges, simple: v(v - 1)/2 = %d (the complete graph)	Nhiều cạnh nhất, đơn đồ thị: v(v - 1)/2 = %d (đồ thị đầy đủ)
+Fewest edges, connected: v - 1 = %d (a tree)	Ít cạnh nhất, liên thông: v - 1 = %d (cây)
+The sum of the degrees is 2e = %d	Tổng các bậc là 2e = %d
+Planar needs e ≤ 3v - 6 = %d: it isn't planar	Phẳng thì cần e ≤ 3v - 6 = %d: nó không phẳng
+Planar needs e ≤ 3v - 6 = %d: it may be	Phẳng thì cần e ≤ 3v - 6 = %d: nó có thể phẳng
+Properties of a Graph	Tính chất của đồ thị
+Graph Properties	Tính chất đồ thị
+Isomorphic Graphs	Đồ thị đẳng cấu
+isomorphism isomorphic graphs same graph correspondence	đẳng cấu hai đồ thị giống nhau
+Euler's Formula, v-e+f=2	Công thức Euler, v-e+f=2
+Euler's Formula	Công thức Euler
+Kn, Trees, Degrees	Kn, cây, bậc
+The list is too long	Danh sách quá dài
+Sizes	Các cỡ
+Bin holds	Thùng chứa
+Sizes: over 0	Các cỡ: lớn hơn 0
+Too large for a bin	Quá lớn so với thùng
+First-fit: %d bins	Vừa trước: %d thùng
+First-fit decreasing: %d bins	Vừa trước giảm dần: %d thùng
+Full-bin: %d bins. Lower bound: %d	Đầy thùng: %d thùng. Cận dưới: %d
+Lower bound	Cận dưới
+%s / %s = %s, so %d bins at least	%s / %s = %s, nên cần ít nhất %d thùng
+First-fit: each in the first bin with room	Vừa trước: xếp vào thùng đầu tiên còn chỗ
+First-fit decreasing: the largest first	Vừa trước giảm dần: xếp số lớn nhất trước
+Full-bin: combinations that fill a bin first	Đầy thùng: ghép các nhóm vừa đầy thùng trước
+%d is the lower bound, so it can't be done with fewer	%d là cận dưới, nên không thể dùng ít hơn
+Bubble sort	Sắp xếp nổi bọt
+Shuttle sort	Sắp xếp chèn
+Quick sort (middle pivot)	Sắp xếp nhanh (chốt giữa)
+Quick sort (first pivot)	Sắp xếp nhanh (chốt đầu)
+Ascending	Tăng dần
+Descending	Giảm dần
+List after it	Danh sách sau đó
+Comparisons	Số lần so sánh
+[pivots], (in place)	[chốt], (đã đúng chỗ)
+Sorted: %s	Đã sắp xếp: %s
+%d comparisons, %d swaps, %d passes	%d lần so sánh, %d lần đổi chỗ, %d lượt
+%d passes, %d comparisons	%d lượt, %d lần so sánh
+Bubble: next to each other compared and swapped; it stops after a pass without swaps. At most n(n - 1)/2 = %d comparisons	Nổi bọt: so sánh hai số cạnh nhau và đổi chỗ; dừng sau một lượt không đổi chỗ. Nhiều nhất n(n - 1)/2 = %d lần so sánh
+Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Chèn: số tiếp theo lùi dần đến khi đúng chỗ. Nhiều nhất n(n - 1)/2 = %d lần so sánh
+Quick: numbers before the pivot to its left, the others to its right, in the order they were in	Nhanh: các số nhỏ hơn chốt ở bên trái, các số khác ở bên phải, giữ nguyên thứ tự cũ
+Costs	Chi phí
+Fill in the costs	Hãy điền các chi phí
+Least total (minimise)	Tổng nhỏ nhất
+Greatest total (maximise)	Tổng lớn nhất
+Not square: a dummy %s with zeros	Bảng không vuông: thêm một %s giả gồm các số 0
+To maximise: every number taken from the largest, %s	Để lớn nhất: lấy số lớn nhất, %s, trừ đi từng số
+Nobody can do	Không ai làm được
+Nothing to do for	Không có việc cho
+Take the least of each column off it	Trừ mỗi cột cho số nhỏ nhất của cột
+Take the least of each row off it	Trừ mỗi hàng cho số nhỏ nhất của hàng
+%d lines are needed to cover every 0: optimal	Cần %d đường để phủ hết các số 0: tối ưu
+It can't be done	Không làm được
+Too many places are not allowed	Có quá nhiều ô không được phép
+Only %d lines cover every 0 (rows with -, columns with 	Chỉ %d đường đã phủ hết các số 0 (hàng có -, cột có 
+), %d are needed:	), cần %d:
+Least number not covered: %s. Off those not covered, onto those covered twice	Số nhỏ nhất chưa bị phủ: %s. Trừ nó ở các ô chưa phủ, cộng nó vào các ô phủ hai lần
+A 0 for each: %s	Mỗi hàng, cột một số 0: %s
+%s total: %s	Tổng %s: %s
+Greatest	Lớn nhất
+Least	Nhỏ nhất
+Supply (rows)	Cung (hàng)
+Demand	Cầu
+Supply	Cung
+Demand: one number a column	Cầu: mỗi cột một số
+Supply: one number a row	Cung: mỗi hàng một số
+Supply %s, demand %s: a dummy %s takes the difference, at cost 0	Cung %s, cầu %s: thêm một %s giả nhận phần chênh lệch, chi phí 0
+North-west corner method	Phương pháp góc tây bắc
+Cost: %s. %d cells are used: %d rows + %d columns - 1	Chi phí: %s. Dùng %d ô: %d hàng + %d cột - 1
+Shadow costs (R + K = cost in the cells used), then improvement indices cost - R - K	Chi phí bóng (R + K = chi phí ở các ô đã dùng), rồi chỉ số cải thiện = chi phí - R - K
+No negative index: optimal	Không có chỉ số âm: tối ưu
+Entering cell %s, the most negative. Stepping-stone route: %s	Ô đi vào %s, số âm nhỏ nhất. Vòng điều chỉnh: %s
+Move %s; %s leaves	Chuyển %s; %s ra khỏi phương án
+Least cost: %s	Chi phí nhỏ nhất: %s
+Route	Đường đi
+Shortest	Ngắn nhất
+Longest	Dài nhất
+Minimax: least worst	Minimax: cái tệ nhất nhỏ nhất
+Maximin: best weakest	Maximin: cái yếu nhất lớn nhất
+More than one end	Có nhiều hơn một điểm cuối
+More than one start	Có nhiều hơn một điểm đầu
+Type which	Hãy gõ chọn điểm nào
+Type the end	Hãy gõ điểm cuối
+Type the start	Hãy gõ điểm đầu
+The arcs go round in a circle	Các cạnh tạo thành vòng
+They must go from stage to stage	Chúng phải đi từ giai đoạn này sang giai đoạn sau
+There is no way from start to end	Không có đường từ đầu đến cuối
+Stage	Giai đoạn
+Action	Hành động
+Route max	LN trên đường
+Route min	NN trên đường
+%s route: %s, %s	Đường %s: %s, %s
+Minimax	Minimax
+Maximin	Maximin
+As good	Tốt như nhau
+Just as good	Tốt ngang nhau
+From the end back: * the best action in each state	Đi từ cuối về: * là hành động tốt nhất ở mỗi trạng thái
+Stage: arcs still to go. Bellman: a part of the best route is itself the best	Giai đoạn: số cạnh còn phải đi. Bellman: mỗi phần của đường tốt nhất cũng là tốt nhất
+Branches	Các nhánh
+NChance	NXác suất
+NPay-off	NLợi ích
+Best is the	Tốt nhất là
+least (costs)	nhỏ nhất (chi phí)
+Too many nodes	Quá nhiều nút
+Chance: a probability	Xác suất: gõ một số từ 0 đến 1
+Pay-off: a number	Lợi ích: một số
+No branches typed yet	Chưa gõ nhánh nào
+A chance: a branch with a probability	Nhánh ngẫu nhiên: nhánh có xác suất
+Two branches end at one node	Hai nhánh cùng đến một nút
+Some of its branches have a chance	Chỉ vài nhánh của nó có xác suất
+%s: they add up to %s	%s: tổng của chúng là %s
+Chances must add up to 1	Tổng các xác suất phải bằng 1
+%s, choose %s	%s, chọn %s
+The branches go round in a circle	Các nhánh tạo thành vòng
+Expected monetary value: %s	Giá trị tiền kì vọng: %s
+%sat %s choose %s	%stại %s chọn %s
+From the ends back: at a chance node the expected value, at a decision node the best	Đi từ cuối về: ở nút ngẫu nhiên lấy kì vọng, ở nút quyết định lấy cái tốt nhất
+Bin Packing	Xếp thùng
+Quick Sort, Shuttle Sort	Sắp xếp nhanh, chèn
+Sorting	Sắp xếp
+Allocation, Hungarian	Phân công, Hungary
+Allocation	Phân công
+Transportation	Bài toán vận tải
+Dynamic Programming	Quy hoạch động
+Dynamic Prog	Quy hoạch động
+Decision Tree, EMV	Cây quyết định, EMV
+Decision Tree	Cây quyết định
+Other Boards: Decision	Tổ chức khác: Quyết định
+Other Boards	Tổ chức khác
+NLength	NĐộ dài
+Distances	Khoảng cách
+Fill in the distances	Hãy điền các khoảng cách
+Two places have the same name	Hai nơi có cùng tên
+%s to %s: not a length	%s đến %s: không phải độ dài
+an arc to itself	cạnh nối đỉnh với chính nó
+Length: a number, not negative	Độ dài: một số, không âm
+The network is not connected	Mạng không liên thông
+Some nodes can't be reached	Có nút không đến được
+No node is called %s	Không có nút nào tên %s
+There is no arc %s	Không có cạnh %s
+Type arcs as AB,CD	Hãy gõ các cạnh như AB,CD
+Network as	Nhập mạng bằng
+List of arcs	Danh sách cạnh
+Distance table	Bảng khoảng cách
+Kruskal: shortest first	Kruskal: ngắn nhất trước
+Prim: from a node	Prim: từ một nút
+Must use	Phải dùng
+Not allowed	Không được dùng
+Use it?	Dùng không?
+not allowed	không được dùng
+no: makes a cycle	không: tạo vòng
+yes (must)	có (bắt buộc)
+Joined so far	Đã nối đến lúc này
+Without those arcs	Không có các cạnh đó
+it is not connected	thì không liên thông
+%s spanning tree: total %s	Cây khung %s: tổng %s
+Prim: each time the %s arc from a joined node to a new one	Prim: mỗi lần lấy cạnh %s nối một nút đã nối với một nút mới
+Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: lấy các cạnh từ %s trở đi, bỏ cạnh tạo thành vòng
+%d nodes, so %d arcs join them all	%d nút, nên %d cạnh nối hết chúng
+(A limitation: there is one way only between two nodes, so if one arc fails some are cut off)	(Hạn chế: giữa hai nút chỉ có một đường, nên nếu một cạnh hỏng thì có nút bị cắt rời)
+Not the only one: %s instead of %s gives the same total	Không phải duy nhất: %s thay cho %s có cùng tổng
+Ends	Hai đầu
+At the same place	Về cùng một nơi
+Anywhere, two places	Hai nơi bất kì
+At two given places	Hai nơi cho trước
+Finish	Kết thúc
+Finish: one of the nodes	Kết thúc: một trong các nút
+Start and Finish are the same	Bắt đầu và Kết thúc trùng nhau
+Choose: at the same place	Hãy chọn: về cùng một nơi
+Too many odd nodes	Quá nhiều nút bậc lẻ
+At most 10	Tối đa 10
+Shortest route: %s + %s = %s	Đường ngắn nhất: %s + %s = %s
+Start at %s, finish at %s (or back)	Bắt đầu ở %s, kết thúc ở %s (hoặc ngược lại)
+Walk twice: %s	Đi hai lần: %s
+1. Nodes of odd degree	1. Các nút bậc lẻ
+Odd nodes: %s	Nút bậc lẻ: %s
+None: every degree is even, the graph is Eulerian	Không có: mọi bậc đều chẵn, đồ thị Euler
+The route starts at %s and ends at %s: those two must be odd, all others even	Đường đi bắt đầu ở %s và kết thúc ở %s: hai nút đó phải lẻ, các nút khác chẵn
+Starting and finishing at two odd nodes, only the others are paired	Bắt đầu và kết thúc ở hai nút lẻ, chỉ ghép cặp các nút còn lại
+2. Shortest distances between %s	2. Khoảng cách ngắn nhất giữa %s
+the nodes to mend	các nút cần sửa
+3. Pairings	3. Ghép cặp
+%d ways to pair them, all tried	Có %d cách ghép, đã thử hết
+Least to repeat: %s	Đoạn lặp lại ngắn nhất: %s
+%d. All the arcs once, and the repeats	%d. Mọi cạnh một lần, và các đoạn lặp lại
+All arcs: %s	Mọi cạnh: %s
+How often the route is at each node	Đường đi qua mỗi nút bao nhiêu lần
+Times there	Số lần ở đó
+%d, and back at the end	%d, và về đó lúc cuối
+Times there = (degree with the repeats) / 2: each visit uses two arcs	Số lần = (bậc tính cả đoạn lặp) / 2: mỗi lần đi qua dùng hai cạnh
+Without %s, minimum spanning tree: %s	Không có %s, cây khung nhỏ nhất: %s
+Two shortest arcs from %s: %s %s, %s %s	Hai cạnh ngắn nhất từ %s: %s %s, %s %s
+Lower bounds	Các cận dưới
+Upper bounds	Các cận trên
+or leave both empty	hoặc để trống cả hai
+Bounds: numbers	Cận: là số
+Best lower bound: %s	Cận dưới tốt nhất: %s
+Best upper bound: %s	Cận trên tốt nhất: %s
+The largest lower bound and the smallest upper bound: the closest to the answer from each side	Cận dưới lớn nhất và cận trên nhỏ nhất: gần đáp án nhất từ mỗi phía
+At least 3 places	Ít nhất 3 nơi
+They are equal: %s is the least	Chúng bằng nhau: %s là nhỏ nhất
+Upper bound: nearest neighbour from %s	Cận trên: láng giềng gần nhất từ %s
+(where there is no arc, the shortest way round)	(nơi không có cạnh thì lấy đường vòng ngắn nhất)
+On the network: %s	Trên mạng: %s
+Lower bound: delete %s	Cận dưới: bỏ %s
+So the shortest tour T: %s ≤ T ≤ %s	Vậy chu trình ngắn nhất T: %s ≤ T ≤ %s
+From every start, and with every place deleted	Từ mọi nơi bắt đầu, và bỏ từng nơi
+Start here: upper	Bắt đầu: trên
+Best upper bound: %s (from %s), the smallest	Cận trên tốt nhất: %s (từ %s), nhỏ nhất
+Best lower bound: %s (delete %s), the largest	Cận dưới tốt nhất: %s (bỏ %s), lớn nhất
+To check a claim: every order tried	Để kiểm tra: đã thử mọi thứ tự
+The shortest tour of all is %s: %s	Chu trình ngắn nhất trong tất cả là %s: %s
+Dijkstra: A to B	Dijkstra: A đến B
+Floyd: every pair	Floyd: mọi cặp
+Arcs go	Chiều của cạnh
+Both ways	Hai chiều
+From, To only	Chỉ Từ, Đến
+Dist	K.c.
+Shortest distances between all pairs	Khoảng cách ngắn nhất giữa mọi cặp
+Route: the next node on the way from the row's to the column's. Read again from there	Đường đi: nút tiếp theo trên đường từ nút của hàng đến nút của cột. Từ đó đọc tiếp
+(each step is shown for up to 7 nodes)	(hiện từng bước khi có tối đa 7 nút)
+At the start	Lúc đầu
+%d. Through %s	%d. Qua %s
+There is no way from %s to %s	Không có đường từ %s đến %s
+Shortest path: %s, length %s	Đường ngắn nhất: %s, độ dài %s
+Shortest distances from %s:	Khoảng cách ngắn nhất từ %s:
+Dijkstra: always the unlabelled node with the smallest working value next	Dijkstra: tiếp theo luôn là nút chưa có nhãn có giá trị tạm nhỏ nhất
+Final	Cuối
+Working values	Giá trị tạm
+Back from %s: the arcs whose length is the difference of the labels	Đi ngược từ %s: các cạnh có độ dài bằng hiệu hai nhãn
+Minimum Spanning Tree	Cây khung nhỏ nhất
+Spanning Tree	Cây khung
+Route Inspection	Người đưa thư
+Travelling Salesperson	Người du lịch
+Salesperson (TSP)	Người du lịch (TSP)
+Least Distance: Dijkstra	Đường ngắn nhất: Dijkstra
+Objective, constraints	Hàm mục tiêu, ràng buộc
+SSign	SDấu
+NValue	NGiá trị
+Tableau	Bảng đơn hình
+Fill in the table	Hãy điền bảng
+Row P: the objective. Then the constraints	Hàng P: hàm mục tiêu. Rồi đến các ràng buộc
+P: not a number	P: không phải số
+Fill in the numbers before x, y	Hãy điền các số trước x, y
+The graph has only x and y	Đồ thị chỉ có x và y
+More letters: Simplex	Nhiều chữ hơn: dùng Đơn hình
+Constraint %d: not a number	Ràng buộc %d: không phải số
+Constraint %d:	Ràng buộc %d:
+No constraints typed yet	Chưa gõ ràng buộc nào
+The rows under P	Các hàng dưới P
+P and rules	P và ràng buộc
+x, y are	x, y là
+0 or more	từ 0 trở lên
+any numbers	số bất kì
+There is no feasible region	Không có miền nghiệm
+No point satisfies all of these at once	Không điểm nào thỏa mãn tất cả cùng lúc
+P has no %s: the region goes on for ever	P không có giá trị %s: miền kéo dài mãi
+No whole numbers fit	Không số nguyên nào phù hợp
+Shaded: the feasible region. Red: P at its %s	Tô đậm: miền nghiệm. Đỏ: P ở giá trị %s
+Maximise	Tìm lớn nhất
+Minimise	Tìm nhỏ nhất
+   through (%s, 0), (0, %s)	   qua (%s, 0), (0, %s)
+, whole numbers	, số nguyên
+P at each corner of the region	P tại mỗi đỉnh của miền
+Corner	Đỉnh
+Where	Ở đâu
+  greatest	  lớn nhất
+  least	  nhỏ nhất
+The region is not closed: it goes on for ever on one side	Miền không kín: một phía kéo dài mãi
+Two corners have it: every point of the edge between them is as good	Hai đỉnh cùng đạt: mọi điểm trên cạnh nối chúng đều tốt như nhau
+Or the objective line %s = k, moved %s without turning: the last point of the region it touches	Hoặc đường mục tiêu %s = k, tịnh tiến %s: điểm cuối cùng của miền mà nó chạm
+to make k larger	để k lớn hơn
+to make k smaller	để k nhỏ hơn
+Whole numbers	Số nguyên
+The corner's x and y are whole already, or another point is as good	x và y của đỉnh đã là số nguyên, hoặc có điểm khác tốt ngang
+The best corner, P = %s, is not at whole numbers. Of the points of the region with whole x and y near it, (%s, %s) is best: P = %s	Đỉnh tốt nhất, P = %s, không có tọa độ nguyên. Trong các điểm nguyên của miền ở gần đó, (%s, %s) là tốt nhất: P = %s
+With ≥ or	Khi có ≥ hoặc
+Two-stage	Hai pha
+Big-M	M lớn
+P has no %s: it goes on for ever	P không có giá trị %s: nó kéo dài mãi
+No values fit all the constraints	Không giá trị nào thỏa mãn mọi ràng buộc
+Minimising P is maximising Q = -P	Tìm P nhỏ nhất là tìm Q = -P lớn nhất
+Slack variables for ≤, surplus and artificial variables for ≥ and	Biến bù cho ≤, biến thừa và biến giả cho ≥ và
+With a slack variable for each ≤	Mỗi ≤ thêm một biến bù
+All variables ≥ 0	Mọi biến ≥ 0
+First stage: maximise I = -(the artificial variables added up) until it is 0	Pha một: tìm lớn nhất I = -(tổng các biến giả) đến khi bằng 0
+Big-M: each artificial variable costs M, a very large number	M lớn: mỗi biến giả có chi phí M, một số rất lớn
+No negative number in the %s row%s: optimal	Không có số âm ở hàng %1: tối ưu
+ (M is large)	 (M rất lớn)
+(a variable with 1 and 0s in its column has its row's value; the others are 0)	(biến có cột gồm một số 1 và các số 0 thì nhận giá trị của hàng đó; các biến khác bằng 0)
+(if the question wants the minimum of Q = -P: %s, at the same place)	(nếu đề hỏi giá trị nhỏ nhất của Q = -P: %s, tại cùng chỗ đó)
+Constraint %d: %s %s	Ràng buộc %d: %s %s
+to spare	còn dư
+over what is needed	vượt mức cần
+Constraint %d: nothing %s	Ràng buộc %d: không có gì %s
+0 under %s in the %s row: other values give the same P	0 ở cột %s trong hàng %s: có giá trị khác cho cùng P
+No positive number in the pivot column: nothing limits it	Không có số dương ở cột xoay: không gì giới hạn nó
+An artificial variable is still not 0: there is no feasible solution	Vẫn còn biến giả khác 0: không có phương án chấp nhận được
+Variables	Các biến
+own names	tên tự đặt
+Fill in the tableau	Hãy điền bảng đơn hình
+the objective row first, value last	hàng mục tiêu ở đầu, giá trị ở cuối
+A value under the first row	Có giá trị dưới hàng đầu
+is negative: check the tableau	bị âm: hãy xem lại bảng
+Row R%d:	Hàng R%d:
+no column has only its 1	không cột nào chỉ có số 1 của nó
+Optimal: P = %s	Tối ưu: P = %s
+Not optimal yet: P = %s now	Chưa tối ưu: bây giờ P = %s
+Next pivot: %s in column %s, row R%d	Lần xoay tiếp: %s ở cột %s, hàng R%d
+No negative number in the first row: optimal	Hàng đầu không có số âm: tối ưu
+There is a negative number in the first row: not optimal	Hàng đầu có số âm: chưa tối ưu
+A column with one 1 and 0s: its variable has that row's value. The others are 0	Cột gồm một số 1 và các số 0: biến của nó nhận giá trị của hàng đó. Các biến khác bằng 0
+Optimal now: P = %s	Bây giờ đã tối ưu: P = %s
+No positive number in the pivot column: P goes on for ever	Không có số dương ở cột xoay: P tăng mãi
+Graphical Method	Phương pháp đồ thị
+x and y	x và y
+Simplex Algorithm	Thuật toán đơn hình
+Read a Tableau	Đọc bảng đơn hình
+Linear Programming	Quy hoạch tuyến tính
+Pipes	Các ống
+LFrom	LTừ
+NLower	NDưới
+NUpper	NTrên
+NFlow	NLuồng
+From and To: a letter each	Từ và Đến: mỗi ô một chữ
+At most 20 nodes	Tối đa 20 nút
+a pipe to itself	ống nối nút với chính nó
+Lower capacity: a number	Khả năng dưới: một số
+Upper capacity: a number	Khả năng trên: một số
+the lower is over the upper	cận dưới lớn hơn cận trên
+Flow: a number	Luồng: một số
+No pipes typed yet	Chưa gõ ống nào
+OK on their row opens the table	OK ở hàng của chúng để mở bảng
+%s to %s: the flow %s	%s đến %s: luồng %s
+is under the lower capacity	nhỏ hơn khả năng dưới
+is over the upper capacity	lớn hơn khả năng trên
+No node is only an end	Không nút nào chỉ là điểm cuối
+No node is only a start	Không nút nào chỉ là điểm đầu
+Type the sink	Hãy gõ điểm thu
+Type the source	Hãy gõ điểm phát
+A node is source and sink	Có nút vừa là điểm phát vừa là điểm thu
+More flows into a source	Có luồng chảy vào điểm phát
+Node limits: no such node	Giới hạn nút: không có nút đó
+Too many limits	Quá nhiều giới hạn
+The flow is over the limit of	Luồng vượt giới hạn của
+Maximum flow	Luồng cực đại
+Minimum flow	Luồng cực tiểu
+Source	Điểm phát
+Sink	Điểm thu
+Node limits	Giới hạn nút
+Pipe shut	Ống bị khóa
+Pipe shut: no such arc	Ống bị khóa: không có cung đó
+From and To, e.g. AB	Từ và Đến, ví dụ AB
+Without %s: no flow is possible (lower capacities)	Không có %s: không có luồng nào (do khả năng dưới)
+Without %s: %s	Không có %s: %s
+Without %s: still %s	Không có %s: vẫn %s
+Without %s: %s, %s less	Không có %s: %s, ít hơn %s
+(%s carried %s: none of it can go another way, the other arcs of the minimum cut are full)	(%s tải %s: không phần nào đi đường khác được, các cung khác của lát cắt cực tiểu đã đầy)
+(%s carried %s: a part of it can go another way)	(%s tải %s: một phần đi đường khác được)
+(%s carried %s: all of it can go another way)	(%s tải %s: toàn bộ đi đường khác được)
+Flow at %s: check the numbers	Luồng tại %s: hãy xem lại các số
+in %s, out %s	vào %s, ra %s
+No flow is possible	Không có luồng nào
+The lower capacities can't be met	Không đạt được các khả năng dưới
+%s flow = %s	Luồng %s = %s
+Supersource and supersink	Điểm phát chung và điểm thu chung
+(each carries what its node can send on or take)	(mỗi cung tải được bằng lượng mà nút đó gửi đi hoặc nhận)
+A flow that fits the lower capacities to begin with: %s	Luồng ban đầu thỏa mãn các khả năng dưới: %s
+The flow given: %s	Luồng đã cho: %s
+Beginning with no flow	Bắt đầu khi chưa có luồng
+How much each arc can go up, and down	Mỗi cung còn tăng được, và giảm được bao nhiêu
+Flow	Luồng
+Down by	Giảm
+Taking flow off	Bớt luồng đi
+Flow augmentation	Tăng luồng
+No path can lose any: the flow is the least already	Không đường nào bớt được: luồng đã nhỏ nhất
+No path has room for more: the flow is the most already	Không đường nào còn chỗ: luồng đã lớn nhất
+Path, flow taken off	Đường, luồng bớt đi
+Augmenting path	Đường tăng luồng
+%s flow: %s %s %s = %s	Luồng %s: %s %s %s = %s
+The flow in each arc	Luồng ở mỗi cung
+full (saturated)	đầy (bão hòa)
+at its lower	ở mức dưới
+Why it can't be less: a cut	Vì sao không thể ít hơn: một lát cắt
+Why it can't be more: a cut	Vì sao không thể nhiều hơn: một lát cắt
+The flow is at least this (lower capacities out, less upper capacities back), and it is %s: the minimum	Luồng ít nhất bằng số này (khả năng dưới đi ra, trừ khả năng trên đi về), và nó bằng %s: là cực tiểu
+The flow equals the value of a cut, so by the maximum flow-minimum cut theorem it is the maximum	Luồng bằng giá trị của một lát cắt, nên theo định lí luồng cực đại-lát cắt cực tiểu, nó là cực đại
+If one pipe could be larger	Nếu một ống được làm to hơn
+Only %s would let more through	Chỉ %s cho nhiều luồng hơn đi qua
+No single pipe would let more through	Không ống đơn lẻ nào cho nhiều luồng hơn đi qua
+Source's side	Phía điểm phát
+Source's side: its nodes	Phía điểm phát: các nút của nó
+Goes	Chiều
+Counts	Tính là
+-%s (lower)	-%s (dưới)
+Value of the cut = %s	Giá trị của lát cắt = %s
+So the maximum flow ≤ %s	Vậy luồng cực đại ≤ %s
+Upper capacities of the arcs across, less the lower capacities of the arcs back	Khả năng trên của các cung đi qua, trừ khả năng dưới của các cung đi về
+No flow can be more than any cut (maximum flow-minimum cut theorem). It reaches %s only if this is a minimum cut	Không luồng nào lớn hơn một lát cắt (định lí luồng cực đại-lát cắt cực tiểu). Nó chỉ đạt %s nếu đây là lát cắt cực tiểu
+Maximum Flow	Luồng cực đại
+Value of a Cut	Giá trị lát cắt
+Network Flows	Luồng trên mạng
+Pay-off matrix	Ma trận trả thưởng
+Fill in the pay-off matrix	Hãy điền ma trận trả thưởng
+for the player of the rows	của người chơi theo hàng
+Row %s, column %s:	Hàng %s, cột %s:
+Row min	NN hàng
+Col max	LN cột
+The numbers are too long	Các số quá dài
+Play %s with probability %s, %s with 1 - %s	Chơi %s với xác suất %s, %s với 1 - %s
+Expected pay-off against each strategy	Tiền thưởng kì vọng với từng chiến lược
+Red: the least that can come out for each %s. The best %s is at its highest point	Đỏ: mức thấp nhất có thể với mỗi %s. %s tốt nhất ở điểm cao nhất của nó
+%s and %s meet there: %s = %s	%s và %s gặp nhau ở đó: %s = %s
+That is at %s = %s	Đó là tại %s = %s
+Pay-offs	Tiền thưởng
+Opponent plays	Đối thủ chơi
+Opponent plays: one of the columns	Đối thủ chơi: một trong các cột
+Stable solution, value %s	Có điểm yên ngựa, giá trị %s
+No stable solution, value %s	Không có điểm yên ngựa, giá trị %s
+Play-safe: %s (rows), %s (columns)	Chơi an toàn: %s (hàng), %s (cột)
+Rows' best mix: %s	Phối hợp tốt nhất của hàng: %s
+Columns' best mix: %s	Phối hợp tốt nhất của cột: %s
+Against %s always: play %s, pay-off %s	Nếu luôn gặp %s: chơi %s, tiền thưởng %s
+Play-safe strategies	Các chiến lược an toàn
+max(row minima) = %s, min(col maxima) = %s	max(nhỏ nhất mỗi hàng) = %s, min(lớn nhất mỗi cột) = %s
+Row player's play-safe: %s. Column player's: %s	Người chơi hàng an toàn với: %s. Người chơi cột: %s
+%s = %s, so there is a stable solution (saddle point). Value of the game: %s	%s = %s, nên có nghiệm ổn định (điểm yên ngựa). Giá trị trò chơi: %s
+(to the column player: %s)	(với người chơi cột: %s)
+Neither player gains by changing alone	Không người chơi nào có lợi khi một mình thay đổi
+%s is not equal to %s, so there is no stable solution	%s không bằng %s, nên không có nghiệm ổn định
+The value V: %s ≤ V ≤ %s	Giá trị V: %s ≤ V ≤ %s
+Dominated strategies	Các chiến lược bị trội
+%s never: %s, so %s dominates %s	Không bao giờ chơi %s: %s, nên %s trội hơn %s
+%s never: %s, so %s dominates %s (the column player loses less)	Không bao giờ chơi %s: %s, nên %s trội hơn %s (người chơi cột mất ít hơn)
+No strategy is dominated	Không chiến lược nào bị trội
+Mixed strategy of the row player	Chiến lược hỗn hợp của người chơi hàng
+Mixed strategy of the column player	Chiến lược hỗn hợp của người chơi cột
+Only the strategies whose lines meet at that point: %s and %s	Chỉ các chiến lược có đường gặp nhau tại điểm đó: %s và %s
+%s with probability q, %s with 1 - q. What it pays:	%s với xác suất q, %s với 1 - q. Tiền thưởng:
+against %s: %s, against %s: %s	gặp %s: %s, gặp %s: %s
+Mixed strategy of the column player (two strategies)	Chiến lược hỗn hợp của người chơi cột (hai chiến lược)
+The matrix for the column player: turned round, every sign changed	Ma trận của người chơi cột: chuyển vị và đổi mọi dấu
+%s with probability p, %s with 1 - p	%s với xác suất p, %s với 1 - p
+%d x %d: found as a linear programme (Game as LP, Simplex shows it)	%d x %d: giải bằng quy hoạch tuyến tính (xem Trò chơi thành QHTT, Đơn hình)
+Value of the game: %s to the row player, %s to the column player	Giá trị trò chơi: %s với người chơi hàng, %s với người chơi cột
+If the opponent always plays %s	Nếu đối thủ luôn chơi %s
+Pay-offs %s. Take the largest, every time	Tiền thưởng %s. Lần nào cũng lấy số lớn nhất
+Player of	Người chơi của
+the rows	các hàng
+the columns	các cột
+Value of the game: %s	Giá trị trò chơi: %s
+Best mix: %s	Phối hợp tốt nhất: %s
+The matrix for the column player	Ma trận của người chơi cột
+The value could be negative, and v must be ≥ 0: add %s to every pay-off, and take it off v at the end	Giá trị có thể âm, mà v phải ≥ 0: cộng %s vào mọi tiền thưởng, cuối cùng trừ nó khỏi v
+Let v = the value of the game, and	Đặt v = giá trị trò chơi, và
+p%d = the probability of playing %s	p%d = xác suất chơi %s
+Linear programme	Bài quy hoạch tuyến tính
+Maximise P = v	Tìm lớn nhất P = v
+subject to	với các ràng buộc
+Each ≥ v becomes v - (...) + slack = 0	Mỗi ≥ v thành v - (...) + biến bù = 0
+Optimal: v = %s	Tối ưu: v = %s
+Value of the game: %s - %s = %s	Giá trị trò chơi: %s - %s = %s
+Why p1 + ... ≤ 1: probabilities can't add to more than 1 (at the best they add to 1). Why ≥ 0: a probability is never negative	Vì sao p1 + ... ≤ 1: tổng các xác suất không thể lớn hơn 1 (tốt nhất là bằng 1). Vì sao ≥ 0: xác suất không bao giờ âm
+Rows' chances	Xác suất hàng
+Columns'	Của cột
+one probability for each strategy	mỗi chiến lược một xác suất
+Not a probability	Không phải xác suất
+The probabilities add up to	Tổng các xác suất là
+Columns' chances	Xác suất cột
+Type one player's probabilities	Hãy gõ xác suất của một người chơi
+Rows' best reply: %s, pay-off %s	Hàng đáp lại tốt nhất: %s, tiền thưởng %s
+Columns' best reply: %s, pay-off %s to the rows	Cột đáp lại tốt nhất: %s, tiền thưởng %s cho hàng
+against %s: %s = %s	gặp %s: %s = %s
+Expected pay-off, both so: %s	Tiền thưởng kì vọng, cả hai như vậy: %s
+Zero-Sum Game	Trò chơi tổng bằng 0
+Game as LP, Simplex	Trò chơi thành QHTT, Đơn hình
+Game as Linear Prog	Trò chơi thành QHTT
+Game as LP	Trò chơi: QHTT
+Expected Pay-off	Thưởng kì vọng
+Game Theory	Lí thuyết trò chơi
+Activities	Các công việc
+LAct	LViệc
+NDuration	NThời gian
+WPredecessors	WViệc trước
+NWorkers	NSố người
+Two activities are called	Có hai công việc cùng tên
+Duration: a number	Thời gian: một số
+Workers: a whole number	Số người: số nguyên
+No activities typed yet	Chưa gõ công việc nào
+%s comes after %s:	%s làm sau %s:
+no such activity	không có công việc đó
+They wait for each other in a circle	Chúng chờ nhau thành vòng
+Critical path: %s	Đường găng: %s
+Change activity	Đổi công việc
+Its new duration	Thời gian mới
+Shorten one by	Rút ngắn một việc
+Minimum completion time: %s	Thời gian hoàn thành ngắn nhất: %s
+Critical activities: %s	Các công việc găng: %s
+%s = %s: still %s	%s = %s: vẫn %s
+Earliest start, latest finish	Bắt đầu sớm nhất, kết thúc muộn nhất
+Act	Việc
+Earliest	Sớm
+Dur	TG
+Latest	Muộn
+Float	Dự trữ
+0 critical	0 găng
+Float = latest finish - duration - earliest start. Critical: float 0	Dự trữ = kết thúc muộn nhất - thời gian - bắt đầu sớm nhất. Găng: dự trữ 0
+Forward: earliest start = largest earliest finish before it	Đi tới: bắt đầu sớm nhất = kết thúc sớm nhất lớn nhất của các việc trước
+%s: 0 (nothing before it)	%s: 0 (không có việc nào trước nó)
+%s: largest of %s = %s	%s: lớn nhất của %s = %s
+Backward: latest finish = smallest latest start after it	Đi ngược: kết thúc muộn nhất = bắt đầu muộn nhất nhỏ nhất của các việc sau
+%s: %s (the end)	%s: %s (cuối)
+%s: smallest of %s = %s	%s: nhỏ nhất của %s = %s
+With %s = %s	Khi %s = %s
+(in brackets: what it was)	(trong ngoặc: giá trị cũ)
+%s has a float of %s and takes %s longer%s	%s có dự trữ %s và lâu hơn %s%s
+: no delay to the project	: dự án không bị chậm
+One activity shortened by %s	Rút ngắn một công việc đi %s
+Choose %s: the project is %s shorter, %s	Chọn %s: dự án ngắn hơn %s, còn %s
+None makes the project shorter: another critical path stays as long	Không việc nào làm dự án ngắn hơn: có đường găng khác vẫn dài như cũ
+(shortening one that is not critical changes nothing)	(rút ngắn việc không găng thì không thay đổi gì)
+Gantt (cascade) diagram: critical on top, floats in grey	Biểu đồ Gantt: việc găng ở trên, dự trữ màu xám
+Workers available	Số người có
+(empty: the fewest)	(để trống: ít nhất)
+Every duration is 0	Mọi thời gian đều bằng 0
+One activity needs more	Có một việc cần nhiều người
+workers than there are	hơn số người có
+Time %s, up to %d workers at once	Thời gian %s, nhiều nhất %d người cùng lúc
+With %d: time %s	Với %d người: thời gian %s
+%s longer than with enough workers	lâu hơn %s so với khi đủ người
+No delay	Không bị chậm
+Levelled: %d workers can do it in %s	San bằng: %d người làm được trong %s
+(one worker for each activity)	(mỗi công việc một người)
+Resource histogram, each at its earliest start	Biểu đồ nhân lực, mỗi việc bắt đầu sớm nhất
+Levelled: at most %d at once	San bằng: nhiều nhất %d người cùng lúc
+%s later, in its float	muộn hơn %s, trong phần dự trữ
+%s later: a delay	muộn hơn %s: bị chậm
+Work: durations x workers add up to %s	Khối lượng việc: tổng thời gian x số người là %s
+%s / %s = %s: fewer than %d workers can't do it in time	%s / %s = %s: ít hơn %d người thì không kịp
+%d workers can't be quicker than %s: it is the least	%d người không thể nhanh hơn %s: đó là ngắn nhất
+Found by taking those that must start first, first. For %d workers %s is the best of the ways tried	Tìm bằng cách làm trước các việc phải bắt đầu trước. Với %d người, %s là tốt nhất trong các cách đã thử
+Critical Path	Đường găng
+Workers, Histogram	Nhân lực, biểu đồ
+Critical Path Analysis	Phân tích đường găng
+Critical Paths	Đường găng
+Only x in it	Chỉ được có x
+%s, difference %s	%s, hiệu %s
+%s, difference %s, ratio %s	%s, hiệu %s, tỉ số %s
+g(x): from x=g(x)	g(x): từ x=g(x)
+f(x): from f(x)=0	f(x): từ f(x)=0
+The two values to start with	Hai giá trị để bắt đầu
+The value to start with	Giá trị để bắt đầu
+The second value	Giá trị thứ hai
+0 to 9 decimal places	0 đến 9 chữ số thập phân
+A change of sign	Có đổi dấu
+No change of sign between them	Không đổi dấu giữa hai giá trị
+One is negative, one positive and f is continuous: a root between them	Một số âm, một số dương và f liên tục: có nghiệm ở giữa
+x = ①a+b②2③, the half with the change of sign kept	x = ①a+b②2③, giữ nửa có đổi dấu
+The root is between %s and %s	Nghiệm nằm giữa %s và %s
+How far out it can be	Có thể sai lệch bao nhiêu
+Each step halves the interval: after %d the greatest error is %s÷2%s = %s	Mỗi bước chia đôi khoảng: sau %d bước sai số lớn nhất là %s÷2%s = %s
+Greatest error %s	Sai số lớn nhất %s
+%s÷2ₙ < %s: 2ₙ > %s, n > %s, so %d steps	%s÷2ₙ < %s: 2ₙ > %s, n > %s, nên cần %d bước
+(taking the middle of the last interval: one fewer)	(nếu lấy điểm giữa của khoảng cuối: bớt một bước)
+Error under %s: %d steps	Sai số nhỏ hơn %s: %d bước
+For %s decimal places it has to be under %s: %d steps	Để đúng %s chữ số thập phân, sai số phải nhỏ hơn %s: %d bước
+%s d.p.: %d steps	%s chữ số tp: %d bước
+The secant method	Phương pháp dây cung
+Fixed point iteration	Phép lặp điểm bất động
+Relaxation	Phép giảm dư
+The best λ is 1÷(1-g'(root)): near the root g'(x) = %s, so %s	λ tốt nhất là 1÷(1-g'(nghiệm)): gần nghiệm g'(x) = %s, nên là %s
+Used here: λ = %s	Ở đây dùng: λ = %s
+Best λ=%s	λ tốt nhất=%s
+λ: the relaxation's number	λ: hệ số của phép giảm dư
+x%s = %s, difference %s, ratio %s	x%s = %s, hiệu %s, tỉ số %s
+x%s = %s, difference %s	x%s = %s, hiệu %s
+It does not settle down: it diverges	Không ổn định: phân kì
+Near the root %s: g'(x) = %s, not between -1 and 1	Gần nghiệm %s: g'(x) = %s, không nằm giữa -1 và 1
+How fast: the ratio of differences	Nhanh thế nào: tỉ số của các hiệu
+The differences get larger: it does not settle down	Các hiệu lớn dần: không ổn định
+1-λ+λg'(x) there is %s: not between -1 and 1	1-λ+λg'(x) ở đó là %s: không nằm giữa -1 và 1
+g'(x) there is %s: not between -1 and 1	g'(x) ở đó là %s: không nằm giữa -1 và 1
+so it does not converge to a root there. Try another g(x) or start	nên không hội tụ về nghiệm ở đó. Hãy thử g(x) khác hoặc giá trị đầu khác
+It does not converge	Không hội tụ
+The ratio is about %s, constant: first order convergence	Tỉ số gần bằng %s, không đổi: hội tụ bậc một
+It is 1-λ+λg'(root) = %s	Nó là 1-λ+λg'(nghiệm) = %s
+It is g'(root) = %s	Nó là g'(nghiệm) = %s
+Between -1 and 1, so it converges%s	Nằm giữa -1 và 1, nên hội tụ%s
+, going from side to side (a cobweb)	, nhảy qua lại hai bên (mạng nhện)
+ from one side (a staircase)	 từ một phía (bậc thang)
+Very fast: ratio near 0	Rất nhanh: tỉ số gần 0
+First order	Bậc một
+Extrapolated to infinity: %s + %s×%s÷(1-%s) = %s	Ngoại suy đến vô cực: %s + %s×%s÷(1-%s) = %s
+Extrapolated %s	Ngoại suy %s
+The ratios %s, %s go to 0: faster than first order	Các tỉ số %s, %s tiến đến 0: nhanh hơn bậc một
+Difference ÷ (difference before it)² = %s: nearly constant, so second order	Hiệu ÷ (hiệu trước đó)² = %s: gần như không đổi, nên bậc hai
+Second order	Bậc hai
+The ratios %s, %s go to 0: faster than first order (order about 1.62)	Các tỉ số %s, %s tiến đến 0: nhanh hơn bậc một (bậc khoảng 1.62)
+Faster than first order	Nhanh hơn bậc một
+In a spreadsheet	Trong bảng tính
+A2 and A3: the two values to start with	A2 và A3: hai giá trị để bắt đầu
+A2: the value to start with	A2: giá trị để bắt đầu
+A3: =(1-L)*A2+L*g(A2), L the relaxation number	A3: =(1-L)*A2+L*g(A2), L là hệ số giảm dư
+Difference B3: =A3-A2. Ratio C4: =B4/B3	Hiệu B3: =A3-A2. Tỉ số C4: =B4/B3
+(f(A2): the function typed with A2 for x.) Copy the formulas down	(f(A2): hàm đã gõ, thay x bằng A2.) Sao chép công thức xuống dưới
+The root to be sure of	Nghiệm cần chắc chắn
+With f(x) = x-g(x): f(%s) = %s and f(%s) = %s	Với f(x) = x-g(x): f(%s) = %s và f(%s) = %s
+f(%s) = %s and f(%s) = %s	f(%s) = %s và f(%s) = %s
+A change of sign, so the root is %s to %d decimal places	Có đổi dấu, nên nghiệm là %s đến %d chữ số thập phân
+(more steps are needed to be sure of the digits)	(cần thêm bước để chắc chắn các chữ số)
+Extrapolate to infinity	Ngoại suy đến vô cực
+The differences to come are d×r, d×r², ...: they add up to dr÷(1-r)	Các hiệu tiếp theo là d×r, d×r², ...: tổng của chúng là dr÷(1-r)
+Limit %s	Giới hạn %s
+One step sooner (ratio %s) it gives %s	Sớm hơn một bước (tỉ số %s) thì được %s
+One step sooner the same gives %s	Sớm hơn một bước, làm như vậy được %s
+They agree to %d decimal place%s: %s is secure	Giống nhau đến %1 chữ số thập phân: %3 là chắc chắn
+%s (%d d.p.) is secure	%s (%d chữ số tp) là chắc chắn
+Differences and their ratios	Các hiệu và tỉ số của chúng
+Between -1 and 1	Nằm giữa -1 và 1
+Three values, or the ratio	Ba giá trị, hoặc tỉ số
+Last ratio %s	Tỉ số cuối %s
+What the ratio says	Tỉ số cho biết điều gì
+1÷16: Simpson's rule, fourth order	1÷16: công thức Simpson, bậc bốn
+1÷4: second order (mid-point, trapezium rule, central difference)	1÷4: bậc hai (điểm giữa, hình thang, sai phân trung tâm)
+1÷2: first order (forward difference)	1÷2: bậc một (sai phân tiến)
+Not between -1 and 1: the sequence does not converge	Không nằm giữa -1 và 1: dãy không hội tụ
+%s then %s: going to 0, faster than first order	%s rồi %s: tiến đến 0, nhanh hơn bậc một
+About %s, if h was halved each time	Khoảng %s, nếu mỗi lần h giảm một nửa
+Fourth order	Bậc bốn
+Between 1÷4 and 1÷2 if h was halved: order log²(1÷%s) = %s, between first and second	Giữa 1÷4 và 1÷2 nếu h giảm một nửa: bậc log²(1÷%s) = %s, giữa bậc một và bậc hai
+(of an iteration: about constant is first order)	(của phép lặp: gần như không đổi là bậc một)
+Order about %s	Bậc khoảng %s
+About constant: first order convergence of an iteration	Gần như không đổi: phép lặp hội tụ bậc một
+Doubled: 0 to 7 times	Gấp đôi: 0 đến 7 lần
+The function, or the values\ngiven: not both	Hàm số, hoặc các giá trị\nđã cho: không cả hai
+T: the trapezium value given	T: giá trị hình thang đã cho
+M, or more values of T	M, hoặc thêm giá trị của T
+The mid-point values	Các giá trị điểm giữa
+The function in x, or the M and T\nvalues given	Hàm số theo x, hoặc các giá trị\nM và T đã cho
+The lower limit	Cận dưới
+The upper limit	Cận trên
+The function has no value\nsomewhere between the limits	Hàm số không có giá trị\nở đâu đó giữa hai cận
+The first two	Hai giá trị đầu
+Mid-point rule: M%s = h(%s) = %s	Công thức điểm giữa: M%s = h(%s) = %s
+Trapezium rule: T₁ = %s÷2×(f(%s)+f(%s)) = %s	Công thức hình thang: T₁ = %s÷2×(f(%s)+f(%s)) = %s
+Trapezium rule: T%s = %s	Công thức hình thang: T%s = %s
+Each from the ones before	Mỗi giá trị tính từ giá trị trước
+Mid-point: differences	Điểm giữa: các hiệu
+Trapezium: differences	Hình thang: các hiệu
+Simpson: differences	Simpson: các hiệu
+It should go to 1÷4 (second order): not near it yet	Nó phải tiến đến 1÷4 (bậc hai): ở đây chưa gần
+It should go to 1÷16 (fourth order): not near it yet	Nó phải tiến đến 1÷16 (bậc bốn): ở đây chưa gần
+The ratio goes to 1÷4: second order, halving h divides the error by 4	Tỉ số tiến đến 1÷4: bậc hai, h giảm một nửa thì sai số chia cho 4
+The ratio goes to 1÷16: fourth order, halving h divides the error by 16	Tỉ số tiến đến 1÷16: bậc bốn, h giảm một nửa thì sai số chia cho 16
+The best value	Giá trị tốt nhất
+Simpson's differences go down by 1÷16 each time: %s + %s÷15 = %s	Các hiệu của Simpson giảm còn 1÷16 mỗi lần: %s + %s÷15 = %s
+It agrees with S%s to %d decimal place%s	Giống S%1 đến %2 chữ số thập phân
+The integral is between M and T: one is too great, the other too small, if the curve bends one way only	Tích phân nằm giữa M và T: một số lớn hơn, số kia nhỏ hơn, nếu đường cong chỉ cong về một phía
+x: where	x: tại đâu
+0 to 10 times	0 đến 10 lần
+The function or the values,\nnot both	Hàm số hoặc các giá trị,\nkhông cả hai
+So f(%s+k) is about f(%s)+k×f'(%s): a small change k in x changes f by about %s×k	Vậy f(%s+k) khoảng bằng f(%s)+k×f'(%s): x thay đổi một lượng nhỏ k thì f thay đổi khoảng %s×k
+f(x), or the values given	f(x), hoặc các giá trị đã cho
+Differences and ratios	Các hiệu và tỉ số
+The ratio goes to 1÷2: first order, halving h halves the error	Tỉ số tiến đến 1÷2: bậc một, h giảm một nửa thì sai số giảm một nửa
+(by calculus f'(%s) = %s)	(theo giải tích f'(%s) = %s)
+Lagrange's uses every point:\nleave it empty	Lagrange dùng mọi điểm:\nhãy để trống ô này
+Values of x: 0,1,2,3 (up to 8)	Các giá trị x: 0,1,2,3 (tối đa 8)
+As many y values as x values	Số giá trị y bằng số giá trị x
+Each x once	Mỗi x chỉ một lần
+Newton's needs equal steps in x:\nuse Lagrange's	Newton cần các bước x bằng nhau:\nhãy dùng Lagrange
+The table of differences	Bảng sai phân
+The %s differences are constant: a polynomial of degree %d fits	Các sai phân cấp %s không đổi: đa thức bậc %d phù hợp
+Degree %d	Bậc %d
+The %s differences are nearly constant: degree %d is about right	Các sai phân cấp %s gần như không đổi: bậc %d là phù hợp
+About degree %d	Khoảng bậc %d
+Only up to degree %d, as asked	Chỉ đến bậc %d, đúng yêu cầu
+Newton's forward difference	Sai phân tiến Newton
+Lagrange's form	Dạng Lagrange
+Outside the values given: extrapolation, so it may be far out	Ngoài các giá trị đã cho: ngoại suy, nên có thể sai nhiều
+Between the values given: interpolation, likely to be reliable	Giữa các giá trị đã cho: nội suy, thường đáng tin
+(higher differences left out, so it is near the points, not through all of them)	(bỏ các sai phân cấp cao, nên đường đi gần các điểm, không qua hết)
+The exact value	Giá trị đúng
+The approximate value	Giá trị gần đúng
+Absolute error	Sai số tuyệt đối
+Approximate - exact = %s-(%s) = %s	Gần đúng - đúng = %s-(%s) = %s
+Error %s	Sai số %s
+Relative error	Sai số tương đối
+Exact 0: no relative error	Giá trị đúng bằng 0: không có sai số tương đối
+Error÷exact = %s÷%s = %s	Sai số÷giá trị đúng = %s÷%s = %s
+As a percentage: %s%	Theo phần trăm: %s%
+Relative %s	Tương đối %s
+Decimal places kept	Số chữ số thập phân giữ lại
+1 or more	1 trở lên
+Rounded to that many places	Làm tròn đến số chữ số đó
+Each is out by at most half of %s: %s	Mỗi số sai nhiều nhất một nửa của %s: %s
+%s of them added: at most %s×%s = %s	Cộng %s số: sai nhiều nhất %s×%s = %s
+Up and down are as likely: the expected error is 0	Lên hay xuống có khả năng như nhau: sai số kì vọng là 0
+Rounded: up to \xe5\xbe%s	Làm tròn: đến \xe5\xbe%s
+Expected 0	Kì vọng 0
+Chopped (cut off) instead	Nếu cắt bỏ (không làm tròn)
+Each is too small by 0 to %s, %s on average	Mỗi số nhỏ hơn từ 0 đến %s, trung bình %s
+%s of them: too small by up to %s, on average %s	%s số: nhỏ hơn nhiều nhất %s, trung bình %s
+(negative numbers: cut off towards 0, so too great)	(số âm: cắt về phía 0, nên lớn hơn)
+Chopped: up to %s	Cắt bỏ: đến %s
+Expected %s	Kì vọng %s
+When numbers are taken away	Khi trừ hai số
+Two nearly equal numbers: the first digits go and the error stays, so the relative error is much greater (loss of significant figures)	Hai số gần bằng nhau: các chữ số đầu mất đi còn sai số giữ nguyên, nên sai số tương đối lớn hơn nhiều (mất chữ số có nghĩa)
+Change the formula so that there is no such subtraction, or keep more figures	Hãy đổi công thức để không còn phép trừ đó, hoặc giữ thêm chữ số
+x: the value used	x: giá trị đã dùng
+Its greatest error, e.g. 0.05	Sai số lớn nhất của nó, ví dụ 0.05
+The error in f(x)	Sai số của f(x)
+error ≈ f'(x)×h, f'(x) = ⑥0	sai số ≈ f'(x)×h, f'(x) = ⑥0
+Error ≈\xe5\xbe%s	Sai số ≈\xe5\xbe%s
+Relative: %s in f(x), %s in x	Tương đối: %s ở f(x), %s ở x
+The range of values	Khoảng giá trị
+(it turns between them: the ends are not its least and greatest)	(nó có cực trị ở giữa: hai đầu không phải giá trị nhỏ nhất và lớn nhất)
+G(t): with T (ALPHA ÷)	G(t): dùng T (ALPHA ÷)
+Mean and variance	Trung bình và phương sai
+Differentiate G(t) (quotient or product rule)	Lấy đạo hàm G(t) (đạo hàm của thương hoặc tích)
+G(t): with T (ALPHA ÷),\nor choose X's distribution	G(t): dùng T (ALPHA ÷),\nhoặc chọn phân phối của X
+r: the success it waits for	r: chờ đến lần thành công thứ mấy
+The mean λ	Trung bình λ
+p: the probability	p: xác suất
+G(t) from the probabilities	G(t) từ các xác suất
+t④x③ goes with p④x③: the binomial expansion of (⑥0+⑥1t)④⑥2③	t④x③ đi với p④x③: khai triển nhị thức (⑥0+⑥1t)④⑥2③
+G(t) = pt(1+qt+(qt)²+...): a geometric series, ratio qt	G(t) = pt(1+qt+(qt)²+...): cấp số nhân, công bội qt
+X = X₁+X²+...: ⑥0 waits for one success, each Geo(⑥1)	X = X₁+X²+...: ⑥0 biến, mỗi biến chờ một lần thành công, đều là Geo(⑥1)
+They are independent, so the generating functions multiply	Chúng độc lập, nên nhân các hàm sinh
+n: a whole number, up to 40	n: số nguyên, đến 40
+Each of 1, 2, ..., ⑥0 has probability ①1②⑥0③	Mỗi số 1, 2, ..., ⑥0 có xác suất ①1②⑥0③
+G has no value at t=1	G không có giá trị tại t=1
+G(1)=1 has no solution	G(1)=1 vô nghiệm
+No value makes every\nprobability 0 or more	Không giá trị nào làm mọi\nxác suất từ 0 trở lên
+Not 1: this can't be a probability generating function	Khác 1: đây không thể là hàm sinh xác suất
+G(1) is not 1: not a pgf	G(1) khác 1: không là hàm sinh xác suất
+= 1, as it must be	= 1, đúng như phải có
+Probabilities: the coefficients	Xác suất: các hệ số
+P(X=r) is the coefficient of t④r③ (or G④(r)③(0)÷r!)	P(X=r) là hệ số của t④r③ (hoặc G④(r)③(0)÷r!)
+(not found from here on)	(từ đây trở đi không tìm được)
+Y's G(1) is not 1	G(1) của Y khác 1
+X+Y, independent	X+Y, độc lập
+Independent, so the generating functions multiply	Độc lập, nên nhân các hàm sinh
+Whole numbers, a not 0	Số nguyên, a khác 0
+Two values or more	Hai giá trị trở lên
+Sample%s	Mẫu%s
+n=%d, Σx=%s, Σx²=%s, mean = %s	n=%d, Σx=%s, Σx²=%s, trung bình = %s
+%smean=%s	%strung bình=%s
+The data, or n and s²	Số liệu, hoặc n và s²
+The sample's mean	Trung bình của mẫu
+The variance (an SD s: s²)	Phương sai (độ lệch chuẩn s: s²)
+The variance	Phương sai
+n, or the data	n, hoặc số liệu
+χ² = (n-1)s²÷Σ² with %s degrees of freedom	χ² = (n-1)s²÷Σ² với %s bậc tự do
+Reject H0 when %s×s²÷%s %s %s	Bác bỏ H0 khi %s×s²÷%s %s %s
+Reject if s²%s	Bác bỏ nếu s²%s
+F = s%s²÷s%s², %s and %s degrees of freedom, %s% above it: %s	F = s%s²÷s%s², %s và %s bậc tự do, có %s% ở trên: %s
+Reject H0 when s%s²÷s%s² > %s	Bác bỏ H0 khi s%s²÷s%s² > %s
+Reject if s%s²÷s%s²>%s	Bác bỏ nếu s%s²÷s%s²>%s
+Reject if s%s²%s	Bác bỏ nếu s%s²%s
+H0's value, or an interval's %	Giá trị của H0, hoặc % của khoảng
+where Σx², Σy² are the variances of the two populations	trong đó Σx², Σy² là phương sai của hai tổng thể
+where Σ² is the variance of the population	trong đó Σ² là phương sai của tổng thể
+n: 2 or more	n: 2 trở lên
+Test statistic	Giá trị kiểm định
+Compare with the critical value	So sánh với giá trị tới hạn
+χ² with n-1 = %s degrees of freedom, %s%, %s-tailed	χ² với n-1 = %s bậc tự do, %s%, %s phía
+Critical values %s, %s	Giá trị tới hạn %s, %s
+Critical value %s	Giá trị tới hạn %s
+%s is outside %s to %s	%s nằm ngoài %s đến %s
+%s is between %s and %s	%s nằm giữa %s và %s
+the variance of ___ %s %s	phương sai của ___ %s %s
+is different from	khác
+the masses	các khối lượng
+%s% interval for Σ²	Khoảng tin cậy %s% cho Σ²
+(n-1)s²÷Σ² is χ² with %s degrees of freedom: between %s and %s	(n-1)s²÷Σ² là χ² với %s bậc tự do: giữa %s và %s
+Square roots: %s < Σ < %s	Lấy căn bậc hai: %s < Σ < %s
+%s is %s the interval	%s %s khoảng này
+not in	không thuộc
+What it assumes	Các giả thiết
+The population of ___ is Normally distributed, and the sample is random	Tổng thể của ___ có phân phối chuẩn, và mẫu là ngẫu nhiên
+The greater variance on top	Phương sai lớn hơn đặt ở tử
+The one H1 says is greater on top	Phương sai mà H1 nói là lớn hơn đặt ở tử
+F distribution, %s and %s degrees of freedom, %s%, %s-tailed%s	Phân phối F, %s và %s bậc tự do, %s%, %s phía%s
+: half of it at the top	: một nửa ở phía trên
+the variances of ___ and ___ are different	phương sai của ___ và ___ khác nhau
+the variance of ___ is %s than that of ___	phương sai của ___ %s của ___
+the masses from machine X	các khối lượng từ máy X
+What it is used for	Dùng để làm gì
+The variances may be taken as equal: a t test for two means with a pooled variance can be used	Có thể coi hai phương sai bằng nhau: dùng được kiểm định t cho hai trung bình với phương sai gộp
+%s% interval for Σx²÷Σy²	Khoảng tin cậy %s% cho Σx²÷Σy²
+Both populations are Normally distributed, and the samples are random and independent	Cả hai tổng thể có phân phối chuẩn, các mẫu ngẫu nhiên và độc lập
+Level: of the test, or an\ninterval's % below	Mức: của kiểm định, hoặc\n% ở dưới của khoảng
+where μx and μy are the population means of ___ and ___	trong đó μx và μy là trung bình tổng thể của ___ và ___
+The standard error	Sai số chuẩn
+The pooled estimate of variance	Ước lượng phương sai gộp
+Pooled s²=%s	s² gộp=%s
+Standard error: s√(1÷n+1÷m) = %s√(1÷%s+1÷%s) = %s	Sai số chuẩn: s√(1÷n+1÷m) = %s√(1÷%s+1÷%s) = %s
+%s = ((mean of X-mean of Y)-%s)÷standard error	%s = ((trung bình X-trung bình Y)-%s)÷sai số chuẩn
+Normal N(0, 1), %s%, %s-tailed	Phân phối chuẩn N(0, 1), %s%, %s phía
+t distribution, n+m-2 = %s degrees of freedom, %s%, %s-tailed	Phân phối t, n+m-2 = %s bậc tự do, %s%, %s phía
+(or: p-value %s %s %s)	(hoặc: p-value %s %s %s)
+the mean of ___ is %s that of ___	trung bình của ___ %s của ___
+different from	khác
+the mean of ___ less the mean of ___ is %s %s	trung bình của ___ trừ trung bình của ___ %s %s
+the plants with fertiliser	các cây có bón phân
+%s% interval for μx-μy	Khoảng tin cậy %s% cho μx-μy
+(t with the same degrees of freedom)	(t với cùng số bậc tự do)
+0 is in it: the means may be equal	0 thuộc khoảng: hai trung bình có thể bằng nhau
+0 is not in it: evidence that the means are different	0 không thuộc khoảng: có bằng chứng hai trung bình khác nhau
+The samples are random and independent. They are large, so their means are nearly Normal (Central Limit Theorem) and s² can stand for Σ²	Các mẫu ngẫu nhiên và độc lập. Mẫu lớn, nên trung bình mẫu gần như có phân phối chuẩn (định lí giới hạn trung tâm) và dùng được s² thay cho Σ²
+Both populations are Normal with known variances, and the samples are random and independent	Cả hai tổng thể có phân phối chuẩn với phương sai đã biết, các mẫu ngẫu nhiên và độc lập
+Both populations are Normally distributed with equal variances (an F test can check that), and the samples are random and independent	Cả hai tổng thể có phân phối chuẩn với phương sai bằng nhau (kiểm tra được bằng kiểm định F), các mẫu ngẫu nhiên và độc lập
+median difference = %s	trung vị của hiệu = %s
+median = %s	trung vị = %s
+median difference %s %s	trung vị của hiệu %s %s
+median %s %s	trung vị %s %s
+(of the population) If H0 is true, each value is above or below with probability 1÷2	(của tổng thể) Nếu H0 đúng, mỗi giá trị nằm trên hoặc dưới với xác suất 1÷2
+Count the signs	Đếm các dấu
+As many values in each list	Hai danh sách có số giá trị bằng nhau
+Signs	Các dấu
+First data - second data%s	Số liệu thứ nhất - số liệu thứ hai%s
+Value - %s	Giá trị - %s
+The data, or how many are above	Số liệu, hoặc số giá trị ở trên
+From 0 to n	Từ 0 đến n
+All equal to the median	Tất cả đều bằng trung vị
+%d above, %d below%s	%d ở trên, %d ở dưới%s
+, those equal left out	, bỏ các giá trị bằng trung vị
+The fewer of the two: P(X≤%d) = %s	Lấy số ít hơn: P(X≤%d) = %s
+H1 makes these few: P(X≤%d) = %s	H1 làm số này ít: P(X≤%d) = %s
+ (half of the level at each end)	 (mỗi đầu một nửa mức ý nghĩa)
+Critical region X≤%d%s	Miền bác bỏ X≤%d%s
+ (of the fewer sign)	 (của dấu ít hơn)
+No critical region: n is too small	Không có miền bác bỏ: n quá nhỏ
+the median ___ %s %s	trung vị ___ %s %s
+is not	không bằng
+waiting time	thời gian chờ
+Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Chỉ cần các giá trị độc lập. Nó dùng các dấu, không dùng độ chênh lệch, nên kém mạnh hơn kiểm định Wilcoxon
+The second sample's data	Số liệu của mẫu thứ hai
+same median	cùng trung vị
+medians differ	trung vị khác nhau
+X's is greater	của X lớn hơn
+X's is less	của X nhỏ hơn
+(H0: the two populations are the same)	(H0: hai tổng thể giống nhau)
+Rank all the values together	Xếp hạng chung mọi giá trị
+Ranks of Y	Hạng của Y
+Ranks of X	Hạng của X
+(equal values share the mean of their ranks)	(các giá trị bằng nhau dùng chung trung bình hạng của chúng)
+Sum for X = %s, for Y = %s	Tổng của X = %s, của Y = %s
+Check: together %s = N(N+1)÷2	Thử lại: cộng lại %s = N(N+1)÷2
+The two samples, or the rank sum	Hai mẫu, hoặc tổng hạng
+m: the smaller sample, whose\nranks were added	m: mẫu nhỏ hơn, mẫu có\nhạng được cộng
+the first's is greater	của mẫu thứ nhất lớn hơn
+the first's is less	của mẫu thứ nhất nhỏ hơn
+That rank sum isn't possible	Không thể có tổng hạng đó
+The smaller sample has m = %s, the other n = %s; its rank sum is Rm = %s	Mẫu nhỏ hơn có m = %s, mẫu kia n = %s; tổng hạng của nó là Rm = %s
+W is the smaller: W = %s	W là số nhỏ hơn: W = %s
+H1 makes this one small: W = %s	H1 làm số này nhỏ: W = %s
+Rank-sum table, m = %s, n = %s, %s%, %s-tailed	Bảng tổng hạng, m = %s, n = %s, %s%, %s phía
+No critical value: the samples are too small	Không có giá trị tới hạn: các mẫu quá nhỏ
+No critical value	Không có giá trị tới hạn
+Critical value %d: reject H0 when W is %d or less	Giá trị tới hạn %d: bác bỏ H0 khi W từ %d trở xuống
+the median of ___ is %s that of ___	trung vị của ___ %s của ___
+the first group	nhóm thứ nhất
+Large samples: Normal	Mẫu lớn: phân phối chuẩn
+Mean m(m+n+1)÷2 = %s, variance mn(m+n+1)÷12 = %s	Trung bình m(m+n+1)÷2 = %s, phương sai mn(m+n+1)÷12 = %s
+W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W là số nguyên, nên cộng 0.5: z = (%s+0.5-%s)÷√%s = %s
+Normal: z=%s	Chuẩn: z=%s
+(use this one for samples beyond the table)	(dùng cách này khi mẫu lớn hơn bảng)
+The two populations have the same shape, and the samples are random and independent. They need not be Normal	Hai tổng thể có cùng hình dạng, các mẫu ngẫu nhiên và độc lập. Không cần phân phối chuẩn
+A number of values for each\nmultiplier: 2,N-2	Mỗi hệ số nhân một số\ngiá trị: 2,N-2
+T = the sum of (⑥0)×(value number r), for r = 1 to ⑥1	T = tổng của (⑥0)×(giá trị thứ r), với r = 1 đến ⑥1
+That can't be added up here	Ở đây không cộng được tổng đó
+⑥0 values, each times ⑥1	⑥0 giá trị, mỗi giá trị nhân ⑥1
+Sum of the multipliers = ⑥0	Tổng các hệ số nhân = ⑥0
+Sum of their squares = ⑥0	Tổng bình phương của chúng = ⑥0
+F(x): the cdf, e.g. x/A	F(x): hàm phân phối, ví dụ x/A
+n: N, or a number	n: N, hoặc một số
+The least and greatest x	x nhỏ nhất và lớn nhất
+F must go from 0 to 1 there	Ở đó F phải đi từ 0 đến 1
+The distribution of the largest	Phân phối của giá trị lớn nhất
+M is x or less when all n values are x or less	M không quá x khi cả n giá trị không quá x
+its density: ⑥0	mật độ của nó: ⑥0
+Its mean and variance	Trung bình và phương sai của nó
+Not found with a letter: put\na number for n	Không tìm được khi có chữ:\nhãy thay n bằng số
+Biased or not	Có chệch không
+Unbiased	Không chệch
+E(M) = ⑥0×⑥1, so ⑥2M is unbiased	E(M) = ⑥0×⑥1, nên ⑥2M không chệch
+its variance: (⑥0)²Var(M) = ⑥1	phương sai của nó: (⑥0)²Var(M) = ⑥1
+variance ⑥0	phương sai ⑥0
+E(M) = ⑥0×⑥1+(⑥2): take away and divide	E(M) = ⑥0×⑥1+(⑥2): trừ rồi chia
+As n grows the bias and the variance both go to 0: M is consistent	Khi n tăng, độ chệch và phương sai đều tiến đến 0: M là ước lượng vững
+Consistent	Vững
+E(X): with the letter that is\nestimated, e.g. M	E(X): dùng chữ cần\nước lượng, ví dụ M
+How many of each: with one\nmean and one variance	Mỗi loại bao nhiêu: khi có một\ntrung bình và một phương sai
+One mean and variance for all,\nor one for each multiplier	Một trung bình và phương sai cho tất cả,\nhoặc mỗi hệ số nhân một cặp
+T%s: its mean	T%s: trung bình của nó
+The mean of T	Trung bình của T
+No value makes it unbiased	Không giá trị nào làm nó không chệch
+Unbiased when E(T) = ⑥0: ⑥1 = ⑥2	Không chệch khi E(T) = ⑥0: ⑥1 = ⑥2
+Unbiased when	Không chệch khi
+⑥0T is unbiased	⑥0T không chệch
+Its variance	Phương sai của nó
+Independent: Var(T) is the sum of (multiplier)²×variance	Độc lập: Var(T) là tổng của (hệ số nhân)²×phương sai
+Least when the derivative of its multiplier is 0: ⑥0 = 0	Nhỏ nhất khi đạo hàm của hệ số bằng 0: ⑥0 = 0
+⑥0 = ⑥1, then Var(T) = ⑥2	⑥0 = ⑥1, khi đó Var(T) = ⑥2
+Least when	Nhỏ nhất khi
+Least when its derivative is 0: ⑥0 = 0	Nhỏ nhất khi đạo hàm của nó bằng 0: ⑥0 = 0
+As n grows its variance goes to 0, so T is consistent too	Khi n tăng phương sai của nó tiến đến 0, nên T cũng vững
+Which is better?	Cái nào tốt hơn?
+(When n = %d they are equally good.)	(Khi n = %d chúng tốt như nhau.)
+The same variance: neither is better	Phương sai bằng nhau: không cái nào tốt hơn
+Equally good	Tốt như nhau
+Both unbiased, and T₁ has the smaller variance	Cả hai không chệch, và T₁ có phương sai nhỏ hơn
+Both unbiased, and T² has the smaller variance	Cả hai không chệch, và T² có phương sai nhỏ hơn
+T%s is better for n≥%d	T%s tốt hơn khi n≥%d
+T₁ is better	T₁ tốt hơn
+T² is better	T² tốt hơn
+(relative efficiency ⑥0)	(hiệu quả tương đối ⑥0)
+The unbiased one is preferred, if its variance isn't much greater	Nên chọn cái không chệch, nếu phương sai của nó không lớn hơn nhiều
+T₁: it is unbiased	T₁: nó không chệch
+T²: it is unbiased	T²: nó không chệch
+Sxx and Syy: more than 0	Sxx và Syy: lớn hơn 0
+RSS: 0 or more	RSS: từ 0 trở lên
+The line: y=1.2x+3	Đường thẳng: y=1.2x+3
+What the values give	Các giá trị cho biết
+The line's gradient: b = %s	Hệ số góc của đường thẳng: b = %s
+Check the values: Sxy² can't be\nmore than Sxx×Syy	Xem lại các giá trị: Sxy² không\nthể lớn hơn Sxx×Syy
+RSS = Syy-Sxy²÷Sxx, so Syy = %s+%s²÷%s = %s	RSS = Syy-Sxy²÷Sxx, nên Syy = %s+%s²÷%s = %s
+RSS = Syy(1-r²), so Syy = %s÷(1-%s²) = %s	RSS = Syy(1-r²), nên Syy = %s÷(1-%s²) = %s
+RSS = Syy-Sxy²÷Sxx, so Sxx = %s²÷(%s-%s) = %s	RSS = Syy-Sxy²÷Sxx, nên Sxx = %s²÷(%s-%s) = %s
+RSS can't be more than Syy	RSS không thể lớn hơn Syy
+Two or three of Sxx, Syy, Sxy,\nthe line, RSS and r	Hai hoặc ba trong Sxx, Syy, Sxy,\nđường thẳng, RSS và r
+Correlation coefficient r	Hệ số tương quan r
+r has the sign of the gradient: r = %s	r cùng dấu với hệ số góc: r = %s
+r = %s, or minus this if the line goes down	r = %s, hoặc số đối nếu đường thẳng đi xuống
+r² = %s: the part of the variation in y that the line explains.	r² = %s: phần biến thiên của y mà đường thẳng giải thích được.
+The regression line of y on x	Đường hồi quy của y theo x
+a = y mean-b×\xc2 = %s-%s×%s = %s	a = trung bình y-b×\xc2 = %s-%s×%s = %s
+(The line needs both means.)	(Đường thẳng cần cả hai trung bình.)
+The other mean	Trung bình kia
+The line goes through (\xc2, y mean)	Đường thẳng đi qua (\xc2, trung bình y)
+y mean = %s	trung bình y = %s
+y mean=%s	trung bình y=%s
+The means, or the line	Các trung bình, hoặc đường thẳng
+Estimate y	Ước lượng y
+Reliable only if x = %s is inside the data.	Chỉ đáng tin nếu x = %s nằm trong số liệu.
+Residual	Phần dư
+The line gives y = %s at x = %s	Đường thẳng cho y = %s tại x = %s
+Residual = observed-predicted = %s-%s = %s	Phần dư = quan sát-dự đoán = %s-%s = %s
+Its square, %s, is %s% of the RSS.	Bình phương của nó, %s, bằng %s% của RSS.
+Mean square of the residuals	Trung bình bình phương phần dư
+Is a line a good model?	Đường thẳng có phải mô hình tốt không?
+The residuals add up to 0. A small RSS (near 0 beside Syy) means the points are close to the line	Tổng các phần dư bằng 0. RSS nhỏ (gần 0 so với Syy) nghĩa là các điểm gần đường thẳng
+If the residuals go up then down (a pattern, not random), a straight line is not a good model	Nếu phần dư tăng rồi giảm (có quy luật, không ngẫu nhiên) thì đường thẳng không phải mô hình tốt
+A point with a much bigger residual than the others may be an outlier	Điểm có phần dư lớn hơn hẳn các điểm khác có thể là ngoại lệ
+n: 1 for the first success,\n3 for the third	n: 1 cho lần thành công đầu,\n3 cho lần thứ ba
+The number of tries	Số lần thử
+p: the probability of ___ each time	p: xác suất của ___ mỗi lần
+X is the number of tries until the first success	X là số lần thử đến lần thành công đầu tiên
+X is the number of tries until success number %s.	X là số lần thử đến lần thành công thứ %s.
+A smaller p needs more tries: P(X≥%s)	p nhỏ hơn thì cần nhiều lần thử hơn: P(X≥%s)
+A larger p needs fewer tries: P(X≤%s)	p lớn hơn thì cần ít lần thử hơn: P(X≤%s)
+= P(at most %s successes in %s tries) = %s	= P(nhiều nhất %s lần thành công trong %s lần thử) = %s
+= 1-P(at most %s successes in %s tries) = %s	= 1-P(nhiều nhất %s lần thành công trong %s lần thử) = %s
+%s %s %s (half the level)	%s %s %s (một nửa mức ý nghĩa)
+___ is less likely	___ có khả năng thấp hơn
+___ is more likely	___ có khả năng cao hơn
+___ has changed	___ đã thay đổi
+the probability	xác suất
+Power: rejecting H0 when p is really %s	Lực kiểm định: bác bỏ H0 khi thực ra p là %s
+Rejecting H0 when it is true (p = %s)	Bác bỏ H0 khi nó đúng (p = %s)
+P(%s) when %s = %s	P(%s) khi %s = %s
+P(Type II) = 1-power = %s	P(loại II) = 1-lực kiểm định = %s
+The power function	Hàm lực kiểm định
+For any p, P(%s) = %s	Với mọi p, P(%s) = %s
+The size of the sample	Cỡ mẫu
+c is the end of the critical region%s.	c là đầu mút của miền bác bỏ%s.
+ on that side	 ở phía đó
+Type I: P(mean%sc) = %s when μ = %s:	Loại I: P(trung bình%sc) = %s khi μ = %s:
+Type II: P(mean%sc) ≤ %s when μ = %s:	Loại II: P(trung bình%sc) ≤ %s khi μ = %s:
+√n = %s, n = %s: round up	√n = %s, n = %s: làm tròn lên
+With n = %s, c = %s	Với n = %s, c = %s
+Conclusion	Kết luận
+Significant: reject H0	Có ý nghĩa: bác bỏ H0
+Not significant: do not reject H0	Không có ý nghĩa: chưa bác bỏ H0
+There is %s evidence at the %s% level to suggest that %s	%s bằng chứng ở mức %s% để cho rằng %s
+Do not reject	Chưa bác bỏ
+Differences	Các hiệu
+Pairs: d = first data - second data	Theo cặp: d = số liệu thứ nhất - số liệu thứ hai
+Type the data, or n and its\nmean and SD (or its sums)	Hãy gõ số liệu, hoặc n với trung bình\nvà độ lệch chuẩn (hoặc các tổng)
+Fill in Σx² too	Hãy điền cả Σx²
+Mean, or Σx and Σx²	Trung bình, hoặc Σx và Σx²
+SD, or Σx and Σx²	Độ lệch chuẩn, hoặc Σx và Σx²
+Sample mean and variance	Trung bình và phương sai mẫu
+Check Σx and Σx²	Hãy xem lại Σx và Σx²
+SD: the population's σ	Độ lệch chuẩn: σ của tổng thể
+SD: 0 or more	Độ lệch chuẩn: từ 0 trở lên
+Level: e.g. 95	Mức: ví dụ 95
+Fill in both ends	Hãy điền cả hai đầu
+Lower end, then upper end	Đầu dưới, rồi đầu trên
+Mean from the interval	Trung bình từ khoảng tin cậy
+\xc2 is halfway: (%s+%s)÷2 = %s	\xc2 ở chính giữa: (%s+%s)÷2 = %s
+Half its width	Một nửa độ rộng của nó
+t, n-1 degrees of freedom	t, n-1 bậc tự do
+(with the Normal value %s: SD = %s)	(với giá trị phân phối chuẩn %s: độ lệch chuẩn = %s)
+SD: a number	Độ lệch chuẩn: một số
+k = %s (Normal, %s%)	k = %s (Chuẩn, %s%)
+Half-width=%s	Nửa độ rộng=%s
+Mean: a number	Trung bình: một số
+Confidence interval	Khoảng tin cậy
+σ is known%s: Normal distribution	Biết σ%s: dùng phân phối chuẩn
+, the population is Normal	, tổng thể có phân phối chuẩn
+, n is large (Central Limit Theorem)	, n lớn (định lí giới hạn trung tâm)
+σ is not known, n is small: t distribution, n-1 = %s degrees of freedom	Chưa biết σ, n nhỏ: dùng phân phối t, n-1 = %s bậc tự do
+n is large: \xc2 is nearly Normal (Central Limit Theorem), s used for σ	n lớn: \xc2 gần như có phân phối chuẩn (định lí giới hạn trung tâm), dùng s thay σ
+(it is the standard deviation of the sample mean \xc2)	(đó là độ lệch chuẩn của trung bình mẫu \xc2)
+(t with %s degrees of freedom, k = %s, is allowed too)	(dùng t với %s bậc tự do, k = %s, cũng được)
+Is it valid?	Có dùng được không?
+Only if the population of ___ is Normal: n = %s is small, so the Central Limit Theorem does not help.	Chỉ khi tổng thể của ___ có phân phối chuẩn: n = %s nhỏ nên không dùng được định lí giới hạn trung tâm.
+Yes: the population of ___ is Normal%s.	Có: tổng thể của ___ có phân phối chuẩn%s.
+, so the t distribution can be used although n is small	, nên dùng được phân phối t dù n nhỏ
+Yes: n = %s is large, so by the Central Limit Theorem the sample mean is nearly Normal, whatever the population is.	Có: n = %s lớn, nên theo định lí giới hạn trung tâm trung bình mẫu gần như có phân phối chuẩn, dù tổng thể thế nào.
+With a small sample (10, say): if the population is Normally distributed, the t distribution can be used	Với mẫu nhỏ (ví dụ 10): nếu tổng thể có phân phối chuẩn thì dùng được phân phối t
+If it is not (or we do not know), the interval could not be found: the sample is too small for the Central Limit Theorem	Nếu không (hoặc không biết) thì không tìm được khoảng: mẫu quá nhỏ cho định lí giới hạn trung tâm
+The sample must be random	Mẫu phải là ngẫu nhiên
+Only if Normal	Chỉ khi phân phối chuẩn
+Valid	Dùng được
+The value claimed	Giá trị được nêu ra
+%s is in the interval, so it may be right: the interval gives some support for ___.	%s thuộc khoảng, nên có thể đúng: khoảng này phần nào ủng hộ ___.
+But it is not proved: %s other values are in the interval too%s.	Nhưng chưa chứng minh được: %s giá trị khác cũng thuộc khoảng%s.
+, and it is near one end	, và nó gần một đầu
+%s is not in the interval (it is %s it), so the interval suggests that %s is not right: the mean seems to be %s.	%s không thuộc khoảng (nó %s khoảng), nên khoảng cho thấy %s không đúng: trung bình có vẻ %s.
+The width is %s-%s = %s: a %s	Độ rộng là %s-%s = %s: %s
+wide interval, or a large SD, means the values of ___ vary a lot	khoảng rộng, hoặc độ lệch chuẩn lớn, nghĩa là các giá trị của ___ phân tán nhiều
+Against an earlier interval: a narrower one, a smaller SD or a centre nearer %s means more accurate now.	So với khoảng trước đó: khoảng hẹp hơn, độ lệch chuẩn nhỏ hơn hoặc tâm gần %s hơn nghĩa là bây giờ chính xác hơn.
+is not in it	không thuộc khoảng
+Fill in the SD	Hãy điền độ lệch chuẩn
+Width: more than 0	Độ rộng: lớn hơn 0
+Sample size for that width	Cỡ mẫu cho độ rộng đó
+n ≥ %s, so the smallest n is %s	n ≥ %s, nên n nhỏ nhất là %s
+%s% of the intervals found this way, from many samples, contain the population mean.	%s% các khoảng tìm theo cách này, từ nhiều mẫu, chứa trung bình tổng thể.
+A larger sample (or a lower level) makes the interval narrower	Mẫu lớn hơn (hoặc mức thấp hơn) làm khoảng hẹp hơn
+If ___ is a difference (after-before): 0 is in the interval, so it suggests there may be no difference	Nếu ___ là hiệu (sau-trước): 0 thuộc khoảng, nên có thể không có khác biệt
+If ___ is a difference (after-before): 0 is not in the interval, so it suggests there is a difference in the means	Nếu ___ là hiệu (sau-trước): 0 không thuộc khoảng, nên có vẻ hai trung bình khác nhau
+(the population median of the differences ___)	(trung vị tổng thể của các hiệu ___)
+(the population median ___)	(trung vị tổng thể ___)
+More values are needed	Cần thêm giá trị
+Rank the differences	Xếp hạng các hiệu
+Value-%s:	Giá trị-%s:
+(%d with no difference left out: n = %d)	(bỏ %d số có hiệu bằng 0: n = %d)
+Ranks by size, 1 the smallest%s:	Hạng theo độ lớn, 1 là nhỏ nhất%s:
+Ranks	Các hạng
+W- (below)	W- (ở dưới)
+W+ (above)	W+ (ở trên)
+Check: W+ + W- = %s = n(n+1)÷2	Thử lại: W+ + W- = %s = n(n+1)÷2
+H1 says %s, so W%s should be small: T = %s	H1 nói %s, nên W%s phải nhỏ: T = %s
+T is the smaller: T = %s	T là số nhỏ hơn: T = %s
+T is the test statistic	T là giá trị kiểm định
+Level: not in the Wilcoxon tables	Mức: không có trong bảng Wilcoxon
+Wilcoxon tables: n from 5 to 50	Bảng Wilcoxon: n từ 5 đến 50
+Wilcoxon table, n = %d, %s%, %s-tailed	Bảng Wilcoxon, n = %d, %s%, %s phía
+No critical value: n is too small to reject H0 at this level	Không có giá trị tới hạn: n quá nhỏ để bác bỏ H0 ở mức này
+Critical value %d	Giá trị tới hạn %d
+(reject H0 when T is the critical value or less)	(bác bỏ H0 khi T không lớn hơn giá trị tới hạn)
+concentration of nitrate	nồng độ nitrat
+The population of ___ is symmetrical about its median, and the sample is random. It need not be Normal	Tổng thể của ___ đối xứng qua trung vị, và mẫu là ngẫu nhiên. Không cần phân phối chuẩn
+The value in H0	Giá trị trong H0
+Which test?	Dùng kiểm định nào?
+The Normal probability plot is roughly straight, which fits a Normal distribution	Biểu đồ xác suất chuẩn gần thẳng, phù hợp với phân phối chuẩn
+The Normal probability plot is not close to a straight line, which does not fit a Normal distribution	Biểu đồ xác suất chuẩn không gần đường thẳng, không phù hợp với phân phối chuẩn
+(H0 of the test for Normality: the Normal distribution fits the data)	(H0 của kiểm định tính chuẩn: phân phối chuẩn phù hợp với số liệu)
+The p-value %s is %s: %s	p-value %s là %s: %s
+low (below 0.05)	thấp (dưới 0.05)
+not low (above 0.05)	không thấp (trên 0.05)
+evidence that the data do not come from a Normal distribution	có bằng chứng số liệu không đến từ phân phối chuẩn
+consistent with the data coming from a Normal distribution	phù hợp với việc số liệu đến từ phân phối chuẩn
+Use a t test: it needs the population of %s to be Normal, and σ is not known%s.	Dùng kiểm định t: nó cần tổng thể của %s có phân phối chuẩn, và chưa biết σ%s.
+ (a paired t test, on the differences)	 (kiểm định t theo cặp, trên các hiệu)
+(Nothing says it is Normal? Then a Wilcoxon test.)	(Không có gì cho thấy là chuẩn? Khi đó dùng kiểm định Wilcoxon.)
+Use a Normal test: σ is known, or the sample is large	Dùng kiểm định chuẩn: biết σ, hoặc mẫu lớn
+Use a Wilcoxon test, on the median: a t test needs a Normal population	Dùng kiểm định Wilcoxon, cho trung vị: kiểm định t cần tổng thể có phân phối chuẩn
+Paired t test	Kiểm định t theo cặp
+Normal test	Kiểm định chuẩn
+A Wilcoxon test needs the data	Kiểm định Wilcoxon cần có số liệu
+d = first data - second data, for each pair	d = số liệu thứ nhất - số liệu thứ hai, cho mỗi cặp
+where μ is the population mean of the differences ___	trong đó μ là trung bình tổng thể của các hiệu ___
+where μ is the population mean ___	trong đó μ là trung bình tổng thể ___
+SD: more than 0	Độ lệch chuẩn: lớn hơn 0
+t distribution, n-1 = %s degrees of freedom, %s%, %s-tailed	Phân phối t, n-1 = %s bậc tự do, %s%, %s phía
+the mean ___ %s %s	trung bình ___ %s %s
+percentage of the chemical	phần trăm của hóa chất
+The population of %s is Normally distributed, and the sample is random.	Tổng thể của %s có phân phối chuẩn, và mẫu là ngẫu nhiên.
+The sample is random%s.	Mẫu là ngẫu nhiên%s.
+, and the population is Normally distributed	, và tổng thể có phân phối chuẩn
+; it is large, so the sample mean is nearly Normal (Central Limit Theorem)	; mẫu lớn, nên trung bình mẫu gần như có phân phối chuẩn (định lí giới hạn trung tâm)
+χ² with %s degree%s of freedom, %s%: critical value %s	χ² với %1 bậc tự do, %3%: giá trị tới hạn %4
+A row: 2 to 10 numbers	Một hàng: 2 đến 10 số
+As many numbers in each row	Mỗi hàng có số lượng số như nhau
+How many: 0 or more	Số lượng: từ 0 trở lên
+At least two rows	Ít nhất hai hàng
+A column adds up to 0	Có cột tổng bằng 0
+A row adds up to 0	Có hàng tổng bằng 0
+no association	không có mối liên hệ
+an association	có mối liên hệ
+between ___ and ___ (the two things in the table)	giữa ___ và ___ (hai yếu tố trong bảng)
+Expected frequencies	Tần số lí thuyết
+Row total×column total÷total, e.g. %s×%s÷%s = %s	Tổng hàng×tổng cột÷tổng chung, ví dụ %s×%s÷%s = %s
+An expected frequency is under 5: combine that row or column with the next one, then test again	Có tần số lí thuyết nhỏ hơn 5: gộp hàng hoặc cột đó với hàng, cột bên cạnh, rồi kiểm định lại
+Contributions (O-E)²÷E	Các phần đóng góp (O-E)²÷E
+X² = their sum = %s	X² = tổng của chúng = %s
+place and distance	nơi ở và khoảng cách
+With Yates' correction (AQA)	Với hiệu chỉnh Yates (AQA)
+A 2 by 2 table has 1 degree of freedom: take 0.5 from each |O-E|	Bảng 2 x 2 có 1 bậc tự do: bớt 0.5 ở mỗi |O-E|
+Yates X²=%s	X² Yates=%s
+What the contributions show	Các phần đóng góp cho biết gì
+Largest: row %d, column %d, %s. Observed %s is %s than expected %s, so ___ is %s likely there than if there were no association.	Lớn nhất: hàng %d, cột %d, %s. Quan sát %s, %s so với lí thuyết %s, nên ở đó ___ có khả năng xảy ra %s so với khi không có mối liên hệ.
+%s %d: all small, so about as many as expected.	%s %d: đều nhỏ, nên gần đúng như lí thuyết.
+%s %d: largest in %s %d, %s. More there than expected (%s, not %s).	%s %d: lớn nhất ở %s %d, %s. Ở đó nhiều hơn lí thuyết (%s, không phải %s).
+%s %d: largest in %s %d, %s. Fewer there than expected (%s, not %s).	%s %d: lớn nhất ở %s %d, %s. Ở đó ít hơn lí thuyết (%s, không phải %s).
+Small contributions (under 1): about as many as expected	Phần đóng góp nhỏ (dưới 1): gần đúng như lí thuyết
+2 or more classes	từ 2 nhóm trở lên
+Observed: how many in each	Quan sát: mỗi nhóm có bao nhiêu
+Type the model's numbers	Hãy gõ các số của mô hình
+One for each observed number	Mỗi số quan sát một số
+Estimate from the data	Ước lượng từ số liệu
+p = mean÷n = %s÷%s = %s	p = trung bình÷n = %s÷%s = %s
+p = 1÷mean = %s	p = 1÷trung bình = %s
+p: 0 to 1, or the mean	p: từ 0 đến 1, hoặc trung bình
+the uniform model fits	mô hình đều phù hợp
+it does not fit	mô hình không phù hợp
+(all ___ are equally likely)	(mọi ___ có khả năng như nhau)
+the model fits	mô hình phù hợp
+(___ is in the proportions given)	(___ theo đúng tỉ lệ đã cho)
+the %s model fits	mô hình %s phù hợp
+for ___	với ___
+%s×each probability	%s×từng xác suất
+P(X%s)=%s, expected %s	P(X%s)=%s, lí thuyết %s
+Expected: below	Lí thuyết: bên dưới
+Classes with an expected frequency under 5 are combined	Gộp các nhóm có tần số lí thuyết nhỏ hơn 5
+Too few classes for this test	Quá ít nhóm cho kiểm định này
+Degrees of freedom: %d class%s-1%s = %d	Bậc tự do: %1 nhóm-1%3 = %4
+-1 (a value found from the data)	-1 (một giá trị tìm từ số liệu)
+the %s model %s	mô hình %s %s
+does not fit ___	không phù hợp với ___
+the number of goals	số bàn thắng
+So the model may be suitable: the test does not prove it	Vậy mô hình có thể phù hợp: kiểm định không chứng minh điều đó
+n = %s, %s%, %s-tailed%s	n = %s, %s%, %s phía%s
+there is %s between ___ and ___	%s giữa ___ và ___
+speed and distance	tốc độ và khoảng cách
+As many x values as y values	Số giá trị x bằng số giá trị y
+The sums	Các tổng
+n and the sums, or the data	n và các tổng, hoặc số liệu
+The sums the question gives	Các tổng mà đề cho
+n: 3 or more	n: từ 3 trở lên
+Check the sums	Hãy xem lại các tổng
+Sxy and Sxx	Sxy và Sxx
+Check the sums: r is over 1	Hãy xem lại các tổng: r lớn hơn 1
+where ρ is the population correlation coefficient (pmcc) between ___ and ___	trong đó ρ là hệ số tương quan tổng thể (pmcc) giữa ___ và ___
+ (table for r)	 (bảng cho r)
+Why a test on r?	Vì sao kiểm định r?
+The points on the scatter diagram should be roughly in an ellipse: then the population may be bivariate Normal, which the test needs	Các điểm trên biểu đồ phân tán phải gần như nằm trong hình elip: khi đó tổng thể có thể có phân phối chuẩn hai chiều, điều mà kiểm định cần
+Both variables must be random. If ___ is chosen (not random), it has no probability distribution, so no test on r	Cả hai biến phải ngẫu nhiên. Nếu ___ do người chọn (không ngẫu nhiên) thì nó không có phân phối xác suất, nên không kiểm định r
+Not an ellipse? Use Spearman's rank test	Không phải hình elip? Dùng kiểm định hạng Spearman
+Regression line of x on y	Đường hồi quy của x theo y
+Regression line of y on x	Đường hồi quy của y theo x
+gradient b = Sxy÷%s = %s÷%s = %s	hệ số góc b = Sxy÷%s = %s÷%s = %s
+\xc2=%s, y mean=%s	\xc2=%s, trung bình y=%s
+Estimate %s when %s=%s	Ước lượng %s khi %s=%s
+close to 1, so the points lie close to the line	gần 1, nên các điểm nằm gần đường thẳng
+not very close to 1, so only moderately reliable	không gần 1 lắm, nên chỉ đáng tin vừa phải
+low, so not reliable	thấp, nên không đáng tin
+%s is outside the data (%s to %s): extrapolation, not reliable.	%s nằm ngoài số liệu (%s đến %s): ngoại suy, không đáng tin.
+%s is inside the data (%s to %s): interpolation.	%s nằm trong số liệu (%s đến %s): nội suy.
+Which line?	Dùng đường nào?
+To estimate y use the line of y on x; to estimate x use x on y (when both are random). Both go through (\xc2, y mean)	Ước lượng y thì dùng đường y theo x; ước lượng x thì dùng x theo y (khi cả hai ngẫu nhiên). Cả hai đi qua (\xc2, trung bình y)
+Line: as printed, y	Đường: như trong đề, y
+Put the values in the line	Thay các giá trị vào đường thẳng
+(the answers: to 3 significant figures)	(đáp án: lấy 3 chữ số có nghĩa)
+How reliable?	Đáng tin thế nào?
+close to 1	gần 1
+not very close to 1	không gần 1 lắm
+%s = %s: reliable only if it is inside the data (interpolation).	%s = %s: chỉ đáng tin nếu nằm trong số liệu (nội suy).
+%s = %s: %s reliable, it is outside the data (%s to %s): extrapolation. The line may not go on there.	%s = %s: %s đáng tin, vì nằm ngoài số liệu (%s đến %s): ngoại suy. Ở đó đường thẳng có thể không còn đúng.
+even less	còn ít hơn
+%s = %s: inside the data (interpolation)%s	%s = %s: nằm trong số liệu (nội suy)%s
+, but the points do not lie close to the line	, nhưng các điểm không nằm gần đường thẳng
+. If the points lie close to the line, it is reliable	. Nếu các điểm nằm gần đường thẳng thì đáng tin
+and r² = %s is %s, so the estimate is %s.	và r² = %s %s, nên ước lượng %s.
+only moderately reliable	chỉ đáng tin vừa phải
+not reliable	không đáng tin
+if inside data	nếu nằm trong số liệu
+inside the data	nằm trong số liệu
+%s is the independent (control) variable, on the horizontal axis; %s is a random variable.	%s là biến độc lập (biến kiểm soát), ở trục ngang; %s là biến ngẫu nhiên.
+A line of %s on %s estimates %s. Do not use it backwards to estimate %s.	Đường %s theo %s dùng để ước lượng %s. Không dùng ngược lại để ước lượng %s.
+r² = %s: %s% of the variation in %s is explained by the line.	r² = %s: đường thẳng giải thích được %s% biến thiên của %s.
+3 values or more	từ 3 giá trị trở lên
+1 for the smallest value	1 là giá trị nhỏ nhất
+x ranks	hạng của x
+y ranks	hạng của y
+Spearman's coefficient	Hệ số Spearman
+All the values are equal	Mọi giá trị bằng nhau
+(Equal values share the mean of their ranks. The formula is then only approximate.)	(Các giá trị bằng nhau dùng chung trung bình hạng của chúng. Khi đó công thức chỉ gần đúng.)
+Exactly: r (pmcc) of the ranks = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s	Đúng: r (pmcc) của các hạng = Sxy÷√(Sxx×Syy) = %s÷√(%s×%s) = %s
+r of ranks=%s	r của hạng=%s
+%s association	có mối liên hệ %s
+a negative	âm
+a positive	dương
+in the population, between ___ and ___	trong tổng thể, giữa ___ và ___
+Level: not in Spearman's tables	Mức: không có trong bảng Spearman
+Spearman's tables: n from 4 to 60	Bảng Spearman: n từ 4 đến 60
+ (Spearman's table)	 (bảng Spearman)
+Why Spearman's?	Vì sao dùng Spearman?
+The scatter diagram is not roughly an ellipse, so the population may not be bivariate Normal, which a test on r (pmcc) needs. Spearman's uses only the ranks. The sample must be random	Biểu đồ phân tán không gần hình elip, nên tổng thể có thể không chuẩn hai chiều, điều mà kiểm định r (pmcc) cần. Spearman chỉ dùng các hạng. Mẫu phải là ngẫu nhiên
+Within 1 SD of the mean: %s to %s, so P(%s≤X≤%s) = %s	Cách trung bình không quá 1 độ lệch chuẩn: %s đến %s, nên P(%s≤X≤%s) = %s
+Try number: a whole number,\nthe success number or more	Lần thử thứ: số nguyên, ít nhất\nbằng số thứ tự lần thành công
+p; or the try number and its\nprobability, to find p	p; hoặc lần thử thứ mấy và xác suất\ncủa nó, để tìm p
+Find p	Tìm p
+%s failure%s, then a success:	%1 lần thất bại, rồi một lần thành công:
+%s successes in the first %s tries, then a success:	%s lần thành công trong %s lần thử đầu, rồi một lần thành công:
+No p gives this probability	Không p nào cho xác suất này
+Choose with the question's other fact	Chọn theo dữ kiện kia của đề
+p = %s: P(2 successes in 2) = p² = %s	p = %s: P(2 lần thành công trong 2) = p² = %s
+p² = %s or %s, and it is %s: p = %s	p² = %s hoặc %s, và nó %s: p = %s
+the larger	số lớn hơn
+the smaller	số nhỏ hơn
+First success on that try	Thành công lần đầu ở lần thử đó
+That success on that try	Lần thành công đó ở lần thử đó
+%s failures, then a success: %s^%s×%s	%s lần thất bại, rồi một lần thành công: %s^%s×%s
+%s successes in the first %s tries, B(%s, %s), then a success:	%s lần thành công trong %s lần thử đầu, B(%s, %s), rồi một lần thành công:
+More than n tries	Nhiều hơn n lần thử
+At most n tries	Nhiều nhất n lần thử
+At least n tries	Ít nhất n lần thử
+P(X>%s) = no success in the first %s = %s^%s = %s	P(X>%s) = không thành công trong %s lần đầu = %s^%s = %s
+P(X>%s) = at most %s successes in %s tries, B(%s, %s) = %s	P(X>%s) = nhiều nhất %s lần thành công trong %s lần thử, B(%s, %s) = %s
+X~Geo(%s), the try with the first success	X~Geo(%s), lần thử có thành công đầu tiên
+Each try is independent of the others, and the probability of success is the same each time	Các lần thử độc lập với nhau, và xác suất thành công mỗi lần như nhau
+It may not be: a person may get tired, or get better with practice	Có thể không đúng: người có thể mệt, hoặc khá hơn nhờ luyện tập
+Poisson: mean = variance = SD² = %s² = %s	Poisson: trung bình = phương sai = (độ lệch chuẩn)² = %s² = %s
+The mean, or n and p	Trung bình, hoặc n và p
+Why Poisson?	Vì sao Poisson?
+X~B(%s, %s): a fixed number of tries, each one is a success or not, independent, with the same probability.	X~B(%s, %s): số lần thử cố định, mỗi lần thành công hoặc không, độc lập, có cùng xác suất.
+n = %s is large and p = %s is small, so a Poisson distribution is also a good model.	n = %s lớn và p = %s nhỏ, nên phân phối Poisson cũng là mô hình tốt.
+The mean needed	Trung bình cần dùng
+Independent Poisson variables add: %s+%s = %s	Các biến Poisson độc lập thì cộng được: %s+%s = %s
+Mean: more than 0	Trung bình: lớn hơn 0
+Whole numbers, a up to b	Số nguyên, từ a đến b
+Poisson: variance = mean = %s	Poisson: phương sai = trung bình = %s
+SD = √variance = %s	Độ lệch chuẩn = √phương sai = %s
+When is it Poisson?	Khi nào là Poisson?
+Variance = mean = %s: a sample's mean and variance should be close.	Phương sai = trung bình = %s: trung bình và phương sai của mẫu phải gần nhau.
+___ happen randomly, independently (not in groups), one at a time, at a constant average rate	___ xảy ra ngẫu nhiên, độc lập (không theo nhóm), từng lần một, với tốc độ trung bình không đổi
+One group	Một nhóm
+Y, the number of them: Y~B(%s, %s)	Y, số nhóm như vậy: Y~B(%s, %s)
+How many of the rows	Bao nhiêu trong các hàng
+At most the number of rows	Nhiều nhất bằng số hàng
+From the table	Từ bảng
+P(T≤t) = number÷rows = %s÷%s = %s	P(T≤t) = số lượng÷số hàng = %s÷%s = %s
+How good is it?	Ước lượng tốt đến đâu?
+An estimate: another simulation gives a different answer. More rows give a better one	Là ước lượng: mô phỏng khác cho kết quả khác. Nhiều hàng hơn thì tốt hơn
+X is whole numbers, so the mean goes up in steps of 1÷%s: use a continuity correction of half a step, %s	X là số nguyên, nên trung bình tăng theo bước 1÷%s: dùng hiệu chỉnh liên tục nửa bước, %s
+It is a whole number: use a continuity correction of 0.5	Nó là số nguyên: dùng hiệu chỉnh liên tục 0.5
+P(%s): use %s: %s	P(%s): dùng %s: %s
+corrected %s: %s	đã hiệu chỉnh %s: %s
+a below b	a nhỏ hơn b
+Prove them	Chứng minh chúng
+Probability for X	Xác suất của X
+length÷total length = ①⑥0②⑥1③	độ dài÷tổng độ dài = ①⑥0②⑥1③
+Half steps only, e.g. (N+25)/2	Chỉ dùng nửa bước, ví dụ (N+25)/2
+X%s: %s of the values	X%s: %s trong các giá trị
+⑥0 odd	⑥0 lẻ
+⑥0 even	⑥0 chẵn
+⑥0 is a whole number: ⑥1 values	⑥0 là số nguyên: ⑥1 giá trị
+⑥0 is not whole: ⑥1 values	⑥0 không nguyên: ⑥1 giá trị
+The mean of a sample	Trung bình của một mẫu
+%s values out of %s	%s giá trị trong %s
+length÷total length = (%s-%s)÷(%s-%s) = %s	độ dài÷tổng độ dài = (%s-%s)÷(%s-%s) = %s
+How many SDs	Bao nhiêu độ lệch chuẩn
+How far from the mean	Cách trung bình bao xa
+mean\xe5\xbe%s×SD: %s\xe5\xbe%s×%s = %s and %s	trung bình\xe5\xbe%s×độ lệch chuẩn: %s\xe5\xbe%s×%s = %s và %s
+X<%s: %s values; X>%s: %s values	X<%s: %s giá trị; X>%s: %s giá trị
+P(far) = ⑥0	P(xa) = ⑥0
+P(near) = ⑥0	P(gần) = ⑥0
+P(near) = length÷total length = %s	P(gần) = độ dài÷tổng độ dài = %s
+P(far) = %s	P(xa) = %s
+Split: between a and b	Chia tại: giữa a và b
+How many below it	Bao nhiêu số ở dưới nó
+How many below: 0 to how many\nvalues are taken	Bao nhiêu số ở dưới: từ 0 đến\nsố giá trị được lấy
+Two values, one each side	Hai giá trị, mỗi bên một
+Several values	Nhiều giá trị
+Either can be first: 2×⑥0×⑥1 = ⑥2	Số nào trước cũng được: 2×⑥0×⑥1 = ⑥2
+%s of the %s below, in any order: %s ways	%s trong %s số ở dưới, thứ tự tùy ý: %s cách
+T, the sum of the values	T, tổng các giá trị
+P(T≤⑥0) = 0.5: T is symmetrical about its mean	P(T≤⑥0) = 0.5: T đối xứng qua trung bình của nó
+Normal approximation	Xấp xỉ chuẩn
+E(mean) = %s, Var(mean) = %s÷%s = %s	E(trung bình) = %s, Var(trung bình) = %s÷%s = %s
+By the Central Limit Theorem it is approximately Normal: N(%s, %s)	Theo định lí giới hạn trung tâm nó gần như có phân phối chuẩn: N(%s, %s)
+How many added, or n	Cộng bao nhiêu số, hoặc n
+The number in front	Số đứng trước
+N(%s, %s): mean %s, variance %s	N(%s, %s): trung bình %s, phương sai %s
+B(%s, %s): mean np = %s, variance np(1-p) = %s	B(%s, %s): trung bình np = %s, phương sai np(1-p) = %s
+Po(%s): mean %s, variance %s	Po(%s): trung bình %s, phương sai %s
+NB(%s, %s): mean r÷p = %s, variance r(1-p)÷p² = %s	NB(%s, %s): trung bình r÷p = %s, phương sai r(1-p)÷p² = %s
+Geo(%s): mean 1÷p = %s, variance (1-p)÷p² = %s	Geo(%s): trung bình 1÷p = %s, phương sai (1-p)÷p² = %s
+U(%s, %s): mean (a+b)÷2 = %s, variance (b-a)²÷12 = %s	U(%s, %s): trung bình (a+b)÷2 = %s, phương sai (b-a)²÷12 = %s
+×%s: mean×%s = %s, variance×%s² = %s	×%s: trung bình×%s = %s, phương sai×%s² = %s
+The sample mean	Trung bình mẫu
+D = A total-(the others)	D = tổng A-(các số kia)
+W = the total	W = tổng
+Mean, SD: e.g. 3.125,0.03	Trung bình, độ lệch chuẩn: ví dụ 3.125,0.03
+B: the other one	B: loại kia
+A mean: A only	Trung bình A: chỉ A
+How many A: the sample size	Bao nhiêu A: cỡ mẫu
+(one value times a number: the number is squared)	(một giá trị nhân với một số: số đó được bình phương)
+(separate, independent items: variances are added%s)	(các vật riêng, độc lập: cộng các phương sai%s)
+, for a difference too	, kể cả khi lấy hiệu
+Mean of %s of them: the same mean, variance÷%s = %s	Trung bình của %s số: cùng trung bình, phương sai÷%s = %s
+A total of independent Poisson variables is Poisson: %s~Po(%s), and Poisson Distribution finds its probabilities.	Tổng các biến Poisson độc lập là Poisson: %s~Po(%s), tìm xác suất bằng Phân phối Poisson.
+Not Normal: too few of them for the Central Limit Theorem.%s	Không chuẩn: quá ít số cho định lí giới hạn trung tâm.%s
+ The Normal values below are only rough	 Các giá trị chuẩn dưới đây chỉ gần đúng
+n is large, so by the Central Limit Theorem it is approximately Normal	n lớn, nên theo định lí giới hạn trung tâm nó gần như có phân phối chuẩn
+A less than the others: D<0	A ít hơn các số kia: D<0
+(A more than them, D>0: %s)	(A nhiều hơn chúng, D>0: %s)
+Exactly: for counts only,\nB(6,0.4), Po(3)	Tính đúng: chỉ cho số đếm,\nB(6,0.4), Po(3)
+The exact probability of D	Xác suất đúng của D
+The exact probability of W	Xác suất đúng của W
+A total %d, the others %d: %s×%s = %s	A tổng %d, các số kia %d: %s×%s = %s
+... and so on: %d ways	... cứ như vậy: %d cách
+P(%s=%s) = their sum = %s	P(%s=%s) = tổng của chúng = %s
+The value with that below it	Giá trị có xác suất ở dưới như vậy
+(with %s above it: %s)	(có %s ở trên nó: %s)
+Median m: F(m) = 0.5	Trung vị m: F(m) = 0.5
+(the other answer is not from ⑥0 to ⑥1)	(nghiệm kia không nằm từ ⑥0 đến ⑥1)
+It has no exact answer here: fill in the letter's value	Ở đây không có đáp án đúng: hãy điền giá trị của chữ
+E(X) and Var(X)	E(X) và Var(X)
+Where this piece ends	Nơi đoạn này kết thúc
+Exact values: fill in f(x),\nnot F(x)	Giá trị riêng: hãy điền f(x),\nkhông điền F(x)
+At most three letters	Tối đa ba chữ
+P(X<k)=p: both	P(X<k)=p: điền cả hai
+With ⑥0 = ⑥1	Với ⑥0 = ⑥1
+The letters, or a check	Các chữ, hoặc kiểm tra
+At ⑥0 the two parts agree: ⑥1 = ⑥2	Tại ⑥0 hai phần bằng nhau: ⑥1 = ⑥2
+F tends to 1: ⑥0 = 1	F tiến đến 1: ⑥0 = 1
+Cumulative distribution function	Hàm phân phối tích lũy
+Cumulative distribution F(x)	Hàm phân phối tích lũy F(x)
+It has no total probability	Nó không có tổng xác suất
+One p for each k	Mỗi k một p
+More letters than facts:\nfill in E(X), or P(X<k)	Số chữ nhiều hơn dữ kiện:\nhãy điền E(X), hoặc P(X<k)
+Solve these together	Giải hệ các phương trình này
+(the other answer makes f(x) negative, or the ends the wrong way round)	(nghiệm kia làm f(x) âm, hoặc hai đầu ngược thứ tự)
+f(x) = 0 otherwise	f(x) = 0 ở chỗ khác
+f(x)≥0 all the way, so F(x) is non-decreasing	f(x)≥0 ở mọi nơi, nên F(x) không giảm
+f(x) is below 0 somewhere: this F(x) is not a cumulative distribution function	f(x) có chỗ nhỏ hơn 0: F(x) này không là hàm phân phối tích lũy
+Multiply by ⑥0 and the bottoms: ⑥1 = 0	Nhân với ⑥0 và các mẫu: ⑥1 = 0
+The median to check	Trung vị cần kiểm tra
+Check %s to %d d.p.: F(%s) = %s, F(%s) = %s	Kiểm tra %s đến %d chữ số tp: F(%s) = %s, F(%s) = %s
+0.5 is between them, so the median is %s to %d decimal places.	0.5 nằm giữa chúng, nên trung vị là %s đến %d chữ số thập phân.
+0.5 is not between them: the median is not %s.	0.5 không nằm giữa chúng: trung vị không phải %s.
+(the equation's left side: %s at %s, %s at %s: a change of sign)	(vế trái của phương trình: %s tại %s, %s tại %s: có đổi dấu)
+Quartiles: F = 0.25 at %s, F = 0.75 at %s; interquartile range %s	Tứ phân vị: F = 0.25 tại %s, F = 0.75 tại %s; khoảng tứ phân vị %s
+Percentiles: F = 0.1 at %s, F = 0.9 at %s, F = 0.95 at %s	Phân vị: F = 0.1 tại %s, F = 0.9 tại %s, F = 0.95 tại %s
+Upper quartile: ⑥0 = ⑥1, x = ⑥2	Tứ phân vị trên: ⑥0 = ⑥1, x = ⑥2
+Lower quartile: ⑥0 = ⑥1, x = ⑥2	Tứ phân vị dưới: ⑥0 = ⑥1, x = ⑥2
+E(X): the integral has no exact value here	E(X): ở đây tích phân không có giá trị đúng
+Within 1 SD of the mean: F(%s)-F(%s) = %s-%s = %s	Cách trung bình không quá 1 độ lệch chuẩn: F(%s)-F(%s) = %s-%s = %s
+Var(X): E(X²) is not finite, or has no exact value	Var(X): E(X²) không hữu hạn, hoặc không có giá trị đúng
+Mode: where f(x) is greatest	Mốt: nơi f(x) lớn nhất
+f(x) is constant here: there is no single mode	Ở đây f(x) không đổi: không có một mốt duy nhất
+There f''(x) = %s < 0, so f has its maximum: the mode	Ở đó f''(x) = %s < 0, nên f đạt cực đại: là mốt
+f'(x) = 0: x = %s, the maximum: the mode	f'(x) = 0: x = %s, cực đại: là mốt
+f'(%s) = %s and f''(x)>0, so f'(x)>0 for %s<x<%s	f'(%s) = %s và f''(x)>0, nên f'(x)>0 với %s<x<%s
+f'(x)>0 for %s<x<%s: f is increasing, so it is greatest where x is largest.	f'(x)>0 với %s<x<%s: f đồng biến, nên lớn nhất khi x lớn nhất.
+f'(x)<0 for %s<x<%s: f is decreasing, so it is greatest where x is smallest.	f'(x)<0 với %s<x<%s: f nghịch biến, nên lớn nhất khi x nhỏ nhất.
+Compare the ends and where f'(x) = 0: f is greatest at an end, f(%s) = %s and f(%s) = %s	So sánh hai đầu và nơi f'(x) = 0: f lớn nhất ở một đầu, f(%s) = %s và f(%s) = %s
+Why binomial or Poisson?	Vì sao nhị thức hoặc Poisson?
+A fixed number of trials (n)	Số phép thử cố định (n)
+Each trial has two outcomes: ___ or not	Mỗi phép thử có hai kết quả: ___ hoặc không
+The trials are independent	Các phép thử độc lập
+The probability of ___ is the same each time	Xác suất ___ mỗi lần như nhau
+X is the number of successes: binomial	X là số lần thành công: nhị thức
+n is large and p is small, so Poisson is a good model too	n lớn và p nhỏ, nên Poisson cũng là mô hình tốt
+___ happen at random	___ xảy ra ngẫu nhiên
+They are independent: one does not affect the next	Chúng độc lập: lần này không ảnh hưởng đến lần sau
+They happen one at a time (singly)	Chúng xảy ra từng lần một
+The average rate is constant (uniform)	Tốc độ trung bình không đổi (đều)
+A sign: the sample's mean and variance are close	Dấu hiệu: trung bình và phương sai của mẫu gần nhau
+Why take a sample?	Vì sao lấy mẫu?
+Testing the whole population takes too long or costs too much	Kiểm tra cả tổng thể tốn quá nhiều thời gian hoặc tiền
+Testing may destroy ___	Kiểm tra có thể làm hỏng ___
+The whole population may not be available, or not be known	Có thể không có đủ, hoặc không biết hết tổng thể
+A random sample	Mẫu ngẫu nhiên
+Every member of the population has an equal chance of being chosen, each independently of the others	Mọi phần tử của tổng thể có cơ hội được chọn như nhau, và được chọn độc lập với nhau
+Give each ___ a number, get random numbers, ignore repeats, take those ___	Đánh số mỗi ___, lấy số ngẫu nhiên, bỏ số lặp, lấy các ___ đó
+It avoids bias, and the theory (tests, intervals) needs it	Nó tránh sai lệch, và lí thuyết (kiểm định, khoảng tin cậy) cần nó
+How bias can arise	Sai lệch có thể đến từ đâu
+The person measuring knows which group ___ is in, so what they expect may affect what they write down	Người đo biết ___ thuộc nhóm nào, nên điều họ mong đợi có thể ảnh hưởng đến số họ ghi
+The sample may not represent the population: ___ are left out or chosen too often	Mẫu có thể không đại diện cho tổng thể: ___ bị bỏ sót hoặc được chọn quá nhiều
+Estimates by eye are not accurate, and may all be out in the same direction	Ước lượng bằng mắt không chính xác, và có thể đều sai về cùng một phía
+People may not answer truthfully, or not answer	Người được hỏi có thể trả lời không thật, hoặc không trả lời
+Why a test on r (pmcc)?	Vì sao kiểm định r (pmcc)?
+The points on the scatter diagram are roughly in an ellipse	Các điểm trên biểu đồ phân tán gần như nằm trong hình elip
+so the population may have a bivariate Normal distribution, which the test needs	nên tổng thể có thể có phân phối chuẩn hai chiều, điều mà kiểm định cần
+Both variables are random	Cả hai biến đều ngẫu nhiên
+Why not a test on r (pmcc)?	Vì sao không kiểm định r (pmcc)?
+The points are not roughly in an ellipse (curved, in groups or with an outlier), so the population may not be bivariate Normal	Các điểm không gần hình elip (cong, theo nhóm hoặc có ngoại lệ), nên tổng thể có thể không chuẩn hai chiều
+Use Spearman's rank test: it needs only the ranks	Dùng kiểm định hạng Spearman: chỉ cần các hạng
+Or: one variable is not random (its values were chosen), so it has no probability distribution	Hoặc: một biến không ngẫu nhiên (giá trị do người chọn), nên không có phân phối xác suất
+Not a random variable	Không là biến ngẫu nhiên
+Its values were chosen by the experimenter, so it has no probability distribution	Các giá trị do người làm thí nghiệm chọn, nên nó không có phân phối xác suất
+So the data are not a sample from a bivariate Normal population: no test on r	Vậy số liệu không là mẫu từ tổng thể chuẩn hai chiều: không kiểm định r
+It is the independent (control) variable: put it on the horizontal axis. The one measured is a random variable, the dependent one	Nó là biến độc lập (biến kiểm soát): đặt ở trục ngang. Đại lượng được đo là biến ngẫu nhiên, biến phụ thuộc
+Regression can still be used: only the line of y on x, where x is the one chosen	Vẫn dùng được hồi quy: chỉ đường y theo x, với x là biến được chọn
+Correlation, not cause	Tương quan, không phải nguyên nhân
+Correlation does not mean that one causes the other	Tương quan không có nghĩa cái này gây ra cái kia
+Both may depend on something else, such as ___, or it may be chance	Cả hai có thể phụ thuộc vào yếu tố khác, như ___, hoặc do ngẫu nhiên
+Effect size	Độ lớn của ảnh hưởng
+With a large sample even a small r is significant	Với mẫu lớn, r nhỏ cũng có ý nghĩa thống kê
+Significant means: not likely to be by chance. It does not mean strong	Có ý nghĩa thống kê: khó xảy ra do ngẫu nhiên. Không có nghĩa là mạnh
+Size of r: about 0.1 small, 0.3 medium, 0.5 large. So here the effect is ___	Độ lớn của r: khoảng 0.1 nhỏ, 0.3 vừa, 0.5 lớn. Vậy ở đây ảnh hưởng là ___
+Say which way: r>0, more ___ goes with more ___; r<0, more ___ goes with less ___	Hãy nói chiều: r>0, ___ nhiều hơn thì ___ nhiều hơn; r<0, ___ nhiều hơn thì ___ ít hơn
+Why this test of a mean?	Vì sao dùng kiểm định trung bình này?
+Normal population, σ not known: t test. A straight Normal probability plot and a p-value that is not low fit a Normal distribution	Tổng thể chuẩn, chưa biết σ: kiểm định t. Biểu đồ xác suất chuẩn thẳng và p-value không thấp thì phù hợp với phân phối chuẩn
+Not Normal (curved plot, low p-value): Wilcoxon test, on the median. The population should be symmetrical	Không chuẩn (biểu đồ cong, p-value thấp): kiểm định Wilcoxon, cho trung vị. Tổng thể cần đối xứng
+σ known, or a large sample: Normal test	Biết σ, hoặc mẫu lớn: kiểm định chuẩn
+Why pairs?	Vì sao theo cặp?
+The two values come from the same ___, so the differences take away what changes from one ___ to another	Hai giá trị đến từ cùng một ___, nên lấy hiệu sẽ loại bỏ phần thay đổi giữa các ___
+The test is on the differences: they are assumed to be Normal (t test)	Kiểm định trên các hiệu: giả thiết chúng có phân phối chuẩn (kiểm định t)
+The original values need not be Normal	Các giá trị ban đầu không cần chuẩn
+One person, two goes: they may be tired the second time, or better with practice. So leave a gap, or let half do each one first	Một người làm hai lần: lần hai có thể mệt, hoặc khá hơn nhờ luyện tập. Vậy nên nghỉ giữa hai lần, hoặc cho một nửa làm loại này trước, một nửa làm loại kia trước
+Two different days: conditions, such as the weather, may differ	Hai ngày khác nhau: điều kiện, như thời tiết, có thể khác
+Why is the interval valid?	Vì sao dùng được khoảng này?
+The sample is large, so by the Central Limit Theorem the sample mean is nearly Normal, whatever the population is	Mẫu lớn, nên theo định lí giới hạn trung tâm trung bình mẫu gần như có phân phối chuẩn, dù tổng thể thế nào
+The sample is random	Mẫu là ngẫu nhiên
+With a small sample the population must be Normal; then use the t distribution. If it is not Normal it could not be found	Với mẫu nhỏ thì tổng thể phải có phân phối chuẩn; khi đó dùng phân phối t. Nếu không chuẩn thì không tìm được khoảng
+What the interval says	Khoảng tin cậy cho biết gì
+The value ___ is inside it: this supports ___, but does not prove it	Giá trị ___ thuộc khoảng: điều này ủng hộ ___, nhưng không chứng minh
+The value ___ is outside it: this suggests ___ is not right	Giá trị ___ nằm ngoài khoảng: điều này cho thấy ___ không đúng
+95% of the intervals found this way contain the population mean	95% các khoảng tìm theo cách này chứa trung bình tổng thể
+Narrower: a larger sample, a lower level or a smaller SD	Hẹp hơn: mẫu lớn hơn, mức thấp hơn hoặc độ lệch chuẩn nhỏ hơn
+What the level means	Mức ý nghĩa là gì
+5% level: a 5% chance of rejecting H0 when it is true	Mức 5%: có 5% khả năng bác bỏ H0 khi nó đúng
+A lower level (1%) makes this mistake less likely, but it is harder to find a real effect	Mức thấp hơn (1%) làm lỗi này ít xảy ra hơn, nhưng khó phát hiện ảnh hưởng thật hơn
+Significant at a lower level (1%, not 10%) is the stronger evidence: such a result is less likely to happen by chance when H0 is true	Có ý nghĩa ở mức thấp hơn (1%, không phải 10%) là bằng chứng mạnh hơn: kết quả như vậy khó xảy ra do ngẫu nhiên hơn khi H0 đúng
+Not significant does not prove H0: there is just not enough evidence	Không có ý nghĩa thống kê không chứng minh H0: chỉ là chưa đủ bằng chứng
+It gives an estimate: another run gives other values	Nó cho một ước lượng: lần chạy khác cho giá trị khác
+More rows (repeats) make the estimate more reliable	Nhiều hàng (lần lặp) hơn thì ước lượng đáng tin hơn
+The mean of many values is nearly Normal, by the Central Limit Theorem	Trung bình của nhiều giá trị gần như có phân phối chuẩn, theo định lí giới hạn trung tâm
+Is the model suitable?	Mô hình có phù hợp không?
+Compare: the sample's mean and variance (from n, Σx, Σx²: Confidence Interval) against the model's; the bar chart's shape against the model's	So sánh: trung bình và phương sai của mẫu (từ n, Σx, Σx²: Khoảng tin cậy) với của mô hình; hình dạng biểu đồ cột với của mô hình
+The probability may not stay the same, e.g. ___	Xác suất có thể không giữ nguyên, ví dụ ___
+___ may not be independent, e.g. ___	___ có thể không độc lập, ví dụ ___
+A point on its own (outlier)	Một điểm đứng riêng (ngoại lệ)
+Compared with the other points, its ___ is lower (higher) than expected for its ___	So với các điểm khác, ___ của nó thấp hơn (cao hơn) mức mong đợi với ___ của nó
+It is far from the pattern (the ellipse or the line) of the rest	Nó nằm xa quy luật (hình elip hoặc đường thẳng) của các điểm còn lại
+It changes r and the line a lot. Leave it out only for a reason, e.g. a mistake in recording it	Nó làm r và đường thẳng thay đổi nhiều. Chỉ bỏ nó khi có lí do, ví dụ ghi nhầm
+Sentences below	Các câu ở dưới
+Write what ___ is, in the question's words	Hãy viết ___ là gì, bằng từ của đề
+z: a+bi, a fraction or re^(iθ)	z: a+bi, phân số hoặc re^(iθ)
+In the form x+\x7f\x50y	Dạng x+\x7f\x50y
+Multiply out: ⑥0	Khai triển: ⑥0
+z* = ⑥0   (change the sign of the \x7f\x50 part)	z* = ⑥0   (đổi dấu phần \x7f\x50)
+Modulus-argument form	Dạng môđun-acgumen
+The other number, w	Số kia, w
+Product zw	Tích zw
+Multiply the moduli, add the arguments	Nhân các môđun, cộng các acgumen
+Quotient z/w	Thương z/w
+Divide the moduli, take away the arguments	Chia các môđun, trừ các acgumen
+modulus = ⑥0÷⑥1 = ⑥2, arg = ⑥3-⑥4 = ⑥5	môđun = ⑥0÷⑥1 = ⑥2, arg = ⑥3-⑥4 = ⑥5
+Find: Conjg(Z) or W, not both	Tìm: Conjg(Z) hoặc W, không cả hai
+Find: typed in z, e.g. \x7f\x50z	Tìm: gõ theo z, ví dụ \x7f\x50z
+Put z in	Thay z vào
+The \x7f\x50 part is 0: it is real	Phần \x7f\x50 bằng 0: là số thực
+It is real	Là số thực
+Every number must be given	Phải cho mọi số
+The right side: modulus, argument	Vế phải: môđun, acgumen
+The roots	Các căn
+Between 0 and 2π: θ	Giữa 0 và 2π: θ
+(for 0 to 2π add 2π to the negative angles)	(muốn từ 0 đến 2π thì cộng 2π vào góc âm)
+On an Argand diagram	Trên mặt phẳng phức
+On the circle, centre O, radius ⑥0	Trên đường tròn tâm O, bán kính ⑥0
+%d points, angle ⑥0 apart	%d điểm, cách nhau góc ⑥0
+(a regular %s)	(một %s đều)
+Point (%s, %s)	Điểm (%s, %s)
+Label the one on the Im axis	Ghi tên điểm trên trục ảo
+Label the one on the Re axis	Ghi tên điểm trên trục thực
+Circle, centre O, radius	Đường tròn tâm O, bán kính
+The sum of the roots is 0	Tổng các căn bằng 0
+An equation in Z and W, with	Một phương trình theo Z và W, có
+Letters: Z and W, with U for z*\nand V for w*	Các chữ: Z và W, với U cho z*\nvà V cho w*
+2nd, real parts: ⑥0 = 0	PT 2, phần thực: ⑥0 = 0
+1st, real parts: ⑥0 = 0	PT 1, phần thực: ⑥0 = 0
+imaginary parts: ⑥0 = 0	phần ảo: ⑥0 = 0
+Only z, w, z*, w* times numbers	Chỉ z, w, z*, w* nhân với các số
+Not one answer: the equations\nsay the same, or disagree	Không có đúng một nghiệm: hai phương\ntrình giống nhau, hoặc mâu thuẫn
+Solve the four together	Giải hệ bốn phương trình
+Equation: in z	Phương trình: theo z
+Equation: in z and z* only	Phương trình: chỉ theo z và z*
+Real parts: ⑥0 = 0	Phần thực: ⑥0 = 0
+Imaginary parts: ⑥0 = 0	Phần ảo: ⑥0 = 0
+Factorise: ⑥0 = 0	Phân tích thành nhân tử: ⑥0 = 0
+Can't solve this one exactly	Không giải đúng được phương trình này
+no real solution	không có nghiệm thực
+Equation: powers of z	Phương trình: các lũy thừa của z
+Known root: a number, e.g. 2+\x7f\x50	Nghiệm đã biết: một số, ví dụ 2+\x7f\x50
+Put the known root in	Thay nghiệm đã biết vào
+The letters can't be found	Không tìm được các chữ
+That is not a root	Đó không phải là nghiệm
+The other roots	Các nghiệm khác
+Real coefficients: roots come in conjugate pairs	Hệ số thực: các nghiệm đi theo cặp liên hợp
+so ⑥0 is a root too	nên ⑥0 cũng là nghiệm
+Divide by it: ⑥0 = (⑥1)(⑥2)	Chia cho nó: ⑥0 = (⑥1)(⑥2)
+Divide by (z-(⑥0)): ⑥1	Chia cho (z-(⑥0)): ⑥1
+A letter as well as z: type the known root	Có thêm chữ ngoài z: hãy gõ nghiệm đã biết
+The corner is the centre	Đỉnh trùng với tâm
+From one corner to the next	Từ đỉnh này đến đỉnh sau
+Turn by 2π÷%d = ⑥0 about the centre: times w	Quay góc 2π÷%d = ⑥0 quanh tâm: nhân với w
+(c: the centre; add c again at the end)	(c: tâm; cuối cùng cộng lại c)
+Corners	Các đỉnh
+In the form re^(\x7f\x50θ)	Dạng re^(\x7f\x50θ)
+r = ⑥0, add ⑥1 to θ each time (take away 2π above π)	r = ⑥0, mỗi lần cộng ⑥1 vào θ (quá π thì trừ 2π)
+The equation they are the roots of	Phương trình nhận chúng làm nghiệm
+so each corner has the same nth power	nên mỗi đỉnh có cùng lũy thừa bậc n
+(a geometric series), and w④%d③ = 1: it is 0	(một cấp số nhân), và w④%d③ = 1: nó bằng 0
+so only the centres are left: ⑥0×(⑥1) = ⑥2	nên chỉ còn các tâm: ⑥0×(⑥1) = ⑥2
+Sum of the corners	Tổng các đỉnh
+The length of a side	Độ dài một cạnh
+From 1 to w: |w-1|	Từ 1 đến w: |w-1|
+|w-1| times the centre to corner	|w-1| nhân khoảng cách từ tâm đến đỉnh
+Centre to corner = ⑥0	Tâm đến đỉnh = ⑥0
+Its area	Diện tích của nó
+One condition in each row	Mỗi hàng một điều kiện
+Type it as printed: |z-2| = 3	Hãy gõ như trong đề: |z-2| = 3
+Half-lines from a point	Các tia từ một điểm
+one at angle ⑥0, one at ⑥1	một tia ở góc ⑥0, một tia ở ⑥1
+Shade between them	Tô phần ở giữa chúng
+Shade between the	Tô phần ở giữa
+angles ⑥0 and ⑥1	các góc ⑥0 và ⑥1
+Draw it dashed (not included)	Vẽ nét đứt (không lấy)
+Draw it solid (included)	Vẽ nét liền (có lấy)
+The angle, e.g. 3π/4	Góc, ví dụ 3π/4
+A half-line	Một tia
+(not included), at angle ⑥0 to the Re axis	(không lấy), ở góc ⑥0 so với trục thực
+Half-line	Tia
+from (⑥0, ⑥1)	từ (⑥0, ⑥1)
+at angle ⑥0	ở góc ⑥0
+Shade below it: smaller angles	Tô phía dưới: các góc nhỏ hơn
+Shade above it: greater angles	Tô phía trên: các góc lớn hơn
+A circle	Một đường tròn
+Radius ⑥0	Bán kính ⑥0
+Shade inside	Tô bên trong
+Shade outside	Tô bên ngoài
+Put z=x+\x7f\x50y and square both sides	Đặt z=x+\x7f\x50y rồi bình phương hai vế
+A perpendicular bisector	Một đường trung trực
+Distance from	Khoảng cách từ
+against distance from	so với khoảng cách từ
+Perpendicular: x = ⑥0	Vuông góc: x = ⑥0
+Gradient of the join ⑥0, so the line's gradient ⑥1	Hệ số góc đoạn nối ⑥0, nên của đường thẳng là ⑥1
+Line: y = ⑥0	Đường thẳng: y = ⑥0
+It cuts the axes at	Nó cắt các trục tại
+Shade the side with (⑥0, ⑥1)	Tô phía có (⑥0, ⑥1)
+Shade side of	Tô phía có
+Greatest and least |z|	|z| lớn nhất và nhỏ nhất
+On the line from O through the centre	Trên đường thẳng từ O qua tâm
+Greatest |z|	|z| lớn nhất
+O is in the region: least |z| = 0	O thuộc miền: |z| nhỏ nhất = 0
+Least |z|	|z| nhỏ nhất
+Greatest and least arg z	arg z lớn nhất và nhỏ nhất
+Where a line from O touches the circle: it is at right angles to the radius	Nơi đường thẳng từ O tiếp xúc đường tròn: vuông góc với bán kính
+arg of the centre = ⑥0	arg của tâm = ⑥0
+Greatest: ⑥0+⑥1 = ⑥2	Lớn nhất: ⑥0+⑥1 = ⑥2
+Least: ⑥0-⑥1 = ⑥2	Nhỏ nhất: ⑥0-⑥1 = ⑥2
+Greatest arg z	arg z lớn nhất
+Least arg z	arg z nhỏ nhất
+O to where it touches: ⑤⑥0²-⑥1²③ = ⑥2	Từ O đến tiếp điểm: ⑤⑥0²-⑥1²③ = ⑥2
+|z| is how far z is from O	|z| là khoảng cách từ z đến O
+O itself is in the region	Chính O thuộc miền
+At the end of the half-line	Ở đầu của tia
+At a corner, where two edges cross	Ở góc, nơi hai cạnh cắt nhau
+The perpendicular from O to the line	Đường vuông góc từ O đến đường thẳng
+y = ⑥0 and y = ⑥1	y = ⑥0 và y = ⑥1
+They cross at	Chúng cắt nhau tại
+Take one circle from the other	Trừ hai phương trình đường tròn
+The circles have the same centre	Hai đường tròn có cùng tâm
+y = ⑥0 into the circle	Thay y = ⑥0 vào đường tròn
+x = ⑥0 into the circle	Thay x = ⑥0 vào đường tròn
+0: they touch, at one point only	0: chúng tiếp xúc, chỉ tại một điểm
+x = ⑥0, y = ⑥1: not on the half-line	x = ⑥0, y = ⑥1: không nằm trên tia
+So the only value is z = ⑥0	Vậy giá trị duy nhất là z = ⑥0
+Only value: z	Giá trị duy nhất: z
+Meet at z	Cắt nhau tại z
+Points: up to 4	Điểm: tối đa 4
+Each row as 1,2 or 1,2,3	Mỗi hàng như 1,2 hoặc 1,2,3
+Each row the same length	Các hàng dài như nhau
+Cofactors: #	Phần bù đại số: #
+Transposed: #	Chuyển vị: #
+det = 0: singular, no inverse	det = 0: suy biến, không có nghịch đảo
+%s has no inverse (det=0)	%s không có nghịch đảo (det=0)
+No change (identity)	Không đổi (phép đồng nhất)
+Rotation 180° about O	Quay 180° quanh O
+Enlargement, centre O, scale factor %s	Vị tự tâm O, tỉ số %s
+Stretch parallel to the x-axis, scale factor %s	Giãn song song với trục x, hệ số %s
+Stretch parallel to the y-axis, scale factor %s	Giãn song song với trục y, hệ số %s
+Stretch: %s parallel to the x-axis, %s parallel to the y-axis	Giãn: %s song song với trục x, %s song song với trục y
+Reflection in y=x	Đối xứng qua y=x
+Reflection in y=-x	Đối xứng qua y=-x
+Shear, x-axis fixed, (0, 1) goes to (%s, 1)	Trượt, trục x cố định, (0, 1) thành (%s, 1)
+Shear, y-axis fixed, (1, 0) goes to (1, %s)	Trượt, trục y cố định, (1, 0) thành (1, %s)
+Rotation %s° %s about O	Quay %s° %s quanh O
+Rotation %s° %s about O, and enlargement, scale factor %s	Quay %s° %s quanh O, và vị tự tỉ số %s
+Reflection in y=%sx (at %s°)	Đối xứng qua y=%sx (ở góc %s°)
+What %s does	%s làm gì
+(1, 0) goes to (⑥0, ⑥1), its 1st column	(1, 0) thành (⑥0, ⑥1), cột thứ 1
+(0, 1) goes to (⑥0, ⑥1), its 2nd column	(0, 1) thành (⑥0, ⑥1), cột thứ 2
+(0, 1) goes to (⑥0, 1)	(0, 1) thành (⑥0, 1)
+(1, 0) goes to (1, ⑥0)	(1, 0) thành (1, ⑥0)
+Enlargement, centre O	Vị tự tâm O
+Stretch, parallel to x	Giãn, song song với x
+Stretch, parallel to y	Giãn, song song với y
+angle ⑥0, anticlockwise	góc ⑥0, ngược chiều kim đồng hồ
+Shear with the x-axis fixed (every point of it stays)	Phép trượt với trục x cố định (mọi điểm của nó đứng yên)
+Shear with the y-axis fixed (every point of it stays)	Phép trượt với trục y cố định (mọi điểm của nó đứng yên)
+Shear	Phép trượt
+x-axis fixed	trục x cố định
+y-axis fixed	trục y cố định
+centre O	tâm O
+Stretch	Phép giãn
+parallel to x-axis	song song với trục x
+parallel to y-axis	song song với trục y
+angle ⑥0	góc ⑥0
+(1, 1) goes to (⑥0, ⑥1)	(1, 1) thành (⑥0, ⑥1)
+(the first one on the right)	(phép làm trước ở bên phải)
+Not one simple	Không phải một
+     transformation	     phép biến hình đơn giản
+Invariant lines	Đường thẳng bất biến
+A point on y = ⑥0	Một điểm trên y = ⑥0
+Terms in x: ⑥0 = 0	Số hạng chứa x: ⑥0 = 0
+Numbers: ⑥0(⑥1) = 0	Số hạng tự do: ⑥0(⑥1) = 0
+never negative: there are some through O	không bao giờ âm: có đường thẳng qua O
+None through O when it is negative	Khi nó âm thì không có đường nào qua O
+No invariant lines	Không có đường thẳng bất biến
+= (⑥0)², so its root is ⑥0	= (⑥0)², nên căn của nó là ⑥0
+Every line thru O	Mọi đường qua O
+any %s works	mọi %s đều được
+Every line	Mọi đường thẳng
+y does not change, so every line parallel to the	y không đổi, nên mọi đường thẳng song song với
+x-axis is an invariant line	trục x là đường thẳng bất biến
+All lines parallel	Mọi đường thẳng song song
+to the x-axis	với trục x
+Invariant line y = ⑥0	Đường thẳng bất biến y = ⑥0
+Invariant line	Đường thẳng bất biến
+x does not change: every line x = ⑥0	x không đổi: mọi đường thẳng x = ⑥0
+another line through O	một đường khác qua O
+so only x = 0	nên chỉ có x = 0
+Invariant line x=0	Đường thẳng bất biến x=0
+No real gradient: no invariant lines	Không có hệ số góc thực: không có đường thẳng bất biến
+Its points don't move	Các điểm của nó không di chuyển
+Line of invariant points	Đường thẳng gồm các điểm bất động
+Invariant points: x'=x, y'=y gives only (0, 0)	Điểm bất động: x'=x, y'=y chỉ cho (0, 0)
+The shape it goes to: its sides	Hình ảnh: các cạnh của nó
+(each side² by Pythagoras)	(mỗi cạnh² theo định lí Pythagore)
+side² = (⑥0)²+(⑥1)² = ⑥2	cạnh² = (⑥0)²+(⑥1)² = ⑥2
+All four sides are equal: a rhombus	Cả bốn cạnh bằng nhau: hình thoi
+All the sides are equal	Mọi cạnh bằng nhau
+Image: equal sides	Ảnh: các cạnh bằng nhau
+Each side	Mỗi cạnh
+The area of the image	Diện tích của ảnh
+Area of the shape = ⑥0	Diện tích của hình = ⑥0
+Areas are multiplied by |det M|	Diện tích được nhân với |det M|
+Area of the image	Diện tích của ảnh
+MN = NM when each place of one equals the other's	MN = NM khi mọi vị trí tương ứng bằng nhau
+Commute when	Giao hoán khi
+No value of ⑥0 makes them all 0	Không giá trị nào của ⑥0 làm tất cả bằng 0
+They never commute	Chúng không bao giờ giao hoán
+All of them are 0 when	Tất cả bằng 0 khi
+or when	hoặc khi
+The image of each corner: MN	Ảnh của mỗi đỉnh: MN
+Multiply each way round	Nhân theo cả hai thứ tự
+(each column is a corner, then its image)	(mỗi cột là một đỉnh, rồi ảnh của nó)
+These can't be multiplied	Không nhân được các ma trận này
+MN = NM: they commute	MN = NM: chúng giao hoán
+They commute	Chúng giao hoán
+MN and NM are not equal	MN và NM không bằng nhau
+They do not commute	Chúng không giao hoán
+So the order of the transformations matters	Vậy thứ tự các phép biến hình là quan trọng
+M then N is not the same as N then M	M rồi N không giống N rồi M
+So their order	Vậy thứ tự của chúng
+     matters	     là quan trọng
+Inverse of MN	Nghịch đảo của MN
+The rule: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca	Quy tắc: (MN)\xe5\xca = N\xe5\xcaM\xe5\xca
+N\xe5\xcaM\xe5\xca: ①1②⑥0③ in front of	N\xe5\xcaM\xe5\xca: ①1②⑥0③ đứng trước
+the same as (MN)\xe5\xca above	giống (MN)\xe5\xca ở trên
+Area scale factor ⑥0	Hệ số nhân diện tích ⑥0
+Volume scale factor ⑥0	Hệ số nhân thể tích ⑥0
+Negative: orientation reversed (a reflection)	Âm: đảo chiều (có đối xứng)
+Positive: orientation kept	Dương: giữ chiều
+0: everything goes onto a line or plane	0: mọi điểm biến vào một đường thẳng hoặc mặt phẳng
+det = 0 when ⑥0 = ⑥1	det = 0 khi ⑥0 = ⑥1
+Singular when	Suy biến khi
+Solve M×(x, y, z) = N	Giải M×(x, y, z) = N
+Multiply both sides by M\xe5\xca, on the left	Nhân hai vế với M\xe5\xca, ở bên trái
+M\xe5\xcaN: ## = #, then divide by det M	M\xe5\xcaN: ## = #, rồi chia cho det M
+A plane as printed: 2x+y+2z=0	Mặt phẳng như trong đề: 2x+y+2z=0
+The determinant	Định thức
+det = 0? Discriminant = ⑥0-4×⑥1×⑥2 = ⑥3	det = 0? Biệt thức = ⑥0-4×⑥1×⑥2 = ⑥3
+Negative: no real roots, so det is never 0	Âm: không có nghiệm thực, nên det không bao giờ bằng 0
+So the planes meet at one point for every value	Vậy các mặt phẳng cắt nhau tại một điểm với mọi giá trị
+Never 0: always meet	Không bao giờ bằng 0: luôn cắt nhau
+at one point	tại một điểm
+One point, unless	Một điểm, trừ khi
+For any other value: one point	Với mọi giá trị khác: một điểm
+0: they do not meet at one point	0: chúng không cắt nhau tại một điểm
+Not 0: they meet at one point	Khác 0: chúng cắt nhau tại một điểm
+The point, by the inverse matrix	Điểm đó, bằng ma trận nghịch đảo
+%s does not depend on ⑥0	%s không phụ thuộc vào ⑥0
+for every ⑥0	với mọi ⑥0
+No single point: a sheaf or a prism?	Không có một điểm chung: chùm hay lăng trụ?
+Planes %d and %d are parallel	Mặt phẳng %d và %d song song
+Add up the equations to lose x, y and z	Cộng các phương trình để khử x, y và z
+Left: 0.  Right: ⑥0	Trái: 0.  Phải: ⑥0
+A sheaf (they share a line) needs ⑥0 = 0	Chùm mặt phẳng (có chung một đường thẳng) cần ⑥0 = 0
+Sheaf when	Là chùm khi
+Any other value: a prism (no common point)	Giá trị khác: lăng trụ (không có điểm chung)
+0 = 0: consistent, so they share a line: a sheaf	0 = 0: tương thích, nên chúng chung một đường thẳng: chùm
+A sheaf (one line)	Chùm (một đường thẳng)
+0 is not that: inconsistent, no common point	0 khác số đó: mâu thuẫn, không có điểm chung
+A prism (no point)	Lăng trụ (không có điểm chung)
+A line as printed, or\n(3,1,2)+T(1,0,4)	Đường thẳng như trong đề, hoặc\n(3,1,2)+T(1,0,4)
+At right angles when ⑥0 = 0: ⑥1 = ⑥2	Vuông góc khi ⑥0 = 0: ⑥1 = ⑥2
+Perpendicular when	Vuông góc khi
+That is with the normal. With the plane it is 90° less	Đó là góc với pháp tuyến. Góc với mặt phẳng là 90° trừ nó
+Parallel to plane	Song song với mặt phẳng
+Point to %s: |n.A-d|÷|n|	Điểm đến %s: |n.A-d|÷|n|
+Point to %s:	Điểm đến %s:
+On the line: C	Trên đường thẳng: C
+Direction d	Vectơ chỉ phương d
+If they meet at right angles	Nếu chúng cắt nhau vuông góc
+Directions: d₁.d₂ = 0	Các vectơ chỉ phương: d₁.d₂ = 0
+Where they meet x, y and z are the same	Tại giao điểm thì x, y và z bằng nhau
+The two without ⑥0: t = ⑥1, u = ⑥2	Hai phương trình không có ⑥0: t = ⑥1, u = ⑥2
+The other one: ⑥0 = ⑥1	Phương trình còn lại: ⑥0 = ⑥1
+If they are parallel	Nếu chúng song song
+One direction is a number times the other	Vectơ này bằng một số nhân vectơ kia
+(⑥0 from the %s numbers)	(⑥0 từ các số của %s)
+The distance between them then	Khi đó khoảng cách giữa chúng
+line 2 (from line 1)	đường thẳng 2 (từ đường thẳng 1)
+No letter to find: leave the\nangle's row empty	Không có chữ để tìm: hãy để trống\nhàng của góc
+Its sine or cosine: -1 to 1	Sin hoặc cosin của nó: -1 đến 1
+The letter from the angle	Tìm chữ từ góc
+n is at right angles to the plane, so sin θ goes with the dot product	n vuông góc với mặt phẳng, nên tích vô hướng cho sin θ
+No value found	Không tìm thấy giá trị
+Keep the one the question allows (a whole number, positive)	Giữ giá trị mà đề cho phép (số nguyên, dương)
+A point or vector as (4,1,0)	Một điểm hoặc vectơ như (4,1,0)
+Points A and B too	Cần cả điểm A và B
+A, B and C are on one line	A, B và C thẳng hàng
+The plane through A, B and C	Mặt phẳng qua A, B và C
+a.n = ⑥0, so the plane is ⑥1 = ⑥0	a.n = ⑥0, nên mặt phẳng là ⑥1 = ⑥0
+Triangle ABC	Tam giác ABC
+Area ABC	Diện tích ABC
+The line through A and B	Đường thẳng qua A và B
+Direction AB = B-A	Vectơ AB = B-A
+The angle is between two of\nthem: a line and a plane	Góc giữa hai đối tượng:\nmột đường thẳng và một mặt phẳng
+The line through A along the vector	Đường thẳng qua A theo vectơ đó
+The plane through A with it as the normal	Mặt phẳng qua A nhận nó làm pháp tuyến
+Two of them: a line and a plane,\na point and a line	Hai đối tượng: đường thẳng và mặt phẳng,\nđiểm và đường thẳng
+Vector and plane: the angle	Vectơ và mặt phẳng: góc
+(the numbers in front of x, y, z in the plane)	(các hệ số của x, y, z trong mặt phẳng)
+Vector and line: the angle	Vectơ và đường thẳng: góc
+Line and plane 2	Đường thẳng và mặt phẳng 2
+Line and plane 1	Đường thẳng và mặt phẳng 1
+Line and plane	Đường thẳng và mặt phẳng
+Angle, plane 2	Góc, mặt phẳng 2
+Angle, plane 1	Góc, mặt phẳng 1
+A point of the line is in the plane: it lies in it	Có điểm của đường thẳng thuộc mặt phẳng: nó nằm trong mặt phẳng
+It is in the plane	Nó nằm trong mặt phẳng
+the plane (any point of the line)	mặt phẳng (điểm bất kì của đường thẳng)
+A point of the line	Một điểm của đường thẳng
+In the plane: ⑥0+⑥1t = ⑥2, so t = ⑥3	Thuộc mặt phẳng: ⑥0+⑥1t = ⑥2, nên t = ⑥3
+The two planes: parallel	Hai mặt phẳng: song song
+Normal n₁	Pháp tuyến n₁
+Normal n₂	Pháp tuyến n₂
+One is a number times the other: the planes are parallel	Vectơ này bằng một số nhân vectơ kia: hai mặt phẳng song song
+Plane 2 times ⑥0: the same left side, = ⑥1	Mặt phẳng 2 nhân ⑥0: cùng vế trái, = ⑥1
+Parallel planes	Hai mặt phẳng song song
+The same plane	Cùng một mặt phẳng
+From O along n each is d÷|n| away	Từ O theo n, mỗi mặt cách d÷|n|
+The two planes: the angle	Hai mặt phẳng: góc
+Between planes	Giữa hai mặt phẳng
+Their line of intersection	Giao tuyến của chúng
+Direction n₁×n₂	Vectơ chỉ phương n₁×n₂
+A point on both	Một điểm thuộc cả hai
+Point A to that line	Điểm A đến đường thẳng đó
+the line	đường thẳng
+Distance A to it	Khoảng cách từ A đến nó
+The two lines	Hai đường thẳng
+Parallel lines	Hai đường thẳng song song
+They meet when the shortest distance is 0	Chúng cắt nhau khi khoảng cách ngắn nhất bằng 0
+These lines never meet	Hai đường thẳng này không bao giờ cắt nhau
+They meet when	Chúng cắt nhau khi
+x, y and z equal: t = ⑥0	x, y và z bằng nhau: t = ⑥0
+Not parallel. Shortest distance	Không song song. Khoảng cách ngắn nhất
+Not 0, so they do not meet: skew	Khác 0, nên chúng không cắt nhau: chéo nhau
+Skew: never meet	Chéo nhau: không cắt
+The angle between them	Góc giữa chúng
+Between lines	Giữa hai đường thẳng
+Point A to the plane	Điểm A đến mặt phẳng
+the plane	mặt phẳng
+To the plane	Đến mặt phẳng
+Reflect A in the plane	Lấy đối xứng A qua mặt phẳng
+Go from A along n, at right angles to the plane	Đi từ A theo n, vuông góc với mặt phẳng
+Foot of the perpendicular	Chân đường vuông góc
+The image is as far again: t = ⑥0	Ảnh ở xa thêm một đoạn như vậy: t = ⑥0
+Image of A	Ảnh của A
+Foot	Chân
+Point A to plane 2	Điểm A đến mặt phẳng 2
+plane 2	mặt phẳng 2
+To plane 2	Đến mặt phẳng 2
+Is A on the line?	A có thuộc đường thẳng không?
+Always ⑥0: the same as A's	Luôn là ⑥0: giống của A
+The same t each time: A is on the line	Lần nào cũng cùng t: A thuộc đường thẳng
+A is on the line	A thuộc đường thẳng
+Check: A to the plane by the angle	Thử lại: A đến mặt phẳng theo góc
+A to where they meet	A đến giao điểm
+sin θ = ⑥0 (θ: the angle found above)	sin θ = ⑥0 (θ: góc tìm được ở trên)
+Length×sin θ = ⑥0×⑥1 = ⑥2	Độ dài×sin θ = ⑥0×⑥1 = ⑥2
+the same as the distance to the plane	bằng khoảng cách đến mặt phẳng
+Point A to the line	Điểm A đến đường thẳng
+To the line	Đến đường thẳng
+The same distance from both	Cách đều cả hai
+Square: ⑥0 = ⑥1	Bình phương: ⑥0 = ⑥1
+Equidistant	Cách đều
+The vector product u×v	Tích có hướng u×v
+Middle	Giữa
+Compare with the one given	So sánh với vectơ đã cho
+No letter makes them equal	Không chữ nào làm chúng bằng nhau
+u×v = 0: u and v are parallel	u×v = 0: u và v song song
+They are parallel	Chúng song song
+The angle: |u×v| = |u|	Góc: |u×v| = |u|
+Acute angle	Góc nhọn
+(u.v is negative, so between u and v it is 180-θ = ⑥0)	(u.v âm, nên góc giữa u và v là 180-θ = ⑥0)
+Areas	Diện tích
+Parallelogram on u and v: |u×v| = ⑥0	Hình bình hành trên u và v: |u×v| = ⑥0
+Triangle: half of it = ⑥0	Tam giác: một nửa số đó = ⑥0
+Triangle area	Diện tích tam giác
+Identity: ⑥0 = ⑥1	Hằng đẳng thức: ⑥0 = ⑥1
+Where there is a curve: r²≥0	Nơi có đường cong: r²≥0
+In between r² < 0: no curve there. Integrating straight through takes those parts away, so it gives the wrong area	Ở giữa r² < 0: ở đó không có đường cong. Lấy tích phân qua luôn sẽ trừ mất các phần đó, nên ra diện tích sai
+Furthest from the pole: r greatest	Xa cực nhất: r lớn nhất
+r² is greatest when its derivative is 0	r² lớn nhất khi đạo hàm của nó bằng 0
+Greatest r	r lớn nhất
+Area of one loop: from r=0 to r=0	Diện tích một cánh: từ r=0 đến r=0
+One loop	Một cánh
+All the loops	Mọi cánh
+%d loops: %d×⑥0 = ⑥1	%d cánh: %d×⑥0 = ⑥1
+No r=... form found for this one	Không tìm được dạng r=... cho đường này
+r = ⑥0: a circle, centre O	r = ⑥0: đường tròn tâm O
+r=: what r equals, in θ	r=: r bằng gì, theo θ
+From, To: e.g. 0 and 2π	Từ, Đến: ví dụ 0 và 2π
+Points to plot	Các điểm để vẽ
+At the pole: r=0	Tại cực: r=0
+r<0 here (a broken line, if asked for)	Ở đây r<0 (vẽ nét đứt, nếu đề hỏi)
+r<0 is the inner loop	r<0 là vòng trong
+Inner loop (r<0)	Vòng trong (r<0)
+Furthest from the pole: dr/dθ=0	Xa cực nhất: dr/dθ=0
+Furthest	Xa nhất
+Furthest left, right: x=r cos θ	Xa nhất bên trái, bên phải: x=r cos θ
+Highest, lowest: y=r sin θ	Cao nhất, thấp nhất: y=r sin θ
+Its derivative = 0: ⑥0 = 0	Đạo hàm của nó = 0: ⑥0 = 0
+The area inside the curve	Diện tích bên trong đường cong
+From 0 to 2π it is drawn twice, so half	Từ 0 đến 2π đường được vẽ hai lần, nên lấy một nửa
+Area inside	Diện tích trong
+(that counts the inner loop twice)	(tính cả vòng trong hai lần)
+Area of the inner loop	Diện tích vòng trong
+Inner	Vòng trong
+Between the two loops	Ở giữa hai vòng
+The first area is outer + inner	Diện tích thứ nhất là vòng ngoài + vòng trong
+so take the inner loop away twice	nên trừ vòng trong hai lần
+Between the loops	Giữa hai vòng
+Multiply up: ⑥1 = ⑥2	Nhân chéo: ⑥1 = ⑥2
+Multiply up: ⑥0 = ⑥2	Nhân chéo: ⑥0 = ⑥2
+⑥0 = ⑥1, a straight line	⑥0 = ⑥1, một đường thẳng
+⑥0 = ⑥1, then square	⑥0 = ⑥1, rồi bình phương
+A parabola	Một parabol
+An ellipse	Một elip
+A hyperbola	Một hypebol
+Times r: r²=x²+y², r cos θ=x, r sin θ=y	Nhân r: r²=x²+y², r cos θ=x, r sin θ=y
+A circle, radius ⑥0	Đường tròn bán kính ⑥0
+A circle, radius	Đường tròn, bán kính
+centre	tâm
+So if it is true for n=k, it is true for n=k+1	Vậy nếu đúng với n=k thì đúng với n=k+1
+It is true for n=1, so it is true for all n≥1	Đúng với n=1, nên đúng với mọi n≥1
+Proved (below)	Đã chứng minh (ở dưới)
+Expression: in n (ALPHA 8)	Biểu thức: theo n (ALPHA 8)
+Not a whole number for each n	Có n mà giá trị không nguyên
+Not true: n=%d gives %sd	Không đúng: n=%d cho %sd
+f(1) = ⑥0 = ⑥1×⑥2: true for n=1	f(1) = ⑥0 = ⑥1×⑥2: đúng với n=1
+Assume it is true for n=k	Giả sử đúng với n=k
+⑥0 = ⑥1m, m a whole number	⑥0 = ⑥1m, m là số nguyên
+Then for n=k+1	Khi đó với n=k+1
+Powers such as 8^n and n² only	Chỉ các lũy thừa như 8^n và n²
+This one needs another method	Bài này cần cách khác
+(⑥0 is a multiple of ⑥1: numbers in a row)	(⑥0 là bội của ⑥1: các số liên tiếp)
+which is divisible by ⑥0	chia hết cho ⑥0
+Sum to n: in n (ALPHA 8)	Tổng đến n: theo n (ALPHA 8)
+Left side: the first term = ⑥0	Vế trái: số hạng đầu = ⑥0
+Not true for n=1:\ncheck both fields	Không đúng với n=1:\nhãy xem lại cả hai ô
+Equal: true for n=1	Bằng nhau: đúng với n=1
+Sum of the first k terms = ⑥0	Tổng k số hạng đầu = ⑥0
+Add the next term, r=k+1	Cộng số hạng tiếp theo, r=k+1
+Not true for n=k+1:\ncheck both fields	Không đúng với n=k+1:\nhãy xem lại cả hai ô
+The formula with n=k+1: ⑥0	Công thức với n=k+1: ⑥0
+Mₙ: its rows, e.g. 2ₙ,0	Mₙ: các hàng của nó, ví dụ 2ₙ,0
+The power is n (ALPHA 8)	Số mũ là n (ALPHA 8)
+The formula with n=1 (n put in as 1)	Công thức với n=1 (thay n bằng 1)
+Not true for n=1	Không đúng với n=1
+which is M: true for n=1	đó là M: đúng với n=1
+the formula with n=k+1	công thức với n=k+1
+Not true for n=k+1	Không đúng với n=k+1
+uₙ typed as U (ALPHA 1)	uₙ gõ là U (ALPHA 1)
+The formula gives ⑥0	Công thức cho ⑥0
+which is u₁: true for n=1	đó là u₁: đúng với n=1
+The kth term = ⑥0	Số hạng thứ k = ⑥0
+The next term = ⑥0	Số hạng tiếp theo = ⑥0
+= ⑥0, the formula with n=k+1	= ⑥0, công thức với n=k+1
+The formula: in n and x	Công thức: theo n và x
+the same: true for n=1	giống nhau: đúng với n=1
+The kth derivative = ⑥0	Đạo hàm cấp k = ⑥0
+Then for n=k+1: differentiate it	Khi đó với n=k+1: lấy đạo hàm của nó
+Its derivative can't be found	Không tìm được đạo hàm của nó
+The next one = ⑥0	Đạo hàm tiếp theo = ⑥0
+The Maclaurin series from it	Chuỗi Maclaurin từ đó
+nth derivative at x=0: ⑥0	Đạo hàm cấp n tại x=0: ⑥0
+Over n! ((n-1)!÷n! = 1÷n): ⑥0	Chia n! ((n-1)!÷n! = 1÷n): ⑥0
+Over n!: ⑥0	Chia n!: ⑥0
+Write the term as a difference	Viết số hạng thành một hiệu
+Let F(r) = ⑥0	Đặt F(r) = ⑥0
+F(r+1)-F(r) = ⑥0, the term	F(r+1)-F(r) = ⑥0, chính là số hạng
+(put F(r+1) and F(r) in and simplify to show it)	(để chứng minh: thay F(r+1) và F(r) vào rồi rút gọn)
+Write out the terms	Viết các số hạng ra
+Add: everything in the middle cancels	Cộng lại: mọi số ở giữa triệt tiêu
+As n gets large F(n+1) goes to 0, so it is ⑥0	Khi n lớn dần F(n+1) tiến đến 0, nên tổng là ⑥0
+To the last term asked	Đến số hạng cuối được hỏi
+n = ⑥0: sum = ⑥1	n = ⑥0: tổng = ⑥1
+Term: in r (ALPHA 6)	Số hạng: theo r (ALPHA 6)
+Standard results	Các kết quả cơ bản
+No formula found	Không tìm được công thức
+Put ⑥0 in place of n	Thay ⑥0 vào chỗ n
+(Sum to ⑥0)-(sum to ⑥1)	(Tổng đến ⑥0)-(tổng đến ⑥1)
+Term: a polynomial in r, or a\nfraction that splits up	Số hạng: đa thức theo r, hoặc\nphân thức tách được
+Too many parts	Quá nhiều phần
+Its parts don't cancel along	Các phần của nó không triệt tiêu dần
+Add: the terms in the middle cancel	Cộng lại: các số hạng ở giữa triệt tiêu
+Left over: ⑥0	Còn lại: ⑥0
+No sum found	Không tìm được tổng
+As one fraction: ⑥0	Viết thành một phân thức: ⑥0
+As n gets large the fractions with n go to 0	Khi n lớn dần các phân thức chứa n tiến đến 0
+To the value given	Đến giá trị đã cho
+The sum never passes it (tried to\nn=20000)	Tổng không bao giờ vượt qua nó (đã thử\nđến n=20000)
+The least n	n nhỏ nhất
+Sum to n > ⑥0	Tổng đến n > ⑥0
+Sum to n < ⑥0	Tổng đến n < ⑥0
+Solve this for n, or try values	Giải để tìm n, hoặc thử các giá trị
+n = %d: %s, not yet	n = %d: %s, chưa được
+Term: in r and θ,\ne.g. (1/2)^r cos(rθ)	Số hạng: theo r và θ,\nví dụ (1/2)^r cos(rθ)
+Term: a number to the r, times\none cos or sin	Số hạng: một số mũ r, nhân\nmột cos hoặc sin
+The sum to infinity needs a\nratio between -1 and 1	Tổng đến vô hạn cần công bội\nnằm giữa -1 và 1
+C+\x7f\x50S is a geometric series	C+\x7f\x50S là một cấp số nhân
+S is this series; C has cos in place of sin	S là chuỗi này; C có cos thay cho sin
+C is this series; S has sin in place of cos	C là chuỗi này; S có sin thay cho cos
+First term %s	Số hạng đầu %s
+Common ratio %s	Công bội %s
+(each term is ⑥0 as long as the one before	(mỗi số hạng dài bằng ⑥0 lần số hạng trước
+ and turned round by the angle ⑥0)	 và quay thêm góc ⑥0)
+Top and bottom times the conjugate	Nhân tử và mẫu với số liên hợp
+Times ⑥2%s	Nhân ⑥2%s
+S is the imaginary part	S là phần ảo
+C is the real part	C là phần thực
+Sum of the terms: a(1-rₙ)/(1-r)	Tổng các số hạng: a(1-rₙ)/(1-r)
+Halve the angles	Chia đôi các góc
+S is its imaginary part	S là phần ảo của nó
+C is its real part	C là phần thực của nó
+Times 1-%s	Nhân 1-%s
+Imaginary part of the top: ⑥0	Phần ảo của tử: ⑥0
+Real part of the top: ⑥0	Phần thực của tử: ⑥0
+General term: %s	Số hạng tổng quát: %s
+Let u = ⑥0	Đặt u = ⑥0
+Can't differentiate it that often	Không lấy đạo hàm được nhiều lần như vậy
+Derivative %d = ⑥0	Đạo hàm cấp %d = ⑥0
+It has no value at x=0:\nno Maclaurin series	Nó không có giá trị tại x=0:\nkhông có chuỗi Maclaurin
+Put in u=0	Thay u=0
+Put in x=0	Thay x=0
+Derivative %d at 0 = ⑥0	Đạo hàm cấp %d tại 0 = ⑥0
+It works for every x	Đúng với mọi x
+It only works for -⑥0≤x≤⑥0	Chỉ đúng với -⑥0≤x≤⑥0
+It only works for -⑥0<x≤⑥0	Chỉ đúng với -⑥0<x≤⑥0
+It only works for -⑥0≤x<⑥0	Chỉ đúng với -⑥0≤x<⑥0
+It only works for -⑥0<x<⑥0	Chỉ đúng với -⑥0<x<⑥0
+Series at x = ⑥0: ⑥1	Chuỗi tại x = ⑥0: ⑥1
+But ⑥0 is outside where the series works	Nhưng ⑥0 nằm ngoài khoảng mà chuỗi đúng
+so this is not near the true value	nên kết quả không gần giá trị đúng
+Outside: not valid	Ở ngoài: không dùng được
+Calculator: f = %s	Máy tính: f = %s
+Error: (%s-%s)÷%s×100	Sai số: (%s-%s)÷%s×100
+Percentage error	Sai số phần trăm
+No simple x gives that value	Không có x đơn giản nào cho giá trị đó
+A suitable x	Một x phù hợp
+The series at x = ⑥0: ⑥1	Chuỗi tại x = ⑥0: ⑥1
+But x = ⑥0 is outside where the series works	Nhưng x = ⑥0 nằm ngoài khoảng mà chuỗi đúng
+so it can't be used for this	nên không dùng được cho việc này
+Needs x	Cần x
+not valid there	ở đó không dùng được
+⑥0 is about ⑥1×⑥2 = ⑥3	⑥0 khoảng bằng ⑥1×⑥2 = ⑥3
+⑥0 is about ⑥1	⑥0 khoảng bằng ⑥1
+Use x	Dùng x
+New root: in A (and B), e.g.\n2A-1 or A+1/B	Nghiệm mới: theo A (và B), ví dụ\n2A-1 hoặc A+1/B
+Find: the same for every root,\ne.g. 1/A+1/B+1/C	Tìm: đối xứng với mọi nghiệm,\nví dụ 1/A+1/B+1/C
+The new roots' sum and product	Tổng và tích của các nghiệm mới
+New sum	Tổng mới
+New product	Tích mới
+New pairs	Tổng từng cặp mới
+w³-(sum)w²+(pairs)w-product = 0	w³-(tổng)w²+(tổng từng cặp)w-tích = 0
+w²-(sum)w+product = 0	w²-(tổng)w+tích = 0
+Equation: in x or z	Phương trình: theo x hoặc z
+Equation: powers of x, up to 6	Phương trình: các lũy thừa của x, đến 6
+Roots, New root or Find:\nfill in one	Các nghiệm, Nghiệm mới hoặc Tìm:\nhãy điền một ô
+Sums and products of the roots	Tổng và tích của các nghiệm
+Solve for the roots	Giải để tìm các nghiệm
+The roots' sums and products	Tổng và tích của các nghiệm
+Equation with the new roots	Phương trình có các nghiệm mới
+Put x² = w, odd powers alone: x(⑥0) = ⑥1	Đặt x² = w, để riêng lũy thừa lẻ: x(⑥0) = ⑥1
+Square: w(⑥0)² = (⑥1)²	Bình phương: w(⑥0)² = (⑥1)²
+Find: for 2 or 3 roots	Tìm: khi có 2 hoặc 3 nghiệm
+In terms of them	Viết theo chúng
+Divide by what is in front of it	Chia cho hệ số đứng trước nó
+Multiply by it and integrate	Nhân với nó rồi lấy tích phân
+Divide by the integrating factor	Chia cho thừa số tích phân
+Where it is greatest	Nơi nó lớn nhất
+Where it is least	Nơi nó nhỏ nhất
+then y = ⑥0	khi đó y = ⑥0
+In the long run	Về lâu dài
+As x gets large the e^ term goes to 0, so y goes to ⑥0	Khi x lớn dần số hạng e^ tiến đến 0, nên y tiến đến ⑥0
+(y' = 0 when y = ⑥0: it gets no greater)	(y' = 0 khi y = ⑥0: nó không lớn thêm nữa)
+Long term	Lâu dài
+The numbers in front can't have x	Các hệ số không được chứa x
+Complementary function	Nghiệm tổng quát của PT thuần nhất
+No first derivative term: simple harmonic motion	Không có số hạng đạo hàm cấp một: dao động điều hòa
+Critically damped	Tắt dần tới hạn
+Under-damped	Tắt dần yếu
+Over-damped	Tắt dần mạnh
+0, equal roots: critically damped	0, nghiệm kép: tắt dần tới hạn
+negative, complex roots: under-damped	âm, nghiệm phức: tắt dần yếu
+positive, two real roots: over-damped	dương, hai nghiệm thực: tắt dần mạnh
+Letters only with 0 on the right	Chỉ dùng chữ khi vế phải bằng 0
+No particular integral found	Không tìm được nghiệm riêng
+Particular integral	Nghiệm riêng
+still in the CF (a repeated root): again	vẫn có trong nghiệm thuần nhất (nghiệm kép): nhân lần nữa
+That shape is in the CF, so times the letter	Dạng đó đã có trong nghiệm thuần nhất, nên nhân thêm biến
+Trial: y = ⑥0	Thử: y = ⑥0
+Put them in and compare: ⑥0 = ⑥1	Thay vào rồi so sánh: ⑥0 = ⑥1
+gives y = ⑥0	cho y = ⑥0
+As x gets large ⑥0 doesn't go to 0	Khi x lớn dần ⑥0 không tiến đến 0
+As x gets large ⑥0 grows without limit	Khi x lớn dần ⑥0 tăng không giới hạn
+The start values: both the\nvalue and its derivative	Các giá trị đầu: cả giá trị\nvà đạo hàm của nó
+One start value: y or dy/dx	Một giá trị đầu: y hoặc dy/dx
+The constants can't be found	Không tìm được các hằng số
+The solution	Nghiệm
+Where y is 0	Nơi y bằng 0
+y=0 when	y=0 khi
+In the long term the e^ terms go to 0, leaving	Về lâu dài các số hạng e^ tiến đến 0, còn lại
+which is simple harmonic motion	đó là dao động điều hòa
+Its period	Chu kì của nó
+The numbers or functions in\nfront of each term	Các số hoặc hàm số\nđứng trước mỗi số hạng
+Leave the changing letter out:\nonly what is in front of it	Không gõ biến: chỉ gõ phần\nđứng trước nó
+Value at: a number	Giá trị tại: một số
+The start values come first	Điền các giá trị đầu trước
+The start values: where they are	Các giá trị đầu: tại đâu
+Each: numbers times x and y	Mỗi ô: các số nhân với x và y
+Only x, y and numbers	Chỉ có x, y và số
+dx/dt needs a term in y	dx/dt cần có số hạng chứa y
+One equation in x	Một phương trình theo x
+dx/dt = ⑥0. Differentiate	dx/dt = ⑥0. Lấy đạo hàm
+Put in y' = ⑥0	Thay y' = ⑥0
+From the first: y = ①x'-(⑥0)②⑥1③	Từ phương trình thứ nhất: y = ①x'-(⑥0)②⑥1③
+These numbers don't settle:\nno constant solution	Các số này không ổn định:\nkhông có nghiệm hằng số
+Let n = ⑥0	Đặt n = ⑥0
+Complementary function: x = ⑥0	Nghiệm thuần nhất: x = ⑥0
+Particular integral: x is a number, x'=x''=0: x = ⑥0	Nghiệm riêng: x là hằng số, x'=x''=0: x = ⑥0
+where n	trong đó n
+(P and Q are the arbitrary constants, your A and B)	(P và Q là hằng số tùy ý, là A và B của bạn)
+Start values, t=0	Giá trị đầu, t=0
+When neither takes over	Khi không loài nào lấn át
+The growing term goes when its number is 0: ⑥0 = 0	Số hạng tăng biến mất khi hệ số của nó bằng 0: ⑥0 = 0
+Neither takes over when	Không loài nào lấn át khi
+Then only the other term is left, and it goes to 0	Khi đó chỉ còn số hạng kia, và nó tiến đến 0
+both numbers go to 0 (both die out)	cả hai số lượng tiến đến 0 (cả hai chết dần)
+Then both go to 0	Khi đó cả hai tiến đến 0
+Do they reach 0?	Chúng có đến 0 không?
+y does not reach 0	y không đến 0
+x does not reach 0	x không đến 0
+%s = 0 when t = %s	%s = 0 khi t = %s
+(after that the model no longer fits)	(sau đó mô hình không còn đúng)
+When x and y are equal	Khi x và y bằng nhau
+Does x reach 0?	x có đến 0 không?
+Does y reach 0?	y có đến 0 không?
+Equal at t	Bằng nhau tại t
+Never equal	Không bao giờ bằng nhau
+x never reaches 0	x không bao giờ đến 0
+y never reaches 0	y không bao giờ đến 0
+One term only: never 0	Chỉ một số hạng: không bao giờ bằng 0
+e^ is never negative: no solution	e^ không bao giờ âm: vô nghiệm
+e^ is never 0: no solution	e^ không bao giờ bằng 0: vô nghiệm
+Before t=0: not after the start	Trước t=0: không phải sau lúc đầu
+as the derivative of (⑥0)⑤⑥1③	là đạo hàm của (⑥0)⑤⑥1③
+No letter to find: leave\nIts value empty	Không có chữ để tìm: hãy để\ntrống Giá trị của nó
+Equal to the value given	Bằng giá trị đã cho
+The letter can't be found exactly	Không tìm đúng được chữ
+From and To	Từ và Đến
+Type x in terms of Y: x	Hãy gõ x theo Y: x
+Volume of revolution	Thể tích khối tròn xoay
+Mean of f² = (1/(b-a))∫f(x)²dx, then its root	Trung bình của f² = (1/(b-a))∫f(x)²dx, rồi lấy căn
+Why: cut it into thin discs across the x-axis, each δx thick	Vì sao: cắt thành các đĩa mỏng vuông góc với trục x, mỗi đĩa dày δx
+Why: cut it into thin discs across the y-axis, each δy thick	Vì sao: cắt thành các đĩa mỏng vuông góc với trục y, mỗi đĩa dày δy
+A disc has radius y: its volume is πy²δx	Đĩa có bán kính y: thể tích là πy²δx
+A disc has radius x: its volume is πx²δy	Đĩa có bán kính x: thể tích là πx²δy
+V is about the sum of the discs from a to b	V gần bằng tổng các đĩa từ a đến b
+As the thickness goes to 0 the sum becomes the integral	Khi độ dày tiến đến 0, tổng trở thành tích phân
+From and To are values of y	Từ và Đến là giá trị của y
+Squared: ⑥0	Bình phương: ⑥0
+By parts, with 1 as the other part	Từng phần, lấy 1 làm phần kia
+Put in the limits	Thay hai cận vào
+Improper: the top limit is infinite	Suy rộng: cận trên là vô cực
+Integral from ⑥0 to t: ⑥1-(⑥2)	Tích phân từ ⑥0 đến t: ⑥1-(⑥2)
+As t gets large this has no limit	Khi t lớn dần, biểu thức không có giới hạn
+It has no finite value	Nó không có giá trị hữu hạn
+As t gets large the first part goes to ⑥0	Khi t lớn dần phần thứ nhất tiến đến ⑥0
+Improper: the function has no value at ⑥0 = ⑥1	Suy rộng: hàm số không có giá trị tại ⑥0 = ⑥1
+The integral has no limit there	Ở đó tích phân không có giới hạn
+so stop at ⑥0 = ⑥1, then let ⑥1→⑥2	nên dừng ở ⑥0 = ⑥1, rồi cho ⑥1→⑥2
+Integral from ⑥0 to ⑥1 = ⑥2-(⑥3)	Tích phân từ ⑥0 đến ⑥1 = ⑥2-(⑥3)
+It has no value at a limit	Nó không có giá trị tại một cận
+At the top limit: ⑥0	Tại cận trên: ⑥0
+= ⑥0 as a logarithm	= ⑥0 dưới dạng logarit
+The function breaks between the limits	Hàm số gián đoạn giữa hai cận
+In one: ⑥0 = ln(%sd)	Gộp lại: ⑥0 = ln(%sd)
+Divide by b-a	Chia cho b-a
+Divide by b-a, then the root	Chia cho b-a, rồi lấy căn
+Times π	Nhân π
+After =: a number from -1 to 1	Sau dấu =: một số từ -1 đến 1
+Solve the equation	Giải phương trình
+%s %dθ = ⑥0 makes it	%s %dθ = ⑥0 biến nó thành
+⑥0 = 0, with ⑥1=cos θ	⑥0 = 0, với ⑥1=cos θ
+⑥0 = 0, with ⑥1=sin θ	⑥0 = 0, với ⑥1=sin θ
+%dθ = ⑥0+2kπ, so the roots are:	%dθ = ⑥0+2kπ, nên các nghiệm là:
+ (twice)	 (hai lần)
+Twice: θ and 2π-θ have the same cosine (z and z* have the same real part, one above the other on the Argand diagram)	Hai lần: θ và 2π-θ có cùng cosin (z và z* có cùng phần thực, nằm trên và dưới nhau trong mặt phẳng phức)
+Twice: θ and π-θ have the same sine	Hai lần: θ và π-θ có cùng sin
+Exactly: ⑥0 = ⑥1 = %s	Đúng: ⑥0 = ⑥1 = %s
+Take them away, add them	Trừ chúng, cộng chúng
+Pair the terms	Ghép cặp các số hạng
+The left side is ⑥0×⑥1	Vế trái là ⑥0×⑥1
+de Moivre's theorem	công thức de Moivre
+Write c=cos θ, s=sin θ. Expand	Viết c=cos θ, s=sin θ. Khai triển
+Divide, top and bottom by sₙ	Chia cả tử và mẫu cho sₙ
+cot = cos÷sin, and c÷s = cot θ	cot = cos÷sin, và c÷s = cot θ
+Divide, top and bottom by cₙ	Chia cả tử và mẫu cho cₙ
+Use s² = 1-c²	Dùng s² = 1-c²
+Use c² = 1-s²	Dùng c² = 1-s²
+Equation: with = in it	Phương trình: phải có dấu =
+Equation: in x	Phương trình: theo x
+Use the exponential definitions	Dùng định nghĩa theo hàm mũ
+The left side	Vế trái
+With u = e④⑥0③, as one fraction	Với u = e④⑥0③, viết thành một phân thức
+The right side	Vế phải
+The same as the left side: shown	Giống vế trái: đã chứng minh
+Shown (below)	Đã chứng minh (ở dưới)
+Everything in sinh	Viết tất cả theo sinh
+Everything in cosh	Viết tất cả theo cosh
+cosh²x-sinh²x = 1, so	cosh²x-sinh²x = 1, nên
+As logarithms	Dạng logarit
+cosh x = ⑥0: no solution, cosh x is at least 1	cosh x = ⑥0: vô nghiệm, cosh x ít nhất bằng 1
+Put in the exponentials	Thay bằng các hàm mũ
+Let u = e④x③, multiply up: ⑥0 = 0	Đặt u = e④x③, nhân lên: ⑥0 = 0
+No real solution	Không có nghiệm thực
+Use Mv = λv, row by row	Dùng Mv = λv, theo từng hàng
+Not an eigenvector of M	Không là vectơ riêng của M
+v%d: %s and %s give the same λ:	v%d: %s và %s cho cùng λ:
+The whole number: ⑥0 = ⑥1	Số nguyên: ⑥0 = ⑥1
+A power of M	Lũy thừa của M
+M^(⑥0) = U D^(⑥0) U\xe5\xca, as each U\xe5\xcaU	M^(⑥0) = U D^(⑥0) U\xe5\xca, vì mỗi U\xe5\xcaU
+in the middle is I	ở giữa bằng I
+D^(⑥0): each λ to that power	D^(⑥0): lấy lũy thừa đó của mỗi λ
+times U\xe5\xca = #	nhân U\xe5\xca = #
+M: its rows, e.g. 1,2	M: các hàng của nó, ví dụ 1,2
+2 rows of 2, or 3 rows of 3	2 hàng 2 số, hoặc 3 hàng 3 số
+Eigenvectors: v1 first	Vectơ riêng: điền v1 trước
+An eigenvector: 1,0,3	Một vectơ riêng: 1,0,3
+The characteristic equation	Phương trình đặc trưng
+The eigenvalues can't be found\nexactly	Không tìm đúng được\ncác giá trị riêng
+Char. equation	PT đặc trưng
+No real roots: no real eigenvalues, so no invariant line through O	Không có nghiệm thực: không có giá trị riêng thực, nên không có đường thẳng bất biến qua O
+No real eigenvalues	Không có giá trị riêng thực
+Complex: λ = ⑥0, eigenvector (⑥1, ⑥2)	Phức: λ = ⑥0, vectơ riêng (⑥1, ⑥2)
+Complex	Phức
+An eigenvector for each λ	Mỗi λ một vectơ riêng
+and v = #	và v = #
+λ=1: every point on this line through O stays where it is	λ=1: mọi điểm trên đường thẳng này qua O đứng yên
+λ=0: every point on this line goes to O	λ=0: mọi điểm trên đường thẳng này biến thành O
+An invariant line through O: lengths on it are multiplied by ⑥0	Đường thẳng bất biến qua O: độ dài trên nó được nhân với ⑥0
+Fewer than n separate eigenvectors: M can't be written as UDU\xe5\xca	Có ít hơn n vectơ riêng độc lập: không viết được M thành UDU\xe5\xca
+Can't be diagonalised	Không chéo hóa được
+These eigenvectors are not\nindependent	Các vectơ riêng này không\nđộc lập
+U: the eigenvectors as columns	U: các vectơ riêng làm cột
+D: their eigenvalues, in the same order	D: các giá trị riêng, theo cùng thứ tự
+Not eigenvectors of M	Không là vectơ riêng của M
+3 rows of 3, e.g. 1,A,A²	3 hàng 3 số, ví dụ 1,A,A²
+The determinant is 0	Định thức bằng 0
+Take out factors by rows and columns	Đưa nhân tử ra theo hàng và cột
+Take (⑥0) out of %s%d:	Đưa (⑥0) ra khỏi %s%d:
+%s1+%s2+%s3 in place of %s1, take out (⑥0):	%s1+%s2+%s3 thay cho %s1, đưa ra (⑥0):
+%s%d%s%d, then take out (⑥0):	%s%d%s%d, rồi đưa ra (⑥0):
+det of #	det của #
+Expand what is left: ⑥0	Khai triển phần còn lại: ⑥0
+Not factorised	Chưa phân tích được
+When is it singular?	Khi nào suy biến?
+When a bracket is 0	Khi một ngoặc bằng 0
+Fill in the angle, m\nor the scale factor	Hãy điền góc, m\nhoặc hệ số
+Its matrix	Ma trận của nó
+cos θ, -sin θ over sin θ, cos θ (booklet)	cos θ, -sin θ trên sin θ, cos θ (sổ công thức)
+cos 2θ, sin 2θ over sin 2θ, -cos 2θ (booklet)	cos 2θ, sin 2θ trên sin 2θ, -cos 2θ (sổ công thức)
+(1, 0, 0), (0, 1, 0), (0, 0, 1) go to its columns	(1, 0, 0), (0, 1, 0), (0, 0, 1) thành các cột của nó
+y = x tan θ, so tan θ = ⑥0	y = x tan θ, nên tan θ = ⑥0
+Only that coordinate changes sign	Chỉ tọa độ đó đổi dấu
+(1, 0) goes to its 1st column, (0, 1) to its 2nd	(1, 0) thành cột thứ 1, (0, 1) thành cột thứ 2
+3 rows of 3	3 hàng 3 số
+2 rows of 2	2 hàng 2 số
+M first, then N	M trước, rồi N
+The first one stands on the right: NM	Phép làm trước đứng bên phải: NM
+Ends at: a point, (3,8)	Kết thúc tại: một điểm, (3,8)
+Singular: no way back	Suy biến: không đi ngược lại được
+Where the point came from	Điểm ban đầu ở đâu
+P = (matrix)\xe5\xca times where it ends	P = (ma trận)\xe5\xca nhân điểm cuối
+By the Maclaurin series	Bằng chuỗi Maclaurin
+The form it takes	Dạng của nó
+Write it as ⑥0÷(⑥1)	Viết thành ⑥0÷(⑥1)
+No series at 0: choose\nl'Hôpital's rule	Không có chuỗi tại 0: hãy chọn\nquy tắc L'Hôpital
+Divide top and bottom by ⑥0	Chia cả tử và mẫu cho ⑥0
+As x→0 the terms with x go to 0	Khi x→0 các số hạng chứa x tiến đến 0
+Top: ⑥0 grows without limit	Tử: ⑥0 tăng không giới hạn
+Bottom: ⑥0 grows without limit	Mẫu: ⑥0 tăng không giới hạn
+The top stays finite and the bottom grows: the limit is 0	Tử hữu hạn còn mẫu tăng: giới hạn bằng 0
+Still 0÷0: differentiate both again	Vẫn là 0÷0: lấy đạo hàm cả hai lần nữa
+Still \x7f\x53÷\x7f\x53: differentiate both again	Vẫn là \x7f\x53÷\x7f\x53: lấy đạo hàm cả hai lần nữa
+Differentiate the top and the bottom, each on its own	Lấy đạo hàm riêng tử và mẫu
+Top' = ⑥0	Tử' = ⑥0
+Bottom' = ⑥0	Mẫu' = ⑥0
+Top'÷Bottom' = ⑥0	Tử'÷Mẫu' = ⑥0
+It grows without limit: there is no limit	Nó tăng không giới hạn: không có giới hạn
+No limit: it grows	Không có giới hạn: nó tăng mãi
+In x only, with numbers	Chỉ theo x, với các số
+From and To: the values of x\nthe question gives	Từ và Đến: các giá trị x\nmà đề cho
+Where the two sides are equal	Nơi hai vế bằng nhau
+Too many | | for this	Quá nhiều dấu | |
+Take everything to one side, as one fraction	Chuyển hết về một vế, viết thành một phân thức
+(don't multiply by a bottom that can be negative)	(không nhân với mẫu có thể âm)
+The top's zeros can't be\nfound exactly	Không tìm đúng được\nnghiệm của tử
+Top 0: x = ⑥0	Tử bằng 0: x = ⑥0
+The bottom's zeros can't be\nfound exactly	Không tìm đúng được\nnghiệm của mẫu
+Bottom 0: x = ⑥0 (never allowed)	Mẫu bằng 0: x = ⑥0 (không bao giờ lấy)
+Other sign: ⑥0 = ⑥1	Dấu kia: ⑥0 = ⑥1
+Where they are equal can't be\nfound exactly	Không tìm đúng được nơi\nchúng bằng nhau
+x = ⑥0: not where the sides are equal	x = ⑥0: ở đó hai vế không bằng nhau
+They are never equal	Chúng không bao giờ bằng nhau
+Try a value between them	Thử một giá trị ở mỗi khoảng
+x=%s: left-right = %s, %s	x=%s: trái-phải = %s, %s
+The values of x	Các giá trị của x
+ is any value	 là giá trị bất kì
+No values of x	Không có giá trị nào của x
+A fraction with x or x²\nbelow, e.g. (x+1)/(x²-4)	Phân thức có x hoặc x² ở mẫu,\nví dụ (x+1)/(x²-4)
+Bottom 0: ⑥0 = 0	Mẫu bằng 0: ⑥0 = 0
+Asymptote x = ⑥0	Tiệm cận x = ⑥0
+Where the bottom is 0: ⑥0 = 0	Nơi mẫu bằng 0: ⑥0 = 0
+Asymptote y = 0	Tiệm cận y = 0
+For large x, y→①⑥0②⑥1③ = ⑥2	Với x lớn, y→①⑥0②⑥1③ = ⑥2
+Asymptote y = ⑥0	Tiệm cận y = ⑥0
+Put these equal to the ones in the question to find the letters	Cho chúng bằng tiệm cận trong đề để tìm các chữ
+(and it cuts the y-axis at ⑥0)	(và nó cắt trục y tại ⑥0)
+Where it cuts the axes	Nơi nó cắt các trục
+x = 0: the bottom is 0, so it does not cut the y-axis	x = 0: mẫu bằng 0, nên không cắt trục y
+y = 0: top 0, x = ⑥0	y = 0: tử bằng 0, x = ⑥0
+y = 0: the top is never 0, so it does not cut the x-axis	y = 0: tử không bao giờ bằng 0, nên không cắt trục x
+Bottom 0: x = ⑥0	Mẫu bằng 0: x = ⑥0
+Bottom: discriminant = ⑥0, negative, so it is never 0	Mẫu: biệt thức = ⑥0, âm, nên không bao giờ bằng 0
+For large x the bottom is far bigger: y→0	Với x lớn thì mẫu lớn hơn nhiều: y→0
+for large x, y→⑥0	với x lớn, y→⑥0
+for large x, y→①⑥0②⑥1③ = ⑥2	với x lớn, y→①⑥0②⑥1③ = ⑥2
+For large x the fraction goes to 0: an oblique asymptote	Với x lớn phân thức tiến đến 0: tiệm cận xiên
+Just left of x = ⑥0: y goes up without limit	Ngay bên trái x = ⑥0: y tăng không giới hạn
+Just left of x = ⑥0: y goes down without limit	Ngay bên trái x = ⑥0: y giảm không giới hạn
+Just right of it: y goes up without limit	Ngay bên phải nó: y tăng không giới hạn
+Just right of it: y goes down without limit	Ngay bên phải nó: y giảm không giới hạn
+The values y can take	Các giá trị mà y nhận được
+x is real, so its discriminant is 0 or more	x là số thực, nên biệt thức từ 0 trở lên
+always true: y can be any value	luôn đúng: y nhận mọi giá trị
+never true	không bao giờ đúng
+y can be any value	y nhận mọi giá trị
+(y = ⑥0 is the asymptote: never reached)	(y = ⑥0 là tiệm cận: không bao giờ đạt)
+No points between y = ⑥0 and y = ⑥1	Không có điểm nào giữa y = ⑥0 và y = ⑥1
+Stationary points, without calculus	Các điểm dừng, không dùng đạo hàm
+At an end of the range the two values of x are equal	Ở đầu mút của khoảng, hai giá trị x bằng nhau
+Stationary point (⑥0, ⑥1)	Điểm dừng (⑥0, ⑥1)
+Maximum (⑥0, ⑥1)	Cực đại (⑥0, ⑥1)
+Minimum (⑥0, ⑥1)	Cực tiểu (⑥0, ⑥1)
+No stationary points: a hyperbola in two pieces, one each side of the vertical asymptote	Không có điểm dừng: hypebol gồm hai nhánh, mỗi bên tiệm cận đứng một nhánh
+Where it meets the line	Nơi nó cắt đường thẳng
+No real roots: they do not meet	Không có nghiệm thực: chúng không cắt nhau
+They do not meet	Chúng không cắt nhau
+Meets it at (⑥0, ⑥1)	Cắt tại (⑥0, ⑥1)
+Ellipse	Elip
+Hyperbola	Hypebol
+Rectangular hyperbola	Hypebol vuông
+Parabola	Parabol
+Vertex (⑥0, ⑥1)	Đỉnh (⑥0, ⑥1)
+A parabola has no asymptotes	Parabol không có tiệm cận
+Centre (⑥0, ⑥1)	Tâm (⑥0, ⑥1)
+Level with the centre: x = \xe5\xbe⑥0	Ngang với tâm: x = \xe5\xbe⑥0
+Level with the centre: x = ⑥0\xe5\xbe⑥1	Ngang với tâm: x = ⑥0\xe5\xbe⑥1
+Cuts y = ⑥0 at x = ⑥1 and ⑥2	Cắt y = ⑥0 tại x = ⑥1 và ⑥2
+Straight above and below it: y = \xe5\xbe⑥0	Ngay trên và dưới tâm: y = \xe5\xbe⑥0
+Straight above and below it: y = ⑥0\xe5\xbe⑥1	Ngay trên và dưới tâm: y = ⑥0\xe5\xbe⑥1
+Cuts x = ⑥0 at y = ⑥1 and ⑥2	Cắt x = ⑥0 tại y = ⑥1 và ⑥2
+For large x and y the 1 doesn't matter	Với x và y lớn thì số 1 không đáng kể
+⑥0 = ⑥1, then the square root	⑥0 = ⑥1, rồi lấy căn bậc hai
+Asymptote	Tiệm cận
+An equation, with	Một phương trình, có
+An equation in x and y with\nsquares, or xy	Một phương trình của x và y có\nbình phương, hoặc xy
+What the curve is	Đây là đường gì
+Not an ellipse, hyperbola\nor parabola	Không là elip, hypebol\nhay parabol
+The line and the curve	Đường thẳng và đường cong
+Line: e.g. y=mx+4	Đường thẳng: ví dụ y=mx+4
+Put x = ⑥0 in the curve	Thay x = ⑥0 vào đường cong
+Put y = ⑥0 in the curve	Thay y = ⑥0 vào đường cong
+A tangent meets it once: the discriminant is 0	Tiếp tuyến chỉ gặp nó một lần: biệt thức bằng 0
+⑥0 = ⑥1: then there is no ⑥2 term	⑥0 = ⑥1: khi đó không có số hạng ⑥2
+Tangent when	Là tiếp tuyến khi
+No real value: never a tangent	Không có giá trị thực: không bao giờ là tiếp tuyến
+Never a tangent	Không bao giờ là tiếp tuyến
+Negative: they do not meet	Âm: chúng không cắt nhau
+0: the line is a tangent	0: đường thẳng là tiếp tuyến
+Touches at	Tiếp xúc tại
+Meet at	Cắt nhau tại
+Moved by: the vector, 7,0	Dời theo: vectơ, 7,0
+The matrix: 2 rows of 2	Ma trận: 2 hàng 2 số
+This matrix is singular	Ma trận này suy biến
+The new line	Đường thẳng mới
+The new curve	Đường cong mới
+The point (x, y) goes to (X, Y): # (x, y)	Điểm (x, y) thành (X, Y): # (x, y)
+then move by (⑥0, ⑥1)	rồi dời theo (⑥0, ⑥1)
+Every point moves by (⑥0, ⑥1)	Mọi điểm dời theo (⑥0, ⑥1)
+so the old x = ⑥0 and the old y = ⑥1	nên x cũ = ⑥0 và y cũ = ⑥1
+(x and y the new point's): put them in	(x và y là của điểm mới): thay chúng vào
+The same line: it is invariant	Vẫn là đường thẳng đó: nó bất biến
+It is an invariant line	Là đường thẳng bất biến
+New curve	Đường cong mới
+The new curve's asymptotes	Tiệm cận của đường cong mới
+From the new equation	Từ phương trình mới
+From the old asymptotes, transformed	Từ các tiệm cận cũ, qua phép biến hình
+direction (⑥0, ⑥1) goes to (⑥2, ⑥3)	vectơ (⑥0, ⑥1) thành (⑥2, ⑥3)
+The same lines both ways	Hai cách cho cùng các đường thẳng
+Two ellipses or two hyperbolas	Hai elip hoặc hai hypebol
+From the first curve to the second	Từ đường cong thứ nhất đến đường cong thứ hai
+Second: centre (⑥0, ⑥1)	Thứ hai: tâm (⑥0, ⑥1)
+No stretch and translation\ntakes one to the other	Không có phép giãn và tịnh tiến\nnào biến đường này thành đường kia
+Across: width times ⑥0	Ngang: độ rộng nhân ⑥0
+Stretch parallel to the x-axis	Giãn song song với trục x
+scale factor ⑥0	hệ số ⑥0
+Up: height times ⑥0	Dọc: chiều cao nhân ⑥0
+Stretch parallel to the y-axis	Giãn song song với trục y
+The centre then moves by (⑥0, ⑥1)	Sau đó tâm dời theo (⑥0, ⑥1)
+Then translation (	Rồi tịnh tiến (
+Translation (	Tịnh tiến (
+They are the same curve	Chúng là cùng một đường cong
+x and y, or r: not both	x và y, hoặc r: không cả hai
+r: in θ (SHIFT 2)	r: theo θ (SHIFT 2)
+x and y in T (ALPHA ÷)	x và y theo T (ALPHA ÷)
+Differentiate r	Lấy đạo hàm r
+Differentiate x and y	Lấy đạo hàm x và y
+Differentiate y	Lấy đạo hàm y
+which is (⑥0)²	đó là (⑥0)²
+The surface area	Diện tích mặt tròn xoay
+The arc length	Độ dài cung
+The root is positive or 0: ⑥0 changes sign at %s = ⑥1	Căn dương hoặc bằng 0: ⑥0 đổi dấu tại %s = ⑥1
+so take the pieces one by one, each positive	nên tính từng phần, mỗi phần đều dương
+The pieces added: ⑥0	Cộng các phần: ⑥0
+Take away: ⑥0	Trừ đi: ⑥0
+No exact value found: put a\nnumber for the letter	Không tìm được giá trị đúng: hãy thay\nchữ bằng số
+No exact value found: by numbers	Không tìm được giá trị đúng: tính bằng số
+%s about %s	%s khoảng %s
+Length is	Độ dài là
+The power as N (ALPHA 8),\ne.g. cos(x)^N	Số mũ là N (ALPHA 8),\nví dụ cos(x)^N
+One power of N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N	Một lũy thừa của N: (sin x)^N,\nx^N e^x, (ln x)^N, (1-x²)^N
+To=: it has no value for\nan infinite end	Đến=: không có giá trị khi\nđầu mút là vô cực
+Integrate by parts	Tích phân từng phần
+Split off a square: ⑥0 = ⑥1×⑥2²	Tách một bình phương: ⑥0 = ⑥1×⑥2²
+sec² is the derivative of tan, so	sec² là đạo hàm của tan, nên
+sech² is the derivative of tanh, so	sech² là đạo hàm của tanh, nên
+Use %s in what is left:	Dùng %s cho phần còn lại:
+Split ⑥0 as ⑥1×⑥2	Tách ⑥0 thành ⑥1×⑥2
+Write ⑥0 as (⑥1)⑥2: what is left is %sIₙ	Viết ⑥0 thành (⑥1)⑥2: phần còn lại là %sIₙ
+Put the two Iₙ together and divide	Gộp hai Iₙ rồi chia
+Then by parts once more on what is left	Rồi tích phân từng phần lần nữa cho phần còn lại
+Write the bracket left over as (⑥0) times the rest: part of it is Iₙ again	Viết ngoặc còn lại thành (⑥0) nhân phần kia: một phần của nó lại là Iₙ
+Write ⑥0 as (⑥1)-(⑥2)	Viết ⑥0 thành (⑥1)-(⑥2)
+No reduction formula found	Không tìm được công thức truy hồi
+Use it down to where it can be done	Dùng nó đến khi tính được trực tiếp
+The first one can't be done\nexactly	Không tính đúng được\ntích phân đầu tiên
+y= or its y values	y= hoặc các giá trị y của nó
+Numbers with commas	Các số cách nhau bằng dấu phẩy
+Strips or ordinates	Số dải hoặc số tung độ
+1 to 40 strips	1 đến 40 dải
+Simpson's rule: an even number\nof strips (odd ordinates)	Công thức Simpson: số dải chẵn\n(số tung độ lẻ)
+The strips	Các dải
+y has no value at one of the\nordinates	y không có giá trị tại\nmột tung độ
+x=%s: y=%s (middle of strip %d)	x=%s: y=%s (giữa dải %d)
+Mid-ordinate rule	Công thức điểm giữa
+h(y1+y2+...+yn), y in the middle of each strip	h(y1+y2+...+yn), y ở giữa mỗi dải
+= ⑥0×(the sum of them)	= ⑥0×(tổng của chúng)
+the sum = %s	tổng = %s
+Too big or too small? Each strip is as big as the trapezium under the tangent at its middle	Lớn hơn hay nhỏ hơn? Mỗi dải bằng hình thang dưới tiếp tuyến ở điểm giữa của nó
+curve bending down (like a hill): the tangent is above it, so an over-estimate	đường cong uốn xuống (như ngọn đồi): tiếp tuyến ở trên nó, nên ước lượng thừa
+curve bending up (like a valley): the tangent is below it, so an under-estimate	đường cong uốn lên (như thung lũng): tiếp tuyến ở dưới nó, nên ước lượng thiếu
+Here: an over-estimate	Ở đây: ước lượng thừa
+Here: an under-estimate	Ở đây: ước lượng thiếu
+An over-estimate	Ước lượng thừa
+An under-estimate	Ước lượng thiếu
+Simpson's rule	Công thức Simpson
+h÷3×((first+last)+4(odd ones)+2(other even ones))	h÷3×((đầu+cuối)+4(thứ tự lẻ)+2(thứ tự chẵn còn lại))
+A better estimate	Ước lượng tốt hơn
+Use the same rule with more strips (more ordinates): h is smaller	Dùng công thức đó với nhiều dải (tung độ) hơn: h nhỏ hơn
+(the integral itself is about %s)	(giá trị của tích phân khoảng %s)
+A whole number of steps h must\nreach that x (400 at most)	Một số nguyên bước h phải đến\nđúng x đó (tối đa 400)
+The formulae (booklet)	Các công thức (sổ công thức)
+next y = y+(k1+k2)\xf72, next x = x+h	y mới = y+(k1+k2)\xf72, x mới = x+h
+next y = y+(k1+2k2+2k3+k4)\xf76, next x = x+h	y mới = y+(k1+2k2+2k3+k4)\xf76, x mới = x+h
+once, then the mid-point formula	một lần, rồi công thức điểm giữa
+Euler once, then the mid-point formula	Euler một lần, rồi công thức điểm giữa
+Step by step	Từng bước
+dy/dx has no value on the way	dy/dx có chỗ không có giá trị
+... and so on, the same way (a Spreadsheet does it: a column each for x and y)	... cứ làm tiếp như vậy (có thể dùng Bảng tính: một cột cho x, một cột cho y)
+The greatest speed	Tốc độ lớn nhất
+Greatest speed	Tốc độ lớn nhất
+dv/dt = 0 there, so m×0 = -Rv-kx	Ở đó dv/dt = 0, nên m×0 = -Rv-kx
+First at t = %s	Lần đầu tại t = %s
+Slower than at the start: the start speed is the greatest	Chậm hơn lúc đầu: tốc độ đầu là lớn nhất
+The mass, or M	Khối lượng, hoặc M
+Two strings: all five rows	Hai dây: điền cả năm hàng
+At rest: the two strings	Khi đứng yên: hai dây
+Extensions e (upper) and d (lower)	Độ giãn e (trên) và d (dưới)
+Up = down: ⑥0e = ⑥1+⑥2d	Lên = xuống: ⑥0e = ⑥1+⑥2d
+(the force down is what Other force says)	(lực hướng xuống lấy ở Lực khác)
+(the weight is m×9.8. On a slope type mg sinα in Other force)	(trọng lượng là m×9.8. Trên dốc thì gõ mg sinα ở Lực khác)
+so e = ⑥0 and d = ⑥1	nên e = ⑥0 và d = ⑥1
+Upper extension	Độ giãn dây trên
+Lower extension	Độ giãn dây dưới
+Its equation of motion	Phương trình chuyển động của nó
+x: how far below that rest position	x: thấp hơn vị trí cân bằng đó bao nhiêu
+Upper pulls up with ⑥0(⑥1+x)	Dây trên kéo lên với ⑥0(⑥1+x)
+Lower pulls down with ⑥0(⑥1-x)	Dây dưới kéo xuống với ⑥0(⑥1-x)
+F=ma down: ⑥0a = ⑥1+⑥2(⑥3-x)-⑥4(⑥5+x)	F=ma hướng xuống: ⑥0a = ⑥1+⑥2(⑥3-x)-⑥4(⑥5+x)
+and the resistance: -⑥0v	và lực cản: -⑥0v
+At rest they balance, so only x is left	Khi đứng yên chúng cân bằng, nên chỉ còn x
+Stiffness: the k in T=kx	Độ cứng: k trong T=kx
+Resistance against the motion: ⑥0v	Lực cản ngược chiều chuyển động: ⑥0v
+The other force: ⑥0	Lực khác: ⑥0
+F = ma, with a = d²x/dt² and v = dx/dt	F = ma, với a = d²x/dt² và v = dx/dt
+What kind of motion	Loại chuyển động
+No resistance: simple harmonic motion, d²x/dt² = -ω²x	Không có lực cản: dao động điều hòa, d²x/dt² = -ω²x
+Simple harmonic motion	Dao động điều hòa
+0: critical damping	0: tắt dần tới hạn
+Negative: light damping, it oscillates	Âm: tắt dần yếu, có dao động
+Positive: heavy damping, no oscillation	Dương: tắt dần mạnh, không dao động
+Critical damping	Tắt dần tới hạn
+Light damping (it oscillates)	Tắt dần yếu (có dao động)
+Heavy damping (no oscillation)	Tắt dần mạnh (không dao động)
+R²<4km: light damping (it oscillates)	R²<4km: tắt dần yếu (có dao động)
+R²=4km: critical damping	R²=4km: tắt dần tới hạn
+R²>4km: heavy damping (no oscillation)	R²>4km: tắt dần mạnh (không dao động)
+Critical when ⑥0 = ⑥1	Tới hạn khi ⑥0 = ⑥1
+Critical when	Tới hạn khi
+No speed given at t=0: let go from rest, dx/dt=0	Không cho tốc độ tại t=0: thả từ nghỉ, dx/dt=0
+No position given at t=0: x=0	Không cho vị trí tại t=0: x=0
+Solve it	Giải phương trình
+Auxiliary equation: ⑥0 = 0	Phương trình đặc trưng: ⑥0 = 0
+4km>R²: the root is imaginary, \x7f\x50⑤⑥0③	4km>R²: căn là số ảo, \x7f\x50⑤⑥0③
+Particular integral: x = q, so ⑥0q = ⑥1	Nghiệm riêng: x = q, nên ⑥0q = ⑥1
+(A and B: constants, from the start values)	(A và B: hằng số, từ các giá trị đầu)
+the y with sin y = x	số y có sin y = x
+the y with cos y = x	số y có cos y = x
+the y with tan y = x	số y có tan y = x
+all real x except 0	mọi x thực trừ 0
+all real values except 0	mọi giá trị thực trừ 0
+-sech x tanh x	-sech x tanh x
+-cosech x coth x	-cosech x coth x
+through O, always rising, a half turn symmetry	qua O, luôn tăng, đối xứng tâm O
+a U shape, lowest at (0, 1), the y-axis its mirror line	hình chữ U, thấp nhất tại (0, 1), trục y là trục đối xứng
+through O, always rising, asymptotes y=-1 and y=1	qua O, luôn tăng, tiệm cận y=-1 và y=1
+highest at (0, 1), the y-axis its mirror line, asymptote y=0	cao nhất tại (0, 1), trục y là trục đối xứng, tiệm cận y=0
+two pieces, asymptotes x=0 and y=0	hai nhánh, tiệm cận x=0 và y=0
+two pieces, asymptotes x=0, y=1 and y=-1	hai nhánh, tiệm cận x=0, y=1 và y=-1
+sinh x reflected in y=x: through O, always rising	đối xứng của sinh x qua y=x: qua O, luôn tăng
+starts at (1, 0) and rises	bắt đầu ở (1, 0) và tăng
+through O, asymptotes x=-1 and x=1	qua O, tiệm cận x=-1 và x=1
+from (-1, -π÷2) up through O to (1, π÷2)	từ (-1, -π÷2) lên qua O đến (1, π÷2)
+from (-1, π) down through (0, π÷2) to (1, 0)	từ (-1, π) xuống qua (0, π÷2) đến (1, 0)
+through O, always rising, asymptotes y=-π÷2 and y=π÷2	qua O, luôn tăng, tiệm cận y=-π÷2 và y=π÷2
+cosh y	cosh y
+cosh y > 0, so cosh y = ⑤1+x²③	cosh y > 0, nên cosh y = ⑤1+x²③
+y ≥ 0, so sinh y = +⑤x²-1③	y ≥ 0, nên sinh y = +⑤x²-1③
+cos y	cos y
+-sin y	-sin y
+The facts	Các tính chất
+Its derivative: %s	Đạo hàm của nó: %s
+Graph: %s	Đồ thị: %s
+Prove its derivative	Chứng minh đạo hàm của nó
+Differentiate by x: %s ①dy②dx③ = 1	Lấy đạo hàm theo x: %s ①dy②dx③ = 1
+Prove its logarithm form	Chứng minh dạng logarit của nó
+y = sinh\xe5\xcax, so x = sinh y = ①e^y-e^(-y)②2③	y = sinh\xe5\xcax, nên x = sinh y = ①e^y-e^(-y)②2③
+y = cosh\xe5\xcax, so x = cosh y = ①e^y+e^(-y)②2③	y = cosh\xe5\xcax, nên x = cosh y = ①e^y+e^(-y)②2③
+Times 2e^y	Nhân 2e^y
+e^y>0 and ⑤x²+1③>x, so only the + sign	e^y>0 và ⑤x²+1③>x, nên chỉ lấy dấu +
+y≥0, so e^y≥1: only the + sign	y≥0, nên e^y≥1: chỉ lấy dấu +
+y = tanh\xe5\xcax, so x = tanh y = ①e^(2y)-1②e^(2y)+1③	y = tanh\xe5\xcax, nên x = tanh y = ①e^(2y)-1②e^(2y)+1③
+Why it stays between -1 and 1	Vì sao nó nằm giữa -1 và 1
+e^(2x)>0, so the fraction is between 0 and 2	e^(2x)>0, nên phân thức nằm giữa 0 và 2
+Identities to use	Các hằng đẳng thức dùng được
+Divide them: tanh 2x = ①2 tanh x②1+tanh²x③	Chia chúng: tanh 2x = ①2 tanh x②1+tanh²x③
+Of: a number, or px+q	Của: một số, hoặc px+q
+Its domain	Tập xác định của nó
+⑥0 is not 0	⑥0 khác 0
+all x except ⑥0	mọi x trừ ⑥0
+Every x: the function takes any number	Mọi x: hàm số nhận số bất kì
+Outside its domain	Ngoài tập xác định của nó
+The value of the statistic	Giá trị của thống kê
+Hypotheses	Các giả thuyết
+H0: there is no association between ___ and ___ (or: the model fits)	H0: không có mối liên hệ giữa ___ và ___ (hoặc: mô hình phù hợp)
+H1: there is an association (or: it does not fit)	H1: có mối liên hệ (hoặc: mô hình không phù hợp)
+Rows×columns: degrees of freedom = (rows-1)×(columns-1), one row or column less if an expected frequency under 5 is joined to another	Hàng×cột: bậc tự do = (số hàng-1)×(số cột-1), bớt một hàng hoặc cột nếu phải gộp vì tần số lí thuyết nhỏ hơn 5
+χ² with %s degrees of freedom, %s%: %s	χ² với %s bậc tự do, %s%: %s
+there is an association between ___ and ___	có mối liên hệ giữa ___ và ___
+λ: the mean number of ___	λ: số ___ trung bình
+p: the probability (proportion) of ___	p: xác suất (tỉ lệ) của ___
+μ: the population mean of ___	μ: trung bình tổng thể của ___
+H0's value	Giá trị của H0
+n: how many tries	n: bao nhiêu lần thử
+The true mean	Trung bình thật
+n: how many in the sample	n: mẫu có bao nhiêu
+SD: the population's	Độ lệch chuẩn: của tổng thể
+p: between 0 and 1	p: giữa 0 và 1
+A mean above 0	Trung bình lớn hơn 0
+The region's end	Đầu mút của miền
+The region's upper end	Đầu mút trên của miền
+mean~N(%s, %s²÷%s)	trung bình~N(%s, %s²÷%s)
+The test	Kiểm định
+For the whole time the mean is %s×%s = %s	Cho cả khoảng thời gian, trung bình là %s×%s = %s
+If H0 is true, %s	Nếu H0 đúng, %s
+P(mean%s) = %s	P(trung bình%s) = %s
+P (one tail)	P (một phía)
+p-value	p-value
+%s %s %s (half of %s%: H1 is ≠)	%s %s %s (một nửa của %s%: H1 là ≠)
+___ has %s.	___ đã %s.
+the proportion	tỉ lệ
+the mean number	số trung bình
+The critical region	Miền bác bỏ
+Two tails: at most %s in each	Hai phía: mỗi phía nhiều nhất %s
+No value of X is unlikely enough: H0 is never rejected	Không giá trị nào của X đủ hiếm: không bao giờ bác bỏ H0
+No critical region	Không có miền bác bỏ
+Acceptance region: %s	Miền chấp nhận: %s
+Type I error	Sai lầm loại I
+Rejecting H0 when it is true	Bác bỏ H0 khi nó đúng
+P(%s) when %s	P(%s) khi %s
+(the actual significance level)	(mức ý nghĩa thực tế)
+P(Type I)=%s	P(loại I)=%s
+Type II error, power	Sai lầm loại II, lực kiểm định
+Not rejecting H0 when it is false	Không bác bỏ H0 khi nó sai
+Power = 1-P(Type II) = %s	Lực kiểm định = 1-P(loại II) = %s
+In words	Nói bằng lời
+Type I: deciding ___ has %s when it has not.	Loại I: kết luận ___ đã %s trong khi thực ra không.
+Type II: not finding that ___ has %s when it has.	Loại II: không phát hiện ___ đã %s trong khi thực ra có.
+Power: the probability of rejecting H0 when it is false. A larger sample makes it larger	Lực kiểm định: xác suất bác bỏ H0 khi nó sai. Mẫu lớn hơn làm nó lớn hơn
+More than 0	Lớn hơn 0
+The distribution	Phân phối
+SD = mean = 1÷λ, so λ = 1÷%s = %s	Độ lệch chuẩn = trung bình = 1÷λ, nên λ = 1÷%s = %s
+How many happen in one unit of time: Poisson, mean λ = %s	Số lần xảy ra trong một đơn vị thời gian: Poisson, trung bình λ = %s
+Given X>: less than the\nvalue above	Biết X>: nhỏ hơn\ngiá trị ở trên
+P(X>%s given X>%s) = ①P(X>%s)②P(X>%s)③ = ①e④-%s×%s③②e④-%s×%s③③	P(X>%s biết X>%s) = ①P(X>%s)②P(X>%s)③ = ①e④-%s×%s③②e④-%s×%s③③
+The same as P(X>%s): it has no memory of the time already waited	Giống P(X>%s): nó không nhớ thời gian đã chờ
+P(X>%s, given >%s)=%s	P(X>%s, biết >%s)=%s
+Between: 0 or more, a then b	Giữa: từ 0 trở lên, a rồi b
+The value with this probability below	Giá trị có xác suất này ở dưới
+Show the mean and the variance	Chứng minh trung bình và phương sai
+When is it exponential?	Khi nào là phân phối mũ?
+The time (or distance) between events of a Poisson distribution: %s events in each unit, on average	Thời gian (hoặc khoảng cách) giữa các biến cố của phân phối Poisson: trung bình %s biến cố mỗi đơn vị
+They happen randomly, independently, one at a time, at a constant average rate	Chúng xảy ra ngẫu nhiên, độc lập, từng lần một, với tốc độ trung bình không đổi
+The exact values and their P:\nboth	Các giá trị riêng và P của chúng:\nđiền cả hai
+One P for each exact value	Mỗi giá trị riêng một P
+Not with exact values:\nleave this empty	Không dùng khi có giá trị riêng:\nhãy để trống ô này
+At most two letters	Tối đa hai chữ
+Total probability is 1	Tổng xác suất bằng 1
+Exact values: their P add to ⑥0	Các giá trị riêng: tổng P của chúng là ⑥0
+Area under f(x): ⑥0, so ⑥1+⑥0 = ⑥2	Diện tích dưới f(x): ⑥0, nên ⑥1+⑥0 = ⑥2
+Exact values in E(X)	Các giá trị riêng trong E(X)
+Two letters: fill in E(X)	Hai chữ: hãy điền E(X)
+The letter can't be found	Không tìm được chữ
+Its total probability is not 1	Tổng xác suất của nó khác 1
+A probability is 0 to 1	Xác suất từ 0 đến 1
+The ends are the wrong way\nround	Hai đầu bị ngược\nthứ tự
+f(x) is below 0 there	Ở đó f(x) nhỏ hơn 0
+E(X) and Var(X): add the exact values to the integral	E(X) và Var(X): cộng các giá trị riêng vào tích phân
+Exact values	Các giá trị riêng
+Exact values, x²	Các giá trị riêng, x²
+Standard deviation = √Var(X) = %s	Độ lệch chuẩn = √Var(X) = %s
+E(X): the integral is not finite, or has no exact value	E(X): tích phân không hữu hạn, hoặc không có giá trị đúng
+Median and quartiles	Trung vị và tứ phân vị
+P(X<%s) = %s, P(X≤%s) = %s: %s is reached there, so %s = %s	P(X<%s) = %s, P(X≤%s) = %s: đạt %s ở đó, nên %s = %s
+the quartile	tứ phân vị
+the median	trung vị
+E of the new variable	E của biến mới
+The probability	Xác suất
+From is above to	Từ lớn hơn đến
+The exact values from there and the area under f(x)	Các giá trị riêng từ đó và diện tích dưới f(x)
+(ends counted; without them %s)	(tính cả hai đầu; không tính thì %s)
+Without ends=%s	Không tính hai đầu=%s
