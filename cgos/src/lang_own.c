@@ -437,9 +437,19 @@ bool lang_joins(char const *s)
     }
     return any > 0;
 }
+/* V200VI: Vietnamese letters: a text that is translated already ("... như toàn" has English's "to" in it) */
+static bool in_viet(char const *s)
+{
+    for(; *s; s++) {
+        uint8_t c = (uint8_t)*s, d = (uint8_t)s[1];
+        if(c == 0xE9 || ((c == 0xE5 || c == 0xE6) && d >= 1 && d <= 0x20)) return true;
+        if(((c >= 0xE5 && c <= 0xE8) || c == 0x7F) && d) s++;
+    }
+    return false;
+}
 static char const *joined(char const *s, int lang)
 {
-    if(!lang_joins(s)) return NULL;
+    if(!lang_joins(s) || (lang == LANG_VI && in_viet(s))) return NULL;
     char *o = out();
     int k = 0, l;
     if(!o) return NULL;

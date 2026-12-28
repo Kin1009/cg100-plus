@@ -204,8 +204,6 @@ static __attribute__((noinline)) int own_char(int x, int y, unsigned c, uint16_t
    letter stands. A tone goes beside a circumflex or a breve, up on the right, as Vietnamese is set in print; a tilde goes over it. A
    small letter keeps its height, so a word stays level: its marks may stand a row or two over the line (VI_UP). A capital is made shorter,
    as CASIO's own with an accent are. r[0]: VI_UP rows over the line; a row's columns from bit 31 */
-#define VI_UP 2
-#define VI_ROWS 28
 typedef struct { uint8_t w, h; uint16_t bits[4]; } vimark_t;      /* (the leftmost column is bit w - 1) */
 enum { VM_CIRC, VM_BREVE, VM_CIRC2, VM_BREVE2, VM_GRAVE, VM_ACUTE, VM_HOOK, VM_TILDE, VM_DOT,      /* (2: lower, under a tilde) */
     VM_SGRAVE, VM_SACUTE, VM_SHOOK, VM_TILDE2, VM_HORN, VM_BAR, VM_ALL };                            /* (S: beside a circumflex) */
@@ -338,6 +336,8 @@ static int vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS])
     return vi_make(font, (unsigned char)vi_letter[n].base, vi_letter[n].mod, vi_letter[n].tone, r);
 }
 
+/* (math2d.c: for a letter among a formula's signs; the rows start VI_UP over the line) */
+int os_vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS]) { return vi_rows(font, n, r); }
 static void vi_draw(int x, int y, uint32_t const r[VI_ROWS], uint16_t color)
 {
     for(int i = 0; i < VI_ROWS; i++) {
