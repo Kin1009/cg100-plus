@@ -210,7 +210,7 @@ for (l, w, e), x, y in zip(FIND, a, b): check('search, %s: %s as %s' % (l, w, e)
 
 # 7. the exam's sheets; no file
 NOTE = {'fr': "En anglais, comme à l'examen britannique", 'es': 'En inglés, como en el examen británico', 'pt': 'Em inglês, como no exame britânico',
-        'it': "In inglese, come all'esame britannico", 'nl': 'In het Engels, zoals op het Britse examen', 'vi': 'Các trang này bằng tiếng Anh, như trong đề thi Anh'}
+        'it': "In inglese, come all'esame britannico", 'nl': 'In het Engels, zoals op het Britse examen', 'vi': 'Trang bằng tiếng Anh, như đề thi Anh'}
 TEXT = lambda log: re.findall(r'^TEXT -?\d+ -?\d+ (.*)$', log[log.rfind('KEY '):], re.M)
 for l in LANGS:
     log = run('HOME OK CATALOG FRAC EXE', SIM_LANG=l, SIM_TEXTLOG='1')[1]

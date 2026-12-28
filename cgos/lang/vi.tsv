@@ -3088,7 +3088,7 @@ convert it with Casio Unlocked	hãy chuyển đổi bằng Casio Unlocked
 2. Choose USB Flash.	2. Chọn USB Flash.
 3. Drag files into the "My files"	3. Kéo tệp vào thư mục "My files",
     folder, then eject. Open My files.	    rồi tháo ổ đĩa. Mở Tệp của tôi.
-Convert PDFs on a PC with Casio Unlocked.	Chuyển PDF trên máy tính bằng Casio Unlocked.
+Convert PDFs on a PC with Casio Unlocked.	Đổi PDF ở máy tính: Casio Unlocked.
 Waiting for the cable...	Đang chờ cắm cáp...
 Plugged in. Press EXE to start	Đã cắm. Bấm EXE để bắt đầu
 PDFs need converting:	Cần chuyển đổi PDF:
@@ -3160,7 +3160,7 @@ Divide by det, 	Chia cho det,
 The identity beside it:	Viết ma trận đơn vị bên cạnh:
 The inverse is the right half	Nửa bên phải là ma trận nghịch đảo
 %d letters	%d chữ
-These pages are in English, as in the exam	Các trang này bằng tiếng Anh, như trong đề thi Anh
+These pages are in English, as in the exam	Trang bằng tiếng Anh, như đề thi Anh
 Unit Circle	Đường tròn đơn vị
 Same, 0≤θ<2π	Cùng góc, 0≤θ<2π
 Same, 0≤θ<360°	Cùng góc, 0≤θ<360°
@@ -25263,3 +25263,528 @@ t is not 0: t = %s	t khác 0: t = %s
 v parallel to %s	v song song với %s
 μ≥⑥0: it stays at rest	μ≥⑥0: nó đứng yên
 %s (stored)	%s (đã lưu)
+OK: Why?	[OK]: Vì sao?
+Why?	Vì sao?
+Units aren't installed	Chưa cài phần Đơn vị
+Graph&Table is full	Đồ thị&Bảng đã đầy
+Delete a graph there first	Hãy xóa bớt một đồ thị ở đó
+Units	Đơn vị
+Check My Working	Kiểm tra lời giải
+Take away to lose a square	Trừ đi để khử bình phương
+This can't be 0	Chỗ này không thể bằng 0
+Each one is put back into every equation: it fits	Thay từng giá trị vào mọi phương trình: đều đúng
+Move everything to one side	Chuyển hết về một vế
+The power comes to the front	Đưa số mũ ra phía trước
+Divide both sides by ⑥0: ⑥1 = ⑥2	Chia hai vế cho ⑥0: ⑥1 = ⑥2
+Add %d to both sides: ⑥0 = ⑥1+%d	Cộng %d vào hai vế: ⑥0 = ⑥1+%d
+Subtract %d from both sides: ⑥0 = ⑥1-%d	Trừ %d ở hai vế: ⑥0 = ⑥1-%d
+Divide both sides by %d: ⑥0 = ①⑥1+%d②%d③	Chia hai vế cho %d: ⑥0 = ①⑥1+%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1-%d②%d③	Chia hai vế cho %d: ⑥0 = ①⑥1-%d②%d③
+Divide both sides by %d: ⑥0 = ①⑥1②%d③	Chia hai vế cho %d: ⑥0 = ①⑥1②%d③
+Reverse chain rule	Quy tắc đạo hàm hàm hợp, ngược lại
+Add 1 to the power, divide by the new power	Cộng 1 vào số mũ, chia cho số mũ mới
+So x = ⑥0 and dU/dx = ⑥1	Vậy x = ⑥0 và dU/dx = ⑥1
+The integral left, by parts again	Tích phân còn lại, lại từng phần
+divide by %s⑥0, the number in front of %s	chia cho %s⑥0, hệ số của %s
+Collect like terms	Thu gọn các số hạng đồng dạng
+Expand the brackets and collect like terms	Phá ngoặc rồi thu gọn các số hạng đồng dạng
+So the bracket is 0	Vậy ngoặc bằng 0
+One bracket must be 0	Một ngoặc phải bằng 0
+Write it twice	Viết hai lần
+Write the brackets out	Viết rõ các ngoặc
+Times the next bracket	Nhân với ngoặc tiếp theo
+The first two brackets	Hai ngoặc đầu
+Each term times each term	Nhân từng số hạng với nhau
+Split the middle term	Tách số hạng ở giữa
+Factorise in pairs	Nhóm hạng tử rồi đặt nhân tử chung
+Divide by it	Chia cho nó
+Write as a power	Viết dưới dạng lũy thừa
+Times the power, then 1 less	Nhân với số mũ, rồi bớt số mũ đi 1
+Inverse = (1/det) × this	Nghịch đảo = (1/det) × ma trận này
+Each number's minor (cross out its row and column)	Định thức con của mỗi số (bỏ hàng và cột của nó)
+Change the signs in a chessboard pattern	Đổi dấu xen kẽ như bàn cờ
+Turn rows into columns	Đổi hàng thành cột
+The matrix	Ma trận
+It is in echelon form already	Đã ở dạng bậc thang
+det≠0: it has an inverse	det≠0: có ma trận nghịch đảo
+both sides	hai vế
+it gives 0	cho 0
+principal value	giá trị chính
+add or take away	cộng hoặc trừ
+Working  TOOLS	Lời giải  CÔNG CỤ
+Area Between  Question	Diện tích giữa  Bài tập
+Trig Equation  Question	PT lượng giác  Bài tập
+Formulae  Database	Công thức  Dữ liệu
+GCSE Formulae  Database	Công thức GCSE  Dữ liệu
+Unit Circle  Database	Đường tròn đơn vị  Dữ liệu
+Exact Values  Database	Giá trị đúng  Dữ liệu
+Database > My files opens it;	Dữ liệu > Tệp của tôi mở nó;
+Press TOOLS on an answer	Nhấn TOOLS trên một đáp án
+OK on a line there says why	OK trên một dòng ở đó cho biết vì sao
+Units  Calculate	Đơn vị  Tính toán
+In Calculate: SHIFT VARIABLE	Trong Tính toán: SHIFT VARIABLE
+Check My Working  TOOLS	Kiểm tra lời giải  CÔNG CỤ
+Check Many Lines  My Files	Kiểm tra nhiều dòng  Tệp của tôi
+Show Me	Chỉ cho tôi
+Practise	Luyện tập
+Follows	Suy ra được
+Doesn't follow	Không suy ra được
+Can't tell	Không xác định được
+Line 1 gives %s	Dòng 1 cho %s
+At %s the derivative of line 1 is %s	Tại %s đạo hàm của dòng 1 là %s
+At %s line 1 is %s	Tại %s dòng 1 bằng %s
+At %s line 1 gives %s	Tại %s dòng 1 cho %s
+and the derivative of line 2 is %s	và đạo hàm của dòng 2 là %s
+and line 2 gives %s	và dòng 2 cho %s
+A sign: %s should be %s	Dấu: %s phải là %s
+One sign is wrong: with the other one it follows	Sai một dấu: đổi dấu đó thì đúng
+A sign: with the other sign for all of it, it follows	Dấu: đổi dấu toàn bộ thì đúng
+Rounded: line 1 is %s	Làm tròn: dòng 1 là %s
+Close: is a number in it rounded?	Gần đúng: có số nào đã làm tròn không?
+Too close to call	Quá gần để kết luận
+Line 2 has no value where line 1 has one	Dòng 2 không xác định ở chỗ dòng 1 xác định
+The lines have no value to compare	Hai dòng không có giá trị để so sánh
+The numbers are too large to compare	Các số quá lớn để so sánh
+No +c: an integral without limits needs one	Thiếu +c: nguyên hàm phải có hằng số
+The rest of line 2 is right	Phần còn lại của dòng 2 đúng
+Line 2 differentiated is line 1	Đạo hàm của dòng 2 là dòng 1
+Both have the same derivative	Hai dòng có cùng đạo hàm
+Both lines are the same number	Hai dòng là cùng một số
+It is the derivative for every %s	Đó là đạo hàm với mọi %s
+The same for every %s	Bằng nhau với mọi %s
+The same for all values of the letters	Bằng nhau với mọi giá trị của các chữ
+The same wherever line 2 has a value	Bằng nhau ở mọi chỗ dòng 2 xác định
+At %s only line 1 has one	Tại %s chỉ dòng 1 xác định
+With %s: %s	Với %s: %s
+With %s, %s	Với %s, %s
+Rounded: the first is %s=%s	Làm tròn: số đầu là %s=%s
+Rounded: %s=%s	Làm tròn: %s=%s
+%s fits line 1 too	%s cũng thỏa mãn dòng 1
+Give the question's range: From, To	Cho khoảng của đề: Từ, Đến
+%s fits only line 1	%s chỉ thỏa mãn dòng 1
+%s fits only line 2	%s chỉ thỏa mãn dòng 2
+Turn the sign round: × or ÷ by a negative number does that	Đổi chiều dấu: × hoặc ÷ cho số âm thì phải đổi
+Only the end itself: < or ≤	Chỉ khác ở đầu mút: < hay ≤
+%s are lost: they fit only line 1	Mất %s: chỉ thỏa mãn dòng 1
+%s is lost: it fits only line 1	Mất %s: chỉ thỏa mãn dòng 1
+Line 2 has no real solution	Dòng 2 không có nghiệm thực
+Both signs are needed: \xe5\xbe	Cần cả hai dấu: \xe5\xbe
+Divided by %s, but %s can be 0	Đã chia cho %s, nhưng %s có thể bằng 0
+Divided by something that can be 0	Đã chia cho biểu thức có thể bằng 0
+Line 2 has no value there	Dòng 2 không xác định ở đó
+%s don't fit line 1	%s không thỏa mãn dòng 1
+%s doesn't fit line 1	%s không thỏa mãn dòng 1
+Line 1 has %s	Dòng 1 có %s
+Line 1 has no solution	Dòng 1 vô nghiệm
+%s are added: they fit only line 2	Thừa %s: chỉ thỏa mãn dòng 2
+%s is added: it fits only line 2	Thừa %s: chỉ thỏa mãn dòng 2
+Try each answer in line 1 at the end	Cuối cùng hãy thử từng nghiệm vào dòng 1
+%s doesn't fit equation %d of line 1	%s không thỏa mãn phương trình %d của dòng 1
+It fits, and it is the only solution	Thỏa mãn, và là nghiệm duy nhất
+It fits line 1, but there may be more solutions	Thỏa mãn dòng 1, nhưng có thể còn nghiệm khác
+There is no letter in these lines	Các dòng này không có chữ nào
+Both lines are always true	Cả hai dòng luôn đúng
+But line 2 is always true: it no longer says which value	Nhưng dòng 2 luôn đúng: không còn cho biết giá trị nào
+Line 1 is always true, line 2 isn't	Dòng 1 luôn đúng, dòng 2 thì không
+Same solutions	Cùng tập nghiệm
+The same values fit both	Cùng các giá trị thỏa mãn cả hai
+Line 1 has no real solution to compare	Dòng 1 không có nghiệm thực để so sánh
+Too many solutions to compare	Quá nhiều nghiệm để so sánh
+Neither line has a real solution	Cả hai dòng không có nghiệm thực
+Same solutions from 0 to %s	Cùng tập nghiệm từ 0 đến %s
+Too few values to compare	Quá ít giá trị để so sánh
+Every value that fits line 1 fits line 2	Mọi giá trị thỏa mãn dòng 1 đều thỏa mãn dòng 2
+With %s only line 2 can be true	Với %s chỉ dòng 2 có thể đúng
+No values were found that fit line 1	Không tìm thấy giá trị nào thỏa mãn dòng 1
+Every value fits both, if %s isn't 0	Mọi giá trị thỏa mãn cả hai, nếu %s khác 0
+Line 1 can't be read here	Không đọc được dòng 1 ở đây
+Line 2 can't be read here	Không đọc được dòng 2 ở đây
+The lines can't be read for sure	Không đọc chắc chắn được các dòng
+From has to be smaller than To	Từ phải nhỏ hơn Đến
+Line 1: a function, or y= and one	Dòng 1: một hàm số, hoặc y= và hàm số
+Line 2: a function, or y= and one	Dòng 2: một hàm số, hoặc y= và hàm số
+Line 1 is an integral already: choose The next line	Dòng 1 đã là tích phân: chọn Dòng tiếp theo
+Line 1 is an expression, line 2 has a sign like = in it	Dòng 1 là biểu thức, dòng 2 có dấu như =
+Line 1 has a sign like = in it, line 2 is an expression	Dòng 1 có dấu như =, dòng 2 là biểu thức
+An integral without limits can't stand in this line	Nguyên hàm không thể đứng ở dòng này
+The lines are too long	Các dòng quá dài
+Digits, A to F, - or	Chữ số, A đến F, - hoặc
+8 bits	8 bit
+16 bits	16 bit
+32 bits	32 bit
+the "My files" folder: connect the	thư mục "My files": nối cáp,
+cable, choose USB Flash, drag them in	chọn USB Flash, kéo tệp vào
+1. Press HOME, then plug the USB	1. Nhấn HOME, rồi cắm USB
+Three Equations	Ba phương trình
+Start %d	Điểm đầu %d
+Slope Field	Trường hướng
+Too long to draw	Quá dài để vẽ
+It ends where it starts	Kết thúc ngay chỗ bắt đầu
+of the start too	của điểm đầu nữa
+Exponential Growth	Tăng trưởng mũ
+Newton's Law of Cooling	Định luật nguội Newton
+Logistic Growth	Tăng trưởng logistic
+Damped Oscillation	Dao động tắt dần
+Forced Oscillation	Dao động cưỡng bức
+Pendulum	Con lắc
+Predator and Prey	Thú săn mồi và con mồi
+Competing Species	Loài cạnh tranh
+Coupled Equations	Hệ phương trình
+Epidemic (SIR)	Dịch bệnh (SIR)
+Examples	Ví dụ
+Type a starting	Hãy nhập điểm
+point first	đầu trước
+Add Starting Point	Thêm điểm đầu
+Remove Starting Point	Xóa điểm đầu
+Numerical Table	Bảng số
+Exact Solution	Nghiệm chính xác
+No exact solution	Không có nghiệm chính xác
+found for this one	cho phương trình này
+Goes to infinity near %s=%s	Ra vô cực gần %s=%s
+Slope goes to infinity near %s=%s	Độ dốc ra vô cực gần %s=%s
+No slope at the start	Không có độ dốc ở điểm đầu
+No slope before %s=%s	Không có độ dốc trước %s=%s
+No slope after %s=%s	Không có độ dốc sau %s=%s
+Changes too fast before %s=%s	Đổi quá nhanh trước %s=%s
+Changes too fast after %s=%s	Đổi quá nhanh sau %s=%s
+Too big to draw before %s=%s	Quá lớn để vẽ trước %s=%s
+Too big to draw after %s=%s	Quá lớn để vẽ sau %s=%s
+Memory full before %s=%s	Hết bộ nhớ trước %s=%s
+Memory full after %s=%s	Hết bộ nhớ sau %s=%s
+No curve yet	Chưa có đường cong
+Pick a starting point	Chọn một điểm đầu
+Use the arrow keys	Dùng các phím mũi tên
+Press [OK] to start here	Nhấn [OK] để bắt đầu ở đây
+8 curves at most	Nhiều nhất 8 đường
+in this window	trong cửa sổ này
+Equilibrium Point	Điểm cân bằng
+Eigenvalues %si, -%si	Trị riêng %si, -%si
+Eigenvalues %s+%si, %s-%si	Trị riêng %s+%si, %s-%si
+Eigenvalues %s, %s	Trị riêng %s, %s
+New Starting Point	Điểm đầu mới
+Phase Plane	Mặt phẳng pha
+Equilibrium Points	Các điểm cân bằng
+Against the Time	Theo thời gian
+Against x	Theo x
+Pick a starting	Chọn một điểm
+Saddle Point	Điểm yên ngựa
+Stable Node	Nút ổn định
+Unstable Node	Nút không ổn định
+Stable Spiral	Xoắn ốc ổn định
+Unstable Spiral	Xoắn không ổn định
+Not Decided	Chưa xác định
+Improved Euler (Heun)	Euler cải tiến (Heun)
+Midpoint Formula	Công thức điểm giữa
+Exact y	y chính xác
+This is the start	Đây là điểm đầu
+Choose a row below	Chọn một hàng bên dưới
+Step h	Bước h
+h can't be 0	h không thể bằng 0
+Follows, from a wrong line	Suy ra được, từ một dòng sai
+Try each answer: one was added above	Thử từng nghiệm: ở trên đã thừa một nghiệm
+The first wrong line is marked	Dòng sai đầu tiên được đánh dấu
+Checks each line with the one above	So từng dòng với dòng ngay trên
+No wrong line found, not all could be checked	Không thấy dòng sai, nhưng chưa kiểm tra được hết
+Every line follows. Try each answer	Mọi dòng đều đúng. Hãy thử từng nghiệm
+Every line follows	Mọi dòng đều đúng
+Type your first line, then EXE	Gõ dòng đầu tiên, rồi EXE
+Next Line	Dòng tiếp theo
+New Question	Bài mới
+## Question %d	## Bài %d
+Letters are numbers	Chữ là số
+Letters stay (CAS)	Giữ chữ (CAS)
+Check my lines	Kiểm tra các dòng
+The next line	Dòng tiếp theo
+The derivative	Đạo hàm
+The integral	Tích phân
+This line is	Dòng này là
+This Line Is	Dòng này là
+From, To	Từ, Đến
+Only on a page that checks lines	Chỉ trên trang kiểm tra các dòng
+line 2	dòng 2
+line 1	dòng 1
+this line	dòng này
+the line above	dòng trên
+This page only checks lines of working	Trang này chỉ kiểm tra các dòng lời giải
+Line 1 can't be read	Không đọc được dòng 1
+A-level Maths (CGMATHS.CGP) isn't installed	Chưa cài Toán A-level (CGMATHS.CGP)
+Right to leave out what was added	Bỏ phần thừa ra là đúng
+There is no line above to work it out from	Không có dòng trên để tính từ đó
+Conversion ERROR	LỖI đổi đơn vị
+Solve = 0	Giải = 0
+Trig Equation: From, To	PT lượng giác: Từ, Đến
+Solve for y	Giải theo y
+Centre and Radius	Tâm và bán kính
+Exact Form	Dạng chính xác
+Mixed Number	Hỗn số
+Standard Deviation	Độ lệch chuẩn
+Modulus	Môđun
+Conjugate	Số phức liên hợp
+Unlimited Integers: whole numbers up to 2700 digits (1000!)	Số nguyên không giới hạn: số nguyên tới 2700 chữ số (1000!)
+More to import: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy and others. Scripts made for a NumWorks (kandinsky, ion) run too. CATALOG lists what each one has	Còn import được: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy và các mô-đun khác. Chương trình viết cho NumWorks (kandinsky, ion) cũng chạy. CATALOG liệt kê từng mô-đun có gì
+TOOLS on an answer: Show Working, line by line, as in an exam	TOOLS trên đáp án: Xem lời giải, từng dòng, như trong bài thi
+There OK lights a line, UP and DOWN light another, OK again says why it is allowed	Ở đó OK chọn một dòng, LÊN và XUỐNG chọn dòng khác, OK lần nữa cho biết vì sao được phép
+Units in Calculate	Đơn vị (Tính toán)
+SHIFT VARIABLE (or TOOLS > Units) lists the units: type a number, then pick its unit. The ones used last are on top	SHIFT VARIABLE (hoặc TOOLS > Đơn vị) liệt kê các đơn vị: gõ một số, rồi chọn đơn vị. Đơn vị dùng gần đây nằm trên cùng
+The answer gets a unit that fits. FORMAT on it: other units, base units, significant figures	Đáp án có đơn vị phù hợp. FORMAT trên đáp án: đơn vị khác, đơn vị cơ bản, chữ số có nghĩa
+Convert to in the list makes 5[km] ∞ [m]. Metres and seconds can't be added: it says so	Đổi sang trong danh sách tạo 5[km] ∞ [m]. Mét và giây không cộng được: máy sẽ báo
+[J]=[N]×[m] asks if both sides have the same units. = is SHIFT (	[J]=[N]×[m] hỏi hai vế có cùng đơn vị không. = là SHIFT (
+The letters M, G, N stay your own letters: a unit is always in [ ]	Các chữ M, G, N vẫn là chữ của bạn: đơn vị luôn nằm trong [ ]
+Periodic Table  Database	Tuần hoàn  Dữ liệu
+Physical Constants  Database	Hằng số vật lí  Dữ liệu
+My files  Database	Tệp của tôi  Dữ liệu
+Simultaneous (Any)  Equation	Hệ PT (bất kì)  Phương trình
+Slope Field  Equation	Trường hướng  Phương trình
+Phase Plane  Equation	Mặt phẳng pha  Phương trình
+Examples  Slope Field	Ví dụ  Trường hướng
+Simultaneous (Any)	Hệ PT (bất kì)
+In Calculate: [TOOLS], Solve a Question	Trong Tính toán: [TOOLS], Giải bài tập
+{Database}: Periodic Table, Constants	{Database}: Bảng tuần hoàn, Hằng số
+and My files: your own notes and PDFs	và Tệp của tôi: ghi chú và PDF của bạn
+That is rounded: give all of it	Đó là số đã làm tròn: hãy cho đầy đủ
+That is rounded: give it exactly	Đó là số đã làm tròn: hãy cho giá trị đúng
+Right to %d s.f.: give %d	Đúng đến %d CSCN: hãy cho %d
+The right size: look at its sign	Đúng độ lớn: hãy xem lại dấu
+%s times too large: check the units	Lớn gấp %s lần: xem lại đơn vị
+%s times too small: check the units	Nhỏ hơn %s lần: xem lại đơn vị
+273 away: kelvin or degrees C?	Lệch 273: kelvin hay độ C?
+Close, but not close enough	Gần đúng, nhưng chưa đủ gần
+Right, with more terms than asked	Đúng, nhiều số hạng hơn yêu cầu
+Right, but add + c	Đúng, nhưng thêm + c
+Equal: now factorise it	Bằng nhau: giờ hãy phân tích thành nhân tử
+Equal: it factorises further	Bằng nhau: còn phân tích tiếp được
+Equal: now split it into fractions	Bằng nhau: giờ hãy tách thành các phân thức
+Equal: now multiply it out	Bằng nhau: giờ hãy khai triển
+Right numbers, wrong order	Đúng số, sai thứ tự
+Right so far: there are %d answers	Đúng đến giờ: có %d đáp án
+One of them is right	Một trong số đó đúng
+Your answer	Đáp án của bạn
+Next Question	Bài tiếp theo
+Correct	Đúng
+Nearly	Gần đúng
+Not Yet	Chưa đúng
+Try Again	Thử lại
+Learnt: it was right three times	Đã thuộc: đúng ba lần
+It comes back tomorrow	Ngày mai sẽ hỏi lại
+It comes back in %d days	Sẽ hỏi lại sau %d ngày
+That was all for today	Hôm nay thế là hết
+Due Today (%d)	Đến hạn hôm nay (%d)
+Tick a subject first	Hãy chọn một môn trước
+System > CG100+ > My Subjects	Hệ thống > CG100+ > Môn của tôi
+100 %%s %=%s %, so multiply by %s	100 %%s %=%s %, nên nhân với %s
+The rows have no gap	Các hàng không có chỗ trống
+Not on the form now	Hiện không có trong biểu mẫu
+Your Turn	Đến lượt bạn
+Pause	Tạm dừng
+Too much is typed in this form	Biểu mẫu này đã nhập quá nhiều
+to keep it. Clear some first	để giữ lại. Hãy xóa bớt trước
+X has the distribution B(10, 0.5).\nFind P(X = 3)	X có phân phối B(10, 0.5).\nTìm P(X = 3)
+X has the distribution N(100, 15²).\nFind P(X < 110)	X có phân phối N(100, 15²).\nTìm P(X < 110)
+Table of Values	Bảng giá trị
+Complete a table of values for\ny = x² - 2x - 3	Lập bảng giá trị của\ny = x² - 2x - 3
+Polynomial Equation	Phương trình đa thức
+Solve 2x² - 5x - 3 = 0	Giải 2x² - 5x - 3 = 0
+Solve 2x + 3y = 12\nand x - y = 1	Giải 2x + 3y = 12\nvà x - y = 1
+Regression Line	Đường hồi quy
+x: 1, 2, 3, 4   y: 3, 5, 6, 9.\nFind the regression line and r	x: 1, 2, 3, 4   y: 3, 5, 6, 9.\nTìm đường hồi quy và r
+Multiply Matrices	Nhân ma trận
+A = [1 2; 3 4], B = [2 0; 1 3].\nFind AB	A = [1 2; 3 4], B = [2 0; 1 3].\nTìm AB
+Definite Integral	Tích phân xác định
+Find the integral of x²\nfrom x = 0 to x = 3	Tính tích phân của x²\ntừ x = 0 đến x = 3
+Maximum and Minimum	Cực đại và cực tiểu
+Find the turning points of\ny = x³ - 3x	Tìm các điểm cực trị của\ny = x³ - 3x
+Work out (2 + 3i)(1 - 2i)	Tính (2 + 3i)(1 - 2i)
+Open Distribution	Mở Phân phối
+Tail: X = for "exactly 3"	Đuôi: X = cho "đúng 3"
+Numtrial: 10 trials	Số phép thử: 10
+p: the probability, 0.5	p: xác suất, 0.5
+Tail stays X≤: less than	Đuôi giữ X≤: nhỏ hơn
+μ: the mean, 100	μ: trung bình, 100
+σ: 15, not 15²	σ: 15, không phải 15²
+Open Graph&Table	Mở Đồ thị&Bảng
+Type the function	Gõ hàm số
+Store it as y1	Lưu thành y1
+Go down for more x	Xuống để xem thêm x
+Each row: x, then y	Mỗi hàng: x, rồi y
+Open Equation	Mở Phương trình
+Highest power is 2	Bậc cao nhất là 2
+The number with x²: 2	Hệ số của x²: 2
+The number with x: -5	Hệ số của x: -5
+The number alone: -3	Hệ số tự do: -3
+2 unknowns: x and y	2 ẩn: x và y
+x = 3 and y = 2	x = 3 và y = 2
+Open Statistics	Mở Thống kê
+List 1: the x values	List 1: các giá trị x
+Go to List 2	Sang List 2
+List 2: the y values	List 2: các giá trị y
+Linear Regression (ax+b)	Hồi quy tuyến tính (ax+b)
+Open Calculate	Mở Tính toán
+The Matrix tab	Thẻ Ma trận
+Mat A: 2 rows, 2 columns	Mat A: 2 hàng, 2 cột
+A, row by row	A, từng hàng
+2 rows, 2 columns	2 hàng, 2 cột
+B, row by row	B, từng hàng
+Back to Calculation	Về Phép tính
+Work it out	Tính
+The list of functions	Danh sách hàm
+What to integrate: x²	Hàm cần lấy tích phân: x²
+From 0	Từ 0
+The integral is 9	Tích phân bằng 9
+Maximum at (-1, 2)	Cực đại tại (-1, 2)
+Back, then Graph Solve	Quay lại, rồi Giải đồ thị
+Minimum at (1, -2)	Cực tiểu tại (1, -2)
+Complex Mode: a+bi	Chế độ số phức: a+bi
+Close Settings	Đóng Cài đặt
+(2+3i): i is SHIFT 9	(2+3i): i là SHIFT 9
+The answer is 8 - i	Đáp án là 8 - i
+you've got this, cutie	bạn làm được mà, cưng ơi
+Units are for Calculate	Đơn vị dùng cho Tính toán
+∞ goes between two units	∞ đặt giữa hai đơn vị
+This needs a number without a unit	Chỗ này cần số không có đơn vị
+°C can't be multiplied or divided:\ngive the temperature in K	Không nhân hoặc chia °C được:\nhãy cho nhiệt độ theo K
+Can't add %s and %s	Không cộng được %s và %s
+The second temperature is a rise	Nhiệt độ thứ hai là độ tăng
+The power of a unit is too large	Số mũ của đơn vị quá lớn
+A power has no unit	Số mũ không có đơn vị
+No unit has that power	Không đơn vị nào có số mũ đó
+A list or matrix has no units	Danh sách và ma trận không có đơn vị
+After ∞ goes a unit	Sau ∞ là một đơn vị
+Can't change %s to %s	Không đổi được %s sang %s
+1 Hz is a turn a second: 2π rad/s.\nMultiply or divide by 2π	1 Hz là một vòng mỗi giây: 2π rad/s.\nNhân hoặc chia cho 2π
+A rise, not a temperature	Là độ tăng, không phải nhiệt độ
+As a temperature, not a rise	Là nhiệt độ, không phải độ tăng
+No unit for this answer	Đáp án này không có đơn vị
+no unit	không có đơn vị
+Different units: left %s,\nright %s	Khác đơn vị: trái %s,\nphải %s
+Both sides: %s	Hai vế: %s
+Same units, other values: %s	Cùng đơn vị, khác giá trị: %s
+Same units on both sides	Hai vế cùng đơn vị
+Same units, other values	Cùng đơn vị, khác giá trị
+Units don't go in a list, matrix,\n∫, d/dx or Σ	Đơn vị không dùng trong danh sách,\nma trận, ∫, d/dx hay Σ
+In SI units	Theo đơn vị SI
+Speed, acceleration	Tốc độ, gia tốc
+Force, momentum	Lực, động lượng
+Magnetism	Từ học
+Amount, concentration	Lượng chất, nồng độ
+Temperature, heat	Nhiệt độ, nhiệt
+Waves, radiation	Sóng, bức xạ
+No unit has that name	Không đơn vị nào có tên đó
+Convert to ∞	Đổi sang ∞
+Convert to	Đổi sang
+%d significant figure	%d chữ số có nghĩa
+%d significant figures	%d chữ số có nghĩa
+ (rise)	 (độ tăng)
+Simultaneous: Any	Hệ PT: bất kì
+Eq3: only for three letters;\nelse leave it empty	Eq3: chỉ khi có ba chữ;\nnếu không, để trống
+Eq4, Eq5, Eq6: one more for each\nmore letter	Eq4, Eq5, Eq6: mỗi chữ thêm\nmột phương trình
+Line 1: a line you know is\nright, e.g. x²=5x or (x+3)²	Dòng 1: dòng bạn biết là\nđúng, ví dụ x²=5x hoặc (x+3)²
+Line 2: what you wrote next.\nTwo answers: x=0,x=5	Dòng 2: dòng bạn viết tiếp theo.\nHai đáp án: x=0,x=5
+Line 2 is	Dòng 2 là
+Line 2 is: the next line, or\nline 1 differentiated or\nintegrated	Dòng 2 là: dòng tiếp theo, hoặc\nđạo hàm hay tích phân của\ndòng 1
+Range in the question	Khoảng của đề
+From, To: the question's\nrange, e.g. 0 to 360	Từ, Đến: khoảng của đề,\nví dụ 0 đến 360
+Line: the region's other edge;\nThrough curve: the flat line that\nmeets it at From and To	Đường: cạnh kia của miền;\nQua đường cong: đường ngang\ncắt nó tại Từ và Đến
+An equation needs an = sign	Phương trình phải có dấu =
+%d letters need %d equations	%d chữ cần %d phương trình
+There is no letter to find	Không có chữ nào để tìm
+Six letters at most	Nhiều nhất sáu chữ
+There may still be a solution	Có thể vẫn còn nghiệm
+%d found: there may be others	Tìm được %d: có thể còn nữa
+Slope Field, Phase Plane	Trường hướng, Mặt phẳng pha
+Fill in the matrix	Hãy điền ma trận
+No sum to infinity: it diverges	Không có tổng vô hạn: phân kì
+Reject H₀: Sufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Bác bỏ H₀: Đủ bằng chứng ở mức __%% để cho rằng có tương quan âm (dương) giữa ___ và ___
+Do not reject H₀: Insufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Không bác bỏ H₀: Chưa đủ bằng chứng ở mức __%% để cho rằng có tương quan âm (dương) giữa ___ và ___
+Subtract %s from both sides: %s	Trừ %s ở hai vế: %s
+Add %s to both sides: %s	Cộng %s vào hai vế: %s
+Divide both sides by %s: %s	Chia hai vế cho %s: %s
+Multiply both sides by %s: %s	Nhân hai vế với %s: %s
+Divide by %s, so the sign turns round: %s	Chia cho %s, nên đổi chiều dấu: %s
+Multiply each term by %s: %s	Nhân mỗi số hạng với %s: %s
+Two numbers that multiply to %s and add to %s: %s and %s	Hai số có tích %s và tổng %s: %s và %s
+Take out the common factor %s: %s	Đặt nhân tử chung %s: %s
+Take out %s: %s	Đặt %s ra ngoài: %s
+Try %s = %s: it gives 0, so %s is a factor	Thử %s = %s: cho 0, nên %s là một nhân tử
+Half of %s is %s: %s	Một nửa của %s là %s: %s
+Cancel %s: %s	Rút gọn %s: %s
+divide by %s, the number in front of %s	chia cho %s, hệ số của %s
+%s (rise)	%s (độ tăng)
+In SI units: ⑥0	Theo đơn vị SI: ⑥0
+start with this line	bắt đầu bằng dòng này
+all names without np	mọi tên, không cần np
+a list as an array	danh sách thành mảng
+all 0	toàn số 0
+all 1	toàn số 1
+all the same number	toàn cùng một số
+the identity matrix	ma trận đơn vị
+a, a+step ... before b	a, a+bước ... trước b
+n numbers from a to b	n số từ a đến b
+n powers of 10	n lũy thừa của 10
+infinity	vô cực
+not a number	không phải số
+rows and columns	số hàng và cột
+how many numbers	có bao nhiêu số
+the kind of number	kiểu số
+rows as columns	hàng thành cột
+the same in a new shape	giữ nguyên, dạng mới
+as another kind	đổi sang kiểu khác
+a copy of its own	một bản sao riêng
+as a list	thành danh sách
+all in one row	gộp thành một hàng
+total; axis=0: columns	tổng; axis=0: các cột
+average; axis=1: rows	trung bình; axis=1: các hàng
+the largest	lớn nhất
+the smallest	nhỏ nhất
+arrays joined	ghép các mảng
+back to front	đảo ngược thứ tự
+moved along	dịch đi
+a diagonal	một đường chéo
+a where true, else b	a nếu đúng, không thì b
+in order	theo thứ tự
+the places in order	vị trí theo thứ tự
+kept from a to b	giữ trong từ a đến b
+all multiplied	nhân tất cả
+the steps between	hiệu liên tiếp
+the middle one	số ở giữa
+deviation; ddof=1: sample	độ lệch; ddof=1: mẫu
+where the smallest is	vị trí số nhỏ nhất
+where the largest is	vị trí số lớn nhất
+is any true?	có cái nào đúng?
+are all true?	tất cả đều đúng?
+sine, in radians	sin, theo radian
+angle of a sine	góc từ sin
+angle of a cosine	góc từ cos
+angle of a tangent	góc từ tan
+angle of y and x	góc của y và x
+degrees to radians	độ sang radian
+radians to degrees	radian sang độ
+hyperbolic sine	sin hyperbolic
+hyperbolic cosine	cos hyperbolic
+hyperbolic tangent	tan hyperbolic
+e to the power	e mũ
+natural log, ln	log tự nhiên, ln
+log to base 10	log cơ số 10
+log to base 2	log cơ số 2
+without the minus	bỏ dấu trừ
+rounded down	làm tròn xuống
+rounded up	làm tròn lên
+to n decimals	đến n chữ số thập phân
+the larger of each two	số lớn hơn mỗi cặp
+the smaller of each two	số nhỏ hơn mỗi cặp
+is it nan?	có phải nan?
+dot or matrix product	tích vô hướng, ma trận
+vector product	tích có hướng
+sum of the diagonal	tổng đường chéo
+inverse matrix	ma trận nghịch đảo
+length of a vector	độ dài vectơ
+best line or curve	đường khớp nhất
+a polynomial at x	đa thức tại x
+read between points	nội suy giữa các điểm
+from 0 to 1	từ 0 đến 1
+whole, b not included	số nguyên, không gồm b
+sine	sin
+cosine	cos
+tangent	tan
+trapezium rule	quy tắc hình thang
+determinant	định thức
+variance	phương sai
