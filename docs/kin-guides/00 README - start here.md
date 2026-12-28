@@ -26,6 +26,7 @@ Written by Claude for Kin, 24 December 2026. It is for Kin, or for any person or
 | [16 Recovery on OS 2.20](16%20Recovery%20on%20OS%202.20.md) | What to do if a write to the 875 stops, and what is proven. Read before the first write |
 | [17 The 3-pin port](17%20The%203-pin%20port.md) | Input and output on the 2.5 mm jack: pins, registers, test steps |
 | [18 Fast builds](18%20Fast%20builds.md) | Why builds were slow, the shared cache, the limit of 8 busy programs, the quick installer build |
+| [19 Memory that runs short](19%20Memory%20that%20runs%20short.md) | "Not enough memory": what holds memory, how it is given back, how to look for a leak |
 | [FLASH-CONTINUE-HERE](FLASH-CONTINUE-HERE.md) | Dropped: CG100+ in flash. Kept as a record, and for what to do if a setup was cut off |
 | [PICTURES-AND-CHOICES](PICTURES-AND-CHOICES.md) | The design pictures, what Kin chose, and what to do with them |
 | [FLASH-OVERVIEW](FLASH-OVERVIEW.md) | Dropped: CG100+ in flash, the layout, rules, tests and mistakes not to repeat |
