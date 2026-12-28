@@ -16619,3 +16619,2715 @@ Angle with the wall before	Góc với tường trước
 Kinetic energy: before ①1②2③m×⑥0, after ①1②2③m×⑥1	Động năng: trước ①1②2③m×⑥0, sau ①1②2③m×⑥1
 Part lost = ⑥0	Phần bị mất = ⑥0
 Fraction of energy lost	Tỉ lệ năng lượng bị mất
+pH of another	pH dung dịch kia
+[H⁺] of another	[H⁺] dung dịch kia
+Times more H⁺ in it	H⁺ gấp mấy lần
+Percentages of	Phần trăm của
+double-stranded DNA	DNA mạch kép
+one strand of DNA	một mạch DNA
+Adenine (A)	Adenine (A)
+Thymine (T)	Thymine (T)
+Cytosine (C)	Cytosine (C)
+Guanine (G)	Guanine (G)
+Strand 1: A	Mạch 1: A
+Strand 1: T	Mạch 1: T
+Strand 1: C	Mạch 1: C
+Strand 1: G	Mạch 1: G
+Strand 2: A	Mạch 2: A
+Strand 2: T	Mạch 2: T
+Strand 2: C	Mạch 2: C
+Strand 2: G	Mạch 2: G
+DNA, base pairs	DNA, số cặp base
+DNA bases	Base của DNA
+DNA: %s counted as pairs. Bases of both strands: halve them first	DNA: %s tính là số cặp. Nếu là base của cả hai mạch: hãy chia đôi trước
+Bases in introns	Base trong intron
+Bases in mRNA	Base trong mRNA
+mRNA bases	Base của mRNA
+Stop codon in it	Có codon kết thúc
+not counted	không tính
+yes: 1 codon less	có: bớt 1 codon
+Amino acids	Amino acid
+Base pairs in a turn	Cặp base mỗi vòng xoắn
+Length of a turn	Chiều dài một vòng xoắn
+Length of the DNA	Chiều dài DNA
+Concentrations in	Nồng độ theo
+Conc. of stock	Nồng độ dung dịch gốc
+Conc. wanted	Nồng độ cần pha
+Total volume	Tổng thể tích
+Volume of stock	Thể tích dung dịch gốc
+Volume of water	Thể tích nước
+Dilution factor	Hệ số pha loãng
+Conc. at the start	Nồng độ ban đầu
+Dilution each time	Pha loãng mỗi lần
+Each dilution: 1 in %s in all (1 part and 9 of water is 1 in 10)	Mỗi lần pha loãng: 1 phần trong tổng %s phần (1 phần và 9 phần nước là 1 trong 10)
+Number of dilutions	Số lần pha loãng
+Conc. after them all	Nồng độ sau tất cả
+Volume in each tube	Thể tích mỗi ống
+Volume moved on	Thể tích chuyển sang
+Water in each tube	Nước trong mỗi ống
+Concentration	Nồng độ
+(for a change)	(nếu tìm độ thay đổi)
+Volume of solution	Thể tích dung dịch
+Mass in it	Khối lượng chất tan
+Amount in	Lượng tính bằng
+Amount at start	Lượng lúc đầu
+Amount at end	Lượng lúc cuối
+Time taken	Thời gian
+Rate per	Tốc độ tính theo
+Rate	Tốc độ
+Also for each	Tính thêm cho mỗi
+nothing else	không có
+Mass or area	Khối lượng hoặc diện tích
+Rate for each	Tốc độ cho mỗi đơn vị
+Divide into	Lấy số này chia
+Rate at the lower T	Tốc độ ở T thấp
+Lower temperature	Nhiệt độ thấp
+Rate at the higher T	Tốc độ ở T cao
+Higher temperature	Nhiệt độ cao
+Size of image	Kích thước ảnh
+Actual size	Kích thước thật
+Magnification	Độ phóng đại
+Uncertainty, ruler \xe5\xbe	Sai số của thước \xe5\xbe
+(if asked)	(nếu đề hỏi)
+Uncertainty, size \xe5\xbe	Sai số kích thước \xe5\xbe
+Scale bar, measured	Thước tỉ lệ, đo được
+Scale bar, its label	Thước tỉ lệ, số ghi
+bar's label	số ghi trên thước
+One stage division	Một vạch vật kính
+One stage division: %s in the unit on its row	Một vạch của thước vật kính: %s theo đơn vị ở dòng đó
+Stage divisions	Số vạch vật kính
+(that line up)	(trùng nhau)
+Same, in eyepiece	Tương ứng ở thị kính
+One eyepiece division	Một vạch thị kính
+Object, in eyepiece	Vật, theo vạch thị kính
+Cells in mitosis	Số tế bào nguyên phân
+(or in the stage)	(hoặc ở kì đó)
+Total cells seen	Tổng số tế bào thấy
+Mitotic index	Chỉ số nguyên phân
+Length of cell cycle	Thời gian chu kì tế bào
+Time in the stage	Thời gian của kì đó
+Cells or colonies	Tế bào hoặc khuẩn lạc
+(mean count)	(số đếm trung bình)
+Volume counted	Thể tích đã đếm
+Dilution factor counted: %s	Hệ số pha loãng đã tính: %s
+Cells in the original	Tế bào ở mẫu gốc
+Whole volume	Toàn bộ thể tích
+Cells in all of it	Tế bào trong toàn bộ
+Water potential ψ	Thế nước ψ
+Solute potential ψs	Thế thẩm thấu ψs
+Pressure potential ψp	Thế áp suất ψp
+ψ of the other side	ψ của bên kia
+(which way?)	(nước đi về đâu?)
+Conc	Nồng độ
+Mass, start	Khối lượng đầu
+Mass, end	Khối lượng cuối
+Quantity	Đại lượng
+Energy per area	Năng lượng/diện tích
+Cube	Lập phương
+Cuboid	Hộp chữ nhật
+Areas are given	Diện tích đã cho
+Lengths in	Độ dài tính bằng
+Length of a side	Độ dài cạnh
+Height or length	Chiều cao hoặc chiều dài
+Ends counted	Số đáy được tính
+Surface area	Diện tích bề mặt
+Surface area:volume	Diện tích bề mặt:thể tích
+Area of the whole	Diện tích của cả hình
+(for a %)	(nếu cần %)
+% of the whole	% của cả hình
+Time of one beat	Thời gian một nhịp tim
+(from a graph)	(từ đồ thị)
+Heart rate	Nhịp tim
+Stroke volume	Thể tích tâm thu
+Cardiac output	Cung lượng tim
+Volume when full	Thể tích khi đầy
+Ejection fraction, EF	Phân suất tống máu, EF
+Compared: full	So với: thể tích đầy
+full volume(2)	thể tích đầy(2)
+(healthy heart)	(tim khỏe mạnh)
+Compared: stroke vol	So với: thể tích tâm thu
+stroke volume(2)	thể tích tâm thu(2)
+Change from that	Thay đổi so với đó
+Time of one breath	Thời gian một nhịp thở
+Breathing rate	Nhịp thở
+Tidal volume	Thể tích khí lưu thông
+Pulmonary ventilation	Thông khí phổi
+Diameter of tube	Đường kính ống
+Distance moved	Quãng đường di chuyển
+Number of each species, n	Số cá thể mỗi loài, n
+The question gives	Đề bài cho
+each species	từng loài
+N and Σn(n-1)	N và Σn(n-1)
+All organisms, N	Tổng số cá thể, N
+Diploid number, 2n	Bộ NST lưỡng bội, 2n
+Homologous pairs, n	Số cặp tương đồng, n
+Different gametes	Số loại giao tử
+After fertilisation	Sau thụ tinh
+1 SD, bars of 2 SD	1 SD, vẽ thanh 2 SD
+1 SD or SE, bars of 1	1 SD hoặc SE, vẽ thanh 1
+Mean of A	Trung bình của A
+(as it is given)	(như đề cho)
+Mean of B	Trung bình của B
+All in	Tất cả tính bằng
+Gross production, GPP	Sản lượng thô, GPP
+Respiration, R	Hô hấp, R
+Net production, NPP	Sản lượng thực, NPP
+NPP as % of GPP	NPP theo % của GPP
+Ingested food, I	Thức ăn ăn vào, I
+Faeces and urine, F	Phân và nước tiểu, F
+Net production, N	Sản lượng thực, N
+Efficiency, N of I	Hiệu suất, N trên I
+Energy available	Năng lượng có sẵn
+(level below)	(bậc dưới)
+Energy transferred	Năng lượng truyền lên
+(level above)	(bậc trên)
+Energy lost	Năng lượng mất đi
+Efficiency	Hiệu suất
+% efficiency	% hiệu suất
+Starting amount	Lượng ban đầu
+(empty: 100 %)	(để trống: 100 %)
+First %	% thứ nhất
+Of the start, keep	Từ lượng đầu, lấy
+that %	đúng % đó
+the rest	phần còn lại
+then this % of it	rồi lấy tiếp % này
+Of that, keep	Từ phần đó, lấy
+then this % of that	rồi lấy tiếp % này nữa
+The answer is	Đáp án là
+a measurement	một số đo
+a number of things	một số lượng (đếm)
+CO₂ given out	CO₂ thải ra
+(volume or moles)	(thể tích hoặc số mol)
+O₂ taken in	O₂ hấp thụ
+(the same unit)	(cùng đơn vị)
+(=its mass, g)	(=khối lượng, g)
+Temperature at start	Nhiệt độ đầu
+Temperature at end	Nhiệt độ cuối
+Temperature rise	Độ tăng nhiệt độ
+J for 1 cm³ and 1 °C	J cho 1 cm³ và 1 °C
+Heat released	Nhiệt tỏa ra
+Mass burned	Khối lượng đã đốt
+Energy in 1 g	Năng lượng trong 1 g
+Intensity, first	Cường độ thứ nhất
+(1 to compare)	(1 để so sánh)
+Distance, first	Khoảng cách thứ nhất
+Intensity, second	Cường độ thứ hai
+Distance, second	Khoảng cách thứ hai
+Refractory period	Thời gian trơ
+Maximum frequency	Tần số lớn nhất
+Dose	Liều
+Body mass in	Đơn vị thể trọng
+Body mass	Khối lượng cơ thể
+Mass of drug	Khối lượng thuốc
+Conc. of solution	Nồng độ dung dịch
+Volume to inject	Thể tích cần tiêm
+Amount there is	Lượng hiện có
+Rate it is used at	Tốc độ sử dụng
+Time it lasts	Dùng được trong
+Recessive feature, aa	Tính trạng lặn, aa
+!%s taken as: recessive feature, aa	!%s được hiểu là: tính trạng lặn, aa
+Dominant feature	Tính trạng trội
+!%s taken as: dominant feature, AA or Aa	!%s được hiểu là: tính trạng trội, AA hoặc Aa
+Aa, carriers: 2pq	Aa, mang gene lặn: 2pq
+AA, homozygous: p²	AA, đồng hợp: p²
+Allele a (recessive), q	Allele a (lặn), q
+Allele A (dominant), p	Allele A (trội), p
+Number in population	Số cá thể quần thể
+(if given)	(nếu cho)
+Number with aa	Số cá thể aa
+Number dominant	Số cá thể trội
+Number with Aa	Số cá thể Aa
+number of Aa	số Aa
+Number with AA	Số cá thể AA
+number of AA	số AA
+Allele I(A), p	Allele I(A), p
+Allele I(B), q	Allele I(B), q
+Allele I(O), r	Allele I(O), r
+Group A	Nhóm máu A
+Group B	Nhóm máu B
+Group AB	Nhóm máu AB
+Group O	Nhóm máu O
+Parent 1, gene A	Bố/mẹ 1, gene A
+Parent 2, gene A	Bố/mẹ 2, gene A
+Second gene	Gene thứ hai
+yes, not linked	có, không liên kết
+Parent 1, gene B	Bố/mẹ 1, gene B
+Parent 2, gene B	Bố/mẹ 2, gene B
+One gene hides other	Gene này át gene kia
+bb hides A and a	bb át A và a
+B hides A and a	B át A và a
+aa hides B and b	aa át B và b
+A hides B and b	A át B và b
+A and B both needed	cần cả A và B
+Alleles	Các allele
+one is dominant	một allele trội
+Offspring that live	Đời con sống được
+all of them	tất cả
+not AA	trừ AA
+not aa	trừ aa
+Number that live	Số con sống được
+Mother	Mẹ
+Father	Bố
+The condition is	Tính trạng bệnh là
+recessive, a	lặn, a
+dominant, A	trội, A
+codominant, both show	đồng trội, hiện cả hai
+Second gene, F	Gene thứ hai, F
+F- hides the first	F- át gene thứ nhất
+ff hides the first	ff át gene thứ nhất
+Mother, gene F	Mẹ, gene F
+Father, gene F	Bố, gene F
+Parent 1	Bố/mẹ 1
+Parent 2	Bố/mẹ 2
+Rhesus as well	Xét cả Rhesus
+Parent 1, Rhesus	Bố/mẹ 1, Rhesus
+Parent 2, Rhesus	Bố/mẹ 2, Rhesus
+The child is	Người con là
+a child	con (trai hoặc gái)
+a son	con trai
+a daughter	con gái
+Probability of one	Xác suất của một
+Number in all	Tổng số
+(for a number)	(nếu cần số lượng)
+Marked, first sample	Đánh dấu, lần bắt đầu
+Caught, second sample	Bắt được, lần hai
+Marked in the second	Có dấu ở lần hai
+Population size	Kích thước quần thể
+Total counted	Tổng số đếm được
+Quadrats or fields	Số ô mẫu hoặc vi trường
+Quadrats counted: %s	Số ô mẫu đã đếm: %s
+Mean in each	Trung bình mỗi ô
+Density wanted	Mật độ cần tính
+per hectare	trên một hecta
+Each one is	Mỗi ô là
+a square	hình vuông
+a circle	hình tròn
+of known area	đã biết diện tích
+Side of the square	Cạnh hình vuông
+Area of each	Diện tích mỗi ô
+Density	Mật độ
+Area of the habitat	Diện tích môi trường sống
+(for a total)	(nếu cần tổng số)
+Number in all of it	Số cá thể trong cả vùng
+Number at the start	Số lượng lúc đầu
+Time for 1 division	Thời gian 1 lần phân đôi
+(if not the same)	(nếu khác)
+Number of divisions	Số lần phân đôi
+Number at the end	Số lượng lúc cuối
+Volume of them all	Thể tích của tất cả
+Mean volume of one	Thể tích trung bình một tế bào
+Molecules at start	Số phân tử lúc đầu
+Molecules at the start: %s	Số phân tử lúc đầu: %s
+Number of cycles	Số chu kì
+Copies at the end	Số bản sao lúc cuối
+Base pairs in each	Cặp base mỗi bản sao
+Base pairs in all	Tổng số cặp base
+The DNA is	DNA này có dạng
+circular (a plasmid)	vòng (plasmid)
+Times it is cut	Số chỗ bị cắt
+Fragments	Số đoạn
+Number in the first	Số lượng ở thế hệ đầu
+Each one produces	Mỗi cá thể sinh ra
+Fraction that breed	Tỉ lệ sinh sản
+(1/2: females)	(1/2: con cái)
+Which generation	Thế hệ thứ mấy
+(the first is 1)	(thế hệ đầu là 1)
+Number in it	Số lượng ở thế hệ đó
+Time counted in	Thời gian tính bằng
+Time between	Khoảng thời gian
+Growth rate constant	Hằng số tốc độ sinh trưởng
+Number	Số
+log₁₀ of it	log₁₀ của nó
+Another number	Số khác
+log₁₀ of that	log₁₀ của số đó
+First/second	Thứ nhất/thứ hai
+First, % of second	Thứ nhất, % của thứ hai
+The data are	Số liệu là
+numbers in categories	số đếm theo loại
+measurements, 2 means	số đo, 2 trung bình
+2 measured variables	2 biến đo được
+Compared with	So với
+expected numbers	số lí thuyết
+another category	một cách phân loại khác
+The two groups are	Hai nhóm là
+different ones	đối tượng khác nhau
+the same ones, twice	cùng đối tượng, đo hai lần
+The link looks	Quan hệ trông như
+a straight line	đường thẳng
+only up or down	chỉ cùng tăng hoặc giảm
+Categories or n	Số loại hoặc n
+(for df)	(để tính df)
+Values in all	Tổng số giá trị
+Expected, or ratio	Số lí thuyết hoặc tỉ lệ
+Second column	Cột thứ hai
+a ratio (9:3:3:1)	tỉ lệ (9:3:3:1)
+none: all equal	không có: bằng nhau
+Column 1	Cột 1
+Group 1	Nhóm 1
+Group 2	Nhóm 2
+the table	bảng số liệu
+means and SDs	trung bình và SD
+Mean 1	Trung bình 1
+Number in 1	Cỡ mẫu 1
+Mean 2	Trung bình 2
+Number in 2	Cỡ mẫu 2
+First	Thứ nhất
+Second	Thứ hai
+t-test	kiểm định t
+Your value	Giá trị của bạn
+(to compare)	(để so sánh)
+It is about a	Nói về
+Compare with	So với
+Whole	Toàn bộ
+Percentage	Phần trăm
+Original value	Giá trị ban đầu
+New value	Giá trị mới
+Percentage change	Phần trăm thay đổi
+One more every	Cứ thêm một mỗi
+(% in a year)	(% trong một năm)
+Years it took	Số năm
+Mean % each year	% trung bình mỗi năm
+% each year	% mỗi năm
+Total of A	Tổng của A
+Total of B	Tổng của B
+% of that	% của số đó
+Totals are in	Các tổng tính bằng
+The greater one	Số lớn hơn
+(or an expression)	(hoặc biểu thức)
+The other one	Số còn lại
+First: a % of	Số thứ nhất: % của
+Second: a % of	Số thứ hai: % của
+Times greater (ratio)	Gấp mấy lần (tỉ số)
+Each has a	Mỗi cái có
+Number of them	Số lượng
+Number from each	Số từ mỗi cái
+(seeds of a plant)	(số hạt của một cây)
+Mass of one	Khối lượng một cái
+Length of one	Chiều dài một cái
+% that count	% được tính
+(empty: all)	(để trống: tất cả)
+Each changes by	Mỗi cái thay đổi
+(-20: 20 % less)	(-20: bớt 20 %)
+Total mass	Tổng khối lượng
+Total length	Tổng chiều dài
+Control's reading	Số đọc của đối chứng
+(empty: 0)	(để trống: 0)
+Reading that is known	Số đọc đã biết
+Its amount or %	Lượng hoặc % của nó
+The other reading	Số đọc còn lại
+Amount or % for it	Lượng hoặc % ứng với nó
+Total to share	Tổng cần chia
+Part 1 of the ratio	Phần 1 của tỉ lệ
+Part 2	Phần 2
+Part 3	Phần 3
+Part 4	Phần 4
+Gradient m (rate)	Hệ số góc m (tốc độ)
+Intercept c	Tung độ gốc c
+Dilution, Stock	Pha loãng
+Serial Dilution	Pha loãng dãy
+Mass in a Solution	Khối lượng chất tan
+Rate=1/Time	Tốc độ=1/Thời gian
+Some questions use 1000/t: type 1000 in Divide into	Có đề dùng 1000/t: hãy gõ 1000 ở Lấy số này chia
+Temperature, Q₁₀	Nhiệt độ, Q₁₀
+How many times faster for a rise of 10 °C	Nhanh gấp mấy lần khi tăng 10 °C
+The two rates are in the same unit	Hai tốc độ cùng đơn vị
+pH of a Solution	pH của dung dịch
+pH=-log[H⁺], [H⁺] in mol dm⁻³	pH=-log[H⁺], [H⁺] tính bằng mol dm⁻³
+Another: to compare two solutions	Dung dịch kia: để so sánh hai dung dịch
+Rf Value	Giá trị Rf
+Both distances from the origin, to the middle of the spot	Cả hai khoảng cách tính từ vạch xuất phát đến giữa vết
+DNA: % of Bases	DNA: % các base
+DNA to Amino Acids	DNA ra amino acid
+Scale Bar	Thước tỉ lệ
+Measure the bar and the image with the same ruler	Đo thước tỉ lệ và ảnh bằng cùng một thước
+Eyepiece Graticule	Thước ở thị kính
+Mitotic Index	Chỉ số nguyên phân
+Counting Cells	Đếm tế bào
+Water Potential	Thế nước
+Pure water is 0; every solution is negative	Nước tinh khiết là 0; mọi dung dịch đều âm
+Osmosis: Mass Change	Thẩm thấu: khối lượng
+Surface Area: Volume	Bề mặt:thể tích
+Circle: Area	Diện tích hình tròn
+Cardiac Output	Cung lượng tim
+Time of one beat: from one peak to the next on the graph	Thời gian một nhịp: từ đỉnh này đến đỉnh kế tiếp trên đồ thị
+Ejection Fraction	Phân suất tống máu
+Pulmonary Ventilation	Thông khí phổi
+Ventilation Rate	Thông khí phổi
+Potometer, Bubble	Ống đo thoát hơi nước
+Index of Diversity	Chỉ số đa dạng
+Meiosis: Combinations	Giảm phân: tổ hợp
+Mean and SD	Trung bình và SD
+Do SD Bars Overlap?	Thanh SD có chồng?
+Production: NPP=GPP-R	Sản lượng: NPP=GPP-R
+Consumers: N=I-(F+R)	Vật tiêu thụ: N=I-(F+R)
+Transfer Efficiency	Hiệu suất sinh thái
+Any unit, the same for all: kJ stands for kJ m⁻² year⁻¹ too	Đơn vị nào cũng được, giống nhau cho tất cả: kJ cũng thay cho kJ m⁻² year⁻¹
+Respiratory Quotient	Hệ số hô hấp
+RQ (Respiration)	RQ (hô hấp)
+Calorimeter: Energy	Nhiệt lượng kế: năng lượng
+Calorimeter	Nhiệt lượng kế
+Total=RatexAreaxTime	Tổng=tốc độxdiện tíchxthời gian
+Minutes and hours are changed into the time of the rate	Phút và giờ được đổi sang đơn vị thời gian của tốc độ
+Total Over a Time	Tổng theo thời gian
+Light, Inverse Square	Ánh sáng, nghịch đảo bình phương
+Light intensity is proportional to 1/distance²	Cường độ ánh sáng tỉ lệ với 1/khoảng cách²
+Light Intensity	Cường độ ánh sáng
+Speed (Impulse)	Tốc độ xung thần kinh
+Refractory Period	Thời gian trơ
+Dose for Body Mass	Liều theo thể trọng
+Accuracy has Standard form, if the question asks for it	Ở Độ chính xác có Dạng chuẩn, nếu đề hỏi
+How Long ATP Lasts	ATP đủ dùng bao lâu
+Allele Frequencies	Tần số allele
+When all three genotypes were counted	Khi đã đếm cả ba kiểu gene
+Three Alleles, ABO	Ba allele, ABO
+Genetic Cross	Phép lai
+Sex-Linked Cross	Lai liên kết giới tính
+Blood Group Cross	Phép lai nhóm máu
+Probability: Both	Xác suất: cả hai
+Mark and Recapture	Bắt đánh dấu thả
+Quadrats, Density	Ô mẫu, mật độ
+Population Growth	Tăng trưởng quần thể
+Generations, x Number	Thế hệ, nhân số lượng
+Growth Rate Constant	Hằng số sinh trưởng
+The constant and the time count in the same unit: 0.097 per day needs days	Hằng số và thời gian cùng đơn vị: 0.097 mỗi ngày thì dùng ngày
+Growth Rate	Tốc độ sinh trưởng
+Log Scale	Thang log
+A reading of 9 on a log₁₀ scale is 10⁹	Số đọc 9 trên thang log₁₀ là 10⁹
+PCR: Copies of DNA	PCR: số bản sao DNA
+Restriction Fragments	Đoạn cắt giới hạn
+Critical Values	Giá trị tới hạn
+What P Means	P có nghĩa là gì
+Compare % of Totals	So sánh % của tổng
+Compare Totals	So sánh các tổng
+How Many Times	Gấp mấy lần
+Total of Many	Tổng của nhiều cái
+In Proportion	Theo tỉ lệ
+Gradient, y=mx+c	Hệ số góc, y=mx+c
+Convert a Unit	Đổi đơn vị
+Choose the unit you want on the second row with LEFT and RIGHT	Chọn đơn vị cần đổi sang ở dòng thứ hai bằng LEFT và RIGHT
+% Uncertainty	% sai số
+Mr (or a formula)	Mr (hoặc công thức)
+Moles	Số mol
+Conc. in g dm⁻³	Nồng độ theo g dm⁻³
+Number of particles	Số hạt
+Such ions in 1 formula	Số ion đó trong 1 công thức
+Moles of the ion	Số mol ion
+Conc. of the ion	Nồng độ ion
+Volume of gas	Thể tích khí
+Moles of gas	Số mol khí
+Mass of gas	Khối lượng khí
+Mr of gas	Mr của khí
+Gas constant R	Hằng số khí R
+Another substance	Chất khác
+Yes: by the equation	Có: theo phương trình
+Gas in equation	Hệ số của khí
+Other in equation	Hệ số của chất kia
+Moles of other	Số mol chất kia
+Mass of other	Khối lượng chất kia
+Mr of other	Mr chất kia
+Volume of 1 mol	Thể tích 1 mol
+Mass of reactant	Khối lượng chất phản ứng
+Mr of reactant	Mr chất phản ứng
+Volume of liquid	Thể tích chất lỏng
+Density of liquid	Khối lượng riêng chất lỏng
+Moles of reactant	Số mol chất phản ứng
+Reactant in equation	Hệ số chất phản ứng
+Product in equation	Hệ số sản phẩm
+Moles of product	Số mol sản phẩm
+Mr of product	Mr sản phẩm
+Theoretical mass	Khối lượng lí thuyết
+Percentage yield	Hiệu suất phản ứng
+% yield	% hiệu suất
+(find, or 100)	(cần tìm, hoặc 100)
+No yield was given: 100 % is taken	Không cho hiệu suất: lấy 100 %
+Mass of product	Khối lượng sản phẩm
+Volume of product	Thể tích sản phẩm
+Density of product	Khối lượng riêng sản phẩm
+Mass of A	Khối lượng A
+or volume of A	hoặc thể tích A
+Density of A	Khối lượng riêng A
+Moles of A	Số mol A
+A in equation	Hệ số của A
+Mass of B	Khối lượng B
+or volume of B	hoặc thể tích B
+Density of B	Khối lượng riêng B
+Moles of B	Số mol B
+B in equation	Hệ số của B
+(empty: 100)	(để trống: 100)
+Mr of the product	Mr của sản phẩm
+Mr of reactant 1	Mr chất phản ứng 1
+Mr of reactant 2	Mr chất phản ứng 2
+Mr of reactant 3	Mr chất phản ứng 3
+Atom economy	Hiệu suất nguyên tử
+% atom economy	% hiệu suất nguyên tử
+Conc. in burette	Nồng độ trong burette
+Titre	Thể tích chuẩn độ
+Moles from burette	Số mol từ burette
+Equations	Số phương trình
+One	Một
+Two (through I₂)	Hai (qua I₂)
+One, less another	Một, trừ chất khác
+Burette in equation	Hệ số chất ở burette
+Sample in equation	Hệ số của mẫu
+Moles of the other	Số mol chất kia
+(2nd titration)	(chuẩn độ lần 2)
+Link (I₂) in it	Hệ số I₂ ở phương trình này
+Link in the other	Hệ số I₂ ở phương trình kia
+Sample in the other	Hệ số mẫu ở phương trình kia
+Moles of link	Số mol I₂ trung gian
+Moles in the sample	Số mol trong mẫu
+Volume of sample	Thể tích mẫu
+Conc. of sample	Nồng độ mẫu
+Made up to (flask)	Pha đến vạch (bình)
+(empty: not diluted)	(để trống: không pha loãng)
+Moles in the flask	Số mol trong bình
+Volume diluted	Thể tích đem pha loãng
+(before dilution)	(trước khi pha loãng)
+Conc. before dilution	Nồng độ trước pha loãng
+Mr of the substance	Mr của chất
+Mass of the substance	Khối lượng của chất
+Density of original	Khối lượng riêng ban đầu
+Mass of whole sample	Khối lượng cả mẫu
+Percentage by mass	Phần trăm khối lượng
+Conc. before	Nồng độ trước
+Volume before	Thể tích trước
+Conc. after	Nồng độ sau
+Total volume after	Tổng thể tích sau
+Water added	Nước thêm vào
+Mass added in excess	Khối lượng thêm dư
+Mr of what was added	Mr chất thêm vào
+Moles added	Số mol thêm vào
+Added one in it	Hệ số chất thêm vào
+Volume titrated	Thể tích đem chuẩn độ
+(empty: all of it)	(để trống: tất cả)
+(if only a part)	(nếu chỉ lấy một phần)
+Moles left over	Số mol còn dư
+Moles that reacted	Số mol đã phản ứng
+Added, with the sample	Hệ số chất thêm, với mẫu
+Sample in that equation	Hệ số mẫu ở đó
+Reacting ions in 1 formula: %s (Al₂(SO₄)₃ has 2 Al³⁺)	Số ion phản ứng trong 1 công thức: %s (Al₂(SO₄)₃ có 2 Al³⁺)
+Moles of the sample	Số mol của mẫu
+Volume of sample used	Thể tích mẫu đã dùng
+V(made up)	V(pha đến vạch)
+Moles in all of it	Số mol trong toàn bộ
+Mass of it, if pure	Khối lượng, nếu tinh khiết
+Mass of the sample	Khối lượng mẫu
+Mr without its water	Mr không tính nước
+(for x in .xH₂O)	(tìm x trong .xH₂O)
+Final / cm³	Cuối / cm³
+Initial / cm³	Đầu / cm³
+or titre / cm³	hoặc đã dùng / cm³
+Element	Nguyên tố
+% or mass	% hoặc khối lượng
+Mr, or m/z of the peak	Mr, hoặc m/z của peak
+The value is	Giá trị đó là
+m/z of MH⁺ (electrospray)	m/z của MH⁺ (phun điện tử)
+It contains	Chất chứa
+C, H and O	C, H và O
+C and H only	chỉ C và H
+Mass of CO₂	Khối lượng CO₂
+or moles of CO₂	hoặc số mol CO₂
+Mass of H₂O	Khối lượng H₂O
+or moles of H₂O	hoặc số mol H₂O
+The formula is	Công thức là
+a salt with .nH₂O	muối ngậm .nH₂O
+CnH2n+2 (alkane)	CnH2n+2 (alkane)
+CnH2n (alkene)	CnH2n (alkene)
+CnH2n+1OH (alcohol)	CnH2n+1OH (alcohol)
+CnH2n+1COOH (acid)	CnH2n+1COOH (acid)
+another, with (CH₂)n	chất khác, có (CH₂)n
+with a metal M	có kim loại M
+Mr of all of it	Mr của cả chất
+The rest of it	Phần còn lại
+Number of (CH₂)n in it	Số nhóm (CH₂)n
+Chains with (CH₂)n counted: %s (a triester has 3)	Số mạch có (CH₂)n đã tính: %s (triester có 3)
+Atoms of M in it	Số nguyên tử M
+Volumes are in	Thể tích tính bằng
+Not a gas (water?)	Không ở thể khí (nước?)
+none: all are gases	không: đều là khí
+C is liquid or solid	C là lỏng hoặc rắn
+D is liquid or solid	D là lỏng hoặc rắn
+E is liquid or solid	E là lỏng hoặc rắn
+% of B in its gas	% của B trong khí đó
+(air: 21 % oxygen)	(không khí: 21 % oxygen)
+Volume of CxHy	Thể tích CxHy
+Oxygen at the start	Oxygen lúc đầu
+O₂ at start	O₂ lúc đầu
+Fall in total volume	Tổng thể tích giảm
+(once cooled)	(sau khi làm lạnh)
+Gas after, cooled	Khí còn lại, đã lạnh
+(CO₂ and O₂)	(CO₂ và O₂)
+Oxygen left (alkali)	Oxygen dư (qua kiềm)
+O₂ left	O₂ dư
+Oxygen used	Oxygen đã dùng
+O₂ used	O₂ đã dùng
+CO₂ formed	CO₂ tạo thành
+x (C atoms)	x (số C)
+y (H atoms)	y (số H)
+Mr or formula	Mr hoặc công thức
+Mole fraction of A	Phần mol của A
+Yield of step 1	Hiệu suất bước 1
+Yield of step 2	Hiệu suất bước 2
+Yield of step 3	Hiệu suất bước 3
+Yield of step 4	Hiệu suất bước 4
+Overall yield	Hiệu suất chung
+Formula (e: electron)	Công thức (e: electron)
+Reactant	Chất phản ứng
+Mass (m/z)	Khối lượng (m/z)
+Abundance	Độ phổ biến
+Abundances are	Độ phổ biến cho dạng
+Any (heights, ratio)	Bất kì (chiều cao, tỉ lệ)
+Percentages (of 100)	Phần trăm (tổng 100)
+Relative atomic mass	Nguyên tử khối trung bình
+Mr (mass) of the ion	Mr (khối lượng) của ion
+Kinetic energy	Động năng
+Length of tube	Chiều dài ống
+Time of flight	Thời gian bay
+Mass of one ion	Khối lượng một ion
+Atomic (proton) number	Số hiệu nguyên tử (proton)
+Mass number	Số khối
+Charge (2+ is 2)	Điện tích (2+ là 2)
+Charge counted: %s	Điện tích đã tính: %s
+What is heated	Vật được đun nóng
+Water or a solution	Nước hoặc dung dịch
+A calorimeter	Nhiệt lượng kế
+The substance	Chất đó
+Mass heated	Khối lượng được đun
+Its density	Khối lượng riêng của nó
+Specific heat capacity	Nhiệt dung riêng
+Heat capacity	Nhiệt dung
+Change (a fall is -)	Độ thay đổi (giảm là -)
+Power of a heater	Công suất bộ đun
+Time it is on	Thời gian đun
+Heat gained	Nhiệt nhận được
+Mass that reacted	Khối lượng đã phản ứng
+ΔH is for 1 mol of	ΔH tính cho 1 mol
+what reacted	chất đã phản ứng
+water formed	nước tạo thành
+Water from 1 of it	Số nước từ 1 chất đó
+Enthalpy change	Biến thiên enthalpy
+Made	Tạo thành
+Another step's ΔH	ΔH của bước khác
+(optional, + or -)	(nếu có, + hoặc -)
+ΔH of cyclohexene	ΔH của cyclohexene
+Double bonds drawn	Số liên kết đôi đã vẽ
+Expected ΔH	ΔH dự đoán
+expected ΔH	ΔH dự đoán
+ΔH of benzene	ΔH của benzene
+More stable by	Bền hơn
+ΔH of formation	ΔH tạo thành
+Atomisation of metal	Nguyên tử hóa kim loại
+Metal ions in formula	Số ion kim loại
+(from the formula)	(từ công thức)
+Atomisation non-metal	Nguyên tử hóa phi kim
+(1 mol of atoms)	(1 mol nguyên tử)
+(X₂, 2 atoms)	(X₂, 2 nguyên tử)
+Non-metal ions in it	Số ion phi kim
+X ions	Số ion X
+Lattice enthalpy of	Enthalpy mạng lưới theo
+formation (-)	sự tạo thành (-)
+dissociation (+)	sự phân li (+)
+Lattice enthalpy	Enthalpy mạng lưới
+ΔH of solution	ΔH hòa tan
+Hydration, + ion	Hydrate hóa ion +
+Hydration, - ion	Hydrate hóa ion -
+ΔG, or any other	ΔG, hoặc giá trị khác
+T where it is just feasible	T bắt đầu tự xảy ra
+Enthalpy change ΔH	Biến thiên enthalpy ΔH
+Entropy change ΔS	Biến thiên entropy ΔS
+Gibbs change ΔG	Biến thiên Gibbs ΔG
+(empty: only ΔH, ΔS)	(để trống: chỉ ΔH, ΔS)
+T at point 1	T tại điểm 1
+ΔG at point 1	ΔG tại điểm 1
+T at point 2	T tại điểm 2
+ΔG at point 2	ΔG tại điểm 2
+Gradient of the line	Hệ số góc đường thẳng
+ΔH (the intercept)	ΔH (tung độ gốc)
+ΔS (minus gradient)	ΔS (trừ hệ số góc)
+Rate constant k	Hằng số tốc độ k
+Concentration of A	Nồng độ A
+Order for A	Bậc theo A
+Concentration of B	Nồng độ B
+Order for B	Bậc theo B
+Concentration of C	Nồng độ C
+Order for C	Bậc theo C
+New rate is x times	Tốc độ mới gấp x lần
+(only [A] changes)	(chỉ [A] thay đổi)
+Arrhenius constant A	Hằng số Arrhenius A
+Activation energy Ea	Năng lượng hoạt hóa Ea
+Temperature 1	Nhiệt độ 1
+Temperature 2	Nhiệt độ 2
+The graph is	Đồ thị là
+ln k against 1/T	ln k theo 1/T
+Use two points of it	Dùng hai điểm trên đó
+Gradient (- sign)	Hệ số góc (dấu -)
+1/T at point 1	1/T tại điểm 1
+1/T at point 2	1/T tại điểm 2
+Intercept (ln A)	Tung độ gốc (ln A)
+Second column is	Cột thứ hai là
+Time at point 1	Thời gian tại điểm 1
+Value at point 1	Giá trị tại điểm 1
+Time at point 2	Thời gian tại điểm 2
+Value at point 2	Giá trị tại điểm 2
+Gradient of tangent	Hệ số góc tiếp tuyến
+At start	Lúc đầu
+At equil	Lúc cân bằng
+The table is in	Bảng tính bằng
+Table in terms of x	Bảng theo x
+x is the change	x là độ thay đổi
+x mol of A at equil	x mol A lúc cân bằng
+x mol of B at equil	x mol B lúc cân bằng
+x mol of C at equil	x mol C lúc cân bằng
+x mol of D at equil	x mol D lúc cân bằng
+x mol of E at equil	x mol E lúc cân bằng
+partial pressures	áp suất riêng phần
+Pressures are in	Áp suất tính bằng
+K given	K đã cho
+Its unit	Đơn vị của nó
+The new equation is	Phương trình mới
+the same way round	cùng chiều
+with its numbers ×	có các hệ số nhân với ×
+E of right electrode	E điện cực phải
+(reduced, + side)	(bị khử, cực +)
+E of left electrode	E điện cực trái
+(oxidised, - side)	(bị oxi hóa, cực -)
+EMF of the cell	Sức điện động của pin
+Oxidised	Bị oxi hóa
+Reduced	Bị khử
+(if diluted)	(nếu pha loãng)
+Concentration of acid	Nồng độ acid
+H⁺ per acid (H₂SO₄ 2)	H⁺ mỗi acid (H₂SO₄ 2)
+H⁺ per acid	H⁺ mỗi acid
+H⁺ from each acid: %s (H₂SO₄ has 2)	Số H⁺ từ mỗi acid: %s (H₂SO₄ có 2)
+Concentration of base	Nồng độ base
+OH⁻ per base (M(OH)₂ 2)	OH⁻ mỗi base (M(OH)₂ 2)
+OH⁻ per base	OH⁻ mỗi base
+OH⁻ from each base: %s (Ba(OH)₂ has 2)	Số OH⁻ từ mỗi base: %s (Ba(OH)₂ có 2)
+Mass of acid	Khối lượng acid
+(if by mass)	(nếu theo khối lượng)
+Mr of acid	Mr của acid
+Concentration [HA]	Nồng độ [HA]
+Conc. of weak acid	Nồng độ acid yếu
+Volume of acid	Thể tích acid
+Moles of weak acid	Số mol acid yếu
+Conc. of salt	Nồng độ muối
+Volume of salt	Thể tích muối
+Mass of salt	Khối lượng muối
+Mr of salt	Mr của muối
+Moles of salt	Số mol muối
+Conc. of alkali added	Nồng độ kiềm thêm vào
+Its volume	Thể tích của nó
+Mass of alkali added	Khối lượng kiềm thêm vào
+Mr of alkali	Mr của kiềm
+Moles OH⁻ added	Số mol OH⁻ thêm vào
+Moles H⁺ added	Số mol H⁺ thêm vào
+HA in the buffer	HA trong dung dịch đệm
+A⁻ in the buffer	A⁻ trong dung dịch đệm
+Conc. of strong acid	Nồng độ acid mạnh
+Conc. of strong base	Nồng độ base mạnh
+Volume of base	Thể tích base
+Acid in the flask	Acid trong bình
+Conc. of acid	Nồng độ acid
+Base in the burette	Base trong burette
+Weak (as ammonia)	Yếu (như ammonia)
+Conc. of base	Nồng độ base
+Volume added	Thể tích thêm vào
+(empty: the main points)	(để trống: các điểm chính)
+Energy change ΔE	Độ biến thiên năng lượng ΔE
+Wavelength	Bước sóng
+Energy for 1 mol	Năng lượng cho 1 mol
+Planck constant h	Hằng số Planck h
+Speed of light c	Tốc độ ánh sáng c
+Conc. at point 1	Nồng độ tại điểm 1
+Absorbance at point 1	Độ hấp thụ tại điểm 1
+Conc. at point 2	Nồng độ tại điểm 2
+Absorbance at point 2	Độ hấp thụ tại điểm 2
+Absorbance, sample	Độ hấp thụ của mẫu
+Conc. of the sample	Nồng độ của mẫu
+Precise Mr	Mr chính xác
+Precise Ar of H	Ar chính xác của H
+Precise Ar of C	Ar chính xác của C
+Precise Ar of N	Ar chính xác của N
+Precise Ar of O	Ar chính xác của O
+Reacting Mass, Yield	Khối lượng, hiệu suất
+Limiting Reactant	Chất phản ứng hết
+Titration	Chuẩn độ
+Back Titration	Chuẩn độ ngược
+Mean Titre	Thể tích trung bình
+Dilution	Pha loãng
+Ideal Gas pV=nRT	Khí lí tưởng pV=nRT
+Gas Volume (24 dm³)	Thể tích khí (24 dm³)
+1 mol of any gas is 24 dm³ at 20 °C and 1 atmosphere (GCSE)	1 mol khí bất kì là 24 dm³ ở 20 °C và 1 atm (GCSE)
+Gas Volume	Thể tích khí
+Reacting Gas Volumes	Tỉ lệ thể tích khí
+CxHy from Gas Volumes	CxHy từ thể tích khí
+Combustion Analysis	Phân tích đốt cháy
+Empirical Formula	CT đơn giản nhất
+Molecular Formula	Công thức phân tử
+n or M in a Formula	Tìm n hoặc M
+Mr from a Formula	Mr từ công thức
+Overall Yield	Hiệu suất chung
+Each step's yield is a part of the one before: multiply them	Hiệu suất mỗi bước tính trên bước trước: nhân chúng với nhau
+Mole Fraction	Phần mol
+Atom Economy	Hiệu suất nguyên tử
+Balance an Equation	Cân bằng phương trình
+Readings: 2 for a difference (a titre, a temperature change, a mass by difference), 1 for one reading or a total uncertainty	Số lần đọc: 2 cho một hiệu (thể tích chuẩn độ, độ thay đổi nhiệt độ, khối lượng tính bằng hiệu), 1 cho một lần đọc hoặc sai số tổng
+An uncertainty and its value in the same unit	Sai số và giá trị của nó cùng đơn vị
+Two pieces of apparatus: fill in the 2nd, the percentages are added	Hai dụng cụ: hãy điền dụng cụ thứ 2, các phần trăm được cộng lại
+Result: the uncertainty in what was worked out from it	Kết quả: sai số của đại lượng tính được
+Relative Atomic Mass	Nguyên tử khối TB
+Time of Flight	Thời gian bay
+KE=mv²/2 with m in kg, v=d/t	KE=mv²/2 với m tính bằng kg, v=d/t
+Protons and Electrons	Proton và electron
+Protons, Electrons	Proton, electron
+Finds every formula of C, H, N and O with this Mr	Tìm mọi công thức gồm C, H, N và O có Mr này
+Use the precise Ar the question gives	Hãy dùng Ar chính xác mà đề cho
+Calorimetry q=mcΔT	Đo nhiệt q=mcΔT
+Hess: Formation Data	Hess: nhiệt tạo thành
+One substance in a row, OK on Side changes it	Mỗi dòng một chất, OK ở cột Vế để đổi vế
+An element's enthalpy of formation is 0	Enthalpy tạo thành của đơn chất là 0
+Leave one value empty to find it, with ΔH filled in	Để trống một giá trị để tìm nó, khi đã điền ΔH
+Hess: Formation	Hess: tạo thành
+Hess: Combustion Data	Hess: nhiệt đốt cháy
+CO₂, H₂O and O₂ are 0	CO₂, H₂O và O₂ là 0
+Hess: Combustion	Hess: đốt cháy
+Hess: Same Products	Hess: cùng sản phẩm
+Bond Enthalpies	Enthalpy liên kết
+One kind of bond in a row: how many, and its enthalpy	Mỗi dòng một loại liên kết: số lượng và enthalpy của nó
+Broken: in the reactants. Made: in the products	Phá vỡ: ở chất phản ứng. Tạo thành: ở sản phẩm
+Atomisation (6 C atoms: 6 and its value) or vaporisation of a reactant takes heat in: put it with Broken. A product that condenses: with Made	Sự nguyên tử hóa (6 nguyên tử C: 6 và giá trị của nó) hoặc sự hóa hơi của chất phản ứng thu nhiệt: ghi vào Phá vỡ. Sản phẩm ngưng tụ: ghi vào Tạo thành
+Another step of the cycle: its ΔH the way the arrow goes, + or -	Bước khác của chu trình: ΔH của nó theo chiều mũi tên, + hoặc -
+Stability of Benzene	Độ bền của benzene
+Born-Haber Cycle	Chu trình Born-Haber
+Enthalpy of Solution	Enthalpy hòa tan
+The - ion's hydration is for one ion: CaBr₂ has 2	Hydrate hóa ion - tính cho một ion: CaBr₂ có 2
+Solution Enthalpy	Enthalpy hòa tan
+Entropy Change	Biến thiên entropy
+Gibbs Free Energy	Năng lượng Gibbs
+Feasible when ΔG is 0 or less	Tự xảy ra khi ΔG bằng 0 hoặc nhỏ hơn
+Gibbs from a Table	Gibbs từ bảng
+One substance in a row with its ΔfH and S	Mỗi dòng một chất với ΔfH và S của nó
+OK on Side changes it	OK ở cột Vế để đổi vế
+ΔG Against T Graph	Đồ thị ΔG theo T
+ΔG=ΔH-TΔS is y=c+mx: the gradient is -ΔS, the intercept at T=0 is ΔH	ΔG=ΔH-TΔS là y=c+mx: hệ số góc là -ΔS, tung độ gốc tại T=0 là ΔH
+Rate Equation	Phương trình tốc độ
+rate=k[A]¹[B]²: set each order first	v=k[A]¹[B]²: hãy đặt từng bậc trước
+The rate changes and one concentration does: call it A, with the one before	Tốc độ thay đổi khi một nồng độ thay đổi: gọi chất đó là A, với nồng độ trước
+The unit of k comes with the answer	Đơn vị của k đi kèm đáp án
+Orders from Rates	Tìm bậc phản ứng
+One experiment in a row. Leave a column empty if it is not there	Mỗi dòng một thí nghiệm. Để trống cột không có
+One value may be empty in a row: it is found	Mỗi dòng có thể để trống một giá trị: nó sẽ được tìm
+Rate from a Graph	Tốc độ từ đồ thị
+Two points far apart on the tangent or the straight line	Hai điểm xa nhau trên tiếp tuyến hoặc đường thẳng
+Arrhenius Equation	Pt Arrhenius
+A has the unit of k: change it with LEFT and RIGHT	A có đơn vị của k: đổi bằng LEFT và RIGHT
+Arrhenius: Two k	Arrhenius: hai k
+ln k Graph: Gradient	Đồ thị ln k: hệ số góc
+ln k=-Ea/R×1/T+ln A: gradient -Ea/R, intercept ln A	ln k=-Ea/R×1/T+ln A: hệ số góc -Ea/R, tung độ gốc ln A
+ln k Gradient	Hệ số góc ln k
+ln k Graph: Data	Đồ thị ln k: số liệu
+K of Another Equation	K của phương trình khác
+Halved equation: 0.5	Phương trình chia đôi: 0.5
+Its unit: kPa⁻² is kPa to the power -2	Đơn vị của nó: kPa⁻² là kPa mũ -2
+K of New Equation	K phương trình mới
+pH and [H⁺]	pH và [H⁺]
+pH of a Strong Acid	pH của acid mạnh
+pH of Strong Acid	pH acid mạnh
+pH of a Strong Base	pH của base mạnh
+Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw là 1.00×10⁻¹⁴ ở 25 °C: hãy gõ số của đề nếu đề cho
+pH of Strong Base	pH base mạnh
+Kw of Pure Water	Kw của nước
+In pure water [H⁺]=[OH⁻]	Trong nước tinh khiết [H⁺]=[OH⁻]
+Weak Acid: Ka, pH	Acid yếu: Ka, pH
+Half-equivalence of a titration: pH=pKa	Điểm nửa tương đương khi chuẩn độ: pH=pKa
+Buffer	Dung dịch đệm
+Strong Acid + Base	Acid + base mạnh
+Titration Curve	Đường chuẩn độ
+Cell EMF	Sức điện động của pin
+EMF=E(right)-E(left). The more positive electrode is reduced	EMF=E(phải)-E(trái). Điện cực dương hơn bị khử
+Cell from Half-Cells	Pin từ hai nửa pin
+Oxidation State	Số oxi hóa
+Complexes: Cr(NH3)6^3+. NH₃, H₂O and CO count 0, Cl and CN -1	Phức chất: Cr(NH3)6^3+. NH₃, H₂O và CO tính 0, Cl và CN tính -1
+A charge: ^ then 2- (Cr₂O\xe5\xd7²⁻ is Cr2O7^2-)	Điện tích: ^ rồi 2- (Cr₂O\xe5\xd7²⁻ là Cr2O7^2-)
+Colour: ΔE=hf	Màu sắc: ΔE=hf
+Conc. from Absorbance	Nồng độ, độ hấp thụ
+Two points far apart on the calibration line, 0 and 0 if it goes through the origin	Hai điểm xa nhau trên đường chuẩn, 0 và 0 nếu nó đi qua gốc tọa độ
+Absorbance, Conc	Độ hấp thụ, nồng độ
+Choose for me	Chọn giúp tôi
+Completing the square	Hoàn thành bình phương
+Any number	Số bất kì
+Positive (a length)	Dương (một độ dài)
+The letter is	Chữ đó là
+A whole number	Số nguyên
+Arithmetic (linear)	Cấp số cộng
+Fibonacci: add last two	Fibonacci: cộng hai số trước
+The first is	Số đầu tiên là
+Values after it	Các giá trị sau nó
+(until they settle)	(đến khi ổn định)
+Until the same to	Đến khi giống nhau tới
+Its lengths	Các độ dài của nó
+(with commas)	(có dấu phẩy)
+They	Chúng
+Are equal	Bằng nhau
+Add up to	Có tổng là
+1st is more by	Số 1 lớn hơn một khoảng
+1st is ... times 2nd	Số 1 bằng ... lần số 2
+Have the mean	Có trung bình là
+1st is more than 2nd by	Số 1 lớn hơn số 2 là
+Multiply to	Có tích là
+Positive	Dương
+The numbers are	Các số là
+Consecutive	Liên tiếp
+Consecutive even	Chẵn liên tiếp
+Consecutive odd	Lẻ liên tiếp
+A gap apart	Cách nhau một khoảng
+Consecutive triangular	Tam giác liên tiếp
+Any two even	Hai số chẵn bất kì
+Any two odd	Hai số lẻ bất kì
+One even, one odd	Một chẵn, một lẻ
+In n already	Đã viết theo n
+Gap	Khoảng cách
+Prove it is	Chứng minh nó là
+A multiple of	Bội của
+A square number	Số chính phương
+Always positive	Luôn dương
+Multiple of	Bội của số
+Parallel to it	Song song với nó
+At right angles to it	Vuông góc với nó
+Another, compare them	Đường khác, so sánh
+Distance and time	Quãng đường và thời gian
+Speed and time	Tốc độ và thời gian
+Another graph	Đồ thị khác
+Gradient at a point	Hệ số góc tại một điểm
+Average rate of change	Tốc độ thay đổi trung bình
+Area under it	Diện tích dưới đồ thị
+Width of each strip	Độ rộng mỗi dải
+Heights at the strips	Chiều cao tại các dải
+The curve bends	Đường cong uốn
+(not asked)	(không hỏi)
+Over, like a hill	Lồi lên, như ngọn đồi
+Up, like a cup	Lõm xuống, như cái chén
+Solve an Equation	Giải phương trình
+Two Equations	Hệ hai phương trình
+Iteration, Next Term	Phép lặp, số tiếp theo
+Letters from Points	Tìm chữ từ các điểm
+litres per s (m)	lít mỗi giây (m)
+litres per min (m)	lít mỗi phút (m)
+litres per h (m)	lít mỗi giờ (m)
+side facing the angle	cạnh đối của góc
+side next to the angle	cạnh kề của góc
+Sides to the nearest	Các cạnh làm tròn đến
+(empty: exact)	(để trống: chính xác)
+Shared side in 1st	Cạnh chung ở hình 1
+Shared side in 2nd	Cạnh chung ở hình 2
+Side a	Cạnh a
+Angle A, facing a	Góc A, đối diện a
+Side b	Cạnh b
+Angle B, facing b	Góc B, đối diện b
+Third angle C	Góc thứ ba C
+Angle to find is	Góc cần tìm là
+Acute (under 90°)	Nhọn (dưới 90°)
+Obtuse (over 90°)	Tù (trên 90°)
+Angle between them	Góc xen giữa
+Sides a and b are	Các cạnh a và b
+Not said	Không cho biết
+Equal (isosceles)	Bằng nhau (cân)
+Third side, facing C	Cạnh thứ ba, đối diện C
+Cuboid or wedge	Hình hộp hoặc hình nêm
+Pyramid	Hình chóp
+Prism (tent shape)	Lăng trụ (dạng lều)
+Length of base	Chiều dài đáy
+Width of base	Chiều rộng đáy
+Height	Chiều cao
+Diagonal of base	Đường chéo đáy
+Corner to corner	Đường chéo của hình
+Sloping edge	Cạnh bên xiên
+AP : PB, 1st number	AP : PB, số thứ nhất
+(empty: a corner)	(để trống: một đỉnh)
+Along the base	Dọc theo đáy
+Length of the line	Độ dài đoạn thẳng
+Along to P	Dọc đến P
+Half the width	Nửa chiều rộng
+Half the diagonal	Nửa đường chéo
+Angle with the base	Góc với đáy
+Angle with upright edge	Góc với cạnh đứng
+Diagonal of side l, h	Đường chéo mặt l, h
+above the length	trên chiều dài
+Angle in the base	Góc ở đáy
+from l to the diagonal	từ l đến đường chéo
+Triangles	Các tam giác
+(ABC, DEF: in order)	(ABC, DEF: đúng thứ tự)
+Side: letters 1, 2	Cạnh: chữ 1, 2
+Side: letters 2, 3	Cạnh: chữ 2, 3
+Side: letters 1, 3	Cạnh: chữ 1, 3
+Angle at letter 1	Góc ở chữ 1
+Angle at letter 2	Góc ở chữ 2
+Angle at letter 3	Góc ở chữ 3
+Number of sides	Số cạnh
+Exterior angle	Góc ngoài
+Interior angle	Góc trong
+Sum of interior angles	Tổng các góc trong
+Number of x	Số lần x
+They are	Các góc đó
+In a triangle	Trong tam giác
+On a straight line	Trên đường thẳng
+In a quadrilateral	Trong tứ giác
+Around a point	Quanh một điểm
+In a pentagon	Trong ngũ giác
+In a hexagon	Trong lục giác
+Co-interior	Trong cùng phía
+Equal	Bằng nhau
+You are given	Đề cho
+Angle at centre	Góc ở tâm
+Angle at the edge	Góc nội tiếp
+Angle in semicircle	Góc nội tiếp nửa đường tròn
+Cyclic quadrilateral	Tứ giác nội tiếp
+Tangent, radius	Tiếp tuyến, bán kính
+Two tangents	Hai tiếp tuyến
+Tangent, chord	Tiếp tuyến, dây cung
+Cyclic, sides meet	Tứ giác nội tiếp, hai cạnh gặp nhau
+if given	nếu có
+Angle where they meet	Góc ở chỗ gặp nhau
+The angle is	Góc đó
+Outside the circle	Ngoài đường tròn
+To the diameter AC	Với đường kính AC
+(if you like: see Notes)	(nếu muốn: xem Ghi chú)
+O%s and O%s are radii, so the triangle is isosceles: base angles are equal	O%s và O%s là bán kính, nên tam giác cân: hai góc ở đáy bằng nhau
+Between radius and chord	Giữa bán kính và dây
+The angle in a semicircle is 90°	Góc nội tiếp chắn nửa đường tròn là 90°
+Angle facing the diameter	Góc đối diện đường kính
+Third angle	Góc thứ ba
+Tangents from a point to a circle are equal, so that triangle is isosceles	Hai tiếp tuyến cắt nhau tại một điểm thì bằng nhau, nên tam giác đó cân
+Between tangent and chord	Giữa tiếp tuyến và dây
+Alternate segment theorem: the angle between a tangent and a chord is equal to the angle in the alternate segment	Góc tạo bởi tia tiếp tuyến và dây cung bằng góc nội tiếp chắn cung đó
+In the alternate segment	Góc nội tiếp chắn cung đó
+Angles in a triangle add up to 180° (A, C and E)	Tổng các góc của tam giác bằng 180° (A, C và E)
+Bearing of A to B	Góc phương vị từ A đến B
+How far N, S, E, W	Về phía N, S, E, W
+B from both A and C	B từ cả A và C
+Bearing	Góc phương vị
+North or south	Bắc hay nam
+North	Bắc
+South	Nam
+East or west	Đông hay tây
+East	Đông
+West	Tây
+Its distance	Khoảng cách của nó
+B from A is	B ở hướng nào từ A
+Distance A to B	Khoảng cách A đến B
+B from C is	B ở hướng nào từ C
+Distance C to B	Khoảng cách C đến B
+The 2nd line starts	Đường thứ 2 bắt đầu
+at A too: A to C	cũng tại A: A đến C
+A to B: distance	A đến B: khoảng cách
+A to B: bearing	A đến B: phương vị
+Then to C: distance	Rồi đến C: khoảng cách
+Then to C: bearing	Rồi đến C: phương vị
+Angle at the centre	Góc ở tâm
+Area of sector	Diện tích hình quạt
+Perimeter of sector	Chu vi hình quạt
+Area of segment	Diện tích viên phân
+Volume poured in	Thể tích đổ vào
+Percentage full	Đầy bao nhiêu phần trăm
+How many of them	Có bao nhiêu cái
+Curved surface area	Diện tích xung quanh
+Total surface area	Diện tích toàn phần
+Vertical height	Chiều cao
+Slant height	Đường sinh
+Hemisphere	Nửa hình cầu
+End (cross section)	Đáy (mặt cắt)
+Rectangle: cuboid	Chữ nhật: hình hộp
+Trapezium	Hình thang
+Area known	Đã biết diện tích
+Square: cube	Vuông: lập phương
+Regular polygon	Đa giác đều
+Its number of sides	Số cạnh của nó
+Width, base or side	Chiều rộng, đáy hoặc cạnh
+Its parallel side	Cạnh đáy kia
+Height of the end	Chiều cao của đáy
+Area of the end	Diện tích đáy
+Perimeter of the end	Chu vi đáy
+for the surface	để tính mặt ngoài
+Length of the prism	Chiều dài lăng trụ
+All edges together	Tổng các cạnh
+Side of base	Cạnh đáy
+Other side	Cạnh kia
+Area of base	Diện tích đáy
+Height of a side face	Trung đoạn
+Cut from a	Cắt ra từ
+Pyramid, square base	Hình chóp đáy vuông
+Large radius (base)	Bán kính lớn (đáy)
+Small radius (top)	Bán kính nhỏ (trên)
+Large side (base)	Cạnh lớn (đáy)
+Small side (top)	Cạnh nhỏ (trên)
+Height, large solid	Chiều cao, hình lớn
+Height, small solid	Chiều cao, hình nhỏ
+Height of frustum	Chiều cao hình cụt
+Slant, large cone	Đường sinh, nón lớn
+Slant, small cone	Đường sinh, nón nhỏ
+Volume of frustum	Thể tích hình cụt
+Hemisphere cut out: r	Nửa cầu khoét ra: r
+radius (empty: none)	bán kính (để trống: không có)
+Volume left	Thể tích còn lại
+Solids	Các hình khối
+Cone, hemisphere	Nón, nửa cầu
+Cylinder, hemisphere	Trụ, nửa cầu
+Cylinder, cone	Trụ, nón
+Height of the cone	Chiều cao hình nón
+Height of the cylinder	Chiều cao hình trụ
+Total height	Tổng chiều cao
+Triangular prism	Lăng trụ tam giác
+Small boxes in a box	Hộp nhỏ xếp vào hộp lớn
+Ratio: edge a	Tỉ lệ: cạnh a
+Edge b	Cạnh b
+Edge c, longest side	Cạnh c, dài nhất
+Large box: its edges	Hộp lớn: các cạnh
+Small box: its edges	Hộp nhỏ: các cạnh
+Parallelogram	Hình bình hành
+Base or length	Đáy hoặc chiều dài
+Height or width	Cao hoặc chiều rộng
+The last one is	Hình cuối
+Cut out	Bị cắt đi
+Joined along	Ghép dọc theo
+(the shared side)	(cạnh chung)
+Parts of a circle	Các phần đường tròn
+All round them	Vòng quanh tất cả
+Arc only	Chỉ cung tròn
+One bag, tin covers	Một bao, hộp phủ được
+Price of one	Giá một cái
+Shape A	Hình A
+Shape B	Hình B
+Shape C	Hình C
+Length on drawing (cm)	Độ dài bản vẽ (cm)
+Real length	Độ dài thật
+Area on drawing (cm²)	Diện tích bản vẽ (cm²)
+Real area	Diện tích thật
+Scale factor	Tỉ số đồng dạng
+90° anticlockwise	90° ngược chiều kim đồng hồ
+90° clockwise	90° cùng chiều kim đồng hồ
+Image x	x của ảnh
+Image y	y của ảnh
+How many	Bao nhiêu
+The new line is	Đường thẳng mới
+At right angles	Vuông góc
+Gradient of 1st line	Hệ số góc đường thứ 1
+An increase	Tăng
+A decrease	Giảm
+Original amount	Số ban đầu
+New amount	Số mới
+Whole amount (100 %)	Toàn bộ (100 %)
+(after "of")	(sau chữ "của")
+Another % of the whole	% khác của toàn bộ
+Then % of that part	Rồi % của phần đó
+Then multiply by	Rồi nhân với
+Years	Số năm
+Then + or -	Rồi + hoặc -
+Increase	Tăng
+Decrease	Giảm
+End value	Giá trị cuối
+Start value	Giá trị đầu
+Percentage rate	Tỉ lệ phần trăm
+How many years	Bao nhiêu năm
+And after (years)	Và sau (năm)
+A rate like 1.13 is	Tỉ lệ kiểu 1.13 là
+a percentage: 1.13 %	phần trăm: 1.13 %
+the multiplier: x1.13	hệ số nhân: x1.13
+Amount invested	Số tiền gửi
+Rate each year	Lãi suất mỗi năm
+Total at the end	Tổng lúc cuối
+Salary (income)	Lương (thu nhập)
+Salary	Lương
+Tax: 0 % of the first	Thuế: 0 % của phần đầu
+Tax: % of the rest	Thuế: % phần còn lại
+Tax paid	Thuế đã nộp
+2nd: 0 % of the first	Người 2: 0 % của phần đầu
+2nd: % of the rest	Người 2: % phần còn lại
+2nd: paid	Người 2: đã nộp
+Income Tax	Thuế thu nhập
+The total	Tổng
+The 1st share	Phần thứ 1
+The 2nd share	Phần thứ 2
+The 3rd share	Phần thứ 3
+The 4th share	Phần thứ 4
+Difference, 1st and 2nd	Hiệu của phần 1 và 2
+Difference, 1st and 3rd	Hiệu của phần 1 và 3
+Difference, 2nd and 3rd	Hiệu của phần 2 và 3
+That amount	Số lượng đó
+Only % of it shared	Chỉ chia % của nó
+(all of it)	(tất cả)
+Each share split by	Mỗi phần chia tiếp theo
+(not split)	(không chia)
+1st: fraction of total	1: phân số của tổng
+2nd: fraction of total	2: phân số của tổng
+1st part's number	Số của phần 1
+2nd part's number	Số của phần 2
+3rd part's number	Số của phần 3
+In ratio	Theo tỉ lệ
+Price each	Giá mỗi cái
+How many altogether	Tất cả có bao nhiêu
+Price of everything	Giá của tất cả
+Who gives	Ai cho
+What part of theirs	Cho bao nhiêu phần
+Then part of the rest	Rồi phần của số còn lại
+The scale is given as	Tỉ lệ cho dạng
+On the map (drawing)	Trên bản đồ (bản vẽ)
+Ratio after a Change	Tỉ lệ sau thay đổi
+Ratio, Price, Total	Tỉ lệ, giá, tổng
+Ratio, then One Gives	Tỉ lệ, rồi cho bớt
+Map Scale	Tỉ lệ bản đồ
+directly prop	tỉ lệ thuận
+inversely prop	tỉ lệ nghịch
+x² (x squared)	x² (x bình phương)
+x³ (x cubed)	x³ (x lập phương)
+√x (square root)	√x (căn bậc hai)
+cube root of x	căn bậc ba của x
+Constant k	Hằng số k
+New x	x mới
+or x changes by %	hoặc x thay đổi %
+People (or machines)	Số người (hoặc máy)
+Time they take	Thời gian làm
+Hours each day	Số giờ mỗi ngày
+Amount they do	Lượng việc
+(1 job)	(1 công việc)
+New number of people	Số người mới
+New hours each day	Số giờ mới mỗi ngày
+(the same)	(như cũ)
+% off	% giảm
+Workers and Time	Số người, thời gian
+Average speed	Tốc độ trung bình
+Density of it all	Khối lượng riêng chung
+Pressure of it all	Áp suất chung
+Rate of it all	Tốc độ chung
+And then	Rồi tiếp
+Leaves at (24 h)	Khởi hành lúc (24 h)
+Density of the mix	Khối lượng riêng hỗn hợp
+Face: length	Mặt: chiều dài
+Face: width	Mặt: chiều rộng
+Rate is in	Tốc độ tính bằng
+as the amount	như lượng
+Pressure, Force, Area	Áp suất, lực, S
+Population Density	Mật độ dân số
+Rate: Flow, Pay, Work	Tốc độ: chảy, lương
+Two Pressures, Ratios	Hai áp suất, tỉ số
+Two Densities, Ratios	Hai KLR, tỉ số
+Two Speeds, Ratios	Hai tốc độ, tỉ số
+Rounded value	Giá trị làm tròn
+the number itself	chính số đó
+its square root	căn bậc hai của nó
+its cube root	căn bậc ba của nó
+(ALPHA for letters)	(ALPHA để gõ chữ)
+Answer in	Đáp án bằng
+(as typed)	(như đã gõ)
+Round each number to	Làm tròn mỗi số đến
+the nearest whole number	số nguyên gần nhất
+Number or calculation	Số hoặc phép tính
+Rounded to (s.f.)	Làm tròn đến (c.s.c.n.)
+(not rounded)	(không làm tròn)
+Digits before the dots	Các chữ số trước chu kì
+(0.1 for 0.12323...)	(0.1 với 0.12323...)
+Digits that recur	Chu kì
+(23 for 0.12323...)	(23 với 0.12323...)
+HCF, if given	ƯCLN, nếu cho
+LCM, if given	BCNN, nếu cho
+Each choice is	Mỗi lần chọn
+of a different kind	một loại khác nhau
+same kind, repeats	cùng loại, được lặp
+same kind, no repeats	cùng loại, không lặp
+a pair, any order	một cặp, không thứ tự
+1st: how many	1: có bao nhiêu
+2nd: how many	2: có bao nhiêu
+3rd: how many	3: có bao nhiêu
+4th: how many	4: có bao nhiêu
+5th: how many	5: có bao nhiêu
+How many to choose from	Chọn từ bao nhiêu
+How many are chosen	Chọn bao nhiêu
+(taken away)	(bớt đi)
+(10 for 10²)	(10 với 10²)
+Top, times: power	Tử, nhân: số mũ
+Bottom, times: power	Mẫu, nhân: số mũ
+Then all of it	Rồi tất cả
+Power outside	Số mũ bên ngoài
+Bounds of a Formula	Cận của công thức
+Recurring Decimal	Số thập phân tuần hoàn
+Powers of One Base	Lũy thừa cùng cơ số
+Convert Units	Đổi đơn vị
+Wanted	Cần tìm
+The table is	Bảng là
+A ratio	Một tỉ lệ
+Total in the bag	Tổng số trong túi
+(the table's)	(của bảng)
+How many are picked	Lấy ra bao nhiêu
+n times	n lần
+Put back each time	Trả lại mỗi lần
+All the same type	Tất cả cùng loại
+All of type A	Tất cả loại A
+All different types	Tất cả khác loại
+At least one A	Ít nhất một A
+The Wanted column	Cột Cần tìm
+At least one of each	Mỗi loại ít nhất một
+Fewer A than B left	Còn lại A ít hơn B
+Even total (B is odd)	Tổng chẵn (B là lẻ)
+Probability, if given	Xác suất, nếu cho
+The tree has	Sơ đồ có
+Two stages	Hai giai đoạn
+Three, all the same	Ba, đều như nhau
+P(first happens)	P(lần 1 xảy ra)
+P(second) if it did	P(lần 2) nếu lần 1 có
+P(second) if not	P(lần 2) nếu lần 1 không
+P(both happen)	P(cả hai xảy ra)
+P(second) altogether	P(lần 2) tính chung
+Number of times	Số lần
+How many in row 1	Có bao nhiêu ở hàng 1
+Times it happened	Số lần xảy ra
+Out of (trials)	Trong số (phép thử)
+Or its probability	Hoặc xác suất của nó
+(rel. frequency)	(tần suất)
+Next time: trials	Lần sau: số phép thử
+Of these, before: times	Trong đó, trước: số lần
+Before: trials	Trước: số phép thử
+Times in a row	Số lần liên tiếp
+If fair: 1 out of	Nếu cân đối: 1 trên
+(a dice: 6)	(xúc xắc: 6)
+Circles	Số vòng
+Two (A, B)	Hai (A, B)
+Three (A, B, C)	Ba (A, B, C)
+Everyone (total)	Tất cả (tổng)
+In no circle	Không thuộc vòng nào
+In A (whole circle)	Thuộc A (cả vòng)
+In B (whole circle)	Thuộc B (cả vòng)
+In C (whole circle)	Thuộc C (cả vòng)
+In both A and B	Thuộc cả A và B
+In all three	Thuộc cả ba
+A and B, not C	A và B, không C
+A and C, not B	A và C, không B
+B and C, not A	B và C, không A
+A and B (C or not)	A và B (kể cả C)
+A and C (B or not)	A và C (kể cả B)
+B and C (A or not)	B và C (kể cả A)
+Only A	Chỉ A
+Only B	Chỉ B
+Only C	Chỉ C
+In A or B or both	Thuộc A hoặc B
+Probability of	Xác suất của
+A and B	A và B
+Not A	Không A
+Not B	Không B
+Not in A	Không thuộc A
+Not in B	Không thuộc B
+In exactly one	Thuộc đúng một
+A and C	A và C
+B and C	B và C
+Not C	Không C
+At least two	Ít nhất hai
+In at least one	Thuộc ít nhất một
+In at least two	Thuộc ít nhất hai
+Not in C	Không thuộc C
+Col. 1	Cột 1
+Col. 2	Cột 2
+Col. 3	Cột 3
+Rows	Số hàng
+2 and a total	2 và một tổng
+3 and a total	3 và một tổng
+Column 2	Cột 2
+Column 3	Cột 3
+Set 1	Tập 1
+Set 2	Tập 2
+Pick	Lấy
+One from each set	Mỗi tập một số
+Two from set 1	Hai từ tập 1
+Two, put back	Hai, có trả lại
+Any number, set 1	Số bất kì, tập 1
+Bigger minus smaller	Lớn trừ nhỏ
+Just the pair	Chỉ xét cặp số
+Result is	Kết quả là
+Exactly	Đúng bằng
+More than	Lớn hơn
+At least	Ít nhất
+Less than	Nhỏ hơn
+At most	Nhiều nhất
+The same	Giống nhau
+Different	Khác nhau
+Games played	Số ván chơi
+Mean, if given	Trung bình, nếu cho
+(find it)	(cần tìm)
+Values missing	Số giá trị thiếu
+Values missing: %s, all the same	Số giá trị thiếu: %s, đều bằng nhau
+or Cumul	hoặc tích lũy
+or Height	hoặc chiều cao
+How many from	Bao nhiêu từ
+If that is n: to	Nếu số đó là n: đến
+All, with others	Tất cả, cùng nhóm khác
+Scale up to	Nhân lên thành
+Angle °	Góc °
+Total number	Tổng số
+Row 1 minus row 2	Hàng 1 trừ hàng 2
+Marked the first time	Đánh dấu lần đầu
+Caught 2nd time	Bắt được lần 2
+Marked among those	Có dấu trong số đó
+Total number there	Tổng số ở đó
+In the group	Trong nhóm
+In the sample	Trong mẫu
+All the groups	Tất cả các nhóm
+(added up)	(cộng lại)
+Sample size	Cỡ mẫu
+Value in base year	Giá trị năm gốc
+Value now	Giá trị hiện nay
+Index number now	Chỉ số hiện nay
+Venn Diagram	Biểu đồ Ven
+Two-Way Table	Bảng hai chiều
+Capture, Recapture	Bắt, đánh dấu, thả
+Stratified Sample	Mẫu phân tầng
+Index Numbers	Chỉ số
+Uncertainty (\xe5\xbe)	Sai số (\xe5\xbe)
+Accepted value	Giá trị được công nhận
+Percentage difference	Phần trăm chênh lệch
+% difference	% chênh lệch
+Reading	Số đọc
+Every reading	Mọi số đọc
+All but the odd one out	Bỏ số đọc bất thường
+Root mean square (rms)	Giá trị hiệu dụng (rms)
+Resolution	Độ chia nhỏ nhất
+(of the instrument)	(của dụng cụ)
+Mean, to find one more	Trung bình, để tìm thêm một số
+(or empty)	(hoặc để trống)
+The values are	Các giá trị được
+multiplied, divided	nhân, chia
+added, subtracted	cộng, trừ
+Number in front	Hệ số đứng trước
+Intercept on y	Tung độ gốc
+Meets the x axis at	Cắt trục x tại
+Speed there (v, s graph)	Tốc độ ở đó (đồ thị v, s)
+Acceleration there	Gia tốc ở đó
+Worst line's gradient	Hệ số góc đường xấu nhất
+(steepest or least steep)	(dốc nhất hoặc ít dốc nhất)
+Gradient's uncertainty	Sai số của hệ số góc
+First, or true value	Giá trị đầu, hoặc đúng
+Second value	Giá trị thứ hai
+Change, difference	Độ thay đổi, hiệu
+Second / first (times)	Thứ hai / thứ nhất (lần)
+(1/x: -1; root: 0.5)	(1/x: -1; căn: 0.5)
+Percentage change of y	Phần trăm thay đổi của y
+The law is	Quy luật là
+Intercept (ln A, log A)	Tung độ gốc (ln A, log A)
+k: the gradient	k: hệ số góc
+(getting less: -)	(giảm dần: -)
+Area from	Diện tích từ
+points on the line	các điểm trên đường
+counted squares	số ô đếm được
+Area, to find one y	Diện tích, để tìm một y
+(leave that y empty)	(để trống y đó)
+Squares counted	Số ô đếm được
+Width of a square	Chiều rộng một ô
+(on the x scale)	(theo trục x)
+Height of a square	Chiều cao một ô
+(on the y scale)	(theo trục y)
+a nucleus	hạt nhân
+an ion	ion
+another particle	hạt khác
+Protons Z	Số proton Z
+Neutrons N	Số neutron N
+Charge of ion, in e	Điện tích ion, theo e
+(such as 2 or -3)	(như 2 hoặc -3)
+Nucleons A	Số nucleon A
+Specific charge	Điện tích riêng
+Field that holds it up	Điện trường giữ nó
+Nucleons A at start	Số nucleon A lúc đầu
+Protons Z at start	Số proton Z lúc đầu
+Alphas emitted	Số hạt alpha phát ra
+Beta minus emitted	Số beta trừ phát ra
+Beta plus or capture	Beta cộng hoặc bắt electron
+Neutrons emitted	Số neutron phát ra
+Nucleons A at end	Số nucleon A lúc cuối
+(to find how many)	(để tìm số hạt)
+Protons Z at end	Số proton Z lúc cuối
+Photon energy	Năng lượng photon
+Voltage of an LED	Điện áp của LED
+(that just lights it)	(vừa đủ sáng)
+Photon momentum	Động lượng photon
+Power of the light	Công suất ánh sáng
+Photons per second	Số photon mỗi giây
+Wavelength of light	Bước sóng ánh sáng
+Frequency of light	Tần số ánh sáng
+Work function φ	Công thoát φ
+Threshold frequency	Tần số giới hạn
+Maximum KE	Động năng cực đại
+Stopping potential	Hiệu điện thế hãm
+Maximum speed	Tốc độ cực đại
+Photocurrent	Dòng quang điện
+Electrons per second	Số electron mỗi giây
+Higher level	Mức cao
+Lower level	Mức thấp
+Energy of the photon	Năng lượng của photon
+Levels, how many	Có bao nhiêu mức
+(to count the lines)	(để đếm số vạch)
+Different photons	Số loại photon
+Particle	Hạt
+Accelerated through	Tăng tốc qua
+Momentum	Động lượng
+de Broglie wavelength	Bước sóng de Broglie
+Annihilation	Hủy cặp
+Pair production	Sinh cặp
+Rest energy of each	Năng lượng nghỉ mỗi hạt
+KE of each particle	Động năng mỗi hạt
+The particles taken at rest	Coi các hạt đứng yên
+Energy of a photon	Năng lượng một photon
+Its frequency	Tần số của nó
+Its wavelength	Bước sóng của nó
+Wave speed	Tốc độ truyền sóng
+Points this far apart	Hai điểm cách nhau
+Phase difference	Độ lệch pha
+Distance travelled	Quãng đường đi được
+Time it takes	Thời gian đi
+Waves in that distance	Số bước sóng trong đó
+You move with it at	Bạn chuyển động với
+(towards it: -)	(lại gần nguồn: -)
+Frequency you meet	Tần số bạn gặp
+Harmonic	Họa âm
+(empty: 1, the first)	(để trống: 1, bậc nhất)
+Harmonic taken: the first (n=1)	Lấy họa âm bậc nhất (n=1)
+Length between ends	Độ dài giữa hai đầu
+Node to next node	Từ nút đến nút kế tiếp
+Mass hung on it	Khối lượng treo vào
+Tension	Lực căng
+Mass of the string	Khối lượng dây
+Its whole length	Chiều dài cả dây
+Mass per unit length	Khối lượng mỗi đơn vị dài
+Slit separation	Khoảng cách hai khe
+Slits to screen	Từ khe đến màn
+Fringe spacing	Khoảng vân
+Width of some fringes	Độ rộng của vài vân
+How many spaces	Bao nhiêu khoảng
+(in that width)	(trong độ rộng đó)
+Between the sources	Giữa hai nguồn
+Straight out, to line	Vuông góc, đến đường
+Along, from the middle	Dọc theo, từ chính giữa
+Path difference	Hiệu đường đi
+Wavelengths in it	Gồm mấy bước sóng
+(1st loud place: 1)	(chỗ to nhất đầu tiên: 1)
+angle, λ or d	góc, λ hoặc d
+how many orders	có bao nhiêu bậc
+Lines	Số vạch
+Slit spacing d	Khoảng cách khe d
+Order n	Bậc n
+(empty: 1)	(để trống: 1)
+Order taken: 1	Lấy bậc: 1
+Angle from the middle	Góc so với vân giữa
+Between the two at n	Giữa hai vân bậc n
+Grating to screen	Từ cách tử đến màn
+Middle to the spot	Từ giữa đến vân
+Same angle: its order	Cùng góc: bậc của nó
+(another colour)	(màu khác)
+Refraction	Khúc xạ
+Critical angle	Góc tới hạn
+Way into a fibre	Đi vào sợi quang
+(empty: 1, air)	(để trống: 1, không khí)
+The other side taken: air (n=1)	Lấy phía bên kia là không khí (n=1)
+Angle of incidence	Góc tới
+Angle of refraction	Góc khúc xạ
+Between the two faces	Góc giữa hai mặt
+Faces at %s° (a fibre: 90°)	Hai mặt tạo góc %s° (sợi quang: 90°)
+Refracted going in	Góc khúc xạ khi vào
+Angle going in, air	Góc tới, ngoài không khí
+Refractive index	Chiết suất
+Speed in it	Tốc độ trong đó
+Wavelength in air	Bước sóng trong không khí
+Wavelength in it	Bước sóng trong đó
+Length of it	Chiều dài của nó
+Time through it	Thời gian đi qua
+The two components	Hai thành phần
+The resultant	Hợp lực
+Size (force, velocity)	Độ lớn (lực, vận tốc)
+Angle to direction 1	Góc với phương 1
+Along direction 1	Theo phương 1
+Force (or velocity)	Lực (hoặc vận tốc)
+Direction / °	Hướng / °
+Turns	Quay
+Force/N	Lực/N
+Angle/°	Góc/°
+Clockwise	Cùng chiều kim đồng hồ
+Anticlock	Ngược chiều
+Length of the beam	Chiều dài thanh
+Its centre of mass at	Trọng tâm của nó tại
+(uniform: the middle)	(đồng chất: chính giữa)
+Weight of the beam	Trọng lượng thanh
+Support 1 at	Điểm tựa 1 tại
+(from the left end)	(từ đầu trái)
+Support 2 at	Điểm tựa 2 tại
+Load on it	Tải trên thanh
+No load but the beam itself	Không có tải, chỉ có thanh
+Load at	Tải đặt tại
+(empty: where it tips)	(để trống: chỗ nó lật)
+Force of support 1	Lực của điểm tựa 1
+Force of support 2	Lực của điểm tựa 2
+Displacement s	Độ dịch chuyển s
+Initial velocity u	Vận tốc đầu u
+(other way: -)	(ngược chiều: -)
+Final velocity v	Vận tốc cuối v
+Acceleration a	Gia tốc a
+(slowing down: -)	(chậm dần: -)
+Time t	Thời gian t
+or: driving force	hoặc: lực kéo
+and braking force, drag	và lực hãm, lực cản
+Angle turned	Góc đã quay
+Angular speed at start	Tốc độ góc lúc đầu
+Angular speed at end	Tốc độ góc lúc cuối
+Angular acceleration	Gia tốc góc
+Moment of inertia	Moment quán tính
+Resultant torque	Moment lực tổng hợp
+or: driving torque	hoặc: moment lực phát động
+Average angular speed	Tốc độ góc trung bình
+Launched	Được ném
+at an angle (up)	xiên góc (lên)
+Launch speed	Tốc độ ném
+Angle above horizontal	Góc trên phương ngang
+Height it falls	Độ cao rơi
+Launch above landing	Chỗ ném cao hơn chỗ rơi
+(empty: 0, level)	(để trống: 0, ngang nhau)
+Lands level with the launch	Rơi xuống ngang chỗ ném
+Time till it lands	Thời gian đến khi chạm đất
+Range (horizontal)	Tầm xa (ngang)
+Time to the top	Thời gian lên cao nhất
+Greatest height	Độ cao lớn nhất
+(above the launch)	(trên chỗ ném)
+Along, to the top	Theo phương ngang, đến đỉnh
+Launch to top, straight	Chỗ ném đến đỉnh, đường thẳng
+Time to some point	Thời gian đến một điểm
+Its height	Độ cao của nó
+Its distance along	Khoảng cách ngang của nó
+Speed when it lands	Tốc độ khi chạm đất
+Angle below horizontal	Góc dưới phương ngang
+Horizontal velocity	Vận tốc ngang
+Vertical at launch	Vận tốc dọc khi ném
+Vertical when it lands	Vận tốc dọc khi chạm đất
+g (or acceleration)	g (hoặc gia tốc)
+Acceleration used: %s m s⁻²	Gia tốc đã dùng: %s m s⁻²
+It moves	Vật chuyển động
+on the level	trên mặt ngang
+down (a down)	đi xuống (a hướng xuống)
+up a slope	lên dốc
+down a slope	xuống dốc
+The pull acts	Lực kéo tác dụng
+the way it moves	cùng chiều chuyển động
+against it, holding back	ngược chiều, giữ lại
+Pull, thrust or lift	Lực kéo, đẩy hoặc nâng
+Friction and drag	Ma sát và lực cản
+No friction or drag taken	Bỏ qua ma sát và lực cản
+Acceleration	Gia tốc
+(steady speed: 0)	(tốc độ đều: 0)
+Slope's angle	Góc nghiêng của dốc
+After it they	Sau đó chúng
+move together	dính vào nhau
+Mass 1	Khối lượng 1
+Velocity 1 before	Vận tốc 1 trước
+(at rest: 0)	(đứng yên: 0)
+Mass 2	Khối lượng 2
+Velocity 2 before	Vận tốc 2 trước
+(opposite way: -)	(ngược chiều: -)
+Velocity 1 after	Vận tốc 1 sau
+Velocity 2 after	Vận tốc 2 sau
+Velocity after	Vận tốc sau
+Kinetic energy before	Động năng trước
+Ek before	Ek trước
+Kinetic energy after	Động năng sau
+Ek after	Ek sau
+Kinetic energy lost	Động năng mất đi
+Percentage lost	Phần trăm mất đi
+% lost	% mất đi
+Speeds	Tốc độ
+as given	như đề cho
+from the heights	tính từ độ cao
+Dropped from	Thả rơi từ
+Bounces to	Nảy lên đến
+Velocity before	Vận tốc trước
+(bounces back: -)	(bật ngược lại: -)
+Change of momentum	Độ biến thiên động lượng
+Time of contact	Thời gian va chạm
+Angle to a line	Góc với một đường
+(for a component)	(để tìm thành phần)
+Momentum along it	Động lượng theo đường đó
+(or empty, no work)	(hoặc trống, không có công)
+Height it goes down	Độ cao đi xuống
+(goes up: -)	(đi lên: -)
+Speed at start	Tốc độ lúc đầu
+Speed at end	Tốc độ lúc cuối
+Work against friction	Công thắng ma sát
+No friction taken	Bỏ qua ma sát
+Potential energy lost	Thế năng mất đi
+Mass lifted	Khối lượng được nâng
+Angle to the motion	Góc với chuyển động
+The force at %s° to the motion	Lực tạo góc %s° với chuyển động
+Work, useful energy	Công, năng lượng có ích
+Useful power	Công suất có ích
+Power put in	Công suất toàn phần
+Energy put in	Năng lượng toàn phần
+Motor's voltage	Điện áp động cơ
+Motor's current	Cường độ dòng động cơ
+any: volume given	bất kì: cho thể tích
+cylinder, wire	hình trụ, dây
+tube (hollow)	ống (rỗng)
+Diameter inside	Đường kính trong
+Thickness	Độ dày
+Pressure of	Áp suất của
+a force on an area	lực trên một diện tích
+a depth of liquid	cột chất lỏng
+Depth	Độ sâu
+Springs	Các lò xo
+equal, in series	giống nhau, nối tiếp
+equal, in parallel	giống nhau, song song
+How many springs	Bao nhiêu lò xo
+(empty: 2)	(để trống: 2)
+Springs taken: 2	Số lò xo đã lấy: 2
+Stiffness of each	Độ cứng mỗi lò xo
+Force (load)	Lực (tải)
+Length at first	Chiều dài ban đầu
+Length stretched	Chiều dài khi giãn
+Extension	Độ giãn
+Stiffness k	Độ cứng k
+Energy stored	Năng lượng dự trữ
+Diameter of wire	Đường kính dây
+Cross-section area	Diện tích tiết diện
+Wires that share it	Số dây cùng chịu lực
+One wire takes the whole load	Một dây chịu toàn bộ tải
+Force in each	Lực trong mỗi dây
+Gradient, F against ΔL	Hệ số góc, F theo ΔL
+Peg it winds on: diameter	Chốt quấn dây: đường kính
+Peg turned by	Chốt quay một góc
+The peg's turn gives the extra extension: add any there was before	Chốt quay làm dây giãn thêm: hãy cộng độ giãn đã có trước đó
+Stress	Ứng suất
+Breaking stress	Ứng suất phá hủy
+Safety factor	Hệ số an toàn
+(2: half of it)	(2: một nửa của nó)
+Strain	Độ biến dạng
+Young modulus	Suất Young
+(in each)	(trong mỗi dây)
+Energy per m³	Năng lượng mỗi m³
+energy per m³	năng lượng mỗi m³
+Young modulus, wire 1	Suất Young, dây 1
+Diameter, wire 1	Đường kính, dây 1
+Young modulus, wire 2	Suất Young, dây 2
+Diameter, wire 2	Đường kính, dây 2
+Force 1 / force 2	Lực 1 / lực 2
+Load on the bar	Tải trên thanh
+The bar itself	Chính thanh đó
+The bar's own weight is left out	Bỏ qua trọng lượng của thanh
+Force in wire 1	Lực trong dây 1
+Force in wire 2	Lực trong dây 2
+Between the wires	Giữa hai dây
+Load from wire 1	Từ dây 1 đến tải
+Voltage (pd)	Điện áp (hiệu điện thế)
+Current	Cường độ dòng điện
+Resistance	Điện trở
+Electrons (or ions)	Số electron (hoặc ion)
+Charge of each, in e	Điện tích mỗi hạt, theo e
+(electrons: 1)	(electron: 1)
+Each carries 1 e, as electrons do. Doubly charged ions: 2	Mỗi hạt mang 1 e như electron. Ion mang điện tích đôi: 2
+Diameter of wire itself	Đường kính của dây
+Coiled: how many turns	Quấn: bao nhiêu vòng
+Coiled: coil's diameter	Quấn: đường kính cuộn
+Voltage across it	Điện áp hai đầu
+Current in it	Dòng điện qua nó
+Gradient, R against L	Hệ số góc, R theo L
+Resistivity	Điện trở suất
+Resistance / Ω	Điện trở / Ω
+They are in	Chúng mắc
+Total resistance	Điện trở tương đương
+(to find another one)	(để tìm một điện trở khác)
+Voltage across all	Điện áp toàn mạch
+(for the currents)	(để tính các dòng điện)
+Supply voltage	Điện áp nguồn
+Other resistor R₁	Điện trở kia R₁
+Output across R₂	Điện áp ra trên R₂
+Internal resistance	Điện trở trong
+The supply taken without internal resistance	Coi nguồn không có điện trở trong
+Output voltage	Điện áp ra
+R₂ changes to	R₂ đổi thành
+Output then	Điện áp ra khi đó
+Change of output	Độ thay đổi điện áp ra
+that, % of the supply	số đó, % của nguồn
+% of the supply	% của nguồn
+one, or the battery	một, hoặc cả bộ pin
+How many cells	Bao nhiêu pin
+Cells taken: 2	Số pin đã lấy: 2
+Emf of each	Suất điện động mỗi pin
+Resistance in each	Điện trở trong mỗi pin
+Emf	Suất điện động
+Terminal pd	Hiệu điện thế mạch ngoài
+Lost volts	Độ giảm thế trong nguồn
+External resistance	Điện trở ngoài
+Power in R	Công suất ở R
+Terminal pd, 1st	Điện áp ngoài, lần 1
+Current, 1st	Dòng điện, lần 1
+External R, 1st	R ngoài, lần 1
+Terminal pd, 2nd	Điện áp ngoài, lần 2
+Current, 2nd	Dòng điện, lần 2
+External R, 2nd	R ngoài, lần 2
+LED or Zener voltage	Điện áp LED hoặc Zener
+Voltage across R	Điện áp trên R
+Series resistor R	Điện trở nối tiếp R
+Resistance there already	Điện trở đã có sẵn
+(inside the cell...)	(bên trong pin...)
+Resistance at T	Điện trở tại T
+Temperature T	Nhiệt độ T
+Resistance at T₀	Điện trở tại T₀
+Temperature T₀	Nhiệt độ T₀
+Constant B	Hằng số B
+Speed round the circle	Tốc độ trên đường tròn
+Angular speed	Tốc độ góc
+Time for one circle	Thời gian một vòng
+Centripetal force	Lực hướng tâm
+a banked road	đường nghiêng
+a mass swung on a string	vật quay ở đầu dây
+top of a vertical circle	đỉnh vòng tròn đứng
+bottom of one, or a dip	đáy vòng, hoặc chỗ trũng
+over a hill	qua đỉnh đồi
+Radius of the circle	Bán kính đường tròn
+Angle of the road	Góc nghiêng của đường
+Angle to the vertical	Góc với phương thẳng đứng
+Tension or reaction	Lực căng hoặc phản lực
+Amplitude	Biên độ
+Angular frequency	Tần số góc
+Maximum acceleration	Gia tốc cực đại
+Time from the end	Thời gian từ biên
+(where x=A)	(nơi x=A)
+Displacement	Li độ
+Speed there	Tốc độ ở đó
+Total energy	Cơ năng
+Kinetic energy there	Động năng ở đó
+Potential energy	Thế năng
+a simple pendulum	con lắc đơn
+a mass on a spring	con lắc lò xo
+Length of pendulum	Chiều dài con lắc
+Its extension at rest	Độ giãn khi cân bằng
+Oscillations timed	Số dao động đã đo
+(Earth: 9.81)	(Trái Đất: 9.81)
+g taken: 9.81 N kg⁻¹ (Earth)	Lấy g: 9.81 N kg⁻¹ (Trái Đất)
+changes temperature	thay đổi nhiệt độ
+changes state	chuyển thể
+does both	cả hai
+Specific latent heat	Nhiệt chuyển thể riêng
+Heater's voltage	Điện áp bộ đun
+Heater's current	Dòng điện bộ đun
+Mass each second	Khối lượng mỗi giây
+Mass, hotter one	Khối lượng, vật nóng
+Heat capacity, hotter	Nhiệt dung riêng, vật nóng
+Temperature, hotter	Nhiệt độ, vật nóng
+Mass, colder one	Khối lượng, vật lạnh
+Heat capacity, colder	Nhiệt dung riêng, vật lạnh
+Temperature, colder	Nhiệt độ, vật lạnh
+Final temperature	Nhiệt độ cân bằng
+Number of molecules	Số phân tử
+Molar mass	Khối lượng mol
+Then p changes to	Rồi p đổi thành
+Moles let in or out	Số mol thêm hoặc bớt
+Mass let in or out	Khối lượng thêm hoặc bớt
+Gas constant	Hằng số khí
+mass of gas only	chỉ khối lượng khí
+Pressure before	Áp suất trước
+Temperature before	Nhiệt độ trước
+Pressure after	Áp suất sau
+Volume after	Thể tích sau
+Temperature after	Nhiệt độ sau
+Change of temperature	Độ thay đổi nhiệt độ
+Mean KE of a molecule	Động năng TB một phân tử
+Mass of a molecule	Khối lượng một phân tử
+Internal energy	Nội năng
+Height above surface	Độ cao trên mặt đất
+Mass there	Khối lượng đặt ở đó
+Force on it	Lực tác dụng lên nó
+Its potential energy	Thế năng của nó
+Escape velocity	Tốc độ thoát
+The field is	Trường là
+gravity, a mass	hấp dẫn, một khối lượng
+gravity, V known	hấp dẫn, đã biết V
+electric, a charge	điện, một điện tích
+electric, V known	điện, đã biết V
+uniform, gravity	đều, hấp dẫn
+uniform, electric	đều, điện
+Mass in the middle	Khối lượng ở tâm
+Charge in the middle	Điện tích ở tâm
+Distance at start	Khoảng cách lúc đầu
+Distance at end	Khoảng cách lúc cuối
+(coasting, no engine)	(tắt động cơ)
+Potential at start	Thế lúc đầu
+Potential at end	Thế lúc cuối
+Potential, line to line	Hiệu thế giữa hai đường
+Those lines apart	Hai đường đó cách nhau
+Moved along the field	Dịch chuyển dọc trường
+(against it: -)	(ngược chiều: -)
+Change of potential	Độ biến thiên thế
+Mass moved	Khối lượng di chuyển
+Charge moved	Điện tích di chuyển
+Work done on it	Công thực hiện lên nó
+Mass in orbit	Khối lượng trên quỹ đạo
+Its kinetic energy	Động năng của nó
+Its total energy	Cơ năng của nó
+Period of 1	Chu kì của 1
+Orbit radius of 1	Bán kính quỹ đạo của 1
+Period of 2	Chu kì của 2
+Orbit radius of 2	Bán kính quỹ đạo của 2
+Mass they orbit	Khối lượng ở tâm quỹ đạo
+Find where	Tìm chỗ
+the field is 0	trường bằng 0
+the potential is 0	thế bằng 0
+Mass or charge 1	Khối lượng/điện tích 1
+Mass or charge 2	Khối lượng/điện tích 2
+It is 0 this far from 1	Bằng 0 cách 1 một đoạn
+(to find a charge)	(để tìm điện tích)
+Charge 1	Điện tích 1
+Charge 2	Điện tích 2
+Distance between	Khoảng cách giữa hai
+Field of charge 1	Điện trường của điện tích 1
+Potential of charge 1	Điện thế của điện tích 1
+Capacitance, sphere	Điện dung quả cầu
+(r: its radius)	(r: bán kính của nó)
+Mass of 1	Khối lượng của 1
+(for gravity too)	(tính cả hấp dẫn)
+Mass of 2	Khối lượng của 2
+Gravity between them	Lực hấp dẫn giữa chúng
+Electric / gravity	Lực điện / hấp dẫn
+Protons in nucleus	Số proton của hạt nhân
+Protons in it (alpha: 2)	Số proton của nó (alpha: 2)
+Protons in the particle: %s (an alpha has 2)	Số proton của hạt: %s (alpha có 2)
+Its mass (alpha: 4 u)	Khối lượng (alpha: 4 u)
+Mass of the particle taken: %s (an alpha is 4 u)	Lấy khối lượng hạt: %s (alpha là 4 u)
+Its speed, far away	Tốc độ khi ở xa
+Closest approach	Khoảng cách gần nhất
+Voltage across	Điện áp giữa hai bản
+Plates apart	Hai bản cách nhau
+(or steepest part)	(hoặc đoạn dốc nhất)
+Field strength	Cường độ trường
+Its acceleration	Gia tốc của nó
+Energy gained	Năng lượng thu được
+Speed from rest	Tốc độ, từ đứng yên
+Speed going in	Tốc độ khi bay vào
+Length of plates	Chiều dài bản
+Time between them	Thời gian giữa hai bản
+Sideways distance	Độ lệch ngang
+Sideways velocity	Vận tốc theo phương lệch
+Angle it turns	Góc lệch
+Capacitance	Điện dung
+Voltage	Điện áp
+Constant current	Dòng điện không đổi
+Dielectric put in	Đưa điện môi vào
+battery off, Q stays	ngắt pin, Q giữ nguyên
+battery on, V stays	nối pin, V giữ nguyên
+Relative permittivity	Hằng số điện môi
+Capacitance then	Điện dung khi đó
+Energy then	Năng lượng khi đó
+Change of energy	Độ thay đổi năng lượng
+Plates	Bản tụ
+area given	cho diện tích
+Area of a plate	Diện tích một bản
+Air between the plates taken (\xe6\x44r=1)	Lấy không khí giữa hai bản (\xe6\x44r=1)
+Time constant	Hằng số thời gian
+Voltage at start	Điện áp lúc đầu
+Not charged at the start	Lúc đầu chưa tích điện
+Time / time constant	Thời gian / hằng số thời gian
+Voltage then	Điện áp khi đó
+Percentage left	Phần trăm còn lại
+% left	% còn lại
+Charge at start	Điện tích lúc đầu
+Charge then	Điện tích khi đó
+Current at start	Dòng điện lúc đầu
+Current then	Dòng điện khi đó
+Time to halve	Thời gian giảm một nửa
+% of energy left	% năng lượng còn lại
+% of energy	% năng lượng
+Gradient, ln V to t	Hệ số góc, ln V theo t
+Flux density	Cảm ứng từ
+Length in the field	Chiều dài trong từ trường
+Angle wire to field	Góc dây với từ trường
+(empty: 90°)	(để trống: 90°)
+The wire taken at 90° to the field	Coi dây vuông góc với từ trường
+Turns of wire	Số vòng dây
+One wire taken	Lấy một dây
+Mass it holds up	Khối lượng nó giữ được
+Radius of its circle	Bán kính đường tròn
+Diameter of it	Đường kính đường tròn
+Cyclotron frequency	Tần số cyclotron
+Voltage across a gap	Điện áp ở khe
+Times across the gap	Số lần qua khe
+Electric field	Điện trường
+Voltage across plates	Điện áp hai bản
+Magnetic flux density	Cảm ứng từ
+Speed that goes straight	Tốc độ để đi thẳng
+Side of coil	Cạnh cuộn dây
+Area of coil	Diện tích cuộn dây
+Number of turns	Số vòng
+One turn taken	Lấy một vòng
+Angle normal to field	Góc pháp tuyến với B
+Field at %s° to the normal of the coil	Từ trường tạo góc %s° với pháp tuyến của cuộn dây
+Flux	Từ thông
+Flux linkage	Từ thông qua cuộn dây
+The emf is from	Suất điện động do
+flux that changes	từ thông thay đổi
+a wire that moves	dây chuyển động
+a rod that falls	thanh rơi
+a coil going along	cuộn dây tịnh tiến
+Diameter of coil	Đường kính cuộn dây
+Flux density at start	Cảm ứng từ lúc đầu
+Flux density at end	Cảm ứng từ lúc cuối
+Change of flux	Độ biến thiên từ thông
+Gradient of B, distance	Hệ số góc của B theo khoảng cách
+Field to the motion	Góc từ trường với chuyển động
+The field taken at 90° to the motion	Coi từ trường vuông góc với chuyển động
+Length of wire	Chiều dài dây
+Its speed	Tốc độ của nó
+Induced emf	Suất điện động cảm ứng
+(of the circuit)	(của mạch)
+Induced current	Dòng điện cảm ứng
+Most flux linkage	Từ thông cực đại
+Time for one turn	Thời gian quay một vòng
+Peak emf	Suất điện động cực đại
+Time from most flux	Thời gian từ lúc từ thông cực đại
+Emf then	Suất điện động khi đó
+Flux linkage then	Từ thông khi đó
+Peak, in divisions	Biên độ, theo số ô
+Volts per division	Số vôn mỗi ô
+Peak to peak voltage	Điện áp đỉnh đến đỉnh
+Peak voltage	Điện áp cực đại
+(of a sine wave)	(của sóng sin)
+Peak current	Dòng điện cực đại
+Mean power	Công suất trung bình
+Peak power	Công suất cực đại
+One cycle, divisions	Một chu kì, số ô
+Shift, in divisions	Độ lệch, số ô
+(of two traces)	(của hai đường)
+Time base, per div	Thời gian mỗi ô
+time/div	thời gian/ô
+Primary turns	Số vòng sơ cấp
+Secondary turns	Số vòng thứ cấp
+Primary voltage	Điện áp sơ cấp
+Secondary voltage	Điện áp thứ cấp
+Primary current	Dòng điện sơ cấp
+Secondary current	Dòng điện thứ cấp
+Power given out	Công suất ra
+No losses taken (100 %)	Bỏ qua hao phí (100 %)
+Power delivered	Công suất nhận được
+Efficiency 1	Hiệu suất 1
+Efficiency 2	Hiệu suất 2
+Efficiency 3	Hiệu suất 3
+Power sent into line	Công suất đưa lên đường dây
+Voltage sent at	Điện áp truyền đi
+Current in the line	Dòng điện trên đường dây
+Resistance of line	Điện trở đường dây
+Power lost in line	Công suất hao phí
+Voltage lost in line	Độ giảm điện áp đường dây
+Loss	Hao phí
+(nuclei, Bq, mass...)	(hạt nhân, Bq, khối lượng...)
+Amount left	Lượng còn lại
+Time gone	Thời gian đã qua
+Half-life	Chu kì bán rã
+Decay constant	Hằng số phóng xạ
+or gradient of ln N, t	hoặc hệ số góc của ln N, t
+Number of half-lives	Số chu kì bán rã
+Amount decayed	Lượng đã phân rã
+Activity	Độ phóng xạ
+Number of nuclei	Số hạt nhân
+Mass of the isotope	Khối lượng đồng vị
+Its molar mass	Khối lượng mol của nó
+Energy of a decay	Năng lượng một phân rã
+Power of the source	Công suất của nguồn
+Find from	Tìm từ
+two distances	hai khoảng cách
+power of the source	công suất của nguồn
+Power (or number sent)	Công suất (hoặc số hạt)
+Intensity (or count) 1	Cường độ (số đếm) 1
+Distance 1	Khoảng cách 1
+Intensity (or count) 2	Cường độ (số đếm) 2
+Distance 2	Khoảng cách 2
+Background in counts	Phông nền trong số đếm
+Background taken off: %s	Đã trừ phông nền: %s
+Intensity	Cường độ
+Area it falls on	Diện tích được chiếu
+Power on that area	Công suất trên diện tích đó
+(in the question)	(trong đề)
+Nucleons, another one	Số nucleon, hạt nhân khác
+Radius of that one	Bán kính của nó
+Density of nucleus	Khối lượng riêng hạt nhân
+The mass is of	Khối lượng là của
+the nucleus	hạt nhân
+the whole atom	cả nguyên tử
+Mass defect	Độ hụt khối
+Binding energy	Năng lượng liên kết
+BE per nucleon	Năng lượng liên kết riêng
+Energy of 1 u	Năng lượng của 1 u
+Mass / BE	Khối lượng / NLLK
+Before	Trước
+After	Sau
+The table has	Bảng cho
+masses in u	khối lượng theo u
+masses in kg	khối lượng theo kg
+binding energies, MeV	năng lượng liên kết, MeV
+Energy released	Năng lượng tỏa ra
+(to find a mass)	(để tìm khối lượng)
+the whole change	cả quá trình
+one event of many	một trong nhiều phản ứng
+Mass that disappears	Khối lượng mất đi
+Mass lost each second	Khối lượng mất mỗi giây
+Useful power, all of them	Tổng công suất có ích
+All the energy used (100 %)	Dùng hết năng lượng (100 %)
+Events each second	Số phản ứng mỗi giây
+Counts (add the runs)	Số đếm (cộng các lần)
+in time (all runs)	trong thời gian (tất cả)
+Count rate	Tốc độ đếm
+Background counts	Số đếm phông nền
+Background rate	Tốc độ đếm phông nền
+Rate less background	Tốc độ đếm trừ phông nền
+Rate really arriving	Tốc độ hạt đến thật
+Dead time	Thời gian chết
+Objective focal length	Tiêu cự vật kính
+Eyepiece focal length	Tiêu cự thị kính
+Between the lenses	Khoảng cách hai thấu kính
+Angle without it	Góc nhìn không có kính
+Angle through it	Góc nhìn qua kính
+Diameter of the object	Đường kính của vật
+Distance to it	Khoảng cách đến nó
+Telescope's diameter	Đường kính kính thiên văn
+Smallest angle	Góc nhỏ nhất
+Distance of object	Khoảng cách đến vật
+Smallest size seen	Kích thước nhỏ nhất thấy được
+Another's diameter	Đường kính của kính kia
+Collects, to that one	Thu sáng, so với kính đó
+any star, galaxy	sao, thiên hà bất kì
+a type 1a supernova	siêu tân tinh loại 1a
+Apparent magnitude m	Cấp sao biểu kiến m
+Absolute magnitude M	Cấp sao tuyệt đối M
+Peak wavelength	Bước sóng cực đại
+Surface temperature	Nhiệt độ bề mặt
+Power output	Công suất phát xạ
+Distance from Earth	Khoảng cách đến Trái Đất
+Intensity at Earth	Cường độ tại Trái Đất
+Stefan constant	Hằng số Stefan
+Wien constant	Hằng số Wien
+Radius of star 1	Bán kính sao 1
+Temperature of star 1	Nhiệt độ sao 1
+Radius of star 2	Bán kính sao 2
+Temperature of star 2	Nhiệt độ sao 2
+Radius 1 / radius 2	Bán kính 1 / bán kính 2
+Power 1 / power 2	Công suất 1 / công suất 2
+Distance from star 2	Khoảng cách đến sao 2
+(Earth: 1 AU)	(Trái Đất: 1 AU)
+As bright from 1 at	Sáng như vậy khi cách 1
+Measured	Đo được
+Wavelength in the lab	Bước sóng ở phòng thí nghiệm
+Wavelength seen	Bước sóng quan sát
+Change of wavelength	Độ thay đổi bước sóng
+Frequency sent out	Tần số phát ra
+Frequency seen	Tần số quan sát
+Red shift z	Độ dịch đỏ z
+Speed away	Tốc độ rời xa
+Hubble constant H	Hằng số Hubble H
+Hubble constant used: %s	Hằng số Hubble đã dùng: %s
+Age of the Universe	Tuổi của vũ trụ
+(empty: the mean)	(để trống: trung bình)
+Longest seen	Dài nhất thấy được
+Shortest seen	Ngắn nhất thấy được
+Greatest shift	Độ dịch lớn nhất
+Speed in the orbit	Tốc độ trên quỹ đạo
+Period of the orbit	Chu kì quỹ đạo
+Distance of the star	Khoảng cách đến sao
+Parallax angle	Góc thị sai
+Angle in 6 months	Góc trong 6 tháng
+Event horizon radius	Bán kính chân trời sự kiện
+Average density in it	Khối lượng riêng trung bình
+Power (diverging: -)	Độ tụ (phân kì: -)
+Focal length	Tiêu cự
+Lens to object	Từ thấu kính đến vật
+Lens to image	Từ thấu kính đến ảnh
+(virtual image: -)	(ảnh ảo: -)
+Height of object	Chiều cao vật
+Height of image	Chiều cao ảnh
+The eye has	Mắt bị
+myopia (short)	cận thị
+hypermetropia (long)	viễn thị
+Its far point	Điểm cực viễn
+Object to see	Vật cần nhìn
+(empty: far away)	(để trống: ở rất xa)
+Its near point	Điểm cực cận
+Wanted near point	Điểm cực cận cần có
+Power of the lens	Độ tụ thấu kính
+Its focal length	Tiêu cự của nó
+Intensity level	Mức cường độ âm
+Another intensity	Cường độ khác
+Its level	Mức của nó
+level₂	mức₂
+Difference of levels	Hiệu hai mức
+Intensity / other one	Cường độ / cường độ kia
+Threshold I₀	Ngưỡng nghe I₀
+Density 1	Khối lượng riêng 1
+Speed of sound in 1	Tốc độ âm trong 1
+Impedance Z₁	Trở kháng Z₁
+Density 2	Khối lượng riêng 2
+Speed of sound in 2	Tốc độ âm trong 2
+Impedance Z₂	Trở kháng Z₂
+Percentage reflected	Phần trăm phản xạ
+% reflected	% phản xạ
+Percentage transmitted	Phần trăm truyền qua
+% transmitted	% truyền qua
+Speed of sound	Tốc độ âm
+Time there and back	Thời gian đi và về
+Depth or thickness	Độ sâu hoặc độ dày
+Intensity going in	Cường độ đi vào
+Intensity coming out	Cường độ đi ra
+Percentage through	Phần trăm đi qua
+% through	% đi qua
+Percentage absorbed	Phần trăm bị hấp thụ
+% absorbed	% bị hấp thụ
+Attenuation coeff. μ	Hệ số suy giảm μ
+Half-value thickness	Độ dày giảm một nửa
+Mass attenuation coeff	Hệ số suy giảm khối
+Tube voltage	Điện áp ống
+Greatest photon energy	Năng lượng photon lớn nhất
+Greatest frequency	Tần số lớn nhất
+Shortest wavelength	Bước sóng ngắn nhất
+Tube current	Dòng điện qua ống
+Angular momentum	Moment động lượng
+Force at the rim	Lực ở vành
+Torque	Moment lực
+Work done	Công thực hiện
+Its I changes to	I đổi thành
+(arms pulled in)	(kéo tay vào)
+Angular speed then	Tốc độ góc khi đó
+Kinetic energy then	Động năng khi đó
+Mass that goes down	Khối lượng đi xuống
+Radius (axle, wheel)	Bán kính (trục, bánh)
+Speed, from rest	Tốc độ, từ đứng yên
+Energy of moving	Động năng tịnh tiến
+Energy of turning	Động năng quay
+Angular impulse	Xung lượng của moment lực
+Mass / kg	Khối lượng / kg
+Radius / m	Bán kính / m
+Moment of inertia 1	Moment quán tính 1
+Angular speed 1	Tốc độ góc 1
+Moment of inertia 2	Moment quán tính 2
+Angular speed 2	Tốc độ góc 2
+Speed when joined	Tốc độ khi nối
+Angular impulse on 1	Xung lượng moment lên 1
+Torque between them	Moment lực giữa chúng
+Time slipping	Thời gian trượt
+Constant pressure	Áp suất không đổi
+Volume at start	Thể tích lúc đầu
+Volume at end	Thể tích lúc cuối
+Work done by the gas	Công khí thực hiện
+(on the gas: -)	(lên khí: -)
+Energy in by heating	Nhiệt lượng nhận vào
+(out: -; adiabatic: 0)	(tỏa ra: -; đoạn nhiệt: 0)
+Rise of internal energy	Độ tăng nội năng
+(isothermal: 0)	(đẳng nhiệt: 0)
+The change is	Quá trình là
+γ of the gas (air 1.4)	γ của khí (không khí 1.4)
+γ used: %s (air: 1.4)	γ đã dùng: %s (không khí: 1.4)
+Compression V₁/V₂	Tỉ số nén V₁/V₂
+Calorific value	Năng suất tỏa nhiệt
+Fuel flow rate	Tốc độ cấp nhiên liệu
+Input power	Công suất vào
+Area of p-V loop	Diện tích vòng p-V
+(one cylinder)	(một xi lanh)
+Cycles, each cylinder	Số chu trình mỗi xi lanh
+cycles s⁻¹	chu trình s⁻¹
+Turns in one cycle	Số vòng quay một chu trình
+(four-stroke: 2)	(bốn kì: 2)
+Cylinders	Xi lanh
+(how many?)	(bao nhiêu?)
+Indicated power	Công suất chỉ thị
+Output torque	Moment lực đầu ra
+Its angular speed	Tốc độ góc của nó
+Brake (output) power	Công suất phanh (đầu ra)
+Friction power	Công suất ma sát
+Thermal efficiency	Hiệu suất nhiệt
+Mechanical efficiency	Hiệu suất cơ học
+Overall efficiency	Hiệu suất chung
+a heat engine	động cơ nhiệt
+a refrigerator	máy lạnh
+a heat pump	bơm nhiệt
+QH, hot side	QH, phía nóng
+QC, cold side	QC, phía lạnh
+Work W	Công W
+(run the other way)	(chạy ngược chiều)
+Hot temperature TH	Nhiệt độ nóng TH
+Cold temperature TC	Nhiệt độ lạnh TC
+Greatest efficiency	Hiệu suất lớn nhất
+Greatest COP	COP lớn nhất
+max COP	COP lớn nhất
+gun V, circle	V súng, đường tròn
+gun V, crossed fields	V súng, trường vuông góc
+speed, circle	tốc độ, đường tròn
+Gun voltage	Điện áp súng electron
+Radius of the path	Bán kính quỹ đạo
+Field for straight path	Từ trường để đi thẳng
+Specific charge e/m	Điện tích riêng e/m
+Speed falling, no field	Tốc độ rơi, không điện trường
+Viscosity of air	Độ nhớt không khí
+Density of oil	Khối lượng riêng của dầu
+Radius of the drop	Bán kính giọt dầu
+Mass of the drop	Khối lượng giọt dầu
+Speed rising	Tốc độ đi lên
+(empty: held still)	(để trống: đứng yên)
+Held still by the voltage	Được điện áp giữ đứng yên
+Charge on it	Điện tích trên nó
+(its size)	(độ lớn)
+Charge in e	Điện tích theo e
+Factor γ	Hệ số γ
+Proper time (moving)	Thời gian riêng (đồng hồ chuyển động)
+Time seen (dilated)	Thời gian thấy (giãn ra)
+Proper length	Chiều dài riêng
+Length (contracted)	Chiều dài (co lại)
+Time to cross l₀	Thời gian đi hết l₀
+that, on its own clock	số đó, theo đồng hồ của nó
+Rest mass	Khối lượng nghỉ
+Rest energy	Năng lượng nghỉ
+Fizeau's wheel	Bánh răng Fizeau
+Maxwell: μ₀ and \xe6\x44₀	Maxwell: μ₀ và \xe6\x44₀
+Wheel to mirror	Từ bánh răng đến gương
+Teeth on the wheel	Số răng của bánh
+Turns a second, dark	Số vòng mỗi giây, tối
+Amplifier	Mạch khuếch đại
+non-inverting	không đảo
+open loop, comparator	vòng hở, so sánh
+a current (photodiode)	dòng điện (photodiode)
+Feedback Rf	Điện trở hồi tiếp Rf
+Current going in	Dòng điện vào
+Input Rin (or R₁)	Rin vào (hoặc R₁)
+Input voltage	Điện áp vào
+Input V₁	Đầu vào V₁
+Resistor R₂	Điện trở R₂
+Input V₂	Đầu vào V₂
+Resistor R₃	Điện trở R₃
+(or none)	(hoặc không có)
+Input V₃	Đầu vào V₃
+V+ input	Đầu vào V+
+V- input	Đầu vào V-
+Gain	Hệ số khuếch đại
+Open-loop gain	Hệ số khuếch đại vòng hở
+Gain × bandwidth	Khuếch đại × băng thông
+Bandwidth	Băng thông
+The supply is	Nguồn là
++V and -V	+V và -V
++V and 0 V	+V và 0 V
+Inductance L	Độ tự cảm L
+Capacitance C	Điện dung C
+Resonant frequency	Tần số cộng hưởng
+Peak V of the curve	V đỉnh của đường cong
+(to read the width)	(để đọc độ rộng)
+Read its width at	Đọc độ rộng tại
+0.71×peak	0.71×đỉnh
+Bandwidth, that width	Băng thông, độ rộng đó
+Q factor	Hệ số phẩm chất Q
+Pulses or beats timed	Số xung hoặc nhịp đã đo
+On for	Bật trong
+Off for	Tắt trong
+One period	Một chu kì
+Pulses in a minute	Số xung mỗi phút
+Duty cycle	Hệ số lấp đầy
+Highest signal freq	Tần số tín hiệu cao nhất
+Sampling rate	Tần số lấy mẫu
+Bits per sample	Số bit mỗi mẫu
+Levels	Số mức
+Channels	Số kênh
+(empty: 1; stereo: 2)	(để trống: 1; stereo: 2)
+One channel taken (stereo has 2)	Lấy một kênh (stereo có 2)
+Bit rate	Tốc độ bit
+Time recorded	Thời gian ghi
+Size of the data	Dung lượng dữ liệu
+Modulation	Điều chế
+Highest audio freq	Tần số âm thanh cao nhất
+Frequency deviation	Độ lệch tần số
+Whole band available	Toàn bộ dải tần có
+Stations that fit	Số đài vừa đủ
+(whole ones)	(số nguyên)
+One reading: the uncertainty is half the smallest division, or the resolution of a digital one	Một lần đọc: sai số bằng nửa độ chia nhỏ nhất, hoặc bằng độ phân giải nếu là dụng cụ số
+A length has two readings, one at each end	Một độ dài có hai lần đọc, mỗi đầu một lần
+Mean of Readings	Trung bình số đo
+Uncertainty: half the range of the readings	Sai số: nửa khoảng biến thiên của các số đọc
+Leave out an anomalous one	Bỏ số đọc bất thường
+Combine Uncertainties	Kết hợp sai số
+One quantity in a row, with \xe5\xbe or %	Mỗi dòng một đại lượng, có \xe5\xbe hoặc %
+Power: 2 for d², -1 when it is divided by; empty is 1	Số mũ: 2 cho d², -1 khi chia cho nó; để trống là 1
+Number in front: π/4 for a wire's area	Hệ số đứng trước: π/4 cho tiết diện dây
+Two Uncertainties	Hai sai số
+Gradient of a Graph	Hệ số góc của đồ thị
+Two points far apart on the line, not data points	Hai điểm xa nhau trên đường thẳng, không phải điểm số liệu
+Graph Gradient	Hệ số góc đồ thị
+Area Under a Graph	Diện tích dưới ĐT
+Force, time: impulse. Speed, time: distance. Force, extension or p, V: energy. Current, time: charge	Lực, thời gian: xung lượng. Tốc độ, thời gian: quãng đường. Lực, độ giãn hoặc p, V: năng lượng. Dòng điện, thời gian: điện tích
+Angular speed, time: angle	Tốc độ góc, thời gian: góc
+A force-time area is the momentum: Kinetic Energy goes on from it	Diện tích lực-thời gian là động lượng: trang Động năng dùng tiếp số này
+A loop: end at the first point again	Một vòng kín: kết thúc lại ở điểm đầu
+Change, %, Ratio	Thay đổi, %, tỉ số
+Percentage difference from a true value: the true one is first	Phần trăm chênh lệch so với giá trị đúng: giá trị đúng ghi trước
+Proportional, Powers	Tỉ lệ, lũy thừa
+Kinetic energy goes as speed²: 2. Resistance of a wire goes as diameter to -2	Động năng tỉ lệ với tốc độ²: 2. Điện trở dây tỉ lệ với đường kính mũ -2
+Speed for one energy goes as mass to -0.5	Tốc độ với cùng năng lượng tỉ lệ với khối lượng mũ -0.5
+Test a Relationship	Kiểm tra quan hệ
+The law fits if its constant is the same for every reading	Quy luật đúng nếu hằng số của nó như nhau với mọi số đọc
+Test a Relation	Kiểm tra quan hệ
+Exponential, Log-Log	Hàm mũ, log-log
+ln y=ln A+kx, or log y=log A+k log x: k is the gradient	ln y=ln A+kx, hoặc log y=log A+k log x: k là hệ số góc
+Log Graphs	Đồ thị log
+Specific Charge	Điện tích riêng
+An ion held still: QE=mg, so E=g/(specific charge). + charge: the field is up; - charge: down	Ion được giữ đứng yên: QE=mg, nên E=g/(điện tích riêng). Điện tích +: điện trường hướng lên; điện tích -: hướng xuống
+Specific charge=charge/mass	Điện tích riêng=điện tích/khối lượng
+Nuclide After Decays	Hạt nhân sau phân rã
+Alpha, Beta Decay	Phân rã alpha, beta
+Photons	Photon
+To find h: clear it ([DEL]). An LED: eV=hc/λ	Để tìm h: xóa nó ([DEL]). LED: eV=hc/λ
+Photoelectric Effect	Hiện tượng quang điện
+Photoelectric	Quang điện
+Energy Levels	Các mức năng lượng
+Levels are negative: -3.4 eV. Ionisation: the higher one is 0	Các mức là số âm: -3.4 eV. Ion hóa: mức cao là 0
+de Broglie Wavelength	Bước sóng de Broglie
+Diffraction needs a wavelength near the size of the gap. An atom is about 0.1 nm wide, 1×10⁻¹⁰ m	Để có nhiễu xạ, bước sóng phải gần bằng kích thước khe. Nguyên tử rộng khoảng 0.1 nm, 1×10⁻¹⁰ m
+To find h: clear it ([DEL])	Để tìm h: xóa nó ([DEL])
+Annihilation, Pairs	Hủy cặp, sinh cặp
+Rest energies: electron 0.510999, proton 938.257, muon 105.659 MeV	Năng lượng nghỉ: electron 0.510999, proton 938.257, muon 105.659 MeV
+Wave Speed and Phase	Tốc độ sóng và pha
+One wavelength is 360° or 2π rad	Một bước sóng là 360° hoặc 2π rad
+Wave Speed, Phase	Tốc độ sóng, pha
+Stationary Waves	Sóng dừng
+The first harmonic is half a wavelength long	Họa âm bậc nhất dài nửa bước sóng
+Node to node is half a wavelength	Từ nút đến nút kế tiếp là nửa bước sóng
+Double Slit	Khe Young
+10 fringes measured from the first to the eleventh are 10 spaces	10 vân đo từ vân thứ nhất đến vân thứ mười một là 10 khoảng
+Two Sources: Path	Hai nguồn: hiệu đường
+A maximum: a whole number of wavelengths; a minimum: 0.5, 1.5	Cực đại: số nguyên lần bước sóng; cực tiểu: 0.5, 1.5
+Diffraction Grating	Cách tử nhiễu xạ
+d sin θ=nλ, d=1/(lines per metre)	d sin θ=nλ, d=1/(số vạch mỗi mét)
+Diffraction	Nhiễu xạ
+Refraction, Critical	Khúc xạ, góc tới hạn
+A fibre: n where it starts is the core, the other side is the cladding	Sợi quang: n nơi ánh sáng bắt đầu là lõi, phía bên kia là vỏ
+Angles are from the normal	Các góc tính từ pháp tuyến
+For an answer where the light goes in, start with that side	Nếu cần tìm ở phía ánh sáng đi vào, hãy bắt đầu từ phía đó
+Speed in a Material	Tốc độ trong một chất
+Speed in Material	Tốc độ trong chất
+Components	Các thành phần
+Resultant of Forces	Hợp lực của các lực
+Leave out two sizes (two ropes that hold a weight) and it finds them	Để trống hai độ lớn (hai dây giữ một vật nặng) thì máy tìm chúng
+Direction: right 0°, up 90°, left 180°, down 270°	Hướng: phải 0°, lên 90°, trái 180°, xuống 270°
+Resultant Force	Hợp lực
+Moments	Moment lực
+One force in a row; leave out what you want to find	Mỗi dòng một lực; để trống số cần tìm
+A uniform beam's weight is at its middle	Trọng lượng thanh đồng chất đặt ở chính giữa
+Angle: between the force and the beam; empty is 90°	Góc: giữa lực và thanh; để trống là 90°
+A couple: one force, and the distance between the two	Ngẫu lực: một lực, và khoảng cách giữa hai lực
+Beam on Two Supports	Thanh trên hai điểm tựa
+Distances are from the left end	Khoảng cách tính từ đầu trái
+About to tip: leave out where the load is	Sắp lật: để trống vị trí của tải
+Beam, Two Supports	Thanh, hai điểm tựa
+Constant Acceleration	Gia tốc không đổi
+Any three of the five. Choose one direction as +	Ba số bất kì trong năm số. Hãy chọn một chiều là +
+Falling: a is 9.81, with down as +	Rơi: a là 9.81, chiều xuống là +
+suvat Equations	Các pt suvat
+Projectile Motion	Chuyển động ném
+Time to the top is half the flight only when it lands level	Thời gian lên cao nhất bằng nửa thời gian bay chỉ khi rơi xuống ngang chỗ ném
+At a height: fill in Its height; it is there twice	Tại một độ cao: hãy điền Độ cao của nó; vật ở đó hai lần
+Horizontal and vertical are separate: only the vertical one has g	Phương ngang và phương dọc độc lập: chỉ phương dọc có g
+No air resistance	Bỏ qua lực cản không khí
+Newton's Second Law	Định luật 2 Newton
+No pull: 0. Friction is against the motion	Không có lực kéo: 0. Ma sát ngược chiều chuyển động
+A tow rope: use the towed car by itself	Dây kéo xe: chỉ xét riêng xe bị kéo
+Newton's 2nd Law	Định luật 2 Newton
+Momentum, Collisions	Động lượng, va chạm
+The other way is negative	Chiều ngược lại là số âm
+Impulse and Force	Xung lượng và lực
+Force=change of momentum/time: the area under a force-time graph is the impulse	Lực=độ biến thiên động lượng/thời gian: diện tích dưới đồ thị lực-thời gian là xung lượng
+Kinetic Energy	Động năng
+Energy Conservation	Bảo toàn năng lượng
+Energy Conserved	Bảo toàn năng lượng
+Work and Efficiency	Công và hiệu suất
+Work, Efficiency	Công, hiệu suất
+Springs: Hooke's Law	Lò xo: định luật Hooke
+Up to the limit of proportionality	Trong giới hạn tỉ lệ
+Hooke's Law	Định luật Hooke
+Young Modulus	Suất Young
+E=stress/strain; the gradient of stress against strain	E=ứng suất/độ biến dạng; hệ số góc của ứng suất theo độ biến dạng
+Two Wires, One Bar	Hai dây, một thanh
+The two wires are equally long at first	Lúc đầu hai dây dài bằng nhau
+A load in kg is its mass	Tải tính bằng kg là khối lượng của nó
+Current, V, R, Power	Dòng điện, V, R, công suất
+I, V, R and Power	I, V, R, công suất
+A graph of R against L has gradient ρ/A	Đồ thị R theo L có hệ số góc ρ/A
+Resistors Together	Ghép điện trở
+Do a parallel part first, then use its total in the series part	Tính phần song song trước, rồi dùng kết quả trong phần nối tiếp
+Potential Divider	Mạch chia điện áp
+Something across R₂: first combine it with R₂ (Resistors Together)	Có vật mắc song song với R₂: trước hết ghép nó với R₂ (Ghép điện trở)
+Thermistor: B, R, T	Nhiệt điện trở: B, R, T
+R=R₀e^(B(1/T-1/T₀)), T in kelvin	R=R₀e^(B(1/T-1/T₀)), T tính bằng kelvin
+Thermistor	Nhiệt điện trở
+EMF, Internal R	Suất điện động, r
+V against I: the gradient is -r, the intercept is the emf	V theo I: hệ số góc là -r, tung độ gốc là suất điện động
+EMF: Two Readings	SĐĐ: hai số đọc
+Resistor for an LED	Điện trở cho LED
+LED Resistor	Điện trở cho LED
+Circular Motion	Chuyển động tròn
+a=v²/r=ω²r, towards the centre	a=v²/r=ω²r, hướng vào tâm
+Banked, Vertical	Mặt nghiêng, vòng đứng
+A banked road: the speed that needs no friction	Đường nghiêng: tốc độ không cần ma sát
+Speed is greatest in the middle, acceleration at the ends	Tốc độ lớn nhất ở giữa, gia tốc lớn nhất ở hai biên
+Pendulum and Spring	Con lắc đơn, lò xo
+Small swings only	Chỉ với góc lệch nhỏ
+Pendulum, Spring	Con lắc đơn, lò xo
+Heating, Melting	Đun nóng, nóng chảy
+Mass each second: for a continuous flow	Khối lượng mỗi giây: cho dòng chảy liên tục
+Mixing Hot and Cold	Trộn vật nóng và lạnh
+Mix Hot and Cold	Trộn nóng và lạnh
+Ideal Gas	Khí lí tưởng
+Gas let in or out, same volume and temperature: fill in both pressures; the change of mass gives the molar mass	Thêm hoặc xả khí, cùng thể tích và nhiệt độ: hãy điền cả hai áp suất; độ thay đổi khối lượng cho khối lượng mol
+Gas Before and After	Khí trước và sau
+The same gas, none lost	Cùng một lượng khí, không mất đi
+Gas: Before, After	Khí: trước, sau
+Speed of Molecules	Tốc độ phân tử
+Ek=3kT/2: the same for every gas at one temperature	Ek=3kT/2: như nhau với mọi khí ở cùng nhiệt độ
+Gravity: Force, g, V	Hấp dẫn: lực, g, V
+g=GM/r², V=-GM/r. r is from the centre	g=GM/r², V=-GM/r. r tính từ tâm
+Gravity: F, g, V	Hấp dẫn: F, g, V
+Moving in a Field	Dịch chuyển trong trường
+V in J kg⁻¹ or in volts	V tính bằng J kg⁻¹ hoặc bằng vôn
+Orbits, Satellites	Quỹ đạo, vệ tinh
+Geostationary: 24 h, above the equator	Địa tĩnh: 24 h, phía trên xích đạo
+Two Orbits Compared	So sánh hai quỹ đạo
+T²/r³ is the same round one mass	T²/r³ như nhau khi quay quanh cùng một khối lượng
+Compare Orbits	So sánh quỹ đạo
+Zero Field Point	Điểm trường bằng 0
+Point Charges	Điện tích điểm
+A charged sphere: from outside, all its charge is at its centre	Quả cầu tích điện: nhìn từ ngoài, mọi điện tích ở tâm nó
+Closest Approach	Khoảng cách gần nhất
+Uniform Field	Trường đều
+Deflected by Plates	Lệch giữa hai bản
+Deflect by Plates	Lệch giữa hai bản
+Capacitor: Q, V, E	Tụ điện: Q, V, E
+Plate Capacitor	Tụ điện phẳng
+Capacitor Discharge	Tụ điện phóng điện
+After one time constant 37 % is left, or it is 63 % charged	Sau một hằng số thời gian còn 37 %, hoặc đã nạp 63 %
+RC Discharge	Mạch RC phóng điện
+Force on a Wire	Lực từ lên dây
+Charge in a Field	Điện tích trong B
+Velocity Selector	Bộ lọc vận tốc
+Flux and Linkage	Từ thông
+The angle is from the normal to the coil. Given to its plane: 90°-it	Góc tính từ pháp tuyến của cuộn dây. Nếu cho góc với mặt phẳng: 90° trừ nó
+Induced EMF	SĐĐ cảm ứng
+Turned over: the flux changes from B to -B	Lật ngược lại: từ thông đổi từ B sang -B
+Rotating Coil	Khung dây quay
+\xe6\x44=BANω sin ωt. The emf is 0 when the linkage is greatest	\xe6\x44=BANω sin ωt. Suất điện động bằng 0 khi từ thông lớn nhất
+AC: rms, Oscilloscope	Xoay chiều: hiệu dụng, dao động kí
+AC, Oscilloscope	Xoay chiều, d. động kí
+Transformer	Máy biến áp
+Power Lines	Đường dây tải điện
+Delivered=(sent-lost)×each efficiency	Nhận được=(phát-hao phí)×từng hiệu suất
+Half-Life and Decay	Chu kì bán rã, phân rã
+Take the background off a count rate first	Trước hết hãy trừ phông nền khỏi tốc độ đếm
+Half-Life, Decay	Bán rã, phân rã
+Count Rate, Dead Time	Tốc độ đếm, thời gian chết
+Several runs: add the counts (90+117+102) and the times	Nhiều lần đo: cộng các số đếm (90+117+102) và các thời gian
+Dead time: after each count the detector misses what comes	Thời gian chết: sau mỗi lần đếm, máy bỏ lỡ các hạt đến
+Count Rate	Tốc độ đếm
+Inverse Square Law	Nghịch đảo bình phương
+Nuclear Radius	Bán kính hạt nhân
+Binding Energy	Năng lượng liên kết
+1 u is 931.5 MeV	1 u là 931.5 MeV
+Energy of a Reaction	Năng lượng phản ứng
+OK on Side changes it. One kind of particle in a row	OK ở cột Vế để đổi vế. Mỗi dòng một loại hạt
+Don't mix masses of nuclei and of atoms	Đừng trộn khối lượng hạt nhân với khối lượng nguyên tử
+Binding energies: of the whole nucleus; a free neutron or proton is 0	Năng lượng liên kết: của cả hạt nhân; neutron hoặc proton tự do là 0
+Reaction Energy	Năng lượng phản ứng
+Telescope	Kính thiên văn
+Telescope Resolution	Phân giải kính TV
+Collecting power goes as diameter²	Khả năng thu sáng tỉ lệ với đường kính²
+Magnitude, Distance	Cấp sao, khoảng cách
+Brighter stars have lower magnitudes	Sao sáng hơn có cấp sao nhỏ hơn
+Magnitude	Cấp sao
+Parallax	Thị sai
+The Earth's distance from the Sun is the base: 1 pc has 1 second of arc	Khoảng cách Trái Đất đến Mặt Trời là đáy: 1 pc ứng với 1 giây góc
+In 6 months the star's direction changes by twice the parallax	Trong 6 tháng hướng của sao thay đổi hai lần thị sai
+Brightness of Stars	Độ sáng của sao
+Star Brightness	Độ sáng của sao
+Star: Wien and Stefan	Sao: Wien và Stefan
+Wien and Stefan	Wien và Stefan
+Two Stars Compared	So sánh hai sao
+Doppler, Red Shift	Doppler, dịch đỏ
+Hubble's Law	Định luật Hubble
+Binary Star's Orbit	Quỹ đạo sao đôi
+Binary Star	Sao đôi
+Black Hole	Lỗ đen
+Lens Equation	Công thức thấu kính
+Glasses for an Eye	Kính đeo mắt
+Sound Level in dB	Mức âm theo dB
+10 times the intensity is 10 dB more	Cường độ gấp 10 lần thì thêm 10 dB
+Ultrasound Reflection	Phản xạ siêu âm
+Acoustic Impedance	Trở kháng âm
+Ultrasound Scan	Siêu âm
+X-ray Absorption	Hấp thụ tia X
+X-ray Tube	Ống tia X
+Effective Half-Life	Chu kì bán rã hiệu dụng
+Half-Life in Body	Bán rã trong cơ thể
+Angular Acceleration	Gia tốc góc
+Angular Motion	Chuyển động quay
+Rotational Energy	Động năng quay
+Falling and Spinning	Vừa rơi vừa quay
+Falling, Spinning	Vừa rơi vừa quay
+Angular Impulse	Xung lượng moment
+Moment of Inertia	Moment quán tính
+Joined Flywheels	Nối hai bánh đà
+One that turns the other way is negative	Bánh quay ngược chiều là số âm
+First Law, W=pΔV	Định luật 1, W=pΔV
+Adiabatic, Isothermal	Đoạn nhiệt, đẳng nhiệt
+γ: 1.4 for air, 1.67 for helium and argon	γ: 1.4 cho không khí, 1.67 cho helium và argon
+T is in kelvin in the working	Trong lời giải T tính bằng kelvin
+Isotherm, Adiabat	Đẳng, đoạn nhiệt
+Engine Power	Công suất động cơ
+A four-stroke engine has one cycle in two turns; a two-stroke or a Stirling engine one in each	Động cơ bốn kì có một chu trình trong hai vòng quay; động cơ hai kì hoặc Stirling có một chu trình mỗi vòng
+Area of the loop: Area Under a Graph	Diện tích vòng: xem Diện tích dưới ĐT
+Heat Engine, COP	Máy nhiệt, COP
+Electron's e/m	e/m của electron
+Millikan's Oil Drop	Thí nghiệm giọt dầu Millikan
+Millikan Oil Drop	Giọt dầu Millikan
+Relativity	Thuyết tương đối
+Proper time: on the moving clock. Proper length: at rest with the object	Thời gian riêng: theo đồng hồ chuyển động. Chiều dài riêng: đo khi đứng yên so với vật
+Speed of Light	Tốc độ ánh sáng
+Op-Amp	Op-Amp
+Pulses: Rate, Duty	Xung: tần số, lấp đầy
+Duty cycle: the time on, in % of the period	Hệ số lấp đầy: thời gian bật, theo % của chu kì
+Read the times from the trace: divisions×time base	Đọc thời gian từ màn hình: số ô×thời gian mỗi ô
+LC Filter, Q Factor	Bộ lọc LC, hệ số Q
+fB is the width at half the greatest energy: 0.71 of the greatest voltage	fB là độ rộng tại nửa năng lượng lớn nhất: 0.71 của điện áp lớn nhất
+LC Filter, Q	Bộ lọc LC, Q
+Digital Sampling	Lấy mẫu số
+AM and FM Bandwidth	Băng thông AM và FM
+AM, FM Bandwidth	Băng thông AM, FM
+t-Test, Unpaired	Kiểm định t, độc lập
+t-Test, Paired	Kiểm định t, cặp
+Spearman's Rank	Hạng Spearman
+Energy Transfers	Truyền năng lượng
+Gene Technology	Công nghệ gene
+Statistical Tests	Kiểm định thống kê
+Infrared Table	Bảng phổ hồng ngoại
+Proton NMR Table	Bảng phổ NMR proton
+Atomic Structure	Cấu tạo nguyên tử
+Words to Algebra	Đổi lời ra đại số
+Inequality Signs	Dấu bất đẳng thức
+Equations, Proof	Phương trình, c/m
+Congruence Proof	C/m bằng nhau
+Regular Polygon	Đa giác đều
+Sphere, Hemisphere	Hình cầu, nửa cầu
+Frustum	Hình chóp, nón cụt
+Two Solids Joined	Ghép hai hình khối
+Scale Drawing, Map	Bản vẽ, bản đồ
+Line at Right Angles	Đường vuông góc
+Moves and Vectors	Biến hình, vectơ
+Numbers and Bounds	Số và cận
+Scatter Graphs	Biểu đồ phân tán
+Samples, Estimates	Mẫu, ước lượng
+Search a List	Tìm trong danh sách
+Big-O, Complexity	Big-O, độ phức tạp
+Are They Equal?	Có bằng nhau không?
+Data Structures	Cấu trúc dữ liệu
+Storage, Devices	Lưu trữ, thiết bị
+Programming, OOP	Lập trình, OOP
+Networks, Internet	Mạng, Internet
+Facts to Learn	Kiến thức cần nhớ
+IP Address, Subnet	Địa chỉ IP, subnet
+Networks, Ciphers	Mạng, mật mã
+Assembly Language	Hợp ngữ
+Trace Tables	Bảng theo dõi
+Finite State Machine	Máy trạng thái
+Regular Expression	Biểu thức chính quy
