@@ -9323,7 +9323,7 @@ These don't fit together: check them	Các giá trị không khớp nhau: hãy xe
 No time or speed fits: check the values	Không thời gian hay tốc độ nào phù hợp: xem lại các giá trị
 Two answers fit: give one more value	Có hai đáp án: hãy cho thêm một giá trị
 (a deceleration of %s m/s²)	(giảm tốc %s m/s²)
-Distance in the first %s s=	Quãng đường trong %s s đầu=
+Distance in the first %s s=	Quãng đường trong %s s đầu
 (not enough given to find the rest)	(chưa đủ dữ kiện để tìm phần còn lại)
 %s and its length	%s và độ dài của nó
 Angle %s: the cosine rule	Góc %s: định lí côsin
@@ -25200,3 +25200,67 @@ Mr of %s=%s	Mr của %s=%s
 1st=%s	Thứ 1=%s
 2nd=%s	Thứ 2=%s
 3rd=%s	Thứ 3=%s
+%s, put into y:	%s, thế vào y:
+%s < 0 (letters more than 0): maximum	%s < 0 (các chữ lớn hơn 0): cực đại
+%s > 0 (letters more than 0): minimum	%s > 0 (các chữ lớn hơn 0): cực tiểu
+%s < 0 (letters more than 0): 	%s < 0 (các chữ lớn hơn 0): 
+%s > 0 (letters more than 0): 	%s > 0 (các chữ lớn hơn 0): 
+(b) max %s	(b) lớn nhất %s
+(c) Max area=%s	(c) Diện tích lớn nhất=%s
+%s gives k=%s	%s cho k=%s
+Stage 1	Giai đoạn 1
+Stage 2	Giai đoạn 2
+Stage 3	Giai đoạn 3
+(b) Stage 1	(b) Giai đoạn 1
+(c) Stage 2	(c) Giai đoạn 2
+(d) Stage 3	(d) Giai đoạn 3
+Stage 1: %s (triangle)	Giai đoạn 1: %s (tam giác)
+Stage 2: %s (rectangle)	Giai đoạn 2: %s (hình chữ nhật)
+Stage 3: %s (trapezium)	Giai đoạn 3: %s (hình thang)
+Stage 2 (empty: none)	Giai đoạn 2 (trống: không có)
+(degrees)	(độ)
+ABCD: a trapezium (one pair parallel)	ABCD: hình thang (một cặp cạnh song song)
+(j) ABCD: a trapezium (one pair parallel)	(j) ABCD: hình thang (một cặp cạnh song song)
+%s, too big	%s, quá lớn
+%s° above −i	%s° phía trên −i
+%s° below −i	%s° phía dưới −i
+Add ⑥0, then ÷ ⑥1	Cộng ⑥0, rồi ÷ ⑥1
+Subtract ⑥0, then ÷ ⑥1	Trừ ⑥0, rồi ÷ ⑥1
+Bar 1 ends at	Cột 1 đến
+Bar 1 height	Cao cột 1
+Distance in the first %s s=%s	Quãng đường trong %s s đầu=%s
+F₁ size	Độ lớn F₁
+F₂ size	Độ lớn F₂
+F₃ size	Độ lớn F₃
+F₁ bearing	Phương vị F₁
+F₂ bearing	Phương vị F₂
+F₃ bearing	Phương vị F₃
+%s size	Độ lớn %s
+%s bearing	Phương vị %s
+Intercept=ln y₁-gradient×x₁	Tung độ gốc=ln y₁-hệ số góc×x₁
+Intercept=ln y₁-gradient×x₁=%s	Tung độ gốc=ln y₁-hệ số góc×x₁=%s
+Only %s: %s	Chỉ %s: %s
+P(%s) is at most 1, so %s	P(%s) lớn nhất là 1, nên %s
+P(%s)=%s, not over 1	P(%s)=%s, không quá 1
+P(%s)=%s, not possible	P(%s)=%s, không thể
+P(%s)=%s>1, not possible	P(%s)=%s>1, không thể
+P(above)	P(trên)
+P(below)	P(dưới)
+(a) P(below)=%s	(a) P(dưới)=%s
+P(the rest)	P(còn lại)
+Row 1 %	Hàng 1 %
+Row 1 and A: %s	Hàng 1 và A: %s
+(b) Row 1 and A: %s	(b) Hàng 1 và A: %s
+a is a positive multiple of %s	a là bội dương của %s
+a perpendicular to i	a vuông góc với i
+a, b, c: P(X=x) in the table's order	a, b, c: P(X=x) theo thứ tự trong bảng
+half the chord	nửa dây cung
+sin ①θ②2③ = ①half~the~chord②radius③ = ①⑥0②⑥1③	sin ①θ②2③ = ①nửa~dây~cung②bán~kính③ = ①⑥0②⑥1③
+derivative	đạo hàm
+integral	tích phân
+inverse function	hàm ngược
+t is not 0: t = %s	t khác 0: t = %s
+v parallel to %s	v song song với %s
+μ≥⑥0: it stays at rest	μ≥⑥0: nó đứng yên
+%s (stored)	%s (đã lưu)
+%d Bytes	%d byte
