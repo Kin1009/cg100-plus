@@ -4238,8 +4238,8 @@ Find %s	Tìm %s:
 Two equations for %s and %s	Hai phương trình với %s và %s
 H0: median = %s	H0: trung vị = %s
 H1: median ≠ %s	H1: trung vị ≠ %s
-%s (acute)	%s (nhọn)=
-%s (obtuse)	%s (tù)=
+%s (acute)	%s (góc nhọn)=
+%s (obtuse)	%s (góc tù)=
 C acute	C nhọn
 C obtuse	C tù
 Max volume	Thể tích lớn nhất
@@ -10034,7 +10034,7 @@ Rate of change = rate in - rate out	Tốc độ thay đổi = tốc độ vào -
 Assumed: it mixes evenly at once (really it takes time)	Giả thiết: trộn đều ngay lập tức (thực tế cần thời gian)
 Resultant force	Hợp lực
 Divide by the mass	Chia cho khối lượng
-Put in %s:	Thay %s vào
+Put in %s:	Thay %s
 Chain rule: d%s/dT=d%s/d%s × d%s/dT	Quy tắc hàm hợp: d%s/dT=d%s/d%s × d%s/dT
 In general	Tổng quát
 intsub(f, U=g(x) or x=g(U)[, from, to][, k sin(U)])	intsub(f, U=g(x) hoặc x=g(U)[, từ, đến][, k sin(U)])
@@ -24236,3 +24236,229 @@ Networks	Mạng
 WiFi, Transmission	WiFi, truyền dữ liệu
 Security, Encryption	Bảo mật, mã hóa
 Security	Bảo mật
+#Bond\tWavenumber / cm⁻¹	#Liên kết\tSố sóng / cm⁻¹
+#Type of proton\tδ / ppm	#Loại proton\tδ / ppm
+#Type of carbon\tδ / ppm	#Loại carbon\tδ / ppm
+#Words	#Các từ
+#Ages and money	#Tuổi và tiền
+#Time	#Thời gian
+#Ratio a : b = 3 : 5	#Tỉ lệ a : b = 3 : 5
+#Number kinds	#Các loại số
+#Shape of y	#Dạng của y
+#sin, cos, tan (degrees)	#sin, cos, tan (độ)
+#Proportion	#Tỉ lệ
+#Gradient: y for each 1 of x	#Hệ số góc: y khi x tăng 1
+#Where it meets the y-axis	#Chỗ cắt trục y
+#Area under the graph	#Diện tích dưới đồ thị
+#A letter in a formula	#Chữ trong công thức
+#Reading a graph	#Đọc đồ thị
+#On a number line	#Trên trục số
+#In words	#Bằng lời
+#Whole numbers (integers)	#Số nguyên
+#Regions	#Miền nghiệm
+#Know these	#Cần nhớ
+#Rules	#Quy luật
+#Patterns of shapes	#Dãy các hình
+#Congruent triangles: the reasons	#Tam giác bằng nhau: các trường hợp
+#Not a reason	#Không phải trường hợp bằng nhau
+#Similar triangles	#Tam giác đồng dạng
+#Reasons (write them in these words)	#Lí do (viết đúng theo các câu này)
+#Parallel lines	#Đường thẳng song song
+#To show a triangle is isosceles	#Để chứng minh tam giác cân
+#Polygon	#Đa giác
+#Shapes by their angles	#Các hình theo góc
+#Theorems (write them in these words)	#Các định lí (viết đúng theo các câu này)
+#Parts of a circle	#Các phần của đường tròn
+#Solid\tplan; elevation	#Khối\tbằng; đứng
+#Widths	#Kích thước
+#Cubes from two elevations	#Khối lập phương từ hai hình chiếu
+#Water in at a steady rate	#Nước chảy vào đều
+#Curve of height against time	#Đường chiều cao theo thời gian
+#A locus: all the points that fit	#Quỹ tích: mọi điểm thỏa mãn
+#Circle	#Đường tròn
+#Perpendicular bisector of PQ	#Đường trung trực của PQ
+#Angle bisector	#Tia phân giác
+#Perpendicular from a point	#Đường vuông góc từ một điểm
+#Angle of 60°	#Góc 60°
+#Random	#Ngẫu nhiên
+#Why a sample may be biased	#Vì sao mẫu có thể bị lệch
+#Which estimate is best?	#Ước lượng nào tốt nhất?
+#Impossible relative frequency	#Tần suất không thể có
+#Assumption when you scale up	#Giả sử khi nhân lên
+#Correlation	#Tương quan
+#Line of best fit	#Đường khớp nhất
+#Outlier	#Giá trị ngoại lệ
+#Reading a value from the line	#Đọc giá trị từ đường thẳng
+#Gradient of the line	#Hệ số góc của đường thẳng
+#Correlation is not a cause	#Tương quan không phải là nguyên nhân
+#Which average?	#Dùng số đặc trưng nào?
+#Compare two sets: two sentences	#So sánh hai bộ số liệu: hai câu
+#Quartiles	#Tứ phân vị
+#Percentages (stacked bars, pie charts)	#Phần trăm (cột chồng, biểu đồ tròn)
+#Mistakes in a graph or chart	#Lỗi trong đồ thị hoặc biểu đồ
+#Grouped tables	#Bảng ghép nhóm
+#Half adder: adds 2 bits	#Bộ nửa cộng: cộng 2 bit
+#Full adder: adds 2 bits and a carry in	#Bộ cộng đầy đủ: cộng 2 bit và bit nhớ vào
+#Gates, as drawn	#Các cổng, khi vẽ
+#Edge-triggered D-type flip-flop: remembers 1 bit	#Flip-flop D kích bằng sườn xung: nhớ 1 bit
+#Laws	#Các định luật
+#Analogue and digital	#Tương tự và số
+#Bitmap and vector	#Ảnh bitmap và ảnh vectơ
+#Metadata	#Siêu dữ liệu
+#Fixed or floating point	#Dấu chấm tĩnh hay dấu chấm động
+#ASCII and Unicode	#ASCII và Unicode
+#Fetch	#Nạp lệnh
+#Its parts	#Các bộ phận
+#Decode, execute	#Giải mã, thực hiện
+#Buses	#Các bus
+#Interrupt	#Ngắt
+#Faster	#Nhanh hơn
+#Stored program	#Chương trình lưu trong bộ nhớ
+#Addressing	#Cách định địa chỉ
+#Hard disk	#Đĩa cứng
+#Solid-state disk	#Ổ thể rắn (SSD)
+#Optical disk	#Đĩa quang
+#Laser printer	#Máy in laser
+#Digital camera	#Máy ảnh số
+#Barcode reader	#Máy đọc mã vạch
+#System software	#Phần mềm hệ thống
+#Translators	#Chương trình dịch
+#Low-level language	#Ngôn ngữ bậc thấp
+#Imperative	#Lập trình mệnh lệnh
+#Class, object	#Lớp, đối tượng
+#Encapsulation	#Đóng gói
+#Inheritance	#Kế thừa
+#Polymorphism	#Đa hình
+#Association	#Quan hệ
+#Design	#Thiết kế
+#Subroutines	#Chương trình con
+#Recursion	#Đệ quy
+#Data structures	#Cấu trúc dữ liệu
+#Read	#Đọc
+#Two tables: always link them (key = foreign key)	#Hai bảng: luôn nối chúng (khóa chính = khóa ngoài)
+#Change	#Thay đổi
+#Make a table	#Tạo bảng
+#Overlapping times: A starts before B ends AND A ends after B starts	#Thời gian chồng nhau: A bắt đầu trước khi B kết thúc AND A kết thúc sau khi B bắt đầu
+#Fully normalised	#Chuẩn hóa hoàn toàn
+#Keys	#Các khóa
+#A design	#Thiết kế
+#Two clients at once	#Hai máy khách cùng lúc
+#Client-server	#Khách-chủ
+#Fact-based model	#Mô hình dựa trên sự kiện
+#Ethics and law	#Đạo đức và pháp luật
+#TCP/IP layers	#Các tầng TCP/IP
+#Packet switching	#Chuyển mạch gói
+#Router, gateway	#Bộ định tuyến, cổng nối
+#Protocols, ports	#Giao thức, cổng
+#Topology	#Cấu trúc liên kết mạng
+#Client-server, peer-to-peer	#Khách-chủ, ngang hàng
+#Thin client, thick client	#Máy khách mỏng, máy khách dày
+#CSMA/CA with RTS/CTS	#CSMA/CA có RTS/CTS
+#Wireless security	#Bảo mật mạng không dây
+#Serial, parallel	#Nối tiếp, song song
+#Simple ciphers	#Mật mã đơn giản
+#Symmetric encryption	#Mã hóa đối xứng
+#Asymmetric encryption	#Mã hóa bất đối xứng
+#Digital signature	#Chữ kí số
+#Firewall	#Tường lửa
+#Malware	#Phần mềm độc hại
+#Number sets	#Các tập hợp số
+#Functions	#Hàm
+#What goes wrong with floating point	#Lỗi khi dùng dấu chấm động
+Search a List (list)	Tìm trong d.sách
+Are They Equal? (list)	Có bằng nhau?
+Regular Expression (list)	Biểu thức c.quy
+Simplex Algorithm (list)	Đơn hình
+Decision Tree, EMV (list)	Cây quyết định
+Mass in a Solution (list)	KL chất tan
+Speed (Impulse) (list)	Tốc độ xung TK
+Dose for Body Mass (list)	Liều theo cân nặng
+Sex-Linked Cross (list)	Liên kết giới tính
+Population Growth (list)	Tăng quần thể
+PCR: Copies of DNA (list)	PCR: số bản sao
+t-Test, Unpaired (list)	Test t, độc lập
+Percentage Change (list)	Tăng, giảm %
+Mean Titre (list)	V trung bình
+Born-Haber Cycle (list)	Born-Haber
+Rate Equation (list)	PT tốc độ
+ln k Graph: Data (list)	ln k: số liệu
+Change the Subject (list)	Rút chữ
+Two Equations (list)	Hệ hai PT
+Root and Rearrange (list)	Phép lặp
+Circle, Tangent (list)	Đ.tròn, tiếp tuyến
+Move a Graph (list)	Dời, lật đồ thị
+Repeated % Change (list)	% liên tiếp
+Direct and Inverse (list)	TL thuận, nghịch
+Workers and Time (list)	Số người, giờ
+Error Interval (list)	Khoảng giá trị
+Put in Order (list)	Sắp thứ tự
+Recurring Decimal (list)	STP tuần hoàn
+Powers of One Base (list)	Cùng cơ số
+Relative Frequency (list)	Tần suất
+Averages and Range (list)	Số trung bình
+Combined Mean (list)	TB gộp hai nhóm
+Two Sources: Path (list)	Hai nguồn
+Banked, Vertical (list)	Nghiêng, thẳng đứng
+Heating, Melting (list)	Đun, nóng chảy
+Moving in a Field (list)	Dời trong trường
+Inverse Square Law (list)	Định luật 1/r²
+Lens Equation (list)	CT thấu kính
+Pulses: Rate, Duty (list)	Xung
+Angle Reasons (list)	Lí do về góc
+Circle Theorems (list)	Định lí đường tròn
+Congruent, Similar (list)	Bằng, đồng dạng
+Describe the Move (list)	Mô tả phép dời
+Infrared Table (list)	Phổ hồng ngoại
+Linear Programming (list)	QH tuyến tính
+Momentum, Collisions (list)	Động lượng, va đập
+Proton NMR Table (list)	Phổ NMR proton
+Ratio on a Line (list)	Tỉ số trên đoạn
+Area: 1/2 ab sin C (list)	S=1/2 ab sin C
+Circle: Area (list)	S hình tròn
+linearithmic	n log n
+intractable	không khả thi
+bits	bit
+bytes	byte
+son	con
+daughter	con
+cuts	số chỗ cắt
+fragments	số đoạn
+generation	thế hệ
+introns	intron
+control	đối chứng
+dilution	pha loãng
+bases	bazơ
+kilobases	kilobazơ
+dose	liều
+dominant	trội
+codominant	đồng trội
+calorimeter	nhiệt lượng kế
+burette	buret
+equivalence	tương đương
+sum of mass	tổng khối lượng
+abundance	% số nguyên tử
+stress	ứng suất
+breaking	giới hạn bền
+strain	biến dạng
+discharging	phóng điện
+charging	nạp điện
+divisions	số vạch
+decayed	đã phân rã
+resolution	độ phân giải
+adiabatic	đoạn nhiệt
+isothermal	đẳng nhiệt
+inverting	đảo
+summing	cộng
+gain	độ lợi
+bandwidth	băng thông
+levels	số mức
+channels	số kênh
+band	dải
+worst	xấu nhất
+driving	chạy
+braking	hãm
+space	không gian
+unsigned	không dấu
+(offspring)	(đời con)
+(seen)	(quan sát)
+(in it)	(ở trong)
