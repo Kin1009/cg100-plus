@@ -19331,3 +19331,1572 @@ Assembly Language	Hợp ngữ
 Trace Tables	Bảng theo dõi
 Finite State Machine	Máy trạng thái
 Regular Expression	Biểu thức chính quy
+Electron charge	Điện tích electron
+Permittivity	Hằng số điện
+g used: %s N kg⁻¹ (Earth: 9.81)	g đã dùng: %s N kg⁻¹ (Trái Đất: 9.81)
+rev s⁻¹	vòng s⁻¹
+rev min⁻¹	vòng min⁻¹
+Wb turns	Wb vòng
+mWb turns	mWb vòng
+Suns	Mặt Trời
+Earths	Trái Đất
+byte s⁻¹	byte s⁻¹
+per mm	mỗi mm
+per cm	mỗi cm
+Charge	Điện tích
+is 0: no force acts on it	bằng 0: không có lực tác dụng
+Its size is used: a - charge goes the other way	Lấy độ lớn của nó: điện tích - đi ngược chiều
+Electron	Electron
+Proton	Proton
+Neutron	Neutron
+%s: m=%s kg, charge %s C	%s: m=%s kg, điện tích %s C
+Alpha particle	Hạt alpha
+Another	Hạt khác
+Faster than light	Nhanh hơn ánh sáng
+Check the units (J or eV?). Near the speed of light use Relativity	Hãy xem lại đơn vị (J hay eV?). Gần tốc độ ánh sáng hãy dùng Thuyết tương đối
+Check the values: no wave goes faster than 3.00×10⁸ m s⁻¹	Hãy xem lại các giá trị: không sóng nào nhanh hơn 3.00×10⁸ m s⁻¹
+(The speed is over 0.1c: relativity would change it a little)	(Tốc độ trên 0.1c: thuyết tương đối sẽ làm nó thay đổi một chút)
+The difference is within the uncertainty: they agree	Độ chênh lệch nằm trong sai số: hai giá trị phù hợp nhau
+The difference is more than the uncertainty: they don't agree	Độ chênh lệch lớn hơn sai số: hai giá trị không phù hợp nhau
+Fill in two readings or more	Hãy điền từ hai số đọc trở lên
+goes with Use: Every reading	đi cùng với Dùng: Mọi số đọc
+Mean of the squares=①%s②%d②=%s	Trung bình của các bình phương=①%s②%d②=%s
+Root mean square	Giá trị hiệu dụng
+Fill in three readings or more	Hãy điền từ ba số đọc trở lên
+%s is left out: it is furthest from the others	Bỏ %s: nó xa các số khác nhất
+Uncertainty=half the range=①%s-%s②2②=%s	Sai số=nửa khoảng biến thiên=①%s-%s②2②=%s
+That is less than the resolution: use %s	Số đó nhỏ hơn độ chia nhỏ nhất: dùng %s
+The readings are the same: use the instrument's resolution	Các số đọc giống nhau: hãy dùng độ chia nhỏ nhất của dụng cụ
+%s looks anomalous	%s có vẻ bất thường
+Check	Kiểm tra
+A row has only a power	Có hàng chỉ có số mũ
+An uncertainty can't be negative	Sai số không thể âm
+Give \xe5\xbe or %, not both, in a row	Mỗi hàng chỉ cho \xe5\xbe hoặc %, không cho cả hai
+A row has no value	Có hàng không có giá trị
+Power: 1 to add it, -1 to subtract it	Số mũ: 1 để cộng, -1 để trừ
+A row has \xe5\xbe but no value	Có hàng có \xe5\xbe nhưng không có giá trị
+A value can't be 0 here	Ở đây giá trị không thể bằng 0
+Fill in a row for each quantity	Hãy điền một hàng cho mỗi đại lượng
+The result can't be worked out	Không tính được kết quả
+Adding or subtracting: the uncertainties add	Cộng hoặc trừ: cộng các sai số
+Multiplying or dividing: the percentages add, each times its power	Nhân hoặc chia: cộng các phần trăm, mỗi số nhân với số mũ của nó
+y goes as x to power	y tỉ lệ với x mũ
+x at first	x lúc đầu
+x then	x lúc sau
+x then / x first	x sau / x đầu
+y at first	y lúc đầu
+y then	y lúc sau
+y then / y first	y sau / y đầu
+exponential, y=Ae^(kx)	hàm mũ, y=Ae^(kx)
+y^2=kx (y goes as root x)	y^2=kx (y tỉ lệ với căn của x)
+The constant: k=%s	Hằng số: k=%s
+Each row needs x and y	Mỗi hàng cần có x và y
+x can't be 0 for this law	Với quy luật này x không thể bằng 0
+y must be more than 0 for this law	Với quy luật này y phải lớn hơn 0
+Two rows have the same x	Hai hàng có cùng x
+From %s to %s: k=%s	Từ %s đến %s: k=%s
+The readings	Các số đọc
+don't fit	không khớp
+Least k	k nhỏ nhất
+Greatest k	k lớn nhất
+They differ by	Chúng chênh nhau
+Fit here means: the constants are within 10 % of each other	Khớp ở đây nghĩa là: các hằng số chênh nhau không quá 10 %
+Fill in the squares counted, and the width and height of one	Hãy điền số ô đếm được, chiều rộng và chiều cao một ô
+One square=%s×%s=%s	Một ô=%s×%s=%s
+A row has no x	Có hàng không có x
+Only one y can be found	Chỉ tìm được một y
+Fill in two points or more	Hãy điền từ hai điểm trở lên
+A row has no y: fill it in, or fill in the area	Có hàng không có y: hãy điền nó, hoặc điền diện tích
+Leave one y empty, or clear the area	Hãy để trống một y, hoặc xóa diện tích
+Straight lines between the points	Nối các điểm bằng đoạn thẳng
+x must go up from row to row	x phải tăng dần từ hàng này sang hàng sau
+x goes back: a loop must end at the point where it starts	x đi ngược lại: vòng kín phải kết thúc ở điểm bắt đầu
+A loop: the way back is taken off	Vòng kín: trừ đi phần đường về
+Area inside the loop	Diện tích trong vòng
+Area under the line	Diện tích dưới đường
+Mean y	y trung bình
+specific charge	điện tích riêng
+Mass of a nucleon	Khối lượng một nucleon
+A must be Z+N	A phải bằng Z+N
+N must be less than A	N phải nhỏ hơn A
+Z can't be more than A	Z không thể lớn hơn A
+Check the charge	Hãy xem lại điện tích
+It can't be 0 here; a nucleus is +	Ở đây không thể bằng 0; hạt nhân mang điện +
+!Taken as a positive ion. For a negative one type -%s	!Coi là ion dương. Nếu là ion âm hãy gõ -%s
+Fill in the charge and A	Hãy điền điện tích và A
+Fill in Z and A	Hãy điền Z và A
+(The electrons' mass is left out: it is very small)	(Bỏ qua khối lượng electron: nó rất nhỏ)
+Negative charge: a field that holds it up points down	Điện tích âm: điện trường giữ nó hướng xuống
+Positive charge: a field that holds it up points up (negative: down)	Điện tích dương: điện trường giữ nó hướng lên (âm: hướng xuống)
+Whole numbers: Z=%s, A=%s; neutrons=A-Z=%s	Số nguyên: Z=%s, A=%s; số neutron=A-Z=%s
+Fill in A and Z at the start	Hãy điền A và Z lúc đầu
+Clear the alphas and betas, or A and Z at the end	Hãy xóa số alpha và beta, hoặc A và Z lúc cuối
+A must go down by 4 for each alpha	A phải giảm 4 với mỗi alpha
+It needs beta plus decays: fill in how many	Cần có phân rã beta cộng: hãy điền bao nhiêu
+The alphas take 2×%s=%s from Z: %s; each beta minus adds 1	Các alpha lấy đi 2×%s=%s của Z: %s; mỗi beta trừ thêm 1
+Beta minus=%s-%s=%s	Beta trừ=%s-%s=%s
+Fill in both A and Z at the end, or neither	Hãy điền cả A và Z lúc cuối, hoặc không điền số nào
+No nucleus has that many protons and neutrons	Không hạt nhân nào có số proton và neutron như vậy
+Alpha: A-4, Z-2; beta minus: Z+1; beta plus or electron capture: Z-1	Alpha: A-4, Z-2; beta trừ: Z+1; beta cộng hoặc bắt electron: Z-1
+Photon energy hf=%s J, work function φ=%s J	Năng lượng photon hf=%s J, công thoát φ=%s J
+hf is less than φ: no photoelectrons, however bright the light is	hf nhỏ hơn φ: không có quang electron, dù ánh sáng mạnh đến đâu
+Photoelectrons	Quang electron
+or this much later	hoặc chậm hơn khoảng này
+phase difference	độ lệch pha
+Take off whole turns of 360°: %s°	Trừ đi số nguyên vòng 360°: %s°
+less whole turns	trừ số nguyên vòng
+node to node	từ nút đến nút
+path difference	hiệu đường đi
+and its wavelength	và bước sóng của nó
+It must be less than 90° from the middle	Phải nhỏ hơn 90° so với chính giữa
+Fill in the lines or d, and the wavelength	Hãy điền số vạch hoặc d, và bước sóng
+The highest order is %d; both sides and the middle: 2×%d+1=%d	Bậc cao nhất là %d; hai bên và chính giữa: 2×%d+1=%d
+Highest order	Bậc cao nhất
+Maxima in all	Tổng số cực đại
+sin θ would be %s. The highest order is %d	sin θ sẽ là %s. Bậc cao nhất là %d
+There is no such order	Không có bậc như vậy
+The order is not a whole number	Bậc không là số nguyên
+n of where it starts	n của nơi bắt đầu
+n of the other side	n của phía bên kia
+A refractive index can't be less than 1	Chiết suất không thể nhỏ hơn 1
+Angles are from the normal: at most 90°	Góc tính từ pháp tuyến: nhiều nhất là 90°
+No critical angle	Không có góc tới hạn
+Light must start in the larger refractive index	Ánh sáng phải bắt đầu ở chất có chiết suất lớn hơn
+The critical angle is more than the angle between the faces	Góc tới hạn lớn hơn góc giữa hai mặt
+Every angle works	Góc nào cũng được
+Whatever the angle going in, it is totally reflected	Dù góc vào là bao nhiêu, tia sáng luôn phản xạ toàn phần
+sin θ₂=①n₁sin θ₁②n₂②=%s: more than 1	sin θ₂=①n₁sin θ₁②n₂②=%s: lớn hơn 1
+%s° is more than the critical angle: total internal reflection	%s° lớn hơn góc tới hạn: phản xạ toàn phần
+The ray	Tia sáng
+is totally reflected	bị phản xạ toàn phần
+Angle of reflection	Góc phản xạ
+Less than the critical angle, sin⁻¹(①n₂②n₁②)=%s°: it is refracted	Nhỏ hơn góc tới hạn, sin⁻¹(①n₂②n₁②)=%s°: nó bị khúc xạ
+Use the angle under 90°	Hãy dùng góc nhỏ hơn 90°
+is 0: the resultant is the other one	bằng 0: hợp lực là lực kia
+Direction: from the right, anticlockwise (up is 90°)	Hướng: từ bên phải, ngược chiều kim đồng hồ (lên là 90°)
+Each row needs a direction	Mỗi hàng cần có hướng
+Two sizes at most can be found	Tìm được nhiều nhất hai độ lớn
+%s at %s°: right %s, up %s	%s ở hướng %s°: phải %s, lên %s
+Fill in every size, or leave out two that keep it at rest	Hãy điền mọi độ lớn, hoặc để trống hai lực giữ nó đứng yên
+Fill in the known force too (a weight: 270°)	Hãy điền cả lực đã biết (trọng lực: 270°)
+Check the directions	Hãy xem lại các hướng
+The two are along one line	Hai lực nằm trên một đường thẳng
+These two can't hold it still: which way does each one pull?	Hai lực này không giữ nó đứng yên được: mỗi lực kéo về phía nào?
+At rest: the forces add up to 0	Đứng yên: tổng các lực bằng 0
+Force at %s°	Lực ở hướng %s°
+Fill in two forces or more	Hãy điền từ hai lực trở lên
+Total: right %s, up %s	Tổng: phải %s, lên %s
+Resultant	Hợp lực
+0: they balance	0: chúng cân bằng
+!In equilibrium if they act at one point: else the moments must balance too	!Cân bằng nếu chúng đặt vào cùng một điểm: nếu không, các moment cũng phải cân bằng
+Its direction	Hướng của nó
+Total to the right	Tổng sang phải
+Total up	Tổng lên trên
+A force to balance it: %s at %s°	Lực để cân bằng nó: %s ở hướng %s°
+Distances are in	Khoảng cách tính bằng
+All forces up, N	Tổng các lực lên, N
+(such as 4+6)	(như 4+6)
+All forces down, N	Tổng các lực xuống, N
+A row has only an angle	Có hàng chỉ có góc
+It is between the force and the line to the pivot: 0° to 180°	Đó là góc giữa lực và đường đến trục quay: 0° đến 180°
+Not negative: choose which way it turns	Không âm: hãy chọn chiều nó làm quay
+Only one value can be found	Chỉ tìm được một giá trị
+Anticlockwise	Ngược chiều kim đồng hồ
+%s: %s×%s×sin(%s°)=%s N m	%s: %s×%s×sin(%s°)=%s N m
+Fill in a row for each force	Hãy điền một hàng cho mỗi lực
+Moment	Moment
+Clockwise: %s N m, anticlockwise: %s N m	Cùng chiều kim đồng hồ: %s N m, ngược chiều: %s N m
+Fill in the forces up and down, or neither	Hãy điền cả lực lên và lực xuống, hoặc không điền
+Forces: %s up, %s down	Lực: lên %s, xuống %s
+Resultant force, up	Hợp lực, hướng lên
+Resultant force, down	Hợp lực, hướng xuống
+!Not in equilibrium: the forces don't balance	!Không cân bằng: các lực không cân bằng
+Resultant moment	Moment tổng hợp
+!Only the moments balance. In equilibrium the forces must too	!Chỉ các moment cân bằng. Để vật cân bằng, các lực cũng phải cân bằng
+!In equilibrium, if the forces left and right balance too	!Cân bằng, nếu các lực trái và phải cũng cân bằng
+It turns	Nó quay
+Fill in the other forces too	Hãy điền cả các lực khác
+In equilibrium: clockwise moments=anticlockwise moments	Cân bằng: tổng moment cùng chiều kim đồng hồ=tổng moment ngược chiều
+Check which way it turns	Hãy xem lại chiều quay
+The others would need it to turn the other way	Các lực kia cần nó quay theo chiều ngược lại
+Its moment=%s-%s=%s N m	Moment của nó=%s-%s=%s N m
+A force at the pivot has no moment	Lực đặt tại trục quay không có moment
+A force of 0 has no moment	Lực bằng 0 không có moment
+Uniform beam: its weight is at the middle, %s m	Thanh đồng chất: trọng lượng đặt ở chính giữa, %s m
+Check the supports	Hãy xem lại các điểm tựa
+Support 2 is the one on the right	Điểm tựa 2 là điểm bên phải
+It tips by itself: its weight isn't between them	Nó tự lật: trọng tâm không nằm giữa hai điểm tựa
+It is about to tip: the other support has no force on it	Nó sắp lật: điểm tựa kia không có lực tác dụng lên thanh
+Moments about support 2: %s×(%s-%s)=%s×y, y=%s m	Moment đối với điểm tựa 2: %s×(%s-%s)=%s×y, y=%s m
+Moments about support 1: %s×(%s-%s)=%s×y, y=%s m	Moment đối với điểm tựa 1: %s×(%s-%s)=%s×y, y=%s m
+Past support 2 by	Vượt quá điểm tựa 2
+that is, from support 1	tức là, từ điểm tựa 1
+or past support 1 by	hoặc vượt quá điểm tựa 1
+It never tips	Nó không bao giờ lật
+at either end	ở cả hai đầu
+-: that support must pull down, or the beam tips	-: điểm tựa đó phải kéo xuống, nếu không thanh sẽ lật
+and friction torque	và moment ma sát
+It comes back at the same speed: the time is needed	Nó trở lại với cùng tốc độ: cần có thời gian
+With no acceleration it never gets there	Không có gia tốc thì nó không bao giờ đến đó
+The square of the speed would be negative	Bình phương của tốc độ sẽ âm
+The time would be negative: check the signs	Thời gian sẽ âm: hãy xem lại các dấu
+It is there twice: on the way out and on the way back	Nó ở đó hai lần: lúc đi và lúc về
+Two starts fit: choose the one the question means	Có hai giá trị đầu phù hợp: hãy chọn giá trị đúng ý đề
+1st time	Lần 1
+Time, 1st answer	Thời gian, đáp án 1
+2nd time	Lần 2
+Time, 2nd answer	Thời gian, đáp án 2
+Check the forces	Hãy xem lại các lực
+Fill in the resultant torque, or the driving one and friction	Hãy điền moment tổng hợp, hoặc moment phát động và ma sát
+Fill in the resultant force, or the driving and braking ones	Hãy điền hợp lực, hoặc lực kéo và lực hãm
+It speeds up. What slows it is -, or goes in the %s row	Nó nhanh dần. Lực làm nó chậm lại là số âm, hoặc điền ở hàng %s
+Average acceleration	Gia tốc trung bình
+Average torque	Moment lực trung bình
+Average force	Lực trung bình
+Right at every moment only if the speed changes steadily	Chỉ đúng ở mọi lúc nếu tốc độ thay đổi đều
+A curved graph, at one time: draw a tangent, use Gradient of a Graph	Đồ thị cong, tại một thời điểm: vẽ tiếp tuyến, dùng Hệ số góc của đồ thị
+Only if the acceleration is constant: a straight speed-time line, not a curve	Chỉ khi gia tốc không đổi: đường tốc độ-thời gian thẳng, không cong
+It must be less than 90°. Straight up: use Constant Acceleration	Phải nhỏ hơn 90°. Ném thẳng đứng: dùng Gia tốc không đổi
+Fill in g	Hãy điền g
+It can't reach that far	Nó không thể đi xa đến vậy
+At any angle it lands sooner at this speed	Với tốc độ này, góc nào nó cũng rơi sớm hơn
+Two angles have the same range: the lower one gets there sooner	Hai góc có cùng tầm xa: góc nhỏ đến nơi sớm hơn
+Angle (low)	Góc (nhỏ)
+or angle (high)	hoặc góc (lớn)
+Slowest at the top: no vertical velocity, only %s m s⁻¹ along	Chậm nhất ở đỉnh: không có vận tốc dọc, chỉ còn %s m s⁻¹ theo phương ngang
+Fill in the launch speed and the angle	Hãy điền tốc độ ném và góc
+That is above the greatest height	Chỗ đó cao hơn độ cao lớn nhất
+There, coming down	Ở đó, lúc đi xuống
+There, going up	Ở đó, lúc đi lên
+Along, coming down	Khoảng cách ngang, lúc xuống
+Along, going up	Khoảng cách ngang, lúc lên
+The pull acts the way it moves	Lực kéo cùng chiều chuyển động
+From rest: equal and opposite momentum p	Từ đứng yên: hai động lượng p bằng nhau và ngược chiều
+Ek=①p④2②②2m②: the lighter one has more	Ek=①p④2②②2m②: vật nhẹ hơn có nhiều hơn
+Share of 1=①m₂②m₁+m₂②=①%s②%s②=%s %	Phần của 1=①m₂②m₁+m₂②=①%s②%s②=%s %
+Energy that 1 has	Năng lượng của 1
+Energy that 2 has	Năng lượng của 2
+Kinetic energies	Các động năng
+are answers only: clear them ([DEL])	chỉ là đáp án: hãy xóa chúng ([DEL])
+No kinetic energy is lost: elastic	Không mất động năng: va chạm đàn hồi
+Kinetic energy is lost: inelastic	Mất động năng: va chạm không đàn hồi
+Kinetic energy is gained: an explosion (or check the values)	Động năng tăng: một vụ nổ (hoặc hãy xem lại các giá trị)
+It goes on the same way. If it bounces back, v is -	Nó đi tiếp cùng chiều. Nếu bật ngược lại thì v là số âm
+The average force: the greatest one is more	Đây là lực trung bình: lực lớn nhất thì lớn hơn
+Fill in two of the height and the speeds	Hãy điền hai trong ba: độ cao và hai tốc độ
+Fill in the mass to find the work	Hãy điền khối lượng để tìm công
+①1②2②mv④2②=①1②2②mu④2②+mgh; the mass cancels	①1②2②mv④2②=①1②2②mu④2②+mgh; khối lượng triệt tiêu
+It doesn't get there	Nó không đến được đó
+It has too little energy for that height	Nó có quá ít năng lượng cho độ cao đó
+One spring takes the whole load	Một lò xo chịu toàn bộ tải
+safety factor	hệ số an toàn
+The bar is level: both wires, equally long, stretch the same	Thanh nằm ngang: hai dây dài bằng nhau và giãn như nhau
+%s mm: is that the wire itself? A coil's or a tube's goes in Coiled	%s mm: đó có phải là đường kính dây không? Của cuộn hoặc ống thì điền ở Quấn
+Fill in the resistors	Hãy điền các điện trở
+Check the total	Hãy xem lại tổng
+In parallel it is less than each resistor	Mắc song song, nó nhỏ hơn mỗi điện trở
+In series it is more than their sum	Mắc nối tiếp, nó lớn hơn tổng của chúng
+The other resistor	Điện trở kia
+Too many resistors	Quá nhiều điện trở
+Leave a row empty	Hãy để trống một hàng
+Fill in two resistors or more, or the total	Hãy điền từ hai điện trở trở lên, hoặc điện trở tương đương
+Total current	Tổng dòng điện
+The output is less than the supply	Điện áp ra nhỏ hơn điện áp nguồn
+The terminal pd can't be more than the emf	Hiệu điện thế mạch ngoài không thể lớn hơn suất điện động
+One battery (more: change Cells)	Một pin (nhiều hơn: hãy đổi Số pin)
+!No other resistance taken: none inside the cell	!Coi như không có điện trở khác: pin không có điện trở trong
+in time	trong thời gian
+It is too slow	Nó quá chậm
+It falls off the circle before the top	Nó rơi khỏi đường tròn trước khi đến đỉnh
+It is too fast	Nó quá nhanh
+It leaves the ground at the top	Nó rời mặt đường ở đỉnh
+N=0: mg=①mv④2②②r②, the mass cancels	N=0: mg=①mv④2②②r②, khối lượng triệt tiêu
+No friction from the road taken	Bỏ qua ma sát của mặt đường
+The slowest over the top, or fastest over a hill, has N=0	Chậm nhất qua đỉnh vòng, hoặc nhanh nhất qua đỉnh đồi, thì N=0
+can't be more than the amplitude	không thể lớn hơn biên độ
+t is the first time it is there; it is there again each swing	t là lần đầu nó ở đó; mỗi dao động nó lại qua đó
+x can be + or -: it has that speed on both sides	x có thể là + hoặc -: nó có tốc độ đó ở cả hai phía
+Timed from an end: x=A at t=0	Tính giờ từ biên: x=A tại t=0
+or change of it	hoặc độ thay đổi của nó
+No heat is lost to the surroundings	Không mất nhiệt ra môi trường
+It is heated, so θ₂ is the higher. If it cools: swap	Nó được đun nóng, nên θ₂ cao hơn. Nếu nó nguội đi: hãy đổi chỗ
+Check the temperatures	Hãy xem lại các nhiệt độ
+The final one is between the hotter and the colder one	Nhiệt độ cuối nằm giữa nhiệt độ vật nóng và vật lạnh
+Energy lost by the hotter one=energy gained by the colder one	Nhiệt lượng vật nóng tỏa ra=nhiệt lượng vật lạnh thu vào
+rms speed	tốc độ căn quân phương
+Earth: M=5.97×10²⁴ kg, radius 6.37×10⁶ m	Trái Đất: M=5.97×10²⁴ kg, bán kính 6.37×10⁶ m
+Sun: M=1.99×10³⁰ kg, radius 6.96×10⁸ m	Mặt Trời: M=1.99×10³⁰ kg, bán kính 6.96×10⁸ m
+At the surface r is its radius; G=6.67×10⁻¹¹	Ở bề mặt, r là bán kính của nó; G=6.67×10⁻¹¹
+M and R give g=%s at the surface	M và R cho g=%s ở bề mặt
+%s: it agrees	%s: phù hợp
+!%s: this is higher up	!%s: chỗ này ở cao hơn
+That is inside the planet: below its surface	Chỗ đó nằm trong hành tinh: dưới bề mặt của nó
+Planet or star	Hành tinh hoặc sao
+the Earth	Trái Đất
+the Sun	Mặt Trời
+Its mass	Khối lượng của nó
+Its radius	Bán kính của nó
+Distance from centre	Khoảng cách từ tâm
+Field strength g	Cường độ trường g
+Potential V	Thế V
+Only its two ends count. If the energy is higher between them, use that point as the end	Chỉ tính hai đầu. Nếu ở giữa năng lượng cao hơn, hãy lấy điểm đó làm điểm cuối
+!Along the field the potential falls. Moved against it (up): type -	!Dọc theo trường thì thế giảm. Nếu dịch chuyển ngược chiều (đi lên): hãy gõ số âm
+Radius of the orbit	Bán kính quỹ đạo
+or this far from 2	hoặc cách 2 một đoạn
+Fill in one charge or mass, the distance, and where it is 0 once	Hãy điền một điện tích hoặc khối lượng, khoảng cách, và một chỗ mà trường bằng 0
+Check the distances	Hãy xem lại các khoảng cách
+The place must be between the two	Chỗ đó phải nằm giữa hai vật
+Neither can be 0	Không số nào được bằng 0
+In the unit you typed the other in (μC, kg)	Theo đơn vị bạn đã gõ cho số kia (μC, kg)
+Fill in both, and the distance	Hãy điền cả hai, và khoảng cách
+There is nowhere	Không có chỗ nào
+Two masses, or charges of one sign, have no point of 0 potential	Hai khối lượng, hoặc hai điện tích cùng dấu, không có điểm nào thế bằng 0
+Not between them	Không nằm giữa chúng
+Charges of opposite sign: their fields add between them	Điện tích trái dấu: ở giữa hai điện trường cộng nhau
+Distance from 1	Khoảng cách từ 1
+Distance from 2	Khoảng cách từ 2
+Check the charges	Hãy xem lại các điện tích
+A charge of 0 has no field and no force	Điện tích bằng 0 không có điện trường và không có lực
++: like charges repel	+: điện tích cùng dấu đẩy nhau
+-: opposite charges attract	-: điện tích trái dấu hút nhau
+The same field all the way from one to the other. On a curved graph use only its steepest straight part	Trường như nhau suốt từ bản này đến bản kia. Với đồ thị cong, chỉ dùng đoạn thẳng dốc nhất
+More than half the gap: from the middle, it hits a plate	Hơn nửa khoảng cách: vào từ chính giữa thì nó chạm bản
+Less than half the gap: from the middle, it gets through	Ít hơn nửa khoảng cách: vào từ chính giữa thì nó đi qua được
+charges it in time	nạp điện cho nó trong thời gian
+must be less than the greatest one	phải nhỏ hơn giá trị lớn nhất
+must be less than the voltage then	phải nhỏ hơn điện áp khi đó
+Use the angle up to 90°	Hãy dùng góc không quá 90°
+Use 0° to 90°, from the normal to the coil	Hãy dùng 0° đến 90°, từ pháp tuyến đến cuộn dây
+Fill in the flux density at the start and at the end: it may rise or fall	Hãy điền cảm ứng từ lúc đầu và lúc cuối: nó có thể tăng hoặc giảm
+(Its size: the direction isn't known)	(Độ lớn của nó: chưa biết chiều)
+The average emf over that time	Suất điện động trung bình trong thời gian đó
+The average emf while it falls from rest	Suất điện động trung bình khi nó rơi từ đứng yên
+rms emf	SĐĐ hiệu dụng
+is needed with an emf or a linkage at a moment	cần có khi biết suất điện động hoặc từ thông tại một thời điểm
+rms voltage	điện áp hiệu dụng
+rms current	dòng điện hiệu dụng
+A sine wave taken: rms=0.707×peak. Not for another shape	Coi là sóng sin: hiệu dụng=0.707×cực đại. Không dùng cho dạng sóng khác
+Too much for this line	Quá nhiều cho đường dây này
+P=%s+% lost×P=%s W	P=%s+% hao phí×P=%s W
+No other loss in the line taken	Coi như đường dây không có hao phí khác
+can't be more than the amount at the start	không thể lớn hơn lượng lúc đầu
+Check the counts	Hãy xem lại các số đếm
+Each must be more than the background	Mỗi số phải lớn hơn phông nền
+No nucleus has over 9 MeV a nucleon	Không hạt nhân nào có trên 9 MeV mỗi nucleon
+must be a whole number, 1 or more	phải là số nguyên, từ 1 trở lên
+Only one mass can be found	Chỉ tìm được một khối lượng
+Fill in what is before and after (OK on Side)	Hãy điền các hạt trước và sau (OK ở cột Vế)
+Clear Energy released, or a mass	Hãy xóa Năng lượng tỏa ra, hoặc một khối lượng
+Fill in the energy released, or every mass	Hãy điền năng lượng tỏa ra, hoặc mọi khối lượng
+The missing one would be 0 or less	Số còn thiếu sẽ bằng 0 hoặc nhỏ hơn
+The missing one=%s %s	Số còn thiếu=%s %s
+No energy is released	Không tỏa năng lượng
+Both sides add up to the same	Hai vế có tổng bằng nhau
+Energy=binding energy after-before=%s MeV	Năng lượng=năng lượng liên kết sau-trước=%s MeV
+Negative: it needs this energy, it doesn't release it	Âm: phản ứng thu năng lượng này, không tỏa ra
+Energy needed	Năng lượng cần thu
+In joules	Theo jun
+need the time they were counted in, the row below	cần có thời gian đếm, ở hàng bên dưới
+Every type 1a supernova: M=-19.3 at its brightest	Mọi siêu tân tinh loại 1a: M=-19.3 lúc sáng nhất
+The distance can't be worked out	Không tính được khoảng cách
+in light years	theo năm ánh sáng
+Magnitude 6 or less: the naked eye can see it	Cấp sao từ 6 trở xuống: mắt thường nhìn thấy
+Magnitude over 6: too dim for the naked eye	Cấp sao trên 6: quá mờ với mắt thường
+Dimmer star's magnitude	Cấp sao của sao mờ
+Brighter one's	Của sao sáng
+Times brighter	Sáng gấp
+Too fast for this	Quá nhanh cho công thức này
+z=v/c works only when v is much less than c	z=v/c chỉ dùng khi v nhỏ hơn c rất nhiều
+Negative: a blue shift, it comes towards us	Âm: dịch xanh, nó lại gần chúng ta
+Positive: a red shift, it moves away	Dương: dịch đỏ, nó đi ra xa
+(z=v/c is only rough when v is over 0.1c)	(z=v/c chỉ gần đúng khi v trên 0.1c)
+v=zc and v=Hd work only when v is less than c	v=zc và v=Hd chỉ dùng khi v nhỏ hơn c
+The image is at infinity	Ảnh ở vô cực
+The object is at the principal focus	Vật ở tiêu điểm chính
+A distance can't be 0	Khoảng cách không thể bằng 0
+The magnification is the size of m: %s	Số phóng đại là độ lớn của m: %s
+v is negative: the image is virtual, on the object's side	v âm: ảnh ảo, cùng phía với vật
+v is positive: the image is real, on the other side	v dương: ảnh thật, ở phía bên kia
+far point	điểm cực viễn
+near point	điểm cực cận
+The eye needs no lens: it sees nearer than that	Mắt không cần kính: nó nhìn được gần hơn thế
+The eye needs no lens: it sees further than that	Mắt không cần kính: nó nhìn được xa hơn thế
+A converging lens (+): the image is at the eye's near point	Thấu kính hội tụ (+): ảnh ở điểm cực cận của mắt
+A diverging lens (-): the image is at the eye's far point	Thấu kính phân kì (-): ảnh ở điểm cực viễn của mắt
+Reflected and transmitted add up to 100 %	Phản xạ và truyền qua có tổng 100 %
+must be more than 0 and less than 100 here	ở đây phải lớn hơn 0 và nhỏ hơn 100
+Z%s=%s, %s % reflected	Z%s=%s, phản xạ %s %
+!Two impedances reflect this much: choose the one the question means	!Hai trở kháng cho cùng độ phản xạ này: hãy chọn giá trị đúng ý đề
+or Z%s, the smaller	hoặc Z%s, giá trị nhỏ
+Z%s, the larger	Z%s, giá trị lớn
+can't be more than what goes in	không thể lớn hơn phần đi vào
+Physical half-life	Chu kì bán rã vật lí
+Biological half-life	Chu kì bán rã sinh học
+Effective half-life	Chu kì bán rã hiệu dụng
+The effective half-life is the shortest	Chu kì bán rã hiệu dụng là ngắn nhất
+No torque from outside: Iω stays the same, the energy doesn't	Không có moment lực từ ngoài: Iω không đổi, năng lượng thì thay đổi
+No friction or slipping taken	Bỏ qua ma sát và sự trượt
+The rest: its own I	Phần còn lại: I riêng của nó
+(body, hub; or empty)	(thân, trục; hoặc để trống)
+Each row needs a mass and its distance from the axis	Mỗi hàng cần có khối lượng và khoảng cách đến trục
+A mass must be more than 0	Khối lượng phải lớn hơn 0
+Fill in a row for each mass	Hãy điền một hàng cho mỗi khối lượng
+With the rest: I=%s+%s=%s kg m²	Cùng phần còn lại: I=%s+%s=%s kg m²
+Only the masses in the table	Chỉ các khối lượng trong bảng
+(Each mass at one distance from the axis, or a thin ring)	(Mỗi khối lượng ở một khoảng cách đến trục, hoặc là vành mỏng)
+or change of volume	hoặc độ thay đổi thể tích
+calorific value	năng suất tỏa nhiệt
+flow rate	tốc độ cấp
+or turns of the crank	hoặc số vòng quay trục khuỷu
+turns in a cycle	số vòng quay mỗi chu trình
+Check the units	Hãy xem lại các đơn vị
+Calorific value and flow: both by mass (kg) or both by volume (m³)	Năng suất tỏa nhiệt và tốc độ cấp: cùng theo khối lượng (kg) hoặc cùng theo thể tích (m³)
+or efficiency as engine	hoặc hiệu suất khi là động cơ
+max efficiency	hiệu suất lớn nhất
+TH must be more than TC	TH phải lớn hơn TC
+More than the greatest possible: the claim can't be true	Lớn hơn giá trị lớn nhất có thể: điều đó không thể đúng
+Not more than the greatest possible: it is allowed	Không lớn hơn giá trị lớn nhất có thể: điều đó có thể đúng
+A drop that rises needs the viscosity too	Giọt dầu đi lên thì cần cả độ nhớt
+Held still: ①QV②d②=mg	Đứng yên: ①QV②d②=mg
+The nearest whole number of e: %s	Số nguyên lần e gần nhất: %s
+must be less than the speed of light, 3.00×10⁸ m s⁻¹	phải nhỏ hơn tốc độ ánh sáng, 3.00×10⁸ m s⁻¹
+can't be less than 1	không thể nhỏ hơn 1
+The time seen can't be less than the proper time	Thời gian thấy không thể nhỏ hơn thời gian riêng
+The contracted length can't be more than the proper length	Chiều dài co lại không thể lớn hơn chiều dài riêng
+Rest mass m₀=%s kg	Khối lượng nghỉ m₀=%s kg
+Too slow for relativity	Quá chậm để dùng thuyết tương đối
+Use Kinetic Energy	Hãy dùng Động năng
+The clocks differ by	Hai đồng hồ lệch nhau
+Shorter by l₀-l	Ngắn hơn l₀-l
+It is shorter by	Nó ngắn hơn
+v=%sc: it is always less than c	v=%sc: luôn nhỏ hơn c
+Bright at 2f₀, dark again at 3f₀	Sáng ở 2f₀, lại tối ở 3f₀
+Dark again at	Lại tối ở
+The booklet's c is 3.00×10⁸ m s⁻¹: they agree to 3 figures, so light is an electromagnetic wave	Trong sổ công thức c là 3.00×10⁸ m s⁻¹: giống nhau đến 3 chữ số, nên ánh sáng là sóng điện từ
+The supply is +V and -V, or +V and 0 V	Nguồn là +V và -V, hoặc +V và 0 V
+can't be past the supply	không thể vượt quá nguồn
+V+ is equal to V-	V+ bằng V-
+The output is at neither supply	Đầu ra không ở mức nguồn nào
+V⁺ is more than V⁻: the output is at the higher supply	V⁺ lớn hơn V⁻: đầu ra ở mức nguồn cao
+V⁺ is less than V⁻: the output is at the lower supply	V⁺ nhỏ hơn V⁻: đầu ra ở mức nguồn thấp
+Fill in V₃ too, or clear R₃	Hãy điền cả V₃, hoặc xóa R₃
+-: for a current that flows in, towards V⁻. If it flows out, +	-: khi dòng điện đi vào, về phía V⁻. Nếu đi ra thì +
+No supply given: a real output can't pass it	Chưa cho nguồn: đầu ra thật không thể vượt quá nguồn
+That is past the supply: the output saturates at %s V	Số đó vượt quá nguồn: đầu ra bão hòa ở %s V
+It saturates at	Nó bão hòa ở
+Bandwidth: the width at 0.71 of the peak voltage (half of the power), not at half its height	Băng thông: độ rộng tại 0.71 của điện áp đỉnh (nửa công suất), không phải tại nửa chiều cao
+per minute	mỗi phút
+duty cycle	hệ số lấp đầy
+2④%s②=%s: %s bits have enough levels	2④%s②=%s: %s bit có đủ số mức
+must be 32 or less	phải từ 32 trở xuống
+Fill in the sampling rate and the bits per sample	Hãy điền tần số lấy mẫu và số bit mỗi mẫu
+The rate must be at least twice the highest frequency	Tần số lấy mẫu phải ít nhất gấp đôi tần số cao nhất
+n=①band②bandwidth②=①%s②%s②=%s: %s whole stations	n=①dải tần②băng thông②=①%s②%s②=%s: %s đài nguyên vẹn
+Measurements	Phép đo
+Particles and Quantum	Hạt và lượng tử
+Particles, Quantum	Hạt, lượng tử
+Waves and Optics	Sóng và quang học
+Materials	Vật liệu
+Electricity	Điện học
+Circular Motion, SHM	Chuyển động tròn, dao động điều hòa
+Circular and SHM	Tròn và dao động
+Thermal Physics	Nhiệt học
+Gravity, Electric Fields	Trường hấp dẫn, điện trường
+Gravity, E Fields	Hấp dẫn, điện
+Capacitors	Tụ điện
+Magnetic Fields, AC	Từ trường, xoay chiều
+Magnetism, AC	Từ, xoay chiều
+Nuclear Physics	Vật lí hạt nhân
+Astrophysics	Vật lí thiên văn
+Medical Physics	Vật lí y học
+Engineering	Kĩ thuật
+Turning Points	Bước ngoặt vật lí
+Electronics	Điện tử học
+!Of the whole formula, not of one ion	!Của cả công thức, không của một ion
+Particles: whole molecules or formula units, not the atoms in them	Số hạt: cả phân tử hoặc đơn vị công thức, không phải số nguyên tử trong đó
+molar volume	thể tích mol
+theoretical mass	khối lượng lí thuyết
+actual mass	khối lượng thực tế
+The moles, and the mass and Mr	Số mol, và khối lượng cùng Mr
+Fill in the mass of %s	Hãy điền khối lượng của %s
+Mass of %s=density×volume=%s×%s=%s g	Khối lượng %s=khối lượng riêng×thể tích=%s×%s=%s g
+Fill in the Mr of %s	Hãy điền Mr của %s
+Moles of %s=①m②Mr②=①%s②%s②=%s mol	Số mol %s=①m②Mr②=①%s②%s②=%s mol
+Fill in A and B in equation	Hãy điền hệ số của A và B
+Fill in Product in equation	Hãy điền Hệ số sản phẩm
+There is just enough of both	Cả hai vừa đủ
+There is %s mol of B: B runs out, A is in excess	Có %s mol B: B hết trước, A dư
+There is %s mol of B: B is in excess, A runs out	Có %s mol B: B dư, A hết trước
+In excess	Chất dư
+Moles of product=%s×①%s②%s②=%s mol	Số mol sản phẩm=%s×①%s②%s②=%s mol
+1 in equation	1 có hệ số
+2 in equation	2 có hệ số
+3 in equation	3 có hệ số
+Fill in Mr of the product and of reactant 1	Hãy điền Mr của sản phẩm và của chất phản ứng 1
+Fill in the numbers in the equation	Hãy điền các hệ số trong phương trình
+Clear Atom economy ([DEL])	Hãy xóa Hiệu suất nguyên tử ([DEL])
+% atom economy=①Mr of desired product②sum of Mr of all reactants②×100	% hiệu suất nguyên tử=①Mr sản phẩm mong muốn②tổng Mr các chất phản ứng②×100
+The atom economy would be over 100 %	Hiệu suất nguyên tử sẽ trên 100 %
+Fill in Made up to: the volume after diluting	Hãy điền Pha đến vạch: thể tích sau khi pha loãng
+!Taken: nothing else in it reacts	!Coi như không có chất nào khác trong đó phản ứng
+or its concentration	hoặc nồng độ của nó
+and its volume	và thể tích của nó
+out of a flask of	lấy từ bình
+from a flask of	từ một bình
+Fill in the flask it was taken out of	Hãy điền bình mà nó được lấy ra
+Fill in Volume titrated	Hãy điền Thể tích đem chuẩn độ
+Fill in the flask the sample is from	Hãy điền bình mà mẫu được lấy ra
+Fill in Volume of sample used	Hãy điền Thể tích mẫu đã dùng
+Fill in: Burette in equation, Added one in it	Hãy điền: Hệ số chất ở burette, Hệ số chất thêm vào
+Fill in: Added and Sample, in their equation	Hãy điền: hệ số của chất thêm và của mẫu, trong phương trình của chúng
+Check the volumes	Hãy xem lại các thể tích
+A part can't be more than its flask	Phần lấy ra không thể lớn hơn bình của nó
+No percentage given: the sample is taken as pure	Không cho phần trăm: coi mẫu là tinh khiết
+There is no room for any water	Không còn chỗ cho nước
+x is %s: the nearest whole number is given	x là %s: đưa ra số nguyên gần nhất
+Titre %d=%s-%s=%s cm³	Lần %d=%s-%s=%s cm³
+Check the readings	Hãy xem lại các số đọc
+Final must be more than initial	Số cuối phải lớn hơn số đầu
+Fill in two titres or more	Hãy điền từ hai lần chuẩn độ trở lên
+No concordant titres	Không có thể tích nào phù hợp nhau
+None are within 0.10 cm³ of each other	Không có số nào chênh nhau trong 0.10 cm³
+Concordant titres (within 0.10 cm³): %d of %d	Các thể tích phù hợp (chênh nhau trong 0.10 cm³): %d trong %d
+Mean titre	Thể tích trung bình
+Mr of the compound	Mr của hợp chất
+(for molecular)	(để tìm công thức phân tử)
+A row has no element	Có hàng không có nguyên tố
+Fill in % or mass (one may be empty)	Hãy điền % hoặc khối lượng (có thể để trống một số)
+Fill in two elements or more	Hãy điền từ hai nguyên tố trở lên
+The percentages are over 100 already	Các phần trăm đã trên 100
+Total %s: taken as masses, not %	Tổng %s: coi là khối lượng, không phải %
+Divide by the smallest, %s: %s	Chia cho số nhỏ nhất, %s: %s
+No whole-number ratio	Không có tỉ lệ số nguyên
+Check the values and the elements	Hãy xem lại các giá trị và các nguyên tố
+Ratio %s	Tỉ lệ %s
+Water of crystallisation	Nước kết tinh
+Use two rows, the salt and H2O	Hãy dùng hai hàng, muối và H2O
+x=①moles of H₂O②moles of salt②=%s	x=①số mol H₂O②số mol muối②=%s
+There is almost no water	Hầu như không có nước
+x in salt.xH₂O	x trong muối.xH₂O
+Empirical formula	Công thức đơn giản nhất
+Mr doesn't fit	Mr không phù hợp
+It is not a whole number of empirical formulae	Nó không là số nguyên lần công thức đơn giản nhất
+Molecular formula	Công thức phân tử
+Fill in the empirical formula and Mr	Hãy điền công thức đơn giản nhất và Mr
+Type the empirical formula, eg CH2O	Hãy gõ công thức đơn giản nhất, ví dụ CH2O
+MH⁺ has one H more: Mr=%s-1=%s	MH⁺ có thêm một H: Mr=%s-1=%s
+%s is taken as %d	%s được lấy là %d
+%s is taken as %d. If the value is m/z of MH⁺, choose it	%s được lấy là %d. Nếu giá trị là m/z của MH⁺, hãy chọn nó
+or moles burned	hoặc số mol đã đốt
+Fill in the mass or moles of %s	Hãy điền khối lượng hoặc số mol %s
+Moles of %s=①%s②%s②=%s mol	Số mol %s=①%s②%s②=%s mol
+Mass, moles and Mr	Khối lượng, số mol và Mr
+Oxygen is by difference: fill in the mass burned	Oxygen tính bằng hiệu: hãy điền khối lượng đã đốt
+Oxygen is by difference: fill in Mr, or the mass	Oxygen tính bằng hiệu: hãy điền Mr, hoặc khối lượng
+C atoms in 1 molecule=①%s②%s②=%s	Số nguyên tử C trong 1 phân tử=①%s②%s②=%s
+Mr left for O=%s-12.0×%s-1.0×%s=%s	Mr còn lại cho O=%s-12.0×%s-1.0×%s=%s
+C and H don't make up the Mr	C và H không đủ Mr
+It has something else in it, eg oxygen	Nó còn có nguyên tố khác, ví dụ oxygen
+%s atoms would be %s	Số nguyên tử %s sẽ là %s
+Moles of H=2×%s=%s mol, mass of H=%s g	Số mol H=2×%s=%s mol, khối lượng H=%s g
+Mass of O=%s-%s-%s=%s g	Khối lượng O=%s-%s-%s=%s g
+C and H weigh more than the sample	C và H nặng hơn mẫu
+There is no oxygen in it	Nó không có oxygen
+C and H are all of the mass: choose C and H only	C và H là toàn bộ khối lượng: hãy chọn chỉ C và H
+Moles of O=①%s②16.0②=%s mol	Số mol O=①%s②16.0②=%s mol
+C and H are not all of the mass	C và H không phải là toàn bộ khối lượng
+C : H%s, divide by the smallest, %s: %s	C : H%s, chia cho số nhỏ nhất, %s: %s
+or its mass	hoặc khối lượng của nó
+and its moles	và số mol của nó
+Fill in the Mr, or the mass and the moles	Hãy điền Mr, hoặc khối lượng và số mol
+The Mr, and the mass and moles	Mr, và khối lượng cùng số mol
+Fill in the salt without its water	Hãy điền muối không có nước
+Fill in the rest: M is left out	Hãy điền phần còn lại: không tính M
+Fill in the rest: (CH₂)n is left out	Hãy điền phần còn lại: không tính (CH₂)n
+The rest is already more than the Mr	Phần còn lại đã lớn hơn Mr
+No metal has this Ar	Không kim loại nào có Ar này
+Check the values and the rest of the formula	Hãy xem lại các giá trị và phần còn lại của công thức
+Nearest metal	Kim loại gần nhất
+Also near: %s (%s). Its group or charge decides	Cũng gần: %s (%s). Nhóm hoặc điện tích của nó sẽ quyết định
+In each chain: ①%s②%s②=%s	Trong mỗi mạch: ①%s②%s②=%s
+n would be %s, not a whole number	n sẽ là %s, không là số nguyên
+n is %s: the nearest whole number is given	n là %s: đưa ra số nguyên gần nhất
+A (reactant)	A (chất phản ứng)
+B (reactant)	B (chất phản ứng)
+C (product)	C (sản phẩm)
+D (product)	D (sản phẩm)
+E (product)	E (sản phẩm)
+An empty Number counts as 1	Hệ số để trống được tính là 1
+Check the table	Hãy xem lại bảng
+The equation's numbers must be more than 0	Các hệ số trong phương trình phải lớn hơn 0
+A volume must be more than 0	Thể tích phải lớn hơn 0
+Nothing reacts without A and B	Không có A và B thì không có phản ứng
+Fill in the numbers: a reactant and a product	Hãy điền các hệ số: một chất phản ứng và một sản phẩm
+Check Not a gas	Hãy xem lại Không ở thể khí
+That row is empty	Hàng đó trống
+Only a gas has a volume here	Ở đây chỉ chất khí mới có thể tích
+Check % of B	Hãy xem lại % của B
+Row B is empty	Hàng B trống
+Fill in only	Chỉ điền
+the reactants' volumes, or one product's	thể tích các chất phản ứng, hoặc của một sản phẩm
+one product's volume	thể tích của một sản phẩm
+Fill in a volume	Hãy điền một thể tích
+B is taken as pure (from air? fill in its %)	Coi B là tinh khiết (lấy từ không khí? hãy điền % của nó)
+There is just enough B	B vừa đủ
+There is not enough B: some A is left	Không đủ B: còn dư một ít A
+B is in excess	B dư
+Volume of %s needed	Thể tích %s cần dùng
+Gas with that much B=①100②%s②×%s=%s %s	Khí có chừng ấy B=①100②%s②×%s=%s %s
+Gas needed for B	Khí cần dùng cho B
+Taken: just enough of what has no volume	Coi như vừa đủ những chất không cho thể tích
+%s left=%s-%s=%s %s	%s còn dư=%s-%s=%s %s
+Volume of %s left	Thể tích %s còn dư
+%s is not a gas: it is not counted	%s không ở thể khí: không tính
+Volume of %s formed	Thể tích %s tạo thành
+The rest of B's gas (nitrogen in air) stays: %s %s	Phần còn lại trong khí của B (nitrogen trong không khí) vẫn còn: %s %s
+No gas is left	Không còn khí nào
+Total gas after	Tổng thể tích khí sau
+gas after	khí sau phản ứng
+x would be %s and y %s	x sẽ là %s và y là %s
+Too many H atoms for the C atoms	Quá nhiều nguyên tử H so với số nguyên tử C
+or mass / g	hoặc khối lượng / g
+Total pressure	Áp suất chung
+(for partial ones)	(để tính áp suất riêng phần)
+Not an Mr or a formula	Không phải Mr hay công thức
+The values must be more than 0	Các giá trị phải lớn hơn 0
+Fill in %s of %s	Hãy điền %s của %s
+the moles, or the mass	số mol, hoặc khối lượng
+the Mr	Mr
+is from 0 to 1	từ 0 đến 1
+A has its mole fraction: leave its row empty	A đã có phần mol: hãy để trống hàng của nó
+Fill in the ratio of the others in Moles, from B	Hãy điền tỉ lệ của các chất kia ở Số mol, từ B
+The others: 1-%s=%s in all, in the ratio of %s parts	Các chất kia: tổng 1-%s=%s, theo tỉ lệ %s phần
+B, C and D share what A leaves, in the ratio in the table	B, C và D chia phần còn lại sau A, theo tỉ lệ trong bảng
+Mole fraction of %s=①%s②%s②×%s=%s	Phần mol của %s=①%s②%s②×%s=%s
+Fill in two substances or more	Hãy điền từ hai chất trở lên
+Total moles=%s=%s mol	Tổng số mol=%s=%s mol
+Mole fraction of %s=①%s②%s②=%s	Phần mol của %s=①%s②%s②=%s
+Mole fraction of %s	Phần mol của %s
+Partial pressure of %s	Áp suất riêng phần của %s
+step 1	bước 1
+step 2	bước 2
+step 3	bước 3
+step 4	bước 4
+eg CuSO₄.5H₂O	ví dụ CuSO₄.5H₂O
+Type a formula	Hãy gõ một công thức
+eg Ca(OH)2 or CuSO4.5H2O	ví dụ Ca(OH)2 hoặc CuSO4.5H2O
+% of %s by mass	% khối lượng của %s
+Not enough formulae	Không đủ công thức
+Fill in the reactants and the products	Hãy điền các chất phản ứng và sản phẩm
+It can't be balanced	Không cân bằng được
+It has more than one answer	Có nhiều hơn một đáp án
+Check the formulae, charges and sides	Hãy xem lại các công thức, điện tích và vế
+Split it into two equations	Hãy tách nó thành hai phương trình
+Check which side each one is on	Hãy xem lại mỗi chất ở vế nào
+%s: %s on each side	%s: %s ở mỗi vế
+Charge: %s%d on each side	Điện tích: %s%d ở mỗi vế
+or ratio	hoặc tỉ lệ
+A row has a % or a ratio, not both	Mỗi hàng có % hoặc tỉ lệ, không có cả hai
+A ratio must be more than 0	Tỉ lệ phải lớn hơn 0
+Only one mass can be unknown	Chỉ một khối lượng được chưa biết
+Fill in the isotopes, one in each row	Hãy điền các đồng vị, mỗi hàng một đồng vị
+Only a mass or abundances can be unknown	Chỉ một khối lượng hoặc các độ phổ biến được chưa biết
+Every row needs a % or a ratio	Mỗi hàng cần có % hoặc tỉ lệ
+A ratio needs two rows or more	Tỉ lệ cần từ hai hàng trở lên
+Check: %s % is under 1. A proportion? Type it in %	Kiểm tra: %s % nhỏ hơn 1. Có phải là tỉ lệ thập phân? Hãy gõ theo %
+The percentages leave nothing for the others	Các phần trăm không còn lại gì cho những đồng vị kia
+Left for the others: 100-%s=%s %	Còn lại cho các đồng vị kia: 100-%s=%s %
+Abundance of the unknown	Độ phổ biến của đồng vị chưa biết
+Abundance of %s	Độ phổ biến của %s
+The percentages are over 100	Các phần trăm trên 100
+The percentages add up to %s, not 100	Các phần trăm có tổng %s, không phải 100
+Abundance of %s=100-%s=%s %	Độ phổ biến của %s=100-%s=%s %
+The abundances give another Ar	Các độ phổ biến cho Ar khác
+Fill in the relative atomic mass	Hãy điền nguyên tử khối trung bình
+The abundances must be more than 0	Các độ phổ biến phải lớn hơn 0
+Ar=①sum of mass×abundance②total abundance②	Ar=①tổng của khối lượng×độ phổ biến②tổng độ phổ biến②
+The mass would be negative	Khối lượng sẽ âm
+Relative isotopic mass	Khối lượng đồng vị tương đối
+Clear the relative atomic mass ([DEL])	Hãy xóa nguyên tử khối trung bình ([DEL])
+Ar=①sum of mass×abundance②total abundance②=①%s②%s②	Ar=①tổng của khối lượng×độ phổ biến②tổng độ phổ biến②=①%s②%s②
+Fill in the other abundances	Hãy điền các độ phổ biến kia
+This Ar can't come from these isotopes	Ar này không thể có từ các đồng vị này
+Let the share of %s be y: the total is %s+y	Gọi phần của %s là y: tổng là %s+y
+Two abundances can be unknown, with Ar given	Hai độ phổ biến có thể chưa biết, khi cho Ar
+Fill in the abundances, or Ar	Hãy điền các độ phổ biến, hoặc Ar
+Only one abundance of a ratio can be unknown	Chỉ một độ phổ biến trong tỉ lệ được chưa biết
+Two rows have the same mass	Hai hàng có cùng khối lượng
+Let the abundance of %s be x %: %s is 100-%s-x=%s-x	Gọi độ phổ biến của %s là x %: của %s là 100-%s-x=%s-x
+An abundance would be negative	Một độ phổ biến sẽ âm
+Fill in the atomic number	Hãy điền số hiệu nguyên tử
+The charge is more than the protons	Điện tích lớn hơn số proton
+Protons=atomic number=%s	Số proton=số hiệu nguyên tử=%s
+Protons	Số proton
+The mass number is less than the protons	Số khối nhỏ hơn số proton
+Neutrons=mass number-protons=%s-%s=%s	Số neutron=số khối-số proton=%s-%s=%s
+Neutrons	Số neutron
+Electrons	Số electron
+or its volume	hoặc thể tích của nó
+or volume of solution	hoặc thể tích dung dịch
+and its concentration	và nồng độ của nó
+What does the heater heat?	Bộ đun làm nóng gì?
+To boil or melt it, choose The substance	Để đun sôi hoặc làm nóng chảy, hãy chọn Chất đó
+The substance is heated	Chất đó được đun nóng
+choose for 1 mol of what reacted	hãy chọn cho 1 mol chất đã phản ứng
+Only %s g is heated: two solutions mixed count together	Chỉ đun %s g: hai dung dịch trộn lại thì tính chung
+For 1 mol of water formed	Cho 1 mol nước tạo thành
+For 1 mol of the substance	Cho 1 mol chất
+For 1 mol of what reacted, not of water formed	Cho 1 mol chất đã phản ứng, không phải nước tạo thành
+Heat is taken in: endothermic, ΔH is +	Thu nhiệt vào: phản ứng thu nhiệt, ΔH là +
+The %s warms: exothermic, ΔH is -	%s nóng lên: phản ứng tỏa nhiệt, ΔH là -
+The %s cools: endothermic, ΔH is +	%s lạnh đi: phản ứng thu nhiệt, ΔH là +
+ΔH of the reaction	ΔH của phản ứng
+other step	bước khác
+ΔS of the reaction	ΔS của phản ứng
+A number must be more than 0	Hệ số phải lớn hơn 0
+ΔH=sum ΔfH products-sum ΔfH reactants	ΔH=tổng ΔfH sản phẩm-tổng ΔfH chất phản ứng
+ΔH=sum ΔcH reactants-sum ΔcH products	ΔH=tổng ΔcH chất phản ứng-tổng ΔcH sản phẩm
+ΔH=sum bonds broken-sum bonds made	ΔH=tổng liên kết phá vỡ-tổng liên kết tạo thành
+ΔS=sum S products-sum S reactants	ΔS=tổng S sản phẩm-tổng S chất phản ứng
+Only one value can be unknown	Chỉ một giá trị được chưa biết
+Bond enthalpies are positive	Enthalpy liên kết là số dương
+Entropies are positive	Entropy là số dương
+Fill in ΔS, or every value	Hãy điền ΔS, hoặc mọi giá trị
+Fill in ΔH, or every value	Hãy điền ΔH, hoặc mọi giá trị
+Check the sign: combustion enthalpies are -	Hãy xem lại dấu: enthalpy đốt cháy là số âm
+Values taken: enthalpies of formation, from the elements	Các giá trị đã lấy: enthalpy tạo thành, từ các đơn chất
+Values taken: enthalpies of combustion	Các giá trị đã lấy: enthalpy đốt cháy
+Values taken: from each side to the same products	Các giá trị đã lấy: từ mỗi vế đến cùng sản phẩm
+ΔH=ΔH of the reactants-ΔH of the products	ΔH=ΔH của chất phản ứng-ΔH của sản phẩm
+Reactants	Chất phản ứng
+Products	Sản phẩm
+It would be negative	Nó sẽ âm
+Bond enthalpy	Enthalpy liên kết
+Entropy S	Entropy S
+Its enthalpy change	Biến thiên enthalpy của nó
+Check the sign	Hãy xem lại dấu
+Hydrogenation enthalpies are negative (-)	Enthalpy hydrogen hóa là số âm (-)
+Less heat is given out than expected: the real one is more stable	Tỏa ít nhiệt hơn dự đoán: chất thật bền hơn
+Not more stable than expected: check the values	Không bền hơn dự đoán: hãy xem lại các giá trị
+1st ionisation energy	Năng lượng ion hóa thứ 1
+2nd ionisation energy	Năng lượng ion hóa thứ 2
+3rd ionisation energy	Năng lượng ion hóa thứ 3
+metal ions	số ion kim loại
+or bond dissociation	hoặc phân li liên kết
+1st electron affinity	Ái lực electron thứ 1
+2nd electron affinity	Ái lực electron thứ 2
++ ions in formula	Số ion + trong công thức
+- ions in formula	Số ion - trong công thức
+Check the signs: it would be wrong	Hãy xem lại các dấu: kết quả sẽ sai
+Lattice dissociation is positive (+)	Phân li mạng lưới là số dương (+)
+Lattice formation is negative (-)	Tạo thành mạng lưới là số âm (-)
+Hydration enthalpies are negative (-)	Enthalpy hydrate hóa là số âm (-)
+Atomisation %s: taken for 1 atom. If it is the bond of X₂, use its own row	Nguyên tử hóa %s: lấy cho 1 nguyên tử. Nếu đó là liên kết của X₂, hãy dùng hàng riêng của nó
+Lattice enthalpy of dissociation	Enthalpy phân li mạng lưới
+Lattice enthalpy of formation. Dissociation: the same, +	Enthalpy tạo thành mạng lưới. Phân li: cùng độ lớn, dấu +
+The charges don't balance: is an ionisation energy, an electron affinity or a number missing?	Các điện tích không cân bằng: có thiếu năng lượng ion hóa, ái lực electron hay hệ số nào không?
+Check the sign: a 1st electron affinity is -	Hãy xem lại dấu: ái lực electron thứ 1 là -
+Check the sign: a 2nd electron affinity is +	Hãy xem lại dấu: ái lực electron thứ 2 là +
+Fill in ΔH and ΔS	Hãy điền ΔH và ΔS
+No such temperature	Không có nhiệt độ như vậy
+ΔG is above 0 at every T: never feasible	ΔG lớn hơn 0 ở mọi T: không bao giờ tự xảy ra
+ΔG is below 0 at every T: always feasible	ΔG nhỏ hơn 0 ở mọi T: luôn tự xảy ra
+Just feasible when ΔG=ΔH-TΔS=0	Bắt đầu tự xảy ra khi ΔG=ΔH-TΔS=0
+Feasible at this temperature and above	Tự xảy ra từ nhiệt độ này trở lên
+Feasible at this temperature and below	Tự xảy ra từ nhiệt độ này trở xuống
+Check the unit: ΔS is under 1 J K⁻¹ mol⁻¹	Hãy xem lại đơn vị: ΔS nhỏ hơn 1 J K⁻¹ mol⁻¹
+ΔG is not more than 0: feasible at this T	ΔG không lớn hơn 0: tự xảy ra ở T này
+ΔG is more than 0: not feasible at this T	ΔG lớn hơn 0: không tự xảy ra ở T này
+or ΔH of reaction	hoặc ΔH của phản ứng
+(no ΔfH)	(không có ΔfH)
+Fill in only one	Chỉ điền một trong hai
+the ΔfH column, or ΔH of reaction	cột ΔfH, hoặc ΔH của phản ứng
+Fill in every ΔfH (0 for an element)	Hãy điền mọi ΔfH (0 với đơn chất)
+Fill in every S	Hãy điền mọi S
+Its order is 0	Bậc của nó là 0
+[A] doesn't change the rate	[A] không làm thay đổi tốc độ
+Fill in Concentration of A before the change	Hãy điền Nồng độ A trước khi thay đổi
+Only [A] changes, order %d. The rate is %s× the old one	Chỉ [A] thay đổi, bậc %d. Tốc độ gấp %s lần tốc độ cũ
+Rate is proportional to [A]²: [A] is ③%s②=%s times the old	Tốc độ tỉ lệ với [A]²: [A] gấp ③%s②=%s lần cũ
+Rate is proportional to [A]: [A] is %s times the old	Tốc độ tỉ lệ với [A]: [A] gấp %s lần cũ
+New [A]=%s×%s=%s mol dm⁻³	[A] mới=%s×%s=%s mol dm⁻³
+New concentration of A	Nồng độ mới của A
+[%s] is not used: its order is 0	Không dùng [%s]: bậc của nó là 0
+Only one can be empty (order 0 needs none)	Chỉ để trống được một (bậc 0 thì không cần)
+Orders used: rate=%s	Các bậc đã dùng: v=%s
+rate=%s×%s=%s mol dm⁻³ s⁻¹	v=%s×%s=%s mol dm⁻³ s⁻¹
+Concentration of %s	Nồng độ %s
+Two full rows or more are needed	Cần từ hai hàng đủ số trở lên
+No whole orders fit	Không bậc nguyên nào phù hợp
+The rows don't fix every order	Các hàng không xác định được mọi bậc
+, [%s] ×%s (order %d)	, [%s] ×%s (bậc %d)
+Experiments %d and %d: [%s] ×%s, rate ×%s	Thí nghiệm %d và %d: [%s] ×%s, tốc độ ×%s
+  so from [%s] alone rate ×%s	  nên riêng [%s] làm tốc độ ×%s
+Order for %s	Bậc theo %s
+Experiment %d: rate=%s	Thí nghiệm %d: v=%s
+Rate in experiment %d	Tốc độ ở thí nghiệm %d
+[%s] in experiment %d	[%s] ở thí nghiệm %d
+k at temperature 1	k ở nhiệt độ 1
+k at temperature 2	k ở nhiệt độ 2
+The two temperatures are the same	Hai nhiệt độ giống nhau
+ln k at point 1	ln k tại điểm 1
+ln k at point 2	ln k tại điểm 2
+T and k must be more than 0	T và k phải lớn hơn 0
+Check the unit: T=%s K	Hãy xem lại đơn vị: T=%s K
+Two temperatures or more are needed	Cần từ hai nhiệt độ trở lên
+Best straight line: gradient=%s, intercept=%s	Đường thẳng khớp nhất: hệ số góc=%s, tung độ gốc=%s
+Ea would be negative: k must rise with T	Ea sẽ âm: k phải tăng theo T
+The two times are the same	Hai thời điểm giống nhau
+Clear Rate ([DEL])	Hãy xóa Tốc độ ([DEL])
+It is worked out from the two points	Nó được tính từ hai điểm
+Its units are the value's, per second (mol dm⁻³ s⁻¹ for a concentration)	Đơn vị của nó là đơn vị của giá trị trên giây (mol dm⁻³ s⁻¹ với nồng độ)
+Clear At equil	Hãy xóa Lúc cân bằng
+x stands for it: only Number and At start	x thay cho nó: chỉ điền Hệ số và Lúc đầu
+Fill in every reactant at the start	Hãy điền mọi chất phản ứng lúc đầu
+Check x	Hãy xem lại x
+Each one changes by its number×x	Mỗi chất thay đổi một lượng bằng hệ số của nó×x
+%s: from %s to x, a change of %s	%s: từ %s đến x, thay đổi %s
+%s at equilibrium	%s lúc cân bằng
+Total=%s, mole fraction=①amount②total②	Tổng=%s, phần mol=①lượng②tổng②
+The equation's numbers must be whole	Các hệ số trong phương trình phải là số nguyên
+Amounts can't be negative	Lượng chất không thể âm
+Fill in a reactant and a product	Hãy điền một chất phản ứng và một sản phẩm
+Check the start and equilibrium amounts	Hãy xem lại lượng lúc đầu và lúc cân bằng
+%s changes by %s-%s=%s %s	%s thay đổi %s-%s=%s %s
+%s at equilibrium=%s=%s %s	%s lúc cân bằng=%s=%s %s
+An amount at equilibrium would be negative	Một lượng lúc cân bằng sẽ âm
+%s is taken as 0 at the start	%s lúc đầu được lấy là 0
+%s at the start=%s=%s %s	%s lúc đầu=%s=%s %s
+An amount at the start would be negative	Một lượng lúc đầu sẽ âm
+%s at the start	%s lúc đầu
+Fill in one more amount, or K	Hãy điền thêm một lượng, hoặc K
+Fill in the amounts, or K	Hãy điền các lượng, hoặc K
+Fill in the volume	Hãy điền thể tích
+Kp needs an amount at equilibrium of each	Kp cần lượng lúc cân bằng của mỗi chất
+Only one amount can be empty	Chỉ để trống được một lượng
+Amounts must be more than 0	Các lượng phải lớn hơn 0
+Moles of %s=%s×%s=%s mol	Số mol %s=%s×%s=%s mol
+Moles of %s	Số mol %s
+Fill in every amount at the start	Hãy điền mọi lượng lúc đầu
+Let x be the change in concentration (%s)	Gọi x là độ thay đổi nồng độ (%s)
+Solve: x=%s	Giải: x=%s
+%s at equil.	%s lúc cân bằng
+Every amount at equilibrium must be more than 0	Mọi lượng lúc cân bằng phải lớn hơn 0
+Total moles=%s=%s	Tổng số mol=%s=%s
+Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, với p=phần mol×P
+p%s=mole fraction×P=%s×%s=%s %s	p%s=phần mol×P=%s×%s=%s %s
+(the volume cancels)	(thể tích triệt tiêu)
+The units cancel: no units	Các đơn vị triệt tiêu: không có đơn vị
+to the power	mũ
+Fill in K and the multiple (0.5: halved)	Hãy điền K và hệ số nhân (0.5: chia đôi)
+Every number halved: K becomes ③K②	Mọi hệ số chia đôi: K thành ③K②
+Every number ×%s: K becomes K④%s②	Mọi hệ số ×%s: K thành K④%s②
+(%s) to the %s	(%s) mũ %s
+Units: %s	Đơn vị: %s
+New K	K mới
+EMF is positive: the reaction is feasible this way round	Sức điện động dương: phản ứng tự xảy ra theo chiều này
+EMF is not positive: not feasible this way round	Sức điện động không dương: không tự xảy ra theo chiều này
+Half-cell 1	Nửa pin 1
+Half-cell 2	Nửa pin 2
+Both forms and E of each half-cell	Cả hai dạng và E của mỗi nửa pin
+Check E	Hãy xem lại E
+It is in volts, eg -0.76	Nó tính bằng vôn, ví dụ -0.76
+Leave out the electrons	Không ghi các electron
+Only the two forms, eg Fe^3+ and Fe^2+	Chỉ ghi hai dạng, ví dụ Fe^3+ và Fe^2+
+Oxidised and Reduced are the wrong way round	Dạng oxi hóa và dạng khử bị đổi chỗ
+Nothing is reduced: check the charges	Không có gì bị khử: hãy xem lại các điện tích
+The two are the same: no EMF	Hai nửa pin giống nhau: không có sức điện động
+Cell: %s	Pin: %s
+Oxidised, at the -	Bị oxi hóa, ở cực -
+Reduced, at the +	Bị khử, ở cực +
+The more positive E is reduced: it is on the right, the + electrode	E dương hơn bị khử: nó ở bên phải, là điện cực +
+EMF=E(right)-E(left)=%s-(%s)=%s V	EMF=E(phải)-E(trái)=%s-(%s)=%s V
+Something else takes part too: add it, the equations are not written	Có chất khác cùng tham gia: hãy thêm nó, các phương trình chưa được viết
+At the - electrode	Ở điện cực -
+At the + electrode	Ở điện cực +
+Overall	Phản ứng chung
+eg MnO₄^-	ví dụ MnO₄^-
+%s is neutral: 0	%s trung hòa: 0
+More than one is unknown	Có nhiều hơn một ẩn
+The rules don't fix this formula	Các quy tắc không xác định được công thức này
+The total is the charge, %d	Tổng bằng điện tích, %d
+Check the formula	Hãy xem lại công thức
+The metal would not have a usual state	Kim loại sẽ không có số oxi hóa thường gặp
+Oxidation state of %s	Số oxi hóa của %s
+N is in two different states	N có hai số oxi hóa khác nhau
+Do NH4^+ and the other ion by themselves	Hãy tính riêng NH4^+ và ion kia
+The rules don't fix this	Các quy tắc không xác định được
+H is -1 with boron	H là -1 khi đi với boron
+Not whole: the atoms of %s are not all in the same state	Không nguyên: các nguyên tử %s không cùng số oxi hóa
+No oxidation state is above 8	Không có số oxi hóa nào trên 8
+Kw=[H⁺][OH⁻]; in pure water [H⁺]=[OH⁻], so Kw=[H⁺]²	Kw=[H⁺][OH⁻]; trong nước tinh khiết [H⁺]=[OH⁻], nên Kw=[H⁺]²
+It is neutral at any pH: [H⁺]=[OH⁻]	Nó trung tính với pH bất kì: [H⁺]=[OH⁻]
+Kw taken: 1.00×10⁻¹⁴, right at 25 °C	Kw đã lấy: 1.00×10⁻¹⁴, đúng ở 25 °C
+Too dilute for this	Quá loãng cho cách tính này
+The water's own H⁺ and OH⁻ count too	H⁺ và OH⁻ của chính nước cũng phải tính
+Moles of acid=①%s②%s②=%s mol	Số mol acid=①%s②%s②=%s mol
+Two are needed: Ka, [HA], pH	Cần có hai trong: Ka, [HA], pH
+Too weak or too dilute	Quá yếu hoặc quá loãng
+The water's own H⁺ counts too	H⁺ của chính nước cũng phải tính
+That is over 10% of [HA]: use [HA]-[H⁺], [H⁺]²+%s[H⁺]-%s=0, [H⁺]=%s	Số đó trên 10% của [HA]: dùng [HA]-[H⁺], [H⁺]²+%s[H⁺]-%s=0, [H⁺]=%s
+[H⁺] is more than the acid there is	[H⁺] lớn hơn lượng acid hiện có
+At equilibrium [HA]=%s-%s=%s	Lúc cân bằng [HA]=%s-%s=%s
+Too much of the acid splits up for [HA] to stay the same	Acid phân li quá nhiều nên [HA] không giữ nguyên được
+No volumes: both concentrations are those in the buffer itself	Không cho thể tích: cả hai nồng độ là nồng độ trong dung dịch đệm
+OH⁻ from each alkali: 1 (Ba(OH)₂ has 2: use Moles OH⁻)	OH⁻ từ mỗi kiềm: 1 (Ba(OH)₂ có 2: hãy dùng Số mol OH⁻)
+The alkali added: fill in both of its values	Kiềm thêm vào: hãy điền cả hai giá trị của nó
+The salt: fill in its concentration and volume	Muối: hãy điền nồng độ và thể tích
+The salt: fill in its mass and Mr	Muối: hãy điền khối lượng và Mr
+Ka=①[H⁺][A⁻]②[HA]② (the volume cancels: moles will do)	Ka=①[H⁺][A⁻]②[HA]② (thể tích triệt tiêu: dùng số mol được)
+Fill in both concentrations and volumes	Hãy điền cả hai nồng độ và thể tích
+Moles of H⁺=%s×%s=%s mol	Số mol H⁺=%s×%s=%s mol
+Moles of OH⁻=%s×%s=%s mol	Số mol OH⁻=%s×%s=%s mol
+Neither is in excess: neutral, [H⁺]=③Kw②=%s	Không chất nào dư: trung tính, [H⁺]=③Kw②=%s
+Too near to neutral	Quá gần trung tính
+The water's own ions count too	Các ion của chính nước cũng phải tính
+Excess %s=%s-%s=%s mol	%s dư=%s-%s=%s mol
+Fill in the concentrations, volume and Ka	Hãy điền các nồng độ, thể tích và Ka
+Fill in the concentrations and volume	Hãy điền các nồng độ và thể tích
+Taken: the weak acid gives 1 H⁺	Coi acid yếu cho 1 H⁺
+Equivalence: moles of OH⁻=moles of H⁺=%s×%s=%s	Tương đương: số mol OH⁻=số mol H⁺=%s×%s=%s
+Equivalence: moles of base=moles of acid=%s×%s=%s	Tương đương: số mol base=số mol acid=%s×%s=%s
+Volume at equivalence	Thể tích lúc tương đương
+pH at the start	pH lúc đầu
+Start: [H⁺]=[acid], pH=%s	Lúc đầu: [H⁺]=[acid], pH=%s
+pH at half-equivalence	pH lúc nửa tương đương
+Half-equivalence (%s cm³): [HA]=[A⁻], pH=pKa=%s	Nửa tương đương (%s cm³): [HA]=[A⁻], pH=pKa=%s
+pH at equivalence is %s: %s	pH lúc tương đương là %s: %s
+above 7	trên 7
+below 7	dưới 7
+no steep part, no indicator suits	không có đoạn dốc, không chỉ thị nào phù hợp
+phenolphthalein suits, not methyl orange	phenolphthalein phù hợp, methyl da cam thì không
+methyl orange suits, not phenolphthalein	methyl da cam phù hợp, phenolphthalein thì không
+either indicator suits	chỉ thị nào cũng phù hợp
+TOOLS: Graph draws the curve	TOOLS: Đồ thị vẽ đường cong
+A weak base's pH needs its own Ka	pH của base yếu cần Ka riêng của nó
+Clear Volume added, then TOOLS: Graph	Hãy xóa Thể tích thêm vào, rồi TOOLS: Đồ thị
+Moles of OH⁻ added=%s×%s=%s	Số mol OH⁻ thêm vào=%s×%s=%s
+This is the equivalence point	Đây là điểm tương đương
+Only the salt is left: not an A-level calculation	Chỉ còn muối: không thuộc phần tính của A-level
+Equivalence: neutral	Tương đương: trung tính
+Excess OH⁻=%s-%s=%s mol	OH⁻ dư=%s-%s=%s mol
+HA left=%s-%s=%s mol, A⁻=%s mol	HA còn=%s-%s=%s mol, A⁻=%s mol
+H⁺ left=%s-%s=%s mol	H⁺ còn=%s-%s=%s mol
+volume added / cm³	thể tích thêm vào / cm³
+The two concentrations are the same	Hai nồng độ giống nhau
+The two absorbances are the same	Hai độ hấp thụ giống nhau
+The sample is outside the two points: the line may bend there	Mẫu nằm ngoài hai điểm: ở đó đường có thể bị cong
+Fill in the precise Mr and the Ar of H and C	Hãy điền Mr chính xác và Ar của H và C
+Mr is too big	Mr quá lớn
+Only up to 400	Chỉ đến 400
+Mr must be precise	Mr phải chính xác
+At least 3 decimal places	Ít nhất 3 chữ số thập phân
+No formula fits	Không công thức nào phù hợp
+Only C, H, N and O are tried; check the Ar used	Chỉ thử C, H, N và O; hãy xem lại Ar đã dùng
+N-H (amines)\t3300-3500	N-H (amine)\t3300-3500
+O-H (alcohols)\t3230-3550	O-H (alcohol)\t3230-3550
+O-H (acids)\t2500-3000	O-H (acid)\t2500-3000
+R-CO-CH (next to C=O)\t2.1-2.6	R-CO-CH (cạnh C=O)\t2.1-2.6
+R-O-CH (alcohol, ether)\t3.1-3.9	R-O-CH (alcohol, ether)\t3.1-3.9
+RCH₂Cl or Br\t3.1-4.2	RCH₂Cl hoặc Br\t3.1-4.2
+R-COO-CH (ester)\t3.7-4.1	R-COO-CH (ester)\t3.7-4.1
+RCH=CH (alkene)\t4.5-6.0	RCH=CH (alkene)\t4.5-6.0
+RCHO (aldehyde)\t9.0-10.0	RCHO (aldehyde)\t9.0-10.0
+RCOOH (acid)\t10.0-12.0	RCOOH (acid)\t10.0-12.0
+R-CO-C (next to C=O)\t20-50	R-CO-C (cạnh C=O)\t20-50
+C-O (alcohol, ether, ester)\t50-90	C-O (alcohol, ether, ester)\t50-90
+Benzene ring\t110-160	Vòng benzene\t110-160
+R-CO- (ester or acid)\t160-185	R-CO- (ester hoặc acid)\t160-185
+R-CO- (aldehyde, ketone)\t190-220	R-CO- (aldehyde, ketone)\t190-220
+Fill in what the question gives, leave the rest empty	Hãy điền những gì đề cho, để trống phần còn lại
+Change a unit with LEFT and RIGHT on its row	Đổi đơn vị bằng LEFT và RIGHT ở hàng của nó
+Mr takes a formula: CuSO₄.5H₂O (ALPHA types letters)	Mr nhận công thức: CuSO₄.5H₂O (ALPHA để gõ chữ)
+In equation: the numbers in front in the balanced equation	Hệ số: các số đứng trước trong phương trình đã cân bằng
+A liquid: its volume and density	Chất lỏng: thể tích và khối lượng riêng của nó
+Percentage yield empty: found from the product's mass, or 100	Hiệu suất để trống: tìm từ khối lượng sản phẩm, hoặc là 100
+Reacting Mass	Tính khối lượng
+Burette: the solution of known concentration. Sample: what is in the conical flask	Burette: dung dịch đã biết nồng độ. Mẫu: chất trong bình tam giác
+Made up to: when the sample was taken out of a bigger flask (25.0 from 250 cm³)	Pha đến vạch: khi mẫu lấy từ bình lớn hơn (25.0 từ 250 cm³)
+Volume diluted: a solution put in that flask, eg 10.0 cm³ of bleach	Thể tích đem pha loãng: dung dịch cho vào bình đó, ví dụ 10.0 cm³ thuốc tẩy
+Two equations: iodine made by the sample, then titrated	Hai phương trình: mẫu tạo ra iodine, rồi chuẩn độ iodine
+Two titrations: find the moles of one substance with the first. Then the second, with One, less another: both in the same volume	Hai lần chuẩn độ: lần đầu tìm số mol một chất. Lần hai chọn Một, trừ chất khác: cả hai trong cùng thể tích
+1. Too much of one thing is added to the sample. 2. What is left of it is titrated	1. Thêm vào mẫu một lượng dư chất kia. 2. Chuẩn độ phần còn dư
+Burette and Added one: the numbers in the titration's equation. Added, with the sample: in the other equation	Hệ số chất ở burette và chất thêm vào: trong phương trình chuẩn độ. Hệ số chất thêm, với mẫu: trong phương trình kia
+A part only: Volume titrated out of its flask, or Volume of sample used from its flask	Chỉ lấy một phần: Thể tích đem chuẩn độ từ bình của nó, hoặc Thể tích mẫu đã dùng từ bình của nó
+Percentage empty: found, or 100 to find the Mr	Phần trăm để trống: sẽ được tìm, hoặc 100 để tìm Mr
+SI units are used: Pa, m³, K	Dùng đơn vị SI: Pa, m³, K
+Another substance: moles of a gas made from, or needed by, something else in the equation	Chất khác: số mol khí tạo ra từ, hoặc cần cho, một chất khác trong phương trình
+All at the same temperature and pressure: volumes are in the ratio of the equation	Tất cả ở cùng nhiệt độ và áp suất: thể tích theo tỉ lệ của phương trình
+Number: the one in front in the equation, 6.5 too. Leave out solids	Hệ số: số đứng trước trong phương trình, cả 6.5 cũng được. Không ghi chất rắn
+Water is a liquid when the mixture has cooled below 100 °C	Nước là chất lỏng khi hỗn hợp đã nguội dưới 100 °C
+Burned in air: the volume of air in row B, and 21 in % of B	Đốt trong không khí: thể tích không khí ở hàng B, và 21 ở % của B
+Reacting Gases	Thể tích khí p/ư
+Only for a hydrocarbon burned completely	Chỉ cho hydrocarbon cháy hoàn toàn
+Alkali takes out the CO₂: what is left is oxygen	Kiềm hấp thụ CO₂: phần còn lại là oxygen
+All volumes at the same temperature and pressure, the water a liquid	Mọi thể tích ở cùng nhiệt độ và áp suất, nước là chất lỏng
+CxHy from Volumes	CxHy từ thể tích
+All the C goes into CO₂, all the H into H₂O (2 in each)	Mọi C vào CO₂, mọi H vào H₂O (mỗi phân tử có 2)
+The oxygen in the compound is what is left of its mass	Oxygen trong hợp chất là phần khối lượng còn lại
+Only C, H and O. Anything else: Empirical Formula with the masses	Chỉ C, H và O. Có chất khác: dùng CT đơn giản nhất với các khối lượng
+Combustion Data	Số liệu đốt cháy
+One element in a row, with its % or its mass	Mỗi hàng một nguyên tố, với % hoặc khối lượng của nó
+One % may be empty: the rest up to 100	Có thể để trống một %: phần còn lại đến 100
+Water of crystallisation: two rows, the salt and H₂O, with their masses	Nước kết tinh: hai hàng, muối và H₂O, với khối lượng của chúng
+Rest of it: the formula without the unknown part: Na₂CO₃ for Na₂CO₃.nH₂O, (NO₃)₂ for M(NO₃)₂	Phần còn lại: công thức không có phần chưa biết: Na₂CO₃ cho Na₂CO₃.nH₂O, (NO₃)₂ cho M(NO₃)₂
+CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n trong triester: phần còn lại có ba CH₃, và Số nhóm (CH₂)n là 3
+n or M in Formula	Tìm n hoặc M
+ALPHA types letters; small letters come by themselves (NaOH)	ALPHA để gõ chữ; chữ thường tự có (NaOH)
+UP or DOWN changes the letter before the cursor: Co or CO	UP hoặc DOWN đổi chữ trước con trỏ: Co hoặc CO
+Water of crystallisation: CuSO₄.5H₂O with the point	Nước kết tinh: CuSO₄.5H₂O có dấu chấm
+One substance in a row: its moles, or its mass and Mr (or formula)	Mỗi hàng một chất: số mol, hoặc khối lượng và Mr (hoặc công thức)
+A mixture in the ratio of an equation: its numbers as the moles	Hỗn hợp theo tỉ lệ phương trình: lấy các hệ số làm số mol
+One mole fraction is known: A, with its row empty. The others' ratio goes in B, C and D (N₂ 1, H₂ 3)	Đã biết một phần mol: đó là A, để trống hàng của nó. Tỉ lệ các chất kia ghi ở B, C và D (N₂ 1, H₂ 3)
+Mole fraction=moles/total moles	Phần mol=số mol/tổng số mol
+One formula in a row. OK on Side changes it to Product	Mỗi hàng một công thức. OK ở cột Vế đổi nó thành Sản phẩm
+A charge: ^ then 2- (SO₄²⁻ is SO4^2-)	Điện tích: ^ rồi 2- (SO₄²⁻ là SO4^2-)
+An electron: E by itself	Electron: gõ riêng E
+Balance Equation	Cân bằng pt
+A mass or an abundance can be the unknown when Ar is given	Khi cho Ar, một khối lượng hoặc độ phổ biến có thể là ẩn
+Percentages: two abundances can be unknown with Ar	Phần trăm: khi cho Ar, hai độ phổ biến có thể chưa biết
+One in %, the others in a ratio: Percentages, and the ratio in its own column	Một đồng vị theo %, các đồng vị kia theo tỉ lệ: chọn Phần trăm, và ghi tỉ lệ ở cột riêng
+Ar from Isotopes	Ar từ các đồng vị
+Heat gained by the water or solution: + when it warms up	Nhiệt mà nước hoặc dung dịch nhận: + khi nó nóng lên
+ΔH=-q/n: warming is exothermic, ΔH negative	ΔH=-q/n: nóng lên là phản ứng tỏa nhiệt, ΔH âm
+Boiling or melting, by a heater: What is heated, The substance. ΔH=+q/n, heat=power×time	Đun sôi hoặc nóng chảy bằng bộ đun: Vật được đun nóng, chọn Chất đó. ΔH=+q/n, nhiệt=công suất×thời gian
+Moles that reacted: of the one not in excess	Số mol đã phản ứng: của chất không dư
+Neutralisation is for 1 mol of water formed: H₂SO₄ makes 2	Trung hòa tính cho 1 mol nước tạo thành: H₂SO₄ tạo ra 2
+When both sides turn into the same thing: two salts that dissolve, two solids that react with acid	Khi cả hai vế biến thành cùng một chất: hai muối hòa tan, hai chất rắn phản ứng với acid
+MgCl2 to MgCl2.4H2O: Reactant 1 and its enthalpy of solution, Product 1 and its own	MgCl2 thành MgCl2.4H2O: Chất phản ứng 1 và enthalpy hòa tan của nó, Sản phẩm 1 và enthalpy của nó
+Hess: Same Product	Hess: cùng sản phẩm
+Expected: as if it had separate double bonds, 3× cyclohexene	Dự đoán: như khi có các liên kết đôi riêng rẽ, 3× cyclohexene
+The difference is what delocalisation makes it more stable by	Độ chênh lệch là phần bền thêm nhờ electron giải tỏa
+Benzene Stability	Độ bền benzene
+MgCl₂: 1 metal ion, 2 non-metal ions	MgCl₂: 1 ion kim loại, 2 ion phi kim
+Atomisation is for 1 mol of atoms made. The bond dissociation (bond enthalpy) of Cl2 or O2 makes 2: it has its own row	Nguyên tử hóa tính cho 1 mol nguyên tử tạo ra. Phân li liên kết (enthalpy liên kết) của Cl2 hoặc O2 tạo ra 2: nó có hàng riêng
+1st electron affinities are negative	Ái lực electron thứ 1 là số âm
+Number: the one in front in the equation; empty is 1	Hệ số: số đứng trước trong phương trình; để trống là 1
+Start and one equilibrium amount: the others are found	Lúc đầu và một lượng lúc cân bằng: các lượng kia sẽ được tìm
+A product with no start counts as 0	Sản phẩm không có lượng đầu được tính là 0
+A reactant's start empty: found from what was made of a product (its start 0)	Để trống lượng đầu của chất phản ứng: tìm từ lượng sản phẩm tạo ra (lượng đầu của nó là 0)
+Leave out water or a solid that is not in Kc	Không ghi nước hoặc chất rắn không có trong Kc
+p=mole fraction×total pressure	p=phần mol×áp suất chung
+OH⁻ added turns HA into A⁻; H⁺ added turns A⁻ into HA	Thêm OH⁻ biến HA thành A⁻; thêm H⁺ biến A⁻ thành HA
+A buffer made from the acid and NaOH: leave the salt empty	Dung dịch đệm từ acid và NaOH: để trống muối
+To find a mass of salt: fill in the pH and Mr of salt	Để tìm khối lượng muối: hãy điền pH và Mr của muối
+One half-equation in a row, without the electrons, H⁺ and H₂O (they are added, as in acid): Fe^3+ and Fe^2+, or Cr2O7^2- and Cr^3+	Mỗi hàng một nửa phản ứng, không ghi electron, H⁺ và H₂O (máy tự thêm, như trong acid): Fe^3+ và Fe^2+, hoặc Cr2O7^2- và Cr^3+
+The more positive E goes on the right and is reduced	E dương hơn ở bên phải và bị khử
+A phase boundary is |, the salt bridge |	Ranh giới pha là |, cầu muối là |
+. Pt where there is no metal	. Pt khi không có kim loại
+Cell: Half-Cells	Pin: các nửa pin
+Carbon-13 NMR Table	Bảng phổ NMR carbon-13
+C-13 NMR Table	Bảng NMR C-13
+Amount of Substance	Lượng chất
+Moles and Amounts	Mol và lượng chất
+Energetics	Năng lượng hóa học
+Kinetics	Tốc độ phản ứng
+Equilibria	Cân bằng hóa học
+Acids and Bases	Acid và base
+Redox and Cells	Oxi hóa khử và pin
+Analysis	Phân tích
+per cm³	mỗi cm³
+per mm³	mỗi mm³
+per dm³	mỗi dm³
+10 years	10 năm
+day⁻¹	ngày⁻¹
+week⁻¹	tuần⁻¹
+year⁻¹	năm⁻¹
+per 10 years	mỗi 10 năm
+A value is missing	Thiếu một giá trị
+Each row needs both numbers	Mỗi hàng cần có cả hai số
+%s is %s the critical value (%s %s %s)	%s %s giá trị tới hạn (%s %s %s)
+equal to	bằng
+There is %s %s probability that the %s is due to chance	Có xác suất %s %s để %s là do ngẫu nhiên
+more than	lớn hơn
+(equal to the critical value: %s or less)	(bằng giá trị tới hạn: %s hoặc nhỏ hơn)
+Reject the null hypothesis: there is a significant %s	Bác bỏ giả thuyết không: có %s có ý nghĩa
+Accept the null hypothesis: there is no significant %s	Chấp nhận giả thuyết không: không có %s có ý nghĩa
+not significant	không có ý nghĩa
+Null hypothesis	Giả thuyết không
+amino acids	amino acid
+pairs in a turn	số cặp mỗi vòng
+length of a turn	chiều dài một vòng
+The stop codon is not taken off	Chưa bớt codon kết thúc
+Not whole codons	Không là số nguyên codon
+3 bases code for each amino acid	3 base mã hóa một amino acid
+dilution factor	hệ số pha loãng
+cells per cm³	tế bào mỗi cm³
+must be more than 1 (1 in 10 is 10)	phải lớn hơn 1 (1 trong 10 là 10)
+It is not a whole number of dilutions	Không là số nguyên lần pha loãng
+After %d: %s %s	Sau %d lần: %s %s
+less the one before	trừ thể tích trước đó
+or the change	hoặc độ thay đổi
+mass or area	khối lượng hoặc diện tích
+rate for each	tốc độ cho mỗi đơn vị
+T(2) must be the higher temperature	T(2) phải là nhiệt độ cao hơn
+Can't be worked out	Không tính được
+The rate doesn't change with temperature	Tốc độ không đổi theo nhiệt độ
+image size	kích thước ảnh
+actual size	kích thước thật
+uncertainty of image	sai số của ảnh
+uncertainty of size	sai số của kích thước
+bar measured	thước tỉ lệ đo được
+stage division	vạch vật kính
+stage divisions	số vạch vật kính
+eyepiece divisions	số vạch thị kính
+1 eyepiece division	1 vạch thị kính
+eyepiece divisions of it	số vạch thị kính của nó
+cells in mitosis	tế bào nguyên phân
+total cells	tổng số tế bào
+mitotic index	chỉ số nguyên phân
+cell cycle	chu kì tế bào
+More cells in mitosis than cells in all	Số tế bào nguyên phân lớn hơn tổng số tế bào
+is from 0 to 1 (15 % is 0.15)	từ 0 đến 1 (15 % là 0.15)
+The index would be over 1	Chỉ số sẽ trên 1
+whole volume	toàn bộ thể tích
+Solute potential	Thế thẩm thấu
+is 0 or negative: put the minus	bằng 0 hoặc âm: hãy ghi dấu trừ
+Water potential	Thế nước
+The solute potential would be over 0	Thế thẩm thấu sẽ trên 0
+The water potential would be over 0	Thế nước sẽ trên 0
+Water moves by osmosis from the higher (less negative) water potential to the lower	Nước thẩm thấu từ nơi thế nước cao (ít âm hơn) đến nơi thấp
+%s=%s kPa: no net movement	%s=%s kPa: nước không di chuyển thực
+%s > %s kPa: out of the first, into the other	%s > %s kPa: ra khỏi bên này, vào bên kia
+%s < %s kPa: from the other, into the first	%s < %s kPa: từ bên kia vào bên này
+Water moves	Nước di chuyển
+no net movement	không di chuyển thực
+to the other side	sang bên kia
+in from the other side	từ bên kia vào
+Each row needs both masses	Mỗi hàng cần có cả hai khối lượng
+A mass	Một khối lượng
+% change	% thay đổi
+% change at %s	% thay đổi tại %s
+Fill in the masses, a row for each piece	Hãy điền các khối lượng, mỗi mẩu một hàng
+The concentration of each, or of none	Hãy điền nồng độ của mọi mẩu, hoặc không điền
+For the point of no change: put the concentrations in order, lowest first	Để tìm điểm không thay đổi: xếp các nồng độ theo thứ tự, thấp nhất trước
+The change is 0 at more than one place: draw the graph	Độ thay đổi bằng 0 ở nhiều chỗ: hãy vẽ đồ thị
+The change is never 0: no point of no change	Độ thay đổi không bao giờ bằng 0: không có điểm không thay đổi
+Straight line from %s to %s: no change at %s	Đường thẳng từ %s đến %s: không thay đổi tại %s
+No change in mass: the solution and the tissue have the same water potential	Khối lượng không đổi: dung dịch và mô có cùng thế nước
+No change at	Không đổi tại
+in this unit	theo đơn vị này
+or radius	hoặc bán kính
+whole area	cả diện tích
+heart rate	nhịp tim
+stroke volume	thể tích tâm thu
+cardiac output	cung lượng tim
+full volume	thể tích đầy
+breathing rate	nhịp thở
+tidal volume	thể tích khí lưu thông
+ventilation rate	thông khí phổi
+or its radius	hoặc bán kính của nó
+Fill in N and Σn(n-1)	Hãy điền N và Σn(n-1)
+Σn(n-1) is more than N(N-1)	Σn(n-1) lớn hơn N(N-1)
+Not used: the table	Không dùng: bảng
+Index of diversity	Chỉ số đa dạng
+One number for each species, 2 or more	Mỗi loài một số, từ 2 loài trở lên
+A number	Một số
+Numbers of organisms are whole	Số cá thể là số nguyên
+For a biomass use the other formula	Với sinh khối hãy dùng công thức kia
+They are all 0	Tất cả đều là 0
+No species has 2 or more: Σn(n-1)=0	Không loài nào có từ 2 trở lên: Σn(n-1)=0
+It is not a whole number of pairs	Không là số nguyên cặp
+Frequencies	Tần số
+none: each value once	không có: mỗi giá trị một lần
+in a second column	ở cột thứ hai
+A frequency needs its value	Tần số cần có giá trị của nó
+A frequency	Một tần số
+must be a whole number, 0 or more	phải là số nguyên, từ 0 trở lên
+Fill in every frequency	Hãy điền mọi tần số
+Fill in 2 values or more	Hãy điền từ 2 giá trị trở lên
+Mean\xe5\xbe2 SD: %s to %s (over 95 % of the data)	Trung bình\xe5\xbe2 SD: %s đến %s (trên 95 % số liệu)
+Standard deviation	Độ lệch chuẩn
+Standard error	Sai số chuẩn
+Fill in both means and both SDs	Hãy điền cả hai trung bình và cả hai SD
+The bars are \xe5\xbe2 SD: twice the SD each way	Các thanh là \xe5\xbe2 SD: hai lần SD mỗi phía
+A: %s\xe5\xbe%s: from %s to %s	A: %s\xe5\xbe%s: từ %s đến %s
+B: %s\xe5\xbe%s: from %s to %s	B: %s\xe5\xbe%s: từ %s đến %s
+!They just touch: counted as an overlap	!Chúng vừa chạm nhau: tính là chồng nhau
+The bars overlap: the difference is not likely to be significant, it could be due to chance	Các thanh chồng nhau: sự khác biệt có lẽ không có ý nghĩa, có thể do ngẫu nhiên
+The bars do not overlap: the difference is likely to be significant, not due to chance	Các thanh không chồng nhau: sự khác biệt có lẽ có ý nghĩa, không do ngẫu nhiên
+Only a statistical test (a t-test) can show whether it is significant	Chỉ kiểm định thống kê (kiểm định t) mới cho biết nó có ý nghĩa hay không
+The bars	Các thanh
+do not overlap	không chồng nhau
+kJ m⁻² year⁻¹	kJ m⁻² năm⁻¹
+kJ ha⁻¹ year⁻¹	kJ ha⁻¹ năm⁻¹
+g m⁻² year⁻¹	g m⁻² năm⁻¹
+kg ha⁻¹ year⁻¹	kg ha⁻¹ năm⁻¹
+Check the values: more is lost than there is	Hãy xem lại các giá trị: mất nhiều hơn lượng hiện có
+then divide by	rồi chia cho
+Fill in the first percentage	Hãy điền phần trăm thứ nhất
+Start from 100 %	Hãy bắt đầu từ 100 %
+Nothing is left over from more than 100 %	Lấy hơn 100 % thì không còn lại gì
+Fill in the second percentage	Hãy điền phần trăm thứ hai
+The second % is of the first part, not of the rest	% thứ hai là của phần thứ nhất, không phải của phần còn lại
+Fill in the starting amount	Hãy điền lượng ban đầu
+Carbohydrate 1.0, protein about 0.9, lipid about 0.7	Carbohydrate 1.0, protein khoảng 0.9, lipid khoảng 0.7
+Over 1: some respiration is anaerobic	Trên 1: có một phần hô hấp kị khí
+mass burned	khối lượng đã đốt
+energy in 1 g	năng lượng trong 1 g
+and per	và mỗi
+refractory period	thời gian trơ
+body mass	khối lượng cơ thể
+mass of drug	khối lượng thuốc
+number of aa	số aa
+number dominant	số cá thể trội
+All three were counted	Đã đếm cả ba
+Clear the other rows	Hãy xóa các hàng kia
+Check the population	Hãy xem lại quần thể
+2pq is never more than 50 %	2pq không bao giờ lớn hơn 50 %
+2pq=%s and p+q=1, so 2p(1-p)=%s	2pq=%s và p+q=1, nên 2p(1-p)=%s
+The question must say which allele is the more common	Đề phải cho biết allele nào phổ biến hơn
+One allele	Một allele
+The other allele	Allele kia
+All three numbers (0 if there are none)	Cả ba số (0 nếu không có)
+Each has 2 alleles: 2×%s=%s alleles	Mỗi cá thể có 2 allele: 2×%s=%s allele
+Expected by Hardy-Weinberg (N=%s):	Dự đoán theo Hardy-Weinberg (N=%s):
+!The counts don't fit Hardy-Weinberg (chi² %s, over 3.84)	!Các số đếm không khớp Hardy-Weinberg (chi² %s, trên 3.84)
+The numbers counted fit those expected (chi² is under 3.84)	Các số đếm khớp với số dự đoán (chi² dưới 3.84)
+Allele A, p	Allele A, p
+Allele a, q	Allele a, q
+Expected AA	AA dự đoán
+Expected Aa	Aa dự đoán
+Expected aa	aa dự đoán
+all A	toàn A
+half A, half a	một nửa A, một nửa a
+all a	toàn a
+all B	toàn B
+half B, half b	một nửa B, một nửa b
+all b	toàn b
+Gametes for gene A: parent 1 %s; parent 2 %s	Giao tử của gene A: bố/mẹ 1 %s; bố/mẹ 2 %s
+Offspring: %s	Đời con: %s
+aa does not live	aa không sống được
+AA does not live	AA không sống được
+so no parent can be it	nên không bố/mẹ nào có thể là nó
+%s does not live. Left: %s	%s không sống được. Còn lại: %s
+Genotypes	Kiểu gene
+Gametes for gene B: parent 1 %s; parent 2 %s	Giao tử của gene B: bố/mẹ 1 %s; bố/mẹ 2 %s
+The genes are not linked: multiply the two	Hai gene không liên kết: nhân hai tỉ lệ
+all others	còn lại
+Those that look the same are added together	Những kiểu có cùng kiểu hình được cộng lại
+!Taken: neither gene hides the other	!Coi như không gene nào át gene kia
+One gene hides the other	Gene này át gene kia
+only with dominant alleles	chỉ với allele trội
+Codominant: each genotype is a phenotype of its own	Đồng trội: mỗi kiểu gene là một kiểu hình riêng
+A- is AA or Aa, B- is BB or Bb: they show the dominant phenotype	A- là AA hoặc Aa, B- là BB hoặc Bb: có kiểu hình trội
+A- is AA or Aa: they show the dominant phenotype	A- là AA hoặc Aa: có kiểu hình trội
+Phenotype ratio	Tỉ lệ kiểu hình
+Phenotype %s	Kiểu hình %s
+Expected %s: %d/%d×%s=%s	Số %s dự đoán: %d/%d×%s=%s
+all X(A)	toàn X(A)
+half X(A), half X(a)	một nửa X(A), một nửa X(a)
+all X(a)	toàn X(a)
+all F	toàn F
+half F, half f	một nửa F, một nửa f
+all f	toàn f
+without it	không bị
+with it	bị
+A shows	biểu hiện A
+A and a show	biểu hiện A và a
+a shows	biểu hiện a
+Eggs: %s. Sperm: half %s, half Y	Trứng: %s. Tinh trùng: một nửa %s, một nửa Y
+Gene F is not linked. Mother: %s; father: %s	Gene F không liên kết. Mẹ: %s; bố: %s
+Son	Con trai
+Daughter	Con gái
+Daughters: %s	Các con gái: %s
+Sons: %s (Y has no allele of this gene)	Các con trai: %s (Y không có allele của gene này)
+Sons with it	Con trai bị
+Daughters with it	Con gái bị
+Daughters who carry it	Con gái mang gene bệnh
+Of all children	Trong tất cả các con
+A son who has it	Một con trai bị bệnh
+I(A) and I(B) are codominant, I(O) is recessive	I(A) và I(B) đồng trội, I(O) lặn
+Groups of the children: %s	Nhóm máu của các con: %s
+Rhesus positive (RR or Rr): %d/4, negative (rr): %d/4	Rhesus dương (RR hoặc Rr): %d/4, âm (rr): %d/4
+A son	Một con trai
+A daughter	Một con gái
+Multiply the probabilities	Nhân các xác suất
+Group %s	Nhóm %s
+ negative	 âm
+ positive	 dương
+, son	, con trai
+, daughter	, con gái
+1 (certain)	1 (chắc chắn)
+and of another	và của cái khác
+A probability	Một xác suất
+is from 0 to 1 (50 % is 0.5)	từ 0 đến 1 (50 % là 0.5)
+Fill in 2 probabilities or more	Hãy điền từ 2 xác suất trở lên
+Independent events that all happen: multiply	Các biến cố độc lập cùng xảy ra: nhân
+as a percentage	theo phần trăm
+which is 1 in	tức là 1 trong
+Number expected	Số dự đoán
+marked first	đánh dấu lần đầu
+caught second	bắt được lần hai
+marked in second	có dấu ở lần hai
+More marked in the second than there can be	Số có dấu ở lần hai nhiều hơn mức có thể
+The population is smaller than a sample	Quần thể nhỏ hơn mẫu
+per m²	mỗi m²
+per mm²	mỗi mm²
+per cm²	mỗi cm²
+per ha	mỗi ha
+area of each	diện tích mỗi ô
+division time	thời gian phân đôi
+1st division takes	Lần phân đôi 1 mất
+1st division	lần phân đôi 1
+total volume	tổng thể tích
+volume of one	thể tích của một
+The number of times	Số lần
+Check the times	Hãy xem lại các thời gian
+It ends before the first division	Kết thúc trước lần phân đôi đầu tiên
+Every division is taken to last as long, the first too	Coi mọi lần phân đôi dài như nhau, cả lần đầu
+%s is not enough, so %s whole ones are needed	%s chưa đủ, nên cần %s lần nguyên
+Whole ones, at least	Số lần nguyên, ít nhất
+base pairs in each	cặp base mỗi bản sao
+base pairs in all	tổng số cặp base
+each produces	mỗi cá thể sinh ra
+is a whole number: the first is 1	là số nguyên: thế hệ đầu là 1
+is from 0 to 1 (half: 1/2)	từ 0 đến 1 (một nửa: 1/2)
+The first generation is the start: multiplied %s times	Thế hệ đầu là lúc bắt đầu: nhân %s lần
+All the offspring were counted, not only the females	Đã tính tất cả con sinh ra, không chỉ con cái
+!k=(ln N-ln N0)/t. With log₁₀ and 0.301 instead k is 1.44 times this	!k=(ln N-ln N0)/t. Nếu dùng log₁₀ và 0.301 thì k gấp 1.44 lần số này
+Chi-squared	Khi bình phương
+Student's t-test (unpaired)	Kiểm định t Student (độc lập)
+Student's t-test (paired)	Kiểm định t Student (theo cặp)
+Correlation coefficient (r)	Hệ số tương quan (r)
+Correlation coefficient (rs)	Hệ số tương quan (rs)
+The data are frequencies (numbers in categories), compared with expected numbers	Số liệu là tần số (số đếm theo loại), so với số lí thuyết
+The data are frequencies: is one category associated with the other?	Số liệu là tần số: hai cách phân loại có liên quan với nhau không?
+It compares the means of two sets of measurements from different individuals	So sánh trung bình của hai bộ số đo từ các cá thể khác nhau
+It compares two means, and each value in one set has its partner in the other	So sánh hai trung bình, mỗi giá trị ở bộ này có một giá trị đi cặp ở bộ kia
+It looks for a relationship between two measured variables	Tìm mối quan hệ giữa hai biến đo được
+It looks for a relationship between two variables; ranks are used (Spearman)	Tìm mối quan hệ giữa hai biến; dùng thứ hạng (Spearman)
+There is no significant difference between the observed and the expected numbers	Không có sự khác biệt có ý nghĩa giữa số quan sát và số lí thuyết
+There is no association between the two categories	Không có mối liên quan giữa hai cách phân loại
+There is no significant difference between the two means	Không có sự khác biệt có ý nghĩa giữa hai trung bình
+There is no correlation between the two variables	Không có tương quan giữa hai biến
+Chi²: Ratio	Chi²: tỉ lệ
+Chi²: Table	Chi²: bảng
+Correlation, r	Tương quan, r
+Use the form: %s	Hãy dùng trang: %s
+Statistical test	Kiểm định thống kê
+Degrees of freedom=(rows-1)×(columns-1)	Bậc tự do=(số hàng-1)×(số cột-1)
+n is the number of pairs	n là số cặp
+Look up n=%s pairs	Tra n=%s cặp
+Too few for this test	Quá ít cho kiểm định này
+Degrees of freedom	Bậc tự do
+Degrees of freedom=%s, critical value at %s=%s	Bậc tự do=%s, giá trị tới hạn tại %s=%s
+Critical value	Giá trị tới hạn
+less than 0.0001	nhỏ hơn 0.0001
+Each row: observed and expected	Mỗi hàng: số quan sát và số lí thuyết
+Each row: observed and its ratio	Mỗi hàng: số quan sát và tỉ lệ của nó
+Observed numbers	Các số quan sát
+are whole numbers (not % or means)	là số nguyên (không phải % hay trung bình)
+An expected number	Một số lí thuyết
+2 categories or more, a row each	Từ 2 loại trở lên, mỗi loại một hàng
+The observed numbers are all 0	Các số quan sát đều là 0
+Observed %s, expected %s in all	Tổng quan sát %s, tổng lí thuyết %s
+The totals must be the same	Hai tổng phải bằng nhau
+Null hypothesis: there is no significant difference between observed and expected	Giả thuyết không: không có sự khác biệt có ý nghĩa giữa số quan sát và số lí thuyết
+Column 2 was taken as a ratio and scaled: %s became %s in all	Cột 2 được coi là tỉ lệ và nhân lên: tổng %s thành %s
+Check the numbers	Hãy xem lại các số
+Degrees of freedom=categories-1=%d-1	Bậc tự do=số loại-1=%d-1
+Careful: an expected number is under 5, so the test is not reliable	Cẩn thận: có số lí thuyết nhỏ hơn 5, nên kiểm định không đáng tin
+difference between observed and expected	sự khác biệt giữa số quan sát và số lí thuyết
+2 rows and 2 columns or more, no totals	Từ 2 hàng và 2 cột trở lên, không ghi tổng
+Fill in every cell (0 if there are none)	Hãy điền mọi ô (0 nếu không có)
+A row or a column is all 0	Một hàng hoặc một cột toàn số 0
+Null hypothesis: there is no association between the two	Giả thuyết không: không có mối liên quan giữa hai cách phân loại
+E=①row total×column total②total of all②	E=①tổng hàng×tổng cột②tổng tất cả②
+Mean, SD and number of both groups	Trung bình, SD và cỡ mẫu của cả hai nhóm
+2 values or more in each group	Mỗi nhóm từ 2 giá trị trở lên
+A group's values are all the same: SD 0	Các giá trị của một nhóm đều giống nhau: SD 0
+Null hypothesis: there is no significant difference between the means	Giả thuyết không: không có sự khác biệt có ý nghĩa giữa hai trung bình
+Group %d: mean=%s, SD=%s, n=%s	Nhóm %d: trung bình=%s, SD=%s, n=%s
+t=①difference of means②③①SD1²②n1②+①SD2²②n2②②②=①%s②%s②=%s	t=①hiệu hai trung bình②③①SD1²②n1②+①SD2²②n2②②②=①%s②%s②=%s
+difference between the means	sự khác biệt giữa hai trung bình
+2 pairs or more, a row each	Từ 2 cặp trở lên, mỗi cặp một hàng
+The differences are all the same: SD 0	Các hiệu đều giống nhau: SD 0
+Differences d: %s	Các hiệu d: %s
+Mean of d=%s, SD of d=%s, n=%d	Trung bình của d=%s, SD của d=%s, n=%d
+t=①mean of d×③n②②SD of d②=①%s×③%d②②%s②=%s	t=①trung bình của d×③n②②SD của d②=①%s×③%d②②%s②=%s
+Correlation	Tương quan
+3 pairs or more, a row each	Từ 3 cặp trở lên, mỗi cặp một hàng
+One variable never changes	Một biến không bao giờ thay đổi
+Null hypothesis: there is no correlation between x and y	Giả thuyết không: không có tương quan giữa x và y
+Mean of x=%s, mean of y=%s	Trung bình của x=%s, trung bình của y=%s
+r (without its minus)	r (bỏ dấu trừ)
+A correlation does not mean that one causes the other	Có tương quan không có nghĩa là cái này gây ra cái kia
+Too few pairs	Quá ít cặp
+Spearman's rank needs 5 pairs or more	Hạng Spearman cần từ 5 cặp trở lên
+Not in this table	Không có trong bảng này
+It goes from 5 to 15 pairs	Bảng có từ 5 đến 15 cặp
+No value is significant at this probability	Ở xác suất này không giá trị nào có ý nghĩa
+5 pairs or more, a row each	Từ 5 cặp trở lên, mỗi cặp một hàng
+Rank each variable, the smallest 1%s:	Xếp hạng mỗi biến, nhỏ nhất là 1%s:
+ (equal values share the mean rank)	 (giá trị bằng nhau lấy hạng trung bình)
+%s and %s: ranks %s and %s, D=%s, D²=%s	%s và %s: hạng %s và %s, D=%s, D²=%s
+n=%d pairs, critical value at %s=%s	n=%d cặp, giá trị tới hạn tại %s=%s
+Number of pairs	Số cặp
+rs (without its minus)	rs (bỏ dấu trừ)
+Fill in the degrees of freedom	Hãy điền bậc tự do
+Fill in the number of pairs	Hãy điền số cặp
+Up to 1000 here	Ở đây chỉ đến 1000
+Chi-squared is never negative	Khi bình phương không bao giờ âm
+A correlation coefficient is from -1 to 1	Hệ số tương quan từ -1 đến 1
+3 pairs or more	Từ 3 cặp trở lên
+Degrees of freedom=pairs-2=%s	Bậc tự do=số cặp-2=%s
+Critical value at %s: %s	Giá trị tới hạn tại %s: %s
+this value	giá trị này
+Fill in P	Hãy điền P
+is from 0 to 1 (5 % is 0.05)	từ 0 đến 1 (5 % là 0.05)
+It can't be told	Không thể kết luận
+P could be on either side of that value	P có thể ở cả hai phía của giá trị đó
+P%s, which is %s %s	P%s, tức là %s %s
+There is %s probability (%s %) that the %s is due to chance	Có xác suất %s (%s %) để %s là do ngẫu nhiên
+This is %s than a %s probability	Số này %s xác suất %s
+not more	không lớn hơn
+The %s is significant: reject the null hypothesis	%s có ý nghĩa: bác bỏ giả thuyết không
+The %s is not significant: accept the null hypothesis	%s không có ý nghĩa: chấp nhận giả thuyết không
+time for one	thời gian cho một
+A fall is 100 % at most	Chỉ giảm nhiều nhất 100 %
+Too many values	Quá nhiều giá trị
+One more every: leave New value and Change empty	Cứ thêm một mỗi: hãy để trống Giá trị mới và Thay đổi
+Negative: a decrease of %s %	Âm: giảm %s %
+Both totals and both percentages	Cả hai tổng và cả hai phần trăm
+Difference	Hiệu
+More in	Nhiều hơn ở
+neither: the same	không bên nào: bằng nhau
+its whole	toàn bộ của nó
+Both wholes (9 and 1), or neither	Cả hai toàn bộ (9 và 1), hoặc không điền
+Fill in both percentages	Hãy điền cả hai phần trăm
+to 2 s.f., as the data	đến 2 c.s.c.n., như số liệu
+Are both in the same unit, or % of the same amount?	Cả hai có cùng đơn vị, hoặc là % của cùng một lượng không?
+number from each	số từ mỗi cái
+mass of one	khối lượng một cái
+length of one	chiều dài một cái
+total mass	tổng khối lượng
+total length	tổng chiều dài
+A fall is less than 100 %	Chỉ giảm ít hơn 100 %
+known reading	số đọc đã biết
+known amount	lượng đã biết
+other reading	số đọc kia
+The known reading is the control's	Số đọc đã biết là của đối chứng
+No control was taken away: is there one?	Chưa trừ đối chứng: có đối chứng không?
+The total and 2 parts or more	Tổng và từ 2 phần trở lên
+Parts in all: %s	Tổng số phần: %s
+Share %d	Phần %d
+x of point 1	x của điểm 1
+y of point 1	y của điểm 1
+x of point 2	x của điểm 2
+y of point 2	y của điểm 2
+x of another point	x của điểm khác
+y of another point	y của điểm khác
+The two points have the same x	Hai điểm có cùng x
+The line is flat: every x has this y	Đường nằm ngang: mọi x có cùng y này
+Readings: 2 for a difference (start and end), 1 for one reading	Số lần đọc: 2 cho một hiệu (đầu và cuối), 1 cho một lần đọc
+Both values in the same unit	Cả hai giá trị cùng đơn vị
+A ruler with mm marks: \xe5\xbe1 mm for a length, or what the question says	Thước có vạch mm: \xe5\xbe1 mm cho một độ dài, hoặc theo đề
+1 g dm⁻³ is 1000 ppm (parts per million); 1 % is 10 g dm⁻³	1 g dm⁻³ là 1000 ppm (phần triệu); 1 % là 10 g dm⁻³
+A 1 in 10 (tenfold) dilution is 10, a half (doubling) dilution is 2	Pha loãng 1 trong 10 là 10, pha loãng một nửa là 2
+Volume moved on: from each tube to the next	Thể tích chuyển sang: từ mỗi ống sang ống sau
+mass=concentration×volume	khối lượng=nồng độ×thể tích
+A change of concentration: type the greater one, then the one before	Độ thay đổi nồng độ: gõ số lớn trước, rồi số trước khi thay đổi
+Fill in the start and the end, or only the change	Hãy điền lúc đầu và lúc cuối, hoặc chỉ độ thay đổi
+The time is changed into the unit of the rate	Thời gian được đổi sang đơn vị của tốc độ
+A tangent: its rise is the change, its run the time	Tiếp tuyến: độ cao thay đổi là lượng, bề ngang là thời gian
+A minus: the amount falls	Dấu trừ: lượng giảm đi
+A pairs with T, C with G	A bắt cặp với T, C với G
+In double-stranded DNA A=T and C=G. In one strand they need not be	Trong DNA mạch kép A=T và C=G. Trong một mạch thì không nhất thiết
+3 bases code for 1 amino acid	3 base mã hóa 1 amino acid
+Introns are cut out of the pre-mRNA	Intron bị cắt khỏi tiền mRNA
+10 base pairs are one turn of the helix, 3.4 nm	10 cặp base là một vòng xoắn, 3.4 nm
+Measure the image in mm	Hãy đo ảnh theo mm
+Magnification=size of image/actual size	Độ phóng đại=kích thước ảnh/kích thước thật
+Uncertainty: that of the ruler, divided by the magnification	Sai số: sai số của thước chia cho độ phóng đại
+The mitotic index is a decimal: mark schemes reject a percentage	Chỉ số nguyên phân là số thập phân: thang điểm không nhận phần trăm
+Time in a stage: the same fraction of the cell cycle	Thời gian của một kì: cùng tỉ lệ đó của chu kì tế bào
+Dilution factor: 100 for 1 in 100, 10000 for 10⁻⁴	Hệ số pha loãng: 100 cho 1 trong 100, 10000 cho 10⁻⁴
+A row for each solution, the lowest concentration first	Mỗi dung dịch một hàng, nồng độ thấp nhất trước
+No change: a straight line between the two points either side of 0. A graph drawn by hand may read a little differently	Không thay đổi: đường thẳng nối hai điểm ở hai phía của 0. Đồ thị vẽ tay có thể đọc hơi khác
+Osmosis: % Change	Thẩm thấu: % đổi
+A diameter or a radius, not both	Điền đường kính hoặc bán kính, không điền cả hai
+Areas are given: fill in two of surface area, volume and ratio	Diện tích đã cho: hãy điền hai trong diện tích bề mặt, thể tích và tỉ số
+The ratio depends on the unit of the lengths: compare in the same unit	Tỉ số phụ thuộc đơn vị độ dài: hãy so sánh theo cùng đơn vị
+π: type 3.14 if the question says so	π: hãy gõ 3.14 nếu đề bảo vậy
+SA:Volume Ratio	Tỉ số bề mặt:V
+An inside width: type the subtraction, eg 4.0-2.2	Bề rộng bên trong: gõ phép trừ, ví dụ 4.0-2.2
+EF=stroke volume/volume of the full ventricle	EF=thể tích tâm thu/thể tích tâm thất khi đầy
+To compare: the healthy heart, or the one before, goes in the Compared rows	Để so sánh: tim khỏe mạnh, hoặc lúc trước, ghi ở các hàng So với
+Volume in the tube=π×radius²×distance	Thể tích trong ống=π×bán kính²×quãng đường
+A respirometer with KOH: the oxygen taken in	Hô hấp kế có KOH: oxygen hấp thụ
+One row for each species: how many there were	Mỗi loài một hàng: có bao nhiêu cá thể
+Use the formula that the question gives. AQA's own is the first	Hãy dùng công thức đề cho. Công thức của AQA là công thức đầu
+Without crossing over: 2ₙ different gametes, n the number of pairs	Không có trao đổi chéo: 2ₙ loại giao tử, n là số cặp
+After random fertilisation: (2ₙ)²	Sau thụ tinh ngẫu nhiên: (2ₙ)²
+Meiosis, Gametes	Giảm phân, giao tử
+Type each value, then EXE	Gõ từng giá trị, rồi EXE
+A value that comes more than once: type it again, or choose Frequencies	Giá trị xuất hiện nhiều lần: gõ lại, hoặc chọn Tần số
+SD is that of a sample (n-1)	SD là của mẫu (n-1)
+Look at what the table or the graph says: \xe5\xbe1 SD or \xe5\xbe2 SD	Hãy xem bảng hoặc đồ thị ghi gì: \xe5\xbe1 SD hay \xe5\xbe2 SD
+1 SD is given: \xe5\xbe2 SD has over 95 % of the data	Đã cho 1 SD: \xe5\xbe2 SD chứa trên 95 % số liệu
+SD Bars Overlap?	SD có chồng nhau?
+Follow the arrows of the diagram: each % in turn	Đi theo các mũi tên của sơ đồ: lần lượt từng %
+Times fewer: divide by it. A month's share of a year: divide by 12	Ít hơn mấy lần: chia cho số đó. Phần của một tháng trong năm: chia cho 12
+time=amount/rate. Per g and per kg are changed into the same unit	thời gian=lượng/tốc độ. Mỗi g và mỗi kg được đổi sang cùng đơn vị
+p²+2pq+q²=1 and p+q=1	p²+2pq+q²=1 và p+q=1
+Start from the recessive phenotype: it is q²	Hãy bắt đầu từ kiểu hình lặn: nó là q²
+Only the dominant phenotype is given: q² is the rest	Chỉ cho kiểu hình trội: q² là phần còn lại
+Codominant: A and a are the two alleles	Đồng trội: A và a là hai allele
+A and B stand for any dominant alleles, a and b for the recessive ones	A và B là các allele trội bất kì, a và b là allele lặn
+Only genes that are not linked. Linked genes are not worked out here	Chỉ các gene không liên kết. Ở đây không tính gene liên kết
+One gene hides other (epistasis): read which genotype it is that hides the first gene's colour	Gene này át gene kia: hãy đọc xem kiểu gene nào át màu của gene thứ nhất
+A genotype that dies before birth: Offspring that live	Kiểu gene chết trước khi sinh: dùng Đời con sống được
+X(A) is an X chromosome with the dominant allele, X(a) with the recessive	X(A) là NST X mang allele trội, X(a) mang allele lặn
+Of all children: sons and daughters together	Trong tất cả các con: con trai và con gái cùng tính
+Two colours: codominant, A one and a the other. A second gene that stops the colour: F	Hai màu: đồng trội, A là một màu và a là màu kia. Gene thứ hai làm mất màu: F
+Total counted in all the quadrats, or the mean in each	Tổng số đếm trong tất cả ô mẫu, hoặc trung bình mỗi ô
+Choose the unit of the density first: areas are changed into it	Hãy chọn đơn vị mật độ trước: diện tích được đổi sang đơn vị đó
+Each division doubles the number: N=N(start)×2ₙ	Mỗi lần phân đôi số lượng gấp đôi: N=N(đầu)×2ₙ
+Standard form: Accuracy has it	Dạng chuẩn: có ở Độ chính xác
+The first generation is the number at the start	Thế hệ đầu là số lượng lúc đầu
+Half the offspring are female: 1/2 in Fraction that breed	Một nửa đời con là con cái: 1/2 ở Tỉ lệ sinh sản
+Generations	Các thế hệ
+Each cycle doubles the DNA: copies=start×2ₙ	Mỗi chu kì DNA gấp đôi: số bản sao=lúc đầu×2ₙ
+Choose Standard form in Accuracy if the question asks for it	Hãy chọn Dạng chuẩn ở Độ chính xác nếu đề hỏi
+A circle that is cut once is one piece; a line that is cut once is two	DNA vòng cắt một lần là một đoạn; DNA thẳng cắt một lần là hai
+DNA Fragments	Các đoạn DNA
+A row for each category	Mỗi loại một hàng
+Observed: the numbers counted, never percentages	Quan sát: các số đếm được, không bao giờ là phần trăm
+Hardy-Weinberg: work out the expected numbers, then choose expected numbers	Hardy-Weinberg: hãy tính các số lí thuyết, rồi chọn số lí thuyết
+Type the counts without the totals	Hãy gõ các số đếm, không gõ tổng
+Two groups of different individuals	Hai nhóm gồm các cá thể khác nhau
+It is two-tailed, as biology's tables are	Kiểm định hai phía, như bảng của môn sinh
+Each row: the two values of the same individual	Mỗi hàng: hai giá trị của cùng một cá thể
+Pearson's r, for a straight-line link between two measurements	r của Pearson, cho quan hệ đường thẳng giữa hai số đo
+5 to 15 pairs	Từ 5 đến 15 cặp
+Equal values share the mean of their ranks	Các giá trị bằng nhau lấy trung bình các hạng
+When the question gives the value of the test	Khi đề cho giá trị của kiểm định
+t and correlation: two-tailed	t và tương quan: hai phía
+The change divided by the original value	Độ thay đổi chia cho giá trị ban đầu
+A decrease is a minus: 25 % less is -25	Giảm là số âm: bớt 25 % là -25
+One new case every 30 s: One more every, for a year of 365 days (31536000 s)	Cứ 30 s có một ca mới: Cứ thêm một mỗi, cho một năm 365 ngày (31536000 s)
+Mean % each year: the whole change shared between the years	% trung bình mỗi năm: chia đều cả độ thay đổi cho số năm
+Each row takes a whole expression: 63×23^(-0.27)	Mỗi hàng nhận cả một biểu thức: 63×23^(-0.27)
+Percentages of amounts that are not the same (a control of 9:1): fill in the amounts, 9 and 1	Phần trăm của các lượng khác nhau (đối chứng 9:1): hãy điền các lượng, 9 và 1
+550 plants, 20000 seeds from each, 0.77 mg a seed, 79 % viable	550 cây, mỗi cây 20000 hạt, 0.77 mg một hạt, 79 % sống được
+34 sarcomeres that each get 20 % shorter: -20 in Each changes by	34 sarcomere, mỗi cái ngắn đi 20 %: -20 ở Mỗi cái thay đổi
+The control's reading is taken away from both, then the amounts are in proportion	Trừ số đọc của đối chứng khỏi cả hai, rồi các lượng tỉ lệ với nhau
+Two points give the gradient and the intercept; then an x gives its y, or a y its x	Hai điểm cho hệ số góc và tung độ gốc; rồi từ x tìm y, hoặc từ y tìm x
+Is it linear? Work out the gradient of each part and compare	Có phải đường thẳng không? Hãy tính hệ số góc từng đoạn và so sánh
+Biological Molecules	Phân tử sinh học
+Biomolecules	Phân tử sinh học
+Cells	Tế bào
+Exchange, Transport	Trao đổi chất, vận chuyển
+Exchange	Trao đổi chất
+Variation, Diversity	Biến dị, đa dạng
+Meiosis, Diversity	Giảm phân, đa dạng
+Nerves and Responses	Thần kinh và phản ứng
+Responses, Nerves	Phản ứng, thần kinh
+Genetics, Populations	Di truyền, quần thể
+Genes, Populations	Gene, quần thể
+Percentages, Graphs	Phần trăm, đồ thị
+Maths Skills	Kĩ năng toán
