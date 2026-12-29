@@ -204,6 +204,13 @@
    "required": false,
    "needs": []
   },
+  ".CGVN.CGP": {
+   "title": "Vietnam school",
+   "about": "With the language set to Ti\u1ebfng Vi\u1ec7t: science and maths, grades 9 to 12",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   ".CGNOTES.CGP": {
    "title": "Notes",
    "about": "What draws and searches the subjects' notes",

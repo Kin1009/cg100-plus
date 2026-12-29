@@ -34,6 +34,7 @@ extern subject_t const subjects[NSJ];
 
 bool subject_taken(int s);          /* ticked (the + on) */
 bool subject_on(int s);             /* ... and on the calculator: what lists and searches show */
+bool subject_shown(int s);          /* HOME has its cell (Vietnamese: the school subjects too) */
 bool subject_maths(void);           /* A-level Maths is somebody's: taken, or Further Maths, which stands on it */
 int subject_board(int s);           /* BD_* (AQA while it isn't taken) */
 bool subject_choice(int s);         /* there is more than one */

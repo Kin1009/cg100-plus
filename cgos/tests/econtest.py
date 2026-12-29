@@ -3,6 +3,7 @@
 made-up voltages (SIM_ECON). The expected values are worked out here from the voltages and f, not read from the app.
 No screen pictures: it runs with any OS image. Prints 'passed N of M'."""
 import os, re, subprocess, sys, tempfile
+import scratch                       # (its temporary folders go when it ends)
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = HERE + '/../sim/build/sim'
 passed = total = 0

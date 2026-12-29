@@ -96,6 +96,7 @@
 { "Physics", 0, "LEFT*4 OK @ OK @ OK 9.7 EXE 0.2 EXE @ UP*3 EXE @" },
 { "Computer Science", 0, "LEFT*3 OK @ OK @ OK 77 EXE @ UP*2 EXE @" },
 { "GCSE Maths", 0, "LEFT*2 OK @ OK @ OK DOWN 80 EXE 15 EXE @ UP*4 EXE @" },
+{ "Vietnamese: school pages", 0, "\"j DOWN*2 OK OK DOWN*6 OK HOME \"o OK @ OK @" },
 { "Link", 0, "LEFT @" },
 { "Screen capture", 0, "1 2 PLUS 2 EXE SHIFT EXP10 @ ~ @" },
 { "HOME: Recent", 0, "5 HOME 1 HOME HOME @" },

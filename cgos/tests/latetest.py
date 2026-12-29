@@ -242,6 +242,7 @@ try:
              for e in ('', ' OK', ' TOOLS', ' TOOLS OK', ' TOOLS DOWN DOWN OK', ' CATALOG', ' VARIABLE', ' OK 2 EXE 3 EXE')]
     WAYS += [('%s %s' % (app, t), None) for app in ('4', '4 1 EXE 2 EXE 5 EXE', '3', '3 OK') for t in ('TOOLS', 'TOOLS 1', 'TOOLS 2', 'TOOLS 3', 'TOOLS 4', 'TOOLS 5', 'NEXTTAB TOOLS', 'NEXTTAB TOOLS 1', 'NEXTTAB TOOLS 2', 'NEXTTAB TOOLS 3')]
     jobs = [(k, n, {}) for k, n in WAYS] + [('POW NEXTTAB 2 POW 1 0 EXE', {'python'}, {'SIM_VANILLA': '1'})]
+    jobs += [(k, None, {'SIM_LANG': 'vi'}) for k in ('ALPHA 9 OK OK OK', 'ALPHA 5 OK OK BACK BACK')]       # (Vietnamese: school science and maths)
     for k in (W('MASS') + ' OK', CHEM + ' OK OK', '2 TOOLS 1 1 2 0 EXE', '0', '0 OK', '1 CATALOG', 'POW NEXTTAB', '2 DOWN OK'):
         for lang in ('fr', 'it'): jobs.append((k, None, {'SIM_LANG': lang}))
         for then in ('', 'HOME', '1 1 PLUS 2 EXE', 'SQRT', 'SHIFT BACK'): jobs.append(((k + ' PAUSE=3000', then), None, {}))
@@ -339,7 +340,9 @@ try:
     pairs = {(a, b) for n in sciences for a, b in ((n, 'solve'), ('solve', n))} | {('pyplus', 'solve'), ('solve', 'pyplus'), ('cas', 'chem'), ('furth', 'chem')}
     check('parts: each took the place of the others', pairs <= turns, ('never', pairs - turns))
     seen = set().union(*(b[2] for A, B in res + res3 for b in B))
-    check('every pack was used by some of these', seen >= {n for n in SRC if n not in SCI or n in sciences}, seen)
+    # (the stand-in for the OS image has no Vietnamese, so its pages can't be opened there)
+    need_vn = set() if 'standin' in os.path.basename(os.environ.get('CG100_OS', '')) else {'vn'}
+    check('every pack was used by some of these', seen >= {n for n in SRC if (n not in SCI or n in sciences) and n != 'vn'} | need_vn, seen)
 finally:
     if os.environ.get('LATE_KEEP'): subprocess.run(['cp', tmp + '/sim', tmp + '/hook.c', tmp + '/map', os.environ['LATE_KEEP']])       # (to look at a fault)
     shutil.rmtree(tmp, ignore_errors=True)

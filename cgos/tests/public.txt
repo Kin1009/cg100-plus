@@ -69,8 +69,8 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 27 0 1
-latetest 2900 0 162
+latecalltest 28 0 1
+latetest 2907 0 157
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -265,7 +265,7 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
-v200selftest 464 0 4
+v200selftest 468 0 5
 v200selftestemu 0 1 0 image
 v200smoothtest 480 8 8 image
 v200snaptest 26 26 7 image emulator
@@ -311,6 +311,7 @@ v210workingtest 47 0 1
 v210worksweep 675 0 13
 v211usbtest 320 0 25
 vartest 122 31 31 image
+vnschtest 145 0 5 image
 wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
