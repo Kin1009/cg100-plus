@@ -2,27 +2,9 @@
 
 Casio's OS for the fx-CG100, drawn again as an add-in, with exact answers, written working and tools for your subjects inside its apps.
 
-This is [Kin](https://github.com/Kin1009)'s fork of [CG100+](https://github.com/PointOfPressure/cg100-plus). This branch, `main`, is upstream as of 27 December 2026 (2.0.1) with the changes below. Kin's full version, with eActivity, a password, a Science app and more, is on [`casio-latest`](https://github.com/Kin1009/cg100-plus/tree/casio-latest).
-
-## What this branch adds
-
-- **Vietnamese** as a language of CG100+.
-- **Screen Receiver**: smoother, with our own faster program for the computer (`tools/screenview_pc.py`), and the computer's screen on the calculator (`tools/screenrecv_pc.py`). [Report](docs/reports/REPORT-screenreceiver-smooth.md).
-- **Your own picture behind every screen**: System > Display Settings > Background. [Report](docs/reports/REPORT-background.md).
-- **A see-through top bar that can hide**, on every page: System > Display Settings > Top Bar is Light Tint (the start), Dark Tint or Casio's solid bar, and Hide on Scroll takes it away while you scroll down. It is upstream's ([report](docs/reports/REPORT-upstream-dec29.md)).
-- **Graph&Table**: an equation in x and y has a table and can be traced anywhere; equations can be much longer; graph lines are thicker. [Report](docs/reports/REPORT-eqtable.md).
-- **Python**: more of `os` and `time`, `json` as on a computer, and compiled `.mpy` files. [What it can do](docs/PYTHON.md).
-- **Memory**: see what a Main Memory entry holds, and hide files whose names start with ".".
-- **Casio's own letters everywhere**, notes included, in place of Smooth Text.
-- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Casio's apps are a part of their own and the core is packed, which makes room in it. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
-
-> **These additions have not been tested on a real calculator.** They have been checked in the PC simulator, and some in an emulator running Casio's OS. [Casio Unlocked](https://casio.sayer.dev) installs the official CG100+, not this branch; to use it, [build it](#build).
-
-The rest of this page describes CG100+ itself.
-
 <p><img src="docs/img/calculator.webp" width="1000" alt="Three fx-CG100 calculators running CG100+: the working of an integral, HOME, and a surface in 3D Graph"></p>
 
-**[Install the official CG100+ with Casio Unlocked](https://casio.sayer.dev)** · [Discord](https://discord.gg/RHapgDBtj7) · [Build](#build) · [Contribute](#contribute)
+**[Install it with Casio Unlocked](https://casio.sayer.dev)** · [Discord](https://discord.gg/RHapgDBtj7) · [Build](#build) · [Contribute](#contribute)
 
 For the Casio fx-CG100, also sold as Graph Math+, model 876. It runs on OS 02.20, which the installer writes for you.
 
@@ -70,9 +52,13 @@ Graphs with their roots, turning points and where they meet, as exact values whe
 
 Dyna Graph, Conic Graphs, Geometry, Financial, Statistics, Distribution, Recursion and Spreadsheet are there too, as on Casio's OS.
 
+### Graph&Table
+
+**Graph&Table**: an equation in x and y has a table and can be traced anywhere. Equations can be long, and graph lines are thick. [Report](docs/reports/REPORT-eqtable.md).
+
 ### Python
 
-MicroPython 1.29, with files, statistics, fractions, json and more. Scripts written for Casio's Python still run. [What it can do](docs/PYTHON.md).
+MicroPython 1.29, with files, statistics, fractions, json and more. Scripts written for Casio's Python still run, and so do compiled `.mpy` files. [What it can do](docs/PYTHON.md).
 
 <p><img src="docs/img/python.png" width="792" alt="A Python script that prints the mean and standard deviation of five marks"></p>
 
@@ -87,6 +73,15 @@ Put notes, tables, pictures and PDFs on the calculator. They are in Database, My
 The formula booklet, the unit circle and exact values are in Database, with Casio's periodic table and constants.
 
 <p><img src="docs/img/unit-circle.png" width="792" alt="The unit circle at 30 degrees, with exact values of sin, cos and tan"></p>
+
+### Link and memory
+
+- **Screen Receiver** has three choices: Casio's program on the computer, a faster one in this repository (`tools/screenview_pc.py`), or the computer's screen on the calculator (`tools/screenrecv_pc.py`). [What was measured](docs/reports/REPORT-screenreceiver-smooth.md).
+- **Memory** shows what a Main Memory entry holds, can hide files whose names start with ".", and scrolls long names.
+
+### Your own background
+
+Put your own picture behind every screen, from a PNG, BMP or JPEG: System, Display Settings, Background. [How](docs/reports/REPORT-background.md).
 
 ### Themes
 
@@ -109,17 +104,21 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 - SHIFT BACK undoes and SHIFT OK redoes, in any editor.
 - SHIFT 0 copies an answer and SHIFT . pastes it in another app.
 - CG100+ is in English, French, Spanish, Portuguese, Italian, Dutch and Vietnamese, menus and its own pages. CAS and some of the exam content stay in English.
+- The top bar can be see-through and hide as you scroll down: System, Display Settings, Top Bar.
+- Everything is written in the calculator's own letters, notes included.
 - Larger text in menus, and graph colours for colour-blind eyes.
 - [Animations](docs/ANIMATIONS.md) for menus, power-off and start-up, in several styles. They can be turned off.
 - ON can open CG100+ straight away: System, Power Properties, Start in CG100+.
 
-## Install and update the official CG100+
+## Install and update
 
 You need the calculator, its USB cable and a Windows or Linux computer.
 
 1. Get [Casio Unlocked](https://casio.sayer.dev), open it and plug the calculator in. The app says what to press at every step. The first time takes about 20 minutes, most of it waiting.
 2. On the calculator press HOME, then TOOLS, and open CG100+.
 3. To update, or to change your subjects, plug the calculator in and open the same app.
+
+Casio Unlocked installs released versions, which can be behind what this page describes. For the newest work, [build it](#build).
 
 At the first install your files are copied to the computer and put back afterwards. The same app can put Casio's own OS back at any time.
 
@@ -146,11 +145,13 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 - Much of 2.0.0 was tested in a simulator and in an emulator running Casio's OS, and less on a real calculator. If something is wrong, [open an issue](https://github.com/PointOfPressure/cg100-plus/issues) or say so on [Discord](https://discord.gg/RHapgDBtj7).
 - Not every answer is exact, and not every answer has its working. Where CG100+ finds no exact form you get a decimal, or it says that it can't do it.
 - Most of Casio's screens match the real OS pixel for pixel. Some still differ in small ways.
+- What CG100+ adds to Casio's apps is in English only.
 - PDFs have to be added with Casio Unlocked, which converts them. They are found by title, not by the words in them.
+- Checked in the PC simulator, and in part in an emulator running Casio's OS, but not on a real calculator: the Vietnamese language, the faster Screen Receiver, background pictures and the Graph&Table table and trace.
 
 ## Build
 
-**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/Kin1009/cg100-plus), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
+**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/PointOfPressure/cg100-plus), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
 
     cgos/sim/page.py                    # try it: the simulator's screen and keys, on a page
     ./build.sh cgos                     # build the files for the calculator
@@ -158,13 +159,13 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 [More on that](docs/DEVELOPING.md#in-the-browser-github-codespaces), with how to get the files onto your calculator.
 
-**On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
+**On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow (7-Zip makes the core a little smaller, and it may not fit without it):
 
-    git clone https://github.com/Kin1009/cg100-plus && cd cg100-plus
+    git clone https://github.com/PointOfPressure/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
-    ./build.sh cgos                 # cgos/CGOS.g3a and its parts, cgos/.CG*.CGP
+    ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/.CG*.CGP
 
-Copy those files to the top folder of the calculator in USB Flash mode. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
+Copy those files to the top folder of the calculator in USB Flash mode. The part files' names start with ".", so your computer may hide them. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
 
 [docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base.
 
@@ -186,16 +187,16 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 
 - [PointOfPressure](https://github.com/PointOfPressure) makes and maintains it.
 - [Criftal](https://github.com/Criftal): Edexcel, GCSE Maths, Biology, Chemistry, Physics, and statistics checked against real papers.
-- [Kin](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes; and this fork's additions, listed at the top.
+- [Kin](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, the Gay themes; Vietnamese, Screen Receiver's faster program and background pictures.
 - [bash-zip](https://github.com/bash-zip): a fix to the simulator.
 - Thanks to OverheatedSyrup for support and early testing, and to hexfalk for support.
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
 - [giac and KhiCAS](https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html) by Bernard Parisse.
 - [MicroPython](https://micropython.org) by Damien P. George and others.
-
+- [Michroma](https://github.com/googlefonts/Michroma-font), for the wordmark at start-up.
 
 ## Licence
 
-CG100+ (`cgos/`) is GPL-3.0-or-later. The add-in base (`lib/`) and the rest are LGPL-3.0-or-later. MicroPython is MIT. Casio's screen artwork isn't covered by these, and its OS and fonts aren't included. The details are in [NOTICE.md](NOTICE.md).
+CG100+ (`cgos/`) is GPL-3.0-or-later. The add-in base (`lib/`) and the rest are LGPL-3.0-or-later. MicroPython is MIT, Michroma is OFL 1.1. Casio's screen artwork isn't covered by these, and its OS and fonts aren't included. The details are in [NOTICE.md](NOTICE.md).
 
 Not affiliated with or endorsed by Casio.
