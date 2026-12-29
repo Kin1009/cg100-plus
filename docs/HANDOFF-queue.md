@@ -62,6 +62,8 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   eActivity had stopped building after the Casio-letters and memory work (fixed: its part list, and `#pragma weak late_pyplus` in `py_run.c`). Kin has not read the pages. Not run on a calculator.
 - **Version:** this branch is 2.0.2.1 (`cgos/parts-info.json`). The installer prefers the online CG100+ when that is the same or later, so raise ours when upstream releases something newer.
 - **Graph&Table, any equation: done** (`docs/reports/REPORT-eqtable.md`). Upstream's engine (Equation rows) already drew them; it is the only one. New: the Table has a column for each y, Trace starts and jumps anywhere on the curve, equations up to about 500 characters. Graph lines are thicker (Normal 2.75 dots, `cgos/src/lines.c`), for every app that draws with them. `v200eqfasttest`'s pictures hold the line widths: after changing a width, record them from a build with only that change, with the real OS image. Not run on a calculator; the Table of an equation that isn't a quadratic in y is the one to time.
+- **Notes as eActivity pages, LaTeX in eActivity: done** (`docs/reports/REPORT-eactnotes.md`; `cgos/tools/notes.py pages DIR`; `eactnotetest.py`). A note line is chunk 8 of `.g4e`, drawn by the Notes app's code. `latex.c`,
+  `eact_note.c` and `eact.c` are only in `EACT.g3a` (the linker drops them from CGOS). Only two notes are written so far. Not run on a calculator.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)

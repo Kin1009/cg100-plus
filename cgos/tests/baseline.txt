@@ -210,6 +210,7 @@ anytest 152 152
 eqtabletest 103 103
 ourstest 49 49
 cntrytest 13 13
+eactnotetest 358 358
 eacttest 394 394
 locktest 154 154
 theme3test 144 144

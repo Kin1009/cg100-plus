@@ -40,12 +40,11 @@ static struct { char const *name, *utf; uint8_t g; } const signs[] = {
     { "mathbb{R}", "ℝ", LX_SETS }, { "mathbb{N}", "ℕ", LX_SETS }, { "mathbb{Z}", "ℤ", LX_SETS }, { "mathbb{Q}", "ℚ", LX_SETS }, { "mathbb{C}", "ℂ", LX_SETS },
     { "sum", "Σ", LX_GROUPS }, { "prod", "∏", LX_GROUPS }, { "mid", "|", LX_GROUPS }, { "vert", "|", LX_GROUPS }, { "colon", ":", LX_GROUPS },
     /* (no names: typed as they are) */
-    { NULL, "⁰", LX_RAISED }, { NULL, "¹", LX_RAISED }, { NULL, "²", LX_RAISED }, { NULL, "³", LX_RAISED }, { NULL, "⁴", LX_RAISED }, { NULL, "⁵",
-    LX_RAISED }, { NULL, "⁶", LX_RAISED }, { NULL, "⁷", LX_RAISED }, { NULL, "⁸", LX_RAISED }, { NULL, "⁹", LX_RAISED }, { NULL, "⁺", LX_RAISED }, { NULL,
-    "⁻", LX_RAISED }, { NULL, "ⁿ", LX_RAISED }, { NULL, "₀", LX_RAISED }, { NULL, "₁", LX_RAISED }, { NULL, "₂", LX_RAISED }, { NULL, "₃", LX_RAISED }, {
-    NULL, "₄", LX_RAISED }, { NULL, "₅", LX_RAISED }, { NULL, "₆", LX_RAISED }, { NULL, "₇", LX_RAISED }, { NULL, "₈", LX_RAISED }, { NULL, "₉", LX_RAISED
-    }, { NULL, "₊", LX_RAISED }, { NULL, "₋", LX_RAISED }, { NULL, "ₙ", LX_RAISED }, { NULL, "½", LX_RAISED }, { NULL, "¼", LX_RAISED }, { NULL, "¾",
-    LX_RAISED }, { NULL, "⅓", LX_RAISED }, { NULL, "−", LX_RAISED }, { NULL, "–", LX_RAISED }, { NULL, "£", LX_RAISED }, { NULL, "€", LX_RAISED },
+    #define N(u) { NULL, u, LX_RAISED }
+    N("⁰"), N("¹"), N("²"), N("³"), N("⁴"), N("⁵"), N("⁶"), N("⁷"), N("⁸"), N("⁹"), N("⁺"), N("⁻"),
+    N("ⁿ"), N("₀"), N("₁"), N("₂"), N("₃"), N("₄"), N("₅"), N("₆"), N("₇"), N("₈"), N("₉"), N("₊"),
+    N("₋"), N("ₙ"), N("½"), N("¼"), N("¾"), N("⅓"), N("−"), N("–"), N("£"), N("€"),
+    #undef N
 };
 #define SIGNS (int)(sizeof signs / sizeof *signs)
 static struct { char const *name; uint16_t tok; } const fns[] = { { "sin", TOK_SIN }, { "cos", TOK_COS }, { "tan", TOK_TAN }, { "arcsin", TOK_ASIN },

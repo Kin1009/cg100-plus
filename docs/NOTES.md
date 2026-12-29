@@ -242,6 +242,9 @@ CGNBIO.CGP, CGNCHEM.CGP, CGNPHYS.CGP, CGNCS.CGP, CGNGCSE.CGP. A subject without 
 each takes. What draws, lists and searches them is one part, CGNOTES.CGP, which `./build.sh cgos` makes. While the notes are being written no build makes the subjects' files
 and no installer is told of the part.
 
+`cgos/tools/notes.py pages DIR` makes an eActivity page (`.g4e`) from every note, the drawings and formulas included; [g4e.md](g4e.md), "Note lines", has what differs. Links to notes
+become links to pages. Where the boards see different words, each board gets a page of its own.
+
 **To try them** in the simulator, as on a calculator that has the files:
 
     cgos/tools/notes.py build /tmp/notes
