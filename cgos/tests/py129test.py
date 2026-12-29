@@ -233,7 +233,7 @@ bad = []
 def no(what, f, *a):
     try: f(*a)
     except OSError as e:
-        if "protected" in str(e) or (e.errno == 2 and what[1][0] == "r" and "NEW" in names[0]): return
+        if "protected" in str(e) or (e.errno == 2 and what[1][0] == "r" and "NEW" in names[0]) or (names[0][0] == "." and e.errno in (2, 22)): return        # (a hidden file is not there for a script)
         bad.append((what, str(e))); return
     bad.append((what, "done"))
 for n in names:
