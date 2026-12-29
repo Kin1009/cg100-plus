@@ -8,7 +8,7 @@ extra stuff") and its extras (src/theme.c, FEMBOY).   tests/femboytest.py [-v] [
 3. The extras, on the main screens from HOME. Each is found as the difference between the frame and the
    same frame with the extras left out (SIM_FBPLAIN), and each must be there:
    - the status bar's heart (46 pixels, pastel pink) and the gradient (rose at the left, lavender at the right);
-   - the splash line on the first HOME screen (bar text colour), not in the text log, gone after a key;
+   - the splash line on the first HOME screen (bar text colour), not in the text log; it stays through keys and is gone while something is open;
    - a heart on a lit list row (27 pixels, pastel pink: a decoration, not the row's text colour) after its name,
      and none on a row with a value or a button (THEME2: "Angle ♥ Degree" read as part of the value);
    - the lit HOME tile's two sparkles (17 + 9 pixels);
@@ -124,9 +124,10 @@ for n in FOUR[2:]:
 GR = '5 XTT SQUARE MINUS 2 EXE SIN XTT EXE'
 SCREENS = [     # name, keys from HOME, the extras it must show
     ('HOME (start)', '', {'heart', 'splash', 'sparkles', 'gradient'}),
-    ('HOME after a key', 'RIGHT', {'heart', 'nosplash', 'sparkles'}),
+    ('HOME after a key', 'RIGHT', {'heart', 'splash', 'sparkles'}),
+    ('HOME after an app', 'OK HOME', {'heart', 'splash', 'sparkles'}),
     ('HOME page 2', 'PGDOWN PGDOWN', {'heart', 'sparkles'}),
-    ('Calculate 1+2', 'OK 1 PLUS 2', {'heart', 'cursor', 'gradient'}),
+    ('Calculate 1+2', 'OK 1 PLUS 2', {'heart', 'nosplash', 'cursor', 'gradient'}),
     ('Calculate 1/2', 'OK 1 FRAC 2', {'cursor'}),
     ('Calculate cursor hidden', 'OK 1 PLUS 2 PAUSE=500', {'nocursor'}),
     ('Calculate cursor back', 'OK 1 PLUS 2 PAUSE=1000', {'cursor'}),
