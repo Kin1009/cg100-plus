@@ -23438,3 +23438,60 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: caderno
 One value has no standard\ndeviation: it divides by n-1	Um só valor não tem desvio\npadrão: divide-se por n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(média de %s)² = %s-%s×%s² = %s
+Measure the calculator's	Meça primeiro o TX
+TX first: 3.3 V at most.	: 3.3 V no máximo.
+2.5 mm plug:	Ficha de 2.5 mm:
+Sleeve: GND	Manga: GND
+Ring: calculator sends,	Anel: a calc. envia,
+  1k to the box's RX	  1k ao RX da caixa
+Tip: calculator listens,	Ponta: a calc. recebe,
+  1k to the box's TX	  1k ao TX da caixa
+Pins: 0 to 3.3 V only	Pinos: só 0 a 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: valor da caixa)
+Use x only	Use apenas x
+Box disconnected	Caixa desligada
+The points	Os pontos
+must differ	têm de diferir
+Save the sensor	Guardar o sensor
+Other	Outra
+Type a name first	Escreva um nome
+Type f(x) first	Escreva f(x)
+Can't save	Não dá para guardar
+Check the name and storage	Veja nome e memória
+No data	Sem dados
+msec, /msec	ms, /ms
+sec, /sec	s, /s
+min, /min	min, /min
+hour, /hour	h, /h
+ Level	 Nível
+ Direction	 Sentido
+ Countdown	 Contagem
+Set time of measurement	Tempo de medição
+Set sampling frequency	Frequência de amostragem
+Set the start condition	Condição de início
+Set the measurement method	Definir a medição
+ AC  :Cancel	 AC  :Cancelar
+Counting down	Contagem
+Too fast for the box	Rápido demais para a caixa
+Lower the frequency	Reduza a frequência
+Too slow	Demasiado lento
+Shorten the duration	Reduza a duração
+The box said no	A caixa recusou
+Measuring: %d s	A medir: %d s
+Connection lost	Ligação perdida
+[OK]: Sample %d of %d	[OK]: amostra %d de %d
+Set the graph	Definir o gráfico
+Box: ESP32	Caixa: ESP32
+Box Channel	Canal da caixa
+Sensor   :%s	Sensor   :%s
+Quantity :%s	Grandeza :%s
+Unit     :%s	Unidade  :%s
+Box Ch.  :%d	Canal cx. :%d
+Box channel	Canal da caixa
+No value to change	Sem valor
+Box Version	Versão da caixa
+Wiring	Ligações
+Box      :ESP32	Caixa    :ESP32
+Protocol :2	Protocolo:2
+Interval :%s ms	Intervalo :%s ms
+First list [1~23]	Primeira lista [1~23]

@@ -23427,3 +23427,60 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: cuaderno
 One value has no standard\ndeviation: it divides by n-1	Un solo valor no tiene desv.\ntípica: se divide entre n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(media de %s)² = %s-%s×%s² = %s
+Measure the calculator's	Mida primero el TX
+TX first: 3.3 V at most.	: 3.3 V como mucho.
+2.5 mm plug:	Clavija de 2.5 mm:
+Sleeve: GND	Manga: GND
+Ring: calculator sends,	Anillo: la calc. envía,
+  1k to the box's RX	  1k al RX de la caja
+Tip: calculator listens,	Punta: la calc. escucha,
+  1k to the box's TX	  1k al TX de la caja
+Pins: 0 to 3.3 V only	Patillas: solo 0 a 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: valor de la caja)
+Use x only	Use solo x
+Box disconnected	Caja desconectada
+The points	Los puntos
+must differ	deben ser distintas
+Save the sensor	Guardar el sensor
+Other	Otra
+Type a name first	Escriba un nombre
+Type f(x) first	Escriba f(x)
+Can't save	No se puede guardar
+Check the name and storage	Revise nombre y memoria
+No data	Sin datos
+msec, /msec	ms, /ms
+sec, /sec	s, /s
+min, /min	min, /min
+hour, /hour	h, /h
+ Level	 Nivel
+ Direction	 Sentido
+ Countdown	 Cuenta atrás
+Set time of measurement	Tiempo de medida
+Set sampling frequency	Frecuencia de muestreo
+Set the start condition	Condición de inicio
+Set the measurement method	Ajustar la medida
+ AC  :Cancel	 AC  :Cancelar
+Counting down	Cuenta atrás
+Too fast for the box	Muy rápido para la caja
+Lower the frequency	Baja la frecuencia
+Too slow	Demasiado lento
+Shorten the duration	Acorta la duración
+The box said no	La caja lo rechazó
+Measuring: %d s	Midiendo: %d s
+Connection lost	Conexión perdida
+[OK]: Sample %d of %d	[OK]: muestra %d de %d
+Set the graph	Ajustar la gráfica
+Box: ESP32	Caja: ESP32
+Box Channel	Canal de la caja
+Sensor   :%s	Sensor   :%s
+Quantity :%s	Magnitud :%s
+Unit     :%s	Unidad   :%s
+Box Ch.  :%d	Canal caja:%d
+Box channel	Canal de la caja
+No value to change	No hay valor
+Box Version	Versión de la caja
+Wiring	Cableado
+Box      :ESP32	Caja     :ESP32
+Protocol :2	Protocolo:2
+Interval :%s ms	Intervalo :%s ms
+First list [1~23]	Primera lista [1~23]

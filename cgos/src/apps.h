@@ -38,3 +38,4 @@ bool app_missing(int app) __attribute__((weak));      /* home.c (eActivity has n
 os_next_t memory_run(void);
 os_next_t exam_run(void);
 os_next_t econ_run(void);
+os_next_t econ_main(void);                      /* ... itself, in CGECON.CGP */

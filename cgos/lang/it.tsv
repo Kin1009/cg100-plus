@@ -23447,3 +23447,60 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: libretto
 One value has no standard\ndeviation: it divides by n-1	Un solo valore non ha dev.\nstandard: si divide per n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(media di %s)² = %s-%s×%s² = %s
+Measure the calculator's	Misura prima il TX
+TX first: 3.3 V at most.	: al massimo 3.3 V.
+2.5 mm plug:	Spina da 2.5 mm:
+Sleeve: GND	Guaina: GND
+Ring: calculator sends,	Anello: la calc. invia,
+  1k to the box's RX	  1k al RX della scatola
+Tip: calculator listens,	Punta: la calc. riceve,
+  1k to the box's TX	  1k al TX della scatola
+Pins: 0 to 3.3 V only	Pin: solo 0 a 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: valore letto)
+Use x only	Usa solo x
+Box disconnected	Scatola scollegata
+The points	I punti
+must differ	devono differire
+Save the sensor	Salva il sensore
+Other	Altra
+Type a name first	Scrivi prima un nome
+Type f(x) first	Scrivi prima f(x)
+Can't save	Impossibile salvare
+Check the name and storage	Controlla nome e memoria
+No data	Nessun dato
+msec, /msec	ms, /ms
+sec, /sec	s, /s
+min, /min	min, /min
+hour, /hour	h, /h
+ Level	 Livello
+ Direction	 Verso
+ Countdown	 Conto rov.
+Set time of measurement	Durata della misura
+Set sampling frequency	Frequenza di campion.
+Set the start condition	Condizione di avvio
+Set the measurement method	Imposta la misura
+ AC  :Cancel	 AC  :Annulla
+Counting down	Conto alla rovescia
+Too fast for the box	Troppo veloce per la scatola
+Lower the frequency	Riduci la frequenza
+Too slow	Troppo lento
+Shorten the duration	Riduci la durata
+The box said no	La scatola ha rifiutato
+Measuring: %d s	Misura: %d s
+Connection lost	Connessione persa
+[OK]: Sample %d of %d	[OK]: campione %d di %d
+Set the graph	Imposta il grafico
+Box: ESP32	Scatola: ESP32
+Box Channel	Canale scatola
+Sensor   :%s	Sensore  :%s
+Quantity :%s	Grandezza:%s
+Unit     :%s	Unità    :%s
+Box Ch.  :%d	Can. scat.:%d
+Box channel	Canale scatola
+No value to change	Nessun valore
+Box Version	Versione scatola
+Wiring	Cablaggio
+Box      :ESP32	Scatola  :ESP32
+Protocol :2	Protocollo:2
+Interval :%s ms	Intervallo:%s ms
+First list [1~23]	Prima lista [1~23]

@@ -316,6 +316,7 @@ try:
     C = ['2 OK OK 1 EXE 2 EXE 3 EXE 4 EXE 5 EXE 6 EXE NEXTTAB', '2 DOWN OK OK 1 EXE 2 EXE 1 EXE NEXTTAB', '3 OK 1 EXE 2 EXE 1 EXE', '4 1 EXE 2 EXE 5 EXE NEXTTAB OK', '5 XTT SQUARE EXE NEXTTAB', '5 XTT SQUARE EXE TOOLS',
          '6 OK 1 EXE 2 EXE', '7 1 EXE NEXTTAB', '8 OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', '9 OK 1 EXE 2 EXE NEXTTAB', 'XTT OK XTT SQUARE EXE NEXTTAB', 'FRAC 1 EXE 2 EXE TOOLS', 'SQRT OK 1', 'SQRT DOWN OK', 'SQRT DOWN DOWN DOWN OK OK',
          'SIN OK OK OK', '1 SHIFT SQUARE 1 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
+    B += ['HOME DOWN DOWN DOWN DOWN DOWN OK OK 1 DOWN DOWN OK EXE BACK BACK OK 4']        # (E-CON5: the measurement method, the wiring)
     EXPER = (W('CAS') + ' OK', 'CATALOG 7 MINUS OK TOOLS 4')
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]

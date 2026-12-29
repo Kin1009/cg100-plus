@@ -25954,3 +25954,60 @@ Top Bar	Thanh trên
 Auto-Hide	Tự ẩn
 See-Through	Trong mờ
 Dijkstra in C++	Dijkstra trong C++
+Measure the calculator's	Đo chân TX của máy
+TX first: 3.3 V at most.	trước: tối đa 3.3 V.
+2.5 mm plug:	Giắc 2.5 mm:
+Sleeve: GND	Vòng gốc: GND
+Ring: calculator sends,	Vòng giữa: máy gửi,
+  1k to the box's RX	  1k tới RX của hộp
+Tip: calculator listens,	Đầu: máy nhận,
+  1k to the box's TX	  1k tới TX của hộp
+Pins: 0 to 3.3 V only	Chân: chỉ 0 đến 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: giá trị của hộp)
+Use x only	Chỉ dùng x
+Box disconnected	Chưa nối hộp
+The points	Các điểm
+must differ	phải khác nhau
+Save the sensor	Lưu cảm biến
+Other	Khác
+Type a name first	Nhập tên trước
+Type f(x) first	Nhập f(x) trước
+Can't save	Không lưu được
+Check the name and storage	Xem lại tên và bộ nhớ
+No data	Chưa có dữ liệu
+msec, /msec	ms, /ms
+sec, /sec	giây, /giây
+min, /min	phút, /phút
+hour, /hour	giờ, /giờ
+ Level	 Mức
+ Direction	 Chiều
+ Countdown	 Đếm ngược
+Set time of measurement	Đặt thời gian đo
+Set sampling frequency	Đặt tần số lấy mẫu
+Set the start condition	Đặt điều kiện bắt đầu
+Set the measurement method	Đặt cách đo
+ AC  :Cancel	 AC  :Hủy
+Counting down	Đang đếm ngược
+Too fast for the box	Quá nhanh so với hộp đo
+Lower the frequency	Giảm tần số
+Too slow	Quá chậm
+Shorten the duration	Giảm thời gian
+The box said no	Hộp đo từ chối
+Measuring: %d s	Đang đo: %d s
+Connection lost	Mất kết nối
+[OK]: Sample %d of %d	[OK]: mẫu %d / %d
+Set the graph	Đặt đồ thị
+Box: ESP32	Hộp: ESP32
+Box Channel	Kênh của hộp
+Sensor   :%s	Cảm biến :%s
+Quantity :%s	Đại lượng:%s
+Unit     :%s	Đơn vị   :%s
+Box Ch.  :%d	Kênh hộp :%d
+Box channel	Kênh của hộp
+No value to change	Không có giá trị
+Box Version	Phiên bản hộp
+Wiring	Nối dây
+Box      :ESP32	Hộp      :ESP32
+Protocol :2	Giao thức:2
+Interval :%s ms	Khoảng   :%s ms
+First list [1~23]	Danh sách đầu [1~23]

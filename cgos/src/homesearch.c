@@ -59,7 +59,7 @@ hs_row_t const hs_rows[] = {
     { "Prob Sim", "probability simulation dice die coin spinner card marble", HS_APP, 0, 16, 0 },
     { "Memory", "storage backup rename delete free space", HS_APP, 0, 17, 0 },
     { "System", "settings setup version", HS_APP, 0, 18, 0 },
-    { "E-CON5", "econ", HS_APP, 0, 20, 0 },
+    { "E-CON5", "econ sensor logger", HS_APP, 0, 20, 0 },
 
     /* HOME's cells that are not Casio's apps, and the constants' place in Catalog */
     { "Physical Constants  CATALOG", "constant physics", HS_DB, 0, 1, 0 },
