@@ -43,7 +43,14 @@ with tempfile.TemporaryDirectory() as d:
     for f in ('tools/mkqpics.py', 'tools/qpics_font.png', 'tools/qpics_font.txt', 'tools/qpics_font2.png', 'tools/qpics_font2.txt', 'tools/deflate.py', 'src/x_solve.h', 'src/question.c'): shutil.copy('../' + f, os.path.join(d, f))
     r = subprocess.run([sys.executable, os.path.join(d, 'tools/mkqpics.py')], capture_output=True, text=True)
     check('src/qpics.h is what tools/mkqpics.py makes', r.returncode == 0 and load(os.path.join(d, 'src/qpics.h'))[3:] == (PAL, OF, RAW), r.stderr[-300:])
-    check('... and src/qpics_big.h', open(os.path.join(d, 'src/qpics_big.h')).read() == open('../src/qpics_big.h').read())
+    # (the pictures, not their packing: a Pillow of another version rounds a point or two of all of them to the colour beside it)
+    def large(p):
+        t = open(p).read(); nums = lambda n: [int(x) for x in re.search(n + r'\[[^]]*\] = \{(.*?)\};', t, re.S).group(1).replace('\n', '').split(',') if x.strip()]
+        at, z = nums('qbig_at'), bytes(nums('qbig_z'))
+        return re.search(r'qbig_of\[.*?\};', t, re.S).group(0), b''.join(zlib.decompress(z[i:j]) for i, j in zip(at, at[1:]))
+    (of1, big1), (of2, big2) = large(os.path.join(d, 'src/qpics_big.h')), large('../src/qpics_big.h')
+    off = sum(x != y for x, y in zip(big1, big2))
+    check('... and src/qpics_big.h', of1 == of2 and len(big1) == len(big2) and off <= 4, off)
     check('nothing drawn past its picture\'s width', 'too wide' not in r.stdout, r.stdout)
     # the drawing itself, a type that has none: the last picture; twice, with the memory given back between
     c = os.path.join(d, 'h.c')

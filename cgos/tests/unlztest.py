@@ -24,7 +24,9 @@ def check(name, ok, what=''):
 if not os.path.exists(B + '/cgos.packs'): sys.exit('unlztest: no build: ./build.sh cgos')
 syms, sections = sizes.globals_(B + '/cgos.packs')
 at = syms['_unlz'] - sections['.text'][0]
-code = [sections['.text'][1][at + i] << 8 | sections['.text'][1][at + i + 1] for i in range(0, 1024, 2)]
+text = sections['.text'][1]
+code = [text[at + i] << 8 | text[at + i + 1] for i in range(0, 8192, 2)]
+def const(a): a -= sections['.text'][0]; return int.from_bytes(text[a:a + 4], 'big')          # (its table, and where that is)
 M32, HOME = 0xffffffff, 0x10000000
 s8 = lambda x: x - 256 if x & 128 else x
 s32 = lambda x: x - (1 << 32) if x & 0x80000000 else x
@@ -51,6 +53,7 @@ def run(mem, z, n, room):
             elif low == 3: r[a] = r[b]
             elif low == 12: r[a] = r[b] & 255
             elif low == 11: r[a] = -r[b] & M32
+            elif low == 7: r[a] = ~r[b] & M32
             elif low == 6: r[a] = stack[r[b]]; r[b] += 4
             else: raise ValueError('unlztest: %04x' % w)
         elif top == 8:
@@ -78,6 +81,7 @@ def run(mem, z, n, room):
             else: t = r[0] & i == 0
         elif top == 4:
             if i == 0x10: r[a] = r[a] - 1 & M32; t = r[a] == 0
+            elif i == 0x2b: goto = (r[a] - syms['_unlz']) // 2
             elif i == 0x01: t = r[a] & 1; r[a] >>= 1
             elif i in (0x09, 0x19, 0x29): r[a] >>= {0x09: 2, 0x19: 8, 0x29: 16}[i]
             elif i in (0x08, 0x18, 0x28): r[a] = r[a] << {0x08: 2, 0x18: 8, 0x28: 16}[i] & M32
@@ -88,8 +92,11 @@ def run(mem, z, n, room):
                 mem[r[a]] = r[b] & 255
             elif low == 6: r[a] -= 4; stack[r[a]] = r[b]
             elif low == 8: t = r[a] & r[b] == 0
+            elif low == 11: r[a] |= r[b]
             else: raise ValueError('unlztest: %04x' % w)
         elif top == 10: d = w & 4095; goto = pc + 2 + (d - 4096 if d & 2048 else d)
+        elif top == 0 and low == 14: r[a] = const(r[0] + r[b] & M32)
+        elif top == 13: r[a] = const((syms['_unlz'] + 2 * pc + 4 & ~3) + 4 * i)
         elif top == 0 and i == 0x23: goto = pc + 2 + (s32(r[a]) >> 1)
         elif w == 0x000b: goto = 'back'
         elif w != 9: raise ValueError('unlztest: %04x' % w)
@@ -104,7 +111,7 @@ def run(mem, z, n, room):
 
 def on(name, z, raw):
     room = len(raw) + (len(z) >> 8) + 64         # (coldlink.py's ROOM, parts.c's open_part)
-    mem = bytearray(b'\xa5' * (room - len(z))) + z
+    mem = bytearray(b'\xa5' * (room - len(z))) + z + b'\x5a'            # (the byte behind them is looked at, unlz.h)
     mem = mem if len(z) <= room else None
     if mem is None: return check(name, False, 'larger packed than not')
     try: n, steps = run(mem, room - len(z), len(z), len(raw))
@@ -155,7 +162,7 @@ for c in range(8):
             size += lits + l + (3 if c > 3 else 2)
     z += token(noise(5), 0, b'', 0)             # (the last one: literals only)
     raw = unlz(z)
-    mem = bytearray(len(raw)) + bytearray(64) + z          # (such a stream may be larger than what it says: it lies behind)
+    mem = bytearray(len(raw)) + bytearray(64) + z + b'\x5a'          # (such a stream may be larger than what it says: it lies behind)
     try: n, _ = run(mem, len(raw) + 64, len(z), len(raw)); ok = n == len(raw) and mem[:n] == raw
     except (IndexError, ValueError) as e: ok, n = False, e
     check('made up, distance %d' % c, ok, n)

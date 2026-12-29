@@ -1899,7 +1899,7 @@ check('Jun19 Q10 the novice\'s keys: HOME CATALOG CORRELATIO lists %s first, EXE
       '-> %r %r' % (q10_rows, co_home))
 check('Jun19 Q10: the options\' words, HOME CATALOG STRONG and MODERATE, find nothing of maths (STRONG: Chemistry\'s strong acids, and a strong server in Computer Science\'s notes): the question\'s "correlation" is'
       ' the way in', 'No Match' in q10_opt['MODERATE'] and all(PMCC not in v for v in q10_opt.values())
-      and len(q10_opt['STRONG']) > 1 and all(r.endswith('  Chemistry') or r == 'Networks, Internet' for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
+      and len(q10_opt['STRONG']) > 1 and all(r.endswith(('  Chemistry', '  Comp Science')) or r == 'Networks, Internet' for r in q10_opt['STRONG'][1:]), '-> %r' % q10_opt)
 q10_r = statistics.correlation([x for x, y in q10_pts], [y for x, y in q10_pts])
 q10_slope = statistics.linear_regression([x for x, y in q10_pts], [y for x, y in q10_pts]).slope
 q10_m2 = re.search(r'r>0: (\w+), r<0: (\w+)', ' '.join(co_home))

@@ -27,4 +27,22 @@ bool notes_asks(char const *w);             /* a question's little word: why, ex
 char const *notes_title(int subject, int topic, bool ref);          /* in Casio's characters; ref: its number before it */
 bool notes_load(int subject);               /* its index is read (once, until notes_close); false: it can't be */
 bool notes_loaded(int subject);
-void notes_close(void);
+void notes_close(void);                     /* nobody uses them now. V210PERF: they stay until their memory is wanted (parts.c), or a file may be
+                                               another: BACK to a search read all of them again, 0.26 s with seven subjects */
+/* (core, subject.c: the part may be closed when they have to go) */
+enum { NOTES_PARTS = 12 };
+typedef struct {
+    uint8_t *b;                             /* the index */
+    uint8_t const *p[NOTES_PARTS];
+    int len[NOTES_PARTS];
+    int nt, ns, nlink, nblk, boards;
+    int texts;                              /* where they lie in the file */
+    int size;                               /* of b */
+    uint32_t *sums;                         /* of each block */
+} nindex_t;
+extern nindex_t notes_ix[];                 /* a subject each */
+extern bool notes_used;                     /* somebody does: from a notes_load to notes_close */
+extern uint32_t notes_turn;                 /* when they were used last (parts_turn) */
+uint32_t notes_held(void);                  /* bytes that notes_give would free; 0 while they are used */
+bool notes_give(void);                      /* false: there was nothing */
+void notes_drop(int subject);               /* this index only */

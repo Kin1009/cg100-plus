@@ -1,7 +1,9 @@
 /* V200GIAC: giac_run.h. giac is 3 MB of code: too much to unpack into RAM as the other parts are, so its file stays where it is and its pages are
    mapped to the pieces of flash that hold it (lib/codemap.c). The OS moves files about whenever it writes storage. So the pages are mapped for
    the length of one call and no longer: where the pieces are is asked before each, and they are gone again before anything can call the OS.
-   No list of who writes is needed, and no page is ever old. */
+   No list of who writes is needed, and no page is ever old.
+   V210PERF: asking takes 45 ms, and a sum of the CAS app is six calls: it is asked again only when the OS has run since (cg_os_runs), for
+   whatever it is asked for. Nothing else moves a file. */
 #include "giac_run.h"
 #include "parts.h"
 #include "os.h"
@@ -10,6 +12,7 @@
 #if !defined M2_HOST && defined CG_COLD
 #include "cg.h"
 #include "../../lib/codemap.h"
+#include "../../lib/cable.h"
 #include <gint/cu.h>
 #include <gint/kmalloc.h>
 #include <gint/timer.h>
@@ -31,6 +34,8 @@ static uint8_t *vars_raw, *vars_at;         /* the block its variables are in (N
 static uint32_t vars_size, used;
 static uint8_t head_was[HEAD];              /* the header of the file that was looked through last */
 static bool looked, running;
+static uint8_t *where;                      /* its header and the addresses of its pages, as the OS said when cg_os_runs was asked_at */
+static uint32_t asked_at;
 static uint8_t failed;                      /* why it can't be used: not tried again until giac_look_again */
 
 /*--- giac's memory: blocks of the heap, each with an allocator of its own, so that all of it can be taken back at once ------------------------*/
@@ -174,14 +179,29 @@ static bool image_ok(uint8_t const *h, uint32_t len)
     return a == word(h + GIAC_PART_SUMS) && b == word(h + GIAC_PART_SUMS + 4);
 }
 
+static void forget(void)
+{
+    if(!where) return;
+    kfree(where);
+    where = NULL;
+    hold(-(int)(HEAD + PAGES_MAX * 4));
+}
 static void unmap(int n) { cg_codemap_pages((void *)GIAC_PART_BASE, n, NULL); }
 
 /* asks where the file is and maps it: PART_OK, *n pages (unmap them before anything else), or why not */
 static int map(int *n)
 {
+    uint32_t t0 = (uint32_t)cu_clock_us();
+    if(where && looked && asked_at == cg_os_runs) {
+        *n = (int)((word(where + 112) + PAGE - 1) / PAGE);
+        bool const there = cg_codemap_pages((void *)GIAC_PART_BASE, *n, (uint32_t *)(where + HEAD));
+        giac_mem[4] = (uint32_t)cu_clock_us() - t0;
+        return there ? PART_OK : PART_MEMORY;
+    }
+    forget();
     uint8_t *h = parts_alloc(HEAD + PAGES_MAX * 4);
     if(!h) return PART_MEMORY;
-    uint32_t t0 = (uint32_t)cu_clock_us();
+    t0 = (uint32_t)cu_clock_us();
     int size = file_pages(part_path(GIAC_PART_FILE, GIAC_PART_MARK), h, HEAD, GIAC_PART_HEAD, (uint32_t *)(h + HEAD), PAGES_MAX), why = PART_OK;
     if(size < 0) why = size == -1 ? PART_MISSING : PART_DAMAGED;
     else if(size < HEAD || memcmp(h, "CGPARTS\1", 8)) why = PART_DAMAGED;
@@ -208,7 +228,10 @@ static int map(int *n)
             if(!looked) { why = PART_DAMAGED; unmap(*n); }
         }
     }
-    kfree(h);
+    if(why || !looked) { kfree(h); return why; }
+    where = h;
+    asked_at = cg_os_runs;
+    hold(HEAD + PAGES_MAX * 4);
     return why;
 }
 
@@ -235,6 +258,7 @@ static bool begin(void)
 
 void giac_close(void)
 {
+    forget();
     if(!vars_raw) return;
     cg_codemap_part(vars_at, vars_size, NULL);
     kfree(vars_raw);
@@ -284,6 +308,7 @@ int giac_run(char const *in, char *out, int size, unsigned ms, int digits)
     }
     tick(NULL, 0);
     unmap(n);
+    if(!vars_raw) forget();                 /* (it could not start: parts.c only knows of one that is) */
     running = false;
     used = ++parts_turn;
     if(thrown) giac_close();                /* (it was left in the middle of something: a new start for the next sum) */
@@ -305,6 +330,8 @@ int giac_state(void)
     if(giac_file_there()) {
         int n = 0, why = map(&n);
         if(!why) unmap(n);
+        if(!vars_raw) forget();
+        if(!why) ;
         else if(why != PART_MEMORY) failed = (uint8_t)why;
         return why;
     }

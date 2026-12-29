@@ -719,7 +719,18 @@ static uint16_t show_pan[DWIDTH * DHEIGHT];
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
 static bool sim_showing(void) { return &show_on && show_on; }
 void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); if(anim_frame) sim_anim(); if(in) bar_out(); }
+/* V210PERF: SIM_PANELSUM=<file>: a number for each frame as the panel shows it, to hold two builds against each other */
+static void frame_sum(void)
+{
+    char const *su = getenv("SIM_PANELSUM");
+    if(!su) return;
+    uint16_t const *p = theme_cur ? sim_panel : gint_vram;
+    uint32_t h = 2166136261u;
+    for(int i = 0; i < DWIDTH * DHEIGHT; i++) h = (h ^ p[i]) * 16777619u;
+    FILE *f = fopen(su, "a");
+    if(f) { fprintf(f, "%08x %s\n", (unsigned)h, cost_key); fclose(f); }
+}
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); frame_sum(); if(anim_frame) sim_anim(); if(in) bar_out(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)

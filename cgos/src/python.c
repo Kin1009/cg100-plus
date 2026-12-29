@@ -1405,7 +1405,7 @@ static void shell_line(char const *s)
     snprintf(t, sizeof t, "%s", s);
     if(!py_live()) {                    /* (py_give: what the lines above had set is gone, and it says so) */
         row_text(SK_OUT, "* SHELL Initialized *");
-        if(!py_start()) { no_memory(shell_behind); return; }
+        if(!py_start(&ed, ED_MAX + 1)) { no_memory(shell_behind); return; }
     }
     row_text(SK_IN, t);
     line_n = line_c = 0;
@@ -1429,7 +1429,7 @@ static bool run_script(char const *file, bool asked)
         row_text(SK_GREY, os_extras ? "|CG100+" : "|CASIO COMPUTER CO., LTD.");
     }
     else row_text(SK_OUT, "* SHELL Initialized *");
-    if(!py_start()) {
+    if(!py_start(&ed, ED_MAX + 1)) {
         tab = T_EDIT;
         no_memory(editor_behind);
         return false;

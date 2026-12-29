@@ -297,7 +297,8 @@ def compare(update):
         s = ' | '.join(k.split(' | ')[:2])
         r.setdefault(s, [])
         if k not in new: r[s].append('%s: not measured' % k)
-        elif any(n > o * 1.1 and n > o + (30 if k in FLASH else 3) for n, o in zip(new[k], v)):
+        # (a graph that is quick enough is drawn once, not roughly first: its first change is later, and its last long before the last there was)
+        elif not (k[:3] == 'key' and new[k][1] < v[1] * .75 and new[k][0] < v[1] * .75) and any(n > o * 1.1 and n > o + (30 if k in FLASH else 3) for n, o in zip(new[k], v)):
             r[s].append('%s: %s ms, was %s' % (k.split(' | ')[2], '/'.join('%.0f' % x for x in new[k]), '/'.join('%.0f' % x for x in v)))
     return [('emu: ' + s, not bad, '; '.join(bad)) for s, bad in r.items()]
 

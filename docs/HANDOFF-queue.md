@@ -37,7 +37,7 @@ has run on a calculator.
 
 ## Test sets below their record on casio-latest (not fixed)
 
-With the OS image: `ux2test`, `ux9test` 44 of 55, `v101pythontest` 1681 of 1695, `v101filestest` 107 of 112, `v200disctest` 1549 of 1550, `gcseboardtest` 283 of 285 (two frames of HOME).
+With the OS image: `ux2test`, `ux9test` 44 of 55, `v101filestest` 107 of 112, `gcseboardtest` 283 of 285 (two frames of HOME).
 All but the last were the same before the merge. What needs CASIO's OS in the emulator has not run since the merge.
 
 ## Notes for the queue items

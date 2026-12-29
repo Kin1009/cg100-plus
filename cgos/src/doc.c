@@ -376,7 +376,7 @@ static int rows_text(char const *s, int y, bool drawn, uint16_t col)
         char t[120];
         int n = 0, cut = 0;
         while(s[n] && s[n] != '\n' && n < (int)sizeof t - 2) {
-            if((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe8 && s[n + 1]) { t[n] = s[n]; n++; }     /* (é is E6 0A: no new line) */
+            if((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe9 && s[n + 1]) { t[n] = s[n]; n++; }     /* (é is E6 0A: no new line) */
             t[n] = s[n];
             n++;
             if(s[n] && s[n] != ' ' && s[n] != '\n') continue;

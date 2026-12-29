@@ -155,5 +155,7 @@ check('Solver > Recall after a function was deleted', rc == 0 and ' Recall' in e
 #--- HOME's search: a note's line cut to the room it has wrote its last byte past the line (V103PERF) -------------------------
 for keys in ('CATALOG FRAC COS XTT', 'CATALOG FRAC COS XTT DOWN DOWN DOWN DOWN PGDOWN'):
     clean('a long line of a note found: ' + keys, dict(SIM_APP='os'), keys)
+#--- Spreadsheet: CellMin( of two numbers instead of a range: 10^35 is no place in the sheet (V210PERF) -------------------------
+clean('CellMin of a number and a huge one', dict(SIM_APP='os'), 'FRAC 2 CATALOG EXE 5 5 EXE FRAC 2 1 OK AC ALPHA XTT 1 SHIFT COMMA ALPHA FRAC 5 EXE')
 
 print('passed %d of %d' % (passed, total))

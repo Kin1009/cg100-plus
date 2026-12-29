@@ -27,10 +27,12 @@
 extern char *mpy129_heap;
 extern int mpy129_heap_n;
 extern uint8_t *mpy129_pystack;
+extern char *mpy129_given;
 #ifndef __sh__          /* (the PC's test programs have the interpreter without py_run.c) */
 __attribute__((weak)) char *mpy129_heap;
 __attribute__((weak)) int mpy129_heap_n;
 __attribute__((weak)) uint8_t *mpy129_pystack;
+__attribute__((weak)) char *mpy129_given;
 #endif
 #define heap mpy129_heap
 #define heap_n mpy129_heap_n
@@ -49,8 +51,10 @@ bool mpy129_start(void)
     LATE(pyplus);       /* the interpreter's own constants (coldstr.h) */
     pystack = malloc(PYSTACK);
     if(!pystack) return false;
-    for(heap_n = HEAP_MAX; heap_n >= HEAP_MIN; heap_n -= 32 * 1024)
-        if((heap = malloc(heap_n))) {
+    for(heap_n = HEAP_MAX; heap_n >= HEAP_MIN; heap_n -= 32 * 1024) {
+        heap = mpy129_given ? mpy129_given : malloc(heap_n);        /* (V210PERF: HEAP_MAX of it, from py_start) */
+        mpy129_given = NULL;
+        if(heap) {
             /* the app needs some too: the list of the storage's files (31 KB), a file's text. With none left an import said
                "no module named" of a file that is there */
             void *rest = malloc(HEAP_REST);
@@ -59,6 +63,7 @@ bool mpy129_start(void)
             free(heap);
             heap = NULL;
         }
+    }
     if(!heap) { free(pystack); pystack = NULL; return false; }
     char here;
     stack_top = &here;

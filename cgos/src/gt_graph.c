@@ -366,31 +366,32 @@ double gt_eval(expr_t const *e, int var, double v, bool *ok)
     char ascii[256];
     char const *a = ascii;
     /* speed: while one curve is drawn (y_curve) its formula's text is made once, not for every point */
-    rowform_t f;
+    rowform_t made, *f = &made;
     int n;
     bool eq;
     memo_t *o = memo_on && memos ? memo_of(e) : NULL;
-    if(o) { a = o->text; f = o->f; n = o->n; eq = o->eq; }
+    if(o) { a = o->text; f = &o->f; n = o->n; eq = o->eq; }
     else {
         m2_to_ascii(e, ascii, sizeof ascii);
         eq = has_top_eq(ascii);
-        n = row_form(ascii, sizeof ascii, gt_member, &f);
+        n = row_form(ascii, sizeof ascii, gt_member, f);
     }
     if(eq) { gt_syntax_hit = true; *ok = false; return 0; }
-    if(!n || gt_member >= n || (f.dom && !(v >= f.lo && v <= f.hi))) { *ok = false; return 0; }
+    if(!n || gt_member >= n || (f->dom && !(v >= f->lo && v <= f->hi))) { *ok = false; return 0; }
     eval_wrote |= 1u << var;
     ev_vars[var].d = v; ev_vars[var].exact = false; ev_vars[var].n = 0; ev_vars[var].im = 0;
     value_t keep;
-    if(f.var >= 0) {
-        keep = ev_vars[f.var];
-        ev_vars[f.var].d = f.val; ev_vars[f.var].exact = false; ev_vars[f.var].n = 0; ev_vars[f.var].im = 0;
+    int const own = f->var;
+    if(own >= 0) {
+        keep = ev_vars[own];
+        ev_vars[own].d = f->val; ev_vars[own].exact = false; ev_vars[own].n = 0; ev_vars[own].im = 0;
     }
     double r;
     if(o) o->busy++;
     *ok = ev_value(a, &r) && !isnan(r) && (gt_eval_nocap || fabs(r) < 1e9);
     if(ev_value_err == EV_SYNTAX) gt_syntax_hit = true;
     if(o) o->busy--;
-    if(f.var >= 0) ev_vars[f.var] = keep;
+    if(own >= 0) ev_vars[own] = keep;
     return r;
 }
 
@@ -4383,6 +4384,10 @@ static void cols_begin(int fi)
 }
 static void cols_end(void) { free(cols_of.v); cols_of.v = NULL; cols_of.fi = -1; }
 
+/* V210PERF: Graph Solve's searches and areas too make a formula's text once, not for every value, as Trace's key points do; what memo_on was.
+   (Within one angle setting: a domain's ends may have trig in them) */
+static bool searching(void) { return memo_on || gt_memo(true); }
+
 static double gfun(int a, int b, int deriv, double x, bool *ok)
 {
     bool o1 = true, o2 = true;
@@ -4404,18 +4409,31 @@ static double gfun(int a, int b, int deriv, double x, bool *ok)
     return v;
 }
 
+/* V210PERF: the loading bar's share of a search: i of cols columns looked at, and the places found among them will take so many values more. (A quarter
+   for all of them was far too little for a wave: the bar thought it was nearly over, and never came in 0.8 s) */
+static void scan_done(int i, int cols, int more)
+{
+    static int all, was;
+    if(!(i & 15) || more != was) { all = cols + (i ? more * cols / i : 0); was = more; if(all < cols * 4 / 3) all = cols * 4 / 3; }
+    work_done(i, all);
+}
+/* v as a whole number in the same order, and |v| (each comparison of two doubles is a call here, and Trace looks at 2000 columns for an arrow) */
+typedef union { double d; int64_t n; uint64_t u; } bits_t;
+static inline int64_t order_of(double v) { int64_t const n = (bits_t){ v }.n; return n < 0 ? INT64_MIN - n : n; }
+static inline uint64_t size_of(double v) { return (bits_t){ v }.u << 1; }
+
 /* Zeros of g over the window, left to right: sign changes between pixel
    columns refined by bisection; a sample that is exactly zero is a zero; a
    touching zero (x² at 0: no sign change) is found where |g| has a local
    minimum that refines (golden section) to practically 0. */
 static int find_zeros_now(int a, int b, int deriv, double *out, int max)
 {
-    int n = 0, cols = GX1 - GX0;
+    int n = 0, cols = GX1 - GX0, more = 0, spent = 0;
     double step = (gt_xmax - gt_xmin) / cols, scale = 0;
     static double gx_[GW + 1];
     static bool ok_[GW + 1];
     for(int i = 0; i <= cols; i++) {
-        work_done(3 * i, 4 * cols);
+        scan_done(i, cols, more);
         if(deriv || gs_line) gx_[i] = gfun(a, b, deriv, gt_col_x(GX0 + i), &ok_[i]);
         else {                              /* (gfun's, by column) */
             bool o1, o2 = true;
@@ -4424,15 +4442,21 @@ static int find_zeros_now(int a, int b, int deriv, double *out, int max)
             ok_[i] = o1 && o2 && !isnan(gx_[i]);
         }
         if(ok_[i] && fabs(gx_[i]) > scale && fabs(gx_[i]) < 1e30) scale = fabs(gx_[i]);
+        /* (as below: 80 values to a change of sign, 160 to a place that may touch) */
+        if(i < 1 || !ok_[i - 1] || !ok_[i]) continue;
+        if((order_of(gx_[i - 1]) < 0) != (order_of(gx_[i]) < 0)) more += 80;
+        else if(i > 1 && ok_[i - 2] && size_of(gx_[i - 1]) < size_of(gx_[i]) && size_of(gx_[i - 1]) <= size_of(gx_[i - 2])) more += 160;
     }
+    if(more < cols / 3) more = cols / 3;
     double tiny = 1e-9 * (scale > 1 ? scale : 1);
     for(int i = 0; i <= cols && n < max; i++) {
-        work_done(3 * cols + i, 4 * cols);
+        work_done(cols + spent + spent / 2, cols + more);     /* (more and more ahead: the bar is full as the answer comes) */
         double x = gt_col_x(GX0 + i);
         if(!ok_[i]) continue;
         if(gx_[i] == 0) { out[n++] = x; continue; }
         if(i > 0 && ok_[i - 1] && gx_[i - 1] != 0 && (gx_[i - 1] < 0) != (gx_[i] < 0)) {
             double lo = x - step, hi = x, glo = gx_[i - 1];
+            spent += 80;
             for(int it = 0; it < 80; it++) {
                 double m = (lo + hi) / 2;
                 bool om;
@@ -4454,6 +4478,7 @@ static int find_zeros_now(int a, int b, int deriv, double *out, int max)
            && fabs(gx_[i]) < fabs(gx_[i + 1]) && (gx_[i - 1] < 0) == (gx_[i] < 0)
            && (gx_[i + 1] < 0) == (gx_[i] < 0)) {
             double lo = x - step, hi = x + step, gr = 0.6180339887498949;
+            spent += 160;
             for(int it = 0; it < 80; it++) {
                 double m1 = hi - gr * (hi - lo), m2 = lo + gr * (hi - lo);
                 bool o1, o2;
@@ -4480,7 +4505,9 @@ static int find_zeros(int a, int b, int deriv, double *out, int max)
     if(work_leaving) return 0;
     work_begin();
     work_meter(METER_LEFT);
+    bool memo = searching();
     int r = find_zeros_now(a, b, deriv, out, max);
+    memo_on = memo;
     solve_leave(work_end());
     return r;
 }
@@ -4492,15 +4519,23 @@ static int find_zeros(int a, int b, int deriv, double *out, int max)
    Not Found; that search gave a Minimum there) */
 static int find_turns_now(int a, double *out, int max)
 {
-    int n = 0, cols = GX1 - GX0;
+    int n = 0, cols = GX1 - GX0, more = 0, spent = 0, was = 0;
     static double v_[GW + 1];
     static bool ok_[GW + 1];
-    for(int i = 0; i <= cols; i++) work_done(3 * i, 4 * cols), v_[i] = col_fval(a, i, &ok_[i]), ok_[i] = ok_[i] && !isnan(v_[i]);
+    for(int i = 0; i <= cols; i++) {
+        scan_done(i, cols, more);
+        v_[i] = col_fval(a, i, &ok_[i]), ok_[i] = ok_[i] && !isnan(v_[i]);
+        int const way = i && ok_[i - 1] && ok_[i] ? order_of(v_[i]) > order_of(v_[i - 1]) ? 1 : -1 : 0;      /* (level: as down) */
+        if(way && was && way != was) more += 100;
+        was = way;
+    }
+    if(more < cols / 3) more = cols / 3;
     for(int i = 1; i < cols && n < max; i++) {
-        work_done(3 * cols + i, 4 * cols);
+        work_done(cols + spent + spent / 2, cols + more);     /* (more and more ahead: the bar is full as the answer comes) */
         if(!(ok_[i - 1] && ok_[i] && ok_[i + 1])) continue;
         double d1 = v_[i] - v_[i - 1], d2 = v_[i + 1] - v_[i];
         if(!((d1 > 0 && d2 <= 0) || (d1 < 0 && d2 >= 0))) continue;
+        spent += 100;
         double lo = gt_col_x(GX0 + i - 1), hi = gt_col_x(GX0 + i + 1);
         bool o1, o2;
         double glo = gfun(a, -1, 1, lo, &o1), ghi = gfun(a, -1, 1, hi, &o2);
@@ -4529,7 +4564,9 @@ static int find_turns(int a, double *out, int max)
     if(work_leaving) return 0;
     work_begin();
     work_meter(METER_LEFT);
+    bool memo = searching();
     int r = find_turns_now(a, out, max);
+    memo_on = memo;
     solve_leave(work_end());
     return r;
 }
@@ -4631,15 +4668,15 @@ static double simpson(int fi, double lo, double hi, bool *ok)
 {
     int N = 600;
     double h = (hi - lo) / N, sum = 0;
+    bool const memo = searching();
     *ok = true;
-    for(int i = 0; i <= N; i++) {
+    for(int i = 0; i <= N && *ok; i++) {
         work_done(i, N);
-        bool o;
-        double v = gt_fval(fi, lo + i * h, &o);
-        if(!o) { *ok = false; return 0; }
+        double v = gt_fval(fi, lo + i * h, ok);
         sum += v * (i == 0 || i == N ? 1 : (i & 1) ? 4 : 2);
     }
-    return sum * h / 3;
+    memo_on = memo;
+    return *ok ? sum * h / 3 : 0;
 }
 
 /* UX7: with + on, ∫dx and dy/dx of a graph with trig of x work x in radians whatever the angle setting
@@ -4752,7 +4789,7 @@ static int area_parts_now(int fi, double lo, double hi, double *x, double *part)
 {
     if(!os_extras || !(lo < hi)) return 0;
     int was = calc_rad_fn(fi), n = 0;
-    bool o;
+    bool o, memo = searching();
     double px = lo, pv = gt_fval(fi, lo, &o);
     if(!o) pv = NAN;
     for(int k = 1; k <= 600 && n < AREA_MAX; k++) {
@@ -4780,6 +4817,7 @@ static int area_parts_now(int fi, double lo, double hi, double *x, double *part)
         work_whole(was);
         if(!ok) n = 0;
     }
+    memo_on = memo;
     ev_angle = was;
     return n;
 }

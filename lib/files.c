@@ -420,6 +420,7 @@ static void os_call(job_t *job)
     uint32_t hg_was = 0;
     if(hg) { hg_was = *hg; *hg = 0; }
     cg_os_run(GINT_CALL(os_job, (void *)job));
+    if(!writes) cg_os_reads++;
     cg_keys_unsettled();
     if(cg_tick_hook) {      /* V200CATBACK: no tick came while the OS had the calculator: a key pressed meanwhile is seen now */
         cpu_atomic_start();

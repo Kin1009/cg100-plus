@@ -14,6 +14,8 @@ int file_create(char const *name);      /* (lib/files.c) */
 int file_write_at(char const *name, int offset, void const *data, int size);
 #ifdef M2_HOST
 #define cg_files_sandbox false          /* (lib/files.c: nothing is written; not in the simulator) */
+#else
+#include "../../lib/cable.h"
 #endif
 
 #define NOENT  (-2)                     /* MicroPython's errno numbers (py/mperrno.h) */
@@ -139,6 +141,27 @@ static int entries(char const *dir, file_find_t **e)
     return n < 0 ? 0 : n;               /* (an empty folder) */
 }
 /* (the folder is listed: whether a name opens does not tell a file from a folder). p gets the name's own capitals */
+/* V210PERF: the folder looked in last, while nothing was written since: import numpy asked for the same list seven times, 40 ms each with 40 files */
+static struct { char dir[FX_PATH + 1]; file_find_t *e; int n; uint32_t at; } was;
+void py_fs_forget(void) { free(was.e); was.e = NULL; }
+static int listed(char const *dir, file_find_t **e)
+{
+#ifndef M2_HOST
+    if(was.e && was.at == cg_os_runs - cg_os_reads && !strcmp(was.dir, dir)) { *e = was.e; return was.n; }
+#endif
+    py_fs_forget();
+    was.n = entries(dir, &was.e);
+    if(was.n < 0) return was.n;
+    file_find_t *less = realloc(was.e, (size_t)(was.n + !was.n) * sizeof *less);
+    if(less) was.e = less;
+    strcpy(was.dir, dir);
+#ifndef M2_HOST
+    was.at = cg_os_runs - cg_os_reads;
+#endif
+    *e = was.e;
+    return was.n;
+}
+
 static int kind_of(char *p, int *size)
 {
     *size = 0;
@@ -146,7 +169,7 @@ static int kind_of(char *p, int *size)
     char dir[FX_PATH + 1];
     char const *name = parent(p, dir);
     file_find_t *e;
-    int n = entries(dir, &e), r = n < 0 ? n : NOENT;
+    int n = listed(dir, &e), r = n < 0 ? n : NOENT;
     for(int i = 0; i < n; i++)
         if(!e[i].cut && !ci_cmp(e[i].name, name)) {
             r = e[i].folder ? PYFS_FOLDER : PYFS_FILE;
@@ -154,7 +177,6 @@ static int kind_of(char *p, int *size)
             memcpy(p + (name - p), e[i].name, strlen(name));
             break;
         }
-    free(e);
     return r;
 }
 /* ... and a file whose replacement was cut short by the power is its new one, whole */

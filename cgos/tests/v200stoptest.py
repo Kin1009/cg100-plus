@@ -229,7 +229,7 @@ def emu():
         b = emustore.stored(g3a)
         key = E.sha(b, c, lst, WORK + '/drv')
         if not os.path.exists(st) or not os.path.exists(kf) or open(kf).read() != key:
-            o = drv('load=' + b, 'put=%s:CG100P.CFG' % c, 'put=%s:LONG.CSV' % lst, 'launch=CGOS.g3a', 'wait=9000', 'save=' + st)
+            o = drv('load=' + b, 'wait=1000', 'put=%s:CG100P.CFG' % c, 'put=%s:LONG.CSV' % lst, 'launch=CGOS.g3a', 'wait=9000', 'save=' + st)
             if emustore.STARTED in o: open(kf, 'w').write(key)
             else: print('not installed: %s: %s' % (name, o[-300:]))
         return st

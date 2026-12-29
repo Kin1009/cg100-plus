@@ -34,9 +34,9 @@ void home_preview(void) { }
 #include "coldstr.h"
 static int32_t test_done = 1;
 late_t const late_test = { .done = &test_done };
-/* ... and Python 1.29, whose memory parts.c would give back */
+/* ... and Python 1.29 with numpy, whose memory parts.c would give back */
 static int32_t py_done;
-late_t const late_pyplus = { .done = &py_done };
+late_t const late_pyplus = { .done = &py_done }, late_numpy = { .done = &py_done };
 int st_key(int ms) { (void)ms; return K_AC; }
 bool st_page(void) { return false; }
 

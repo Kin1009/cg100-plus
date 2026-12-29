@@ -11,7 +11,9 @@ void memory_app_opened(int app);    /* main.c: the app's index (apps.h) */
 /* memory.c's drawing, for explorer.c */
 #include <stdbool.h>
 #include <stdint.h>
+#include "cg.h"
 void mem_count_free(void);              /* storage counted again */
+void mem_count_from(file_find_t const *f, int n);       /* the same from the root's entries */
 uint32_t mem_free(void);
 void mem_status(void);
 void mem_tabs(void);

@@ -270,7 +270,7 @@ def installed(name, g3a, vals):
     c, b, st, kf = cfg(name, vals), emustore.stored(g3a), WORK + '/' + name + '.state', WORK + '/' + name + '.key'
     key = E.sha(b, c, WORK + '/drv')
     if not os.path.exists(st) or not os.path.exists(kf) or open(kf).read() != key:
-        o = drv('load=' + b, 'put=%s:CG100P.CFG' % c, 'launch=CGOS.g3a', 'wait=2000', 'press=EXE', 'wait=9000', 'save=' + st)
+        o = drv('load=' + b, 'wait=1000', 'put=%s:CG100P.CFG' % c, 'launch=CGOS.g3a', 'wait=2000', 'press=EXE', 'wait=9000', 'save=' + st)
         if emustore.STARTED in o: open(kf, 'w').write(key)
         else: print('not installed: %s: %s' % (name, o[-300:]))
     return st

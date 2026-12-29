@@ -50,7 +50,7 @@ ex1test 57 0 2
 ez1test 12 34 3 image
 ez2test 24 5 1 image counter
 ez3test 24 0 2
-femboytest 421 3 23 image
+femboytest 441 13 23 image
 fix7mechtest 78 0 9
 fndisttest 1799 16 5 image
 fntest 1870 0 2
@@ -62,7 +62,7 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
 greatsagetest 70 0 6
-groupstest 106 0 14
+groupstest 107 0 14
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -112,7 +112,7 @@ numineqtest 0 72 4 image
 oct21mechtest 38 0 3
 oct21stattest 109 0 8
 onbtest 203 21 7 image emulator
-opt1test 179 229 27 image
+opt1test 176 231 27 image
 ourstest 58 1 2 image
 packcoreemutest 0 0 0 image
 packcoretest 45 0 7
@@ -139,7 +139,7 @@ rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
 scitest 11553 2 333 image
-searchtest 690 2 17 image
+searchtest 691 1 17 image
 seriestest 372 0 24
 sertest 16 0 75
 settingstest 54 11 3 image
@@ -157,7 +157,7 @@ theme3test 144 0 3
 themetest 1894 0 54
 titletest 40 0 2
 toktest 520 27 27 image
-topbartest 16 0 5
+topbartest 14 0 5
 tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 9 image
@@ -188,7 +188,7 @@ v101worktest 273 0 7 giac
 v103perftest 4 1 12 image
 v103powertest 19 24 1 image emulator
 v103theme2test 663 0 40
-v103themetest 118 0 630 image
+v103themetest 112 6 630 image
 v110auditgraphtest 24 410 40 image
 v110auditmathstest 60 1 3 image
 v110audituitest 57 2 3 image
@@ -214,14 +214,14 @@ v110merge2test 54 0 22 image
 v110mergetest 37 0 2
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1879 43 164 image
+v110polishtest 1879 35 164 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
 v1apps2test 6 80 7 image
 v1apps3test 0 141 12 image
 v1appstest 40 207 22 image
-v1dbtest 5 264 25 image
+v1dbtest 5 262 25 image
 v1dynatest 111 228 38 image
 v1fintest 208 1948 157 image
 v1g3dtest 98 324 64 image emulator
@@ -248,8 +248,8 @@ v200carettest 335 0 111
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
-v200crashtest 71 0 698
 v200cstest 2040 0 2
+v200crashtest 72 0 9
 v200dimtest 2040 24 105 image
 v200disctest 1550 0 15
 v200edgestest 693 80 220 image
@@ -266,7 +266,7 @@ v200hometiletest 127 0 160
 v200keyreptest 302 0 20
 v200kin173test 225 0 19
 v200kinbigtest 7927 0 4
-v200kinfixtest 122 0 2 image
+v200kinfixtest 122 0 2
 v200langtest 12 16 22 image
 v200langtexttest 43 148 50 image
 v200notefindtest 48 0 5
@@ -274,7 +274,7 @@ v200onbtest 406 0 31
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 410 0 23
-v200qpicstest 412 0 12
+v200qpicstest 584 0 12
 v200readingtest 1221 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
@@ -315,6 +315,7 @@ v210keysemutest 0 96 0 image
 v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
+v210memtest 273 0 2
 v210newcoretest 10 54 1 image
 v210notesbuildtest 43 0 5
 v210notesemutest 0 0 0 image
@@ -322,6 +323,7 @@ v210notestest 268 3 86 image
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210ocrmathstest 161 0 26
+v210perftest 2 0 0
 v210practest 1923 0 52
 v210practicaltest 188 0 19
 v210recvtest 239 0 13
