@@ -221,5 +221,5 @@ static vn_grade_t const vn_math[] = {
 };
 #define VN_SCI "Khoa h\351\262c"
 #define VN_MATH "To\346\002n"
-#define VN_OLD_SCI "A-level (ti\351\242ng Anh)"
-#define VN_OLD_MATH "GCSE (ti\351\242ng Anh)"
+#define VN_OLD_SCI "A-level"
+#define VN_OLD_MATH "GCSE"
