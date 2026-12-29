@@ -20,23 +20,25 @@ has run on a calculator.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,061,816 bytes, **35,336 left** of 2,097,152 (29 December, with the C++ pages and the notes in eActivity).
-- The fork's `main`: 2,066,764 bytes, **30,388 left** (same day, pull request 12 in).
-- Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
-  - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
-  - The app's `x_run` stays in `apps.c` as `PART_READY(part, NULL) ? x_main() : GO_HOME`. What others use of it stays in the core: Prob Sim's generator (`probsim_rng.c`), and
-    the busy icon's rows, which every app draws (now in `busy.c`).
-  - A new part file also needs: `parts-info.json`, its title in `parts.c` (`part_ready_`), `partstest`, `noparttest`, `v200selftest`, the lists in `docs/ARCHITECTURE.md` and
-    `docs/PARTS-FORMAT.md`, and the same pack in `eactivity/CMakeLists.txt`. The installer reads `parts.json`, so it finds the file by itself.
+- `casio-latest`: CGOS.g3a 1,264,568 bytes, **832,584 left** of 2,097,152; the fork's `main`: 1,233,392 (29 December, upstream's packed core).
+- CASIO's own apps are a part, `.CGCASIO.CGP` (required). Prob Sim is in it, `.CGPROB.CGP` is gone. A new part also needs: `parts-info.json`, its title in `parts.c` (`part_ready_`),
+  `partstest`, `noparttest`, `v200selftest`, the lists in `docs/ARCHITECTURE.md` and `docs/PARTS-FORMAT.md`, and the same pack in `eactivity/CMakeLists.txt`.
+
+## Merging upstream again
+
+- Last merged: 7bc82ce1e (29 December). What was kept of which side and why: `docs/reports/REPORT-upstream-dec29.md`.
+- Keep out: every font of upstream's (`namefont.c`, `rfont*`, `readfont*`, `tex.c`, `texfont*`, `txfont*`, their tests and licences). Letters are CASIO's.
+- For `main`, don't merge by hand a second time: `git merge-tree --write-tree --merge-base=<casio-latest before> origin/main <casio-latest after>` gives main plus upstream, with only
+  the features that `main` lacks as conflicts (lock, eActivity, LaTeX, Question's categories, logos, themes).
+- After a merge look for: a line kept from both sides (main.c had the old exit before the new one, so the new one never ran), a function twice in calc.c, a suite twice in
+  `public.txt`/`baseline.txt`, a text twice in `cgos/lang/*.tsv`.
+- Upstream's tests that go through HOME > Database > My files need `CATALOG 7 MINUS OK` here; part names have the dot; `{` `}` are SHIFT 6 and SHIFT multiply.
+- eActivity-Reimagined's committed .g4e notes are from before the merge: `cgos/tools/allnotes.py` makes them again (1,806 pages now).
 
 ## Test sets below their record on casio-latest (not fixed)
 
-Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
-
-- `femboytest` 420 of 427 (record 421): HOME's splash line is not drawn; a heart sits between a lit Catalog row's name and value.
-- `v103themetest` 112 of 118: the search popup (`pt_search_name`) keeps 250 pixels that are not the page in dark themes; "Database keys as the OS" differs.
-- Without the OS image (`--public`), also red before and after the .mpy work, not looked into: `v101filestest` and `v211usbtest` stop with no score, `opt1test` 175 (record 178),
-  `v210viewtest` 106 of 108, `v200qpicstest` 583 of 584, `v101pythontest` 12 fewer passing than its record.
+With the OS image: `ux2test`, `ux9test` 44 of 55, `v101pythontest` 1681 of 1695, `v101filestest` 107 of 112, `v200disctest` 1549 of 1550, `gcseboardtest` 283 of 285 (two frames of HOME).
+All but the last were the same before the merge. What needs CASIO's OS in the emulator has not run since the merge.
 
 ## Notes for the queue items
 
