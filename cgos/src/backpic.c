@@ -1,4 +1,4 @@
-/* BACKPIC: a picture of one's own behind every screen (Kin, 27 Dec: "faint pic on every screen"). Display Settings > Background lists the
+/* BACKPIC: a picture of one's own behind every screen ("a faint picture on every screen"). Display Settings > Background lists the
    pictures in My files (.png, .bmp, .jpg). The one picked is decoded once, cut to the panel's 396 x 224 and written, in its own colours, to
    CG100P.BGP; from then on only that is read, at the start and after another theme was chosen, and theme_back (theme.c) fits it to the
    theme, as strong as Picture Level says. So a start costs one read, and the picture itself may be deleted from My files.

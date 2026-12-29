@@ -12,10 +12,10 @@ PointOfPressure/cg100-plus `main`, 7bc82ce1e: 1,174 commits since the last merge
 | What | Kept | Why |
 |---|---|---|
 | Top bar | upstream's | on every page, ours was in Calculate only; it can also hide while scrolling |
-| Letters | Casio's only | Kin's rule: no other font. Upstream's name font, reading font and TeX font are left out |
+| Letters | Casio's only | The rule here: no other font. Upstream's name font, reading font and TeX font are left out |
 | Curves solver | upstream's | it answers all of our Simultaneous cases |
 | Power-off effects | upstream's list | upstream took out Shutter, Dissolve, Glitch, Rings, Theme and Minimal |
-| Graph lines, equations in Graph&Table, Vietnamese, E-CON5, background pictures, Prime Factorization in TOOLS | ours | asked for by Kin, upstream has none or less |
+| Graph lines, equations in Graph&Table, Vietnamese, E-CON5, background pictures, Prime Factorization in TOOLS | ours | upstream has none or less |
 
 
 ## Bugs found on the way
