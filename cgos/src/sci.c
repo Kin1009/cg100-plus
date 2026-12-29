@@ -2518,6 +2518,17 @@ static bool practised(int id)
     return false;
 }
 
+/* HOME's Science: the sciences that are taken, in one list */
+static char const *const *pick_names;
+static char const *pick_name(int i, bool list) { (void)list; return pick_names[i]; }
+int sci_list_pick(char const *const *names, int n, int *at)
+{
+    LATE(sci);
+    static int top;
+    pick_names = names;
+    if(*at >= n) *at = 0;
+    return menu_list("Science", pick_name, n, at, &top);
+}
 static sci_group_t const *lg;
 static char const *group_name(int i, bool list) { return list ? ls->groups[i].list : ls->groups[i].name; }
 static char const *form_name(int i, bool list) { return list ? lg->forms[i].list : lg->forms[i].name; }

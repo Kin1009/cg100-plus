@@ -132,7 +132,7 @@ def emu():
     def hard(p):
         t = 'h' + p
         clean(*['%s-%d' % (t, i) for i in range(4)])
-        o = drv(['load=' + base, 'put=%s:CG100P.CFG' % cfg, 'strict=1', 'fill=8C200000-8C7E0000:' + p, 'launch=CGOS.g3a', 'wait=5000', 'poison=%x:%s' % (R.sym('_gint_free') & 0x1fffffff, p),
+        o = drv(['load=' + base, 'wait=1000', 'put=%s:CG100P.CFG' % cfg, 'strict=1', 'fill=8C200000-8C7E0000:' + p, 'launch=CGOS.g3a', 'wait=5000', 'poison=%x:%s' % (R.sym('_gint_free') & 0x1fffffff, p),
                  *X2, 'panel=%s-0.png' % t, *[x for i, n in enumerate(OUT) for x in (*OUT[n], 'panel=%s-%d.png' % (t, i + 1), *P('BACK', 1500), *P('NEXTTAB'), 'wait=3000')], 'report=after'], CG_EMU_OCI='keep')
         return o, [surface(panel('%s-%d' % (t, i))) for i in range(4)]
     with ThreadPoolExecutor(7) as pool:

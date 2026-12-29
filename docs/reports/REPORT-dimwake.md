@@ -1,6 +1,6 @@
 # DIMWAKE: the screen stays dim after a key (27 December 2026)
 
-**This fix has not run on a calculator.** It is built for it and its light code is checked on a PC.
+**This fix has not run on a calculator.** It passed in the emulator with CASIO's OS 02.20, and its light code is checked on a PC.
 
 ## Seen
 
@@ -40,4 +40,6 @@ System > Backlight Level sets it back to 3 once.
 
 - `bat1test.py`: lib/backlight.c on the PC with both kinds of display, 49 of 49 light checks: dimmed, dark, a level of CG100+'s own, a user level
   of 0, of 1 and of 9.
-- `CGOS.g3a` and the simulator build. Not run: a calculator, the emulator with this fix.
+- In the emulator with OS 02.20, on both kinds of display: the light comes back, also after the automatic off and with the OS's own
+  level at 0.
+- `CGOS.g3a` and `EACT.g3a` build. Not run: a calculator.

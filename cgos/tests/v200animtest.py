@@ -328,11 +328,12 @@ if want('hold'):
         n, bad = even(long[i][0])
         check('held, %s: even steps on %d rows, each ending on its row' % (what, n), n >= 8 and not bad, bad[:2])
     s = held(long[2][0])
-    slow, fast = [len(x) for k, x in s if 600 < int(k.split()[1]) < 1400], [len(x) for k, x in s if int(k.split()[1]) > 2520][:-1]
+    # (Question's topics end before the hold does: the quick repeats are read from a longer list, the search's)
+    slow, fast = [len(x) for k, x in s if 600 < int(k.split()[1]) < 1200], [len(x) for k, x in held(run('CATALOG COS DOWN:2600', 1, **CLK)) if int(k.split()[1]) > 2520][:-1]
     # (HOME's last icon is Link since V200KINFIX and the hold gets there: only the late ones with a step still to come)
     before = lambda r: r.err[:r.err.rfind('ANIM hold')].count('\nLATE')
     # (at the end of a list nothing comes after: only there may the next repeat, which moves nothing, wait for the slowing down)
-    check('held: no repeat late but at a list\'s end', late(long[1][0]) <= 2 and late(long[2][0]) == before(long[3][0]) == 0, [(late(a), before(a)) for a, b in long])
+    check('held: no repeat late but at a list\'s end', late(long[1][0]) <= 2 and before(long[2][0]) == before(long[3][0]) == 0, [(late(a), before(a)) for a, b in long])
     # (V200TEAR: 50 ms are three refreshes of the panel; the fourth step was sent and never seen whole)
     check('held, the Question list: %d steps a row at 50 ms, %d at 30 ms' % (min(slow or [0]), min(fast or [0])), slow and fast and min(slow) >= 3 and min(fast) >= 2, (slow, fast))
     # let go anywhere between two repeats: no row more, and it slows down on its way to the row

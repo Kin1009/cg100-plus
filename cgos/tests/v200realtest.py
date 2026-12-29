@@ -117,7 +117,7 @@ def tour(tag, *how):
     py = os.path.join(WORK, 'module.py')
     open(py, 'w').write('x=1\nprint(x)\n')
     st = S.stored(G3A)
-    steps = ['load=' + st, 'put=%s:module.py' % py, 'launch=CGOS.g3a', 'wait=2000', *V.TOUR_START_OFF, *EXPAND, 'panel=%s-0.png' % tag, *HOME, *how, 'heap=start']
+    steps = ['load=' + st, 'wait=1000', 'put=%s:module.py' % py, 'launch=CGOS.g3a', 'wait=2000', *V.TOUR_START_OFF, *EXPAND, 'panel=%s-0.png' % tag, *HOME, *how, 'heap=start']
     for i, (n, k) in enumerate(APPS): steps += [*k, 'panel=%s-%d.png' % (tag, i + 1), *HOME]
     return drv(*steps, 'heap=end', *LEAVE, log_of(tag))
 
@@ -182,7 +182,7 @@ def stuck(ex):
 
 def alive(ex):
     st = S.toured(G3A, V.TOUR_START_OFF)
-    new = ['load=' + S.stored(G3A), 'put=%s:module.py' % os.path.join(WORK, 'loop.py'), 'launch=CGOS.g3a', 'wait=2000', *V.TOUR_START_OFF]
+    new = ['load=' + S.stored(G3A), 'wait=1000', 'put=%s:module.py' % os.path.join(WORK, 'loop.py'), 'launch=CGOS.g3a', 'wait=2000', *V.TOUR_START_OFF]
     py = os.path.join(WORK, 'loop.py')
     open(py, 'w').write('n=0\nwhile n<10**9:\n  n+=1\n')
 

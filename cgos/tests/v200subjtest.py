@@ -48,7 +48,11 @@ def boards(r):
     """the page's text: {subject: what stands right of it}"""
     at = [(r['t'].index(n), n) for n in NAMES + NOTED if n in r['t']]
     return {n: r['t'][i + 1] if r['t'][i + 1] in list(SHOWN.values()) + ['Made for AQA', 'Not installed'] else '' for i, n in at}
-def cells(r): return [x for x in r['t'] if x in CELLS]
+# (Biology, Chemistry and Physics are one icon, Science, with a list of those that are taken; all three while none is, so the icon is always there)
+def icons(names):
+    sci = [x for x in names if x in CELLS[:3]]
+    return ['Science'] + [x for x in names if x not in sci]
+def cells(r): return [x for x in r['t'] if x in CELLS + ['Science']]
 MADE = 'Made for AQA'
 def want(maths='', further='', gcse=''): return dict(zip(NAMES, [maths, further, MADE, MADE, MADE, MADE, gcse]))
 
@@ -106,7 +110,7 @@ FILES = [
 ]
 for (name, data, page, home), a, b in zip(FILES, pool.map(lambda f: with_file(f[1], PAGE), FILES), pool.map(lambda f: with_file(f[1], 'HOME UP'), FILES)):
     check(name + ': the page', boards(a) == page, (boards(a), page))
-    check(name + ': HOME', cells(b) == home, (b['t'], home))
+    check(name + ': HOME', cells(b) == icons(home), (b['t'], home))
 damaged = bytearray(cfg(1, more=OLD)); damaged[20] ^= 1
 check('a damaged file: as new', boards(with_file(bytes(damaged), PAGE)) == want('AQA'))
 torn = bytearray(cfg(1, more=OLD)); torn[100] ^= 1
@@ -130,14 +134,15 @@ with tempfile.TemporaryDirectory() as d:
     run(PAGE + 'OK DOWN DOWN DOWN OK BACK', SIM_STORE=d)      # (the list opens on Edexcel)
     check('"Not taken" is under its boards', saved(d)[0][0] == 1, saved(d))
     r = run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK BACK HOME HOME UP', SIM_STORE=d)
-    check('Physics ticked: on HOME at once', cells(r) == ['Physics'], r['t'])
+    check('Physics ticked: on HOME at once', cells(r) == icons(['Physics']), r['t'])
     check('... saved', saved(d)[0] == [1, 1, 1, 1, 2, 1, 1], saved(d))
     r = run(PAGE + 'UP OK DOWN OK BACK BACK HOME HOME UP', SIM_STORE=d)
-    check('GCSE Edexcel beside it', cells(r) == ['Physics', 'GCSE Maths'] and saved(d) == ([1, 1, 1, 1, 2, 1, 3], 2), (r['t'], saved(d)))
+    check('GCSE Edexcel beside it', cells(r) == icons(['Physics', 'GCSE Maths']) and saved(d) == ([1, 1, 1, 1, 2, 1, 3], 2), (r['t'], saved(d)))
     run(PAGE + 'DOWN DOWN DOWN DOWN OK BACK', SIM_STORE=d)
     check('unticked again', saved(d)[0] == [1, 1, 1, 1, 1, 1, 3], saved(d))
 for k in ('BACK', 'LEFT', 'AC'): check(k + ' leaves it', 'My Subjects  System > CG100+' in run(PAGE + k)['t'], k)
-check('HOME leaves it', not run(PAGE + 'HOME')['t'])
+r = run(PAGE + 'HOME')                   # (HOME's own page: the cells that are ours have names drawn as text)
+check('HOME leaves it', r['t'] == run('HOME')['t'] and 'My Subjects' not in r['t'], r['t'])
 r = run('HOME 1 SETTINGS ' + 'UP ' * 7 + 'OK')
 check("Calculate's Settings, Exam Board opens it", r['t'][0] == 'My Subjects' and boards(r)['A-level Maths'] == 'AQA', r['t'])
 check('... and BACK is Settings again', 'Exam Board' in run('HOME 1 SETTINGS ' + 'UP ' * 7 + 'OK BACK')['t'])
@@ -156,19 +161,25 @@ for i, (n, w) in enumerate(zip(NAMES, [['AQA', 'Edexcel', 'OCR', 'OCR MEI'], ['A
 
 #--- 4. HOME --------------------------------------------------------------------------------------------------------
 ALL = 'maths,further=all,biology,chemistry,physics,computing,gcse'
-check('all: the list\'s order', cells(run('HOME UP', SIM_SUBJ=ALL)) == CELLS)
-check('none: no icon', cells(run('HOME UP', SIM_SUBJ='none')) == [])
-check('three', cells(run('HOME UP', SIM_SUBJ='maths,physics,biology,gcse')) == ['Biology', 'Physics', 'GCSE Maths'])
+check('all: the list\'s order', cells(run('HOME UP', SIM_SUBJ=ALL)) == icons(CELLS))
+check('none: Science alone', cells(run('HOME UP', SIM_SUBJ='none')) == icons([]))
+r = run('HOME ALPHA 9', SIM_SUBJ='none')
+check('... with all three', r['t'][-3:] == CELLS[:3], r['t'])
+check('three', cells(run('HOME UP', SIM_SUBJ='maths,physics,biology,gcse')) == icons(['Biology', 'Physics', 'GCSE Maths']))
+for s in ('biology', 'chemistry,physics', 'physics,biology,gcse', 'biology,chemistry,physics'):
+    r = run('HOME ALPHA 9', SIM_SUBJ=s)
+    t = r['t'][len(r['t']) - r['t'][::-1].index('Science'):] if 'Science' in r['t'] else []
+    check('Science with %s: those only' % s, t == [c for c in CELLS[:3] if c.lower() in s], r['t'])
 FIRST = {'biology': 'Biology', 'chemistry': 'Chemistry', 'physics': 'Physics', 'computing': 'Computer Science', 'gcse': 'GCSE Maths'}
 for k, c in zip(KEYS[2:], CELLS):
     r = run('HOME UP', SIM_SUBJ=k)
-    check(c + ' alone', cells(r) == [c], r['t'])
+    check(c + ' alone', cells(r) == icons([c]), r['t'])
     # (the row of Link and the like: the subject is the first of Casio's next cells)
     r = run('CATALOG ' + word(FIRST[k]) + ' OK', SIM_SUBJ=k)
     check(c + ': opened by its name', FIRST[k] in r['t'][0], r['t'])
     b = run('CATALOG ' + word(FIRST[k]) + ' OK BACK', SIM_SUBJ=k)
-    check(c + ': BACK is the search again', b['t'] and b['t'][0].startswith('Search: '), b['t'])
-for k in ('maths', 'further'): check(k + ' alone: no icon (it is Solve a Question)', cells(run('HOME UP', SIM_SUBJ=k)) == [])
+    check(c + ': BACK is the search again', any(x.startswith('Search: ') for x in b['t']), b['t'])
+for k in ('maths', 'further'): check(k + ' alone: no icon of its own (it is Solve a Question)', cells(run('HOME UP', SIM_SUBJ=k)) == icons([]))
 base = [run(k, SIM_VANILLA='1', SIM_SUBJ='none')['img'] for k in ('HOME', 'HOME UP', 'HOME DOWN DOWN DOWN DOWN')]
 for s in (ALL, 'maths', 'physics,gcse=edexcel'):
     got = [run(k, SIM_VANILLA='1', SIM_SUBJ=s)['img'] for k in ('HOME', 'HOME UP', 'HOME DOWN DOWN DOWN DOWN')]
@@ -185,9 +196,13 @@ for k, n in zip(KEYS, NAMES):
     r = find(n if k != 'maths' else 'maths', SIM_SUBJ=k)
     check(n + ' taken: by its name, first', rows(r) and rows(r)[0].startswith(n + '  '), r['t'])
     if k in ('maths', 'gcse'): continue
-    r = find(n, SIM_SUBJ='maths')
+    if n in CELLS[:3]:
+        r = find(n, SIM_SUBJ='maths')
+        check(n + ', no science taken: its name opens it from HOME', rows(r)[0] == n + '  HOME', r['t'])
+    mine = 'maths' + ',physics' * (k in ('biology', 'chemistry')) + ',biology' * (k == 'physics')       # (another science, then this one isn't on HOME)
+    r = find(n, SIM_SUBJ=mine)
     check(n + ' not taken: its name leads to My Subjects', rows(r)[0] == n + '  My Subjects', r['t'])
-    r = run('CATALOG ' + word(n) + ' OK', SIM_SUBJ='maths')
+    r = run('CATALOG ' + word(n) + ' OK', SIM_SUBJ=mine)
     check('... on its row', r['t'][0] == 'My Subjects' and boards(r)['A-level Maths'] == 'AQA', r['t'])
 # nothing CG100+ has is ever "No Match", whatever somebody takes
 WORDS = ['titration', 'photosynthesis', 'half life', 'moles', 'chi squared', 'lens', 'floating point', 'turing', 'eigenvalue', 'complex', 'projectile', 'tangent', 'pythagoras', 'compound interest',
@@ -227,7 +242,7 @@ for k, part in PART.items():
     r = run(PAGE, SIM_NOPART=part, SIM_SUBJ=ALL)
     check(FILE[k] + ' missing: the page says so', boards(r)[NAMES[i]] == 'Not installed', r['t'])
     r = run('HOME UP', SIM_NOPART=part, SIM_SUBJ=ALL)
-    check('... no icon, the others stay', cells(r) == [c for c in CELLS if not (i > 1 and c == CELLS[i - 2])], r['t'])
+    check('... no icon, the others stay', cells(r) == icons([c for c in CELLS if not (i > 1 and c == CELLS[i - 2])]), r['t'])
     r = run(PAGE + 'DOWN ' * i + 'OK', SIM_NOPART=part, SIM_SUBJ='none')
     check('... ticked: which file, and how it gets there', 'Your subjects (%s)' % FILE[k] in r['t'] and 'Add it with the installer:' in r['t'], r['t'])
     r = run(PAGE + 'DOWN ' * i + 'OK BACK', SIM_NOPART=part, SIM_SUBJ='none')
@@ -275,7 +290,7 @@ CASES = [
 ]
 for (name, text, page, home), a, b in zip(CASES, pool.map(lambda c: answers(c[1]), CASES), pool.map(lambda c: answers(c[1], 'HOME UP'), CASES)):
     check('CGSUBJ.TXT, %s: the page' % name, boards(a[0]) == page, (boards(a[0]), page))
-    check('... HOME', cells(b[0]) == home, b[0]['t'])
+    check('... HOME', cells(b[0]) == icons(home), b[0]['t'])
     check('... and it is gone', not a[1] and not b[1])
 r, there = answers(H + b'physics\n', 'HOME', SIM_VANILLA='1')
 check('with the + off it waits', there)
@@ -288,7 +303,7 @@ with tempfile.TemporaryDirectory() as d:
     check('... the next start: the tour again, still without it', r['t'][0] == 'Make it yours' and ASK not in r['all'], r['t'])
     check('... LEFT on the first choices is page 5', run('OK OK OK OK OK LEFT', SIM_STORE=d, SIM_ONBOARD='1')['t'][0] == "Casio's own screens")
     r = run('OK OK OK OK OK OK', SIM_STORE=d, SIM_ONBOARD='1')
-    check('... six OK: HOME, with Chemistry and GCSE Maths', ASK not in r['all'] and cells(run('HOME UP', SIM_STORE=d, SIM_ONBOARD='1')) == ['Chemistry', 'GCSE Maths'], r['t'])
+    check('... six OK: HOME, with Chemistry and GCSE Maths', ASK not in r['all'] and cells(run('HOME UP', SIM_STORE=d, SIM_ONBOARD='1')) == icons(['Chemistry', 'GCSE Maths']), r['t'])
     r = run(PAGE, SIM_STORE=d, SIM_ONBOARD='1')
     check('... My Subjects has them', r['t'][0] == 'My Subjects' and boards(r) == want('Edexcel', '', 'AQA'), r['t'])
 

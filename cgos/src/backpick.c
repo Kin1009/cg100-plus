@@ -1,5 +1,5 @@
-/* BACKPIC: the lists of Display Settings > Background and Picture Level, and the picture made ready (backpic.c says how). In the part
-   CGAPPS.CGP: only sysapp.c calls it, after PART_READY(apps) */
+/* BACKPIC: the lists of Display Settings > Background and Picture Level, and the picture made ready (backpic.c says how). In the part of
+   the Documents, which show pictures too: only sysapp.c calls it, after PART_READY(docs) */
 #include "os.h"
 #include "backpic.h"
 #include "cudb.h"

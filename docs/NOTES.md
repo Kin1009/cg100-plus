@@ -302,6 +302,9 @@ each takes. What draws, lists and searches them is one part, CGNOTES.CGP.
 the calculator with the next build, and a new subject needs its folder here, its lines in `tools/notes.py` and its entry in `cgos/parts-info.json`.
 `tests/v210notesbuildtest.py` says when one is missing or old.
 
+`cgos/tools/notes.py pages DIR` makes an eActivity page (`.g4e`) from every note, the drawings and formulas included; [g4e.md](g4e.md), "Note lines", has what differs. Links to notes
+become links to pages. Where the boards see different words, each board gets a page of its own.
+
 **To try them** in the simulator, as on a calculator that has the files:
 
     cgos/tools/notes.py build /tmp/notes

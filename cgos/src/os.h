@@ -147,7 +147,7 @@ extern int os_cur_app;
 extern int os_cur_subject;              /* V200SUBJ: the subject open over HOME (subject.h; os_cur_app is Database then), -1: none */
 extern bool os_shift_unused;            /* V110KEYS (measured): this K_SHIFT is SHIFT and a key without a use for it: a graph loses its tab bar */
 extern bool os_shift_exe, os_hotkeys;   /* V110KEYS: keywait.c, os_key_filter */
-void os_message_wait(void);             /* any key closes a message; SHIFT and ALPHA leave it up */
+int os_message_wait(void);              /* any key closes a message (that key); SHIFT and ALPHA leave it up */
 extern int os_key_last;         /* V110SEARCH (keywait.c): the last key an app was given (HOME: it was left with HOME) */
 extern bool os_from_search;     /* V110SEARCH (keywait.c; home.c sets it): an app opened by HOME's search: BACK where it opened leaves it */
 extern int os_last_app;
@@ -183,6 +183,8 @@ void keypad_mod_clear(void);
    nothing: on a lit value they leave it as it is (they started an empty line in its place) */
 bool keypad_types_none(int k);
 void keypad_mod_used(bool one);     /* keywait.c: a key goes to the app with SHIFT or ALPHA on */
+extern char const *os_back_to;                /* EACT3 (popup.c): the eActivity page HOME goes back to, at the status bar's right */
+extern bool os_shift_arrows;               /* keywait.c: SHIFT stays on for an arrow key, the screen uses it */
 extern bool os_mod_own;                 /* keywait.c: the screen draws SHIFT/ALPHA itself (V1APPS) */
 void os_mod_small(bool lock);   /* a small a in the status bar's ALPHA icon (popup.c) */
 void os_alpha_off(void);                /* keywait.c: no ALPHA indicator after this ALPHA (V110GEOM) */
@@ -253,6 +255,9 @@ void home_resume_subject(int s);
 int home_place(void);
 void home_place_set(int p);
 void home_opened(int app);      /* V110DAILY: HOME's Recent list (home.c) */
+int home_eact(void);            /* HOME_ADDIN + n for EACT.g3a, or -1: not in storage (it says so) */
+extern bool home_files_out;     /* ... and My files, shown in its place, were left with HOME */
+bool home_is_eact(int app);      /* what home_run() gave back is EACT.g3a */
 
 /* A new screen: black panel, white frame. Every screen starts with it. */
 void os_clear(void);
@@ -292,6 +297,7 @@ static inline void os_picture(int x, int y, bopti_image_t const *img, int left, 
 #define OS_BLACK 0x0000
 #define OS_OFF_INK(lit) ((lit) ? 0xc618 : 0x8410)     /* a row that can't be used here (+ on only) */
 
+void popup_surface(int x, int y, int w, int h);       /* a panel drawn over the screen (popup coordinates): the theme's page */
 /* V103PERF: rows r0 .. r1 - 1 of a panel kept as two bits a pixel (popup_panel.h, err_assets.h; w columns), its row 0 at screen x, y: 0 leaves
    what is there, 1 is white, 2 and 3 are c2 and c3. What is not left in columns c0 .. c1 - 1 of rows b0 .. b1 - 1 is white (a panel without its sign) */
 typedef struct { uint16_t c2, c3; int16_t b0, b1, c0, c1; } panel_ink_t;
@@ -378,9 +384,16 @@ extern bool os_extras;
    menu if it was opened there, as before) */
 #define HOME_OUT       (-0x48)
 #define HOME_ADDIN     1000    /* + n: start add-in n of MPM's list */
+/* EACT2: eActivity is an add-in of its own, EACT.g3a (../eactivity), opened from its cell on HOME. What it
+   leaves in vars_resume for CG100+'s next start (an older CG100+ takes them for no app: HOME) */
+#define EACT_FILE      "EACT.g3a"
+#define OS_AT_EACT     100     /* eActivity was closed: HOME, its cell lit */
+#define OS_IN_EACT     101     /* turned off in eActivity: open it again */
 
 /* HOME screen. Returns the index of the app to open. */
 int home_run(void);
+/* The other add-ins in storage, for HOME's cells: once, at the start (home.c) */
+void home_addins_load(void);
 /* The OS's list popup over the screen that behind() draws (without dupdate).
    Returns the item picked, or -1 (BACK). */
 int popup_menu(char const *title, char const *const *items, int n, void (*behind)(void));
@@ -437,7 +450,10 @@ extern bool popup_keep_under;
    then draws the whole panel on every key */
 extern bool popup_art_whole;
 /* A message in the error panel, one or two lines (l2 may be NULL); any key closes it */
+/* Text too wide for the panel wraps between words; the panel grows, and from 8 lines UP and DOWN scroll it */
 void popup_message(char const *l1, char const *l2, void (*behind)(void));
+/* Calculate's error box: false (nothing drawn) when msg and why fit its own rows */
+bool popup_reason(char const *msg, char const *why, void (*behind)(void));
 void popup_message3(char const *l1, char const *l2, char const *l3, void (*behind)(void));
 extern int popup_msg3_y;
 extern int popup_brief;         /* V210NEWCORE: set before a message that goes by itself after so many ms, or at a key */
@@ -523,6 +539,7 @@ void popup_frame(int y, int h);
    UP, DOWN and the page keys move. behind draws the screen under it. The key that closed it */
 int popup_lines(char const *(*line)(int i), int n, int top, void (*behind)(void));
 void popup_row(int y, bool sel, bool dotted, bool checked);
+extern int popup_row_more;      /* set while rows taller than 25 are drawn, 0 after */
 void popup_badge(int x, int y, int k, bool sel);
 int popup_num_dx(void);         /* V110KEYS (measured): 0; -24 with Show Option Numbers off: the text after a badge moves left */
 /* "Enter Value": popup_input with the title at the top of a taller panel */

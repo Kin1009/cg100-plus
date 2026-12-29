@@ -27,4 +27,7 @@ int note_line(note_hit_t const *h, char *out, int size, int room);
 int note_mark(char const *t, int i, int *end);
 /* one text more unpacked (4 to 20 ms): false when these are all there. HOME's search does it after a frame, while no key waits */
 bool note_ready(uint32_t src);
-void notes_free(void);
+void notes_free(void);                                  /* nobody reads them now: they stay until their memory is wanted (V210PERF) */
+uint32_t note_texts_held(void);                         /* the bytes that note_texts_give would free; 0 while they are read */
+void note_texts_give(void);
+bool note_texts_has(void const *p);                     /* p is one of them, and they are free to go */

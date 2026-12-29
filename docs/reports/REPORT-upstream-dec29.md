@@ -4,7 +4,7 @@ PointOfPressure/cg100-plus `main`, 7bc82ce1e: 1,174 commits since the last merge
 
 ## What it brings
 
-- The core is packed: 1,233,384 of 2,097,152 bytes. Casio's apps moved into a part, `.CGCASIO.CGP` (required). New parts too: `.CGFORMS.CGP`, `.CGPY194.CGP`. `.CGPROB.CGP` is gone, Prob Sim is in `.CGCASIO.CGP`.
+- The core is packed: 1,264,544 of 2,097,152 bytes. Casio's apps moved into a part, `.CGCASIO.CGP` (required). New parts too: `.CGFORMS.CGP`, `.CGPY194.CGP`. `.CGPROB.CGP` is gone, Prob Sim is in `.CGCASIO.CGP`.
 - Notes for every subject (about 1,350 pages), a glide for the selector and long names, more exact answers, OCR and MEI formula booklets, more Python and numpy.
 
 ## Where both sides had a version
@@ -17,10 +17,13 @@ PointOfPressure/cg100-plus `main`, 7bc82ce1e: 1,174 commits since the last merge
 | Power-off effects | upstream's list | upstream took out Shutter, Dissolve, Glitch, Rings, Theme and Minimal |
 | Graph lines, equations in Graph&Table, Vietnamese, E-CON5, background pictures, Prime Factorization in TOOLS | ours | upstream has none or less |
 
+The full version (`casio-latest`) also keeps its lock screen, eActivity with LaTeX, Question's categories, its logos and the redesigned themes. All notes, upstream's too, are eActivity pages as well: 1,806 pages in 65 folders, 3.4 MB.
+
 
 ## Bugs found on the way
 
 - HOME's search crashed on a row of GCSE notes when the subject wasn't on HOME (`subject_there`, catalog.c).
+- A form of Discrete opened the wrong page from eActivity (`cs_facts_n`, compsci.c).
 - A formula wider than its row in Notes was cut without an indent (cudb.c).
 
 ## Know before you use it
@@ -30,4 +33,5 @@ PointOfPressure/cg100-plus `main`, 7bc82ce1e: 1,174 commits since the last merge
 
 ## Checked
 
-Both builds; HOME, Calculate and the search looked at in the simulator. The suites are GitHub's run (`cgos/tests/run.sh --public`). The same merge on `casio-latest` had the full run with the OS image. Not run: CASIO's OS in the emulator, and a calculator.
+Simulator with the OS image on a PC: the full run, then only what was red. Without the image: `cgos/tests/run.sh --public`. Not run: CASIO's OS in the emulator, and a calculator.
+Red before the merge as well: ux2test, ux9test, v101pythontest, v101filestest, v200disctest.

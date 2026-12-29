@@ -5,7 +5,7 @@
 2. Picking a .png and a .bmp: CG100P.BGP holds the picture's own pixels, cut to the middle of 396 x 224 (against Pillow's), the row
    shows its name, the screen shows it, a restart too, also with the file gone from My files. Off: the plain screen again.
 3. A picture that can't be opened: said, and the one before stays.
-4. CG100P.BGP cut short, changed or with a wrong start, or missing: the plain screen, no crash. Without the CGAPPS
+4. CG100P.BGP cut short, changed or with a wrong start, or missing: the plain screen, no crash. Without the Documents
    part (the lists are in it): said, and the picture of before is still shown.
 5. Light, and the + off: frame for frame as without a picture. A theme chosen afterwards has it too. Picture Level: its row is there
    while a picture is on; Medium first; each choice shows another screen, stays after a restart and after Off.
@@ -163,17 +163,17 @@ for i, (what, b) in enumerate((('none', None), ('empty', b''), ('cut short', goo
     r = with_file('broken%d' % i, b)
     check('the file %s: the plain screen' % what, r[0] == 0 and r[1] == plain)
 
-#--- 4b. Without the part CGAPPS.CGP, which has the two lists: said, nothing changes, and the picture of before is still shown
+#--- 4b. Without the Documents part, which has the two lists: said, nothing changes, and the picture of before is still shown
 d = store('nopart', {'a.png': pic(colours, 'PNG')})
 open(os.path.join(d, 'CG100P.BGP'), 'wb').write(good)
-no = dict(SIM_STORE=d, SIM_NOPART='apps')
-check('no CGAPPS part: the picture is shown', run(calc, SIM_THEME='1', SIM_BACKPIC='1', **no)[1] == shown)
+no = dict(SIM_STORE=d, SIM_NOPART='docs')
+check('no Documents part: the picture is shown', run(calc, SIM_THEME='1', SIM_BACKPIC='1', **no)[1] == shown)
 for what, keys, v in (('Background', ROUTE, '0'), ('Background, a picture on', ON, '1'), ('Picture Level', ROUTE, '1')):
     r, r2 = run(keys + ' OK', SIM_THEME='1', SIM_BACKPIC=v, **no), run(keys + ' OK AC', SIM_THEME='1', SIM_BACKPIC=v, **no)
     said = texts(r[2])
     if VERB: print('     ', said)
-    check('no CGAPPS part: %s says so' % what, r[0] == r2[0] == 0 and "Can't open Geometry, Financial" in said, str(said))
-check('no CGAPPS part: the picture\'s file is as it was', open(os.path.join(d, 'CG100P.BGP'), 'rb').read() == good)
+    check('no Documents part: %s says so' % what, r[0] == r2[0] == 0 and "Can't open Documents" in said, str(said))
+check('no Documents part: the picture\'s file is as it was', open(os.path.join(d, 'CG100P.BGP'), 'rb').read() == good)
 
 #--- 5, 6. Light, the + off, every theme
 # 6. MEMKEEP: a part that finds no memory takes the picture's: the app goes on over the plain page, HOME has the picture again

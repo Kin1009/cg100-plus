@@ -30,7 +30,8 @@ static bool old_write(char const *name, char const *org)
     strncpy(b, name, OWNER_MAX - 1);
     strncpy(b + OWNER_MAX, org, OWNER_MAX - 1);
     if(file_read(OLD_FILE, got, sizeof got) == (int)sizeof got && !memcmp(got, b, sizeof b)) return true;
-    return file_write(OLD_FILE, b, sizeof b) >= 0;
+    file_write(OLD_FILE, b, sizeof b);
+    return file_read(OLD_FILE, got, sizeof got) == (int)sizeof got && !memcmp(got, b, sizeof b);
 }
 
 #ifdef M2_HOST

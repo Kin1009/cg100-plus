@@ -89,7 +89,18 @@ o = A.drv('load=' + state(), 'peek=%x:32' % ARENAS)
 arenas = [p for p in struct.unpack('>8I', peek(o, ARENAS)[0]) if p]
 o = A.drv('load=' + state(), *['peek=%x:28' % p for p in arenas])
 LD1_START, LD1_END = next((a[5], a[6]) for p in arenas for a in [struct.unpack('>7I', peek(o, p)[0])] if a[5] == 0x8c200000)      # the heap that parts use
-ROOM = LD1_END - 0x40000                # (its end: nothing in these runs gets that far)
+def middle():
+    """of the longest free piece of it while giac is open: nothing in these runs gets that far (V210PERF: the heap's end is the variables')"""
+    m = b''.join(peek(A.drv('load=' + state(), *CALC, *SUM, 'peek=%x:%d' % (LD1_START, LD1_END - LD1_START)), LD1_START))
+    at, best = 96, (0, 0)               # (gint's blocks: a word, bits 0-23 the length, 25 in use, 26 the last one)
+    while at < len(m):
+        v, = struct.unpack('>I', m[at:at + 4])
+        if not v >> 25 & 1: best = max(best, (v & 0xffffff, LD1_START + at + 4))
+        if v >> 26 & 1: break
+        at += 4 + (v & 0xffffff)
+    assert best[0] > 0x80000, 'no free piece of the heap to copy with: %s' % (best,)
+    return best[1] + best[0] // 2 - 0x10000 & ~31
+ROOM = middle()
 def copy(a, to, n):                     # by CG100+'s own file functions. A key now and then: on a dimmed screen (V200POWER) the cursor rests, and so does the key wait
     return [s for at in range(0, n, 131072) for s in (*(press('SHIFT SHIFT') if at % 393216 == 0 else ()), call('file_read_part', a, at, ROOM, min(131072, n - at)), call('file_write_part_exact', to, at, ROOM, min(131072, n - at), n))]
 

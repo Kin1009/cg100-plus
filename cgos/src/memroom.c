@@ -12,13 +12,15 @@
    closed (parts.c, busy). */
 #include "memroom.h"
 #include "parts.h"
+#include <stdlib.h>
 #include <string.h>
 
 #ifndef M2_HOST
 #include <gint/kmalloc.h>
 
 static uint32_t refused;
-static void *(*heap_malloc)(size_t, void *), *(*heap_realloc)(void *, size_t, void *);     /* gint's (the same two for every area) */
+static void *(*heap_malloc)(size_t, void *), *(*heap_realloc)(void *, size_t, void *);     /* gint's (the same for every area) */
+static void (*heap_free)(void *, void *);
 /* Tests only: 1 closes every idle part at each request, so that whoever keeps an address in one is found out */
 uint8_t volatile mem_stress;
 
@@ -28,6 +30,16 @@ static bool quiet_place(void)
     __asm__("stc sr, %0" : "=r"(sr));
     return !(sr & 0x100000F0u);
 }
+
+/* gint's own, for parts.c: nothing is closed for it, and nothing noted when there is none. (Counted as kmalloc counts, for kfree takes one off) */
+static kmalloc_arena_t *big_, *first_;
+static void *from(kmalloc_arena_t *a, size_t size)
+{
+    void *p = a && size ? heap_malloc(size, a->data) : NULL;
+    if(p) a->stats.live_blocks++;
+    return p;
+}
+void *mem_plain(size_t size) { return from(big_, size); }
 
 static void *elsewhere(size_t size)
 {
@@ -43,7 +55,7 @@ static void *elsewhere(size_t size)
 static bool can_help(size_t size)
 {
     mem_area_t a;
-    return quiet_place() && mem_big(&a) && a.free + parts_idle() >= size;
+    return quiet_place() && mem_big(&a) && (a.free >= size || a.free + parts_idle(size - a.free) >= size);
 }
 
 static void *room_malloc(size_t size, void *data)
@@ -52,9 +64,33 @@ static void *room_malloc(size_t size, void *data)
     void *p = heap_malloc(size, data);
     if(p) return p;
     p = elsewhere(size);
-    if(!p && can_help(size)) while(!p && parts_close_one()) p = heap_malloc(size, data);
+    if(!p && can_help(size)) {
+        if(size >= 32 * 1024 && parts_make_hole(size + 8)) p = heap_malloc(size, data);
+        while(!p && parts_close_one()) p = heap_malloc(size, data);
+    }
     if(!p) refused = size;
     return p;
+}
+
+/* V210PERF: malloc looks in "_uram" first, 320 KB, and the start filled it with what never goes again. So the little things an app keeps came to
+   lie between the parts, wherever there was a gap, and after most of 2.1 had been opened once no megabyte in one piece was left for Python.
+   Now the start leaves SMALLS of it free, and later on only what is small gets them */
+enum { SMALLS = 128 * 1024, SMALL = 12 * 1024 };
+static bool running;
+/* ... and what is larger but never goes, an app's picture unpacked at its first use: asked for by this name */
+void *mem_keep(size_t size)
+{
+    void *p = running ? from(first_, size) : NULL;
+    return p ? p : malloc(size);
+}
+void mem_running(void) { running = true; }
+static void *first_malloc(size_t size, void *data)
+{
+    void *p = heap_malloc(size, data);
+    if(!p || (running && size <= SMALL)) return p;
+    void *rest = heap_malloc(SMALLS, data);
+    heap_free(rest ? rest : p, data);
+    return rest ? p : NULL;
 }
 
 /* A block that can't grow in its own area: gint's krealloc() then takes a new one anywhere and copies, but never frees the old one,
@@ -76,7 +112,11 @@ void mem_start(void)
     if(!big || heap_malloc) return;
     heap_malloc = big->malloc;
     heap_realloc = big->realloc;
+    heap_free = big->free;
+    big_ = big;
     big->malloc = room_malloc;
+    kmalloc_arena_t *first = kmalloc_get_arena("_uram");
+    if(first && first->malloc == heap_malloc) { first->malloc = first_malloc; first_ = first; }
     for(int i = 0; i < 5; i++) {
         kmalloc_arena_t *a = kmalloc_get_arena(names[i]);
         if(a && a->realloc == heap_realloc) a->realloc = room_realloc;
@@ -109,9 +149,26 @@ bool mem_area(int i, mem_area_t *out)
     }
     return false;
 }
+int mem_blocks(mem_block_t *b, int most)
+{
+    mem_area_t a;
+    int n = 0;
+    if(!mem_big(&a) || !a.whole) return 0;
+    for(uint32_t at = a.start + 24 * 4; n < most; n++) {
+        uint32_t v = *(uint32_t const *)(uintptr_t)at, len = v & 0xFFFFFFu;
+        b[n] = (mem_block_t){ at + 4, len | (v >> 25 & 1) };
+        if(v & 1u << 26) return n + 1;
+        at += 4 + len;
+    }
+    return 0;
+}
 #else
 static uint32_t least_, smallest;
+int mem_blocks(mem_block_t *b, int most) { (void)b; (void)most; return 0; }
 void mem_start(void) { }
+void mem_running(void) { }
+void *mem_plain(size_t size) { return malloc(size); }
+void *mem_keep(size_t size) { return malloc(size); }
 uint32_t mem_refused(void) { return 0; }
 bool mem_area(int i, mem_area_t *out) { (void)i; (void)out; return false; }
 #endif

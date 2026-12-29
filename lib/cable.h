@@ -22,6 +22,7 @@ cg_cable_t cg_cable_state(void);
 
 /* The one door to Casio's OS: a call in one world switch, the link closed before it, the USB module left off after it */
 int cg_os_run(gint_call_t call);
+extern uint32_t cg_os_runs, cg_os_reads;        /* how many there were: the OS moves files about only in one of them; and how many of them only read files */
 
 /* Is our own link wanted now? Weak: yes. CG100+: only with Link > When plugged in > Remote (usblink.c) */
 bool cg_link_wanted(void);

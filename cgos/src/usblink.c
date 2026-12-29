@@ -405,7 +405,7 @@ static void link_draw(void)
     for(int r = 0; r < NROWS; r++) {
         int y = FR_Y + 72 + ROW_H * r;
         bool s = r == lsel;
-        uint16_t ink = s ? OS_WHITE : OS_BLACK;
+        uint16_t ink = r != ROW_PLUG && cg_usb_cable() < 0 ? OS_OFF_INK(s) : s ? OS_WHITE : OS_BLACK;    /* (grey: not on this OS version) */
         if(s) {
             drect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1, OS_BLACK);
             theme_sel_rect(FR_X, y, FR_X + list_end(false), y + ROW_H - 1);

@@ -115,8 +115,8 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 49 | | | no | no |
+| CGECON.CGP | E-CON5 sensors | 25 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 98 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
-| CGECON.CGP | E-CON5 sensors | 15 | | | no | yes |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
 | CGUNITS.CGP | Units | 21 | | | no | yes |
 | .CGVN.CGP | Vietnam school (science and maths, grades 9 to 12; only while the language is Tiếng Việt) | 20 | | | no | yes |
@@ -208,7 +208,6 @@ notes come with its tick and are no choice of their own. Send it when its size o
   0.85 MB smaller. The languages' files are a fifth smaller and have the mark CGLANG_2: send the language with the update. A part file's format did not change.
 
 - For some days Prob Sim had a part of its own, CGPROB.CGP. It is in CGCASIO.CGP now; one left from before is not opened and can be deleted.
-- After 2.1: CGECON.CGP, the E-CON5 app, is new. Without it HOME's E-CON5 is grey. The format did not change.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.
@@ -236,3 +235,4 @@ notes come with its tick and are no choice of their own. Send it when its size o
 - 29 Dec (v210gcsenotes, for 2.1): the notes of the GCSE sciences are written: CGNGBIO.CGP, CGNGCHEM.CGP and CGNGPHYS.CGP, 314 KB together, are in parts.json with "default": false: nobody gets
   them who hasn't ticked GCSE Biology, GCSE Chemistry or GCSE Physics; whoever ticks one gets its file, as with every subject. The format did not change.
 - 29 Dec (casiofont): CGFONT.CGP is gone: those pages are always in CASIO's letters, which are in the calculator. One left from before is not opened and can be deleted. The format did not change.
+- CGECON.CGP, the E-CON5 app, is new. Without it HOME's E-CON5 is grey. The format did not change.

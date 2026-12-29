@@ -23,10 +23,12 @@ char *sheets_text(int *len)                 /* (for the searches too, notefind.c
     return t;
 }
 
-static char *all[NSRC];                     /* a source's text, from the first look into it until notes_free */
+static char *all[NSRC];                     /* a source's text, from the first look into it until its memory is wanted */
 static int all_len[NSRC];
+static bool all_used;                       /* (until notes_free) */
 static char const *text_of(int s)
 {
+    all_used = true;
     if(all[s]) return all[s];
     int *l = &all_len[s];
     all[s] = s == NS_CHEM ? PART_TEXTS(sci_chem_notes, l) : s == NS_BIO ? PART_TEXTS(sci_bio_notes, l) : s == NS_PHYS ? PART_TEXTS(sci_phys_notes, l)
@@ -103,7 +105,20 @@ static bool scan(int src)                   /* false: there is no such text */
     }
     return true;
 }
-void notes_free(void)
+/* V210PERF: 60 KB unpacked, 45 ms: they stay for the next search until their memory is wanted (subject.c, notes_give) */
+void notes_free(void) { all_used = false; marked = 0; }
+uint32_t note_texts_held(void)
+{
+    uint32_t n = 0;
+    if(!all_used) for(int s = 0; s < NSRC; s++) if(all[s]) n += (uint32_t)all_len[s];
+    return n;
+}
+bool note_texts_has(void const *p)
+{
+    for(int s = 0; s < NSRC; s++) if(p && all[s] == p) return !all_used;
+    return p && marks == p && !all_used;
+}
+void note_texts_give(void)
 {
     for(int s = 0; s < NSRC; s++) { free(all[s]); all[s] = NULL; }
     free(marks);

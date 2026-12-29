@@ -59,7 +59,7 @@ ex = ThreadPoolExecutor(int(os.environ.get('CG_PACK_JOBS', '4')))
 states = dict(zip(LOADERS, ex.map(lambda p: emustore.stored(A.E.NORMAL, loader=H + p), LOADERS.values())))
 def start(a):
     l, how = a
-    return A.drv('load=' + states[l], CFG, RAW if how == 'raw' else '', 'launch=CGOS.g3a', 'wait=2500', panel('l-%s-%s' % (l, how)), 'press=1', 'wait=1500', 'press=7', 'wait=500', 'press=EXE', 'wait=800',
+    return A.drv('load=' + states[l], 'wait=1000', CFG, RAW if how == 'raw' else '', 'launch=CGOS.g3a', 'wait=2500', panel('l-%s-%s' % (l, how)), 'press=1', 'wait=1500', 'press=7', 'wait=500', 'press=EXE', 'wait=800',
                  panel('l-%s-%s-calc' % (l, how)))
 jobs = [(l, h) for l in LOADERS for h in ('packed', 'raw')]
 for (l, h), o in zip(jobs, ex.map(start, jobs)):
@@ -80,7 +80,7 @@ def bad(n):
     f = os.path.join(W, 'bad-%s.g3a' % n.replace(' ', '-'))
     open(f, 'wb').write(BAD[n])
     k = 'b-' + n.replace(' ', '-')
-    return A.drv('load=' + states['1.0.0'], CFG, 'put=%s:CGOS.g3a' % f, 'launch=CGOS.g3a', 'wait=1500', panel(k), 'press=AC', 'wait=2500', panel(k + '-ac'), 'home',
+    return A.drv('load=' + states['1.0.0'], 'wait=1000', CFG, 'put=%s:CGOS.g3a' % f, 'launch=CGOS.g3a', 'wait=1500', panel(k), 'press=AC', 'wait=2500', panel(k + '-ac'), 'home',
                  'press=HOME', 'wait=1500', 'put=%s:CGOS.g3a' % A.E.NORMAL, 'launch=CGOS.g3a', 'wait=2500', panel(k + '-again'))
 w, h, bits = packcore.picture()
 want = np.zeros((224, 396), bool)
@@ -96,7 +96,7 @@ for n, o in zip(BAD, ex.map(bad, BAD)):
 READS = 'slow=8c7f0d50:8c7f2638'                    # (the loader's own read of the file: 1.0.0's)
 def timed(a):
     how, slow = a
-    o = A.drv('load=' + states['1.0.0'], CFG, RAW if how == 'raw' else '', 'slice=0.1', 'bpt=%s:3' % sym('os_key_wait'), 'bpt=%s:3' % sym('key_wait_timeout'), *([READS, 'readx=20'] if slow else []),
+    o = A.drv('load=' + states['1.0.0'], 'wait=1000', CFG, RAW if how == 'raw' else '', 'slice=0.1', 'bpt=%s:3' % sym('os_key_wait'), 'bpt=%s:3' % sym('key_wait_timeout'), *([READS, 'readx=20'] if slow else []),
               'press=TOOLS', 'wait=1500', 't0', 'press=EXE', 'wait=6000')
     t = [float(x) for x in re.findall(r'^BP \w+ ([\d.]+) ', ('\n' + o)[('\n' + o).rfind('\nt0\n'):], re.M)]
     return min(t) if t else None
@@ -108,16 +108,16 @@ check('with a slow storage it is sooner', None not in t.values() and t['packed',
 
 #--- 4. what HOME opens while it waits
 packs = [(n, f) for f, names in re.findall(r'(CG\w+\.CGP)=(\S+)', re.search(r'\n  PARTS (.*)', open(os.path.join(HERE, '../CMakeLists.txt')).read())[1]) for n in names.split(',')]
-AHEAD = [n for n, f in packs if f in ('CGCASIO.CGP', 'CGAPPS.CGP')]
+AHEAD = [n for n, f in packs if f in ('.CGCASIO.CGP', '.CGAPPS.CGP', '.CGFORMS.CGP')]
 DONE = ['peek=%s:4' % sym('late_%s_done' % n) for n, _ in packs]
 def opened(o, i=0):
     v = [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)][i * len(packs):(i + 1) * len(packs)]
     return {n for (n, _), x in zip(packs, v) if x}
-def begin(*more): return A.drv('load=' + states['1.0.0'], CFG, 'press=TOOLS', 'wait=1500', 'press=EXE', *more)
+def begin(*more): return A.drv('load=' + states['1.0.0'], 'wait=1000', CFG, 'press=TOOLS', 'wait=1500', 'press=EXE', *more)
 # (HOME waits 0.37 s after EXE, the first block is opened 0.4 s later, the last one is open by 1.1 s)
 o = begin('wait=450', panel('a-before'), *DONE, 'wait=1300', *DONE, panel('a-after'), 'heap')
 check('ahead: none before HOME has waited', opened(o) == set(), opened(o))
-check("ahead: all of Casio's apps, and nothing else", opened(o, 1) == set(AHEAD) and 'FAULT' not in o, opened(o, 1))
+check("ahead: all of Casio's apps and the forms' engine, and nothing else", opened(o, 1) == set(AHEAD) and 'FAULT' not in o, opened(o, 1))
 check('ahead: HOME stays as it is', same('a-before', 'a-after'))
 WHEN = [700, 760, 800, 840, 880, 920, 960, 1000, 1500]
 def key(ms): return begin('wait=%d' % ms, 'down=1', 'wait=60', 'up=1', 'wait=2000', 'press=7', 'wait=600', panel('a-key-%d' % ms))

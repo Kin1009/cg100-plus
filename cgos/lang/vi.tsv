@@ -25784,6 +25784,62 @@ tangent	tan
 trapezium rule	quy tắc hình thang
 determinant	định thức
 variance	phương sai
+a drawing	một hình vẽ
+Next answer	Đáp án tiếp
+Show them	Hiện hết
+Text with LaTeX	Chữ và LaTeX
+Text and LaTeX	Chữ và LaTeX
+Note Line	Dòng ghi chú
+Drawing	Hình vẽ
+Show Answers	Hiện đáp án
+Cover Answers	Che đáp án
+Study	Ôn tập
+There is no page	Không có trang
+Greek	Chữ Hy Lạp
+Sets and Logic	Tập hợp và logic
+Arrows	Mũi tên
+Raised and Lowered	Chỉ số trên và dưới
+Drawing Words	Lệnh vẽ
+Can't be read	Không đọc được
+This can't be read:	Không đọc được chỗ này:
+Numbered	Đánh số
+Tick	Dấu đúng
+Statement	Khung ghi nhớ
+Formula: Given	Công thức: cho sẵn
+Formula: Learn	Công thức: cần nhớ
+Definition	Định nghĩa
+Line Across	Đường kẻ ngang
+Small Gap	Khoảng trống nhỏ
+Empty Drawing	Hình trống
+Area under a Graph	Diện tích dưới đồ thị
+Shapes and Names	Hình và tên gọi
+Curly Arrows	Mũi tên cong
+Circuit	Mạch điện
+Network	Mạng
+Trace Table	Bảng theo dõi biến
+Numbers to Change	Số thay đổi được
+Step by Step	Từng bước
+Square Root	Căn bậc hai
+Other Root	Căn bậc khác
+Lowered	Chỉ số dưới
+Integral with Limits	Tích phân có cận
+Logarithm	Lôgarit
+Column Vector	Vectơ cột
+Bar over It	Gạch trên
+Dot over It	Chấm trên
+Two Dots over It	Hai chấm trên
+Words	Chữ thường
+Formula on Its Own Line	Công thức riêng một dòng
+Bold	In đậm
+Link to a Page	Liên kết đến trang
+Link to a Form	Liên kết đến biểu mẫu
+Something Moving	Vật chuyển động
+Raised	Chỉ số trên
+Bullet Point	Gạch đầu dòng
+Symbols	Ký hiệu
+More Symbols	Ký hiệu khác
+More symbols	Ký hiệu khác
+Kind of Line	Loại dòng
 C++ Basics	C++ cơ bản
 What a program is	Lập trình là gì
 Program structure	Cấu trúc chương
@@ -25893,11 +25949,11 @@ Grade 9, city	HSG 9 thành phố
 Grade 12, city	HSG 12 thành phố
 National exam	HSG quốc gia
 C++ Programming	Lập trình C++
+Vietnam school	Khoa học VN
 Top Bar	Thanh trên
 Auto-Hide	Tự ẩn
 See-Through	Trong mờ
 Dijkstra in C++	Dijkstra trong C++
-Vietnam school	Khoa học VN
 Measure the calculator's	Đo chân TX của máy
 TX first: 3.3 V at most.	trước: tối đa 3.3 V.
 2.5 mm plug:	Giắc 2.5 mm:

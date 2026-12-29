@@ -39,7 +39,7 @@ body = int.from_bytes(b[128 + 16:128 + 20], 'big')        # (every block of the 
 for i in range(len(b) - 9, len(b) - body, -4096): b[i] ^= 0x41
 open(D + '/bad.cgp', 'wb').write(b)
 os.makedirs(D + '/bad', exist_ok=True)
-open(D + '/bad/CGNPHYS.CGP', 'wb').write(b)
+open(D + '/bad/.CGNPHYS.CGP', 'wb').write(b)
 open(D + '/s.txt', 'w').write('CG100+ subjects 1\nmaths=aqa\nphysics\n')
 OPTS = {'full': 1, 'CASHOME': 1, 'STARTANIM': 0, 'MENUANIM': 0}
 SUBJ = ((D + '/s.txt', 'CGSUBJ.TXT'),)

@@ -2,7 +2,7 @@
    pictures in My files (.png, .bmp, .jpg). The one picked is decoded once, cut to the panel's 396 x 224 and written, in its own colours, to
    CG100P.BGP; from then on only that is read, at the start and after another theme was chosen, and theme_back (theme.c) fits it to the
    theme, as strong as Picture Level says. So a start costs one read, and the picture itself may be deleted from My files.
-   The lists are backpick.c, in the part of Geometry and Financial. Not in Light, which is Casio's own look (nothing is mapped there), and not with the
+   The lists are backpick.c, in the Documents part. Not in Light, which is Casio's own look (nothing is mapped there), and not with the
    + off. No memory, or a file that isn't whole: no picture, nothing else. */
 #include "os.h"
 #include "backpic.h"

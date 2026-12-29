@@ -28,6 +28,7 @@
 #include "oshook.h"
 #include "onboard.h"
 #include "usblink.h"
+#include "lock.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -213,7 +214,7 @@ static void draw(void)
         break;
     case 2:
         row(0, "Whole exam questions, part by part");
-        row(1, "In Calculate: [TOOLS], Solve a Question");    /* V102: the HOME cell is a choice (last page), Off by default */
+        row(1, "On HOME: {Question}, near the end: [ALPHA] [7]");   /* its HOME cell, badge M */
         row(2, "Pick the type, fill in what it gives:");
         row(3, "every answer, with the Working to write");
         if(giac_on()) {
@@ -222,8 +223,8 @@ static void draw(void)
         }
         break;
     case 3:
-        row(0, "{Database}: Periodic Table, Constants,");
-        row(1, "and My files: your own notes and PDFs");
+        row(0, "{Periodic Table}: every element's data");
+        row(1, "{eActivity}: your own notes and PDFs");
         row(2, "{Power Mode}: Battery Saver, Normal, Fast");
         row(3, "CG100+'s settings are with Casio's own,");
         row(4, "in {System}; search finds them by name");

@@ -24,9 +24,10 @@ bool app_coming(int app, void (*behind)(void))
     return true;
 }
 
-/* These are in parts (docs/ARCHITECTURE.md): the first two in one, E-CON5 in its own */
+/* These are in parts (docs/ARCHITECTURE.md): both in one */
 os_next_t fin_run(void) { return PART_READY(apps, NULL) ? fin_main() : GO_HOME; }
 os_next_t geom_run(void) { return PART_READY(apps, NULL) ? geom_main() : GO_HOME; }
+
 os_next_t econ_run(void) { return PART_READY(econ, NULL) ? econ_main() : GO_HOME; }
 
 /* V210PACK: and these (CGCASIO.CGP) */

@@ -95,7 +95,7 @@ static char const *const help_page[] = {
     "SHIFT CATALOG searches them all: type part of a name or a word like area.",
     "#Settings",
     "In Calculate, SETTINGS:",
-    "Unlimited Integers: whole numbers up to 2700 digits (1000!).",
+    "Unlimited Integers: whole numbers up to 2700 digits (1000!). SHIFT FORMAT > Prime Factorization works on them too.",
     "Exact ln and e: answers like ln(2) and e^2 stay exact.",
     "Error Reasons: a line under Math ERROR that says why.",
     "Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C.",

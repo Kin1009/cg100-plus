@@ -107,7 +107,7 @@ static mp_obj_t time_ctime(size_t n, mp_obj_t const *a)
     return mp_obj_new_str_from_vstr(&out);
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(time_ctime_obj, 0, 1, time_ctime);
-/* seconds that only go up: setting the clock does not move them (NumWorks' scripts ask for monotonic) */
+/* seconds that only go up: setting the clock does not move them */
 static mp_obj_t time_monotonic(void) { return mp_obj_new_float((mp_float_t)mpy_app_ms() / 1000); }
 static MP_DEFINE_CONST_FUN_OBJ_0(time_monotonic_obj, time_monotonic);
 static mp_obj_t time_monotonic_ns(void) { return mp_obj_new_int_from_ull((uint64_t)mpy_app_ms() * 1000000); }

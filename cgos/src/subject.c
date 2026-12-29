@@ -15,6 +15,7 @@
 #include "sci.h"           /* (last: its letters would be cas.h's names) */
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void calc_save_settings(void);
@@ -33,26 +34,21 @@ static char const *file_missing(int s)
     bool const own = s == SJ_BIO ? PART_THERE(bio) : s == SJ_CHEM ? PART_THERE(chem) : s == SJ_PHYS ? PART_THERE(phys) : s == SJ_GCSE && PART_THERE(gcse) && PART_THERE(cas);
     return own && !PART_THERE(sci) ? ".CGFORMS.CGP" : subjects[s].file;
 }
-static bool maths_run(void) { return xq_solve_from(XS_STAT, catalog_behind); }
+static bool maths_run(void) { return xq_solve_from(XS_PFRAC, catalog_behind); }
 static bool further_run(void) { return xq_solve_from(XS_FZ, catalog_behind); }
-static bool bio_english(void) { return sci_run(&sci_bio); }
-static bool chem_english(void) { return sci_run(&sci_chem); }
-static bool phys_english(void) { return sci_run(&sci_phys); }
-static bool gcse_english(void) { return sci_run(&sci_gcse); }
-/* Vietnamese: a subject's cell opens its school pages of each grade, and the English exam's screens are one row below */
-static bool school_run(bool (*english)(void), bool maths, bool old, int science)
+static bool bio_run(void) { return sci_run(&sci_bio); }
+static bool chem_run(void) { return sci_run(&sci_chem); }
+static bool phys_run(void) { return sci_run(&sci_phys); }
+/* Vietnamese: the cell is school maths, with GCSE's screens one row below its grades */
+static bool gcse_run(void)
 {
-    if(!vn_mode() || !PART_READY(vn, NULL)) return english();      /* (missing: it says which file) */
+    if(!vn_mode() || !PART_READY(vn, NULL)) return sci_run(&sci_gcse);      /* (missing: it says which file) */
     while(1) {
-        int const r = vn_open(maths, old, science);
+        int const r = vn_open(true, PART_THERE(gcse) && PART_THERE(cas));
         if(r != VN_OLD) return r == VN_HOME;
-        if(english()) return true;
+        if(sci_run(&sci_gcse)) return true;
     }
 }
-static bool bio_run(void) { return school_run(bio_english, false, true, 2); }
-static bool chem_run(void) { return school_run(chem_english, false, true, 1); }
-static bool phys_run(void) { return school_run(phys_english, false, true, 0); }
-static bool gcse_run(void) { return school_run(gcse_english, true, PART_THERE(gcse) && PART_THERE(cas), -1); }
 
 #define B(b) (1 << BD_##b)
 /* (Biology, Chemistry, Physics and Computer Science were made from AQA's specifications: no other board has anything of its own there) */
@@ -81,7 +77,8 @@ bool subject_listed(int s) { return subjects[s].there || notes_there(s); }
 bool subject_taken(int s) { return os_extras && set_v[SI_SUBJ + s] > SUBJ_NO; }
 bool subject_shown(int s)
 {
-    return subject_taken(s) || (vn_mode() && (s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS || s == SJ_GCSE));
+    bool sci = s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS;
+    return subject_taken(s) || (vn_mode() && s == SJ_GCSE) || (os_extras && sci && !(subject_taken(SJ_BIO) || subject_taken(SJ_CHEM) || subject_taken(SJ_PHYS)));
 }
 bool subject_on(int s) { return subject_taken(s) && subject_there(s); }
 bool subject_maths(void) { return subject_taken(SJ_MATHS) || subject_taken(SJ_FURTHER); }
@@ -114,6 +111,24 @@ void subject_answered(void)
 char const *const notes_file[NSJ] = { [SJ_MATHS] = ".CGNMATHS.CGP", [SJ_FURTHER] = ".CGNFURTH.CGP", [SJ_BIO] = ".CGNBIO.CGP", [SJ_CHEM] = ".CGNCHEM.CGP",
     [SJ_PHYS] = ".CGNPHYS.CGP", [SJ_CS] = ".CGNCS.CGP", [SJ_GCSE] = ".CGNGCSE.CGP",
     [SJ_GBIO] = ".CGNGBIO.CGP", [SJ_GCHEM] = ".CGNGCHEM.CGP", [SJ_GPHYS] = ".CGNGPHYS.CGP" };
+/* V210PERF: the indexes the search and the lists use (notes.c) */
+nindex_t notes_ix[NSJ];
+bool notes_used;
+uint32_t notes_turn;
+uint32_t notes_held(void)
+{
+    uint32_t n = note_texts_held();
+    if(!notes_used) for(int s = 0; s < NSJ; s++) if(notes_ix[s].b) n += (uint32_t)notes_ix[s].size;
+    return n;
+}
+bool notes_give(void)
+{
+    if(!notes_held()) return false;
+    if(note_texts_held()) { note_texts_give(); return true; }
+    for(int s = 0; s < NSJ; s++) if(notes_ix[s].b) { notes_drop(s); return true; }
+    return false;
+}
+void notes_drop(int s) { free(notes_ix[s].b); free(notes_ix[s].sums); memset(&notes_ix[s], 0, sizeof notes_ix[s]); }
 bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
 bool notes_home_can(void)
 {

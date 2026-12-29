@@ -3848,6 +3848,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: da ⑥0° a ⑥1°, ruota d
 B: hangs from the pulley	B: pende dalla carrucola
 B: the other one	B: l'altro
 BA.BC=0: right angle at B	BA.BC=0: angolo retto in B
+BACK ends it, at any time	BACK termina, in ogni momento
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, quindi BC e AD sono parallele
 BC and its length |BC|	BC e la sua lunghezza |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD codifica ogni cifra da sola (non l'intero numero in binario)
@@ -4328,15 +4329,12 @@ CG100+ presses its own keys in every app, and	CG100+ preme i propri tasti in ogn
 CG100+ subjects	Materie di CG100+
 CG100+'s settings are with Casio's own	Impostazioni CG100+: con quelle Casio
 CG100P.THM is too big	CG100P.THM è troppo grande
-Choose another Theme to see it	Scegliere un altro tema per vederlo
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n in un triestere: il resto ha i tre CH₃, e Numero di (CH₂)n è 3
 CMP and the branches change no register: nothing is written for them	CMP e i salti non cambiano registri: per loro non si scrive nulla
 CNTRB: the list each (O-E)²/E goes to	CNTRB: l'elenco dove va ogni (O-E)²/E
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 pari a 0 o cilindrata 0 è giusto per un'auto elettrica, altrimenti è un errore
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: media 171 g/km nel 2002, 120 g/km nel 2016: minore
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: media 0.41 g/km nel 2002, 0.31 g/km nel 2016: minore
-Connected: start the program	Connesso: avviare il programma
-Copy files to and from a computer	Copiare file con un computer
 CO₂ formed	CO₂ formato
 CO₂ given out	CO₂ emesso
 CO₂, H₂O and O₂ are 0	CO₂, H₂O e O₂ valgono 0
@@ -5057,6 +5055,7 @@ Connected Rates of Change	Tassi di variazione collegati
 Connected and every vertex has even degree, so it is Eulerian	Connesso e ogni vertice ha grado pari, quindi è euleriano
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Connesso con esattamente due vertici di grado dispari (%s), quindi è semieuleriano
 Connected%s	Connesso%s
+Connected: start the program	Connesso: avviare il programma
 Consecutive	Consecutivi
 Consecutive even	Pari consecutivi
 Consecutive odd	Dispari consecutivi
@@ -5132,6 +5131,7 @@ Coplanar when	Complanari quando
 Copy Colours From	Copia colori da
 Copy an Answer	Copia una risposta
 Copy and Edit	Copia e modifica
+Copy files to and from a computer	Copiare file con un computer
 Copy the lines below	Copiare le righe qui sotto
 Copy the proof below	Copiare la dimostrazione qui sotto
 Copy your animation, POWEROFF.CGA, to the My files folder first	Copiare prima la propria animazione, POWEROFF.CGA, nella cartella My files
@@ -5783,6 +5783,7 @@ Do not reject H₀	Non rifiutare H₀
 Do not reject H₀: Insufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Non rifiutare H₀: prove insufficienti al livello del __%% per affermare una correlazione negativa (positiva) tra ___ e ___
 Do the terms go there?	I termini ci vanno?
 Do they reach 0?	Arrivano a 0?
+Documents	Documenti
 Does it get to that length?	Arriva a quella lunghezza?
 Does it move?	Si muove?
 Does it slide?	Scivola?
@@ -8431,7 +8432,6 @@ I(rms)	I(eff)
 I, V, R and Power	I, V, R, potenza
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	Controller di I/O: tra il processore e un dispositivo. Converte i segnali in una forma usabile da ognuno, tiene i dati finché servono, e dà un modo standard di collegarsi
 IF needs something true or false	IF richiede qualcosa di vero o falso
-Install CASIO's OS from a computer	Installare l'OS di CASIO da un computer
 INT needs a number	INT richiede un numero
 IP Address	Indirizzo IP
 IP Address, Subnet	Indirizzo IP, sottorete
@@ -8770,6 +8770,7 @@ Inside the group: %d!÷(%s) = %s	Dentro il gruppo: %d!÷(%s) = %s
 Inside the x values of the data: yes	Entro gli x dei dati: sì
 Inside, next to it	Dentro, accanto ad esso
 Inside: a bowl or track. Outside:\non top of a sphere	Dentro: una coppa o una pista. Fuori:\nin cima a una sfera
+Install CASIO's OS from a computer	Installare l'OS di CASIO da un computer
 Install CG100+ again to repair it	Reinstallare CG100+ per riparare
 Install CG100+ again with the	Reinstallare CG100+ con la versione
 Installed, and ready to use	Installato e pronto
@@ -9823,7 +9824,6 @@ Levels are negative: -3.4 eV. Ionisation: the higher one is 0	I livelli sono neg
 Levels, how many	Livelli, quanti
 Licence	Licenza
 Light	Chiaro
-Light has no background	Chiaro non ha sfondo
 Light Intensity	Intensità luce
 Light damping (it oscillates)	Smorzamento debole (oscilla)
 Light intensity is proportional to 1/distance²	L'intensità luminosa è proporzionale a 1/distanza²
@@ -10814,8 +10814,6 @@ NDuration	NDurata
 NFlow	NFlusso
 NLength	NLungh.
 NLower	NInf.
-No pictures in My files	Nessuna immagine in My files
-Not connected (cable)	Non collegato
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: entrambi uguali, X④Y+①X②④①Y②
 NOT needs True or False	NOT richiede Vero o Falso
 NOT the printed form	NON è la forma stampata
@@ -11535,6 +11533,7 @@ Not close, so not a good model	Non vicino, quindi non è un buon modello
 Not closed	Non chiuso
 Not commutative	Non commutativo
 Not connected	Non connesso
+Not connected (cable)	Non collegato
 Not connected: %s can't be reached from %s	Non connesso: %s non è raggiungibile da %s
 Not cyclic	Non ciclico
 Not defined: the tangent is straight up	Non definita: la tangente è verticale
@@ -11688,15 +11687,6 @@ Notes in these letters	Note in questi caratteri
 %s  %s notes	%s  Note %s
   Notes	  Note
 Can't open this	Impossibile aprire
-Picture Level	Livello foto
-Soft	Tenue
-This picture is damaged	Questa immagine è danneggiata
-Official software	Software ufficiale
-On the computer, run	Sul computer, eseguire
-Our software (faster)	Il nostro software (più veloce)
-Receive	Ricevi
-Receive PC screen	Ricevi schermo del PC
-Share a screen with a computer	Condividere uno schermo con un computer
 Topic Notes	Note del tema
 Notes on HOME	Note su HOME
 Learn	Sapere
@@ -11904,6 +11894,7 @@ Of those given only	Solo tra quelli dati
 Of: a number, or px+q	Di: un numero, o px+q
 Of: a value (ln 2), or x\n(empty: x)	Di: un valore (ln 2), o x\n(vuoto: x)
 Off for	Spento per
+Official software	Software ufficiale
 Offspring that live	Figli che vivono
 Offspring: %s	Figli: %s
 Old Calculations	Vecchi calcoli
@@ -11934,6 +11925,7 @@ On its row: LEFT and RIGHT	Sulla sua riga: SINISTRA e DESTRA
 On the 2nd line, %s=%s: %s=%s	Sulla seconda retta, %s=%s: %s=%s
 On the circle	Sulla circonferenza
 On the circle, centre O, radius ⑥0	Sul cerchio di centro O e raggio ⑥0
+On the computer, run	Sul computer, eseguire
 On the curve	Sulla curva
 On the curve: one angle	Sulla curva: un angolo
 On the edge of what it can reach	Al limite di ciò che può raggiungere
@@ -12353,6 +12345,7 @@ Other θ	Altro θ
 Other: a second group, to\ncompare the two, in sentences	Altra: un secondo gruppo, per\nconfrontare i due, a parole
 Other: x and y	Altra: x e y
 Otherwise it has an inverse	Altrimenti ha un'inversa
+Our software (faster)	Il nostro software (più veloce)
 Out of (trials)	Su (prove)
 Out of the bowl, not back into it	Fuori dalla ciotola, senza ricaderci
 Outcomes: %d×%d=%d	Esiti: %d×%d=%d
@@ -13646,6 +13639,8 @@ Rearrange as y = mx + c	Riscrivere come y = mx + c
 Rearrange to the printed form	Riordinare fino alla forma stampata
 Rearranged	Riordinata
 Rearranged to x is	Riordinata, x è
+Receive	Ricevi
+Receive PC screen	Ricevi schermo del PC
 Received	Ricevuto
 Received %s, worked out %s: %s	Ricevuto %s, calcolato %s: %s
 Received: the checksum sent	Ricevuto: il checksum inviato
@@ -14347,6 +14342,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Figura: quella 
 Shapes and Scale	Figure e scala
 Shapes with x	Figure con x
 Share %d	Quota %d
+Share a screen with a computer	Condividere uno schermo con un computer
 Share in a Ratio	Ripartire in un rapporto
 Share in a Ratio (list)	Ripartire
 Share into boxes	Distribuire in scatole
@@ -14478,9 +14474,9 @@ Simulation	Simulazione
 Simulation data is cleared	I dati della simulazione vengono cancellati
 Simulation data is cleared\nContinue?	I dati della simulazione vengono cancellati\nContinuare?
 Simulator	Simulatore
-Simultaneous (Any)	Sistema (qualsiasi)
-Simultaneous (Any)  Equation	Sistema (qualsiasi)  Equazioni
-Simultaneous: Any	Sistema: qualsiasi
+Simultaneous (Curves)	Sistema (curve)
+Simultaneous (Curves)  Equation	Sistema (curve)  Equazioni
+Simultaneous Curves	Curve a sistema
 Simultaneous Equations	Sistema di equazioni
 Simultaneous: %s and %s	Sistema: %s e %s
 Sine Rule	Teorema dei seni
@@ -18176,7 +18172,7 @@ Units don't go in a list, matrix,\n∫, d/dx or Σ	Niente unità in una lista, m
 Units in Calculate	Unità in Calcoli
 Units: %s	Unità: %s
 Unlimited Integers	Interi illimitati
-Unlimited Integers: whole numbers up to 2700 digits (1000!)	Interi illimitati: numeri interi fino a 2700 cifre (1000!)
+Unlimited Integers: whole numbers up to 2700 digits (1000!). SHIFT FORMAT > Prime Factorization works on them too	Interi illimitati: numeri interi fino a 2700 cifre (1000!). SHIFT FORMAT > Fattorizzazione in primi funziona anche con questi
 Unsigned	Senza segno
 Unstable Node	Nodo instabile
 Unstable Spiral	Fuoco instabile
@@ -18597,7 +18593,6 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W è intero, quindi aggiunge
 W+ (above)	W+ (sopra)
 W, or number +	W, o n. di +
 W- (below)	W- (sotto)
-What a cable does on HOME	Cosa fa un cavo in HOME
 WHILE needs something true or false	WHILE richiede qualcosa di vero o falso
 WPA2 encryption, SSID broadcast off, MAC address allow list	Cifratura WPA2, SSID non trasmesso, lista di indirizzi MAC ammessi
 WPredecessors	WPrecedenti
@@ -18665,6 +18660,7 @@ What Graphs Mean (list)	Leggere i grafici
 What Is ≥0	Cosa è ≥0
 What P Means	Cosa significa P
 What a bond costs and what it earns	Quanto costa e rende un'obbligazione
+What a cable does on HOME	Cosa fa un cavo in HOME
 What a constant means	Cosa significa una costante
 What a thing is worth as it gets old	Quanto vale un bene invecchiando
 What do you study?	Che cosa si studia?
@@ -22761,7 +22757,7 @@ yes: stop	sì: stop
 yes: the factors are equal	sì: i fattori sono uguali
 you get	si riceve
 you pay	si paga
-you've got this, cutie	puoi farcela, tesoro
+you've got this, cutie <3	puoi farcela, tesoro <3
 younger	più giovane
 y≥0, so e^y≥1: only the + sign	y≥0, quindi e^y≥1: solo il segno +
 z = ⑥0 goes to w = ⑥1	z = ⑥0 va in w = ⑥1
@@ -23203,6 +23199,12 @@ Motion, Projectiles	Moto, proiettili
 No password	Nessuna
 New Page (list)	Nuova
 Factors (last one not split)	Fattori (ultimo non scomposto)
+This picture is damaged	Questa immagine è danneggiata
+No pictures in My files	Nessuna immagine in My files
+Light has no background	Chiaro non ha sfondo
+Choose another Theme to see it	Scegliere un altro tema per vederlo
+Picture Level	Livello foto
+Soft	Tenue
 The .py file goes first:	Il file .py ha la precedenza:
 %d Bytes	%d byte
 C++ Programming	Programmazione C++
@@ -23445,18 +23447,6 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: libretto
 One value has no standard\ndeviation: it divides by n-1	Un solo valore non ha dev.\nstandard: si divide per n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(media di %s)² = %s-%s×%s² = %s
-Use x only	Usa solo x
-must differ	devono differire
-Other	Altra
-Type a name first	Scrivi prima un nome
-Type f(x) first	Scrivi prima f(x)
-Can't save	Impossibile salvare
-Check the name and storage	Controlla nome e memoria
-Too fast for the box	Troppo veloce per la scatola
-The box said no	La scatola ha rifiutato
-Connection lost	Connessione persa
-Wiring	Cablaggio
-First list [1~23]	Prima lista [1~23]
 Measure the calculator's	Misura prima il TX
 TX first: 3.3 V at most.	: al massimo 3.3 V.
 2.5 mm plug:	Spina da 2.5 mm:
@@ -23467,9 +23457,16 @@ Tip: calculator listens,	Punta: la calc. riceve,
   1k to the box's TX	  1k al TX della scatola
 Pins: 0 to 3.3 V only	Pin: solo 0 a 3.3 V
 f(x)=   (x: the box's value)	f(x)=   (x: valore letto)
+Use x only	Usa solo x
 Box disconnected	Scatola scollegata
 The points	I punti
+must differ	devono differire
 Save the sensor	Salva il sensore
+Other	Altra
+Type a name first	Scrivi prima un nome
+Type f(x) first	Scrivi prima f(x)
+Can't save	Impossibile salvare
+Check the name and storage	Controlla nome e memoria
 No data	Nessun dato
 msec, /msec	ms, /ms
 sec, /sec	s, /s
@@ -23484,10 +23481,13 @@ Set the start condition	Condizione di avvio
 Set the measurement method	Imposta la misura
  AC  :Cancel	 AC  :Annulla
 Counting down	Conto alla rovescia
+Too fast for the box	Troppo veloce per la scatola
 Lower the frequency	Riduci la frequenza
 Too slow	Troppo lento
 Shorten the duration	Riduci la durata
+The box said no	La scatola ha rifiutato
 Measuring: %d s	Misura: %d s
+Connection lost	Connessione persa
 [OK]: Sample %d of %d	[OK]: campione %d di %d
 Set the graph	Imposta il grafico
 Box: ESP32	Scatola: ESP32
@@ -23499,8 +23499,8 @@ Box Ch.  :%d	Can. scat.:%d
 Box channel	Canale scatola
 No value to change	Nessun valore
 Box Version	Versione scatola
+Wiring	Cablaggio
 Box      :ESP32	Scatola  :ESP32
 Protocol :2	Protocollo:2
 Interval :%s ms	Intervallo:%s ms
-Documents	Documenti
-BACK ends it, at any time	BACK termina, in ogni momento
+First list [1~23]	Prima lista [1~23]

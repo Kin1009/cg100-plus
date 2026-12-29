@@ -357,7 +357,7 @@ static int os_job(void *arg)
             if(j->info.type != 0x00 && j->info.file_size >= 0x7002) {
                 file_entry_t *e = (file_entry_t *)j->buf + n;
                 int k = 0;
-                for(; k < 15 && j->found[k]; k++) e->name[k] = (char)j->found[k];
+                for(; k < FILE_NAME_MAX && j->found[k]; k++) e->name[k] = (char)j->found[k];
                 e->name[k] = 0;
                 e->size = j->info.file_size;
                 n++;
@@ -420,6 +420,7 @@ static void os_call(job_t *job)
     uint32_t hg_was = 0;
     if(hg) { hg_was = *hg; *hg = 0; }
     cg_os_run(GINT_CALL(os_job, (void *)job));
+    if(!writes) cg_os_reads++;
     cg_keys_unsettled();
     if(cg_tick_hook) {      /* V200CATBACK: no tick came while the OS had the calculator: a key pressed meanwhile is seen now */
         cpu_atomic_start();

@@ -58,8 +58,8 @@ def same(a, b): return a.shape == b.shape and (a == b).all()
 
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
 def Q(words): return 'HOME CATALOG ' + ' '.join(LET[c] for c in words)         # HOME's search
-MY = 'SQRT DOWN DOWN OK '                                                       # HOME > Database > My files: Formulas, Note, Table
-FORMULAE = 'HOME SQRT DOWN DOWN DOWN EXE'
+MY = 'CATALOG 7 MINUS OK '                                                       # HOME's search > My Files: Formulas, Note, Table
+FORMULAE = 'HOME OK CATALOG FRAC'
 def example(tool): return Q(tool) + ' OK TOOLS OK UP OK'                        # a tool of Computer Science with its example, worked out
 CHEM = Q('CHEMISTRY') + ' EXE EXE EXE TOOLS 1'
 PAGES = {'a note': (MY + 'DOWN OK', {}), 'a table': (MY + 'DOWN DOWN OK', {}), 'Computer Science': (example('TRUTH TABLE'), {}),

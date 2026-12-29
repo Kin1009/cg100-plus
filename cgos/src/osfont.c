@@ -82,8 +82,9 @@ extern uint8_t const *m2_os;      /* simulator: the OS image, file offset = addr
 
 /* OS 02.00 (model 875; Critor's Graph Math+, 6 Dec: big text was garbage).
    Checked byte for byte against os-2.00-cu-875.bin: the font block
-   0x8049b184-0x804be000 (math cells, math2d's small cells, the proportional
-   fonts) is 472056 bytes lower, the string block 0x801a1e00-0x801aa880
+   0x8049b184-0x804be27c (math cells, math2d's small cells, the proportional
+   fonts; the narrow one's index ends there, its a-z past 0x804be000)
+   is 472056 bytes lower, the string block 0x801a1e00-0x801aa880
    (catalog.c, dist.c) 366584 lower. Any other version: as 02.20.
    V200SELFTEST: and the other places the Catalog's names are in (catalog_data.h,
    cat_windows): 288 of its 482 were read from where 02.00 has something else. */
@@ -97,6 +98,7 @@ uint32_t os_rom(uint32_t a)
     if(a >= 0x801af6d0u && a < 0x801afa00u) return a - 365376u;
     if(a >= 0x804e4100u && a < 0x804e7400u) return a - 488904u;
     if(a >= 0x80405b00u && a < 0x80407600u) return a - 417000u;
+    if(a >= 0x806f6a44u && a < 0x80708e00u) return a - 489200u;     /* Python's word table and its two modules (py_text.c) */
     return a;
 }
 
@@ -190,6 +192,7 @@ static int own_rows(unsigned c, uint32_t r[18])
     for(int i = 0; i < own_mark[mk].n; i++) r[own_letter[c].y + i] |= (uint32_t)own_mark[mk].bits[i] << 8 >> x;
     return own_mark[mk].w > 1 && x + mw + 1 > w ? x + mw + 1 : w;
 }
+int os_own_rows(unsigned c, uint32_t r[18]) { return own_rows(c, r); }        /* (math2d.c) */
 /* (not a part of run(), which draws every letter there is: with this in it each took longer) */
 static __attribute__((noinline)) int own_char(int x, int y, unsigned c, uint16_t color, int draw)
 {
