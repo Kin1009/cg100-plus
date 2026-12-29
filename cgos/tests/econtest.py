@@ -178,6 +178,12 @@ check('Sensor Information', 'CH1 :Voltage (V)' in r['all'], r['all'][-300:])
 r = run(S + 'OK 4', **ONE)
 check('wiring help warns about 3.3 V', 'TX first: 3.3 V at most.' in r['all'], r['all'][-300:])
 
+# a long measurement is not idle time: 60 s with the backlight at 5 s and Auto Power Off at 20 s
+LONG = dict(SIM_ECON='1.65', SIM_PAUSELOG='1', SIM_DIM_S='5', SIM_OFF_S='20')
+r = run(timed('7', ['6', '0']) + START + 'PAUSE=55000', **LONG)
+during = r['log'].split('KEY PAUSE=55000')[-1]
+check('measuring 60 s: no dimming, no Auto Power Off', 'Measuring:' in during and not re.search('^(DIM|POWER OFF) at', during, re.M), during[-600:])
+
 r = run('BACK', **ONE)
 check('BACK leaves', r['rc'] == 0)
 
