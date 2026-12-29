@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The top bar as a new CG100+ has it (Kin): Top Bar on Light Tint and Hide on Scroll on (src/settings.c, settings_default_topbar). The rest of the bar is in v200dimtest's parts bar and hide.
+"""The top bar as a new CG100+ has it: Top Bar on Light Tint and Hide on Scroll on (src/settings.c, settings_default_topbar). The rest of the bar is in v200dimtest's parts bar and hide.
     tests/topbartest.py [-v]          Prints 'passed N of M'."""
 import scratch
 import io, os, subprocess, sys
