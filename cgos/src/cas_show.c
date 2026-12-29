@@ -7,6 +7,7 @@
    - anything to a negative power, and the denominator of the coefficient, go
      under one fraction bar; x^(1/2) is √x, x^(1/n) an n-th root. */
 #include "cas.h"
+#include "cas_steps.h"
 #include "math2d.h"
 #include "eval.h"
 #include <stdio.h>
@@ -15,6 +16,28 @@
 static cursor_t *C;
 
 static void show(cx a);
+/* v210work: rows of the same length as a matrix, in the Working only (an answer stays a list) */
+bool cas_show_grid;
+static bool put_grid(cx a)
+{
+    int const n = c_n(a), m = n && c_type(c_arg(a, 0)) == C_LIST ? c_n(c_arg(a, 0)) : 0;
+    if(!cas_show_work || n < 2 || m < 1) return false;
+    for(int i = 0; i < n; i++) if(c_type(c_arg(a, i)) != C_LIST || c_n(c_arg(a, i)) != m) return false;
+    expr_t *e = C->e;
+    int const g = C->pos;
+    m2_insert_grid(C, n, m);            /* (the cursor goes into its first cell) */
+    if(g >= e->n || e->it[g].kind != IT_GRID) return false;
+    cursor_t *const was = C;
+    for(int k = 0; k < n * m; k++) {
+        cursor_t c = { m2_grid_cell(&e->it[g], k), 0 };
+        if(!c.e) continue;
+        C = &c;
+        show(c_arg(c_arg(a, k / m), k % m));
+    }
+    C = was;
+    *C = (cursor_t){ e, g + 1 };
+    return true;
+}
 static void str(char const *s) { m2_insert_string(C, s); }
 static void put_int(int64_t n)
 {
@@ -819,6 +842,7 @@ static void show(cx a)
         show(c_arg(a, 1));
         break;
     case C_LIST:
+        if(cas_show_grid && put_grid(a)) break;
         if(cas_show_paren) {
             /* HOMES2: a vector (1, 2, 3); solutions k=2, k=-2 without brackets */
             bool rels = true;

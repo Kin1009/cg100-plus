@@ -78,10 +78,11 @@ def S(word): return '1 SHIFT CATALOG ' + ' '.join(L[c] for c in word.upper()) + 
 PI, NEG, FR, SQ, CU, X, INT, TIMES = r'\xe6O', r'\x87', r'\xb9', r'\xe5\xc2', r'\xe5\xc3', r'\x90', r'\xe6\xbb', r'\xa9'
 EX, EH = 'e^(' + X + ')', 'e^((' + X + ')' + FR + '(2))'
 AREA = S('area of the shaded region') + 'EXE '
-# AQA 7357/1 Jun20 Q15, the brief's keys: Curve e^x, From 0, To empty, Line: y= (popup 2), Line y=6-e^(x/2), Execute
-Q15 = AREA + 'EXP XTT RIGHT EXE 0 EXE DOWN EXE 2 6 MINUS EXP FRAC XTT DOWN 2 RIGHT RIGHT EXE EXE'
-Q15_SETUP = AREA + 'EXP XTT RIGHT EXE 0 EXE DOWN EXE 2'                      # on Line y=, with Line: y=
-Q15K = AREA + 'EXP XTT RIGHT EXE 0 EXE SHIFT EXP 4 RPAR EXE EXE 2 6 MINUS EXP FRAC XTT DOWN 2 RIGHT RIGHT EXE EXE'
+# AQA 7357/1 Jun20 Q15, the brief's keys: Curve e^x, Line: y= (popup 2), Line y=6-e^(x/2), From 0, To empty, Execute
+# (V210FIND: Solve a Question's Area Between is the one form: Line before From and To)
+Q15 = AREA + 'EXP XTT RIGHT EXE EXE 2 6 MINUS EXP FRAC XTT DOWN 2 RIGHT RIGHT EXE 0 EXE DOWN EXE'
+Q15_SETUP = AREA + 'EXP XTT RIGHT EXE EXE 2'                      # on Line y=, with Line: y=
+Q15K = AREA + 'EXP XTT RIGHT EXE EXE 2 6 MINUS EXP FRAC XTT DOWN 2 RIGHT RIGHT EXE 0 EXE SHIFT EXP 4 RPAR EXE EXE'
 MEET = [EX + ' = 6-' + EH,
         'u = ' + EH + ': u' + SQ + '+u-6 = 0',
         '(u-2)(u+3) = 0',
@@ -97,23 +98,23 @@ W = ' TOOLS EXE'
 DOWN12 = ' DOWN' * 12
 LINE_Y = 'EXE DOWN EXE '
 # nov3 Q10b and nov2 Q14b (nov3fix3's keys)
-Q10B = S('area of the shaded region') + 'EXE TAN SQUARE XTT EXE MINUS SHIFT 7 FRAC 4 EXE SHIFT 7 FRAC 4 EXE EXE 3 EXE'
+Q10B = S('area of the shaded region') + 'EXE TAN SQUARE XTT EXE EXE 3 MINUS SHIFT 7 FRAC 4 EXE SHIFT 7 FRAC 4 EXE EXE'
 Q10B_LINES = ['Line: y = tan((' + PI + ')' + FR + '(4))' + SQ + ' = 1',
               'Rectangle: ((' + PI + ')' + FR + '(4) - (' + NEG + '(' + PI + ')' + FR + '(4))) ' + TIMES + ' 1 = (' + PI + ')' + FR + '(2)',
               'tan' + SQ + X + ' = sec' + SQ + X + ' - 1',
               'Area = (' + PI + ')' + FR + '(2) - (2-(' + PI + ')' + FR + '(2)) = ' + PI + '-2']
-Q14B = AREA + 'LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE 1 EXE 4 EXE EXE EXE EXE'
-FROM_EMPTY = AREA + 'XTT SQUARE EXE DOWN 2 EXE ' + LINE_Y + 'XTT PLUS 2 EXE EXE'     # x², To 2, y=x+2: From = -1, 9/2
-TO_POLY = AREA + 'XTT SQUARE EXE 0 EXE DOWN ' + LINE_Y + 'XTT PLUS 2 EXE EXE'        # x², From 0, y=x+2: To = 2, 10/3
-DECIMAL = AREA + 'EXP XTT RIGHT EXE 0 EXE DOWN ' + LINE_Y + 'XTT PLUS 2 EXE EXE'     # e^x = x+2: no exact x
-NEVER = AREA + 'EXP XTT RIGHT EXE 0 EXE DOWN ' + LINE_Y + 'MINUS 1 EXE EXE'          # e^x = -1
-SLOPE = AREA + 'XTT SQUARE EXE 0 EXE 2 EXE ' + LINE_Y + '2 XTT EXE EXE'              # x², 0 to 2, y=2x: 4/3
-XAXIS_EMPTY = AREA + 'XTT SQUARE EXE 0 EXE DOWN EXE EXE EXE'                         # Line: x-axis, To empty
+Q14B = AREA + 'LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE EXE EXE 1 EXE 4 EXE EXE'
+FROM_EMPTY = AREA + 'XTT SQUARE EXE ' + LINE_Y + 'XTT PLUS 2 EXE DOWN 2 EXE EXE'     # x², To 2, y=x+2: From = -1, 9/2
+TO_POLY = AREA + 'XTT SQUARE EXE ' + LINE_Y + 'XTT PLUS 2 EXE 0 EXE DOWN EXE'        # x², From 0, y=x+2: To = 2, 10/3
+DECIMAL = AREA + 'EXP XTT RIGHT EXE ' + LINE_Y + 'XTT PLUS 2 EXE 0 EXE DOWN EXE'     # e^x = x+2: no exact x
+NEVER = AREA + 'EXP XTT RIGHT EXE ' + LINE_Y + 'MINUS 1 EXE 0 EXE DOWN EXE'          # e^x = -1
+SLOPE = AREA + 'XTT SQUARE EXE ' + LINE_Y + '2 XTT EXE 0 EXE 2 EXE EXE'              # x², 0 to 2, y=2x: 4/3
+XAXIS_EMPTY = AREA + 'XTT SQUARE MINUS 4 EXE EXE EXE EXE EXE EXE'                     # Line: x-axis, From and To empty: -2 to 2
 
 SCREENS = [  # (name, keys, words drawn in order, words not drawn, Working lines in order)
-    ('Q15 Setup: Line: y= -> To says "(empty: where they meet)"', Q15_SETUP, ['From=', '0', 'To=', '(empty: where they meet)', 'Line:', 'y='], ['?'], []),
-    ('Q15 Setup: Line: x-axis -> To keeps "?"', AREA + 'EXP XTT RIGHT EXE 0 EXE', ['To=', '?'], ['(empty: where they meet)'], []),
-    ('Q15: Area=6ln(4)-5 on the Result, the meeting lines under it', Q15, ['Area=', '6ln(4)-5', EX[:1], 'u = e', ': u'], ['Missing Value', 'ERROR', 'Fill in'], []),
+    ('Q15 Setup: Line: y= -> To says "(empty: where they meet)"', Q15_SETUP, ['Line:', 'y=', 'From=', 'To=', '(empty: where they meet)'], ['?'], []),
+    ('Q15 Setup: Line: x-axis -> From, To may be empty too (where the curve meets it)', AREA + 'EXP XTT RIGHT EXE', ['Line:', 'x-axis', 'To=', '(empty: where they meet)'], ['?'], []),
+    ('Q15: Area=6ln(4)-5 on the Result, the meeting lines under it', Q15 + ' DOWN', ['Area=', '6ln(4)-5', EX[:1], 'u = e', ': u'], ['Missing Value', 'ERROR', 'Fill in'], []),
     ('Q15 [W]: the meeting point, then the integral lines', Q15 + W, ['Working: Area'], [], MEET + INTEGRAL),
     ('Q15 [W] end of the Working: evaluation, Area = 6ln(4)-5, = 12ln(2)-5', Q15 + W + DOWN12, ['= [6' + X + '-2e', '] from 0 to ln(4)', '= (6ln(4)-2e', '^(ln(2))', '^(ln(4))', ') - (0-2-1)',
      '= 6ln(4)-4-4+3', 'Area = 6ln(4)-5', '= 12ln(2)-5'], [], []),
@@ -131,17 +132,17 @@ SCREENS = [  # (name, keys, words drawn in order, words not drawn, Working lines
     ('nov3 Q10b [W]: line, rectangle, identity, area', Q10B + W, ['Working: Area'], [], Q10B_LINES),
     ('nov2 Q14b: Area = 32ln 2 - 33/2', Q14B, ['Area=', '32ln(2)-(33)' + FR + '(2)', 'By parts: u=ln('], ['(' + NEG], []),
     ('nov2 Q14b [W]: below the x-axis', Q14B + W, [], [], ['By parts: u=ln(' + X + ')', 'Negative: the region is below the x-axis, so Area=32ln(2)-(33)' + FR + '(2)']),
-    ('Line: x-axis, To empty: Missing Value, Fill in To=', XAXIS_EMPTY, ['Missing Value', 'Fill in To='], ['where they meet'], []),
+    ('Line: x-axis, From and To empty: where x²-4 meets it, 32/3', XAXIS_EMPTY, ['Area=', '(32)' + FR + '(3)'], ['Missing Value', 'ERROR'], []),
 ]
 
 # search: (query, first row, rows (prefixes) never listed)
 LONG = 'find the exact area of the region enclosed between the two curves'      # 65 letters: cut in "curves" at 64
 SEARCH = [
-    ('region enclosed between the curves', 'Area  Equation', ['Cuml()', 'Binomial Cumulative']),
+    ('region enclosed between the curves', 'Area Between  Question', ['Cuml()', 'Binomial Cumulative']),
     ('consecutive terms of a sequence', 'Sequence Behaviour  Recursion', ['Binomial']),
-    (LONG, 'Area  Equation', ['Cuml()', 'Binomial Cumulative']),
+    (LONG, 'Area Between  Question', ['Cuml()', 'Binomial Cumulative']),
     ('maximum number of consecutive days', 'FMax(,,)  Function Maximum', ['Sequence Behaviour']),
-    ('area of the shaded region', 'Area  Equation', ['integrate()', 'parea()']),
+    ('area of the shaded region', 'Area Between  Question', ['integrate()', 'parea()']),
 ]
 
 with ThreadPoolExecutor(16) as ex:

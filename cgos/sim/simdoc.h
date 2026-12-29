@@ -23,7 +23,7 @@ static int drnd(int n) { dseed = dseed * 1103515245u + 12345u; return (int)((dse
 
 static void doc_line_out(doc_t *d, int i)
 {
-    static char const *const kinds[] = { "text", "sum", "def", "fn", "solve", "graph", "table", "if", "angle", "bad", "pic", "cas", "assume" };
+    static char const *const kinds[] = { "text", "sum", "def", "fn", "solve", "graph", "table", "if", "angle", "bad", "pic", "cas", "assume", "check", "step" };
     live_t *l = d->ln[i].l;
     if(!l) return;
     char t[600] = "", nm[8] = "";
@@ -33,6 +33,12 @@ static void doc_line_out(doc_t *d, int i)
     if(l->kind == DL_TABLE && l->ok) for(int k = 0; k < l->rows * (l->nfn + 1); k++) printf(" %g", l->tab[k]);
     if(l->kind == DL_GRAPH && l->ok) printf(" %g..%g %g..%g mid %g", l->lo, l->hi, l->y0, l->y1, l->tab[DOC_PTS / 2]);
     if(l->kind == DL_IF && l->ok) printf(" %s", l->t[l->yes ? 0 : 1]);
+    if(l->kind == DL_STEP && l->ok) {               /* V210CHECK */
+        static char const *const m[] = { "-", "follows", "after", "cant", "not", "first" };
+        printf(" %s", m[l->mark]);
+        for(char const *s = l->say ? l->say : ""; *s; s++) if(s == l->say) printf(" ; %c", *s); else if(*s == '\n') printf(" ; "); else putchar(*s);
+        if(l->try_) printf(" ; try each answer");
+    }
     if(l->note[0]) printf(" (%s)", l->note);
     if(l->more) printf(" ...");
     if(!l->ok && l->why[0]) printf(" ! %s", l->why);
@@ -90,14 +96,14 @@ static int doc_cli(int argc, char **argv)
     }
     doc_t d = { 0 };
     if(!strcmp(argv[1], "--docjunk")) {
-        static char const *const w[] = { "= ", "solve ", "graph ", "table ", "if ", " from ", " to ", " step ", " for ", " to 3 sf", " to 2 dp", " as decimal", ":", "|", "x", "u", "v", "f(x)", "f(",
+        static char const *const w[] = { "= ", "derivative: ", "integral: ", "# ", "solve ", "graph ", "table ", "if ", " from ", " to ", " step ", " for ", " to 3 sf", " to 2 dp", " as decimal", ":", "|", "x", "u", "v", "f(x)", "f(",
             ")", "(", "=", "<", "1", "0", "2.5", "+", "-", "*", "/", "^", ",", "sqrt(", "int(", "sum(", "diff(", "[[", "]", "{", "}", "{E691}", "\xc3\x97" "10^", "theta", "pi", "BinomialCD(", "degrees", "radians", "V1", "\xff", "assume ", "A", "expand(", "integrate(", "solve(", ",x)", "[[1,A][2,x]]", "Ans", "{D000}", " " };
         unsigned const dseed0 = dseed = (unsigned)atoi(argv[2]);
         for(int i = 0; i < atoi(argv[3]); i++) {
             char t[400] = "= ";
             for(int k = drnd(12); k >= 0; k--) strcat(t, w[drnd(sizeof w / sizeof *w)]);
             bool cas = dseed0 % 2 == 0;            /* (every other seed: a CAS page) */
-            if(cas && !i) strcpy(t, "= letters");
+            if(cas && !i) strcpy(t, dseed0 % 4 ? "= letters" : "= check");
             doc_put(&d, d.n < 12 ? d.n : cas ? 1 + drnd(11) : drnd(12), t);
             dc_update(&d);
         }

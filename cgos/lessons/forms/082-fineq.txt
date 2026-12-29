@@ -1,0 +1,4 @@
+form: XS_FINEQ
+ask: Solve (x + 1)/(x - 2) < 3.
+keys: FRAC [x+1] DOWN [x-2] RIGHT EXE DOWN 3 EXE NEXTTAB
+see: x<2 or x>(7)÷(2)

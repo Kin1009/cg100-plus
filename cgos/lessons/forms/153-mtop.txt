@@ -1,0 +1,6 @@
+form: XS_MTOP
+ask: A block has base 0.4 m and height 1 m.
+ask: μ = 0.5. Its slope is made steeper.
+ask: Does it slide or topple first?
+keys: 0.4 EXE 1 EXE 0.5 EXE NEXTTAB
+see: 21.8

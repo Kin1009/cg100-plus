@@ -1,0 +1,5 @@
+form: XS_FDE
+ask: Find the general solution of
+ask: d²y/dx² + 4dy/dx + 3y = 6.
+keys: DOWN 1 EXE 4 EXE 3 EXE 6 EXE NEXTTAB
+see: (b)÷(e^(3x))+2

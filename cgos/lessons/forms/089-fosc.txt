@@ -1,0 +1,6 @@
+form: XS_FOSC
+ask: 2 kg on a spring of stiffness 50 N/m
+ask: is let go 0.4 m from the centre.
+ask: Find its period and x at time t.
+keys: 2 EXE 50 EXE EXE EXE 0.4 EXE 0 EXE NEXTTAB
+see: (2π)÷(5)

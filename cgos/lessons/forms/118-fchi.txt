@@ -1,0 +1,7 @@
+form: XS_FCHI
+ask: A table has rows 10, 20, 30 and 20, 20, 20.
+ask: Test at 5% whether rows and columns
+ask: are associated.
+keys: [10,20,30] EXE [20,20,20] EXE DOWN*4 5 EXE NEXTTAB DOWN*7
+see: 5.33
+see: 5.991

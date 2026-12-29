@@ -92,7 +92,7 @@ On HOME, press CATALOG and type what the question asks for, like stationary poin
 
 A-level Maths, Further Maths, Biology, Chemistry, Physics, Computer Science and GCSE Maths. Only the ones you tick are shown.
 
-Maths is for AQA or Edexcel, and Further Maths for OCR and OCR MEI too. The sciences and Computer Science are made for AQA.
+A-level Maths and Further Maths have AQA, Edexcel, OCR and OCR MEI: each with its own formulae, its rounding and its order of topics. [OCR's page](docs/exam-boards/OCR-MATHS.md) says what is different there, what was checked and what is not there yet. The sciences and Computer Science are made for AQA.
 
 <p><img src="docs/img/subjects.png" width="792" alt="My Subjects, with a tick and an exam board for each subject"></p>
 
@@ -214,6 +214,7 @@ The `main` branch here is closer to upstream, with the additions that have been 
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
 - [giac and KhiCAS](https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html) by Bernard Parisse.
 - [MicroPython](https://micropython.org) by Damien P. George and others.
+
 
 ## Licence
 

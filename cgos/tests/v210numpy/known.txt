@@ -1,0 +1,54 @@
+>>> a = np.array([1, 2, 3]); a /= 2; a
+TypeError: Cannot cast ufunc 'divide' output from dtype('float64') to dtype('int64') with casting rule 'same_kind'
+>>> round(np.array([1.234, 5.678]), 2)
+[1.23 5.68]
+>>> np.exp(1j * np.pi / 2).round(3)
+AttributeError: 'complex' object has no attribute 'round'
+>>> np.array([[1, 2], [3, 4]]) @ np.array([1, 2, 3])
+ValueError: shapes (2,2) and (3,) not aligned: 2 (dim 1) != 3 (dim 0)
+>>> np.array([[1, 2], [3]])
+ValueError: setting an array element with a sequence. The requested array has an inhomogeneous shape.
+>>> np.array([1, 2]) + 'a'
+TypeError: unsupported types for __add__: 'numpy.ndarray', 'str'
+>>> np.array([1, 2, 3]).mean(axis=1)
+ValueError: axis 1 is out of bounds for array of dimension 1
+>>> np.arange(3)['a']
+IndexError: only integers, slices (':'), ellipsis ('...'), numpy.newaxis ('None') and integer or boolean arrays are valid indices
+>>> int(np.array([1, 2]))
+TypeError: can't convert numpy.ndarray to int
+>>> np.arange(3)[1.5]
+IndexError: only integers, slices (':'), ellipsis ('...'), numpy.newaxis ('None') and integer or boolean arrays are valid indices
+>>> np.arange(24).reshape(2, 3, 4).sum(axis=(0, 1))
+TypeError: axis: one of them, or all
+>>> np.ones((2, 3, 4)) @ np.ones((4, 2))
+ValueError: matmul: arrays of one or two dimensions only
+>>> np.arange(3).sum().__class__.__name__
+int
+>>> np.float32(0.1)
+0.1000000014901161
+>>> np.min([1+1j, 1])
+TypeError: this function is not available for complex numbers
+>>> np.sin('a')
+TypeError: arrays hold numbers only, not 'str'
+>>> np.sin()
+TypeError: sin() missing required argument 'x1' (pos 1)
+>>> np.arange()
+TypeError: arange() missing required argument 'start' (pos 1)
+>>> np.array([1, 2, 3]).reshape(2, -1)
+ValueError: cannot reshape array of size 3 into shape (2,-1)
+>>> np.linalg.det([1, 2])
+LinAlgError: 1-dimensional array given. Array must be two-dimensional
+>>> np.linalg.solve([[1, 2], [3, 4]], [1, 2, 3])
+ValueError: solve: Input operand 1 has a mismatch in its core dimension 0 (size 3 is different from 2)
+>>> np.array([1, 2]).sum(axis=2)
+ValueError: axis 2 is out of bounds for array of dimension 1
+>>> np.array([1, 2, 3]).sort(axis=1)
+ValueError: axis 1 is out of bounds for array of dimension 1
+>>> np.array([1, 2]) @ 3
+ValueError: matmul: Input operand 1 does not have enough dimensions (a number: use *)
+>>> np.array([1, 2]) << 1.5
+TypeError: ufunc 'left_shift' not supported for the input types
+>>> np.max(3, 5)
+ValueError: axis 5 is out of bounds for array of dimension 1
+>>> repr(np.arange(1200))
+array([   0,    1,    2, ..., 1197, 1198, 1199], shape=(1200,))

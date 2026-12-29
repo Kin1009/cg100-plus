@@ -40,9 +40,8 @@ bool gt_live(livecard_t *l, int view);          /* gt_func.c: the window in gt_x
 void gt_live_fit(void);                     /* ... a window that shows the graphs (a strip that has none yet) */
 void gt_live_put(expr_t const *e);           /* ... the first graph's formula (a new y1= when there is none) */
 bool stat_live(livecard_t *l, int view);        /* stat.c */
-void stat_live_type(int kind);              /* ... the chart picked on the page: an index of stat_live_names, into the record */
+void stat_live_type(int kind);              /* ... the chart picked on the page: 0 to STAT_LIVE_KINDS - 1, into the record */
 int stat_live_now(void);                    /* ... the one it has (-1: another) */
-extern char const *const stat_live_names[];
 #define STAT_LIVE_KINDS 9
 bool dist_live(livecard_t *l, int view);        /* dist.c */
 bool recur_live(livecard_t *l, int view);       /* recur.c */

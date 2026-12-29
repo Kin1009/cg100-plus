@@ -1,28 +1,29 @@
-type list: Trig Solve lit 10353c143076075f
-type list: last row lit a648d9658f6c1309
-trig setup, Radian (0 to 2pi) fd70cd219d6fa979
-trig setup, Degree (0 to 360) 12c8e0e008a8c985
-trig typing 567f08cb7c921028
-trig setup filled 1508cfa4e8927f14
-trig tools f2431487edf19da8
-trig input descriptions 5ffceb683974b9d4
-trig input descriptions, down 3 5eaab02f1d440822
-trig result sin2x=cos x 20cebae800111e4a
-trig result rejected 0 and 360 ec188157517ad9ad
-trig result rejected, FORMAT ec188157517ad9ad
-trig result Radian exact 3086bb6988fb98d2
-trig result Radian decimal 753ad13fbde63cba
-trig result theta, -180 to 180 e6d3a999c42fa5e0
-trig no solution 3f77d24e7ae86f34
-trig result tools b13d4261e3929e22
-trig working 8211bb90b5fff924
-trig missing equation c1c8fa05c2c9d03f
-trig syntax error 66f04680cd4df2a4
-simultaneous setup e6d313af4d6c29fc
-simultaneous descriptions e8d8d613f42c5eac
-simultaneous line and circle b21b157dc73ccd16
-simultaneous surds e2743a7f1dba3f0e
-simultaneous surds, FORMAT dab07150922c98c7
+type list: Trig Equation lit 47441ae5d33be0e4
+type list: last row lit 8ccd4a7ebbc8c9a9
+trig setup, Radian (0 to 2pi) d73d8b56f46c2095
+trig setup, Degree (0 to 360) 8713866033977ba4
+trig typing d0fbdfa32eacae90
+trig setup filled 5d7df5eb93e889a9
+trig tools 177a889aae189b32
+trig input descriptions 68b7af30b641a1ba
+trig input descriptions, down 3 1dc759a4848f9c7d
+trig result sin2x=cos x 56a2c6352f36cc6b
+trig result rejected 0 and 360 ec9c98edc3e28b0e
+trig rejected 0 and 360, Working 7df18223730c05ef
+trig result rejected, FORMAT ec9c98edc3e28b0e
+trig result Radian exact 44c40c530029e184
+trig result Radian decimal 44c40c530029e184
+trig result theta, -180 to 180 631d923b7e9d910e
+trig no solution e77ef2fe39885d5d
+trig result tools 595dc45f325d367e
+trig working 2949a37f1ebf27b5
+trig missing equation 76ceb77357ada6aa
+trig syntax error 91b12880d44d7f77
+simultaneous setup a2dbf5f05619d26a
+simultaneous descriptions 7a3cbf7dcd6e17d6
+simultaneous line and circle f04ae0257f7c1c7b
+simultaneous surds 70167ec83e950898
+simultaneous surds, FORMAT 31a032a528f52483
 circle popup b9f1bd6cbfa5d18c
 circle 3 points setup 82285e3da112475a
 circle 3 points descriptions 5d8d00558d308d1b

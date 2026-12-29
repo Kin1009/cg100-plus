@@ -1,0 +1,5 @@
+form: XS_FCIS
+ask: Find the sum to infinity of
+ask: (1/2)^r cos rθ, from r = 0.
+keys: LPAR FRAC 1 DOWN 2 RIGHT RPAR POW 'r RIGHT COS 'r SHIFT 2 RPAR EXE NEXTTAB
+see: (4-2cos(θ))÷(5-4cos(θ))

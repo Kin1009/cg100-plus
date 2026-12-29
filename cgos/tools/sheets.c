@@ -1,4 +1,4 @@
-/* CG100+ (V110EDEXCEL): the text of Database > Formulae: each board's sheets and Edexcel's printed tables.
+/* CG100+ (V110EDEXCEL): the text of Database > Formulae: each board's sheets and Edexcel's printed tables (OCR's and MEI's\n   percentage points are rows of their booklets).
    Not compiled into CG100+: tools/mksheets.py deflates it into src/sheets_packed.c (15 KB as 4 KB, for the 2 MiB).
    Run it after any change here. A board's list of sheets is in src/board.c. */
 #include "../src/sheet_codes.h"
@@ -454,6 +454,112 @@ char const sheet_gcse_know[] =   /* GCSE Higher, not on the sheet: AQA 8300 spec
     "=Sphere: surface area=4" PI "r" SQ ", volume=" F "4" N "3" N PI "r" P "3" N "\0"
     "=Constant acceleration: v=u+at, s=ut+" HALF "at" SQ ", v" SQ "=u" SQ "+2as\0";
 
+/* OCR A's and OCR B (MEI)'s booklets: printed on pages 2 and 3 of every question paper, checked against H240/02 June 2023 and
+   H640/02 June 2023. The rows both print are one text here; what differs is in each sheet. */
+#define OCR_SERIES \
+    "#Arithmetic series\0" \
+    "bS" SN "=" HALF "n(a+l)=" HALF "n{2a+(n" M "1)d}\0" \
+    "#Geometric series\0" \
+    "cS" SN "=" F "a(1" M "r" P "n" N ")" N "1" M "r" N "\0" \
+    "cS" INF "=" F "a" N "1" M "r" N " for " AB "r" N "<1\0" \
+    "#Binomial series\0" \
+    "a(a+b)" P "n" N "=a" P "n" N "+nC1 a" P "n" M "1" N "b+nC2 a" P "n" M "2" N "b" SQ "+" DOTS "+nCr a" P "n" M "r" N "b" P "r" N "+" DOTS "+b" P "n" N "\0" \
+    "awhere nCr=" F "n!" N "r!(n" M "r)!" N " and n is a positive whole number\0" \
+    "a(1+x)" P "n" N "=1+nx+" F "n(n" M "1)" N "2!" N "x" SQ "+" DOTS "+" F "n(n" M "1)" DOTS "(n" M "r+1)" N "r!" N "x" P "r" N "+" DOTS " for " AB "x" N "<1, n real\0" \
+    "#Differentiation\0" \
+    "=f(x)\tf'(x)\0" \
+    "=tan kx\tk sec" SQ "kx\0" \
+    "=sec x\tsec x tan x\0" \
+    "=cot x\t" NG "cosec" SQ "x\0" \
+    "=cosec x\t" NG "cosec x cot x\0" \
+    "=Quotient rule y=" F "u" N "v" N ", " F "dy" N "dx" N "=" F "v" F "du" N "dx" N M "u" F "dv" N "dx" N N "v" SQ N "\0" \
+    "#Differentiation from first principles\0" \
+    "=f'(x)=lim " F "f(x+h)" M "f(x)" N "h" N " as h" TO "0\0" \
+    "#Integration\0" \
+    "=" INT F "f'(x)" N "f(x)" N "dx=ln" AB "f(x)" N "+c\0" \
+    "=" INT "f'(x)(f(x))" P "n" N "dx=" F "1" N "n+1" N "(f(x))" P "n+1" N "+c\0" \
+    "e" INT "u" F "dv" N "dx" N "dx=uv" M INT "v" F "du" N "dx" N "dx\0" \
+    "#Small angle approximations\0" \
+    "=sin " TH APX TH ",  cos " TH APX "1" M F TH SQ N "2" N ",  tan " TH APX TH "\0" \
+    "=where " TH " is measured in radians\0" \
+    "#Trigonometric identities\0" \
+    "usin(A" PM "B)=sin A cos B" PM "cos A sin B\0" \
+    "ucos(A" PM "B)=cos A cos B" MP "sin A sin B\0" \
+    "utan(A" PM "B)=" F "tan A" PM "tan B" N "1" MP "tan A tan B" N "\0" \
+    "ufor A" PM "B" NE "(k+" HALF ")" PI "\0" \
+    "#Numerical methods\0" \
+    "gThe trapezium rule:\0" \
+    "g" IG "y" N "a" N "b" N "\0" \
+    "g" APX HALF "h{(y" S0 "+y" SN ")+2(y" S1 "+y" S2 "+" DOTS "+y" SN SMI S1 ")}\0" \
+    "gwhere h=" F "b" M "a" N "n" N "\0" \
+    "fThe Newton-Raphson iteration for solving f(x)=0:\0" \
+    "fx" SN SPL S1 "=x" SN M F "f(x" SN ")" N "f'(x" SN ")" N "\0" \
+    "#Probability\0" \
+    "iP(A" CUP "B)=P(A)+P(B)" M "P(A" CAP "B)\0" \
+    "iP(A" CAP "B)=P(A)P(B|A)=P(B)P(A|B)\0" \
+    "iP(A|B)=" F "P(A" CAP "B)" N "P(B)" N "\0"
+#define OCR_MEAN_TEST \
+    "#Test for the mean of a Normal\0" \
+    "kIf X~N(" MU ", " SG SQ ") then " XB "~N(" MU ", " F SG SQ N "n" N ")\0" \
+    "k" F XB M MU N F SG N R "n" N N N " ~ N(0, 1)\0"
+#define OCR_KINEMATICS \
+    "#Kinematics\0" \
+    "=Motion in a straight line:\0" \
+    "hv=u+at\0" \
+    "hs=ut+" HALF "at" SQ "\0" \
+    "hs=" HALF "(u+v)t\0" \
+    "hv" SQ "=u" SQ "+2as\0" \
+    "hs=vt" M HALF "at" SQ "\0" \
+    "=Motion in two dimensions, with vectors:\0" \
+    "hv=u+at\0" \
+    "hs=ut+" HALF "at" SQ "\0" \
+    "hs=" HALF "(u+v)t\0" \
+    "hs=vt" M HALF "at" SQ "\0"
+
+char const sheet_ocr_book[] =      /* OCR A Level Mathematics A (H240) */
+    OCR_SERIES
+    "#Standard deviation\0"
+    "=" R F SUM "(x" M XB ")" SQ N "n" N N "=" R F SUM "x" SQ N "n" N M XB SQ N "\0"
+    "=" R F SUM "f(x" M XB ")" SQ N SUM "f" N N "=" R F SUM "fx" SQ N SUM "f" N M XB SQ N "\0"
+    "#The binomial distribution\0"
+    "jIf X~B(n, p):\0"
+    "jP(X=x)=nCx p" P "x" N "(1" M "p)" P "n" M "x" N "\0"
+    "jMean np, variance np(1" M "p)\0"
+    OCR_MEAN_TEST
+    "#Normal percentage points\0"
+    "=Z~N(0, 1): the z with P(Z" LE "z)=p\0"
+    "=p\tz\0"
+    "t0.75\t0.674\0"
+    "t0.90\t1.282\0"
+    "t0.95\t1.645\0"
+    "t0.975\t1.960\0"
+    "t0.99\t2.326\0"
+    "t0.995\t2.576\0"
+    "t0.9975\t2.807\0"
+    "t0.999\t3.090\0"
+    "t0.9995\t3.291\0"
+    OCR_KINEMATICS;
+
+char const sheet_mei_book[] =      /* OCR A Level Mathematics B (MEI) (H640) */
+    OCR_SERIES
+    "#Sample variance\0"
+    "=s" SQ "=" F "Sxx" N "n" M "1" N "\0"
+    "=Sxx=" SUM "(x" M XB ")" SQ "=" SUM "x" SQ M F "(" SUM "x)" SQ N "n" N "=" SUM "x" SQ M "n" XB SQ "\0"
+    "=Standard deviation, s=" R "variance" N "\0"
+    "#The binomial distribution\0"
+    "jIf X~B(n, p):\0"
+    "jP(X=r)=nCr p" P "r" N "q" P "n" M "r" N ", where q=1" M "p\0"
+    "jMean of X is np\0"
+    OCR_MEAN_TEST
+    "#Normal percentage points\0"
+    "=Two tails together p%, each " HALF "p%: P(" AB "Z" N ">z)=p%\0"
+    "=p\tz\0"
+    "t10\t1.645\0"
+    "t5\t1.960\0"
+    "t2\t2.326\0"
+    "t1\t2.576\0"
+    OCR_KINEMATICS;
+
 /* the order board.h's SH_* number them in (each ends with an empty row: the literal's own 0) */
 #include <stdio.h>
 int main(void)
@@ -461,5 +567,6 @@ int main(void)
 #define OUT(s) fwrite(s, 1, sizeof s, stdout)
     OUT(sheet_book); OUT(sheet_know); OUT(sheet_gcse); OUT(sheet_edx); OUT(table_norm); OUT(table_pmcc); OUT(table_rand);
     OUT(sheet_lds); OUT(sheet_words); OUT(sheet_gcse_know);
+    OUT(sheet_ocr_book); OUT(sheet_mei_book);
     return 0;
 }

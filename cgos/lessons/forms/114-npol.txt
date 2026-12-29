@@ -1,0 +1,5 @@
+form: XS_NPOL
+ask: f is 1, 3, 7 at x = 0, 1, 2.
+ask: Find the quadratic through these points.
+keys: DOWN [0,1,2] EXE [1,3,7] EXE NEXTTAB
+see: x²+x+1

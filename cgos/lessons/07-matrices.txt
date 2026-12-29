@@ -1,0 +1,19 @@
+title: Multiply Matrices
+find: matrices, matrix, multiply matrices, matrix multiplication
+ask: A = [1 2; 3 4], B = [2 0; 1 3].
+ask: Find AB.
+see: 10
+
+HOME:Calculate | Open Calculate
+NEXTTAB*2 | The Matrix tab
+OK 2 EXE 2 EXE EXE | Mat A: 2 rows, 2 columns
+1 EXE 2 EXE 3 EXE 4 EXE | A, row by row
+BACK DOWN | Mat B
+OK 2 EXE 2 EXE EXE | 2 rows, 2 columns
+2 EXE 0 EXE 1 EXE 3 EXE | B, row by row
+BACK NEXTTAB | Back to Calculation
+VARIABLE 4 1 | Mat A
+MUL | times
+VARIABLE 4 2 | Mat B
+EXE | Work it out
+| AB = [4 6; 10 12]

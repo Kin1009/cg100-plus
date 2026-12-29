@@ -1,0 +1,6 @@
+form: XS_TRIG
+ask: Solve 2cos x = 1
+ask: for x from 0° to 360°.
+keys: [2cosx)=1] EXE NEXTTAB
+see: 60
+see: 300

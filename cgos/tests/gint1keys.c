@@ -59,11 +59,13 @@ static int next_down(int ms)
 static int gap;                 /* V200TEAR: ms from the scan to the sleep, once */
 void cg_idle_for(int ms)
 {
-    extern bool key_all_up;
+    extern bool key_all_up, key_unseen(void);
     now_ms += (uint32_t)gap;
     gap = 0;
     bool down = held_at(now_ms), armed;
     key_all_up = !down;
+    cg_remote_poll();                           /* (the matrix as it is now) */
+    if(down && key_unseen()) return;
     ms = cg_idle_plan(&kw, ms, down, true, false, false, TICK, CG_CLOCK_DROP_MS, &armed);
     if(ms <= 0) return;
     wakes++;
@@ -148,6 +150,25 @@ int main(void)
         gap = 1;
         k = key_wait();
         OUT("again", k);
+
+        /* V210LAND: EXE pressed just between the scan and the sleep; then 5 while EXE is held, the same */
+        start(m, st, 0);
+        press(K_EXE, 900, 1000);
+        press(K_5, 950, 1050);
+        now_ms = 899;
+        gap = 1;
+        k = key_wait();
+        OUT("between", k);
+        now_ms = 949;
+        gap = 1;
+        k = key_wait();
+        OUT("between2", k);
+        /* ... and a program that only idles, a key down that nobody scans, still sleeps */
+        start(m, st, 0);
+        press(K_EXE, 5, 2000);
+        now_ms = 10;
+        for(int i = 0; i < 10; i++) cg_idle();
+        printf("idles mode=%s at=%u wakes=%d\n", modes[m], now_ms, wakes);
 
         /* key_wait_timeout ends exactly at its time */
         start(m, st, 0);

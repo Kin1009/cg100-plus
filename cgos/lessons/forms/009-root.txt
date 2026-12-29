@@ -1,0 +1,5 @@
+form: XS_ROOT
+ask: x³ - 2x - 5 = 0 has a root from 2 to 3.
+ask: Use Newton-Raphson from 2 to find it.
+keys: [x^3-2x-5] EXE 2 EXE 3 EXE DOWN*2 2 EXE NEXTTAB
+see: 2.0945514

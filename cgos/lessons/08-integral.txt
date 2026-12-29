@@ -1,0 +1,15 @@
+title: Definite Integral
+find: definite integral, integral, integrate, integration
+ask: Find the integral of x²
+ask: from x = 0 to x = 3.
+see: 9
+
+HOME:Calculate | Open Calculate
+CATALOG | The list of functions
+DOWN OK | Function Analysis
+3 | Integration
+XTT SQUARE | What to integrate: x²
+RIGHT 0 | From 0
+RIGHT 3 | To 3
+EXE | Work it out
+| The integral is 9

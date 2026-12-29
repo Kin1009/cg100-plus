@@ -4,11 +4,11 @@ express integral	integrate()  Integral \xe6\xbb	Partial Fractions  Question
 evaluate the model	Exponential Model  Question	linmodel()  Linearise a Model	Model: a Formula Given  Question	Assumptions, Comment on a Model	Further: Goodness of Fit, \xe6V\xe5\xc2
 contradiction	Proof, Counter Example  Question
 maximum occurs	Stationary Points  Question	FMax(,,)  Function Maximum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points
-area rhombus	Points: Parallel, Which Shape?	Vectors: Points A, B, C  Question	Area  Equation	vtri()  Triangle From Vectors	Area Between  Question
+area rhombus	Points: Parallel, Which Shape?	Vectors: Points A, B, C  Question	Area Between  Question	vtri()  Triangle From Vectors	Triangle: Sine, Cosine Rule
 rate	derates()  Form DE: Linked Rates	Connected Rates of Change	Model: a Formula Given  Question	Further: dx/dt and dy/dt	Further: Poisson Distribution
-verify intersect	verify()  Verify Identity	Lines and Points  Equation	Simultaneous (Curves)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
+verify intersect	verify()  Verify Identity	Lines and Points  Equation	Check My Working  TOOLS	Further: Three Planes  Question	Further: 3D Lines and Planes
 first term common difference	Arithmetic Series  Formula Solver
-solve sin	Trig Solve  Equation	Trig Equation  Question
+solve sin	Trig Equation  Question
 minimum surface area	Largest or Smallest: Area, Volume
 coordinate axes	Lines and Points  Equation
 sequence of terms	Arithmetic Series  Formula Solver	Geometric Series  Formula Solver	Sequence Behaviour  Recursion	Further: Induction, Sequence	Further: Recurrence Relation
@@ -30,14 +30,14 @@ three terms geometric	Geometric Series  Formula Solver
 linear relationship	linmodel()  Linearise a Model	simult()  Simultaneous Equations	Simultaneous  Equation	Further: Differential Equation	Further: Factorise a Determinant
 use model	Exponential Model  Question	linmodel()  Linearise a Model	Model: a Formula Given  Question	Integration by Substitution	Assumptions, Comment on a Model
 prove odd	Proof, Counter Example  Question
-suitable interval	Trig Solve  Equation	Sign Change  Equation	fnrange()  Domain and Range	Trig Equation  Question	Root: Sign Change, Iteration
+suitable interval	Trig Equation  Question	Sign Change  Equation	fnrange()  Domain and Range	Root: Sign Change, Iteration	Further: Root by Iteration
 roots of equation	solve()  Solve Exact	pcart()  Parametric to Cartesian	SolveN()  Solve Equation (SolveN)	Tangent to y=f(x)	Discriminant: How Many Roots
 passes through	Circle: Centre, Radius, Points	vplane()  Plane Through 3 Points	circle3()  Circle Through 3 Points	Further: Polynomial by Points	Further: Horizontal Circle
 dy dx	diff()  dy/dx: Differentiate	dsolve()  Solve dy/dx = ...	implicit()  Implicit dy/dx	paramdiff()  Parametric dy/dx	gradpt()  Point With Gradient k
 maximum sum	Stationary Points  Question	Mean, SD from sums	sumseries()  Series Sum	Arithmetic Series  Formula Solver	Geometric Series  Formula Solver
 inversely proportional	Normal Distribution  Question	inverse()  Inverse Function	minv()  Inverse (Letters)	deprop()  Form DE: Proportional	Inverse Binomial Cumulative Dist
 range of values	fnrange()  Domain and Range	inverse()  Inverse Function	compose()  Composite gf(x)	pcart()  Parametric to Cartesian	Range  Graph Solve
-integration	integrate()  Integral \xe6\xbb	By Parts  Integration	By Substitution  Integration	\xe6\xbb(,,)  Integration (\xe6\xbb)	parea()  Parametric Area
+integration	integrate()  Integral \xe6\xbb	Show Me: Definite Integral	By Parts  Integration	By Substitution  Integration	\xe6\xbb(,,)  Integration (\xe6\xbb)
 factor constant	Factor Theorem  Question
 decreasing	Stationary Points  Question	Sequence Behaviour  Recursion	Connected Rates of Change
 intersects distinct	Lines and Points  Equation	Discriminant: How Many Roots	Simultaneous (Curves)  Equation	Further: Three Planes  Question	Further: 3D Lines and Planes
@@ -112,7 +112,7 @@ continuity correction	Further: Association, \xe6V\xe5\xc2 Test
 heathrow
 extrapolation	Assumptions, Comment on a Model	Further: Ratio of Differences	Further: Estimate from a Line
 take logs	log()	logcombine()  Combine Logs	linmodel()  Linearise a Model	Exponential Model  Question	Equation with Logs  Question
-separate variables	Differential Equation  Question	Differential Equation  Equation
+separate variables	Differential Equation  Question
 binomial series	Binomial Distribution  Question	Binomial  Expansions	Binomial  Distribution	seriesx()  Series: Known Results	Binomial Cumulative Dist
 solve inequality	solve()  Solve Exact	Circle, Inequality  Function tab	Inequalities Drawn  Graph	Further: Inequality, |f(x)|
 parachutist
@@ -145,11 +145,11 @@ solve	solve()  Solve Exact	Solve(,)	SolveN()  Solve Equation (SolveN)	Solver  Eq
 range	fnrange()  Domain and Range	inverse()  Inverse Function	compose()  Composite gf(x)	pcart()  Parametric to Cartesian	Range  Graph Solve
 parallel	Lines and Points  Equation	Forces as Vectors: F=ma  Question	Points: Parallel, Which Shape?	Further: Matrices  Question	Further: 3D Lines and Planes
 speed	Speed of light  Constants	Animation Speed	Power Mode  Power Properties	Constant Acceleration  Question	Velocity-Time Graph  Question
-maximum	FMax(,,)  Function Maximum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points	Stationary Points  Question
+maximum	FMax(,,)  Function Maximum	Show Me: Maximum and Minimum	maxX  X-Data Maximum	maxY  Y-Data Maximum	statpts()  Stationary Points
 test	Hypothesis Test	Binomial Test  Statistics	1-Sample Z Test  Statistics	binomtest()  Binomial Test	Binomial Hypothesis Test
 assumption	Assumptions, Comment on a Model	Further: Explain, Mechanics	Binomial  Distribution	Further: Explain, Comment
 venn diagram	Venn Diagram: Three Sets	\xe6\xc4 \xe6\xc3 ' |  Venn symbols
 two way table	Two-Way Table: Probability
 coefficient of friction	Forces on a Slope, or Flat	Further: Work and Energy	Further: Blocks, String and Pulley	Further: Rod or Prism, Rough Wall	Further: Rod, Peg or Hinge
 car on a rough road	Forces on a Slope, or Flat	pcart()  Parametric to Cartesian	Connected Particles: Pulley	Further: Horizontal Circle	Large Data Set: Cars  Question
-shaded region	Area  Equation	Area Between  Question	Further: Argand Diagram, Loci
+shaded region	Area Between  Question	Further: Argand Diagram, Loci

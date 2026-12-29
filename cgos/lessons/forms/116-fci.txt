@@ -1,0 +1,6 @@
+form: XS_FCI
+ask: A sample of 25 from a Normal population has
+ask: mean 52 and SD 4. Find a 95% confidence
+ask: interval for the mean.
+keys: DOWN*2 25 EXE 52 EXE 4 EXE NEXTTAB
+see: 50.349<μ<53.651

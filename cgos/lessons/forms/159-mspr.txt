@@ -1,0 +1,6 @@
+form: XS_MSPR
+ask: 3 kg hangs from an elastic string, modulus
+ask: 40 N, natural length 2 m.
+ask: Find the extension.
+keys: 40 EXE 2 EXE 3 EXE NEXTTAB
+see: 1.47

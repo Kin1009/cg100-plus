@@ -1,0 +1,6 @@
+form: XS_SVAR
+ask: A sample of 11 has s² = 8. Test at 5%
+ask: whether the variance is more than 4.
+keys: EXE OK EXE 11 EXE 8 EXE 4 EXE EXE DOWN OK 5 EXE NEXTTAB
+see: 20
+see: 18.3

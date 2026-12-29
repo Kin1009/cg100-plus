@@ -357,7 +357,7 @@ static bool lin_function(expr_t const *e)
     if(e->n == 1) return e->it[0].kind == IT_SQRT;
     for(int i = 0; i < e->n; i++) {
         char t[96] = ")";
-        expr_t one = { 1, 1, &e->it[i], NULL, 0, false };
+        expr_t one = { 1, 1, &e->it[i], NULL, 0, false, 0 };
         if(e->it[i].kind != IT_CHAR) { if(!i) return false; continue; }
         if(e->it[i].code != ')') m2_to_linear(&one, t, sizeof t);
         int l = (int)strlen(t);
@@ -395,7 +395,7 @@ static int lin(expr_t const *e, char *out, int n, int size)
         }
         else {
             /* one item at a time through math2d's own line form */
-            expr_t one = { 1, 1, (item_t *)it, NULL, 0, false };
+            expr_t one = { 1, 1, (item_t *)it, NULL, 0, false, 0 };
             char t[96];
             m2_to_linear(&one, t, sizeof t);
             /* (measured: a leading minus is the shorter negative sign) */
@@ -445,6 +445,7 @@ static expr_t *row_expr(row_t r) { return r.part ? rc_seq[r.seq].init[r.part - 1
 void rc_tabs(int which)
 {
     dsubimage(FR_X, FR_Y + at_bottom(193), &img_recur_tabs, 0, 23 * which, 384, 23, DIMAGE_NONE);
+    theme_tabbar();
     if(FR_DR) os_strip_rows(at_bottom(193), &img_recur_tabs, 23 * which, 23, OS_SPLIT);
 }
 

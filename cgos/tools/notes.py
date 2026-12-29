@@ -8,6 +8,7 @@
          --notes FOLDER    other notes than cgos/notes (more than one: again); --sizes: what each topic takes
          --board edexcel   as that board's students see it (without: every board the note has, one after the other)
          --theme OLED      the picture in that theme
+         --letters large   ... and in those letters (small, normal, large: Text Size in TOOLS)
          --cover           the picture with the answers covered
          --no-picture      only the check
          --out DIR         where the pictures go (without: cgos/notes/build/)
@@ -23,8 +24,9 @@ NOTES = os.path.join(CGOS, 'notes')
 SIM = os.environ.get('CG_SIM') or os.path.join(CGOS, 'sim', 'build', 'sim')
 BOARDS = ['aqa', 'edexcel', 'ocr', 'mei']
 # a subject's folder (its key in src/subject.c) and the boards it has
-SUBJECTS = {'maths': ['aqa', 'edexcel'], 'further': ['aqa', 'edexcel', 'ocr', 'mei'], 'biology': ['aqa'], 'chemistry': ['aqa'],
-            'physics': ['aqa'], 'computing': ['aqa'], 'gcse': ['aqa', 'edexcel']}
+SUBJECTS = {'maths': ['aqa', 'edexcel', 'ocr', 'mei'], 'further': ['aqa', 'edexcel', 'ocr', 'mei'], 'biology': ['aqa'], 'chemistry': ['aqa'],
+            'physics': ['aqa'], 'computing': ['aqa'], 'gcse': ['aqa', 'edexcel'],
+            'gcsebio': ['aqa'], 'gcsechem': ['aqa'], 'gcsephys': ['aqa']}
 KINDS = ('note', 'form', 'solve', 'practise', 'show', 'search')
 
 
@@ -59,7 +61,8 @@ class Note:
                 self.wrong.append('boards: %s has no board "%s"' % (self.subject, b))
         self.boards = [b for b in self.boards if b in has] or has
         self.ref = self.by_board('ref')
-        self.group = self.by_board('group')
+        # (the board's own letter or number, "B: Algebra" or "2 Algebra", is not the row's: the calculator puts the row's in a circle)
+        self.group = {b: re.sub(r'^([A-Z]:|\d+) +(?=[A-Z])', '', g) for b, g in self.by_board('group').items()}
 
     def bad(self, i, what):
         self.wrong.append('line %d: %s' % (i + 1, what))
@@ -116,10 +119,16 @@ class Note:
         return [r[3:].strip() for r in self.lines if r.startswith('## ')]
 
 
+LETTERS = {'small': '0', 'normal': '1', 'large': '2'}
+letters = None              # --letters
+
+
 def sim(text_path, title, shot, more=None):
     env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}       # (tests/run.sh sets some for the other suites)
     env.update(SIM_APP='note', SIM_NOTE=text_path, SIM_NOTETITLE=title, SIM_NOTESHOT=shot)
     env['SIM_FULL'] = '1'                   # the whole panel, as the calculator shows CG100+
+    if letters:
+        env['SIM_TEXTSIZE'] = LETTERS[letters]
     env.update(more or {})
     env = {k: v for k, v in env.items() if v is not None}
     return subprocess.run([SIM], env=env, capture_output=True, timeout=60)
@@ -205,6 +214,68 @@ def strange(text):
     return [c for c, l in zip(cs, rows) if l.split('|')[0] in ('3f', 'd8', '') or c == 'ᶿ' or full_size(c, l.split('|')[0])]          # (d8: Casio's box for what it has no picture for)
 
 
+# Maths that is typed out where it should be drawn (docs/NOTES.md, "Maths is drawn"): only a WARNING, so rather one too few than one too many
+UNITS = set('m s kg g mg cm mm km nm dm ml l h hr min day year yr mol n j k a v w pa hz t rad c ev mev gev kj kw kwh kpa mpa mv ma mj ms ns ps px b kb mb gb bit bits byte bytes mph tesla ohm °c mm³ cfu'.split())
+PROSE = {'i/o', 'n/a', 'r/w', 'w/v', 'm/z'}
+RAISED = '⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ᵃᵇᶜᵈᵉᶠᵏᵐⁿᵖʳˢᵗˣʸᶻᶿ'
+
+
+def typed_maths(line, code=False):
+    """what is typed-out maths in a line of a note, as a few words, or None. code: a subject where = is also a program's"""
+    if line.startswith(('find:', '#', '@', '`')) or re.match(r'^\[[^\]]*\]\(.*\)\s*$', line):
+        return None
+    for part in line.split('|') if line.startswith('|') else [line]:
+        t = re.sub(r'\$\$?[^$]*\$\$?', ' ¤ ', part).replace('**', '')
+        m = re.search(r'[∫∑√∛∏]', t)
+        if m:
+            return 'a %s outside $' % m[0]
+        m = re.search(r'[½⅓⅔¼¾⅕⅙⅛](?=[A-Za-zα-ωΑ-Ω(])(?![A-Z][a-z]?[₀-₉])', t)       # (not ½O₂)
+        if m:
+            return t[m.start():].split()[0]
+        for m in re.finditer(r'([\w)\]°]*)([%s]+)' % RAISED, t):
+            base, up = m[1], m[2]
+            unit = re.sub(r'^[\d.]+', '', base).lower() in UNITS or base.endswith('10')
+            if (len(up) == 1 and up in '⁰¹²³⁴⁵⁶⁷⁸⁹') or up[-1] in '⁺⁻' or (up[0] == '⁻' and unit) or not base:
+                continue                    # (x², an ion, s⁻¹, 10⁻³)
+            return m[0]
+        for m in re.finditer(r"([\w'.²³⁴°]+|[)\]])\s?/\s?(-?[\w'²³⁴°]+|[(\[])", t):
+            a, b = m[1], m[2]
+            word = lambda x: re.fullmatch(r"[A-Za-z']{3,}\.?", x) or re.fullmatch(r'[A-Z]{2,}', x)
+            unit = lambda x: re.sub(r'[²³⁴]|^[\d.]+', '', x).lower() in UNITS or not re.sub(r'^[\d.]+', '', x)
+            if (word(a) and not b == '(') or word(b) or (a + '/' + b).lower() in PROSE or unit(b) and (unit(a) or ' /' in m[0] or a in ')]'):
+                continue                    # (and/or, m/s, 27/12, t / s)
+            if re.match(r"\s?/", t[m.end():]):
+                continue                    # (a/b/c: choices)
+            return m[0] + re.match(r'\S*', t[m.end():])[0]
+        # x = 3, y = −2, f(2) = 1, y = f(x) are values, not maths to follow. What is left is: a = b = c, or two steps in one line
+        steps = lambda x: len(re.findall(r'(?<![<>=!:])=(?!=)', x))
+        left = steps(re.sub(r'[\w%₀-₉¤]+(?:\([^()=]*\))? *= ?[−-]?(?:[\d.]+|[A-Za-zα-ω](?:\([a-zα-ω]\)|(?![\w(])))(?! ?[(×÷+−/*√^\d²³=-])|[A-Za-z%]{4,} = [A-Za-z%]{4,}', '', t))
+        if not code and (left > 1 or (left and steps(t) > 2)):
+            return 'more than one = in a line: a line a step'
+    return None
+
+
+def drawn_oddly(line):
+    """a formula that can be read but is drawn as another one (docs/NOTES.md, "Maths is drawn"), as a few words, or None"""
+    for f in re.findall(r'\$\$?([^$]+)\$', line):
+        f = f.replace('\\|', '|')
+        m = re.search(r'/((?:[\w.]+|\[[^\[\]]*\]|\w*\([^()]*(?:\([^()]*\)[^()]*)*\))(?:\^(?:\w+|\([^()]*\)))? ?"[^"]*"|\d[\d.]*(?:[A-Za-zα-ωΑ-Ω√]\w*|\())', f)
+        if m:
+            return '/%s is all under the line: * after the fraction, or brackets round what is below' % m[1]
+        bars = f.split('|')
+        if len(bars) % 2 and any('/' in b for b in bars[1::2]):
+            return 'a fraction between | signs: write abs(a/b)'
+        m = re.search(r'[\d)]\*\d[\d.]*', f)
+        if m:
+            return '%s has no sign between the two numbers: write ×' % m[0]
+        m = re.search(r'("[^"]* "|\blim_\((?:[^()]|\([^()]*\))*\)) ?(?:[\w.∞]+|\w*\((?:[^()]|\([^()]*\))*\))(?:\^(?:\w+|\([^()]*\)))?/', f)
+        if m:
+            return '%s is all above the line: * after words, brackets round the fraction after lim' % m[0][:-1]
+        if re.search(r'root\([^,()]*[+\-−][^,()]*,\d+\)', f):
+            return 'the index of a root comes first: root(3,x)'
+    return None
+
+
 def words(text):
     """the note's words alone, for its length"""
     t = re.sub(r'```.*?\n```', '', text, flags=re.S)
@@ -225,6 +296,12 @@ def check(path, args):
                 if c in re.sub(r'\$\$?[^$]*\$\$?', '', r):
                     n.bad(n.first + i, 'the calculator shows this letter without %s: write it as maths, $bar(x)$ $dot(x)$ $ddot(x)$' % name)
                     break
+            m = typed_maths(r, n.subject == 'computing')
+            if m:
+                n.warn.append('line %d: maths typed out: %s' % (n.first + i + 1, m))
+            m = drawn_oddly(r)
+            if m:
+                n.warn.append('line %d: maths drawn as something else: %s' % (n.first + i + 1, m))
             for m in re.finditer(r'^\[[^\]]*\]\((.*)\)\s*$', r):
                 w = link_wrong(n, m[1])
                 if w:
@@ -254,7 +331,8 @@ def check(path, args):
 def pages(n, board, text, at, args, out):
     os.makedirs(args.out, exist_ok=True)
     base = os.path.join(args.out, n.subject + '-' + os.path.splitext(os.path.basename(n.path))[0] + ('-' + board if board else '')
-                        + ('-' + args.theme.replace(' ', '') if args.theme else '') + ('-cover' if args.cover else ''))
+                        + ('-' + args.theme.replace(' ', '') if args.theme else '') + ('-cover' if args.cover else '')
+                        + ('-' + letters if letters else ''))
     tmp = base + '.txt'
     with open(tmp, 'w', encoding='utf-8') as f:
         f.write(text)
@@ -265,11 +343,13 @@ def pages(n, board, text, at, args, out):
         k = raw[:byte].count(b'\n')
         return at[k] + 1 if k < len(at) else 0
     r = sim(tmp, title, '-1')
-    high, view, step, blocks, heads = 0, 1, 1, [], []
+    high, view, blocks, heads, starts = 0, 1, [], [], []
     for l in r.stderr.decode('utf-8', 'replace').split('\n'):
         w = l.split()
         if l.startswith('NOTE '):
-            high, view, step = int(w[4]), int(w[6]), int(w[8])
+            high, view = int(w[4]), int(w[6])
+        elif l.startswith('PAGE '):
+            starts.append(int(w[1]))
         elif l.startswith('BLOCK '):
             blocks.append((int(w[1]), int(w[3]), int(w[5]), int(w[7])))
         elif l.startswith('HEAD '):
@@ -303,12 +383,7 @@ def pages(n, board, text, at, args, out):
         more['SIM_THEME'] = args.theme
     if args.cover:
         more['SIM_NOTECOVER'] = '1'
-    shots, y = [], 0
-    while True:                             # a screen at a time, one line of the last kept
-        shots.append(('%d' % y, 'screen %d' % (len(shots) + 1)))
-        if y + view >= high:
-            break
-        y = min(y + view - step, high - view)
+    shots = [('%d' % y, 'screen %d' % (i + 1)) for i, y in enumerate(starts)]          # as RIGHT turns the pages
     for row, yy, bh, s in blocks:
         for k in range(s):
             shots.append(('%d %d %d' % (yy, row, k), 'drawing at line %d, step %d' % (line_of_row(r, row, line_of), k + 1)))
@@ -339,9 +414,9 @@ def line_of_row(r, row, line_of):
 # src/notes.c reads it.
 
 FILES = {'maths': '.CGNMATHS.CGP', 'further': '.CGNFURTH.CGP', 'biology': '.CGNBIO.CGP', 'chemistry': '.CGNCHEM.CGP', 'physics': '.CGNPHYS.CGP',
-         'computing': '.CGNCS.CGP', 'gcse': '.CGNGCSE.CGP'}
+         'computing': '.CGNCS.CGP', 'gcse': '.CGNGCSE.CGP', 'gcsebio': '.CGNGBIO.CGP', 'gcsechem': '.CGNGCHEM.CGP', 'gcsephys': '.CGNGPHYS.CGP'}
 TITLES = {'maths': 'A-level Maths', 'further': 'Further Maths', 'biology': 'Biology', 'chemistry': 'Chemistry', 'physics': 'Physics',
-          'computing': 'Computer Science', 'gcse': 'GCSE Maths'}
+          'computing': 'Computer Science', 'gcse': 'GCSE Maths', 'gcsebio': 'GCSE Biology', 'gcsechem': 'GCSE Chemistry', 'gcsephys': 'GCSE Physics'}
 VERSION = '1'
 BLOCK = 24576           # texts are packed so many bytes at a time: a topic opens in a few ms, and they pack nearly as well as all together
 # what an entry of the search words says about its place: the last three bits of a posting
@@ -398,13 +473,17 @@ def tokens(text, pairs=False):
     return [w for w in re.findall(r'[a-z0-9]+', t) if len(w) > 1 and len(w) < 32]
 
 
-def raw_names():
-    """a form's or a type's name as people type it: as the calculator has it"""
-    r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+def raw_names(said=None):
+    """a form's or a type's name as people type it: as the calculator has it. said: what the simulator said (tools/notes-files.py)"""
+    if said is None:
+        r = subprocess.run([SIM], env=dict(os.environ, SIM_APP='note', SIM_NOTE='-names'), capture_output=True, timeout=60)
+        said = r.stdout
+        if not said:                    # (without the names every link to a form would be left out)
+            sys.exit('notes.py: the simulator does not say the names of the forms: ' + r.stderr.decode(errors='replace')[-300:])
     sys.path.insert(0, HERE)
     import langpack
     out = {}
-    for l in r.stdout.split(b'\n'):
+    for l in said.split(b'\n'):
         k, _, n = l.split(b'\t')[0].partition(b' ')
         out.setdefault((k.decode('latin-1'), typed(n)), n)
     return out
@@ -413,6 +492,18 @@ def raw_names():
 def ref_key(ref):
     """0.1 first, 3.6.1.10 behind 3.6.1.9, A10 behind A9"""
     return [(0, int(p), '') if p.isdigit() else (1, 0, p) for p in re.findall(r'\d+|[^\d.]+', ref)]
+
+
+# H640's topics as its specification has them: they are not in the order of their letters, and three letters begin twice
+MEI = 'Mp1 Ma1 Mf1 MC1 Mg1 Ms1 Mt1 ME1 Mc1 Me1 Mv1 Mp21 MD1 Mu1 MR1 MH1 Mp31 Mk1 My1 MF1 Mn1 MF13'.split()
+
+
+def board_key(ref, subject, board):
+    m = re.match(r'(M[A-Za-z])(\d+)', ref) if (subject, board) == ('maths', 'mei') else None
+    if not m:
+        return ref_key(ref)
+    at = max((i for i, x in enumerate(MEI) if x[:2] == m[1] and int(x[2:]) <= int(m[2])), default=len(MEI))
+    return [(2, at, '')] + ref_key(ref)
 
 
 class Compiled:
@@ -476,7 +567,8 @@ class Compiled:
         while out and not out[-1].strip():
             size -= len(out.pop()) + 1
         self.data = b'\n'.join(out) + b'\n'
-        self.sections[0] = (0, lead[:90], self.mask)
+        if len(lead) > 90: lead = lead[:88].rsplit(' ', 1)[0].rstrip(' ,;:') + ' ...'        # (all of it slides past on the lit row: it ends at a word)
+        self.sections[0] = (0, lead, self.mask)
         for (s, w), v in list(self.words.items()):          # (LOCUS finds loci, MATRIX matrices)
             for x in PLURALS.get(w, ()):
                 self.words.setdefault((s, x), v)
@@ -531,7 +623,7 @@ def subject_file(subject, notes, all_refs, raw):
     # the texts, in the order of the first board: what lies together is alike
     def order(b):
         mine = [i for i, t in enumerate(topics) if b in t.n.boards]
-        return sorted(mine, key=lambda i: (ref_key(topics[i].n.ref.get(b, '')), i))
+        return sorted(mine, key=lambda i: (board_key(topics[i].n.ref.get(b, ''), subject, b), i))
     lie = order(has[0])
     lie += [i for i in range(len(topics)) if i not in lie]
     topics = [topics[i] for i in lie]
@@ -633,9 +725,9 @@ def offsets(packed):
     return out
 
 
-def build(out, folders, sizes):
+def build(out, folders, sizes, said=None):
     os.makedirs(out, exist_ok=True)
-    raw = raw_names()
+    raw = raw_names(said)
     subjects = {}
     for s in SUBJECTS:
         ns = [Note(os.path.join(d, s, f)) for d in folders if os.path.isdir(os.path.join(d, s)) for f in sorted(os.listdir(os.path.join(d, s))) if f.endswith('.md')]
@@ -788,12 +880,15 @@ def main():
     ap.add_argument('paths', nargs='+')
     ap.add_argument('--board', choices=BOARDS)
     ap.add_argument('--theme')
+    ap.add_argument('--letters', choices=LETTERS)
     ap.add_argument('--cover', action='store_true')
     ap.add_argument('--no-picture', action='store_true')
     ap.add_argument('--out', default=os.path.join(NOTES, 'build'))
     ap.add_argument('--notes', action='append')
     ap.add_argument('--sizes', action='store_true')
     args = ap.parse_args()
+    global letters
+    letters = args.letters
     if not os.path.exists(SIM):
         sys.exit('the simulator is not built: cgos/sim/build.sh')
     if args.what == 'build':

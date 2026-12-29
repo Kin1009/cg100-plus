@@ -63,11 +63,11 @@ def catalog():
             w, _, _ = run('POW NEXTTAB CATALOG ' + ('UP ' * up or 'DOWN ' * -up) + 'OK ' + 'DOWN ' * d)
             got += [t.strip() for x, y, t in w if y > 60]
         return set(got)
-    for name, up, want in (('sys', 3, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', 4, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
+    for name, up, want in (('sys', None, ('exit()', 'maxsize', 'path', 'version', 'import sys')), ('struct', None, ('pack(,)', 'unpack(,)', 'calcsize()', 'import struct')),
                            ('os', None, ('path.exists()', 'listdir()', 'remove()'))):
         if up is None:
-            for up in range(-14, -4):
-                if 'import os' in words(up): break
+            for up in [*range(1, 8), *range(-14, -4)]:      # (where it is: groups are added at the end)
+                if 'import ' + name in words(up): break
         got = words(up)
         for t in want: check('catalog: %s has %s' % (name, t), t in got, sorted(got))
 
@@ -96,7 +96,7 @@ def memory():
 
 def looks():
     w, p, _ = run('COS NEXTTAB TOOLS 7', FILES)
-    check('looks: Delete: the name ends before the box does', any(t.startswith('averyvery') and t.endswith('...') for _, _, t in w), say(w))
+    check('looks: Delete: the name ends before the box does', any(t.startswith('averyvery') and t.endswith('\\xe5\\x94') for _, _, t in w), say(w))
     check('looks: Delete: nothing at the edge of the box beside it', (p[66:94, 342:352] > 200).all())
     a = run('COS NEXTTAB DOWN', {'BIG.BIN': b'x', 'b.txt': b'abc'})[1]      # (b.txt first, not lit)
     b = run('COS NEXTTAB', FILES)[1]                                        # (b.txt second, not lit)

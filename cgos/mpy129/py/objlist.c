@@ -121,6 +121,9 @@ static mp_obj_t list_binary_op(mp_binary_op_t op, mp_obj_t lhs, mp_obj_t rhs) {
             return MP_OBJ_FROM_PTR(s);
         }
         case MP_BINARY_OP_INPLACE_ADD: {
+            if (mp_obj_get_type(rhs) == mpy129_np) { // (CG100+: a list += an array is an array, as numpy has it)
+                return MP_OBJ_NULL;
+            }
             list_extend(lhs, rhs);
             return lhs;
         }

@@ -50,7 +50,7 @@ cg_font(font_l    25x23 23)
 cg_font(font_mono 13x14 14)
 
 function(cg100_addin)
-  cmake_parse_arguments(A "" "TARGET;FILE;NAME;ICON_UNS;ICON_SEL;DEFLATE;ROM;ROM_K;SHARE_ROOM;PARTS_NOTE" "SOURCES;ASSETS;COLD;LATE;LATE_CODE;SHARE;HEAP;PARTS;PART_TABLES" ${ARGN})
+  cmake_parse_arguments(A "" "TARGET;FILE;NAME;ICON_UNS;ICON_SEL;DEFLATE;ROM;ROM_K;SHARE_ROOM;PARTS_NOTE" "SOURCES;ASSETS;COLD;LATE;LATE_CODE;SHARE;HEAP;PARTS;PART_TABLES;PART_INSIDE" ${ARGN})
   # V101TLB: lib/tlb (CGDoom's, GPL-2.0 only) is gone; lib/codemap.c and codemap.S do its job
   file(GLOB CG_LIB_SOURCES CONFIGURE_DEPENDS "${CG_LIB_DIR}/*.c" "${CG_LIB_DIR}/*.S")
   if(A_ASSETS)
@@ -102,7 +102,7 @@ function(cg100_addin)
   # V110FIN: COLD file ...: source files whose string literals the add-in holds deflated (coldlink.py), to save size; the
   # add-in says when they are unpacked (cgos/src/coldstr.c). DEFLATE: cgos/tools/deflate.py.
   # An add-in with any of this is copied to RAM: over 3 MiB it would run from flash, where the memory behind it is another
-  if(A_COLD)
+  if(A_COLD OR A_LATE)
     if(rom AND rom GREATER 3)
       message(FATAL_ERROR "COLD, LATE and PARTS are for an add-in that is copied to RAM (ROM 3 at most)")
     endif()
@@ -116,7 +116,9 @@ function(cg100_addin)
     endforeach()
     # V110G3D: and of every file that is link-time optimised (their literals come out of GCC's own units, so the listed
     # files may be too; the add-in unpacks before anything of theirs runs)
-    string(APPEND cold "\t\t*.ltrans.o(.rodata.str1.4 .rodata.*.str1.4)\n")
+    if(A_COLD)
+      string(APPEND cold "\t\t*.ltrans.o(.rodata.str1.4 .rodata.*.str1.4)\n")
+    endif()
     # LATE name=pattern[,pattern] ...: all the constants (tables and text) of the object files that match are packed on their own and
     # unpacked by the add-in when it first needs them (LATE(name), cgos/src/coldstr.h). Those files must not be
     # link-time optimised (their constants would come out of GCC's units) and take -fno-merge-constants (ld would move
@@ -136,10 +138,12 @@ function(cg100_addin)
     set(rest "")
     # PART_TABLES name ...: constants of a part that other files read. Those files must have the part open when they do (LATE,
     # src/coldstr.h): a closed part's addresses read as 0. Any other such use ends the build (coldlink.py)
+    # V210NUMPY: PART_INSIDE name=other ...: only the part other calls this one, so other is there whenever this one runs: it uses
+    # other's functions, constants and variables as they are, with no stubs in the add-in
     # V200CORE: PARTS FILE.CGP=name[,name] ...: these of LATE, constants and code, are not in the add-in: coldlink.py writes them to a
     # file of their own, and the add-in reads it when something calls one of their functions (docs/ARCHITECTURE.md, cgos/src/parts.h)
     set(part_names "")
-    set(part_note "\t/* PARTS_NOTE ${CMAKE_CURRENT_SOURCE_DIR}/${A_PARTS_NOTE} */\n\t/* PART_TABLES ${A_PART_TABLES} */\n")
+    set(part_note "\t/* PARTS_NOTE ${CMAKE_CURRENT_SOURCE_DIR}/${A_PARTS_NOTE} */\n\t/* PART_TABLES ${A_PART_TABLES} */\n\t/* PART_INSIDE ${A_PART_INSIDE} */\n")
     foreach(l ${A_PARTS})
       string(REGEX MATCH "^(\\.?[A-Z0-9]+\\.CGP)=([a-z,]+)$" ok "${l}")
       if(NOT ok)

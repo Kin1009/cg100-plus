@@ -1,0 +1,5 @@
+form: XS_MDIM
+ask: Check the dimensions of
+ask: T = 2π√(L/G).
+keys: [t=2] SHIFT 7 SQRT FRAC 'l DOWN 'g RIGHT RIGHT EXE EXE 'l EXE 't EXE EXE 'g EXE NEXTTAB
+see: Dimensionally consistent

@@ -49,8 +49,9 @@ for f in ../mpy/port.c ../mpy/mod*.c ../mpy/py/*.c; do echo "$f"; done | xargs -
     f=$1; o=$2; shift 2; exec "$@" -c "$f" -o "$o/objpy/$(basename "$f" .c).o"' sh {} "$O" $CC -w -O1 -g -DM2_HOST -DNDEBUG $HOST "$@" -I../mpy
 # PY129: ... and the + 's, 1.29 (its folders' names in the objects' names)
 rm -rf $O/objpy129; mkdir -p $O/objpy129
-(cd ../mpy129; ls *.c py/*.c extmod/*.c shared/*/*.c) | xargs -P "$J" -I{} sh -c '
-    f=$1; o=$2; shift 2; exec "$@" -c "../mpy129/$f" -o "$o/objpy129/$(echo "$f" | tr / _ | sed "s/c$/o/")"' sh {} "$O" $CC -w -O1 -g -DM2_HOST -DNDEBUG $HOST "$@" -I../mpy129
+# (V210NUMPY: and numpy's, written with its calls)
+(cd ../mpy129; ls *.c py/*.c extmod/*.c shared/*/*.c ../numpy/*.c) | xargs -P "$J" -I{} sh -c '
+    f=$1; o=$2; shift 2; exec "$@" -c "../mpy129/$f" -o "$o/objpy129/$(echo "${f#../}" | tr / _ | sed "s/c$/o/")"' sh {} "$O" $CC -w -O1 -g -DM2_HOST -DNDEBUG $HOST "$@" -I../mpy129
 python3 ../tools/langpack.py $O >/dev/null       # V200LANGTEXT: the languages' files, beside the program
 $GCC -g "$@" $WRAP -o $O/sim $O/obj/*.o $O/objpy/*.o $O/objpy129/*.o $O/assets.o $SIM_LINK -lm
 # GIAC1: with SIM_GIAC=<khicas-cg100's build/<variant>/giaccore> (its giac_cg.h) and the host's giac

@@ -9,10 +9,13 @@
    belong together. */
 #include "x_formula.h"
 #include "theme.h"
+#include "topbar.h"
 #include "coldstr.h"
 #include "printed.h"
 #include "catalog.h"
 #include "x_freebody.h"
+#include "x_eqx.h"
+#include "x_solve.h"
 #include "cas.h"
 #include "distmath.h"
 
@@ -2044,6 +2047,7 @@ static cx best_form(cx v)
 #include "gt.h"
 #include "board.h"
 #include "working.h"
+#include "formio.h"
 #include <stdio.h>
 
 extern bopti_image_t img_eq_execute;
@@ -2578,6 +2582,7 @@ static int letter_ans;
 static int letter_mid;                  /* NOV4FIX3: where the answer's own method starts (lines before it: an earlier part's) */
 static void draw_letter_rows(void);
 static bool ap_m_only;
+static int res_h;                       /* V220TOPBAR: how high the first row on show is */
 /* EDXFIX7: Forces & Friction, a asked: |the pull along| < muR, so a body at rest stays at rest; its friction, else -1 */
 static double rest_f(void)
 {
@@ -2590,7 +2595,28 @@ static double rest_f(void)
     double d = fabs(v[4] * cos(v[8] * M_PI / 180) - v[1] * v[2] * sin(v[0] * M_PI / 180));
     return d > 1e-9 && d < v[3] * v[6] * (1 - 1e-9) ? d : -1;
 }
+static void draw_result_page(void);
+/* V220TOPBAR: under a see-through top bar the row that has gone: from the page a step further up, its height higher */
 static void draw_result(void)
+{
+    uint16_t *rows = res_first && nsols <= 1 && !terms_only && BAR_ON(bar_sees) ? malloc(TOP_ROWS * DWIDTH * 2) : NULL;
+    if(rows) {
+        res_first--;
+        res_h = 0;
+        draw_result_page();
+        int const h = res_first++ ? res_h : VALUE_Y - READ_TOP;
+        drect(FR_X + LIST_SB_X - 1, FR_Y + READ_TOP, FR_X + FR_W - 1, FR_Y + FR_H - 1, OS_WHITE);
+        for(int y = 0; y < TOP_ROWS; y++) {
+            uint16_t *p = rows + DWIDTH * y;
+            if(y + h >= READ_TOP && y + h < TABS_END) memcpy(p, gint_vram + DWIDTH * (FR_Y + y + h), DWIDTH * 2);
+            else for(int x = 0; x < DWIDTH; x++) p[x] = OS_WHITE;
+        }
+    }
+    draw_result_page();
+    if(rows) BAR_DO(bar_rows_put)(rows, (uint32_t)res_first, BAR_PAGE);
+    free(rows);
+}
+static void draw_result_page(void)
 {
     eq_blank();
     if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
@@ -2654,6 +2680,7 @@ static void draw_result(void)
             m2_draw(shown_e, x, top + up, NULL);
             m2_clip_x(-1000, 1000);
             top += up + (down > 24 ? down : 24);
+            if(shown == 1) res_h = top - RES_Y;
             continue;
         }
         if(isnan(sols[sol_at][i]) && form->f == gp_f && gp_conv < 0 && i == GP_INF) {     /* V110MATHS3 */
@@ -2672,7 +2699,7 @@ static void draw_result(void)
             put_number(x, top, OS_BLACK, i, sols[sol_at][i]);
         }
         top += 24;
-        shown++;
+        if(!shown++) res_h = top - RES_Y;
     }
     /* NOV0FIX2: the line a student writes for the sum, under the results: S=n/2(a+l)=300/2(-7+32)=3750 */
     if(form->f == ap_f && !ap_m_only && !isnan(asked[AP_A]) && !isnan(asked[AP_N]) && !isnan(asked[AP_U]) && isnan(asked[AP_S]) && isfinite(sols[sol_at][AP_S])
@@ -2725,7 +2752,7 @@ static void draw_letter_rows(void)
         if(w > at_right(377) - 6 && form->f == ap_f) {      /* V110MATHS1: too wide: small and wrapped, not cut off */
             top = small_row(work_rows[order[k]], top);
             if(cut) break;
-            shown++;
+            if(!shown++) res_h = top - RES_Y;
             continue;
         }
         if(!page_row(top, h, RES_Y, TO_TABS)) { res_more = true; break; }
@@ -2738,7 +2765,7 @@ static void draw_letter_rows(void)
         page_row_end();
         if(cut) break;
         top += h;
-        shown++;
+        if(!shown++) res_h = top - RES_Y;
     }
     if(res_first || res_more) {
         int track = at_bottom(190) - READ_TOP;
@@ -3454,7 +3481,7 @@ static bool gw_num;                     /* EDXFIX3: a geometric series all in nu
 static void gp_search_work(int m);
 static void gp_n_work(double n);
 static bool gp_logs(void);
-static void show_work(void)
+static void make_work(void)            /* work_rows of the result, if it has none yet */
 {
     int fi = form - xf_forms;
     if(!sym_result && !work_n && (fi == XF_NORMAL1 || fi == XF_NORMAL2)) {
@@ -3474,8 +3501,6 @@ static void show_work(void)
     }
     join_extra();
     if(work_n) {
-        make_question();
-        snprintf(working_title, sizeof working_title, "Working: %s", form->title);
         expr_t **nr = sig_row && form->f == gp_f ? realloc(work_rows, (work_n + 1) * sizeof *nr) : NULL;
         if(nr) {                            /* cos(180n)=(-1)^n first */
             work_rows = nr;
@@ -3483,6 +3508,14 @@ static void show_work(void)
             nr[0] = sig_row;
             sig_row = NULL;
         }
+    }
+}
+static void show_work(void)
+{
+    make_work();
+    if(work_n) {
+        make_question();
+        snprintf(working_title, sizeof working_title, "Working: %s", form->title);
         working_view(work_q, work_rows, work_n);
     }
     else eq_error("No Working", NULL, draw_result);
@@ -3511,11 +3544,13 @@ static char const *const range_words[] = { "", "must be 0 or more", "must be mor
     "must be between 0 and 1", "must be 0 to 1", "must be between 0 and 180\x9c", "must be 0 to 2\xe6O", "must be 0 to 180\x9c" };
 
 /* UX5: an error says which field or equation, with the numbers */
+static int bad_row;                     /* the row a refusal is about (formio.h), -1 */
 static void why_message(int rc, int n)
 {
     char l2[96] = "", l3[96] = "";
     int f = form - xf_forms, maxw = 278;
     if(rc == XF_RANGE) {
+        bad_row = n;
         snprintf(l2, sizeof l2, "%s %s", fname(n), range_words[form->f[n].range]);
         eq_error("Range ERROR", l2, draw_form);
         return;
@@ -5312,7 +5347,8 @@ static bool enter(int first)
     typing_e = e;
     typing_c = &c;
     field_printed = true;               /* NOV0FIX1: printed notation (printed.c) */
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_typing);       /* UX8: the one field editor (catalog.h) */
         if(field_popup_key(first) && m2_empty(e)) { m2_free(e); field_printed = false; return false; }
     }
@@ -5335,8 +5371,7 @@ static bool enter(int first)
     }
     bool home = false;
     while(1) {
-        draw_form_with(e, &c);
-        dupdate();
+        if(!FIO_ON) { draw_form_with(e, &c); dupdate(); }
         int k = key_wait();
         if((k == K_EXE || k == K_OK) && line < 0) {      /* NOV2FIX2: the terms: a and d filled from them */
             if(ap_terms) m2_free(ap_terms);
@@ -5465,7 +5500,8 @@ static void pick_side(int i)
 /* One form until it is left. True: HOME */
 void xform_load(void), xform_save(void), xfb_load(void), xfb_save(void);     /* SAVE1: at the ends of this file and x_freebody.c */
 
-static bool run_form(int which)
+static bool on_show, result;            /* a form is on the screen; and its Result tab */
+static void set_form(int which)
 {
     form = &xf_forms[which];
     cv = val[which];
@@ -5480,8 +5516,20 @@ static bool run_form(int which)
     }
     line = TOP_ROW;                     /* NOV2FIX2: Arithmetic Series opens on "First terms=" */
     off = 0;
-    bool result = false;
+}
+static bool form_keys(void);
+static bool run_form(int which)
+{
+    set_form(which);
+    result = false;
     key_wait_release();
+    on_show = true;
+    bool const home = form_keys();
+    on_show = false;
+    return home;
+}
+static bool form_keys(void)
+{
     while(1) {
         if(result) draw_result();
         else draw_form();
@@ -5524,8 +5572,12 @@ static bool run_form(int which)
     }
 }
 
+/* V210FIND: one Constant Acceleration and one Triangle: Solve a Question's, which has these fields, the same engine and the worked solution */
+static int question_of(int which) { return which == 0 ? XS_SUVAT : which == XF_PURE + 2 ? XS_TRIANGLE : -1; }
+
 bool x_formula_form(int which)
 {
+    if(question_of(which) >= 0) return xq_solve_only(question_of(which));
     LATE(formula);
     LANG_OURS;
     xform_load();                   /* SAVE1 */
@@ -5560,10 +5612,7 @@ bool x_formula_menu(void (*behind)(void))
         last[c] = r;
         popup_whole_frame = false;
         if(c == 0 && r == n) { xfb_load(); home = x_freebody(); xfb_save(); return home; }     /* SAVE1 */
-        xform_load();
-        home = run_form(first + r);
-        xform_save();
-        return home;
+        return x_formula_form(first + r);
     }
     popup_whole_frame = false;
     return home;
@@ -5630,4 +5679,5 @@ void xform_load(void)
     free(v); free(e);
 }
 
+#include "x_formula_io.inc"
 #endif

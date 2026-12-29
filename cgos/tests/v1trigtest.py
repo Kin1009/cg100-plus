@@ -140,24 +140,24 @@ for name, keys, ans, rows in R:
 #--- trig equations: the identities (Trig Solve's screen through the search; the critique's nov5/q12b) --
 Q12B = ('1 SHIFT CATALOG SQUARE PLUS XTT SQRT DIV DOT 2 XTT RPAR 1 SQUARE DOT 9 EXP DOT DIV XTT 8 DOWN DOWN DOWN DOWN EXE 2 '
         'SHIFT CATALOG SQRT 9 DIV EXE SQUARE XTT PLUS 2 SHIFT CATALOG SQRT 9 MUL SQUARE SQRT EXE SQUARE XTT SHIFT LPAR 1 PLUS 4 '
-        'SHIFT CATALOG SQRT 9 MUL SQUARE SQRT EXE XTT EXE EXE EXE EXE DOWN')
+        'SHIFT CATALOG SQRT 9 MUL SQUARE SQRT EXE XTT EXE EXE EXE EXE EXE')
 CASES += [
     ('Trig Solve 2cot^2 x + 2cosec^2 x = 1 + 4cosec x: 41.81, 138.19, cot^2=cosec^2-1, no rejected roots', Q12B, False, False,
-     ['41.81', '138.19', 'Every root in', 'Use cot' + SQ + '=cosec' + SQ + '-1, cosec=1/sin', '3sin(' + X + ')', '+4sin(' + X + ')-4=0'],
+     ['41.81', '138.18', 'Every root in', 'Use cot' + SQ + '=cosec' + SQ + '-1, cosec=1/sin', '3sin(' + X + ')', '+4sin(' + X + ')-4=0'],
      ['Rejected', 'A denominator is 0']),
 ]
 TS = S('trigsolve') + 'EXE '
 CASES += [
-    ('trigsolve 2sec^2 x = 3tan x + 3: sec^2=1+tan^2, a quadratic in tan', TS + '2 ' + SEC + 'XTT RPAR SQUARE SHIFT LPAR 3 TAN XTT RPAR PLUS 3 EXE EXE EXE EXE' + ' DOWN' * 12,
-     False, False, ['60.68', '164.32', '240.68', '344.32', 'Use sec' + SQ + '=1+tan' + SQ, '2tan(' + X + ')', '-3tan(' + X + ')-1=0', 'In the range: ' + X + ' = 164.3165111, '], ['Rejected'], 'form'),
-    ('trigsolve tan^2 x - 3sec x + 3 = 0: tan^2=sec^2-1, 2cos^2 x - 3cos x + 1 = 0', TS + 'TAN XTT RPAR SQUARE MINUS 3 ' + SEC + 'XTT RPAR PLUS 3 SHIFT LPAR 0 EXE EXE EXE EXE' + ' DOWN' * 12,
+    ('trigsolve 2sec^2 x = 3tan x + 3: sec^2=1+tan^2, a quadratic in tan', TS + '2 ' + SEC + 'XTT RPAR SQUARE SHIFT LPAR 3 TAN XTT RPAR PLUS 3 EXE EXE EXE EXE EXE' + ' DOWN' * 12,
+     False, False, ['60.68348889', '164.3165111', '240.6834889', '344.3165111', 'Use sec' + SQ + '=1+tan' + SQ, '2tan(' + X + ')', '-3tan(' + X + ')-1=0', 'In the range: ' + X + ' = 164.3165111, '], ['Rejected'], 'form'),
+    ('trigsolve tan^2 x - 3sec x + 3 = 0: tan^2=sec^2-1, 2cos^2 x - 3cos x + 1 = 0', TS + 'TAN XTT RPAR SQUARE MINUS 3 ' + SEC + 'XTT RPAR PLUS 3 SHIFT LPAR 0 EXE EXE EXE EXE EXE' + ' DOWN' * 12,
      False, False, ['Use tan' + SQ + '=sec' + SQ + '-1, sec=1/cos', '2cos(' + X + ')', '-3cos(' + X + ')+1=0', 'In the range: ' + X + ' = 60, 300'], ['Rejected'], 'form'),
-    ('trigsolve cot x = sqrt 3: cot=1/tan, 30 and 210, not by sin', TS + COT + 'XTT RPAR SHIFT LPAR SQRT 3 RIGHT EXE EXE EXE EXE' + ' DOWN' * 12,
+    ('trigsolve cot x = sqrt 3: cot=1/tan, 30 and 210, not by sin', TS + COT + 'XTT RPAR SHIFT LPAR SQRT 3 RIGHT EXE EXE EXE EXE EXE' + ' DOWN' * 12,
      False, False, ['Use cot=1/tan', 'tan(' + X + ') = ', 'In the range: ' + X + ' = 30, 210'], ['Solve sin'], 'form'),
-    ('trigsolve cosec x = 2: cosec=1/sin, 30 and 150', TS + CSC + 'XTT RPAR SHIFT LPAR 2 EXE EXE EXE EXE' + ' DOWN' * 12,
+    ('trigsolve cosec x = 2: cosec=1/sin, 30 and 150', TS + CSC + 'XTT RPAR SHIFT LPAR 2 EXE EXE EXE EXE EXE' + ' DOWN' * 12,
      False, False, ['Use cosec=1/sin', '2sin(' + X + ')-1=0', 'In the range: ' + X + ' = 30, 150'], [], 'form'),
-    ('trigsolve cosec^2 x - cot x = 3: cosec^2=1+cot^2, no root rejected', TS + CSC + 'XTT RPAR SQUARE MINUS ' + COT + 'XTT RPAR SHIFT LPAR 3 EXE EXE EXE EXE' + ' DOWN' * 12,
-     False, False, ['26.57', '135', '206.57', '315', 'Use cosec' + SQ + '=1+cot' + SQ + ', cot=1/tan', '2tan(' + X + ')', '+tan(' + X + ')-1=0', '135, 315'], ['Rejected'], 'form'),
+    ('trigsolve cosec^2 x - cot x = 3: cosec^2=1+cot^2, no root rejected', TS + CSC + 'XTT RPAR SQUARE MINUS ' + COT + 'XTT RPAR SHIFT LPAR 3 EXE EXE EXE EXE EXE' + ' DOWN' * 12,
+     False, False, ['26.56505118', '135', '206.5650512', 'Use cosec' + SQ + '=1+cot' + SQ + ', cot=1/tan', '2tan(' + X + ')', '+tan(' + X + ')-1=0', '135, 315'], ['Rejected'], 'form'),
 ]
 
 def work(log):

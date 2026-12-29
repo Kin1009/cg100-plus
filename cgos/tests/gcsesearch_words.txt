@@ -5,7 +5,7 @@ a24-3 19 | function | Functions f, g, fg
 a23-2 18 | rearrange; subject; make the subject | Change the Subject
 e22-2 5 | ratio point; straight line; coordinates point | Ratio on a Line
 e24-2 14(a) | acceleration; estimate acceleration; velocity | Curve: Gradient, Area
-a23-2 8 | values of a and b | Identity: Find|Identity Check
+a23-2 8 | values of a and b | Identity: Find|Check My Working
 a24-3 15(b) | perpendicular; equation of line; straight line | Line at Right Angles|Straight Line
 e22-2 1(c) | factorise; factorise fully | ^Factorise|factor\(\)
 e22-3 2(b) | subject; make the subject; formula | Change the Subject
@@ -218,7 +218,7 @@ a24-3 3 | sample; random sample | Samples and Estimates
 e22-2 10(a) | quartile; box plot; upper quartile | ^Box Plot
 e23-2 10(b) | reliable; estimate; probability | Samples and Estimates|Relative Frequency
 o a24-3 19 | functions | Functions f, g, fg
-o a23-2 8 | identity; equivalent | Identity: Find|Identity Check
+o a23-2 8 | identity; equivalent | Identity: Find|Check My Working
 o e24-2 21 | transformation | Move a Graph
 o a22-3 22 | function | Functions f, g, fg
 o e22-2 21(a) | reflect; sketch curve | Move a Graph

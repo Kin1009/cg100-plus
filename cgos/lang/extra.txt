@@ -1453,3 +1453,98 @@ V(tube)
 V(used)
 V(water)
 c(stock)×V(stock)=c(wanted)×V(total).
+Subtract %s from both sides: %s
+Add %s to both sides: %s
+Divide both sides by %s: %s
+Multiply both sides by %s: %s
+Divide by %s, so the sign turns round: %s
+Multiply each term by %s: %s
+Two numbers that multiply to %s and add to %s: %s and %s
+Take out the common factor %s: %s
+Take out %s: %s
+Try %s = %s: it gives 0, so %s is a factor
+Half of %s is %s: %s
+Cancel %s: %s
+%s is Prime
+divide by %s, the number in front of %s
+%s (rise)
+In SI units: ⑥0
+start with this line
+all names without np.
+a list as an array
+all 0
+all 1
+all the same number
+the identity matrix
+a, a+step ... before b
+n numbers from a to b
+n powers of 10
+infinity
+not a number
+rows and columns
+how many numbers
+the kind of number
+rows as columns
+the same in a new shape
+as another kind
+a copy of its own
+as a list
+all in one row
+total; axis=0: columns
+average; axis=1: rows
+the largest
+the smallest
+arrays joined
+back to front
+moved along
+a diagonal
+a where true, else b
+in order
+the places in order
+kept from a to b
+all multiplied
+the steps between
+the middle one
+deviation; ddof=1: sample
+where the smallest is
+where the largest is
+is any true?
+are all true?
+sine, in radians
+angle of a sine
+angle of a cosine
+angle of a tangent
+angle of y and x
+degrees to radians
+radians to degrees
+hyperbolic sine
+hyperbolic cosine
+hyperbolic tangent
+e to the power
+natural log, ln
+log to base 10
+log to base 2
+without the minus
+rounded down
+rounded up
+to n decimals
+the larger of each two
+the smaller of each two
+is it nan?
+dot or matrix product
+vector product
+sum of the diagonal
+inverse matrix
+length of a vector
+best line or curve
+a polynomial at x
+read between points
+from 0 to 1
+whole, b not included
+sine
+cosine
+tangent
+trapezium rule
+determinant
+total
+variance

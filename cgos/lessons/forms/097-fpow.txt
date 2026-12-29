@@ -1,0 +1,5 @@
+form: XS_FPOW
+ask: Find the remainder when 7 to the power
+ask: 100 is divided by 13.
+keys: 7 EXE 100 EXE 13 EXE NEXTTAB
+see: Remainder 9

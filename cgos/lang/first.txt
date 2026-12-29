@@ -221,6 +221,7 @@ Greater or Equal (≥)
 Half ab sin C
 Hanging from Two Strings
 Harmonic Form: Rcos, Rsin
+Hide on Scroll
 Histogram: frequency density
 Histogram: number from a to b
 Identity Check
@@ -362,6 +363,7 @@ Tangent to y=f(x)
 Tangent: parametric curve
 Tau mass
 Theme
+Top Bar
 Transformations of a Graph
 Trapezium Rule
 Triangle From Vectors

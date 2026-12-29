@@ -173,6 +173,26 @@ void cs_sheet_fill(cs_sheet_t const *s, char const *v, int n)
         }
     }
 }
+void cs_sheet_get(cs_sheet_t const *s, char *out, int size)
+{
+#define ADD(...) do { if(k < size - 1) k += snprintf(out + k, size - k, __VA_ARGS__); } while(0)
+    int r, c, k = 0;
+    data_t *d = data(s);
+    out[0] = 0;
+    cs_size(s, &r, &c);
+    if(!d || !r) return;
+    bool rn = false, cn = false;                /* names of its own */
+    for(int i = 0; i < s->rows; i++) rn |= d->rn[i * NAME] != 0;
+    for(int i = 0; i < s->cols; i++) cn |= d->cn[i * NAME] != 0;
+    if(rn || cn) {
+        for(int i = 0; i < r; i++) ADD("%s%s", i ? "\t" : "=", d->rn + i * NAME);
+        for(int i = 0; cn && i < c; i++) ADD("%s%s", i ? "\t" : "|", d->cn + i * NAME);
+        ADD("\n");
+    }
+    for(int i = 0; i < r; i++) for(int j = 0; j < c; j++) ADD("%s%s", j ? "\t" : i ? "\n" : "", cell(s, d, i, j));
+    if(!cell(s, d, r - 1, c - 1)[0]) ADD("\t");      /* (an empty last cell counts as one) */
+#undef ADD
+}
 void cs_sheet_text(cs_sheet_t const *s, char *out, int size)
 {
     int r, c;

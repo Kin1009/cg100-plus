@@ -1,0 +1,5 @@
+form: XS_FLIM
+ask: Find the limit of (1 - cos 3x)/x²
+ask: as x tends to 0.
+keys: DOWN FRAC [1-cos3x)] DOWN [x²] RIGHT EXE 0 EXE NEXTTAB
+see: (9)÷(2)

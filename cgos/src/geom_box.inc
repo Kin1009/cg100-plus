@@ -139,8 +139,8 @@ static void b_paper(void)
     double sp = 1, sx, sy;
     while(sp * vs < 14) sp *= sp * vs * 5 < 14 ? 5 : 2;
     while(sp * vs > 60) sp /= 2;
-    for(double x = floor(s2wx(0) / sp) * sp; x <= s2wx(FR_W); x += sp) { w2s(x, 0, &sx, &sy); bar((int)floor(sx + .5), TOP, (int)floor(sx + .5), B_BAR - 1, 0xdefb); }
-    for(double y = floor(s2wy(B_BAR) / sp) * sp; y <= s2wy(TOP); y += sp) { w2s(0, y, &sx, &sy); if(sy >= TOP) bar(0, (int)floor(sy + .5), FR_W - 1, (int)floor(sy + .5), 0xdefb); }
+    for(double x = floor(s2wx(0) / sp) * sp; x <= s2wx(FR_W); x += sp) { w2s(x, 0, &sx, &sy); bar((int)floor(sx + .5), SEEN_TOP, (int)floor(sx + .5), B_BAR - 1, 0xdefb); }
+    for(double y = floor(s2wy(B_BAR) / sp) * sp; y <= s2wy(SEEN_TOP); y += sp) { w2s(0, y, &sx, &sy); if(sy >= SEEN_TOP) bar(0, (int)floor(sy + .5), FR_W - 1, (int)floor(sy + .5), 0xdefb); }
 }
 static void b_bubble(int x, int y, char const *t)
 {

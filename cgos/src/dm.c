@@ -8,3 +8,4 @@ cs_subject_t const dm_subject = { "Discrete", topics, (int)(sizeof topics / size
 
 bool dm_run(void) { LATE(disc); return cs_run_for(&dm_subject); }
 bool dm_open_tool(int i) { LATE(disc); return cs_open_for(&dm_subject, i); }
+int dm_io(int op, struct fio_arg_t *q) { LATE(disc); return cs_io_for(&dm_subject, op, q); }

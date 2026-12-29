@@ -1,0 +1,5 @@
+form: XS_PERR
+ask: A model gives 3.9. The true value is 4.
+ask: Find the percentage error.
+keys: 3.9 EXE 4 EXE NEXTTAB
+see: 2.5

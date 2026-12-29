@@ -50,6 +50,9 @@ static inline int at_mid_y(int y)  { return y + FR_DB / 2; }
 #define TABS_END at_bottom(191)         /* ... and above a tab bar: TO_TABS (less code at each call) */
 enum { TO_PAGE = -1, TO_TABS = -2 };
 bool page_row(int y, int h, int y0, int y1);
+/* V220TOPBAR (topbar.h): a page is drawing what lies under the see-through bar too: its first row; 0: no. (weak: one, whichever files a test has) */
+__attribute__((weak)) int bar_open_to;
+#define PAGE_TOP (bar_open_to ? 0 : 23)     /* the first row a page may draw on */
 void page_row_end(void);
 
 /* V200READING: a page that is read (readpage.c): its title is its first line and goes with the text, so what is read has the whole
@@ -66,6 +69,10 @@ int read_fits(read_page_t const *r, int p);             /* the line after the la
 int read_last(read_page_t const *r);                    /* the last place: the end of the text is on show */
 int read_key(read_page_t const *r, int k, int p);       /* UP DOWN a line, PGUP PGDOWN what is on show less a line; other keys: p in its limits */
 void read_bar(read_page_t const *r, int p);             /* the scroll bar, when there is more than the page holds */
+/* V220TOPBAR: where the lines are drawn from: read_line's and *y read_y's, or with a see-through top bar the lines further up that lie under it,
+   too. *title: the title's row, -99: it isn't on the screen. After the lines, read_bar() */
+int read_from(read_page_t const *r, int p, int *y, int *title);
+void read_title(int y, char const *s);                  /* ... the title there, as eq_title has it (nothing at -99) */
 
 /* V101FIX: ONE WIDTH FOR EVERY LIST (Sayer, 18 Dec: his rule wins over Casio's, so it
    holds with SIM_VANILLA too). With no scrollbar a list's lit bar and its rows run the
@@ -162,6 +169,10 @@ void os_capture(void);
 int os_home_forced(void);
 void os_home_clear(void);
 void os_home_nest(bool on);
+/* V210KEYS: SHIFT HOME or ALPHA HOME, as chosen (SI_OUTKEY): HOME, and from CG100+'s HOME on to Casio's. take: was it pressed (asked once,
+   by HOME); drop: the person stays after all (a question on the way out was answered so) */
+bool os_leave_take(void);
+void os_leave_drop(void);
 int keypad_clip_filter(int k);
 bool keypad_clip(void);
 /* the status bar's SHIFT / ALPHA / alpha-lock / CLIP icon at x, y (screen coordinates) */
@@ -367,7 +378,10 @@ typedef enum { GO_HOME, GO_QUIT } os_next_t;
 extern bool os_extras;
 
 /* What the HOME screen asks main() to do */
-#define HOME_EXIT      -2      /* leave CG100+, back to the add-in list */
+#define HOME_EXIT      -2      /* leave CG100+, to Casio's HOME (HOME_OUT) */
+/* V210KEYS: the exit code for it: the loader goes to Casio's HOME however CG100+ was opened (cu-loader src/loader.h; an older one: to its add-in
+   menu if it was opened there, as before) */
+#define HOME_OUT       (-0x48)
 #define HOME_ADDIN     1000    /* + n: start add-in n of MPM's list */
 /* EACT2: eActivity is an add-in of its own, EACT.g3a (../eactivity), opened from its cell on HOME. What it
    leaves in vars_resume for CG100+'s next start (an older CG100+ takes them for no app: HOME) */
@@ -441,6 +455,7 @@ void popup_message(char const *l1, char const *l2, void (*behind)(void));
 bool popup_reason(char const *msg, char const *why, void (*behind)(void));
 void popup_message3(char const *l1, char const *l2, char const *l3, void (*behind)(void));
 extern int popup_msg3_y;
+extern int popup_brief;         /* V210NEWCORE: set before a message that goes by itself after so many ms, or at a key */
 extern bool popup_tip;          /* V200UX: set before a message that is a tip, not a mistake: a blue i, no red triangle */
 struct expr;
 /* The list popups' colour swatches: a label "\x03<n>Name" draws swatch n */
@@ -512,6 +527,10 @@ extern int popup_exit_also;     /* another key that closes popup_list, as BACK (
 extern void (*popup_filename_icon)(void);
 extern int (*popup_filename_type)(int k);
 extern int popup_filename_x;
+/* V210FIND: this many of popup_list's first rows are a group of their own: they have no number and a line under them, and the title is
+   popup_head, in blue, while one of them is lit. The numbers begin after them: the rows below keep their keys */
+extern int popup_lead;
+extern char const *popup_head;
 extern bool popup_art_rule;     /* V110FILES: popup_art only draws a rule (Large Text may use the whole row) */
 /* For popups with their own rows (Distribution's Tail list) */
 void popup_frame(int y, int h);

@@ -495,6 +495,7 @@ static void draw_extra(void)
     if(modify_on && modify_prev) curve(f, modify_old, popup_colours[gt_set.plot % POPUP_COLOURS], GT_THIN);
     if(conic_valid(f)) curve(f, conic_co[f], popup_colours[conic_colour % POPUP_COLOURS], GT_NORMAL);
     for(int i = 0; i < nkl; i++) line_draw(&kl[i], popup_colours[gt_set.plot % POPUP_COLOURS]);
+    if(gt_band) return;                         /* (V220TOPBAR: no label lies under the bar) */
     char t[40];
     for(int i = 0; i < gt_nmark; i++) {
         int cx = gt_sx(gt_mark_x[i]), cy = gt_sy(gt_mark_y[i]), x = 0, y = 0;

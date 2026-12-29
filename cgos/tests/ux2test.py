@@ -135,7 +135,7 @@ FRAMES = [
     ('help-shift-tools', 'calc', 'SHIFT TOOLS DOWN DOWN OK'),
     ('help-graph', 'calc', 'SHIFT TOOLS DOWN DOWN DOWN DOWN DOWN OK'),
     ('help-commands', 'calc', 'SHIFT TOOLS UP OK'),
-    ('help-end', 'calc', 'SHIFT TOOLS OK' + ' RIGHT' * 14 + ' PGDOWN' * 20),
+    ('help-end', 'calc', 'SHIFT TOOLS OK' + ' RIGHT' * 15 + ' PGDOWN' * 20),
     ('eq-type-menu', 'gt', 'UP OK 1 UP'),
     ('eq-rows', 'gt', EQT + CIRC + TRIG),
     ('eq-graph', 'gt', EQT + CIRC + TRIG + 'NEXTTAB OK'),

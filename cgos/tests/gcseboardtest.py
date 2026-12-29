@@ -44,7 +44,7 @@ DROP = 'OK 1 OK UP OK '
 def choose(b): return 'EXE ' + (DROP + 'DOWN ' + DROP + 'UP UP ' + take(0) if b == GCSE else take(b) + 'DOWN ' + take(4) + 'UP UP ' + DROP) + 'BACK '
 r = run(ROW + 'EXE')
 check('it opens My Subjects, on A-level Maths', r['t'][:3] == ['My Subjects', 'A-level Maths', 'AQA'], j(r))
-check('... whose list is AQA, Edexcel, Not taken', run(ROW + 'EXE EXE')['t'][-3:] == ['AQA', 'Edexcel', 'Not taken'])
+check('... whose list is AQA, Edexcel, OCR, OCR MEI, Not taken', run(ROW + 'EXE EXE')['t'][-5:] == ['AQA', 'Edexcel', 'OCR', 'OCR MEI', 'Not taken'])
 _enum = re.sub(r'/\*.*?\*/', '', open('../src/settings.h').read(), flags=re.S)
 SI = re.findall(r'\bSI_\w+', _enum[_enum.index('SI_ANGLE'):_enum.index('SI_COUNT')])
 AT = 12 + SI.index('SI_BOARD')

@@ -1,0 +1,5 @@
+form: XS_FARC
+ask: Find the length of y = (2/3)x^(3/2)
+ask: from x = 0 to x = 3.
+keys: DOWN*2 FRAC 2 XTT POW FRAC 3 DOWN 2 RIGHT RIGHT DOWN 3 RIGHT EXE 0 EXE 3 EXE NEXTTAB
+see: (14)÷(3)

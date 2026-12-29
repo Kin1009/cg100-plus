@@ -5,6 +5,7 @@
    read (V200FONT, readtext.h: three sizes; until then in the small maths font), bits a cell each and tables' columns as wide as they need. UP/DOWN scroll, LEFT/RIGHT move a table wider than the screen, BACK goes
    back to the form with everything still typed in. */
 #include "cs.h"
+#include "topbar.h"
 #include "coldstr.h"
 #include "basen.h"
 #include "osfont.h"
@@ -19,6 +20,7 @@
 #include "subject.h"
 #include "sci.h"
 #include "cs_cpp.h"
+#include "formio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -780,8 +782,10 @@ static void draw_result(void)
     if(!rtop || pg.stays) eq_title(T->title);
     if(rx > w - room) rx = w - room;
     if(rx < 0) rx = 0;
-    int const i0 = read_line(&pg, rtop), y0 = read_y(&pg, rtop);
-    for(int i = i0, y = y0; i < nd && page_row(y, height(i), y0, TO_PAGE); y += height(i), i++, page_row_end()) {
+    int y, title;
+    int const i0 = read_line(&pg, rtop), y0 = read_y(&pg, rtop), first = read_from(&pg, rtop, &y, &title);
+    if(rtop && !pg.stays) read_title(title, T->title);
+    for(int i = first; i < nd && page_row(y, height(i), y0, TO_PAGE); y += height(i), i++, page_row_end()) {
         show_t const *d = &dl[i];
         char const *s = rtext + d->at;
         int const k = d->kind & 7;
@@ -886,6 +890,7 @@ static bool execute(void)
     if(ok && lost) cs_note("(no room for the rest)");
     err_behind = NULL;
     mem_free();
+    if(FIO_ON) return ok && nl;         /* (formio.h: nothing is drawn) */
     if(ok) show_lines();
     key_wait_release();
     return ok && nl;
@@ -999,6 +1004,7 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
 }
 
 /* a tool's screens; true: HOME */
+static int on_show;                     /* 1: a tool's rows are on the screen, 2: its result (formio.h) */
 static int go_line = -1;                /* V200SUBJSEARCH: the line of a page of facts to begin at */
 static bool run_form(void)
 {
@@ -1017,6 +1023,7 @@ static bool run_form(void)
         if(nodes != locked) { cs_lock(nodes); locked = nodes; }
         if(result) draw_result(); else draw_form();
         dupdate();
+        on_show = 1 + result;
         if(result) clip_offer_rows(nl, 0, clip_row);
         int k = key_wait();
         if(k == K_HOME) { home = true; break; }
@@ -1106,6 +1113,7 @@ static bool run_form(void)
         char c = typed_char(k, mod, kind);
         if(c) add_text(i, (char[2]){ c, 0 });
     }
+    on_show = 0;
     if(locked) cs_lock(false);
     undo_grid_drop();
     lines_free();
@@ -1397,3 +1405,5 @@ bool cs_harness(void)
     exit(0);
 }
 #endif
+
+#include "cs_io.inc"

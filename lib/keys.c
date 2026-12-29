@@ -278,10 +278,25 @@ static int key_sleep_ms(int left)
 }
 /* V200TEAR: a key let go between the scan and the sleep was seen by neither: the same key pressed again looked held on, and nothing
    came of it. No key down as the sleep began: one that is down after it is a new press */
+/* V210LAND: and one that went down between the scan and the sleep looked held, so it was slept on for a whole tick and came 16 ms late.
+   cg_idle_for() asks before it sleeps with a key down: true, and it comes straight back for the next scan. (Only in a key wait: a
+   program that idles without scanning would never sleep again) */
+static bool key_waits;
+bool key_unseen(void)
+{
+    if(!key_waits || cg_keys_off) return false;
+    uint8_t rows[12];
+    keys_raw(rows);
+    for(int i = 0; i < 12; i++)
+        if(rows[i] & ~g_now[i]) return true;
+    return false;
+}
 static void key_idle(int ms)
 {
     key_all_up = false;
+    key_waits = true;
     cg_idle_for(ms);
+    key_waits = false;
     if(key_all_up) memset(g_now, 0, sizeof g_now);
 }
 #define KEY_IDLE(left) key_idle(key_sleep_ms(left))

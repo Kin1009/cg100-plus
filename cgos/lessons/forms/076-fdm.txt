@@ -1,0 +1,5 @@
+form: XS_FDM
+ask: Use de Moivre to write cos 4θ
+ask: in powers of cos θ.
+keys: COS 4 SHIFT 2 RPAR EXE NEXTTAB
+see: -8cos(θ)²+1

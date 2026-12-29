@@ -772,30 +772,6 @@ static int new_row(void)
     return gt_nfn++;
 }
 
-/* V1APPS3 (measured, OS 02.20): an entered row has its open brackets closed at its end:
-   sin(x+cos(x becomes sin(x+cos(x)), cos(T becomes cos(T) */
-void gt_close_brackets(expr_t *e)
-{
-    if(!e) return;
-    int depth = 0;
-    for(int k = 0; k < e->n; k++) {
-        item_t const *it = &e->it[k];
-        if(it->a) gt_close_brackets(it->a);
-        if(it->b) gt_close_brackets(it->b);
-        if(it->c) gt_close_brackets(it->c);
-        if(it->d) gt_close_brackets(it->d);
-        if(it->kind != IT_CHAR) continue;
-        if(it->code == '(') depth++;
-        else if(it->code == ')') { if(depth) depth--; }
-        else if(it->code >= TOK_BASE || (it->code >= 0xD000 && it->code < 0xE000)) {
-            char const *t = m2_token_text(it->code);
-            if(t && *t && t[strlen(t) - 1] == '(') depth++;
-        }
-    }
-    cursor_t c = { e, e->n };
-    while(depth-- > 0) m2_insert_char(&c, ')');
-}
-
 /* V110AUDIT: the functions go to their memories on a pause and at a power off too, as the other apps' records do
    (they went only when the app was left: a RESTART after the off lost them). Not the row being typed: edit_row
    saved the list before it. */
@@ -1377,6 +1353,46 @@ static bool tab_refused(int tab)
 }
 extern bool gt_home_next;      /* gt_table.c */
 static bool gt_shift;          /* GT5: SHIFT pressed where it types nothing */
+/* V210FIND (Calculate, TOOLS, Draw): n rows of one type into the function memories, alone switched on, and the app opens on its graph.
+   A row that is there already is used again. False: no room for them (nothing is changed) */
+static bool draw_fit;           /* the window is made to fit them when the app has them */
+static double draw_shape[4];
+bool gt_draw_these(expr_t *const *e, int n, int type, int rel, double const *shape)
+{
+    int at[2] = { -1, -1 };
+    char s[256], t[256];
+    for(int k = 0; k < n; k++) {
+        m2_to_ascii(e[k], s, sizeof s);
+        for(int i = 0; i < NFUNC && at[k] < 0; i++) {
+            vars_fnattr_t a = vars_fn_attr(i);
+            if(vars_fn_empty(i) || a.type != type || a.rel != rel || (k && at[0] == i)) continue;
+            expr_t *x = vars_fn_expr(i, 0);
+            if(!x) continue;
+            m2_to_ascii(x, t, sizeof t);
+            m2_free(x);
+            if(!strcmp(s, t)) at[k] = i;
+        }
+        for(int i = 0; i < NFUNC && at[k] < 0; i++) if(vars_fn_empty(i) && !(k && at[0] == i)) at[k] = i;
+        if(at[k] < 0) return false;
+    }
+    for(int i = 0; i < NFUNC; i++) {
+        vars_fnattr_t a = vars_fn_attr(i);
+        if(!vars_fn_empty(i) && a.on) { a.on = 0; vars_set_fn_attr(i, a); }
+    }
+    for(int k = 0; k < n; k++) {
+        int const i = at[k];
+        if(vars_fn_empty(i)) vars_set_fn(i, (vars_fnattr_t){ (uint8_t)type, (uint8_t)rel, gt_strict(rel) ? GT_BROKEN : GT_NORMAL, (uint8_t)GT_CYCLE[i % NCOL], 1 }, e[k], NULL);
+        else { vars_fnattr_t a = vars_fn_attr(i); a.on = 1; vars_set_fn_attr(i, a); }
+    }
+    if(draft.e) { m2_free(draft.e); draft.e = NULL; }
+    fsel = at[0]; fpart = 0;
+    draw_fit = true;
+    memcpy(draw_shape, shape, sizeof draw_shape);
+    gt_tab = 1; gt_points_mode = 0; gt_graph_full = false; gt_nmark = 0;
+    gt_sketch_clear();
+    return true;
+}
+
 os_next_t gt_run(void)
 {
     popup_whole_frame = true;
@@ -1386,6 +1402,7 @@ os_next_t gt_run(void)
     gt_table_reload();
     if(fsel > frows() + !gt_dyna) fsel = 0;
     if(!os_extras && !gt_dyna && os_last_app != os_cur_app) fsel = fpart = ftop = gt_tab = 0;       /* V110KEYS (measured): its first row again after another app */
+    if(draw_fit && !gt_dyna) { draw_fit = false; gt_draw_window(draw_shape[1] > draw_shape[0] || draw_shape[3] > draw_shape[2] ? draw_shape : NULL); }
     fresh = 0;
     if(!gt_dyna) { gt_dyna_tab = 0; vars_app_hook(gt_fn_pack); gt_setup_load(); }
     if(draft.e && draft.dyna == gt_dyna) {

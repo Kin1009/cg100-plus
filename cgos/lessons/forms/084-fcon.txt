@@ -1,0 +1,6 @@
+form: XS_FCON
+ask: x²/9 - y²/4 = 1.
+ask: What curve is it? Find its asymptotes.
+keys: XTT SQUARE FRAC 9 RIGHT [-y²] FRAC 4 RIGHT [=1] EXE NEXTTAB
+see: Hyperbola
+see: (2x)÷(3)

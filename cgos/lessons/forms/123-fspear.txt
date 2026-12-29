@@ -1,0 +1,6 @@
+form: XS_FSPEAR
+ask: Two judges give the ranks 1, 2, 3, 4, 5
+ask: and 2, 1, 4, 3, 5. Find Spearman's rank
+ask: correlation coefficient.
+keys: [1,2,3,4,5] EXE [2,1,4,3,5] EXE NEXTTAB
+see: 0.8

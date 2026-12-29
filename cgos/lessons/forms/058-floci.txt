@@ -1,0 +1,4 @@
+form: XS_FLOCI
+ask: Describe the locus |z - 4| = 2.
+keys: SHIFT CATALOG "abs EXE [z-4] RIGHT [=2] EXE NEXTTAB
+see: centre (4, 0) radius 2

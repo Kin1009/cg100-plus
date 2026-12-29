@@ -1,0 +1,5 @@
+form: XS_DE
+ask: Solve dy/dx = xy,
+ask: given that y = 2 when x = 0.
+keys: DOWN*2 [xy] EXE 0 EXE 2 EXE NEXTTAB
+see: 2e^((x²)÷(2))

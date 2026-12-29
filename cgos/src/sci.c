@@ -5,6 +5,7 @@
    needs units, significant figures and a chain of steps written out. This one keeps each equation as a tree, turns it
    round for the one unknown in it and writes what a student writes: the formula, the numbers, the value. */
 #include "sci.h"
+#include "topbar.h"
 #include "notes.h"
 #include "board.h"
 #include "coldstr.h"
@@ -23,6 +24,7 @@
 #include "eval.h"
 #include "letters.h"
 #include "printed.h"
+#include "formio.h"
 #include <ctype.h>
 #include <math.h>
 #include <stdarg.h>
@@ -498,7 +500,7 @@ static double value(int n)
     }
 }
 /* the figures a sum keeps: -641-150-736-1450-242+728 is -2491 though every value has 3; a product keeps the least */
-typedef struct { bool ex, sum; int sf, e;
+typedef struct { bool ex, sum; int sf, e, low;      /* low: sf before a count made the number longer (6 of 0.0250 is 0.1500: 3) */
     bool mr;                                /* exact, but a constant (a whole Mr), not a count */
 } fig_t;       /* ex: exact; sum: only added (or times a count); sf 0: not known; e: the
                                                            last figure's place (1450 g: units, though it may have 3 figures) */
@@ -519,7 +521,7 @@ static fig_t figures(int n)
         if(!b.ex) { if(!b.sf) return (fig_t){ 0 }; f = b.sum ? b.e : lead(y) - b.sf; }
         if(f > e) e = f;
         f = lead(value(n)) - e;
-        return (fig_t){ .sum = (a.ex || a.sum) && (b.ex || b.sum), .sf = f < 1 ? 1 : f, .e = e };
+        return (fig_t){ .sum = (a.ex || a.sum) && (b.ex || b.sum), .sf = f < 1 ? 1 : f, .e = e, .low = f < 1 ? 1 : f };
     }
     if(p->op == '*' || p->op == '/') {
         bool ca = a.ex, cb = b.ex;
@@ -527,7 +529,7 @@ static fig_t figures(int n)
         fig_t k = ca ? a : b;
         if(ca) a = b;
         if(c != floor(c) || c > 99 || (p->op == '/' && !cb) || ((ca || cb) && k.mr)) a.sum = false;       /* a constant, not a count */
-        if(!ca && !cb) a = (fig_t){ .sf = !a.sf || !b.sf ? 0 : a.sf < b.sf ? a.sf : b.sf };
+        if(!ca && !cb) a = (fig_t){ .sf = !a.sf || !b.sf ? 0 : min_i(a.sf, b.sf), .low = min_i(a.low, b.low) };
         if(a.sum && p->op == '/') a.e = lead(value(n)) - a.sf;           /* halved, it keeps its figures: 0.012/2 = 0.0060 */
         else if(a.sum) { int f = lead(value(n)) - a.e; a.sf = f < 1 ? 1 : f; }
         return a;
@@ -577,8 +579,9 @@ static bool given(int i) { return !isnan(S->v[i]); }
 static void val_text(int i, char *t, int size)       /* field i's value as a line puts it in */
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
-    if(shown(i) && given(i) && S->txt[i][0] && (!u || (u->k == 1 && !u->a)) && strspn(S->txt[i], "0123456789.E-") == strlen(S->txt[i]))
-        typed_text(S->txt[i], t, size);
+    bool size_of = S->txt[i][0] == '-' && val[i] == -S->v[i];       /* a calc took its size (a - charge): without its - */
+    if(shown(i) && given(i) && S->txt[i][0] && (!u || (u->k == 1 && !u->a)) && strspn(S->txt[i], "0123456789.E-") == strlen(S->txt[i]) && (size_of || val[i] == S->v[i]))
+        typed_text(S->txt[i] + size_of, t, size);
     else num_text(val[i], 0, t, size);
 }
 /* V200LANGTEXT: field i as the Working writes it, its word in the language ("c(stock)"); in t: the lookup's own place is taken again soon */
@@ -675,7 +678,7 @@ static void load(void)
         sci_field_t const *f = &F->f[i];
         gdep[i] = sdep[i] = 0;
         if(f->flags & SF_3) three |= 1u << i;
-        fig[i] = (fig_t){ .ex = true };
+        fig[i] = (fig_t){ .ex = true, .mr = f->units && (f->flags & SF_DEF) };       /* (24 dm3 for 1 mol is a constant, not 24 of them) */
         fsf[i] = 0;
         if(f->opts) { val[i] = S->v[i]; continue; }
         if(!shown(i)) { val[i] = f->flags & SF_DEF ? f->def * (f->units ? f->units[f->unit].k : 1) : NAN; continue; }
@@ -686,7 +689,7 @@ static void load(void)
         if((f->flags & SF_MR) && val[i] == floor(val[i]) && !strchr(S->txt[i], '.')) {       /* Mr 28 is 28.0 */
             if(!S->sf[i]) { fig[i].mr = true; continue; }
             fsf[i] = S->sf[i] < 3 ? 3 : S->sf[i];
-            fig[i] = (fig_t){ .sf = fsf[i] };
+            fig[i] = (fig_t){ .sf = fsf[i], .low = fsf[i] };
             continue;
         }
         if(!(f->flags & SF_EXACT) && S->sf[i]) {
@@ -697,7 +700,7 @@ static void load(void)
             else fsf[i] = (uint8_t)typed_sf(S->sf[i], S->v[i], S->txt[i]);
             int e = lead(val[i]) - fsf[i];
             if(e > 0 && !strchr(S->txt[i], 'E') && (!f->units || f->units[S->unit[i]].k == 1)) e = 0;
-            fig[i] = (fig_t){ .sum = true, .sf = fsf[i], .e = e };
+            fig[i] = (fig_t){ .sum = true, .sf = fsf[i], .e = e, .low = fsf[i] };
         }
     }
 }
@@ -835,7 +838,7 @@ static void convert_line(int i)                         /* a typed value in the 
     else sci_line("%s=%s %s=%s %s", sh, t, u->name, sci_n(val[i], -7), b->name ? b->name : "");
 }
 
-static int out_sf(int u)
+static int most_sf(int u)
 {
     int n = 99;
     if(fig[u].sum && fig[u].sf) return fig[u].sf > 7 ? 7 : fig[u].sf;
@@ -848,6 +851,18 @@ static double in_unit(int i)                            /* field i's value in th
 {
     sci_unit_t const *u = F->f[i].units ? &F->f[i].units[S->unit[i]] : NULL;
     return u ? (val[i] - u->a) / u->k : val[i];
+}
+static int out_sf(int u)
+{
+    int sf = most_sf(u), low = fig[u].low, n = 99;
+    double v = fabs(in_unit(u));
+    for(int i = 0; i < F->nf; i++) if((gdep[u] >> i & 1) && fsf[i]) n = min_i(n, fsf[i]);
+    if(low < n) low = n;                    /* (never fewer than the data have) */
+    if(low < 2) low = 2;
+    if(!fig[u].low || sf <= low || v == 0) return sf;
+    /* longer by a count (9 of 1.23 is 11.07), but not by 0s: 6 of 0.0250 is 0.150, as the data */
+    for(double x = round(v * pow(10, sf - lead(v))); sf > low && fmod(x, 10) == 0; sf--) x /= 10;
+    return sf;
 }
 static int ans_sf(int u)                                /* the figures field u is answered to */
 {
@@ -1596,10 +1611,12 @@ static void draw_rows(void)
 {
     read_page_t const pg = res_page();
     int const y1 = VALUE_Y + WINDOW, end = read_fits(&pg, rtop), y0 = read_y(&pg, rtop);
-    int y = y0;
+    int y, title;
+    int const first = read_from(&pg, rtop, &y, &title);
+    if(rtop) read_title(title, F->name);
     bool lw = m2_lower;
     m2_lower = false;
-    for(int i = read_line(&pg, rtop); i < nrr && (i < end || page_row(y, rr[i].h, y0, TO_TABS)); page_row_end(), y += rr[i++].h) {
+    for(int i = first; i < nrr && (i < end || page_row(y, rr[i].h, y0, TO_TABS)); page_row_end(), y += rr[i++].h) {
         rrow_t const *r = &rr[i];
         if(r->a == -2) { eq_put(4, y + 1, OSF_MENU, EQ_BLUE, "Working"); eq_bar(4 + os_text_width(OSF_MENU, "Working") + 8, y + 10, list_end(true) - 4, y + 10, GREY); continue; }
         if(r->a < 0) { wv_draw_at(&r->w, 4, y, OS_BLACK, y0, i < end ? y1 : TABS_END); continue; }
@@ -1642,14 +1659,15 @@ static char *lines[40];                     /* the note, wrapped at its spaces: 
 static int pg_n, pg_top;
 static char pg_sep='|';      /* between a note's sentences */
 static int line_high(int i) { (void)i; return rt_sized() ? rt_high() + 3 : 22; }
+static bool pg_own;                         /* the row being drawn is in the language already: a table's row is translated whole, not each side */
 static read_page_t page_now(void) { return (read_page_t){ pg_n, VALUE_Y, FR_H, line_high, false }; }
 static bool page_maths(char const *s) { return !rt_sized() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
 static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
     if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
-    return x + rt_text(FR_X + x, FR_Y + y + 1, c, pg_rows ? TR(s) : s, bold);      /* (a note is in the language already) */
+    return x + rt_text(FR_X + x, FR_Y + y + 1, c, pg_rows && !pg_own ? TR(s) : s, bold);      /* (a note is in the language already) */
 }
-static int page_width(char const *s, bool bold) { return page_maths(s) ? maths_width(OSF_MENU, s) : rt_width(TR(s), bold); }
+static int page_width(char const *s, bool bold) { return page_maths(s) ? maths_width(OSF_MENU, s) : rt_width(pg_own ? s : TR(s), bold); }
 
 static void note_free(void) { if(!pg_rows) while(pg_n) free(lines[--pg_n]); }
 /* at: a place in the note; its line now */
@@ -1696,20 +1714,26 @@ static void page_draw(void)
     os_clear();
     if(pg_top) os_status(&img_sys_status); else db_title(pg_title);
     read_page_t const pg = page_now();
-    int const y0 = read_y(&pg, pg_top), high = line_high(0);
-    for(int r = read_line(&pg, pg_top), y = y0; r < pg_n && page_row(y, high, y0, TO_PAGE); r++, y += high, page_row_end()) {
+    int y, title;
+    int const y0 = read_y(&pg, pg_top), high = line_high(0), first = read_from(&pg, pg_top, &y, &title);
+    for(int r = first; r < pg_n && page_row(y, high, y0, TO_PAGE); r++, y += high, page_row_end()) {
         char const *s = pg_rows ? pg_rows[r] : lines[r];
         if(!pg_rows) { if(s[0] == '-') eq_bar(6, y + rt_base() - 6, 8, y + rt_base() - 4, EQ_BLUE); page_put(14, y, OS_BLACK, s + 1, false); continue; }
-        char const *tab = strchr(s, '\t');
+        s = TR(s);
+        pg_own = s != pg_rows[r];
+        char const *tab = s;                    /* (not strchr: the second byte of Casio's e with a grave accent is a tab too) */
+        while(*tab && *tab != '\t') tab += (*tab == '\x7f' || (uint8_t)(*tab - 0xe5) < 5) && tab[1] ? 2 : 1;
+        if(!*tab) tab = NULL;
         bool const head = s[0] == '#', bold = head && rt_sized();
         uint16_t const c = head ? EQ_BLUE : OS_BLACK;
-        char a[64];
+        char a[96];
         snprintf(a, sizeof a, "%s", s + head);
         if(tab && tab - s - head < (int)sizeof a) a[tab - s - head] = 0;
         page_put(6, y, c, a, bold);
         if(tab) page_put(at_right(head ? 376 : 368) - page_width(tab + 1, bold), y, c, tab + 1, bold);
         if(head) eq_bar(0, y + high - 1, list_end(true), y + high - 1, GREY);
     }
+    pg_own = false;
     read_bar(&pg, pg_top);
     rt_sign();
 }
@@ -1951,6 +1975,7 @@ enum { E_BACK, E_DONE, E_HOME };
 static int gone;
 static int enter_formula(char *txt, int first, bool sum)
 {
+    if(FIO_ON) { snprintf(txt, SCI_TXT, "%s", fio_text); return strlen(fio_text) < SCI_TXT ? E_DONE : E_BACK; }
     int k = first;
     snprintf(fs, sizeof fs, "%s", first >= 0 ? "" : txt);
     fp = (int)strlen(fs);
@@ -2005,7 +2030,8 @@ static int enter_number(char *txt, double *v, uint8_t *sf, int first)
     tc = &c;
     field_printed = true;
     int rc = E_BACK;
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_form);
         if(field_popup_key(first) && m2_empty(e)) goto out;
     }
@@ -2021,8 +2047,7 @@ static int enter_number(char *txt, double *v, uint8_t *sf, int first)
         m2_to_ascii(e, before, sizeof before);
     }
     while(1) {
-        draw_form();
-        dupdate();
+        if(!FIO_ON) { draw_form(); dupdate(); }
         int k = key_wait();
         if(k == K_HOME) { rc = E_HOME; break; }
         if(k == K_BACK) break;
@@ -2096,7 +2121,8 @@ static int enter_expr(int i, int first)
     char *ex = ex_of(i);
     bool alg = F->f[i].flags & SF_ALG, lw = m2_lower;
     m2_lower &= !(F->f[i].flags & SF_CAPS);
-    if(first >= 0) {
+    if(FIO_ON) m2_insert_expr(&c, fio_typed);
+    else if(first >= 0) {
         field_type(&c, first, draw_form);
         if(field_popup_key(first) && m2_empty(e)) goto out;
     }
@@ -2105,8 +2131,7 @@ static int enter_expr(int i, int first)
         if(was) { m2_insert_expr(&c, was); m2_free(was); }
     }
     while(1) {
-        draw_form();
-        dupdate();
+        if(!FIO_ON) { draw_form(); dupdate(); }
         int k = key_wait();
         if(k == K_HOME) { rc = E_HOME; break; }
         if(k == K_BACK) break;
@@ -2172,7 +2197,8 @@ static int enter(int first)
     int i = it[line].i;
     sci_field_t const *f = &F->f[i];
     if(f->flags & (SF_EXPR | SF_ALG)) return enter_expr(i, first);
-    bool has = isalpha((unsigned char)S->txt[i][0]) || S->txt[i][0] == '(';
+    char const *now = FIO_ON ? fio_text : S->txt[i];
+    bool has = isalpha((unsigned char)now[0]) || now[0] == '(';
     if((f->flags & SF_MR) && (first < 0 ? has : f_letter(first) || first == K_LPAR)) {
         char t[SCI_TXT];
         strcpy(t, S->txt[i]);
@@ -2227,7 +2253,7 @@ static bool execute(void)
     bool ok = check_given(&at) && (F->calc ? F->calc() : sci_solve_eqs()) && !failed;
     if(ok && sci_over) ok = sci_fail("Too long to show here", "Do it in parts, or a smaller power");
     if(ok && !nans) ok = sci_fail("Not enough values", "Fill in one more value");
-    if(ok) { checks(); rows_build(); return true; }
+    if(ok) { checks(); if(!FIO_ON) rows_build(); return true; }
     for(int k = 0; k < nit; k++) if(at >= 0 && it[k].t == I_FIELD && it[k].i == at) line = k;
     eq_error(fail1, fail2[0] ? fail2 : NULL, draw_form);
     return false;
@@ -2258,20 +2284,24 @@ static bool clip_row(int i, popitem_t *it, expr_t *out)
     return true;
 }
 
+static int form_id;                         /* the form on the screen: its number in the index */
+static bool practised(int id);              /* V210PRACT: Practise has questions on it */
 static bool tools(bool result)              /* true: HOME */
 {
-    popitem_t p[5];
-    int act[5], n = 0;
+    popitem_t p[6];
+    int act[6], n = 0;
     note_hit_t topic;
     if(result && F->graph) { p[n] = (popitem_t){ "Graph", NULL, 0 }; act[n++] = 2; }
     if(F->note) { p[n] = (popitem_t){ "Notes", NULL, 0 }; act[n++] = 1; }
     if(notes_lead(false, F->name, &topic)) { p[n] = (popitem_t){ "Topic Notes", NULL, 0 }; act[n++] = 4; }      /* V210NOTES */
     if(!result) { p[n] = (popitem_t){ "Clear All", NULL, 0 }; act[n++] = 0; }
+    if(practised(form_id)) { p[n] = (popitem_t){ "Practise", NULL, 0 }; act[n++] = 5; }      /* V210PRACT */
     p[n] = (popitem_t){ "Search", NULL, 0 }; act[n++] = 3;       /* V200SUBJSEARCH: (CATALOG on a number's row is Casio's Catalog) */
     int r = popup_list("Tools", p, n, 0, result ? draw_result : draw_form);
     if(r < 0) return false;
     if(act[r] == 0 && popup_clear_all(draw_form)) { undo_grid_save(&f_undo); state_new(); line = off = col = 0; }
     if(act[r] == 1) return read_page(F->name, NULL, F->note, 0);
+    if(act[r] == 5) return sci_practise(form_id);
     if(act[r] == 3) { if(result) draw_result(); else draw_form(); return find_here(); }
     if(act[r] == 4) return topic_here(&topic);
     if(act[r] == 2) {
@@ -2299,13 +2329,14 @@ static void next_cell(void)
 
 static int left_line, left_col;            /* where HOME left a form, and that it showed its result (database.h, db_resume) */
 static bool left_result, back_in;
+static state_t *kept[SCI_MAX];
 static bool run_form(sci_form_t const *f, int id)       /* id: its number in the index */
 {
-    static state_t *kept[SCI_MAX];
     F = f;
     if(f->page) back_in = false;
     if(f->page) return read_page(f->name, f->page, NULL, 0);
     if(id < 0 || id >= SCI_MAX) return false;
+    form_id = id;
     if(!kept[id]) {
         kept[id] = malloc(state_size());
         if(!kept[id]) { eq_error("Memory ERROR", NULL, NULL); return false; }
@@ -2468,48 +2499,23 @@ bool sci_rf(void)
 
 //--- The lists ---------------------------------------------------------------------------------------------------
 
-/* The subjects, the late pack that has each one's constants (CMakeLists.txt; a new subject's file goes under LATE and
-   PARTS there) and what the core keeps of it (parts.h): its forms' names and key words. A subject's tables can be
-   read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them (coldstr.h) */
-#if defined CG_COLD || defined CG_LATE_TEST
-extern late_t const late_chem, late_bio, late_phys, late_gcse;
-#endif
-static struct { sci_subject_t const *s; late_t const *pack; } const subj[] = {
-    { &sci_chem, LATE_PACK(chem) }, { &sci_bio, LATE_PACK(bio) }, { &sci_phys, LATE_PACK(phys) },
-    { &sci_gcse, LATE_PACK(gcse) } };
-#define NSUBJ ((int)(sizeof subj / sizeof *subj))
-/* (a subject's or a form's number is the same whatever is taken or installed: what was kept of a form, a row of a search. Which of them somebody
-   takes is subject.h's) */
-static part_kept_t const *forms_of(int s)
-{
-    return s == 0 ? PART_KEPT(sci_chem_forms) : s == 1 ? PART_KEPT(sci_bio_forms) : s == 2 ? PART_KEPT(sci_phys_forms) : PART_KEPT(sci_gcse_forms);
-}
-static sci_subject_t const *head_of(int s)
-{
-    return (s == 0 ? PART_KEPT(sci_chem) : s == 1 ? PART_KEPT(sci_bio) : s == 2 ? PART_KEPT(sci_phys) : PART_KEPT(sci_gcse))->raw;
-}
-/* (not installed: no icon on HOME, no search finds it) */
-static bool sci_there(int s) { return s == 0 ? PART_THERE(chem) : s == 1 ? PART_THERE(bio) : s == 2 ? PART_THERE(phys) : PART_THERE(gcse) && PART_THERE(cas); }
+/* The table of the subjects, the numbers of their forms and what the searches ask are in the core, sci_core.c. This file is a part of its own
+   (CGFORMS.CGP). A subject's tables can be read only after LATE_TAKE(subj[i].pack), and nothing outside this file may keep a pointer into them
+   (coldstr.h). Their short names here: */
+#define subj sci_subj
+#define forms_of sci_forms_of
+#define subject_of sci_subject_of
+#define first_id sci_first_id
 
 static bool sci_open_now(int s) { (void)s; return !subj[s].pack || *subj[s].pack->done; }
-static int subject_of(sci_subject_t const *s) { int i = 0; while(i < NSUBJ && subj[i].s != s) i++; return i; }     /* (its address only: its part may be closed) */
-static int first_id(int s)               /* the number of its first form (counted once: a search asks for each form) */
+static bool practised(int id)
 {
-    static short at[NSUBJ + 1];
-    if(!at[NSUBJ]) for(int i = 0; i < NSUBJ; i++) at[i + 1] = (short)(at[i] + forms_of(i)->n);
-    return at[s];
-}
-int sci_count(void) { LATE(sci); return first_id(NSUBJ); }       /* (every way in from other files asks: coldstr.h) */
-int sci_first(sci_subject_t const *s) { LATE(sci); return first_id(subject_of(s)); }
-sci_row_t const *sci_form(int k, sci_subject_t const **s)
-{
-    LATE(sci);
-    static sci_row_t const none = { "", "" };           /* (of a subject that isn't installed: nothing finds it) */
-    for(int i = 0; i < NSUBJ; i++) if(k < first_id(i + 1)) {
-        if(s) *s = head_of(i);
-        return sci_there(i) ? (sci_row_t const *)forms_of(i)->text + k - first_id(i) : &none;
-    }
-    return NULL;
+    if(!PART_THERE(pract)) return false;
+    int s = 0;
+    while(id >= first_id(s + 1)) s++;
+    part_kept_t const *k = s == 0 ? PART_KEPT(pr_chem) : s == 1 ? PART_KEPT(pr_bio) : s == 2 ? PART_KEPT(pr_phys) : PART_KEPT(pr_gcse);
+    for(int i = 0; i < k->n; i++) if(!strcmp(k->text[i], sci_form(id, NULL)->name)) return true;
+    return false;
 }
 
 /* HOME's Science: the sciences that are taken, in one list */
@@ -2614,8 +2620,8 @@ static bool find_here(void)
     return home;
 }
 /* V210NOTES: the subject's notes, the first row of its list while they are there; and the topic a form belongs to, in its TOOLS */
-static bool open_notes(void *s) { return notes_run(*(int *)s); }
-static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
+static bool open_notes(void *s) { return sci_notes_run(*(int *)s); }
+static bool open_topic(void *h) { note_hit_t const *const n = h; return sci_notes_open(n->src - NS_TOPIC, n->id, n->line); }
 static bool topic_here(note_hit_t *h) { return over_this(open_topic, h); }
 static char const *group_row(int i, bool list) { return i ? group_name(i - 1, list) : "Notes"; }
 bool sci_run(sci_subject_t const *which)
@@ -2684,3 +2690,4 @@ bool sci_open_at(int i, int from)
     F = &G->forms[k];
     return closed(from < 0 ? run_form(F, i) : read_page(F->name, F->page, F->page ? NULL : F->note, from));
 }
+#include "sci_io.inc"

@@ -70,8 +70,6 @@ D = lambda n: ['DOWN'] * n + ['EXE']
 # as it is; '#n' = option n of a choice. The first question is the control; every number field that is filled in some
 # question is tried there with a letter.
 FORMS = {
- 'X_AREA': (search('area'), [['x^{2}+1', '1', '3', '', '']]),
- 'X_TRIG': (search('trig'), [['2sin(x)=1', '10', '350']]),
  'X_CIRCLE3': (EQ + K('DOWN DOWN DOWN DOWN DOWN EXE EXE'), [['1', '2', '3', '4', '5', '1']]),
  'X_SIGN': (search('sign change'), [['x^{3}-2x-5', '2', '3']]),
  'X_NEWTON': (search('newton'), [['x^{3}-2x-5', '', '2', '3']]),
@@ -109,6 +107,7 @@ FORMS = {
  'X_BINOM': (TE + D(0), [['(1+2x)^{5}', '4', ''], ['(1+2x)^{5}', '', '3']]),
  'X_MACL': (TE + D(1), [['sin(3x)', '4']]),
  'X_KNOWN': (TE + D(3), [['ln(1+2x)', '4', '0.02']]),
+ 'X_VERIFY': (CALC + K('TOOLS UP UP UP EXE'), [['2sin(x)=1', 'x=30,x=150', '', '0', '360']]),
  'X_RFORM': (CALC + K('TOOLS UP UP EXE'), [['3', '4', '']]),
  'X_CIS': (TC + D(0), [['(1/2)^{K}cos(Kx)', '1', '4']]),
  'X_CISBIN': (TC + D(1), [['cos(Kx)', '5']]),
@@ -120,8 +119,8 @@ FORMS = {
  'X_PDIFF': (PAR + K('TOOLS 9'), [['', '', '2']]),
  # Solve a Question
  'XS_TANGENT': ('S', [['x^{2}+3x', '2'], ['x^{2}+1', '', '', '10']]),
- 'XS_AREA': ('S', [['x^{2}+1', '', '', '1', '2']]),
- 'XS_TRIG': ('S', [['2sin(x)=1', '10', '350', '']]),
+ 'XS_AREA': ('S', [['x^{2}+1', '', '', '1', '2'], ['x^{2}+1', '', '', '1', '3'], ['x^{2}', '#1', 'x+2', '0', '2'], ['x^{2}+1', '#2', '', '-1', '1'], ['x^{2}', '#1', '4', '', '']]),
+ 'XS_TRIG': ('S', [['2sin(x)=1', '10', '350', ''], ['cos(2x)=0.5', '0', '360', ''], ['tan(x)=1', '-90', '270', ''], ['sin(x)=0.25', '0', '180', ''], ['3cos(x)=2', '0', '720', '']]),
  'XS_PFRAC': ('S', [['(5x+1)/((x-1)(x+2))', '#1', '2', '3', ''], ['(5x+1)/((x-1)(x+2))', '#2', '', '', '4']]),
  'XS_BINOM': ('S', [['(1+3x)^{3}', '4', '0.1', '0.2', '0.3']]),
  'XS_COEF': ('S', [['(1-5x)^{7}', '3+2x', '2', ''], ['(1-5x)^{7}', '3+n*x', '2', '1477']]),
@@ -277,6 +276,8 @@ EDX = {
 }
 # number fields that no question here fills, and why
 NOT = {
+ 'X_AREA': "V210FIND: Solve a Question's Area Between (XS_AREA) is the one form",
+ 'X_TRIG': "V210FIND: Solve a Question's Trig Equation (XS_TRIG) is the one form",
  'X_BTERM': 'One Term: no menu opens it (Binomial does its job)',
 }
 
@@ -405,7 +406,7 @@ EXTRA = [
  ('Newton of x^2-K', way('X_NEWTON') + tok('x^{2}-k') + K('EXE DOWN 1 EXE 3 EXE NEXTTAB'), '', NO, r'x.*=\s*1$'),
  ('Iteration of x/2+K', way('X_FIXED') + tok('x*0.5+k') + K('EXE DOWN 1 EXE 3 EXE NEXTTAB'), '', NO, r'no value'),
  ('Sign change of x^2-K', way('X_SIGN') + tok('x^{2}-k') + K('EXE 1 EXE 3 EXE NEXTTAB'), '', NO, r'no value'),
- ('2sin(x)=K', way('X_TRIG') + tok('2sin(x)=k') + K('EXE 0 EXE 3 6 0 EXE NEXTTAB'), '', NO, r'No Solution'),
+ ('2sin(x)=K', way('XS_TRIG') + tok('2sin(x)=k') + K('EXE 0 EXE 3 6 0 EXE NEXTTAB'), '', NO, r'No Solution'),
  ('x=Kt^2 at a t', way('XS_PARAM') + fill(['k*t^{2}'] + FORMS['XS_PARAM'][1][0][1:]) + ['NEXTTAB'], '', NO, r'No point'),
  ('FMin with a letter', search('fmin') + tok('k+140cos(30x)-480sin(30x)') + K('RIGHT 0 RIGHT 1 2 EXE'), '', r'K=0 \(nothing stored\)', None),
  ('FMin with a stored letter', search('fmin') + tok('k+140cos(30x)-480sin(30x)') + K('RIGHT 0 RIGHT 1 2 EXE'), 'K=510', r'K=510 \(stored\)', None),

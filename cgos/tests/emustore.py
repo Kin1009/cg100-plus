@@ -15,7 +15,7 @@ Any number of suites and worktrees can ask at once: one makes it, the others wai
 
 They hold Casio's OS: in ~/.cache/cg100-emu (CG_EMU_STORE), for this user only, never in a repository. The ones not used longest go when
 there are more than 3 GB."""
-import contextlib, fcntl, glob, hashlib, os, shutil, subprocess, time
+import contextlib, fcntl, glob, hashlib, os, re, shutil, subprocess, time
 import partfiles
 HERE = os.path.dirname(os.path.abspath(__file__))
 H = os.path.expanduser('~')
@@ -129,6 +129,12 @@ def _made(log, *words):
     return log
 
 
+def _put(log):
+    """a file that could not be written stays as one of nothing: no state is kept. (No room, -4, is what some suites are after)"""
+    if re.search(r'^put \S+ install: (?!.* returned -4$)', log, re.M): raise RuntimeError('a file was not put there: %s' % log[-600:])
+    return log
+
+
 def home(loader=None, flash=None, uk=True):
     """Casio's HOME after a cold start, with that loader in the storage: a state"""
     loader, flash, k = loader or MPM, flash or FLASH, CASIO_UK if uk else []
@@ -150,9 +156,11 @@ def after(state, *steps, flash=None, say=()):
     """the state that these keys lead to from that one. A state is what differs from its flash file: flash is the one it was made with.
     say: what the driver's log has to have in it"""
     s = [x for x in steps if x]
+    # (a file put there the moment a state is loaded failed at 3 sizes of 12 and stayed as a file of nothing; after 0.3 s at none, 27 Dec 2026)
+    if s and s[0].startswith('put='): s.insert(0, 'wait=1000')
     files = [x[4:].rpartition(':')[0] for x in s if x.startswith('put=')]
     return once('after-%s.state' % sha(os.path.basename(state), flash or FLASH, *files, *(x if not x.startswith('put=') else x.rpartition(':')[2] for x in s)),
-                lambda t: _made(_drv(flash or FLASH, 'load=' + state, *s, 'save=' + t), *say))
+                lambda t: _put(_made(_drv(flash or FLASH, 'load=' + state, *s, 'save=' + t), *say)))
 
 
 STARTED = 'launch CGOS.g3a settled true'

@@ -92,7 +92,7 @@ PROGRAMS = {
 if part('language') or part('files'):
     with tempfile.TemporaryDirectory() as d:
         exe = d + '/py'
-        src = [f for g in ('*.c', 'py/*.c', 'extmod/*.c', 'shared/*/*.c') for f in glob.glob('../mpy129/' + g)] + ['../mpy/py/formatfloat.c', '../src/inflate.c']   # (decimals print as 1.9.4's do)
+        src = [f for g in ('*.c', 'py/*.c', 'extmod/*.c', 'shared/*/*.c') for f in glob.glob('../mpy129/' + g)] + glob.glob('../numpy/*.c') + ['../mpy/py/formatfloat.c', '../src/inflate.c']   # (decimals print as 1.9.4's do)
         objs = [d + '/%d.o' % i for i in range(len(src) + 1)]
         host = ['-D_DARWIN_C_SOURCE'] if sys.platform == 'darwin' else []
         def cc(a): return subprocess.run(['gcc', '-w', '-O1', '-DM2_HOST', '-DNDEBUG', '-I../mpy' if a[0].startswith('../mpy/') else '-I../mpy129'] + host + ['-c', a[0], '-o', a[1]], capture_output=True, text=True)
@@ -226,7 +226,7 @@ f=open("a.txt"); f.close(); t(f.read); t(f.close)
 
 #--- 3. protected ----------------------------------------------------------------------------------------
 if part('protected'):
-    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', '.CGMATHS.CGP', '.CGGIAC.CGP')}
+    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'CUKEYS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', '.CGMATHS.CGP', '.CGGIAC.CGP')}
     SAFE['@MainMem/PICT/x.g3p'] = b'mm'
     OPS = '''names = %r
 bad = []
@@ -334,8 +334,8 @@ if part('off'):
     check('off: no list of the + in the Catalog', not re.search(r'TEXT \d+ \d+ (os|time)\n', r.log) and 'Built-in' in r.log, r.log[-300:])
     SRC = open('../src/py_text.c').read()
     MODS = {(m or k): w.split() for k, m, w in re.findall(r'\{ PW_(\w+)(?: \| PW_ALL)?, (?:NULL|"(\w+)"), "([^"]*)" \}', SRC)}
-    r = Run('', keys='CATALOG' + ' DOWN' * 28)
-    check('on: every module is there', len(MODS) == 22 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
+    r = Run('', keys='CATALOG' + ' DOWN' * 31)
+    check('on: every module is there', len(MODS) == 24 and all(re.search(r'TEXT \d+ \d+ %s\n' % n.lower(), r.log) for n in MODS), r.log[-300:])
     def words(keys, n):                 # the words of a Catalog list, all the way down
         return set(re.findall(r'TEXT \d+ \d+ (\S.*)\n', Run('', keys=keys + ' DOWN' * n).log))
     OS, TIME = {'import os', 'from os import *', 'os.', 'chdir()', 'getcwd()', 'listdir()', 'makedirs()', 'mkdir()', 'remove()', 'rename(,)', 'replace(,)', 'rmdir()', 'stat()', 'walk()'}, \
@@ -347,10 +347,10 @@ if part('off'):
     for i, n in enumerate(('Built-in', 'math', 'random', 'matplotlib.pyplot', 'turtle', 'casioplot', 'Symbol'), 1):
         a, b = (re.findall(r'TEXT 6\d \d+ (\S.*)\n', Run('', plus=p, keys=('CATALOG UP UP OK' if p and n == 'Symbol' else 'CATALOG %d' % i) + ' DOWN' * 170).log) for p in (False, True))    # (the + has Symbol at the bottom)
         more = set(MODS.get(n.upper(), []))
-        a, b = list(dict.fromkeys(a)), list(dict.fromkeys(b))
+        a, b = [list(dict.fromkeys(re.sub(r'(matplotlib\.pyplot impo).*', r'\1', w) for w in l)) for l in (a, b)]     # (Casio's one cut word: V210GLIDE's cut is a letter longer)
         check('on: %s is as with the + off%s' % (n, ', and what 1.29 has more' if more else ''), [x for x in b if x not in more or x in a] == a and set(b) - set(a) == more - set(a) and len(set(a)) > 5, set(a) ^ set(b))
     #    each word of the lists is one its module has (a .word: something the module makes)
-    q = 'import array,binascii,cmath,collections,datetime,errno,fractions,functools,gc,heapq,io,itertools,json,re,statistics,string,struct,sys,os,time,math,random\nD=datetime.datetime(2026,1,2)\nT=[open("out.txt","w"),io.StringIO(),D,D-D,collections.deque([],3),fractions.Fraction(1,2),re.match("a","a"),statistics.NormalDist()]\nbad=[]\n'
+    q = 'import kandinsky,ion,array,binascii,cmath,collections,datetime,errno,fractions,functools,gc,heapq,io,itertools,json,re,statistics,string,struct,sys,os,time,math,random\nD=datetime.datetime(2026,1,2)\nT=[open("out.txt","w"),io.StringIO(),D,D-D,collections.deque([],3),fractions.Fraction(1,2),re.match("a","a"),statistics.NormalDist()]\nbad=[]\n'
     for m, ws in MODS.items():
         for w in ws:
             w = w.split('(')[0]
@@ -365,7 +365,7 @@ if part('off'):
 if part('builds'):
     cm = open('../CMakeLists.txt').read()
     check('builds: CMakeLists has both', 'mpy/py/*.c' in cm and 'mpy129/py/*.c' in cm)
-    check('builds: the test build copies it', re.search(r'for d in .*mpy129', open('../../tools/build-codemap-test.sh').read()))
+    check('builds: the test build copies it', re.search(r'for d in .*mpy129 numpy;', open('../../tools/build-codemap-test.sh').read()))
     check('builds: its licence', 'The MIT License' in open('../mpy129/LICENSE').read())
     if os.path.exists('../CGOS.g3a'):
         b = open('../CGOS.g3a', 'rb').read()

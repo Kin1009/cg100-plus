@@ -87,8 +87,71 @@ to be compiled on the calculator, which helps with a long module.
 - Whole numbers can be any length. Decimals are kept as on a computer but printed to 16 figures: `0.1 + 0.2`
   prints `0.3`, and is still not equal to `0.3` (compare with `math.isclose`).
 - A script has up to 1 MB of memory. One that needs more stops with `MemoryError`; nothing else is lost.
-- `numpy` and `pandas` are not there: they are far bigger than the calculator's memory.
+- `pandas` and `scipy` are not there. `numpy` is, in part: below.
 - `random` numbers differ from run to run. `random.seed(1)` first gives the same ones each time.
+
+## numpy
+
+    import numpy as np
+    x = np.array([1, 2, 3, 4, 5])
+    y = np.array([2.1, 3.9, 6.2, 8.1, 9.8])
+    m, c = np.polyfit(x, y, 1)          # the line of best fit
+    print(y.mean(), y.std())
+    print(y[x > 2] * 10)                # [62. 81. 98.]
+
+    A = np.array([[2, 1], [1, 3]])
+    print(np.linalg.solve(A, [5, 10]))  # [1. 3.]
+    print(A @ np.linalg.inv(A))
+
+    import matplotlib.pyplot as plt
+    t = np.linspace(0, 2 * np.pi, 100)
+    plt.plot(t, np.sin(t))
+    plt.show()
+
+It is the part `CGNUMPY.CGP` (45 KB), read when a script imports it. Without that file `import numpy` is an ImportError that says so, and
+everything else is as it was. CATALOG > numpy lists what is there. On a word, TOOLS shows what it does and an example, and OK types the example.
+
+| | |
+|---|---|
+| make | `array` `asarray` `arange` `linspace` `logspace` `zeros` `ones` `full` `empty` `eye` `diag` `copy` |
+| use | `+ - * / // % **`, comparisons, `& | ^ ~`, `@`, `a[2]` `a[1, ::2]` `a[a > 3]` `a[[0, 2]]` and the same to change them, `for`, `in`, `len` |
+| shape | `.shape` `.size` `.ndim` `.dtype` `.T` `reshape` `flatten` `transpose` `concatenate` `flip` `roll` `astype` `tolist` |
+| sums | `sum` `prod` `mean` `median` `var` `std` `min` `max` `argmin` `argmax` `any` `all`, of everything or along an `axis`; `diff` `sort` `argsort` |
+| maths | `sin` `cos` `tan` and their inverses (`arcsin` or `asin`), `sinh` ..., `arctan2`, `exp` `expm1` `log` `log2` `log10` `sqrt` `abs` `floor` `ceil` `round` `radians` `degrees`, `pi` `e` `inf` `nan` |
+| choose | `where` `nonzero` `clip` `maximum` `minimum` `equal` `not_equal` `isnan` `isinf` `isfinite` |
+| matrices | `dot` `matmul` `cross` `trace`, `linalg.solve` `linalg.inv` `linalg.det` `linalg.norm` |
+| curves | `polyfit` `polyval` `interp` `trapezoid` (or `trapz`) |
+| chance | `random.rand` `random.randint` |
+
+It prints as numpy on a computer does. An array has up to 4 dimensions, and as many numbers as fit: 100,000 decimals do. AC stops it too.
+
+Not there: `eig`, `qr`, `fft`, `roots`, `cumsum`, `vstack`, `unique`, `histogram`, the other random numbers, `set_printoptions`, arrays of words.
+What differs from numpy on a computer:
+
+- One number out of an array is Python's own: `a.sum()` shows `6`, where new versions of numpy show `np.int64(6)`.
+- `@` and `dot` are for one and two dimensions, and `axis` is one number or none.
+- A few error messages are shorter.
+
+## Scripts made for a NumWorks
+
+`kandinsky` (its screen), `ion` (its keys) and `time.monotonic()` are here, so scripts published for that calculator run: copy the .py file over
+and run it.
+
+    from kandinsky import *
+    from ion import *
+    x = 145
+    while not keydown(KEY_BACK):
+        fill_rect(x, 100, 30, 30, "red")
+        if keydown(KEY_RIGHT): x += 1
+        if keydown(KEY_LEFT): x -= 1
+
+- The screen is NumWorks' 320 by 222, in the middle and black round it. `color` `fill_rect` `draw_string` `set_pixel` `get_pixel` do what they do there,
+  with the same shades for the names. A theme leaves its colours alone.
+- When the script ends its picture stays until BACK. **AC** stops it.
+- A key of NumWorks' that has no key of that name here is one near it: the toolbox is CATALOG, var VARIABLE, backspace DEL, ln the fraction key, log
+  TOOLS, i SETTINGS, pi PAGE UP, ans FORMAT. On/off is the calculator's own.
+- Its `turtle` and `matplotlib` are Casio's here, on Casio's screen: a script that uses one of those together with `kandinsky` shows only
+  `kandinsky`'s picture.
 
 ## Differences from Casio's Python
 

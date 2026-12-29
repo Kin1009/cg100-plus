@@ -43,4 +43,5 @@ static uint16_t const cb_cols[][5] = {     /* red, green, magenta, cyan, yellow 
     /* Nonbinary Dark     */ { C8(0xE2695A), C8(0x4DFFA9), C8(0x9B5D7E), C8(0x0D8AC2), C8(0xE0BE04) },
     /* Pride              */ { C8(0xBF1503), C8(0x197E56), C8(0xBD568F), C8(0x0B9BC1), C8(0xA59326) },
     /* Pride Dark         */ { C8(0xEB270A), C8(0x80FFAC), C8(0xB12566), C8(0x38848B), C8(0xDFBD0E) },
+    /* Great Sage by \xe8\x80\xe8\x81 */ { C8(0xE96455), C8(0x75EBD4), C8(0xC503DA), C8(0x348D97), C8(0xF3B107) },
 };

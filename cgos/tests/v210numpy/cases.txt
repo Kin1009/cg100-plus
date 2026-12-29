@@ -1,0 +1,646 @@
+# creation and printing
+np.array([1, 2, 3])
+np.array([1, 2.5, 3])
+np.array([[1, 2], [3, 4]])
+np.array([[1.5, 2], [3, 4]])
+np.array([True, False])
+np.array([1+2j, 3])
+np.array([])
+np.array([[]])
+np.array(5)
+np.array(5.0)
+np.array([1, 2, 3], dtype=float)
+np.array([1.7, 2.2], dtype=int)
+np.array([0, 1, 2], dtype=bool)
+np.array([1, 2], dtype=np.float32)
+np.array([1, 2], dtype=complex)
+np.array((1, 2, 3))
+np.array(range(5))
+np.array([[1, 2, 3], [4, 5, 6]]).shape
+np.array([1, 2, 3]).dtype
+np.array([1.0]).dtype
+np.array([True]).dtype
+np.array([1j]).dtype
+repr(np.array([1, 2, 3]))
+repr(np.array([1.0, 2.5]))
+repr(np.array([[1, 2], [3, 4]]))
+repr(np.array([True, False]))
+repr(np.array([1, 2], dtype=np.int32))
+repr(np.array([1, 2], dtype=np.float32))
+repr(np.array([]))
+repr(np.zeros((0, 3)))
+repr(np.arange(24).reshape(2, 3, 4))
+np.zeros(3)
+np.zeros((2, 3))
+np.zeros(3, dtype=int)
+np.ones(4)
+np.ones((2, 2), int)
+np.full(3, 7)
+np.full((2, 2), 1.5)
+np.eye(3)
+np.eye(2, 3)
+np.eye(3, k=1)
+np.arange(5)
+np.arange(2, 8)
+np.arange(0, 1, 0.1)
+np.arange(10, 0, -2)
+np.arange(5.0)
+np.arange(3, dtype=float)
+np.linspace(0, 1, 5)
+np.linspace(0, 1, 11)
+np.linspace(0, 10)
+np.linspace(0, 1, 4, endpoint=False)
+np.linspace(0, 1, 3, retstep=True)
+np.linspace(-np.pi, np.pi, 7)
+np.logspace(0, 3, 4)
+np.arange(6).reshape(2, 3)
+np.arange(6).reshape((3, 2))
+np.arange(6).reshape(3, -1)
+np.arange(6).reshape(-1)
+np.reshape([1, 2, 3, 4], (2, 2))
+np.arange(1000)
+np.arange(2000)
+np.arange(10000).reshape(100, 100)
+np.arange(30)*1.5
+np.array([1e10, 1])
+np.array([1e16, 1])
+np.array([1e-5, 1])
+np.array([1e-3, 1])
+np.array([1.23456789, 2])
+np.array([0.1, 0.22, 0.333])
+np.array([1/3, 2/3])
+np.array([1000000.0, 1.5])
+np.array([123456789.0, 0.5])
+np.array([np.nan, 1, np.inf])
+np.array([np.nan, -np.inf])
+np.array([-1.5, 2])
+np.array([-1, 10, -100])
+np.array([1e300, 1e-300])
+np.array([1e-10])
+np.array([0.00001])
+np.array([0.0001])
+np.array([100000000.0])
+np.array([1e8, 1e-8])
+np.array([1+1j, 2.5-3j])
+np.array([1e-20, 0])
+np.array([0.0, -0.0])
+np.array([1.5, 2.5], dtype=np.float32)
+np.array([0.1], dtype=np.float32)
+np.array([255, 1], dtype=np.uint8)
+np.array([200], dtype=np.uint8) + np.array([100], dtype=np.uint8)
+np.array([[1.5, np.nan], [np.inf, 2]])
+np.array([[True, False], [False, True]])
+np.array([[1+2j, 0], [0, 1]])
+np.float64(3.7)
+np.int64(5)
+np.array([[1, 2], [3, 4]]).tolist()
+np.array([1.5, 2]).tolist()
+str(np.array([1, 2]))
+'%s' % np.array([1, 2])
+# arithmetic
+np.array([1, 2, 3]) + 1
+np.array([1, 2, 3]) * 2.5
+np.array([1, 2, 3]) / 2
+np.array([1, 2, 3]) ** 2
+2 ** np.array([1, 2, 3])
+1 / np.array([1, 2, 4])
+10 - np.array([1, 2, 3])
+np.array([1, 2, 3]) + np.array([4, 5, 6])
+np.array([1, 2, 3]) * np.array([4, 5, 6])
+np.array([7, 8, 9]) // 2
+np.array([-7, 8, 9]) // 2
+np.array([-7, 8, 9]) % 3
+np.array([-7.5, 8]) % 3
+np.array([-7.5, 8]) // 3
+-np.array([1, 2])
++np.array([1, 2])
+abs(np.array([-1, 2]))
+~np.array([True, False])
+~np.array([1, 2])
+np.array([1, 2]) & 1
+np.array([1, 2]) | 4
+np.array([1, 3]) ^ 1
+np.array([1, 2]) << 2
+np.array([8, 4]) >> 1
+np.array([1, 2, 3]) == 2
+np.array([1, 2, 3]) != 2
+np.array([1, 2, 3]) > 1
+1 < np.array([1, 2, 3])
+2 >= np.array([1, 2, 3])
+np.array([1, 2]) == np.array([1, 3])
+np.array([True, False]) + np.array([True, True])
+np.array([True, False]) & np.array([True, True])
+np.array([True, False]) * 3
+[1, 2] + np.array([3, 4])
+(1, 2) * np.array([3, 4])
+np.array([1, 2]) + [3, 4]
+np.array([[1, 2], [3, 4]]) + np.array([10, 20])
+np.array([[1, 2], [3, 4]]) + np.array([[10], [20]])
+np.array([1, 2, 3])[:, None] * np.array([1, 2])
+np.arange(3)[:, np.newaxis] + np.arange(3)
+np.array([1, 0]) / np.array([1, 1])
+np.array([4, 9]) ** 0.5
+np.array([4.0, 9]) ** 0.5
+np.array([1j, 2]) * 2
+np.array([1j, 2]) ** 2
+np.array([1+1j]) / (1-1j)
+a = np.array([1, 2, 3]); a += 1; a
+a = np.array([1.0, 2, 3]); a *= 2; a
+a = np.array([1.0, 2, 3]); a /= 2; a
+a = np.array([1, 2, 3]); a -= 1; a
+a = np.array([1, 2, 3]); b = a; b += 1; a
+a = np.array([1, 2, 3]); a //= 2; a
+a = np.array([1, 2, 3]); a **= 2; a
+a = np.array([1, 2, 3]); a /= 2; a
+np.array([1, 2, 3]) + np.array([1, 2])
+divmod(7, 2)
+np.maximum([1, 5], [3, 2])
+np.minimum([1, 5], [3, 2])
+np.arctan2(1, 1)
+np.array([2, 3]) ** -1.0
+# maths
+np.sin(0)
+np.sin(np.pi / 2)
+np.sin([0, np.pi / 2])
+np.cos(np.array([0, np.pi]))
+np.tan(np.linspace(0, 1, 5))
+np.arcsin([0, 0.5, 1])
+np.arccos([0, 0.5, 1])
+np.arctan([0, 1])
+np.sinh([0, 1])
+np.cosh([0, 1])
+np.tanh([0, 1])
+np.arcsinh([0, 1])
+np.arccosh([1, 2])
+np.arctanh([0, 0.5])
+np.exp([0, 1, 2])
+np.exp(1)
+np.expm1(1e-10)
+np.log([1, np.e])
+np.log10([1, 100])
+np.log2([1, 8])
+np.sqrt([1, 2, 4])
+np.sqrt(16)
+np.abs([-1, 2, -3.5])
+np.absolute(-3)
+np.abs(3+4j)
+np.floor([1.5, -1.5])
+np.ceil([1.5, -1.5])
+np.round([1.234, 5.678], 1)
+np.round(2.5)
+np.round(1.2345, 2)
+np.round([12, 25], -1)
+round(np.array([1.234, 5.678]), 2)
+np.degrees(np.pi)
+np.radians([0, 90, 180])
+np.exp(1j * np.pi / 2).round(3)
+np.isnan([1, np.nan])
+np.isinf([1, np.inf])
+np.isfinite([1, np.inf, np.nan])
+np.clip([1, 5, 10], 2, 8)
+np.array([1, 5, 10]).clip(2, 8)
+np.pi
+np.e
+np.inf
+np.sqrt(np.array([1+0j, -4]))
+np.sqrt(-4+0j)
+np.log(-1+0j)
+# reductions
+np.sum([1, 2, 3])
+np.sum([[1, 2], [3, 4]], axis=0)
+np.sum([[1, 2], [3, 4]], axis=1)
+np.sum([[1, 2], [3, 4]], axis=1, keepdims=True)
+np.array([1.5, 2.5]).sum()
+np.array([[1, 2], [3, 4]]).sum(axis=0)
+np.array([[1, 2], [3, 4]]).sum(0)
+np.sum([True, True, False])
+np.prod([1, 2, 3, 4])
+np.mean([1, 2, 3, 4])
+np.mean([[1, 2], [3, 4]], axis=0)
+np.array([1, 2, 3, 4]).mean()
+np.std([1, 2, 3, 4])
+np.std([1, 2, 3, 4], ddof=1)
+np.var([1, 2, 3, 4])
+np.var([[1, 2], [3, 5]], axis=1)
+np.array([1, 2, 3, 4]).std()
+np.min([3, 1, 2])
+np.max([3, 1, 2])
+np.array([[1, 5], [7, 2]]).max(axis=1)
+np.array([[1, 5], [7, 2]]).min(axis=0)
+np.argmax([1, 9, 3])
+np.argmin([[4, 2], [1, 3]], axis=1)
+np.array([1, 9, 3]).argmax()
+np.median([3, 1, 2])
+np.median([4, 1, 2, 3])
+np.median([[1, 2], [3, 4]], axis=0)
+np.diff([1, 4, 9])
+np.diff([1, 4, 9, 16], 2)
+np.diff([[1, 4], [9, 16]], axis=0)
+np.any([False, True])
+np.all([True, False])
+np.any([[False, True], [False, False]], axis=1)
+np.all(np.array([1, 2]) > 0)
+np.sort([3, 1, 2])
+np.sort([[3, 1], [2, 0]])
+np.sort([[3, 1], [2, 0]], axis=0)
+np.argsort([3, 1, 2])
+a = np.array([3, 1, 2]); a.sort(); a
+np.sort([3, 1, 2])[::-1]
+sum(np.array([1, 2, 3]))
+max(np.array([1, 5, 3]))
+min(np.array([4, 5, 3]))
+len(np.array([[1, 2], [3, 4], [5, 6]]))
+sorted(np.array([3, 1, 2]))
+list(np.array([1, 2]))
+# indexing
+np.arange(10)[3]
+np.arange(10)[-1]
+np.arange(10)[2:5]
+np.arange(10)[::2]
+np.arange(10)[::-1]
+np.arange(10)[5:1:-1]
+np.arange(12).reshape(3, 4)[1]
+np.arange(12).reshape(3, 4)[1, 2]
+np.arange(12).reshape(3, 4)[1][2]
+np.arange(12).reshape(3, 4)[:, 1]
+np.arange(12).reshape(3, 4)[1:, :2]
+np.arange(12).reshape(3, 4)[-1, ::-1]
+np.arange(12).reshape(3, 4)[..., 0]
+np.arange(10)[[1, 3, 5]]
+np.arange(10)[np.array([1, 3])]
+np.arange(12).reshape(3, 4)[[0, 2]]
+np.arange(12).reshape(3, 4)[[0, 2], [1, 3]]
+np.arange(12).reshape(3, 4)[:, [0, 2]]
+a = np.arange(5); a[a > 2]
+a = np.arange(6).reshape(2, 3); a[a % 2 == 0]
+a = np.arange(5); a[(a > 1) & (a < 4)]
+a = np.arange(5); a[a > 2] = 0; a
+a = np.arange(5); a[1] = 10; a
+a = np.arange(5); a[1:3] = 7; a
+a = np.arange(5); a[1:3] = [8, 9]; a
+a = np.zeros((2, 2)); a[0, 1] = 5; a
+a = np.zeros((2, 2)); a[1] = [1, 2]; a
+a = np.zeros((2, 3)); a[:, 1] = 4; a
+a = np.arange(5); a[[0, 4]] = -1; a
+a = np.arange(5); b = a[1:3]; b[0] = 99; a
+a = np.arange(5); b = a[1:3].copy(); b[0] = 99; a
+a = np.arange(5); a[1:3] += 10; a
+a = np.arange(5); a[2] += 10; a
+a = np.arange(5); a[0] = 2.7; a
+np.arange(5)[7]
+np.arange(4).reshape(2, 2)[0, 5]
+np.arange(4).reshape(2, 2)[0, 1, 1]
+[x for x in np.arange(3)]
+[list(r) for r in np.eye(2)]
+3 in np.arange(5)
+np.where(np.array([1, 5, 2]) > 1)
+np.where(np.array([1, 5, 2]) > 1, 1, 0)
+np.where([True, False], [1, 2], [3.5, 4])
+np.nonzero([1, 0, 2])
+a, b = np.array([1, 2]); b
+a = np.array([[1, 2], [3, 4]]); a[0], a[1] = a[1].copy(), a[0].copy(); a
+# shape
+np.arange(6).reshape(2, 3).T
+np.transpose([[1, 2], [3, 4]])
+np.arange(6).reshape(2, 3).flatten()
+np.arange(6).reshape(2, 3).size
+np.arange(6).reshape(2, 3).ndim
+np.concatenate(([1, 2], [3, 4]))
+np.concatenate(([[1, 2]], [[3, 4]]), axis=1)
+np.roll([1, 2, 3], 1)
+np.flip([1, 2, 3])
+np.diag([1, 2])
+np.diag([[1, 2], [3, 4]])
+np.trace([[1, 2], [3, 4]])
+np.array([1.7, 2.2]).astype(int)
+np.array([1, 2]).astype(float)
+np.array([1, 0]).astype(bool)
+a = np.arange(6); a.shape = (2, 3); a
+np.array([5]).item()
+np.shape([[1, 2], [3, 4]])
+np.arange(6).reshape(4, 2)
+# products and linalg
+np.dot([1, 2, 3], [4, 5, 6])
+np.dot([[1, 2], [3, 4]], [[5, 6], [7, 8]])
+np.array([[1, 2], [3, 4]]) @ np.array([5, 6])
+np.array([[1, 2], [3, 4]]) @ np.array([[1.5, 0], [0, 1]])
+np.array([1, 2]) @ np.array([3, 4])
+np.array([[1, 2], [3, 4]]).dot([1, 1])
+np.matmul([[1, 0], [0, 1]], [[4, 1], [2, 2]])
+np.array([[1, 2], [3, 4]]) @ np.array([1, 2, 3])
+np.cross([1, 0, 0], [0, 1, 0])
+np.cross([1, 2, 3], [4, 5, 6])
+np.linalg.det([[1, 2], [3, 4]])
+np.linalg.det(np.eye(3))
+np.linalg.inv([[1, 2], [3, 4]])
+np.linalg.inv([[1, 2], [2, 4]])
+np.linalg.solve([[3, 1], [1, 2]], [9, 8])
+np.linalg.solve([[3, 1], [1, 2]], [[9, 1], [8, 2]])
+np.linalg.norm([3, 4])
+np.linalg.norm([[1, 2], [3, 4]])
+np.linalg.norm([1, -2, 3], 1)
+np.linalg.norm([1, -2, 3], np.inf)
+np.linalg.norm([[3, 4], [6, 8]], axis=1)
+np.linalg.solve([[1, 1j], [1, -1j]], [2, 0])
+# polynomials and numbers
+np.polyfit([0, 1, 2], [1, 3, 5], 1).round(6)
+np.polyfit([0, 1, 2, 3], [0, 1, 4, 9], 2).round(6)
+np.polyval([1, 2, 3], 2)
+np.polyval([1, 2, 3], [0, 1])
+np.interp(1.5, [1, 2], [10, 20])
+np.interp([0, 1.5, 5], [1, 2], [10, 20])
+np.trapezoid([1, 2, 3])
+np.trapezoid([1, 4, 9], [1, 2, 3])
+np.trapezoid([1, 4, 9], dx=0.5)
+# random
+# scipy
+import numpy.linalg as la; la.norm([3, 4])
+from numpy.linalg import det; round(det([[1, 2], [3, 4]]), 9)
+# errors
+np.zeros(3).foo
+np.array([1, 2]).reshape(3)
+np.linalg.solve([[1, 2], [2, 4]], [1, 2])
+np.linalg.inv([[1, 2, 3], [4, 5, 6]])
+np.mean([1, 2], foo=1)
+np.concatenate(([1, 2], [[3, 4]]))
+np.array([[1, 2], [3]])
+bool(np.array([1, 2]))
+if_ = 1 if np.array([1, 2]) > 1 else 0; if_
+np.array([1, 2]) + 'a'
+np.array([1, 2, 3]).mean(axis=1)
+np.arange(3)['a']
+int(np.array([1, 2]))
+np.array([1, 2]).item()
+np.arange(3)[1.5]
+# more: shapes in 3D, slices, dtypes, printing
+np.arange(24).reshape(2, 3, 4)[1, 2, 3]
+np.arange(24).reshape(2, 3, 4)[:, 1]
+np.arange(24).reshape(2, 3, 4).sum(axis=1)
+np.arange(24).reshape(2, 3, 4).sum(axis=(0, 1))
+np.arange(24).reshape(2, 3, 4).transpose(2, 0, 1).shape
+np.arange(24).reshape(2, 3, 4).T.shape
+np.arange(24).reshape(2, 3, 4).mean(axis=-1)
+np.arange(24).reshape(2, 3, 4)
+np.ones((2, 3, 4)) @ np.ones((4, 2))
+np.arange(3).sum().__class__.__name__
+(np.array([1, 2]) > 1).any()
+np.array([1, 2, 3, 4])[1:-1]
+np.array([1, 2, 3, 4])[-3:-1]
+np.arange(10)[8:20]
+np.arange(10)[5:2]
+np.arange(16).reshape(4, 4)[1:3, 1:3]
+np.arange(16).reshape(4, 4)[::2, ::2]
+np.arange(16).reshape(4, 4)[:, -1]
+np.arange(16).reshape(4, 4)[[1, 2], :]
+np.arange(16).reshape(4, 4)[[[0], [1]], [0, 1]]
+a = np.arange(16).reshape(4, 4); a[a > 7] = -1; a
+a = np.arange(16).reshape(4, 4); a[1:3, 1:3] = 0; a
+a = np.arange(16).reshape(4, 4); a[:, 0] = [9, 8, 7, 6]; a
+a = np.arange(16).reshape(4, 4); a[1] += a[0]; a
+a = np.arange(16).reshape(4, 4); a[[0, 1]] = a[[1, 0]]; a
+a = np.arange(6); a[::2] = 0; a
+a = np.arange(6); a[a % 2 == 1] *= 10; a
+a = np.arange(6); a[1:] = a[:-1]; a
+a = np.arange(6); b = a.reshape(2, 3); b[0, 0] = 50; a
+a = np.arange(4).reshape(2, 2); a.T[0, 1] = 9; a
+a = np.arange(9).reshape(3, 3); a[np.eye(3, dtype=bool)]
+a = np.arange(9).reshape(3, 3); a[np.arange(3), np.arange(3)]
+a = np.arange(9).reshape(3, 3); a[a.sum(axis=1) > 5]
+np.array([[1, 2], [3, 4]])[0]
+np.array([[1, 2], [3, 4]]).ndim
+np.array([1, 2, 3], dtype='float')
+np.array([1, 2, 3], dtype='int32')
+np.array([1.5, 2.5], dtype='f4')
+np.array([1, 2], dtype='i8').dtype
+np.float32(0.1)
+np.array([0.1, 0.2], dtype=np.float32) * 2
+np.array([0.1, 0.2], dtype=np.float32) * np.array([1.0, 2])
+np.array([1, 2], dtype=np.int8) + np.array([1, 2], dtype=np.int16)
+(np.array([1, 2], dtype=np.int8) + np.array([1, 2], dtype=np.int16)).dtype
+(np.array([1, 2], dtype=np.int8) + 1).dtype
+(np.array([1, 2], dtype=np.int32) / 2).dtype
+np.array([127], dtype=np.int8) + 1
+np.array([1, 2]).astype('float')
+np.array([1.9, -1.9]).astype(int)
+np.array([2**62, 1])
+np.array([2**40]) * 3
+np.array([1, 2]).itemsize
+np.array([1, 2]).nbytes
+np.array([3.14159, 2.71828]).round(2)
+np.array([10.5, 3.25, 100])
+np.array([1.0, 10.0, 100.0]) / 3
+np.array([1234.5678, 0.001])
+np.array([99999.5, 1e-4])
+np.array([1e5, 1e-5])
+np.array([12345678.9])
+np.array([0.1 + 0.2])
+np.array([1/7])
+np.array([1/7, 1e3/7])
+np.array([1, 2, 3]) / 7
+np.array([[1, 2.5], [1000, 3]])
+np.array([[1e-3, 1e3], [1, 1]])
+np.array([1e6, 1])
+np.array([1e15, 0.5])
+np.array([3+4j, -1.5j])
+abs(np.array([3+4j, -1.5j]))
+np.array([1+2j]) * np.array([3-1j])
+np.array([1/3+1j/7])
+np.array([[1/3, 1e-9], [2, 1]])
+np.sum(np.arange(10) ** 2)
+np.sum(np.ones(1000) * 0.1)
+np.mean(np.linspace(0, 1, 101))
+np.std(np.arange(100))
+np.prod(np.arange(1, 21))
+np.prod(np.arange(1.0, 26))
+np.exp(710)
+np.exp(-800)
+np.sqrt(2) * np.sqrt(2)
+np.log(0.5)
+np.array([1, 2, 3]).prod()
+np.array([[3, 1], [2, 5]]).argmax()
+np.array([[3, 1], [2, 5]]).argsort(axis=1)
+np.max([[1, 2], [3, 4]], axis=(0, 1))
+np.max(np.array([1.0, np.nan, 3]))
+np.min([1+1j, 1])
+np.sort(np.array([3.5, np.nan, -1]))
+np.sort(np.array([True, False, True]))
+np.all([[True, True], [False, True]], axis=0)
+np.median(np.array([7, 1, 5, 3, 9]))
+np.var([1.5, 2.5, 4], ddof=1)
+np.zeros((2, 0))
+np.array([]).sum()
+np.array([]).mean() if False else 0
+np.array([]).max()
+np.linalg.det([[2, 0, 1], [1, 3, 2], [1, 1, 1]]).round(9)
+np.linalg.inv([[2, 0, 1], [1, 3, 2], [1, 1, 1]]).round(6)
+np.linalg.inv(np.array([[4, 7], [2, 6]]))
+np.linalg.solve([[2, 1, -1], [-3, -1, 2], [-2, 1, 2]], [8, -11, -3])
+np.linalg.norm([[1, 2], [3, 4]], 1)
+np.dot(3, 4)
+np.dot([1, 2], 3)
+np.dot([1j, 2], [1, 1])
+np.array([1, 2, 3]) @ np.arange(6).reshape(3, 2)
+np.eye(2) @ np.array([[1, 2], [3, 4]])
+np.polyfit([1, 2, 3, 4], [2.1, 3.9, 6.2, 7.8], 1).round(9)
+np.polyval(np.polyfit([1, 2, 3], [1, 4, 9], 2), 4).round(9)
+np.interp([0.5, 1.5], [0, 1, 2], [0, 10, 40])
+np.array([1, 2, 3]).tolist() == [1, 2, 3]
+np.arange(3) == np.arange(3)
+(np.arange(3) == np.arange(3)).all()
+np.array([1, 2]) is None
+np.array([1, 2, 3]).size == 3
+np.where(np.arange(6).reshape(2, 3) > 2)
+np.roll(np.arange(6).reshape(2, 3), 1, axis=1)
+np.flip(np.arange(6).reshape(2, 3))
+np.flip(np.arange(6).reshape(2, 3), axis=0)
+np.trapezoid(np.sin(np.linspace(0, np.pi, 101)), np.linspace(0, np.pi, 101)).round(9)
+np.linspace(1, 2, 3, dtype=int)
+np.linspace(5, 1, 3)
+np.linspace(0, 1, 1)
+np.linspace(0, 1, 0)
+np.arange(0, 0.5, 0.1)
+np.arange(1, 2, 0.25)
+np.arange(-3, 3)
+np.arange(3, 0)
+np.array([3, 4]) - np.array([1.5, 1])
+np.array([1, 2, 3]) * True
+np.array([5]) // 0.0 if False else 1
+np.array([1.0, 2.0]) % 0.7
+np.array([5.5, -5.5]) // 2
+np.array([-8.0]) ** (1/3) if False else 1
+np.floor(2.7)
+np.ceil(np.array([[1.2, 2.5]]))
+np.size([[1, 2], [3, 4]])
+np.maximum(np.array([1, 5]), 3)
+np.minimum(2.5, np.array([1, 5]))
+np.exp(np.array([[0, 1], [2, 3]]))
+np.array([1, 2, 3])[True]  if False else 1
+np.array(['a']) if False else 1
+isinstance(np.array([1]), np.ndarray)
+type(np.array([1]))
+hash(np.float64(1.0)) == hash(1.0)
+np.float64(1) / 3
+np.int64(7) // 2
+np.bool_(True)
+float(np.array(3))
+int(np.array(3))
+float(np.array(2.5))
+complex(np.array(1j))
+'%.2f' % np.mean([1, 2])
+'{:.3f}'.format(np.sqrt(2))
+f'{np.pi:.2f}'
+round(np.float64(2.567), 1)
+math = __import__('math'); math.sqrt(np.float64(16))
+[1, 2][np.int64(1)]
+range(np.int64(3))
+d = {np.int64(1): 'a'}; d[1]
+x = np.linspace(0, 1, 3); y = x**2 + 1; y
+x = np.array([1, 2, 3]); np.sum((x - x.mean())**2) / len(x)
+A = np.array([[1, 2], [3, 4]]); (A @ np.linalg.inv(A)).round(9)
+A = np.array([[1, 2], [3, 4]]); A * A - A @ A
+A = np.array([[1, 2], [3, 4]]); A[0, :] = 0; A.sum()
+A = np.zeros((3, 3), dtype=int); A[1, 1] = 1; A[0] = 5; A
+s = 0.0; exec("for v in np.arange(4): s += v"); s
+np.array([1, 2, 3])[np.array([True, False, True])]
+np.array([1, 2, 3])[[True, False]]
+np.sin('a')
+np.sin()
+np.arange()
+np.zeros(-1)
+np.array([1, 2, 3]).reshape(2, -1)
+np.concatenate([])
+np.dot([1, 2], [1, 2, 3])
+np.linalg.det([1, 2])
+np.linalg.solve([[1, 2], [3, 4]], [1, 2, 3])
+np.array([1, 2]).sum(axis=2)
+np.array([1, 2, 3]).sort(axis=1)
+np.ones(2)[0, 0]
+np.arange(4)[[5]]
+np.linspace(0, 1, -1)
+np.array([1, 2]) @ 3
+np.polyfit([1, 2], [1, 2, 3], 1)
+np.array([1, 2]) << 1.5
+np.array(5)[0]
+len(np.array(5))
+np.argmax([])
+np.int8(300)
+np.array([1, 2]) and True
+np.max(3, 5)
+# numbers: rounded where the last digits are the processor's own
+np.mean([1.0, 2.5]).round(1)
+np.array([1, 2]).sum().item()
+np.array([1.23456789012, 1e-3, 123.456])
+np.array([[-1.5, 22.25], [333.125, 4]])
+np.linspace(0, 100, 7)
+np.exp(np.linspace(-20, 20, 6))
+np.logspace(-3, 3, 7)
+np.array([1e-4, 1.0, 100.0])
+np.array([0.00012345, 1.5])
+np.array([1.5e-7])
+np.array([999.9999999999])
+np.array([1e22])
+np.array([5e-324])
+np.array([1.7976931348623157e308])
+np.array([123456.789, 0.1])
+np.array([1e4, 0.1234567891234])
+np.array([0.5, 1e8])
+np.array([0.5, 1e7])
+np.arange(1100) / 3
+np.arange(2000).reshape(1000, 2)
+np.arange(2000).reshape(2, 1000) * 0.5
+np.sin(np.linspace(0, 10, 40)).reshape(8, 5)
+repr(np.linspace(0, 1, 30))
+repr(np.array([[1.5, 2], [3, 4]]) > 2)
+repr(np.arange(1200))
+repr(np.array(3.5))
+repr(np.array(3))
+[np.array([1, 2]), np.array([1.5])]
+{'a': np.array([1, 2])}
+(np.arange(3), np.zeros((2, 2)))
+np.array([[1, 2], [3, 4]], dtype=float).T
+np.array([1.0, 2.0]).astype(str) if False else 1
+np.cos(1e6)
+np.tan(np.pi / 2) > 1e15
+np.arctan2([1, -1, 0], [-1, -1, -1])
+np.array([np.pi, 1e3])
+np.array([True, 2, 3.5])
+np.array([[1, 2], [3, 4]]).std(axis=0)
+np.array([[1, 2], [3, 4]]).var()
+np.array([10, 20, 30])[np.array([[0, 1], [2, 0]])]
+np.arange(5)[np.arange(5) > 9]
+np.arange(5)[...]
+np.arange(6).reshape(2, 3)[:, None, :].shape
+np.arange(6).reshape(2, 3)[1, [0, 2]]
+np.arange(6).reshape(2, 3)[[True, False], 1]
+a = np.arange(6).reshape(2, 3); a[a > 2] = a[a > 2] * 10; a
+a = np.arange(6).reshape(2, 3); a[:, [0, 2]] = 0; a
+a = np.arange(6).reshape(2, 3); a[1, [0, 2]] = [7, 8]; a
+a = np.zeros(4); a[1:3] = np.array([1, 2]); a
+a = np.zeros((3, 3)); a[np.arange(3), np.arange(3)] = [1, 2, 3]; a
+a = np.zeros((2, 3)); a[...] = 7; a
+a = np.arange(3); a[1:3] = [1, 2, 3]; a
+a = np.ones(3); a[5] = 1; a
+a = np.arange(3); a[0] = np.nan; a
+a = np.arange(6); a.resize if False else 1
+a = np.arange(3); b = a.astype(float); b[0] = 5; a
+a = np.arange(3); b = np.asarray(a); b[0] = 5; a
+a = np.arange(3); b = np.array(a); b[0] = 5; a
+a = [1, 2, 3]; a += np.array([4, 5, 6]); a
+v = np.array([3.0, 4.0]); v / np.linalg.norm(v)
+x = np.arange(5); x[x > 1].sum() / x.size
+x = np.arange(20); x[(x % 3 == 0) | (x % 5 == 0)].sum()
+x = np.linspace(0, 1, 1001); (4 / (1 + x**2)).sum().round(6)
+from numpy import *; max([1, 2, 3])
+from numpy import *; round(sin(pi / 6), 6)
+from numpy import *; [int(3.7), float(2), abs(-2), sum([1, 2])]
+from numpy import array, linspace; array([1, 2]) * 2
+import numpy; numpy.zeros(2)
+# fft and the rest of NumWorks' names
+np.zeros((2, 3)).strides
+np.array([1, 258], dtype=np.int16).tobytes()
+np.array([1.5]).tobytes()
+np.array([[1, 2], [3, 4]]).transpose()
+np.array([3, 1, 2]).argsort()
+np.array([1.0, 2.0]).size
+np.trace(np.eye(3))
+

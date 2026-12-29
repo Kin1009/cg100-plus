@@ -1,0 +1,7 @@
+form: XS_PROJ
+ask: A ball is thrown at 20 m/s, at 30° above
+ask: the ground. Find how long it is in the air
+ask: and how far it goes.
+keys: 20 EXE 30 EXE NEXTTAB
+see: 2.04
+see: 35.3

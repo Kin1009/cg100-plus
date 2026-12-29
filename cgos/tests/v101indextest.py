@@ -140,7 +140,7 @@ def frame(name, img):
 
 # --- SymPy: Casio's linear text (as drawn) or the CAS's SymPy text, both forms equal ----------------------------
 TR = standard_transformations + (implicit_multiplication_application, convert_xor) if sympy else None
-SYMS = {n: sympy.Symbol(n) for n in 'x A B C T Y U'.split()} if sympy else {}
+SYMS = {n: sympy.Symbol(n) for n in 'x A B C T Y U u'.split()} if sympy else {}
 if sympy: SYMS.update(E=sympy.E, pi=sympy.pi, I=sympy.I, oo=sympy.oo, log=sympy.log, sqrt=sympy.sqrt, Abs=sympy.Abs, tan=sympy.tan, sin=sympy.sin, cos=sympy.cos, atan=sympy.atan, sec=sympy.sec, csc=sympy.csc, cot=sympy.cot)
 def from_casio(t):
     """a drawn answer as SymPy: (a)÷(b), x², √(..), e^(..), ln(..), sec(..), C"""
@@ -187,11 +187,20 @@ ANSWERS = [
 ]
 GIAC = ['integrate(x/(A*x+B),x)', 'simplify(sin(x)/(1+cos(x))+(1+cos(x))/sin(x))']
 
+# rows of more than one formula: the parts between the words, each checked by SymPy ('Separate' CRITCALCFIX, the others V210WORK)
+PARTED = [re.compile(p) for p in (r'Separate: ∫ (.*) dy = ∫ (.*) dx$', r'y = (.*), dy/du = (.*)$', r'd/dx of (.*) = (.*)$',
+                                  r'uv - ∫v\(du/dx\)dx=(.*)-∫(.*)dx$', r'∫(.*) dx = (.*)$')]
+def parted(r2):
+    """such a row's (Standard, Index) parts, or None"""
+    for p in PARTED:
+        m = [p.match(r2.get(k) or '') for k in ('std', 'idx')]
+        if all(m): return list(zip(m[0].groups(), m[1].groups()))
+    return None
 def row_equal(r2):
-    """a changed row: read back by the simulator, or, 'Separate: ∫ f dy = ∫ g dx' (CRITCALCFIX), its parts by SymPy"""
+    """a changed row: read back by the simulator, or its parts by SymPy"""
     if r2.get('chk', '').startswith('equal'): return True
-    m = [re.match(r'Separate: ∫ (.*) dy = ∫ (.*) dx$', r2.get(k) or '') for k in ('std', 'idx')]
-    return bool(all(m) and (not sympy or all(sym_equal(a, b, True) for a, b in zip(m[0].groups(), m[1].groups()))))
+    ps = parted(r2)
+    return bool(ps and (not sympy or all(sym_equal(a, b, True) for a, b in ps)))
 
 def index_run(sim, cmds):
     p = subprocess.run([sim, '--index'] + cmds, capture_output=True, timeout=600, env=env(SIM_APP='calc', SIM_INDEXROWS='1'))
@@ -362,7 +371,7 @@ for c in ANSWERS:
     check('%s: %d of %d rows changed by Index, each read back equal (CAS simplify 0, 8 points)' % (c, len(diff_rows), len(rr)),
           all(row_equal(r2) for r2 in diff_rows), [(r2['std'], r2['idx'], r2.get('chk')) for r2 in diff_rows if not row_equal(r2)])
     if sympy and diff_rows:
-        bad = [r2['sym'] for r2 in diff_rows if r2['std'][:9] != 'Separate:' and (len(r2['sym']) != 2 or not sym_equal(*r2['sym']))]
+        bad = [r2['sym'] for r2 in diff_rows if not parted(r2) and (len(r2['sym']) != 2 or not sym_equal(*r2['sym']))]
         check('%s: SymPy: simplify(Standard - Index) = 0 for each of them' % c, not bad, bad)
     taller = [(r2['std'], r2['sh'], r2['idx'], r2['ih']) for r2 in rr if r2['ih'] > r2['sh']]
     check('%s: no row taller in Index (answer %d px -> %d px)' % (c, ans['sh'], ans['ih']), not taller, taller)

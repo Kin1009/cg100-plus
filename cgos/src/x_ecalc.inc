@@ -919,7 +919,7 @@ static bool e_pfrac(A, uint8_t const *ch)
 {
     char c[700], p[400];
     snprintf(c, sizeof c, "partfrac(%s)", a[0]);
-    if(!cmd(c, 0)) return false;
+    if(!pfrac_cmd(c, a[0])) return false;
     head("Partial fractions");
     cas_work_reset();
     cx r = cas_last;

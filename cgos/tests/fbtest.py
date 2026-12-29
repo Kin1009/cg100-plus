@@ -620,7 +620,7 @@ def screens():
     return sum(ok for _, ok in checks), len(checks)
 
 def build():
-    cas = [SRC + '/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c',
+    cas = [SRC + '/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_steps.c',
                                    'cas_series.c', 'cas_ode.c', 'cas_tools.c')]
     exe = scratch.DIR + '/fbtest_%d' % os.getuid()
     subprocess.run(['gcc', '-w', '-O1', '-g', '-fsanitize=address,undefined', '-DFB_HOST', '-I' + SRC, '-o', exe,

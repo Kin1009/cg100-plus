@@ -40,11 +40,12 @@ CAS = [  # (name, command, words in the output, words not in it)
     ('sin 40 stays (no exact value)', 'trigsolve(sin(x)=11sin(40)/8,x,0,180)', ['62.10824575', '117.8917542'], []),
     ('2^x = 3^(x-1): ln 3/ln(3/2)', 'solve(2^(x)=3^(x-1))', ['= [(log(3)*((((-1)*log(2))+log(3))**(-1)))]', 'Take ln of both sides:'], ['2.7095']),
     ('3^x = 5^(2x-1) exact', 'solve(3^(x)=5^(2x-1))', ['log(5)*', 'Take ln of both sides:'], ['0.759']),
-    ('3^x = 20: Working takes ln', 'solve(3^(x)=20)', ['Take ln of both sides: (x*log(3))=='], []),
+    ('3^x = 20: Working takes ln', 'solve(3^(x)=20)', ['Take ln of both sides: log((3**x))==', 'The power comes to the front: (x*log(3))=='], []),     # V210WORK: the two steps apart
     ('e^(3x-2) = 5: Working', 'solve(e^(3x-2)=5)', ['= [((2/3)+((1/3)*log(5)))]', 'Take ln of both sides: ((-2)+(3*x))==log(5)'], []),
     ('hidden quadratic 2^(2x): Let U = 2^x', 'solve(2^(2x)-5*2^(x)+4=0)', ['= [0,2]', 'Let U = (2**x)', 'A quadratic in U: (4+((-5)*U)+(U**2))==0', 'U=1 or U=4'], []),     # V101WORK: the U values as a line
     ('hidden quadratic e^(2x): Let U = e^x', 'solve(e^(2x)-7e^(x)+12=0)', ['= [log(3),(2*log(2))]', 'Let U = (E**x)', 'Factorise:'], []),
-    ('x^2 = 4 Working unchanged', 'solve(x^(2)=4)', ['Factorise: (((-2)+x)*(2+x))==0'], ['Take ln', 'Let U']),
+    ('x^2 = 4 Working: the square root of both sides', 'solve(x^(2)=4)', ['Square root of both sides: x = \xe5\xbe2'],     # V210WORK: was Factorise
+      ['Take ln', 'Let U']),
     ('d2y/dx2: diff(f, x, 2)', 'diff(2x^(5/2),x,2)', ['= ((15/2)*(x**(1/2)))', 'Differentiate again'], []),
     ('d2y/dx2 of a cubic', 'diff(x^(3)-12x,x,2)', ['= (6*x)'], []),
     ('diff order out of range', 'diff(x^(3),x,9)', ['Math ERROR', 'n is 1 to 5'], []),
@@ -93,7 +94,7 @@ E = lambda s: s.replace('\\', '\\\\')
 ROUTES = [  # (name, keys, words drawn)
     ('cosine rule typed, EXE solves for B', '7 sq = @B sq + 5 sq - 2 * 5 @B COS 60 ) EXE', ['{\\x87' + '3,8}']),
     ('2^x = 3^(x-1) typed, EXE', '2 ^ x > = 3 ^ x - 1 > EXE', ['ln(3)', 'ln((3)\\xb9(2))']),
-    ('3^x = 20: Working row', '3 ^ x > = 20 EXE TOOLS 4', ['Take ln of both sides: \\x90ln(3)=ln(20)']),
+    ('3^x = 20: Working row', '3 ^ x > = 20 EXE TOOLS 4', ['Take ln of both sides: ln(3', 'The power comes to the front: \\x90ln(3)', '=ln(20)']),
     ('2^(2x) hidden quadratic: Working rows', '2 ^ 2 x > - 5 * 2 ^ x > + 4 = 0 EXE TOOLS 4', ['Let U = 2', 'Factorise: (U-1)(U-4)=0', 'U=1 or U=4']),     # V101WORK
     ('integral template = 18 solves for K', 'CATALOG 2 3 2 x + 1 > 1 > @K > = 18 EXE', ['{\\x87' + '5,4}']),
     ('integral template alone unchanged', 'CATALOG 2 3 4 x - x sq > 0 > 4 EXE', ['(32)\\xb9(3)']),
@@ -103,7 +104,7 @@ ROUTES = [  # (name, keys, words drawn)
     ('Show That HW10 2a from the search (its form: NOV0FIX2)', 'srch:SHOWT EXE 3 SIN x ) TAN x ) = 5 COS x ) - 2 EXE ( 4 COS x ) - 3 ) ( 2 COS x ) + 1 ) = 0 EXE EXE', ['Shown']),
     ('Show That HW10 2a Working', 'srch:SHOWT EXE 3 SIN x ) TAN x ) = 5 COS x ) - 2 EXE ( 4 COS x ) - 3 ) ( 2 COS x ) + 1 ) = 0 EXE EXE TOOLS EXE',
      ['tan = sin/cos:', 'Multiply by', 'All on one side:']),
-    ('integral template: Working', 'CATALOG 2 3 3 sqrt x > - 1 > 1 > 4 EXE TOOLS 4', ['Integrate term by term', 'F(4)-F(1)=(']),     # NOV0FIX3: the limits line; F(b)-F(a)=11 is on the next page (nov0fix3test)
+    ('integral template: Working', 'CATALOG 2 3 3 sqrt x > - 1 > 1 > 4 EXE TOOLS 4 v v v v', ['F(x)=', 'F(4)', 'F(1)', 'F(b)-F(a)=11']),     # V210WORK: each term's integral first, the limits a few rows down
     ('x^4 - 5x^2 + 4: Let U = x^2', 'x ^ 4 > - 5 x sq + 4 = 0 EXE TOOLS 4', ['Let U = ', 'Factorise: (U-1)(U-4)=0']),
     ('ln(2x+1) = 3: undo the log', 'ln 2 x + 1 ) = 3 EXE TOOLS 4', ['Undo the log: 2\\x90+1=e']),
     ('3^(2x+1) - 10 3^x + 3: Let U = 3^x', '3 ^ 2 x + 1 > - 10 * 3 ^ x > + 3 = 0 EXE TOOLS 4', ['Let U = 3', 'Factorise: (3U-1)(U-3)=0']),

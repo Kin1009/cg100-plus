@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""GCSE Maths, algebra: what scitest.py does not see. The questions' words lead to the forms; factor( with several letters, Identity
-Check that finds a and b, and solve( with a double inequality (June 2022 to 2024 papers: edx 2H Q1c, 3H Q15a, 2H Q4; aqa 2H Q8);
+"""GCSE Maths, algebra: what scitest.py does not see. The questions' words lead to the forms; factor( with several letters, Check My
+Working that finds a and b, and solve( with a double inequality (June 2022 to 2024 papers: edx 2H Q1c, 3H Q15a, 2H Q4; aqa 2H Q8);
 the number line's open and filled ends. Prints 'passed N of M'."""
 import io, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -41,8 +41,8 @@ l = solve(['9'] + LT + ['XTT'] + LT + ['2']); check('solve(9<x<2)', 'No Solution
 l = solve(['XTT', 'SQUARE'] + LT + ['4', '9', 'COMMA', 'XTT'] + LT + ['2']); check('two inequalities: said in words', 'ne inequality at a time' in l, l[-300:])
 
 L = ['LPAR', 'ALPHA', 'XTT', 'MINUS', '3', 'RPAR', 'XTT', 'SQUARE', 'PLUS', '2', 'ALPHA', 'FRAC']; R = ['5', 'XTT', 'SQUARE', 'PLUS', '1', '2']      # aqa-jun23-2H 8
-l = typed('identity check', L + ['EXE'] + R + ['EXE', 'EXE']); check('Identity Check finds a and b', 'An identity when' in l and flat(l).count(flat('A=8')) and flat(l).count(flat('B=6')) and 'As required' not in l, l[-300:])
-l = typed('identity check', ['XTT', 'SQUARE', 'EXE', 'XTT', 'PLUS', '1', 'EXE', 'EXE']); check('Identity Check: x^2 and x+1 are not one', 'Not an identity' in l, l[-300:])
+l = typed('identity check', L + ['EXE'] + R + ['EXE', 'NEXTTAB']); check('Check My Working finds a and b', 'An identity when' in l and flat(l).count(flat('A=8')) and flat(l).count(flat('B=6')) and 'As required' not in l, l[-300:])
+l = typed('identity check', ['XTT', 'SQUARE', 'EXE', 'XTT', 'PLUS', '1', 'EXE', 'NEXTTAB']); check('Check My Working: x^2 and x+1 are not the same', "Doesn't follow" in l, l[-300:])
 
 def ends(e):                                    # the number line's two circles: what colour is their middle
     keys = play('Inequality', [('Inequality', e)], subject='GCSE Maths')[3]

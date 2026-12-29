@@ -1,0 +1,6 @@
+form: XS_FEUL
+ask: dy/dx = x + y, and y = 1 at x = 0.
+ask: Use Euler's method with h = 0.1
+ask: to find y at x = 0.2.
+keys: DOWN [x+y] EXE 0 EXE 1 EXE 0.1 EXE 0.2 EXE NEXTTAB
+see: 1.22

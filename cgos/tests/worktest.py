@@ -75,11 +75,11 @@ WORK = [
     ('t06 energy and work', 'equation', 'TOOLS 1 7 5 EXE DOWN 2 EXE 6 EXE 1 0 SIN 1 5 RIGHT EXE DEL DOWN 4 EXE 1 0 EXE ' + FS, True),
     ('t07 moments', 'equation', 'TOOLS 1 5 6 EXE 1 0 0 EXE 1 EXE 1 EXE 5 0 EXE 2 EXE ' + FS, True),
     ('t07 moments in g', 'equation', 'TOOLS 1 5 6 EXE 1 0 ALPHA COMMA EXE 1 EXE 1 EXE 5 ALPHA COMMA EXE 2 EXE ' + FS, True),
-    ('suvat', 'equation', 'TOOLS 1 1 2 0 EXE 0 EXE DOWN 9 DOT 8 EXE ' + FS, True),
+    ('suvat', 'equation', 'TOOLS 1 1 2 0 EXE 0 EXE DOWN 9 DOT 8 EXE NEXTTAB TOOLS EXE', True),     # V210FIND: Solve a Question's form
     # Formula Solver: Pure
     ('t10 geometric series exact', 'equation', GP + 'TOOLS 2', False),
     ('arithmetic series', 'equation', 'TOOLS 3 1 3 EXE 2 EXE 1 0 EXE ' + FS, False),
-    ('triangle', 'equation', 'TOOLS 3 3 5 EXE 6 EXE DOWN 5 0 EXE ' + FS, True),
+    ('triangle', 'equation', 'TOOLS 3 3 5 EXE 6 EXE DOWN 5 0 EXE NEXTTAB TOOLS EXE', True),
     # Formula Solver: Further
     ('energy on a slope', 'equation', 'TOOLS 4 3 2 0 EXE DOWN 9 EXE 4 EXE 3 0 EXE DOWN FRAC SQRT 3 DOWN 4 9 EXE ' + FS, True),
     ('vertical circle', 'equation', 'TOOLS 4 5 DOT 5 EXE 2 EXE DOWN 8 EXE DOWN DOWN DOWN 0 EXE ' + FS, True),

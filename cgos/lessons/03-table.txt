@@ -1,0 +1,12 @@
+title: Table of Values
+find: table of values, table, plot points
+ask: Complete a table of values for
+ask: y = x² - 2x - 3.
+see: 4 5
+
+HOME:Graph&Table | Open Graph&Table
+XTT SQUARE MINUS 2 XTT MINUS 3 | Type the function
+EXE | Store it as y1
+DOWN*2 EXE | Display Table
+DOWN*3 | Go down for more x
+| Each row: x, then y

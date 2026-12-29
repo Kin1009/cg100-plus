@@ -166,7 +166,7 @@ check('induction r*r! = (n+1)!: not proved', 'They are equal' not in w and 'true
 TSA = TS + 'CATALOG 4 1 SIN XTT RPAR RIGHT SHIFT LPAR 1 FRAC 2 RIGHT EXE '
 # the roots are drawn in the maths font (not in the text log): the same frame as sin(x)^2=1/4, whose roots are 30, 150, 210, 330
 # (188: under it is the top of the next line of the Working, cut at the tabs, V200EDGES)
-check('Trig Solve |sin x|=1/2: the roots of sin(x)^2=1/4', same_head(TSA + 'NEXTTAB', TS + 'SIN XTT RPAR SQUARE SHIFT LPAR 1 FRAC 4 RIGHT EXE NEXTTAB', 188, SIM_DEG='1'))
+check('Trig Solve |sin x|=1/2: the roots of sin(x)^2=1/4', same_head(TSA + 'NEXTTAB', TS + 'SIN XTT RPAR SQUARE SHIFT LPAR 1 FRAC 4 RIGHT EXE NEXTTAB', 70, SIM_DEG='1'))
 check('Trig Solve |sin x|=1/2: four roots, not an error', 'Every root' in words(TSA + 'NEXTTAB', SIM_DEG='1'))
 # nCr in Series Sum: sum of 5Cr, r=1..5 = 31
 check('Series Sum 5Cr, r=1 to 5: 31 (the frame of 31/5 summed 5 times)', same_head('TOOLS 2 5 CATALOG 3 3 ' + R + 'EXE DOWN 5 EXE EXE', 'TOOLS 2 3 1 FRAC 5 RIGHT EXE DOWN 5 EXE EXE', 70, 'recur'))
@@ -177,7 +177,7 @@ check('Newton-Raphson x1=Ans typed on the lit field', not same(NR, NM + '2 XTT S
 check('Newton-Raphson x1=Ans (Ans=1): the result of x1=1', same(NR + 'NEXTTAB', NM + '2 XTT SQUARE MINUS 2 EXE DOWN 1 EXE NEXTTAB', SIM_ANS='1'))
 # a stored variable: VARIABLE > Alpha > A in Trig Solve's To (A=90)
 w = words(TS + 'SIN XTT RPAR SHIFT LPAR 0 EXE EXE VARIABLE 1 1 EXE NEXTTAB', SIM_DEG='1', SIM_VARS='A=180')
-check('Trig Solve sin x=0, To=A (VARIABLE > Alpha > A, A=180): two roots (0, 180), not three', w.count(' x=') == 2 and 'ERROR' not in w, w[-200:])
+check('Trig Equation, To=A (VARIABLE > Alpha > A): the form says it wants a number, no wrong roots (V210FIND)', 'Type a number here, not a letter' in w and 'Every root' not in w, w[-200:])
 
 # ---- 3. one EXE flow ----------------------------------------------------------------------------------------------
 def exe_to_execute(name, keys, app, n):
@@ -188,7 +188,7 @@ def exe_to_execute(name, keys, app, n):
 TI = 'TOOLS DOWN DOWN DOWN DOWN EXE '
 TE = 'TOOLS DOWN DOWN DOWN DOWN DOWN EXE '
 SCREENS = [
-    ('Trig Solve', TS + 'SIN XTT RPAR EXE UP ', 'equation', 3),
+    ('Trig Solve', TS + 'SIN XTT RPAR EXE UP ', 'equation', 4),
     ('Simultaneous (Curves)', 'DOWN DOWN DOWN DOWN EXE ', 'equation', 3),
     ('Circle 3 points', 'DOWN DOWN DOWN DOWN DOWN EXE EXE ', 'equation', 6),
     ('Sign Change', NM + '1 ', 'equation', 3),

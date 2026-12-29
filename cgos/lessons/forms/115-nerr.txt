@@ -1,0 +1,5 @@
+form: XS_NERR
+ask: Find the absolute and the relative error
+ask: of 3.14 as a value of π.
+keys: DOWN SHIFT 7 EXE 3.14 EXE NEXTTAB
+see: 0.00159

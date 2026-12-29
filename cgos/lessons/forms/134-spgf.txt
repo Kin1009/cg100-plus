@@ -1,0 +1,5 @@
+form: XS_SPGF
+ask: X has the distribution B(5, 0.3).
+ask: Find its generating function.
+keys: EXE DOWN OK 5 EXE 0.3 EXE NEXTTAB
+see: ((3t)÷(10)+(7)÷(10))

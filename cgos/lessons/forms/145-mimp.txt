@@ -1,0 +1,6 @@
+form: XS_MIMP
+ask: A 2 kg ball moves at 5 m/s, and after a
+ask: hit at 3 m/s the other way.
+ask: Find the impulse.
+keys: 2 EXE 5 EXE MINUS 3 EXE NEXTTAB
+see: -16

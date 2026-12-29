@@ -1,0 +1,5 @@
+form: XS_FINDDIV
+ask: Prove by induction that 5 divides
+ask: 8 to the power n - 3 to the power n.
+keys: 8 POW 'n RIGHT [-3] POW 'n RIGHT EXE 5 EXE NEXTTAB
+see: Proved

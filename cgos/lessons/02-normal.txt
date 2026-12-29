@@ -1,0 +1,14 @@
+title: Normal Distribution
+find: normal probability, normal distribution, normcdf, less than
+ask: X has the distribution N(100, 15²).
+ask: Find P(X < 110).
+see: 0.747507
+
+HOME:Distribution | Open Distribution
+DOWN OK | Normal
+DOWN*3 | Tail stays X≤: less than
+110 EXE | x: 110
+100 EXE | μ: the mean, 100
+15 EXE | σ: 15, not 15²
+DOWN EXE | Execute
+| P(X<110) = 0.748

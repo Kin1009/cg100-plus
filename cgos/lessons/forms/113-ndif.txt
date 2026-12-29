@@ -1,0 +1,5 @@
+form: XS_NDIF
+ask: Use a forward difference with h = 0.1 to
+ask: estimate the derivative of ln x at x = 2.
+keys: DOWN [lnx)] EXE 2 EXE 0.1 EXE NEXTTAB
+see: 0.4879

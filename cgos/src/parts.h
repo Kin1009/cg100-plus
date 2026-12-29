@@ -11,7 +11,7 @@
 
 enum { PART_OK, PART_MISSING, PART_OTHER, PART_DAMAGED, PART_MEMORY };
 
-typedef struct { late_t const *pack; char const *file, *title; int32_t at, len, zlen; uint32_t sum, users; uint8_t *vars, *vars_end; char const *name; } part_t;     /* (made by lib/coldlink.py) */
+typedef struct { late_t const *pack; char const *file, *title; int32_t at, len, zlen; uint32_t sum, users[2]; uint8_t *vars, *vars_end; char const *name; } part_t;     /* (made by lib/coldlink.py) */
 
 int part_open_(late_t const *p, char const *name);      /* PART_OK, or why not */
 bool part_is_open_(late_t const *p);                    /* now, without a look at storage */
@@ -24,12 +24,24 @@ bool part_ready_(late_t const *p, char const *name, void (*behind)(void));
 char const *part_why(int why);                          /* the message's second line */
 /* A damaged one: "A-level Maths is damaged", and what to do */
 #define PART_REPAIR "Repair it with Casio Unlocked"
+#define PART_AGAIN "Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked"
 extern bool part_told;                                  /* it was said, and no key waited for since: what follows from it is not shown (parts.c) */
 /* For what is only an extra to something else (an exact form beside a decimal): opened if it can be, and nothing said if not */
 bool part_quiet_(late_t const *p, char const *name);
 int part_state_(late_t const *p, char const *name);     /* PART_OK, or why it wouldn't open */
 /* Is its file there? One look at storage, kept until parts_look_again(): for lists and searches, which leave out what isn't installed */
 bool part_there_(late_t const *p, char const *name);
+/* V210PACK: Casio's apps (CGCASIO.CGP, CGAPPS.CGP), while HOME waits for a key: opens the next block of them, each once after a start, so that the app a key
+   opens is there already, as it was when they were in the core. false: there is no more to open, or not the memory */
+bool parts_ahead(void);
+/* f(), which may be a function of a part that nothing runs in any more, by its address and not through its stub (an app's state is packed as it is
+   left: vars.c): the part is opened if it was closed, and stays open until f is back */
+#if defined CG_COLD && !defined M2_HOST
+void part_run(void (*f)(void));
+#else
+static inline void part_run(void (*f)(void)) { f(); }
+#endif
+extern bool parts_ahead_on;                             /* HOME's wait: it is wanted; false again when there is no more (keywait.c) */
 void parts_look_again(void);                            /* files may have come or gone (a cable, the Memory app) */
 void parts_files_changed(void);                         /* they have: look for every part again (HOME, after Memory or a computer) */
 /* The files are ".CG...CGP", which Memory's Hide Hidden Files hides. A calculator that was set up before has them without the
@@ -77,6 +89,7 @@ static inline void *part_malloc(size_t size)
 #if defined CG_COLD || defined CG_LATE_TEST
 #define PART_OPEN(name) ({ extern late_t const late_##name; part_open_(&late_##name, #name); })
 #define PART_IS_OPEN(name) ({ extern late_t const late_##name; part_is_open_(&late_##name); })
+#define PART_HOLD(name) ({ extern late_t const late_##name; part_uses(&late_##name, 1); })      /* (open: it stays, until PART_FORGET) */
 #define PART_FORGET(name) ({ extern late_t const late_##name; part_forget_(&late_##name); })
 #define PART_READY(name, behind) ({ extern late_t const late_##name; part_ready_(&late_##name, #name, behind); })
 #define PART_THERE(name) ({ extern late_t const late_##name; part_there_(&late_##name, #name); })
@@ -86,6 +99,7 @@ static inline void *part_malloc(size_t size)
 #else
 #define PART_OPEN(name) part_open_(NULL, #name)
 #define PART_IS_OPEN(name) (part_open_(NULL, #name) == PART_OK)
+#define PART_HOLD(name) ((void)0)
 #define PART_FORGET(name) part_forget_(NULL)
 #define PART_READY(name, behind) part_ready_(NULL, #name, behind)
 #define PART_THERE(name) part_there_(NULL, #name)

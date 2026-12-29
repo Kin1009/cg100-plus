@@ -1,0 +1,17 @@
+title: Maximum and Minimum
+find: turning points, turning point, maximum, minimum, stationary points
+ask: Find the turning points of
+ask: y = x³ - 3x.
+see: Y=-2
+
+HOME:Graph&Table | Open Graph&Table
+XTT POW 3 RIGHT MINUS 3 XTT | Type the function
+EXE | Store it as y1
+DOWN EXE | Draw Graph
+EXE | Draw
+TOOLS 2 | Graph Solve
+2 | Maximum Value
+| Maximum at (-1, 2)
+BACK TOOLS 2 | Back, then Graph Solve
+3 | Minimum Value
+| Minimum at (1, -2)

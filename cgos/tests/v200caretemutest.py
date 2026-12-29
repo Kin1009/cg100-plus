@@ -64,11 +64,8 @@ for i in range(0, len(J), 2):
     # (a repeat falls up to a tick earlier or later either way: held, it is the last one that says if time was lost)
     late = b[-1] - a[-1] if J[i][1].startswith('held') and a and b else 0
     if not J[i][1].startswith('held'):
-        # (V210CASUI: a frame that was ready just before a refresh of the panel may be ready just after it, and waits for the next, 16 ms: which one does
-        # changes with where the linker puts things. One of them is left out, no more; lost time shows in all the others)
-        d = sorted(y - x for x, y in zip(a, b))
-        if len(d) > 4 and 15 < d[-1] < 18.5: d.pop()
-        late = sum(d) / max(len(d), 1)
+        # (V210LAND: one frame 16 ms late was a key that lib/keys.c saw a tick late: mended there, so none is left out here)
+        late = sum(y - x for x, y in zip(a, b)) / max(min(len(a), len(b)), 1)
     same = ImageChops.difference(Image.open(pa).convert('RGB'), Image.open(pb).convert('RGB')).getbbox() is None
     check('%s, %s: %d frames both ways, %.1f ms later, %d steps, the same picture' % (J[i][0], J[i][1], len(a), late, len(steps)),
           len(a) == len(b) > 4 and late <= 1.6 and len(steps) > 20 and same, (len(a), len(b), late, len(steps), same))

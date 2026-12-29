@@ -33,6 +33,10 @@
 #include <stdlib.h>
 #include <string.h>
 
+/* the kinds of chart, as eact_live.h numbers them (here: stat.c is in a part, and a part's tables can't be read from outside) */
+static char const *const stat_live_names[STAT_LIVE_KINDS] = { "Bar Graph", "Pie Chart", "Histogram", "Broken Line Graph",
+    "xy Line Graph", "Scatter Plot", "Box Plot", "Linear Regression Graph", "Normal Density Curve" };
+
 extern bopti_image_t img_home_u0, img_home_sel;
 void db_status(char const *text);           /* database.c: the status bar with text */
 void settings_menu(void (*behind)(void));   /* calc.c / settings.c: Calculate's Settings */

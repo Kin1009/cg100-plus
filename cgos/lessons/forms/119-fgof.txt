@@ -1,0 +1,6 @@
+form: XS_FGOF
+ask: A die gives 8, 12, 9, 11, 14, 6 of each
+ask: number. Test at 5% whether it is fair.
+keys: [8,12,9,11,14,6] EXE DOWN*6 5 EXE NEXTTAB DOWN*3
+see: 4.2
+see: 11.07

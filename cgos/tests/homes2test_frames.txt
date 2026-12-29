@@ -32,13 +32,13 @@ with letters editor ce3edec92be3d41f
 with letters x typed fe795ed6379b0297
 with letters typing 165d9792eb32f74c
 with letters tools e32c2e765ec9c2ca
-determinant result cb0af1cd83c87716
-determinant working 3eabcfd5a6b6fbc8
-inverse result bd2b02ab2081ec10
-inverse FORMAT 64b7a486c73c2c8a
-inverse working 52ad6cc24def6250
-inverse 3x3 dc3b4aaa5e6337b7
-inverse 3x3 FORMAT f992f492232acea4
+determinant result ec39a5a3278cf541
+determinant working 4f599a3ebacb886a
+inverse result a1a6644aa9443edb
+inverse FORMAT 64014c8c85853ec1
+inverse working 5d88010c2746ce6e
+inverse 3x3 e01a7c4c9d93dc69
+inverse 3x3 FORMAT eba2b599351bd14c
 inverse det 0 d3708e9c6d2b50cb
 with letters not square 91fdaa088b9fecbf
 polynomial tools 422eaf8b0274c807
@@ -67,5 +67,5 @@ roots alpha-3 749eda8f1b96cc80
 roots 1 over alpha d970af7a5b1c472c
 roots 1 over alpha working 0c6c58f0ce7a99ff
 roots alpha squared 8e1f4e214666bdf9
-roots alpha squared working 3fedc603299e224b
+roots alpha squared working 0b01294980107f77
 simultaneous tools unchanged a52d2aee582506e6

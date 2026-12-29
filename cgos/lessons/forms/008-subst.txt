@@ -1,0 +1,5 @@
+form: XS_SUBST
+ask: Use u = x² + 1 to find the integral of
+ask: 2x(x² + 1)³ from x = 0 to x = 1.
+keys: [2x(x²+1)^3] EXE [x²+1] EXE 0 EXE 1 EXE NEXTTAB
+see: 15

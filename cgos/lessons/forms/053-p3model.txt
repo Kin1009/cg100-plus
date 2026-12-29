@@ -1,0 +1,5 @@
+form: XS_P3MODEL
+ask: θ = 20 + 60e^(-kt), and θ is 50 at t = 10.
+ask: Find k, and θ when t = 20.
+keys: SHIFT 2 [=20+60e^(-kt)] EXE 10 EXE 50 EXE EXE EXE 20 EXE NEXTTAB
+see: 35

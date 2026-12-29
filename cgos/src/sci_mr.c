@@ -108,30 +108,6 @@ void sci_mr_sum(sci_mol_t const *m, char *out, int size)
     }
 }
 
-/* the small numbers below the line are \xe5\xd0.., above \xe5\xc0.. */
-void sci_pretty(char const *s, char *out, int size)
-{
-    int o = 0;
-    char last = 0;
-    bool sup = false;
-    for(; *s && o < size - 3; s++) {
-        if(*s == '^') { sup = true; continue; }
-        if(sup && (dig(*s) || *s == '+' || *s == '-')) {
-            out[o++] = '\xe5';
-            out[o++] = (char)(*s == '+' ? 0xcb : *s == '-' ? 0xcc : 0xc0 + *s - '0');
-        }
-        else if(dig(*s) && (up(last) || low(last) || last == ')' || last == ']' || (uint8_t)last == 0xd0)) {
-            out[o++] = '\xe5';
-            out[o++] = (char)(0xd0 + *s - '0');
-            last = '\xd0';
-            continue;
-        }
-        else out[o++] = *s;
-        last = *s;
-    }
-    out[o] = 0;
-}
-
 /* The keys have capitals only: the letter c after s[0..n) is a small one when the two make an element and the
    second could not be one by itself (Na, Cl), or in the pairs a student nearly always means (Cu, Si, Ni, Pb,
    Sn...). CO, NO, SC(N) stay two elements: UP or DOWN changes the last letter (Co). A lone E is an electron. */

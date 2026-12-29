@@ -46,8 +46,8 @@ D = lambda n: ' DOWN' * n
 
 # item 1: integrate(x sin 4x, x, 0, pi/2) typed as printed (SIN's bracket never closed)
 Q8 = '1 ' + S('integral') + ' EXE XTT SIN 4 XTT COMMA XTT COMMA 0 COMMA FRAC SHIFT 7 DOWN 2 RIGHT EXE'
-# NOV3FIX3: the "area" search opens Equation > Area (Curve, From, To, Line: x-axis), with the area lines under the answer
-Q8AREA = '1 ' + S('area') + ' EXE XTT SIN 4 XTT EXE 0 EXE FRAC SHIFT 7 DOWN 2 RIGHT EXE EXE EXE EXE'
+# NOV3FIX3: the "area" search opens Equation > Area (V210FIND: Curve, Line: x-axis, From, To), with the area lines under the answer
+Q8AREA = '1 ' + S('area') + ' EXE XTT SIN 4 XTT EXE EXE EXE 0 EXE FRAC SHIFT 7 DOWN 2 RIGHT EXE EXE'
 # item 2: Show That, Start = that integral (from the field's search), Target = -pi/8
 Q8ST = ('1 ' + S('show that') + ' EXE ' + S('integral') + ' EXE XTT SIN 4 XTT COMMA XTT COMMA 0 COMMA FRAC SHIFT 7 DOWN 2 RIGHT EXE '
         'MINUS FRAC SHIFT 7 DOWN 8 RIGHT EXE EXE')
@@ -69,16 +69,16 @@ CASES = [
   ['integrate(xsin(4x),x,0,', '-(π)/(8)'], ['ERROR', 'Area (crosses', 'Calculus: x in radians']),
  ('Q8 [W]: by parts u, dv/dx, v, uv - integral', Q8 + W, False, False,
   ['Working: integrate', 'By parts: u=x', 'dv/dx=sin(4x)', 'v=-', '(cos(4x))/(4)', 'uv - ∫v(du/dx)dx'], ['Crosses']),
- ('Q8 [W] scrolled: F(x), the limits put in, F(b)-F(a)', Q8 + W + D(6), False, False,
+ ('Q8 [W] scrolled: F(x), the limits put in, F(b)-F(a)', Q8 + W + D(10), False, False,
   ['F(x)=-', '(xcos(4x))/(4)', '(sin(4x))/(16)', '(sin(2π))/(16)', '(πcos(2π))/(8)', 'F(0)=0+', '(sin(0))/(16)', 'F(b)-F(a)=-'],
   ['Crosses', 'So the area']),
  ('Q8 + off: Casio has no integrate (a plain Syntax ERROR)', Q8.replace(S('integral') + ' EXE ', 'CATALOG '), True, False, [], ['-(π)/(8)']),
  ('Q8 from the "area" search: Area, the area, by parts under it', Q8AREA, False, False, ['Area=', '(π)/(4)', 'By parts: u=x'], ['-(π)/(8)']),
  ('Q8 Show That: Shown, by parts', Q8ST, False, False, ['Show That', 'Shown', 'By parts: u=x', 'dv/dx=sin(4x)'], ['ERROR', 'Check each field']),
  ('Q8 Show That scrolled: the limits put in', Q8ST + D(7), False, False, ['(sin(2π))/(16)', '(πcos(2π))/(8)', 'F(0)=0+'], []),
- ('Q8 Show That end: = -pi/8, As required', Q8ST + D(10), False, False, ['F(b)-F(a)=-', '=-', 'As required'], []),
+ ('Q8 Show That end: = -pi/8, As required', Q8ST + D(16), False, False, ['F(b)-F(a)=-', '=-', 'As required'], []),
  ('Q8 Show That, Start typed with the integral template: Shown', Q8TPL, False, False, ['Shown', 'By parts: u=x'], ['ERROR']),
- ('Q8 Show That, template, end: As required', Q8TPL + D(10), False, False, ['As required'], []),
+ ('Q8 Show That, template, end: As required', Q8TPL + D(16), False, False, ['As required'], []),
  ('Q8 Show That, a wrong Target: Not Equal', Q8ST.replace('DOWN 8', 'DOWN 4'), False, False, ['Not Equal'], ['Shown']),
  ('Q8 Show That, a wrong Target, end: the value it is', Q8ST.replace('DOWN 8', 'DOWN 4') + D(10), False, False,
   ['The integral is', 'not'], ['As required']),

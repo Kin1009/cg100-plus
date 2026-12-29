@@ -645,26 +645,34 @@ static bool t_p3data(A, uint8_t const *ch)
         next_part();
     }
     if(!isnan(dev) || !isnan(sxx)) {
+        int const less = board()->sample_sd;        /* MEI: the sample's, divided by n-1 */
         head("Standard deviation");
+        if(less && n < 2) return fail("Range ERROR", "One value has no standard\ndeviation: it divides by n-1", 0);
         if(!isnan(dev)) {
             if(dev < 0) return fail("Range ERROR", SGMA "(x-" XBAR ")" SQ ": 0 or more", 5);
-            v = dev / n;
-            sy("Variance = " SGMA "(x-" XBAR ")" SQ DIV "n = %J" DIV "%J = %J", dev, n, v);
+            v = dev / (n - less);
+            if(less) sy("Variance = " SGMA "(x-" XBAR ")" SQ DIV "(n-1) = %J" DIV "%J = %J", dev, n - 1, v);
+            else sy("Variance = " SGMA "(x-" XBAR ")" SQ DIV "n = %J" DIV "%J = %J", dev, n, v);
         }
         else {
             v = sxx / n - m * m;
             if(v < -1e-9 * fabs(sxx)) return fail("Range ERROR", "Check " SGMA "x and " SGMA "x" SQ, 4);
             if(v < 0) v = 0;
-            if(co.on) sy("Variance = " SGMA "%s" SQ DIV "n-(mean of %s)" SQ, lt, lt);
+            if(less) {                          /* (Sxx as MEI's formulae page has it) */
+                sy("Sxx = " SGMA "%s" SQ "-n" TM "(mean of %s)" SQ " = %J-%J" TM "%B" SQ " = %J", lt, lt, sxx, n, m, v * n);
+                sy("Variance = Sxx" DIV "(n-1) = %J" DIV "%J = %J", v * n, n - 1, v * n / (n - 1));
+                v = v * n / (n - 1);
+            }
+            else if(co.on) sy("Variance = " SGMA "%s" SQ DIV "n-(mean of %s)" SQ, lt, lt);
             else sy("Variance = " SGMA "x" SQ DIV "n-" XBAR SQ);
-            sy("= %J" DIV "%J-%B" SQ " = %J", sxx, n, m, v);
+            if(!less) sy("= %J" DIV "%J-%B" SQ " = %J", sxx, n, m, v);
         }
         s = sqrt(v);
         sy("SD = " ROOT "%J = %E", v, s);
         p3_an("SD", of, s, 6);
         p3_an(co.on ? "Var" : "Variance", of, v, 6);
         if(grp) sy("(an estimate: the values themselves are not known)");
-        if(n > 1 && !isnan(v)) { double e = v * n / (n - 1); sy("(an estimate for the whole population from a sample, " DIV "(n-1): s = %E)", sqrt(e)); }
+        if(n > 1 && !isnan(v) && !less) { double e = v * n / (n - 1); sy("(an estimate for the whole population from a sample, " DIV "(n-1): s = %E)", sqrt(e)); }
         next_part();
     }
     if(co.on) p3_uncode(&co, m, s);
@@ -1241,7 +1249,7 @@ static bool p3_sector(A)
 /* AQA's own file for 7357 (cars): what is in it, counted from it */
 static bool t_p3lds(uint8_t const *ch)
 {
-    if(board()->edx) return fail("No Data", "Your exam board's large data set\nis another one: this is the cars", 0);
+    if(board()->other_data) return fail("No Data", "Your exam board's large data set\nis another one: this is the cars", 0);
     static char const *const T[][9] = {
         { "What is in it", "Cars, first registered in 2002 or in 2016 only: no other year.",
           "5 makes only: BMW, Ford, Toyota, Vauxhall, Volkswagen.",

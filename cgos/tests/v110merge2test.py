@@ -52,9 +52,10 @@ cat = open(os.path.join(CG, 'src', 'catalog.c')).read()
 labels = re.findall(r'^    \{ "([^"]+)", "', cat[cat.index('screens[] = {'):cat.index('#define SCREENS_ALL')], re.M)
 edx = ['Statistical Tables  Formulae', 'Large Data Set  Formulae', 'Statistics in Words  Formulae']      # only with Edexcel: NSCREENS leaves them out
 tail = ['Formulae  CATALOG', 'Must Know  Formulae', 'GCSE Formulae  CATALOG', 'Unit Circle  CATALOG',
-        'Exact Values  CATALOG', 'Save as CSV  My files', 'Open a CSV  My files']
+        'Exact Values  CATALOG', 'Save as CSV  My files', 'Open a CSV  My files', 'Units  Calculate',         # (V210UNITS)
+        'Check My Working  TOOLS', 'Check Many Lines  My Files']          # (V210CHECK: the last)
 check("source: catalog.c's screens end with v110learn's five rows, then v110files' two; after them only Edexcel's three, which NSCREENS leaves out",
-      labels[-10:] == tail + edx and '#define NSCREENS (SCREENS_ALL - (screens_tables ? 0 : 3))' in cat, labels[-11:])
+      labels[-13:] == tail + edx and '#define NSCREENS (SCREENS_ALL - (screens_tables ? 0 : 3))' in cat, labels[-13:])
 check("source: Calculate's search opens a Formulae row where it is (screen_open: SC_LEARN)",
       'case SC_LEARN: return sc->a ? learn_open(sc->a - 1) : learn_run();' in cat)
 check("source: HOME's search opens it the same way (Formulae is in CATALOG: no Database preset)",

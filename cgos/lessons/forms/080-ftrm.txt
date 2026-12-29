@@ -1,0 +1,5 @@
+form: XS_FTRM
+ask: Find the matrix of a rotation
+ask: of 90° anticlockwise about O.
+keys: DOWN 90 EXE NEXTTAB
+see: [[0,-1][1,0]]

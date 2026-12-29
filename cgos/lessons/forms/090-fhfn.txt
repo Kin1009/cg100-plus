@@ -1,0 +1,5 @@
+form: XS_FHFN
+ask: State the definition, the range and
+ask: the derivative of sinh x.
+keys: DOWN NEXTTAB
+see: dy/dx=cosh x

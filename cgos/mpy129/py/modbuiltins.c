@@ -467,6 +467,9 @@ MP_DEFINE_CONST_FUN_OBJ_1(mp_builtin_repr_obj, mp_builtin_repr);
 
 static mp_obj_t mp_builtin_round(size_t n_args, const mp_obj_t *args) {
     mp_obj_t o_in = args[0];
+    if (mp_obj_get_type(o_in) == mpy129_np) {   // (CG100+: numpy's array)
+        return mpnp_round(n_args, args);
+    }
     if (mp_obj_is_int(o_in)) {
         if (n_args <= 1) {
             return o_in;

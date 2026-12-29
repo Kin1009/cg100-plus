@@ -1,0 +1,6 @@
+form: XS_P3PICK
+ask: A bag has 6 red and 4 blue counters.
+ask: Two are taken out.
+ask: Find the probability that both are red.
+keys: [6,4] EXE 2 EXE NEXTTAB
+see: (1)÷(3)

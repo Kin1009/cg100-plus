@@ -437,7 +437,7 @@ LIST = [
     ('WIDTH', HIST1, 'first'), ('WIDTHS', HIST1, 'first'), ('DENSITY', CPDF, 'fourth'), ('DENSITY', HIST1, 'listed'),   # crif1: Casio's PD rows first on our main
     ('FREQUENCY', HIST1, 'listed'), ('SKEW', HIST1, 'listed'), ('SKEWED', HIST1, 'listed'), ('SKEWNESS', HIST1, 'listed'),   # crif1: our main's rows above
     ('GROUPED', HIST2, 'first'), ('NUMBER', HIST2, 'listed'), ('CLASS', HIST1, 'not listed'), ('CLA', HIST1, 'not listed'),   # crif1: Casio's Random Number rows first; CLA lists nothing on our main
-    ('AREA', 'Area  Equation', 'first'), ('AREA', HIST1, 'not listed'), ('AREA', HIST2, 'not listed'),   # crif1: our Area screen (NOV3FIX3)
+    ('AREA', 'Area Between  Question', 'first'), ('AREA', HIST1, 'not listed'), ('AREA', HIST2, 'not listed'),   # crif1: our Area screen (NOV3FIX3)
     ('ESTIMATE', HIST2, 'not listed'), ('ESTIMATE', HIST1, 'not listed'),
     ('H', 'Hypergeometric Cumul Dist', 'listed'), ('H', 'factorthm()  Factor Theorem', 'listed'), ('H', HIST1, 'not listed'),   # crif1: our main's H page
     ('DEN', 'Identity()  Matrix Identity', 'first'), ('DEN', 'FPD(,,)  F Probability Density', 'listed'), ('FR', 'partfrac()  Partial Fractions', 'listed'),   # crif1: our main's DEN page
@@ -1302,7 +1302,7 @@ got = pops[[w for w, _ in POP].index('VENN')]
 check('the row draws Casio\'s own cap (E6 C4) and cup (E6 C3), as the paper prints them: no ASCII stand-in',
       sum(l.count(CAP) for l in got) == 2 and sum(l.count(CUP) for l in got) == 2 and not any(' n ' in l or ' u ' in l for l in got), '-> %r' % got)
 # crif1: the first rows of our main for these words (Lines and Points, Casio's Not(), Area)
-for ws, cmd in ((('INTERSECTI', 'INTERSECT'), 'Lines and Points  Equation'), (('NOT', 'NOTATION'), 'Not()'), (('SET',), FNRANGE), (('REGION',), 'Area  Equation')):
+for ws, cmd in ((('INTERSECTI', 'INTERSECT'), 'Lines and Points  Equation'), (('NOT', 'NOTATION'), 'Not()'), (('SET',), FNRANGE), (('REGION',), 'Area Between  Question')):
     check('%s: %s first as before, the row never listed' % ('/'.join(ws), cmd.split('(')[0]),
           all(pure[w][:1] == [cmd] and VSYM not in pure[w] for w in ws), '-> %r' % [pure[w] for w in ws])
 check('SETS, SHADED, DIAGRAM (Paper 1/2\'s area words), ONE (one-to-one, inverse()): the row is not listed',

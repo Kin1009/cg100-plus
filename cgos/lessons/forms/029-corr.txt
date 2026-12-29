@@ -1,0 +1,6 @@
+form: XS_CORR
+ask: A sample of 20 has r = 0.6.
+ask: Test at the 5% level whether there is
+ask: positive correlation.
+keys: 0.6 EXE 20 EXE EXE DOWN OK 5 EXE NEXTTAB
+see: 0.378

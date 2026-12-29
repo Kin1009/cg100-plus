@@ -1,0 +1,6 @@
+form: XS_BTEST
+ask: 30% of people had a cat. In a sample of 20
+ask: now 11 have one. Test at the 5% level
+ask: whether the proportion has increased.
+keys: 20 EXE 0.3 EXE EXE DOWN OK 5 EXE 11 EXE NEXTTAB
+see: 0.017

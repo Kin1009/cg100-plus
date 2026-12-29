@@ -1,0 +1,7 @@
+form: XS_CONNECT
+ask: Masses of 5 kg and 3 kg hang from a string
+ask: over a pulley. Find the acceleration
+ask: and the tension.
+keys: DOWN 5 EXE 3 EXE NEXTTAB
+see: 2.45
+see: 36.75

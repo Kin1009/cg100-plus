@@ -1,0 +1,13 @@
+title: Polynomial Equation
+find: polynomial, quadratic equation, quadratic, cubic equation, roots
+ask: Solve 2x² - 5x - 3 = 0.
+see: -0.5
+
+HOME:Equation | Open Equation
+DOWN OK | Polynomial
+OK | Highest power is 2
+2 EXE | The number with x²: 2
+MINUS 5 EXE | The number with x: -5
+MINUS 3 EXE | The number alone: -3
+EXE | Solve
+| x = 3 or x = -0.5

@@ -47,15 +47,15 @@ DOWN8 = ' DOWN' * 8
 CASES = [
  # (id, keys, want, never, vanilla, since)
  # 1. Q5 sin²x = 1: the wrong answer
- ('Q5 novice SIN x² x', TRIG + ' SIN SQUARE XTT SHIFT LPAR 1 EXE EXE EXE EXE', ['Every root in 0≤x≤360°', 'x=', '90', '270'], ['No Solution', 'ERROR'], 0, 1),
+ ('Q5 novice SIN x² x', TRIG + ' SIN SQUARE XTT SHIFT LPAR 1 EXE EXE EXE EXE EXE', ['x=', '90', '270', 'Every root in 0≤x≤360'], ['No Solution', 'ERROR'], 0, 1),
  ('Q5 field drawn sin²(x)=1', TRIG + ' SIN SQUARE XTT SHIFT LPAR 1 EXE', ['sin²(x)=1'], [], 0, 1),
  ('Q5 typing shows sin²x', TRIG + ' SIN SQUARE XTT SHIFT LPAR 1', ['sin²x=1'], [], 0, 1),
- ('Q5 cos²x=1/4', TRIG + ' COS SQUARE XTT SHIFT LPAR 1 FRAC 4 EXE EXE EXE EXE', ['60', '120', '240', '300'], ['No Solution'], 0, 1),
- ('Q5 sin x² as printed: said plainly', TRIG + ' SIN XTT SQUARE SHIFT LPAR 1 EXE EXE EXE EXE', ["Can't solve: sin of x²"], ['No Solution'], 0, 1),
- ('Q5 sin(x²)=1 closed: never No Solution', TRIG + ' SIN XTT SQUARE RPAR SHIFT LPAR 1 EXE EXE EXE EXE', ["Can't solve: sin of x²"], ['No Solution'], 0, 1),
+ ('Q5 cos²x=1/4', TRIG + ' COS SQUARE XTT SHIFT LPAR 1 FRAC 4 EXE EXE EXE EXE EXE', ['60', '120', '240', '300'], ['No Solution'], 0, 1),
+ ('Q5 sin x² as printed: said plainly', TRIG + ' SIN XTT SQUARE SHIFT LPAR 1 EXE EXE EXE EXE EXE', ["Can't solve: sin of x²"], ['No Solution'], 0, 1),
+ ('Q5 sin(x²)=1 closed: never No Solution', TRIG + ' SIN XTT SQUARE RPAR SHIFT LPAR 1 EXE EXE EXE EXE EXE', ["Can't solve: sin of x²"], ['No Solution'], 0, 1),
  # NOV3FIX1: trigsolve() is no search result: TRIGS opens the Trig Solve screen, where sin x=1 is the Eq (no bracket to close)
- ('Q5 TRIGS search: the Trig Solve screen, sin x=1 typed', '1 SHIFT CATALOG DIV 6 COS COMMA MUL EXE SIN XTT SHIFT LPAR 1 EXE', ['Trig Solve', 'Eq:', 'From='], ['Syntax ERROR', 'trigsolve('], 0, 1),
- ('Q5 plain sin(x)²=1', TRIG + ' SIN XTT RPAR SQUARE SHIFT LPAR 1 EXE EXE EXE EXE', ['90', '270'], ['No Solution', 'ERROR'], 0, 1),
+ ('Q5 TRIGS search: the Trig Solve screen, sin x=1 typed', '1 SHIFT CATALOG DIV 6 COS COMMA MUL EXE SIN XTT SHIFT LPAR 1 EXE', ['Trig Equation', 'Eq:', 'From='], ['Syntax ERROR', 'trigsolve('], 0, 1),
+ ('Q5 plain sin(x)²=1', TRIG + ' SIN XTT RPAR SQUARE SHIFT LPAR 1 EXE EXE EXE EXE EXE', ['90', '270'], ['No Solution', 'ERROR'], 0, 1),
  # 2, 3. Q9a small angles, typed as printed in θ
  ('Q9a novice', SMALL + ' COS 4 SHIFT 2 PLUS 2 SIN 3 SHIFT 2 MINUS TAN 2 SHIFT 2 EXE EXE', ['y≈', '1+4θ-8θ²'], ['ERROR', 'No sin'], 0, 1),
  ('Q9a field drawn', SMALL + ' COS 4 SHIFT 2 PLUS 2 SIN 3 SHIFT 2 MINUS TAN 2 SHIFT 2 EXE', ['cos(4θ)+2sin(3θ)-tan(2θ)'], [], 0, 1),

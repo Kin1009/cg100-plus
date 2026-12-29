@@ -1,0 +1,7 @@
+form: XS_NSEQ
+ask: Estimates of an integral are 1, 0.6, 0.5
+ask: and 0.475. Find the ratio of differences
+ask: and a better estimate.
+keys: [1,0.6,0.5,0.475] EXE NEXTTAB
+see: 0.25
+see: 0.4666

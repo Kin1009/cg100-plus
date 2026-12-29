@@ -1,0 +1,6 @@
+form: XS_MSUC
+ask: A, 1 kg at 6 m/s, hits B, 2 kg at rest.
+ask: Then B hits a wall. Both have e = 0.5.
+ask: Do A and B meet again?
+keys: DOWN 1 EXE 2 EXE 6 EXE 0 EXE 0.5 EXE 0.5 EXE NEXTTAB
+see: 1.5

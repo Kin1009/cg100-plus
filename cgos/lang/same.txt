@@ -4,6 +4,7 @@
  - P sin α
  = 2cos nθ
  Animations
+ and add to
  and not
  and not | and not | and not | and not | and not
  cos %s°
@@ -13,9 +14,11 @@
  cot θ=μ×
  cot θ≤μ×
  given
+ from both sides
  gra
  import *
  learn
+ is a factor
  rad
  rad (%s°)
  rad)
@@ -23,14 +26,23 @@
  sin θ
  tan θ
  tan θ−
+ to both sides
+ what why how does do is but when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each also very more most only same other such any all both
  what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will
- what why how does do when where which who explain describe suggest state give name calculate work out evaluate discuss compare define outline deduce determine use using complete draw sketch prove write sum are was be this it its as at from or not if then there these those they happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each also very more most only same other such any all both
 # Head\n## Sub\n- item **bold** text\n1. one\n> quote\n---\n\nplain \\$ text\nArea $A=pi*r^2$ and $$x=(-b+sqrt(b^2-4*a*c))/(2*a)$$\n$$int(x^2,0,1)+sum(k,k,1,n)-root(3,x)/abs(y)$$\n$sin(x)^2+cos(theta)<=log(2,x)*ln(e^(2x))$ $((((((x))))))$ $1/2/3/4$ $x^$ $/$\n
 #Big Data
 #Von Neumann, Harvard
 #WebSocket
 $$$$ given
 $$$$ learn
+$%0$ has equal roots. Find k
+$%0$ is written as R sin(x+α) with R above 0. Find R exactly
+$%0$ is written as R sin(x+α) with α acute. Find α in degrees, to 3 significant figures
+$Z=%0$ and $W=%1$. Find $((Z)/(W))$ in the form a+bi
+$Z=%0$ and $W=%1$. Find $ZW$
+$Z=%0$. Find the modulus of z exactly
+$x-@1$ is a factor of $%0$. Factorise it fully
+$x^(2)+Kx+{@1*@1}=0$ has equal roots. Find both values of k
 %d %s a part that isn't installed.\n
 %d MOD %d = %d
 %d min
@@ -68,11 +80,13 @@ $$$$ learn
 %s\xbb%sd
 %sd - %sd + f = 2
 %sd - e + %sd = 2
+%sd is prime
 %sd%s %s %dθ
 %sd%s %s θ
 %sd/%d
 %sd/%sd
 %sd\xbb%sd
+%sd\xbb%sd = %sd
 %sd°%sd'%sd
 %sd×%s=%sd
 %sy = %sd
@@ -95,6 +109,7 @@ $$$$ learn
 *.mpy
 +%dd
 +T cos θ
+, so the sign turns round
 ,theta
 -P sin θ
 -cosech² x
@@ -111,6 +126,7 @@ $$$$ learn
 .UPDATE Product SET Price = 2
 .WHERE Product.ID = Sale.ID
 /%sd
+/mol
 0123456789NormFixSc/Ea+bI<Tt
 0=(U sin θ)²−2
 1 Rsin(x+a) 2 Rsin(x-a) 3 Rcos(x+a) 4 Rcos(x-a)
@@ -119,6 +135,7 @@ $$$$ learn
 1+tan²u=sec²u
 1-cos²u=sin²u
 1-sin²u=cos²u
+108,000 li a leap
 15 Min
 1st time: v
 1÷cos²θ=1+tan²θ
@@ -131,6 +148,10 @@ $$$$ learn
 2nd time: v
 30 Min
 5 Min
+5 [km/h] × 20 [min]
+72 changes, 1 staff
+: it gives 0, so
+<[0..2]>Z=[6..20];A={2*@2+@1};?'Neutrons'
 <digit>::=0
 = %s × %d = %s bit/s
 = 2-2cos ⑥0 (cos²+sin² = 1)
@@ -146,11 +167,27 @@ $$$$ learn
 =sin %s×(cos %s-1)÷h+cos %s×sin %s÷h
 ? long
 ?r?theta
+A (%0 kg, %2 m/s) hits B (%1 kg, %3 m/s, the same way) on a line. e = %6. Find the velocity of B after it, to 3 significant figures
 A after: v
 A and B: %s, P(%s)=%s
 A and B: whole numbers
+A ball is kicked from level ground at %0 m/s, %1° above the horizontal. Find how far away it lands, with g = 9.8 m/s², to 3 significant figures
+A ball is kicked from level ground at %0 m/s, %1° above the horizontal. Find its greatest height, with g = 9.8 m/s², to 3 significant figures
 A before: u
+A car moving at %1 m/s speeds up at %3 m/s² for %4 s. Find how far it goes in that time
+A car moving at %1 m/s speeds up at %3 m/s² for %4 s. Find its speed then
+A car moving at %1 m/s speeds up steadily and goes %0 m in %4 s. Find its acceleration
+A curve has $x=%0$ and $Y=%1$. Find dy/dx in terms of t
+A curve has $x=%0$ and $Y=%1$. Find its gradient where $T=%2$
+A particle on a line is $%1$ metres from O after t seconds. Find its acceleration when $T=%8$
+A particle on a line is $%1$ metres from O after t seconds. Find its velocity when $T=%8$
+A particle starts at O. Its velocity after t seconds is $%1$ m/s. Find its displacement from O when $T=%8$
 A probability: 0 to 1
+A product is 0 when
+A sector has radius %0 cm and angle %1 radians. Find its area
+A sector has radius %0 cm and angle %1 radians. Find the area between its arc and its chord, to 3 significant figures
+A=[238,232,226];Z=[&92,90,88];a=[2..4];b=[1..3];?'Protons Z'
+A=[238,234,230,226];Z=[&92,92,90,88];a=[1..3];?'Nucleons A'
 AA: p²N=%s, Aa: 2pqN=%s, aa: q²N=%s
 AB = r÷tan %s+r÷tan %s, r = ⑥0
 ABCri
@@ -171,7 +208,9 @@ Across: %s×%s=%s m
 Activity: its letter
 Actual significance level: %s
 Acute angle: 180°-%s°
+Add 1 to the power
 Add them: ⑥0
+Add to all three
 Add-in
 After: 2nd part
 After: v
@@ -183,6 +222,8 @@ All three: %s
 Amount invested=%s-%s=%s
 Amount invested=①%s②%s②×100=%s
 Amplitude a = ⑥0
+An arc of a circle with radius %0 cm is %2 cm long. Find its angle in radians, to 3 significant figures
+An iteration starts at $x=%6$. From each x the next one is $%4$. Do it twice, to 3 significant figures
 Angle ABC=180-θ
 Angle between the tangents = %s°
 Angle α
@@ -195,6 +236,7 @@ Any order: %s
 ApabC
 Arc = rθ = ⑥0
 Arc = rθ = ⑥0×⑥1 = ⑥2
+Arc, Sector
 Arcs: %s
 Area = %s
 Area = ab sin C÷2
@@ -212,6 +254,7 @@ Area=(1/2)ab sin C
 Area=1÷2×%s sin %s
 Area=1÷2×%s sin %s, so %s=%s
 Area=∫y (dx/dt) dt, y dx/dt
+Arg
 At least one: b²-4ac≥0
 At rest: 0
 At rest: F≤μR
@@ -250,7 +293,9 @@ Bottom = ⑥0
 Bottom = ⑥0+
 Bottom: power
 Bottom: ⑥0→0
+By parts
 C = cos\xe5\xca(⑥0) = ⑥1%s
+C/mol
 CAS  App
 CAS (Experimental)
 CG100+ ended
@@ -264,6 +309,9 @@ Casio Unlocked
 Cayley-Hamilton
 Centre: x
 Centre: y
+Chain rule
+Chain rule: d
+Change the signs in
 Change: no such activity
 Change=%s-%s=%s
 Check: %s %s %s = %s
@@ -282,6 +330,7 @@ Complementary function: ⑥0
 Complete the square: ⑥0
 Conditional: P(A
 Conditional: P(A given B)
+Conjg
 Consecutive: %s=%s+1
 Copy to Document
 Corner: x
@@ -345,6 +394,9 @@ Discriminant ⑥0
 Distance across = ⑥0 sin %s×t = ⑥1
 Distance: a whole number
 Divide By: 2 or more
+Divide all three, the signs
+Divide both sides by
+Divide by -
 Divide: %s÷%s=e^(%sx-%s x)
 Divide: e^(-%sk)=%s÷%s
 Divided by: e.g. 9, 11 or 12
@@ -354,6 +406,7 @@ Domain: %s
 Domain: all real x
 E(1 mol)
 E(Y) = aE(X)+b = ⑥0, Var(Y) = a²Var(X) = ⑥1
+Each number's minor
 Each term is the two before it added: %s
 Each year=[PV-FV
 Edexcel
@@ -363,6 +416,7 @@ Edges: a whole number
 Elements: 1,3,7,9
 Elements: E,A,B,C
 Energy lost = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Equal to Heaven
 Equal: %s = %s, so p = %s
 Equal: %s = %s, so q = %s
 Equations: in z, w, z*, w*
@@ -375,21 +429,42 @@ Everything on one side: %s=0
 Exact value: %s
 Exact values: numbers
 Exam Aid
+Expand $%0$ in ascending powers of x, up to the term in $x^(2)$
+Expand the brackets and collect
 Express: in θ, e.g. sin(θ)⁵
 Express: sin(θ)⁵, or sin(5θ)
 F = μR = μmg = ⑥0
+Factorise by trying
 Femboy
 Fibonacci\t1, 1, 2, 3, 5, 8, 13
 File "%s", line 
 Fill in: Atoms of M in it
+Find the Maclaurin series of $%0$ up to the term in $x^(2)$
+Find the centre of the circle $%0$
+Find the coefficient of $x^(%2)$ in the expansion of $%0$
+Find the exact area between $Y=%0$, the x-axis and the lines $x=%3$ and $x=%4$
+Find the exact area inside the polar curve $r=%0$
+Find the exact area under $Y=%0$ between $x=0$ and $x=1$
+Find the exact area under $Y=x^(@1)ln(x)$ between $x=1$ and $x=2$
+Find the gradient of $Y=%0$ where $x=%1$
+Find the gradient of the curve $%0$ at the point $(@1,@2)$
+Find the least value of $%0$
+Find the radius of the circle $%0$
+Find the sum of $%0$ for r from 1 to %2
+Find the tangent to $Y=%0$ at the point where $x=%1$
+Find the vector product of (%0) and (%1)
 Find: from
 First fall: t = u÷g = ⑥0
 First n: 1 to 64
 First term a=⑥0
 First: %s
 For large x: y→0
+Forces of (%1, %2) N and (%3, %4) N act on a mass of %7 kg. Find the size of its acceleration, to 3 significant figures
 Formulae: Edexcel
 Formulae: GCSE
+Formulae: OCR
+Formulae: OCR MEI
+Frac
 Français
 Friction = μR = ⑥0
 Friction F=μR
@@ -403,6 +478,7 @@ From x = %s, y = %s:
 From: a letter
 Front, m₁: −%s−T=%sa
 Gamma
+G=#0;N=[25000,50000];R~2=[1.5..6:0.5];?'On the map'
 Gay
 Gbit/s
 General solution: CF+PI
@@ -418,6 +494,8 @@ Gradient of 1st line=①%s-%s②%s-%s②=%s
 Gradient=(%s y₂-%s y₁)÷(%sx₂-%sx₁)=%s
 Gradient=(cos %s cos %s-sin %s sin %s-cos %s)÷h
 Gradient=(sin %s cos %s+cos %s sin %s-sin %s)÷h
+Great Sage
+Great Sage by \xe8\x80\xe8\x81
 Greatest = U²÷(g(1+sin α)) = ⑥0
 Greatest = U²÷(g(1-sin α)) = ⑥0
 Greatest = ⑥0
@@ -428,11 +506,13 @@ Greatest speed = aω = ⑥0
 Greatest |z| = ⑥0+⑥1 = ⑥2
 Greatest: %s + %s = ⑥0, so %s = %s
 Greatest: %s+%s-%s
+Half of
 Hardy-Weinberg
 Height = ⑥0
 Height above the lowest point = r+r×⑥0 = ⑥1
 Height above the lowest point = r-r×⑥0 = ⑥1
 Height: %s+%s×%s−%s×%s²=%s m
+Hello, Destined One
 Highest: x
 How many: %s
 How many=%s
@@ -444,27 +524,39 @@ Impulse = Ft: F = ⑥0÷⑥1 = ⑥2
 Impulse = m(v-u) = \x070
 Impulse = m(v-u) = ⑥0×⑥1 = ⑥2
 Impulse: on B, in N s
+In triangle ABC, a = %0 cm, b = %1 cm and C = %5°. Find c to 3 significant figures
+In triangle ABC, a = %0 cm, b = %1 cm and c = %2 cm. Find A to 3 significant figures
+In triangle ABC, c = %2 cm, A = %3° and B = %4°. Find a to 3 significant figures
 Inflection: %s, %s
 Init All Atomic\n     Weight Data?
 Inputs: at most 20
+Int
 Int/
 Integral = ⑥0
 Integral = ⑥0 + c
 Integral: Substitution
+Integrate $xe^(@1x)$ with respect to x
+Integrate $xsin(@1x)$ with respect to x
 Intercept=%s
 Interest=%s-%s=%s
 Interest=%s×%s=%s
 Interest=P×[r
 Interquartile range=%s-%s=%s
 Intersection=Intsect
+Intg
+Inverse = (1/det)
 Italiano
+Its code: JetBrains Mono, (C) its authors, SIL OFL 1.1
 Its length = ⑥0
+Its maths: Computer Modern, (C) AMS, SIL OFL 1.1
 Its new duration: a number
 Its value: %s=0
 Iₙ = ∫⑥0 dx-∫⑥0sech² dx
 Iₙ = ∫⑥0sec² dx-∫⑥0 dx
 J K⁻¹ mol⁻¹
 J mol⁻¹
+J/(mol K)
+J/mol
 Keys: whole numbers
 Kin
 LMNOPQRSTUVWXYZabcdefghijkl
@@ -496,6 +588,8 @@ Mass of C=%s×12.0=%s g
 Mass of one ion=Mr/1000/L
 Mass: in kg, e.g. 2
 Mat %s
+Mat A
+Mat B
 Mat_%s
 Mat_Ans
 Max P(A∩B)
@@ -534,6 +628,8 @@ Mono
 Mpc
 Multiplied out: %s = %s
 Multiplied: %s=%s
+Multiply both sides by M
+Multiply each term by
 Multiply: %s=%s
 My Files
 My Files: %s
@@ -554,6 +650,7 @@ New root: in A, e.g. 2A-1
 New time=%d h %d min
 New variable: in x, e.g. 3x-2
 Newton-Raphson
+Newton-Raphson for $%0=0$ starts at $x=%6$. Find the next value, to 3 significant figures
 No points: b²-4ac<0
 No real roots: b²-4ac<0
 No real roots: no stationary points
@@ -575,6 +672,7 @@ O(log n)
 O(n log n)
 Odd: P
 Omega
+Only 500 years late
 Operand Bits: 0 to 64
 Outlier: %s
 Output: %s
@@ -588,6 +686,8 @@ P = Fv cos %s = ⑥0×⑥1 cos %s = ⑥2
 P cos α - mg sin θ
 P cos α−F = ma
 P cos α−F−mg sin θ = ma
+P(A) = %0, P(B) = %1 and P(A and B) = %2. Find P(A given B) to 3 significant figures
+P(A) = %0, P(B) = %1 and P(A and B) = %2. Find P(A or B)
 P(Type II): 0 to 1
 P(Type II)=%s
 P(at least one A)=1-%s=%s
@@ -610,6 +710,7 @@ Point: y
 PointOfPressure
 Points: (0,0),(1,0),(1,1)
 Points: (x,y)
+Pol
 Português
 Positive: an increase
 Power of x: a whole number
@@ -621,6 +722,7 @@ Probability: 0 to 1
 Probability: Multiply
 Probability: top
 Psi
+Product rule
 Pt-Rd-(change in PE) = ①1②2③mv²-①1②2③mu²
 Put it in: ⑥0
 Put it in: ⑥0 = 0
@@ -668,11 +770,15 @@ Real area=%s×%s=%s %s
 Real length=%s×%s=%s %s
 Real roots: b²-4ac ≥ 0
 Real value: a number
+Rec
+Rejected (does not fit
+Rejected (outside the domain
 Rejected: %s < 0
 Rejected: %s = 0
 Rejected: %s > 1
 Relative error = %s ÷ %s = %s
 Relative error = %s ÷ %s = %s (%s%)
+Remainder 0
 Reset OK?\nInitialize All
 Reset OK?\nMain Memory
 Reset OK?\nMain Memory\nStorage Memory
@@ -681,13 +787,18 @@ Reset OK?\nStorage Memory
 Residual=%s
 Right side = ⑥0
 Rightarrow
+Rnd
+RndFix
 Rod's weight: in N
+Runge-Kutta 4
 R×cos (θ-(3π)\xbb2)=P
 R×cos (θ-π)=P
 R×cos (θ-π\xbb2)=P
 R×cos θ=P
 SI_SUBJ has no number left
 Salary=%s+%s=%s
+Same base: k log
+Same log both sides
 Sample mean: a number
 Sampling: Design
 Sampling: Simple Random
@@ -710,8 +821,14 @@ Sigma
 Slant height: Pythagoras
 Slope angle: 0 to 90°
 Small angles: %s=0
+So cos
+So sin
+So tan
 Solarized Dark
 Solarized Light
+Solve $%0$ for x from 0° to 360°. Give 3 significant figures
+Solve $%0$. Give 3 significant figures
+Solve $%0$. Give the exact answer
 Spearman, rs
 Specific charge=①Q②m②=①%s②%s②=%s C kg⁻¹
 Speed away = e×⑥0 = ⑥1
@@ -723,11 +840,13 @@ Standard error = %s÷√n = %s÷√%s = %s
 Start: %s
 StatGraph%d
 Stationary points: %s=0
+StdDev_
 Steps: 1 to 30
 Steps: a whole number
 Stopped by the USB cable
 Stopped with AC
 Substitution: U
+Subtract from all three
 Subtract: %s = (%s+%s)×%s÷√n
 Subtract: %s=%sσ
 Sum = F(n+1)-F(⑥0)
@@ -741,6 +860,8 @@ Sum to infinity: a/(1-r)
 Sum( CellSum(
 Sum: %s=%s
 Surface area=%sk④2②=%s, k④2②=%s, k=%s
+Swap R
+Swap a and d
 Sxx
 Sxx = Sxy÷b = %s÷%s = %s
 Sxx = Σ(x-\xc2)² or Σx² - (Σx)² ÷ n
@@ -757,6 +878,8 @@ Syy=%s
 T = ⑥0 cos %s+⑥1×⑥2×sin %s
 T cos %s = mg: cos %s = ⑥0
 Table Size: 1 to 50
+Take out
+Take out the common factor
 Tangent: %s
 Tape: %s
 Teksten van CG100+ in Engels
@@ -768,14 +891,22 @@ Testi di CG100+ in inglese
 Textes de CG100+ en anglais
 Textos de CG100+ en inglés
 Textos do CG100+ em inglês
+The curve $Y=%0$ and the x-axis enclose a region. Find its exact area
+The curve $Y=%0$ has two stationary points. Find both values of x
 The line y = ⑥0
 The number: 1 to 200
 The number: a whole number
 The one left=1-%s=%s
 The other one=%d×%s-(%s)=%s
+The others
 The rest: %s-%s=%s
 The rest: 100-%s=%s %
 The rest: 360-%s=%s °
+The roots of $%0$ are α, β and γ. Find α²+β²+γ²
+The rows of a matrix are (%0) and (%1). Find both eigenvalues
+The rows of a matrix are (%0) and (%1). Find its determinant
+The sum of the first n terms of an arithmetic series is $%7$. Find its common difference
+The sum of the first n terms of an arithmetic series is $%7$. Find its nth term
 Then n=: 0 to 12
 Then: %s
 Theoretical mass=%s×%s=%s g
@@ -806,6 +937,7 @@ Trans
 Triangle: |AB|
 True: %s is %s
 Two different real roots: b²-4ac > 0
+Two numbers that multiply to
 Two points: b²-4ac>0
 Two real roots: b²-4ac>0
 T₁=(cos %s°÷cos %s°)T₂=%sT₂
@@ -849,7 +981,9 @@ Var(aX+b) = a²Var(X) = (⑥0)²×⑥1 = ⑥2
 Var(mean) = Var(X)÷⑥0 = ⑥1
 Variance = %s
 Variance = (1-p)÷p² = %1÷%2² = %3
+Variance = Sxx÷(n-1) = %s÷%s = %s
 Variance = np(1-p) = %1×%2×%3 = %4
+Variance = Σ(x-\xc2)²÷(n-1) = %s÷%s = %s
 Variance = Σ(x-\xc2)²÷n = %s÷%s = %s
 Variance = Σx²÷n-\xc2²
 Variance = σ² = %1² = %2
@@ -887,10 +1021,18 @@ Work done against friction = Fd = ⑥0
 Work done by it = Pd = ⑥0
 Work done by it = Pd cos α = ⑥0
 Working: %s
+Write $%0$ in partial fractions
+X is Normal with mean %0 and standard deviation %1. X is below x with probability %5. Find x to 3 significant figures
+X is Normal with mean @1 and standard deviation @2. Find the probability that X is below {@1+@3}, to 3 significant figures
+X is Poisson with mean %0. Find P(X = %6) to 3 significant figures
+X is binomial with n = %0 and p = %1. Find P(X = %2) to 3 significant figures
+X is binomial with n = %0 and p = %1. Find P(X≤%3) to 3 significant figures
+X.=#1;N=[300..600:50];L=[470..690:20];?'Highest order'
 Xst
 X~Geo(%s): %s×P(X=x)
 Year 1=%s×[%s
 Yst
+Z=[11,12,13,17,8,16];A=[&23,24,27,35,16,32];C=[&1,2,3,-1,-2,-2];?'Electrons'
 Zst
 [%s]\nAlready Exists\nOverwrite OK?
 \\approx
@@ -926,6 +1068,7 @@ Zst
 \\times
 \\times10^{}
 \\underline{}
+\xc2 = Σx ÷ n,  s = √(Sxx ÷ (n-1))
 \xc2 = Σx ÷ n,  σ = √(Sxx ÷ n)
 ```code\n\n```
 ```fig 100\n\n```
@@ -981,6 +1124,7 @@ box 40 20 60 30 ""
 box x y wide high "words"
 brightness magnitude ratio brighter dimmer star intensity
 c(base)
+cal\xe7\x74\xe7\x68
 can't work out
 cap words
 cdZ2
@@ -1066,6 +1210,7 @@ det = ⑥0
 det M
 det#
 det(M-λI) = 0
+det≠
 distance=|AP×d|/
 dm³ min⁻¹
 dm³ mol⁻¹
@@ -1080,6 +1225,9 @@ du/d@=cos(@), dv/d@=-sin(@)
 eActivity
 edge A B ""
 edge A B "4"
+e:#Area
+e:#Coefficient
+e:#Gradient
 effective biological physical half life tracer
 ell x y rx ry turn
 entropy change absolute s standard entropy
@@ -1094,6 +1242,8 @@ function functions f(x) g(x) fg gf fg(x) gf(x) composite inverse f-1 f⁻¹ solv
 g dm⁻³, ppm, %
 g min⁻¹
 g mol⁻¹
+g/mol
+g=[20..60];h=[30..80];r=[10..40];?'Allele A, p'
 gas volume molar 24 room temperature rtp
 giac: %s
 github.com/PointOfPressure/cg100-plus
@@ -1103,6 +1253,8 @@ gold nuclear radius nucleus density nucleon number
 grad g
 gradient = ⑥0
 grid x y high wide wide
+graph solid stat sheet data prob
+greater than, exceeds
 handshaking lemma complete graph kn km,n k6 bipartite tree degree sequence number of edges hamiltonian cycles
 hcNer
 hess law enthalpy change combustion cycle reaction
@@ -1116,8 +1268,10 @@ integrate( parea( ∫(
 j part=q
 kJ K⁻¹ mol⁻¹
 kJ mol⁻¹
+kJ/mol
 kbit s⁻¹
 kbit/s
+kcal\xe7\x74\xe7\x68
 keV
 kg min⁻¹
 kg mol⁻¹
@@ -1127,6 +1281,7 @@ label 60 40 120 20 ""
 label x y tox toy "words"
 let W=2*pi
 line x y x y
+lbf/in²
 log
 log b=(log y2-log y1)/(x2-x1), b
 log b=log %s÷%s=%s
@@ -1149,8 +1304,10 @@ mg sin θ
 mg sin θ - P
 mg sin θ - P cos α
 mg sin θ=μmg cos θ
+mile/h
 min⁻¹
 mm min⁻¹
+mmHg
 mmol dm⁻³
 mmol g⁻¹
 mmol g⁻¹ s⁻¹
@@ -1163,15 +1320,20 @@ mol cm⁻³
 mol dm⁻³
 mol dm⁻³ s⁻¹
 mol kg⁻¹
+mol/dm³
 mol² dm⁻⁶
 mol⁻² dm⁶ s⁻¹
 mol⁻¹
 mol⁻¹ dm³ s⁻¹
 moment inertia point masses sum axis
 msnMSN
+m³/mol
 n = Σf = %s, Σfx = %s, Σfx² = %s
 n > log(1-t)/log(1-p)
 n log ⑥1 = log ⑥3
+n mile
+n:#Sector
+n:#Segment
 n=%s: %s=%sd(%s)%s
 n=%sd: %s=%s
 n=(log y2-log y1)/(log x2-log x1)
@@ -1203,6 +1365,7 @@ passes through point points find value of k a b c p r w exponential graph sketch
 ph hydrogen ion concentration convert oh hydroxide
 plot x^2 0 3 blue
 plot x^2 from to
+practise\x00practice\x00practising\x00quiz\x00quizzes\x00test me\x00revise\x00revision\x00revising\x00exercises\x00homework\x00
 pressure force area depth liquid column
 primary=#103050
 probability tree diagram branch branches independent events first second both happen at least one neither exactly one win wins lose late rain given that conditional complete the tree replaces passes fails
@@ -1336,9 +1499,11 @@ thick thin dash dot bold
 tick x 2 "2"
 transf(f, g)
 u.v = ⑥0, cos θ = u.v÷(|u|
+u=[2..9];v=[20..60:5];t=[4..12];?'Average acceleration'
 v - %sd + %sd = 2
 vnwmsMcugAOh
 vplane(P, Q, R)
+words wider than their box
 x = %s + %sk: %s + %sk \xe6\xb2 %s (mod %s)
 x = %sd
 x = A cos ωt = ⑥0cos(⑥1t)

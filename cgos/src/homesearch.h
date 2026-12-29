@@ -29,7 +29,8 @@ enum { HS_APP,          /* a: the app (apps.h, HOME order) */
        HS_CAS,          /* V210CAS: the CAS app (cw_doc.c) */
        HS_HELP,         /* Calculate's Help page */
        HS_EXIT,         /* V200UX: leaves CG100+, as HOME's TOOLS does */
-       HS_FIN };        /* Financial's calculation a (fin.h FM_*), its Setup */
+       HS_FIN,          /* Financial's calculation a (fin.h FM_*), its Setup */
+       HS_DIFF };       /* V210DE: Slope Field (de.h), at a (DEW_*) */
 #define HSF_OVERRIDE 1  /* not listed itself: what catalog.c's topic row of the same label opens from HOME */
 #define HSF_KEYS 4      /* listed only when a word of the search is one of its keys */
 #define HSF_AQA 2       /* (documentation only) */

@@ -451,6 +451,13 @@ static mp_obj_t process_import_at_level(qstr full_mod_name, qstr level_mod_name,
     // Not already loaded, and not a built-in, so look at the stat result from the filesystem/frozen.
 
     if (stat == MP_IMPORT_STAT_NO_EXIST) {
+        // (CG100+: numpy, a part of its own; a file of that name went first)
+        if (outer_module_obj == MP_OBJ_NULL) {
+            module_obj = mpy129_extra(level_mod_name);
+            if (module_obj != MP_OBJ_NULL) {
+                return module_obj;
+            }
+        }
         // Not found -- fail.
         #if MICROPY_ERROR_REPORTING <= MICROPY_ERROR_REPORTING_TERSE
         mp_raise_msg(&mp_type_ImportError, MP_ERROR_TEXT("module not found"));
@@ -527,6 +534,7 @@ static mp_obj_t process_import_at_level(qstr full_mod_name, qstr level_mod_name,
     }
 
     nlr_pop_jump_callback(false);
+    mpy129_imported(full_mod_name); // (CG100+: pyplot takes numpy's arrays)
 
     return module_obj;
 }

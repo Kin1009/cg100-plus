@@ -1,0 +1,5 @@
+form: XS_NQUA
+ask: Use the mid-point, trapezium and Simpson's
+ask: rules for the integral of e^x from 0 to 1.
+keys: [e^(x)] EXE 0 EXE 1 EXE NEXTTAB
+see: 1.7182

@@ -1,0 +1,5 @@
+form: XS_SRANK
+ask: Changes: 3, 5, -2, 6, 7, 8, 1, 9. Use a
+ask: sign test at 5% for an increase.
+keys: EXE DOWN OK [3,5,-2,6,7,8,1,9] EXE DOWN*4 EXE DOWN OK 5 EXE NEXTTAB
+see: 0.035

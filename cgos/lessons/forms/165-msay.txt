@@ -1,0 +1,5 @@
+form: XS_MSAY
+ask: What does it mean that an object
+ask: is modelled as a particle?
+keys: EXE DOWN*2 OK NEXTTAB
+see: Its size is ignored

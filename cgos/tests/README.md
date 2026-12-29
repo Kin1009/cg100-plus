@@ -11,7 +11,7 @@
 - Reference: the real OS frames, `~/dev/cg100/emu/ref/scrape` (index.json + frames/), linked as tests/ref.
 - A new app: add `src/<app>.c` defining its run function (see `src/apps.h`; the weak stub goes away by itself),
   copy disttest.py to <app>test.py, add a line to baseline.txt (`score.py --update <app>test`).
-- baseline.txt only ever goes up. A suite below its baseline = do not merge.
+- baseline.txt only ever goes up. A suite below its baseline = do not merge. A check that fails is FAIL also when the suite got new ones that pass.
 - vartest.py: the shared variable store (src/vars.c): the VARIABLE menu's filled rows against screens from the real OS
   (tests/varref/), save and reload through SIM_STORE, and damaged files. Also the apps on the store: Statistics,
   Graph&Table, Equation and Calculate's screens against real-OS frames, "stored in one app, read in another" and
@@ -23,15 +23,19 @@
 - trigtest.py: trig equations in an interval vs reviewed answers (trigtest_expected.txt; --update after checking by hand).
 - simulttest.py: simultaneous equations vs reviewed answers (simulttest_expected.txt).
 - eqtabletest.py: Graph&Table's Equation rows in the Table (against NumPy), Trace anywhere on them, long ones.
-- anytest.py: Equation > Simultaneous > Any: the first point of 2 to 6 equations of any kind vs SymPy's answers
+- anytest.py: Equation > Simultaneous (Curves): the first point of 2 to 6 equations of any kind vs SymPy's answers
   (anytest_cases.txt), and its screens, messages, AC and saved state.
 - ourstest.py: screens CG100+ gained with the password, eActivity, Science, Question's categories and CATALOG, key by key
   from HOME, so a merge of a newer main can't drop one unseen (`-v`, `SIM_BIN=sim`).
+- simanytest.py: Equation > Simultaneous (Curves), 2 to 6 equations of any kind: 322 systems with answers from scipy or made round a
+  known point (simanytest_cases.txt), then the screen from HOME, AC, and the linear ones against Casio's own.
 - ineqtest.py: inequalities vs reviewed answers (ineqtest_expected.txt; --update after checking by hand).
 - inttest.py (SymPy): every integral in inttest_cases.txt must integrate and differentiate back.
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
 - sizetest.py: what takes the space, by app; fails when the build is over 1 % larger than sizes.txt. Growth that is meant: `sizetest.py --update`.
 - unlztest.py: the parts' unpacker (src/unlz.S) as built, run instruction by instruction on everything its format has.
+- packcoretest.py (V210PACK): the packed CGOS.g3a (cgos/stub): its unpacker the same way, the file against the add-in as it was linked, what a changed bit
+  does, the marks and lengths that other programs read. Ten seconds.
 
 ## Which suites run when (V200BATCH)
 
@@ -61,9 +65,27 @@
   the processor's instruction counter ...). Fewer passing or more failing is "worse". A suite with 0 passing isn't started.
 - `public.py` copies the checkout to a temporary folder and gives the suites an empty home, so nothing private on your PC helps a check to pass.
   `run.sh --touched` ends with the same for the suites whose own files changed, and says if public.txt needs another number.
-- On GitHub (`.github/workflows/build.yml`): one job builds, six run the suites, `result` writes the summary. If a suite is worse, it runs on the commit
-  before as well: what was no better there is not the change's fault.
+- On GitHub (`.github/workflows/build.yml`): one job builds, 14 run the suites, shared out by how long they took on `main` last time (`public.py plan`), one builds the
+  simulator that checks its memory and runs the two suites that use it (`public.py` CHECKING), `result` writes the summary. What every suite said on each push to
+  `main` is kept in GitHub's cache: a suite that is worse is compared with that, and what was no better there is not the change's fault. Only when nothing is kept of
+  the commit before is that built and run too (minutes more).
+- A check that no theme, form or screen can pass there says so itself ("skipped N: ...", `ref_index.skip`) rather than fail once more for each new one.
 - A suite that opens a private file should go on without it: a check that fails, not a Python error, or none of its other checks count.
+
+## Every night: wrong answers (V210NIGHTLY)
+
+    cgos/tests/nightly.py run --minutes 5             questions from today's seed, in the simulator, checked by SymPy and mpmath; exit 1: a new wrong answer
+    cgos/tests/nightly.py again SEED KIND             one of them once more: what is typed, what CG100+ says, what is right, the smallest question like it
+    cgos/tests/nightly.py show findings.json          a night's file as a page
+
+- On GitHub (`.github/workflows/nightly.yml`, 02:40 UTC): 16 machines, 18 minutes each. Red: open the run, its page has each new wrong answer once, smallest
+  form first, with the command to see it here; `findings.json` is there for 14 days. Three nights a week for one state of main, more only after a change.
+- A wrong value, a root missing or too many, a line of Working that isn't true, a crash, over 20 seconds. "Math ERROR" is only counted.
+- `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
+- `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
+  right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
+  workflow's rules, and what was mended.
 
 ## Temporary files (V200CI)
 
@@ -92,6 +114,9 @@
 - v200langtexttest.py (V200LANGTEXT): CG100+'s own words in the six languages (`lang/xx.tsv`; `ONLY=vi`: one of them): nothing cut on any form or search row, no text over
   another on every third route of `crashhunt_routes.txt` (half in Full Screen), no English sentence left there, the numbers in all patterns, the
   characters, the conclusions word for word, search words, the exam's sheets in English with a line that says so. `ROUTES=1`: every route.
+- v210unitstest.py (V210UNITS): units in Calculate. Every factor against scipy.constants and pint (`v210units_ref/factors.txt`), + off against the
+  OS's own (`casio.txt`), 300 random sums worked out a second time in Python, written cases (`cases.txt`: line, answer, reason), exam questions by keys.
+  `sim --units "5[km/h]*20[min]" ...` works out lines without keys. v210unitsemutest.py: the same screens on the calculator's build, in the emulator.
 - v200aqamathstest.py (V200AQAMATHS): 30 everyday A-level questions from HOME by the keys a student presses, each with its answer and
   its key count (KEYS in the table: a change that needs more keys fails); then that job's fixes. Prints the keys of all 30.
 - v200aqafmtest.py (V200AQAFM): Further Maths for AQA 7367. 30 typical questions from HOME with their key counts (a change that needs
@@ -104,12 +129,18 @@
 - v110keystest.py (V110KEYS): keys and screens against the OS, as one table. Each line of `v110keys_ref/keys.txt` is a frame's
   number, keys from HOME (+ off, Radian) and the rule (a line of the user's guide list) or group it checks; the last screen
   must be that frame, pixel for pixel, the blinking cursor aside. A new case is one line and the OS's frame.
+- v210codespacetest.py (V210CODESPACE): the Codespace's settings (`.devcontainer/`) and the simulator's page (`sim/page.py`): every key on it, the same
+  picture as the simulator's, what it says when something is wrong.
 - v200teartest.py (V200TEAR): no picture seen half old and half new: cgemu with a screen that is refreshed line by line (the branch
   v200tearlib.py names; CG_TEAR_EMU), on five kinds of screen and three that don't say their line; a held key's pace; what it leaves
   against single keys. `v200tearlib.py [--base FOLDER] [--panel '60 Hz/70 Hz'] [scenario]` prints the table for a build
 - v200snaptest.py (V200SNAP): switching off and on. The power cut in every storage call of a save (simulator, SIM_CUT); the
   timing record and the kept screen on the PC; SHIFT AC and ON at many moments in cgemu, whose flash takes time (the branch
   its docstring names; CG_EMU_GO)
+- v210workingtest.py (V210WORK): the sums of v210working_table.txt (GCSE and A-level, everyday ones) and the lines a teacher wants for each, in order;
+  v210whytest.py: which "Why?" a line gets, that none gets another's, that each text fits and can be drawn; v210matrixtest.py: Rref(, Ref(, Det( and
+  a matrix's inverse from the screen, each row operation done again in fractions; v210worksweep.py [seed]: 675 random sums, every line against the
+  one before it, by the calculator's own verify( ) and by SymPy. v210shots.py DIR makes the report's pictures
 - v210usbscreenstest.py (V210USBSCREENS): the pages of USB Flash and OS Update in the simulator: each look, all six languages, the box at the end, + off
 - v210usbscreensemutest.py (V210USBSCREENS): the same pages on Casio's OS, 02.20 and 02.00: every picture on the panel from the choice to our screen is
   one of them, to the pixel; the cable out at any moment, held keys, a low battery, a full storage; an unknown byte: Casio's pages. `v200usbtest.py`
@@ -117,9 +148,18 @@
 - v210cg50test.py (V210CG50): an fx-CG50 add-in of our own (cg50/test/t50.c) in the emulator, started by the loader through the layer (cg50/):
   calls, keys, files that aren't its own, what goes wrong, HOME out of an endless loop. It builds cg50/ itself; the loader has to be one that
   knows such add-ins (`CU_MPM50`)
+- resetalltest.py (RESETALL): System > Reset with CG100+ on: a settings file with every setting changed is a new CG100+'s after Settings and after Initialize All, but for
+  the subjects, the language, the country and the brightness; a setting added to settings.h is in it by itself
 - v210notestest.py (V210NOTES): the subjects' notes (docs/NOTES.md): each subject's folder through tools/notes.py, the page with every kind of drawing, what the
-  check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one and nothing else
-- v210notesemutest.py (V210NOTES): the notes on the calculator build in the emulator: the same pages as in the simulator, times, HOME and its search with the files and without
+  check has to find, the page's keys; the calculator's files, their lists, links and search, damaged files. When only cgos/notes/ changed, `run.sh --touched` runs this one, v210practicaltest.py and v210gcsenotestest.py, nothing else
+- v210practicaltest.py (V210PRACT): the 36 required practicals (cgos/notes/*/RP*.md): all there, listed together, found by number and by what they are about, what was wrong
+  once in their science, and that no line of a note begins with a space or a comma
+- v210ocrmathstest.py (V210OCRMATHS): OCR and OCR MEI for A-level Maths: choosing them, their formulae pages against the printed ones, rounding, MEI's
+  standard deviation against Python's, no other board's words, the notes' numbers and headings
+- v210gcsenotestest.py (V210GCSENOTES): how the notes of the GCSE sciences are written: a cross is a mistake and no advice, no "!" and capitals for emphasis, tables as wide as
+  their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
+- topbartest.py: the top bar as a new CG100+ has it (Light Tint, Hide on Scroll), and a flag theme's stripes on it.
+- v210notesemutest.py (V210NOTES): the notes on the calculator build in the emulator: the same pages as in the simulator, times (a page of twelve formulas, thin and Bold Maths), HOME and its search with the files and without
 - v210castest.py (V210CAS): CAS pages. 270 sums over all menus against SymPy and mpmath at random points (its path is found in the venv), sums that have no answer,
   the same in another order and without giac, every menu row and example, every line of a Working worked out again, the screens key by key
 - v210casemutest.py (V210CAS): the same page in the emulator: times, giac's memory and stack, AC in the middle, without giac's file
@@ -153,6 +193,18 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
+- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: six loaders start it and HOME is the unpacked one's to the pixel; ten damaged or cut
+  off files, each with its message, AC, and the good one after it; how much later HOME comes; Casio's apps opened while HOME waits, and keys in the middle of that
+- v210newcoretest.py (V210NEWCORE): CGOS.g3a replaced while CG100+ runs, in a USB Flash session on Casio's OS: a new build starts by itself, the same one says nothing, a cut off,
+  damaged or missing one is said and not started, a part of another build alone; the words in all six languages (the simulator)
+- v210keystest.py (V210KEYS): System > CG100+ > Shortcut Keys in the simulator: the page in six languages, CUKEYS.BIN and the settings file, SHIFT HOME and ALPHA HOME out of
+  every app, popup and dialog, the questions for unsaved work. v210keysemutest.py: the same on Casio's OS in the emulator, with the loader and the OS image that know the keys (CU_KEYS,
+  ~/dev/cu-loader-v210keys built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
+- v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
+  one bar, one tab, one row (LAND_SIM=another build's simulator)
+- v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other
+  countries, French, Full Screen and a theme; the words that find it; pause, steps, speed, Your Turn and its hints; the user's files. The second on the
+  emulated calculator (a minute): every lesson's last screen is the simulator's, AC at 12 places, batteries out, a cable, the files byte for byte the same
 - v200countrytest.py (V200COUNTRY): System > Country. Every case in the private references `ref/v200country/cases.txt`
   ("us|keys": HOME, the Catalog and its lists, the Country page and switching) is compared with the real OS's frame in
   that country (skipped without them); then the setting (an older CG100P.CFG stays on United Kingdom, a new one takes the
@@ -369,6 +421,7 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
 - `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).
+- `greatsagetest.py`: the theme Great Sage by Wukong (its colours, the picture behind HOME and what can be read on it, its scenes and that they end, its own start-up, the picker).
 - `ref_index.py`: the scraped frames for a suite. Where they can't be, the suite says "skipped N: ..." and score.py counts those neither way; where
   they belong (`ref/`, `CG_REF` or the maintainer's folder is there) a missing frame is a failure.
 
@@ -380,3 +433,13 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
   bar costs. Words after its name run those parts only (`v200eqfastemutest.py heavy stop`).
 - `v200subjsearchtest.py`: the search inside a subject (CATALOG in its lists and pages): 20 words each of `v200subjsearch_words.py`, a word that only a
   note has, nothing found, the way back, the hint and TOOLS, notes in HOME's search, what a letter costs.
+- `v210formstest.py`: every form of every engine through `src/formio.h` (docs/FORMS.md) against its screen: answers, lines of Working, the words of a
+  refusal, the student's values untouched. The questions of the maths, Formula Solver, Computer Science and Discrete forms are in
+  `v210forms_cases.py`: **a new form needs a line there**. Usual values (`x_usual.c`) with many seeds. `--log FILE` reads what
+  `FORMIO_LOG=FILE tests/run.sh lettertest ...` wrote: any suite that fills in forms, compared the same way.
+- `v210numpytest.py`: numpy for the + 's Python (V210NUMPY): 631 lines (`v210numpy/cases.txt`) and 11 programs give the text the real numpy gives
+  (`real.txt`, `realprograms.txt`: recorded with `--record PYTHON`, a Python that has numpy), but for the lines of `known.txt`, each looked at;
+  CATALOG's words and their examples, AC, memory, no part installed, pyplot with arrays the same dot by dot as with lists. And kandinsky and ion, NumWorks' two modules.
+- `v210numpyemutest.py`: the same lines on the emulated calculator, how long a 50 by 50 system and a plot of 1000 points take, AC, 100,000 numbers, a game's pace on kandinsky's screen.
+- `v210practest.py`: Practise (docs/PRACTISE.md): maths questions against SymPy from their words alone (v210pract_maths.py); every way of every science question from 40 seeds against a formula of the test's own that sees only what the question
+  shows (`v210pract_sci.py`: **a new question needs one there**), the judge, the screens. `v210pract_read.py` reads what `SIM_APP=practise SIM_SEEDS=n` prints.

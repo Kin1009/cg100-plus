@@ -1,0 +1,5 @@
+form: XS_SHAPE
+ask: A(0, 0), B(4, 0), C(5, 2), D(1, 2).
+ask: What shape is ABCD?
+keys: [(0,0)] EXE [(4,0)] EXE [(5,2)] EXE [(1,2)] EXE NEXTTAB
+see: A parallelogram

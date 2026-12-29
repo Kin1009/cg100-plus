@@ -1,0 +1,6 @@
+form: XS_NTEST
+ask: The mean was 50, with SD 8. A sample of 16
+ask: has mean 54. Test at the 5% level
+ask: whether the mean has increased.
+keys: 50 EXE 8 EXE EXE DOWN OK 5 EXE 16 EXE 54 EXE NEXTTAB
+see: 0.022

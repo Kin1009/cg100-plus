@@ -1,0 +1,5 @@
+form: XS_FINDDER
+ask: Prove that the nth derivative of xe^x
+ask: is (x + n)e^x.
+keys: [xe^(x)] EXE [(x+n)e^(x)] EXE NEXTTAB
+see: Proved

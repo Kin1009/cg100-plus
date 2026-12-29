@@ -1,0 +1,12 @@
+title: Complex Numbers
+find: complex numbers, complex number, imaginary
+ask: Work out (2 + 3i)(1 - 2i).
+see: 8-i
+
+HOME:Calculate | Open Calculate
+SETTINGS 2 2 | Complex Mode: a+bi
+BACK | Close Settings
+LPAR 2 PLUS 3 SHIFT 9 RPAR | (2+3i): i is SHIFT 9
+LPAR 1 MINUS 2 SHIFT 9 RPAR | (1-2i)
+EXE | Work it out
+| The answer is 8 - i

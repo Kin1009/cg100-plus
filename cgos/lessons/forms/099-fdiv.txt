@@ -1,0 +1,5 @@
+form: XS_FDIV
+ask: The number 53a72 is divisible by 9.
+ask: Find the digit a.
+keys: [53a72] EXE 9 EXE NEXTTAB
+see: a=1

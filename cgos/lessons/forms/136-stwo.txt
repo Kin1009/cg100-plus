@@ -1,0 +1,5 @@
+form: XS_STWO
+ask: X: 12, 15, 11, 14, 13   Y: 10, 9, 12, 11.
+ask: Test at 5% whether X has the larger mean.
+keys: DOWN [12,15,11,14,13] EXE EXE EXE EXE [10,9,12,11] EXE EXE EXE EXE EXE EXE DOWN OK 5 EXE NEXTTAB DOWN*6
+see: 2.54
