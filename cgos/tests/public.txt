@@ -29,7 +29,7 @@ critpythonfixtest 21 12 5 image
 critsubjectsfixtest 75 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
-econtest 43 0 1
+econtest 44 0 1
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
