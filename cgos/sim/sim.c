@@ -2133,6 +2133,7 @@ static void sim_backbench(void)
     }
 }
 
+#include "reading.c"                 /* EACT5: in here, for the suites that build sim.c themselves */
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2359,7 +2360,7 @@ int main(int argc, char **argv)
     if(argc > 1 && !strcmp(argv[1], "--latex")) { int latex_cli(void); return latex_cli(); }          /* EACT4 */
     if(argc > 1 && !strcmp(argv[1], "--latex-write")) { int latex_write_cli(void); return latex_write_cli(); }
     if(argc > 1 && !strcmp(argv[1], "--utf8")) { int g4_utf8(uint16_t c, char *o); unsigned c; while(scanf("%x", &c) == 1) { char o[8] = { 0 }; g4_utf8((uint16_t)c, o); puts(o); } return 0; }
-    if(argc > 1 && !strcmp(argv[1], "--reading")) { int reading_cli(void); return reading_cli(); }     /* EACT5 */
+    if(argc > 1 && !strcmp(argv[1], "--reading")) { return reading_cli(); }     /* EACT5 */
     if(argc > 1 && !strcmp(argv[1], "--cudb-math")) { int cudb_math_cli(void); return cudb_math_cli(); }       /* V210NSEARCH */
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);

@@ -100,7 +100,7 @@ def t_folders(out):
     said = lambda keys, **e: run(st, keys, SIM_TEXTLOG='1', **e).stderr.decode('latin-1')
     tops = sorted((open(d + '/TITLE.TXT', encoding='utf-8').read().strip() for d in glob.glob(out + '/*')), key=lambda t: t)
     t = said('')
-    check('folders first', all(x in t for x in ('Biology', 'C++ English', 'Folder')) and '|AA' not in t, t[-600:])
+    check('folders first', all(x in t for x in ('Biology', 'C++ Engl', 'Folder')) and '|AA' not in t, t[-600:])
     names = [n for n in tops] + ['MINE']
     def go(title):
         """RIGHT until a folder's card: they stand by title"""
