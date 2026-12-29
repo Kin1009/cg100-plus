@@ -66,10 +66,10 @@ static void const *in_row(uint8_t const *row, int at) { void const *p; memcpy(&p
 /* what coldlink.py does for the calculator */
 part_kept_t const *part_kept(part_keep_t const *k)
 {
-    static struct { part_keep_t const *k; part_kept_t v; } was[32];
+    static struct { part_keep_t const *k; part_kept_t v; } was[64];
     int w = 0;
-    for(; w < 32 && was[w].k; w++) if(was[w].k == k) return &was[w].v;
-    if(w == 32) { fprintf(stderr, "part_kept: more tables than places\n"); abort(); }
+    for(; w < 64 && was[w].k; w++) if(was[w].k == k) return &was[w].v;
+    if(w == 64) { fprintf(stderr, "part_kept: more tables than places\n"); abort(); }
     char const **t = NULL;
     int n = 0;
     char *raw = NULL;

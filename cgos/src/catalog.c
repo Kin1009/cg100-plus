@@ -1407,7 +1407,7 @@ static bool screens_tables;                 /* (maths_board()->tables, set where
 #define SOLVE0 0xD000                       /* V1SOLVE: found[] holds SOLVE0 + t for Solve a Question's type t */
 #define SCI0 0xB000                         /* + a subject's form (sci.h), or + SCISUB + a subject (subject.h), or + SCISUB + NSJ + one of Computer Science's tools */
 #define SCISUB 0x800
-#define SCI_MOST (SCI_MAX + 90)                       /* forms, subjects and Computer Science's tools together, at most */
+#define SCI_MOST (SCI_MAX + 200)                      /* forms, subjects and Computer Science's tools together, at most */
 #define NSCI 24                             /* the most listed */
 #define HROW0 0xC000                        /* + a row of hs_rows */
 #define ELEM0 0xC100                        /* + an element's number, 1..118 */
@@ -3257,8 +3257,9 @@ static __attribute__((noinline)) int home_sci(char const *raw, uint16_t *found, 
     bool term = cs_term(q);
     bool stray = !term && !scope && (lowc >= MISS || !strcmp(q, "table"));    /* a word is missing (PROVE ODD, TWO WAY TABLE), or it is only in "tableau": not Discrete */
     int first = lowc < MISS && term && !behind ? 0 : n, k = first;
-    for(int s = lowc / MISS * MISS, e = s + MISS; s < e && lowc != 255; s++)
-        for(int i = cs0; i < all && at < NSCI - gn; i++) if(sc[i] == s && !(stray && !strcmp(cs_subject(i - cs0), "Discrete"))) {
+    /* (but in Vietnamese, the C++ pages behind the tools that work a question out) */
+    for(int back = 0; back < 2; back++) for(int s = lowc / MISS * MISS, e = s + MISS; s < e && lowc != 255; s++)
+        for(int i = cs0; i < all && at < NSCI - gn; i++) if(sc[i] == s && back == (lang_cur != LANG_VI && cs_is_cpp(i - cs0)) && !(stray && !strcmp(cs_subject(i - cs0), "Discrete"))) {
             memmove(found + k + 1, found + k, (size_t)(n - k) * sizeof *found);
             found[k++] = (uint16_t)(SCI0 + SCISUB + i - sci_count());
             n++; at++;

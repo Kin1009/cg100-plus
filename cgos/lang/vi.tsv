@@ -25787,3 +25787,113 @@ tangent	tan
 trapezium rule	quy tắc hình thang
 determinant	định thức
 variance	phương sai
+C++ Basics	C++ cơ bản
+What a program is	Lập trình là gì
+Program structure	Cấu trúc chương
+Variables, types	Biến, kiểu dữ liệu
+Operators, maths	Phép toán, hàm
+Formatting output	Định dạng dữ liệu
+Big O, speed	Độ phức tạp O
+Branches, loops	Rẽ nhánh, lặp
+If, else	Câu lệnh if
+Switch ... case	Lệnh switch
+Random numbers	Số ngẫu nhiên
+For loop	Vòng lặp for
+Finding errors	Tìm và sửa lỗi
+Functions, arrays	Hàm, mảng, chuỗi
+Functions	Hàm
+Files	Nhập xuất tệp
+1D arrays	Mảng một chiều
+Strings (@computing)	Chuỗi kí tự
+String functions	Hàm xử lí chuỗi
+2D arrays	Mảng hai chiều
+Grid walking	Duyệt trên lưới
+Search, sort	Tìm kiếm, sắp xếp
+Linear search	Tìm tuần tự
+Binary search	Tìm nhị phân
+Search the answer	Nhị phân đáp án
+Simple sorts	Sắp xếp đơn giản
+std::sort	Hàm sort
+Merge sort	Sắp xếp trộn
+Quick sort	Sắp xếp nhanh
+Counting sort	Đếm phân phối
+STL library	Thư viện STL
+vector (@computing)	vector
+stack	Ngăn xếp
+queue, deque	Hàng đợi
+priority_queue	Hàng đợi ưu tiên
+map	map, unordered_map
+STL algorithms	Thuật toán STL
+Prefix, pointers	Tiền tố, hai trỏ
+Prefix Sum Array	Mảng tổng tiền tố
+Suffix array sum	Mảng hậu tố
+Difference array	Mảng hiệu
+2D prefix sum	Tiền tố 2 chiều
+Two pointers	Hai con trỏ
+Sliding window	Cửa sổ trượt
+Merge two lists	Trộn hai dãy
+Kadane	Đoạn con lớn nhất
+Greedy, try all	Tham lam, vét cạn
+Greedy idea	Tham lam
+Interval choice	Chọn đoạn, lịch
+Try all cases	Vét cạn
+Backtracking	Quay lui
+Bit subsets	Tập con bằng bit
+Meet in middle	Chia đôi tập
+Number theory	Số học, tổ hợp
+Digits (@computing)	Tách chữ số
+Number bases	Hệ cơ số
+GCD, LCM	ƯCLN, BCNN
+Prime test	Kiểm tra nguyên tố
+Sieve	Sàng Eratosthenes
+Prime factors	Phân tích thừa số
+Mod, fast power	Chia dư, lũy thừa
+Combinations	Tổ hợp, Pascal
+Big numbers	Số rất lớn
+Dynamic program	Quy hoạch động
+DP idea	Ý tưởng QHĐ
+Coin change	Đổi tiền
+Knapsack	Cái túi
+Longest rising	Dãy con tăng
+Common subseq.	Dãy con chung
+Grid paths DP	QHĐ trên bảng
+Bitmask DP	QHĐ trạng thái
+Digit DP	QHĐ chữ số
+Tree DP	QHĐ trên cây
+Store a graph	Biểu diễn đồ thị
+DFS	DFS theo chiều sâu
+BFS	BFS chiều rộng
+Flood fill	Loang trên lưới
+Union-find	Hợp nhóm DSU
+Spanning tree	Cây khung nhỏ
+Topological sort	Sắp xếp tô pô
+Bridges, cuts	Cầu và khớp
+Strong parts, SCC	Liên thông mạnh
+LCA in a tree	Tổ tiên chung LCA
+Max flow	Luồng cực đại
+Data structures	Cấu trúc dữ liệu
+Linked list	Danh sách móc nối
+Binary tree	Cây nhị phân
+Monotonic stack	Stack đơn điệu
+Window maximum	Max cửa sổ trượt
+Fenwick tree	Cây Fenwick BIT
+Segment tree	Cây phân đoạn
+Sparse table	Bảng thưa
+Trie	Cây tiền tố Trie
+Strings, geometry	Xâu, hình học
+String hashing	Băm xâu
+KMP search	Tìm xâu KMP
+Z function	Hàm Z
+Rectangles	Hình chữ nhật
+Compress coords	Nén tọa độ
+Sweep line	Đường quét
+Convex hull	Bao lồi
+Game theory, Nim	Trò chơi Nim
+HSG exam guide	Ôn thi HSG
+Read the limits	Đọc giới hạn
+Check your work	Đối chiếu trâu
+Grade 9, city	HSG 9 thành phố
+Grade 12, city	HSG 12 thành phố
+National exam	HSG quốc gia
+C++ Programming	Lập trình C++
+Dijkstra in C++	Dijkstra trong C++
