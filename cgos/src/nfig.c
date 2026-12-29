@@ -267,6 +267,7 @@ static int text_px(double x, double y, char const *utf, char side, uint16_t c, b
 {
     char t[160];
     casio(utf, t, sizeof t);
+    if(!(fabs(x) < 4000 && fabs(y) < 4000)) x = y = -4000;       /* (nowhere near: no overflow) */
     int const w = st.mono ? mono_len(t) * MONO_W : rt_label_width(t, bold), at = (int)floor(x + .5) - (side == 'c' ? w / 2 : side == 'r' ? w : 0);
     if(at < ox - 2 || at + w > ox + fw + 2) wrong("a text outside the drawing", utf);
     if(st.mono) mono(at, (int)floor(y + .5) - MONO_H / 2, t, c);
@@ -305,7 +306,7 @@ static bool draw_line(nfig_t *f, char const *p)
     if(IS("poly") || IS("curve") || IS("shape")) {      /* straight and closed; smooth and open; smooth and closed */
         int const n = places(1, gx, gy, 64);
         npt = 0;
-        if(IS("poly")) { for(int i = 0; i <= n; i++) pt(gx[i % n], gy[i % n]); }
+        if(IS("poly")) { for(int i = 0; n && i <= n; i++) pt(gx[i % n], gy[i % n]); }
         else smooth(gx, gy, n, IS("shape"));
         if(st.fill >= 0) to_fill(fill_colour());
         to_ink();
