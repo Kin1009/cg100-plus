@@ -17,30 +17,46 @@ pretend box runs the same protocol code. The sketch compiles for the ESP32-C3.
 
 ## The app
 
-- **CH1 to CH3**: three channels are measured at once. Each one is any channel number from 0 to 9999 on the box.
-  EXE on a row: Channel Number, Off, Voltage (V), New Sensor, or a saved sensor.
-- **Sensors** turn the value the box sends into a reading: a name, a unit and f(x), where x is that value.
-  2-Point Calibration makes a straight line f(x) from two readings. TOOLS: New, Edit, Delete.
-- **Start Capture** takes Samples (1 to 999) over Time (s). The box keeps the time, so drawing on the calculator
-  does not disturb it. Trigger: start when a channel rises or falls to a level.
-- **Manual Capture**: EXE takes one sample.
-- On the 875 with OS 02.00, HOME has no E-CON5 (as CASIO's), so the app can't be opened there.
-- Results go to Lists (time first, then the channels; the SUB row has the unit), to a graph with a trace, to a
-  table, and to CSV (TOOLS on the results).
-- TOOLS > Zero Channel takes the lit channel's present reading off it. TOOLS > Wiring shows the wiring.
+Laid out after CASIO's E-CON5 for the CLAB: a **Preparation** tab and an **Analysis** tab (the left and right tab
+keys switch them).
 
-Differences from CASIO's E-CON3/E-CON4: no CASIO data logger or sensor probes, no multimeter or sound modes.
+- **Top screen**: Setup, Start Measurement, a row each for CH1 to CH3 and Last Sampled Data. A channel is any
+  number from 0 to 9999 on the box. Without a box it says "Box disconnected".
+- **A channel** (OK or TOOLS): Sensor Menu (Custom Sensor, Information, Remove Sensor), Box Channel, Decimal
+  Digits, Edit Value, Line Style, Line Color.
+- **Setup**: Measurement Method, Sensor Information, Box Version, Wiring.
+- **Measurement Method**: Type (Time-based or Manual), Unit, Duration, Frequency, Samples, Trigger. For n samples
+  in y seconds set Duration, then Samples; Frequency follows. Trigger: a channel passing a level (Up, Down or
+  Both), [OK], or a countdown. The box keeps the sample times.
+- **Analysis**: the graph (up and down switch channels). TOOLS: Display Table, Analyze Graph (Trace), Graph View,
+  Save Format (List or CSV), Start Measurement.
+- **Lists** are filled by Save Format > List: time first, then a list per channel; the SUB row has the names.
+  Overwrite starts at the last first list used (1 at first); Select First List changes it.
+- On the 875 with OS 02.00, HOME has no E-CON5 (as CASIO's), so the app can't be opened there.
+
+Not in ours: CASIO's data logger and sensor probes, the accelerometer, Setup Memory, standalone mode, the sensor
+library, interval measurement, custom graphs and Advanced Function.
 
 ## Sensor files (.g4c)
 
-A text file in storage, `<name>.g4c`:
+A custom sensor turns the box's value x into a reading. New Custom Sensor opens Properties: Calibration, Name,
+Quantity, Unit, Digits, Convert (y=ax+b, y=ax²+bx+c, y=a·ln(x)+b or your own y=f(x)) and its numbers, Confirm.
+Calibration reads the box at two points (three for the quadratic) and asks what each one is.
+
+The file is text, `<name>.g4c`:
 
     G4C1
+    q=T
     unit=°C
-    f=(x-0.5)×100
-    e=<the formula as the calculator's editor keeps it, in hex>
+    digits=2
+    conv=0              0 ax+b, 1 quadratic, 2 ln, 3 f(x); a file without conv= is f(x)
+    a=100
+    b=-50
+    c=0
+    f=
+    e=<f(x) as the calculator's editor keeps it, in hex>
 
-`unit` is UTF-8. The app reads the formula from `e`, so to change f(x) use the app; `f` is there to read.
+`unit` and `q` are UTF-8. The app reads f(x) from `f`.
 
 ## Wiring
 
@@ -82,11 +98,11 @@ Only you copy to the calculator. Stop at the first step that fails and send a ph
    files; on a Mac press Cmd+Shift+. to see them). `.CGECON.CGP` is E-CON5; without it the icon is grey.
 4. Load the sketch on the ESP32-C3 by USB. The USB monitor says "E-CON5 sensor box ready".
 5. Wire it as in the table, ESP32 powered by USB.
-6. Open E-CON5. The top line should say Connected. With GPIO0 on 3V3 through 1k, CH1 reads about 3.1 to 3.3 V;
+6. Open E-CON5. The top row should say Box: ESP32. With GPIO0 on 3V3 through 1k, CH1 reads about 3.1 to 3.3 V;
    on GND, about 0.
-7. Start Capture with 100 samples in 10 s, and look at Graph and Table.
+7. Set Duration 10 s and Samples 100, press Start Measurement, then look at the graph and table.
 
-"Not connected": swap the two signal wires only after step 1 shows which one sends.
+"Box disconnected": swap the two signal wires only after step 1 shows which one sends.
 
 ## Protocol
 

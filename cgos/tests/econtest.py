@@ -22,9 +22,9 @@ def run(keys, store=None, app='econ', **env):
     log = re.sub(r'\\x([0-9a-f]{2})', lambda g: chr(int(g.group(1), 16)), p.stderr.decode('latin-1'))
     texts = [l.split(' ', 3)[3] for l in log.split('\n') if re.match('(TEXT|MATH) ', l) and len(l.split(' ', 3)) == 4]
     return dict(rc=p.returncode, log=log, t=texts, all=' | '.join(texts))
-# the last frame that was drawn: from the last status line on
+# the last frame of the top screen: from its header on
 def last(r):
-    at = max([i for i, x in enumerate(r['t']) if x.startswith('Connected') or x == 'Not connected'] or [0])
+    at = max([i for i, x in enumerate(r['t']) if x.startswith('Box: ')] or [0])
     return ' | '.join(r['t'][at:])
 def store(files={}):
     d = tempfile.mkdtemp()
@@ -36,107 +36,156 @@ def csv_rows(d):
             if n.lower().endswith('.csv'):
                 return [l.split(',') for l in open(os.path.join(root, n), encoding='latin-1').read().split()]
     return []
+def nums(rows): return [[float(x) for x in row] for row in rows[1:]]
 
 ONE = dict(SIM_ECON='1.65')
 THREE = dict(SIM_ECON='1.2+0.1,2.5,0.5')
-# CH1 > New Sensor: name TEMP, unit the first of the list, f(x)=100x-50
-MAKE = 'DOWN EXE 4 EXE ' + word('TEMP') + ' EXE DOWN EXE EXE DOWN EXE 1 0 0 MUL XTT MINUS 5 0 EXE DOWN DOWN EXE '
-CSV = ' TOOLS 1 EXE EXE EXE '
+S = 'PAUSE=600 '                                    # the box is asked first
+CH1 = S + 'DOWN DOWN OK '                           # channel 1's Tools
+NEW = CH1 + '1 1 OK '                               # Sensor Menu > Custom Sensor > New: Properties
+# name TEMP, quantity T, unit the first of the list, y=f(x)=100x-50, Confirm
+MAKE = NEW + ('DOWN OK ' + word('TEMP') + ' EXE DOWN OK ' + word('T') + ' EXE DOWN OK 1 DOWN DOWN OK 4 '
+              'DOWN OK 1 0 0 MUL XTT MINUS 5 0 EXE DOWN OK ')
+METHOD = S + 'OK 1 '                                # Setup > Measurement Method
+def timed(n, secs): return METHOD + 'DOWN DOWN %s EXE DOWN DOWN %s EXE BACK ' % (' '.join(secs), ' '.join(n))
+START = 'DOWN OK '                                  # from the header
+CSV = ' TOOLS 4 2 EXE EXE EXE '                     # Save Format > CSV
+LISTS = ' TOOLS 4 1 1 OK '                          # Save Format > List > Overwrite
 
-r = run('')
-check('nothing on the jack: it says so', 'Not connected' in r['all'] and r['rc'] == 0, r['all'])
-r = run('', **ONE)
-check('a box: connected, channel 1 read', 'Connected' in r['all'] and '1.65 V' in last(r), last(r))
-r = run('DOWN DOWN EXE 3 DOWN EXE 3', **THREE)
-check('three channels at once', all(x in r['t'] for x in ('2.5 V', '0.5 V')), last(r))
-r = run('DOWN EXE 1 7 EXE', SIM_ECON='1,1.1,1.2,1.3,1.4,1.5,1.7')
-check('any channel number: 7 is asked for and shown', 'CH7 Voltage' in r['t'] and '1.7 V' in r['t'], last(r))
-r = run('DOWN EXE 1 4 0 0 EXE', **ONE)
-check('a channel the box has no code for: said', 'CH400 Voltage' in r['t'] and 'not on the box' in r['t'], last(r))
-r = run('EXE', **{})
-check('Start without a box: a message', 'Not connected' in r['t'][-6:] or 'See TOOLS: Wiring' in r['all'], last(r))
+r = run(S)
+check('nothing on the jack: it says so', 'Box disconnected' in r['all'] and 'Box: None' in r['all'] and r['rc'] == 0, r['all'])
+r = run(S, **ONE)
+check('a box: its header and channel 1', 'Box: ESP32' in r['all'] and 'CH1:1.65 V' in r['t'], last(r))
+check('... the two tabs', 'Preparation' in r['t'] and 'Analysis' in r['t'], last(r))
+r = run(S, **THREE)
+check('three channels at once', 'CH2:2.5 V' in r['t'] and 'CH3:0.5 V' in r['t'], last(r))
+r = run(CH1 + '2 7 EXE PAUSE=600', SIM_ECON='1,1.1,1.2,1.3,1.4,1.5,1.7')
+check('any channel number: 7 is asked for and shown', 'CH7:1.7 V' in last(r), last(r))
+r = run(CH1 + '2 4 0 0 EXE PAUSE=600', **ONE)
+check('a channel the box has no code for: no value', 'CH400:-' in last(r), last(r))
+d = store()
+run(CH1 + '2 7 EXE BACK', d, **ONE)
+r = run(S, d, SIM_ECON='1,1.1,1.2,1.3,1.4,1.5,1.7')
+check('the channel number is kept', 'CH7:1.7 V' in r['t'], last(r))
 
 d = store()
-r = run(MAKE, d, **ONE)
+r = run(MAKE + 'PAUSE=600 BACK', d, **ONE)
 f = open(d + '/TEMP.g4c', 'rb').read() if os.path.exists(d + '/TEMP.g4c') else b''
-check('a new sensor is a file: unit and f', f.startswith(b'G4C1\nunit=\xc2\xb0C\nf=100*x-50\ne='), f)
-check('... its value on the channel (100x1.65-50)', 'CH1 TEMP' in last(r) and '115 \x9cC' in last(r), last(r))
-d = store()
-run(MAKE + 'BACK', d, **ONE)
-r = run('', d, **ONE)
-check('... and after a new start', 'CH1 TEMP' in r['all'] and '115 \x9cC' in r['all'], r['all'])
+check('a new sensor is a file: quantity, unit and f', f.startswith(b'G4C1\nq=T\nunit=\xc2\xb0C\n') and b'\nf=100*x-50\n' in f, f)
+check('... its value on the channel (100x1.65-50)', 'CH1:115 \x9cC' in last(r), last(r))
+r = run(S, d, **ONE)
+check('... and after a new start', 'CH1:115 \x9cC' in r['t'], r['all'])
 
 d = store({'LIGHT.g4c': b'G4C1\nunit=lux\nf=200*x/2+1\n'})
-r = run('DOWN EXE 5', d, **ONE)
-check('a file written on a computer is picked and worked out', 'CH1 LIGHT' in last(r) and '166 lux' in last(r), last(r))
-
+r = run(CH1 + '1 1 DOWN OK PAUSE=600', d, **ONE)
+check('a file written on a computer is picked and worked out', 'CH1:166 lux' in last(r), last(r))
+d = store({'LIN.g4c': b'G4C1\nq=m\nunit=g\ndigits=1\nconv=0\na=10\nb=3\n'})
+r = run(CH1 + '1 1 DOWN OK PAUSE=600', d, **ONE)
+check('y=ax+b from a file', 'CH1:19.5 g' in last(r), last(r))
+d = store({'SQ.g4c': b'G4C1\nunit=N\nconv=1\na=2\nb=1\nc=1\n'})
+r = run(CH1 + '1 1 DOWN OK PAUSE=600', d, **ONE)
+check('a quadratic from a file', 'CH1:8.1 N' in last(r) or 'CH1:8.09 N' in last(r) or 'CH1:8.1 N' in r['all'], last(r))
 d = store({'OLD.g4c': b'not a sensor'})
-r = run('DOWN EXE 5', d, **ONE)
-check('a file that is no sensor: the voltage', 'CH1 Voltage' in last(r) and r['rc'] == 0, last(r))
+r = run(CH1 + '1 1 DOWN OK PAUSE=600', d, **ONE)
+check('a file that is no sensor: the voltage', 'CH1:1.65 V' in last(r) and r['rc'] == 0, last(r))
 
-# capture 5 samples in 2 s of a voltage rising 0.1 V a second
-SET = 'DOWN DOWN DOWN DOWN 5 EXE DOWN 2 EXE UP UP UP UP UP EXE PAUSE=5000 '
+# two-point calibration against a rising voltage: the saved line must pass through both points
 d = store()
-r = run(SET + CSV, d, SIM_ECON='1.2+0.1')
+r = run(NEW + 'DOWN OK ' + word('CAL') + ' EXE UP OK OK 1 0 EXE PAUSE=1500 OK 2 0 EXE DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN OK ',
+        d, SIM_ECON='0.5+0.1')
+f = open(d + '/CAL.g4c', encoding='utf-8').read() if os.path.exists(d + '/CAL.g4c') else ''
+kv = dict(l.split('=', 1) for l in f.split('\n') if '=' in l)
+xs = [float(x[:-2]) for x in r['t'] if re.fullmatch(r'[\d.]+ V', x)]
+a, b = float(kv.get('a', 'nan')), float(kv.get('b', 'nan'))
+check('calibration: y=ax+b goes through 10 and 20 at the two readings',
+      a > 0 and any(abs(a * x + b - 10) < 0.05 for x in xs) and any(abs(a * x + b - 20) < 0.05 for x in xs), (a, b, xs[:3], xs[-3:]))
+
+r = run(CH1 + '4 2 PAUSE=600', **ONE)
+check('Edit Value > Reset to Zero', 'CH1:0 V' in last(r), last(r))
+r = run(CH1 + '4 1 2 EXE PAUSE=600', **ONE)
+check('Edit Value > New Value', 'CH1:2 V' in last(r), last(r))
+
+# Measurement Method
+r = run(METHOD, **ONE)
+check('Measurement Method starts as CASIO\'s: 10 s, 1 /s, 11 samples',
+      all(x in r['t'] for x in ('10 s', '1 /s', '11', 'None')), r['all'])
+r = run(METHOD + 'DOWN DOWN DOWN DOWN 2 1 EXE', **ONE)
+check('21 samples in 10 s: 2 /s', '2 /s' in r['t'], r['all'][-200:])
+
+# 5 samples in 2 s of a voltage rising 0.1 V a second
+d = store()
+r = run(timed('5', '2') + START + 'PAUSE=5000' + CSV, d, SIM_ECON='1.2+0.1')
 rows = csv_rows(d)
-data = [[float(x) for x in row] for row in rows[1:]]
-check('5 samples in 2 s: the times', [x[0] for x in data] == [0, 0.4, 0.8, 1.2, 1.6], rows)
-check('... rising 0.04 V each', len(data) == 5 and all(abs(b[1] - a[1] - 0.04) < 0.0015 for a, b in zip(data, data[1:])), rows)
-check('... CSV header', rows[:1] == [['"t(s)"', '"V"']], rows[:1])
+data = nums(rows)
+check('5 samples in 2 s: both ends', [x[0] for x in data] == [0, 0.5, 1, 1.5, 2], rows)
+check('... rising 0.05 V each', len(data) == 5 and all(abs(b[1] - a[1] - 0.05) < 0.0015 for a, b in zip(data, data[1:])), rows)
+check('... CSV header', rows[:1] == [['"t(s)"', '"V(V)"']], rows[:1])
 d = store()
-run(SET + 'BACK BACK', d, SIM_ECON='1.2+0.1')
+run(timed('5', '2') + START + 'PAUSE=5000' + LISTS + 'BACK BACK', d, SIM_ECON='1.2+0.1')
 r = run('', d, app='stat')
-check('... and List 1 (time), List 2 (value) have them', all(x in r['t'] for x in ('t(s)', '0.4', '1.2', '1.32')), r['all'])
-
+check('... Save Format > List: List 1 (time), List 2 (value)', all(x in r['t'] for x in ('t(s)', 'V(V)', '0.5', '1.5')), r['all'])
 d = store()
-r = run(SET + CSV, d, SIM_ECON='1.2+0.1', SIM_ECONBAD='4')
+run(timed('5', '2') + START + 'PAUSE=5000' + CSV, d, SIM_ECON='1.2+0.1', SIM_ECONBAD='4')
 check('every 4th line damaged: all samples all the same', len(csv_rows(d)) == 6, csv_rows(d))
+r = run(timed('5', '2') + START + 'PAUSE=5000 TOOLS 1', SIM_ECON='1.2+0.1')
+check('Display Table', 't(s)' in r['t'] and '1.5' in r['t'], r['all'][-300:])
+r = run(timed('5', '2') + START + 'PAUSE=5000 TOOLS 2 1 RIGHT', SIM_ECON='1.2+0.1')
+check('Trace moves along the samples', 't(s)=0.5' in r['t'], r['all'][-300:])
 
 d = store()
-run(MAKE + 'UP ' + 'DOWN DOWN DOWN DOWN 5 EXE DOWN 2 EXE UP UP UP UP UP EXE PAUSE=5000' + CSV, d, SIM_ECON='1.65')
+run(MAKE + 'BACK', d, **ONE)
+r = run(timed('5', '2') + START + 'PAUSE=5000' + CSV, d, **ONE)
 rows = csv_rows(d)
-check('captured through the sensor', [row[1] for row in rows[1:]] == ['115'] * 5 and rows[0][1] == '"\xb0C"' or [row[1] for row in rows[1:]] == ['115'] * 5, rows)
+check('captured through the sensor', [row[1] for row in rows[1:]] == ['115'] * 5 and rows[0][1] == '"T(\x9cC)"', rows)
 
 d = store()
-r = run('DOWN DOWN EXE 3 DOWN DOWN 3 EXE DOWN 1 EXE UP UP UP UP UP EXE PAUSE=4000' + CSV, d, **THREE)
+run(timed('3', '1') + START + 'PAUSE=3000' + CSV, d, **THREE)
 rows = csv_rows(d)
-check('two channels: a column each', len(rows) == 4 and len(rows[0]) == 3 and [row[2] for row in rows[1:]] == ['2.5'] * 3, rows)
+check('three channels: a column each', len(rows) == 4 and len(rows[0]) == 4 and [row[2] for row in rows[1:]] == ['2.5'] * 3, rows)
 
 # trigger: CH1 rises to 1.5 V, from 1.2 V at 0.1 V a second
-TRIG = 'DOWN DOWN DOWN DOWN 3 EXE DOWN 1 EXE DOWN EXE 2 1 DOT 5 EXE UP UP UP UP UP UP EXE '
+TRIG = METHOD + 'DOWN DOWN 1 EXE DOWN DOWN 3 EXE DOWN OK 2 DOWN 1 DOT 5 EXE BACK '
+r = run(TRIG + START + 'PAUSE=1000', SIM_ECON='1.2+0.1')
+check('trigger: waiting below the level', 'Waiting for trigger...' in r['t'], r['all'][-300:])
 d = store()
-r = run(TRIG + 'PAUSE=1000', d, SIM_ECON='1.2+0.1')
-check('trigger: waiting below the level', 'Waiting for CH1 to rise to 1.5' in r['all'], last(r))
-d = store()
-r = run(TRIG + 'PAUSE=6000' + CSV, d, SIM_ECON='1.2+0.1')
+run(TRIG + START + 'PAUSE=6000' + CSV, d, SIM_ECON='1.2+0.1')
 rows = csv_rows(d)
 check('... then it starts at the level', len(rows) == 4 and abs(float(rows[1][1]) - 1.5) < 0.005, rows)
+r = run(METHOD + 'DOWN DOWN DOWN DOWN DOWN OK 5 BACK ' + START, **ONE)
+check('[OK] trigger waits for the key', 'Press [OK]' in r['t'], r['all'][-200:])
+r = run(METHOD + 'DOWN DOWN DOWN DOWN DOWN OK 6 BACK ' + START + 'PAUSE=2000', **ONE)
+check('countdown trigger', 'Counting down...' in r['t'] and '8 s' in r['t'], r['all'][-200:])
 
 d = store()
-r = run('DOWN DOWN DOWN DOWN DOWN 1 0 0 EXE UP UP UP UP UP EXE PAUSE=3000 BACK' + CSV, d, **ONE)
+r = run(START + 'PAUSE=3000 BACK OK' + CSV, d, **ONE)
 n = len(csv_rows(d)) - 1
-check('BACK stops: what came is kept', 0 < n < 100, n)
+check('BACK stops: asks, Yes keeps what came', 'Save measurement data?' in r['all'] and 0 < n < 11, (n, r['all'][-300:]))
+r = run(START + 'PAUSE=3000 BACK 2 DOWN DOWN DOWN DOWN OK', **ONE)
+check('... No drops it', 'No Data' in r['t'], r['all'][-300:])
 
-r = run('DOWN DOWN DOWN DOWN 9 9 9 EXE DOWN 0 DOT 1 EXE UP UP UP UP UP EXE', **ONE)
-check('faster than the box can: said', 'Too fast for the box' in r['all'], last(r))
+r = run(timed(['9', '9', '9'], ['0', 'DOT', '1']) + START, **ONE)
+check('faster than the box can: said', 'Too fast for the box' in r['all'], r['all'][-200:])
 
-r = run('DOWN DOWN DOWN DOWN DOWN DOWN DOWN DOWN EXE EXE PAUSE=1000 EXE BACK', **ONE)
-check('manual capture: two samples, graphed', '(1/2)' in r['all'] or '1/2' in r['all'], last(r))
+d = store()
+r = run(METHOD + 'OK 2 DOWN 2 EXE BACK ' + START + 'PAUSE=600 OK PAUSE=300 OK PAUSE=600' + CSV, d, **ONE)
+rows = csv_rows(d)
+check('manual type: a sample at each OK', rows[:1] == [['"n"', '"V(V)"']] and [x[0] for x in nums(rows)] == [1, 2], rows)
 
-r = run('DOWN TOOLS 4', **ONE)
-check('zero channel', 'CH1 Voltage | 0 V' in r['all'], last(r))
-
-r = run('TOOLS 5', **ONE)
-check('wiring help warns about 3.3 V', 'TX first: 3.3 V at most.' in r['all'], last(r))
+r = run(S + 'DOWN DOWN DOWN DOWN DOWN OK', **ONE)
+check('Last Sampled Data with none: No Data', 'No Data' in r['all'], r['all'][-200:])
+r = run(S + 'OK 2', **ONE)
+check('Sensor Information', 'CH1 :Voltage (V)' in r['all'], r['all'][-300:])
+r = run(S + 'OK 4', **ONE)
+check('wiring help warns about 3.3 V', 'TX first: 3.3 V at most.' in r['all'], r['all'][-300:])
 
 r = run('BACK', **ONE)
 check('BACK leaves', r['rc'] == 0)
 
 r = run('', app='os', SIM_NOPART='econ')
 check('without its part HOME still draws', r['rc'] == 0)
-r = run('HOME CATALOG ' + word('ECON') + ' EXE', app='os', **ONE)
-check('HOME search for ECON opens it', 'Start Capture' in r['all'], r['all'][-300:])
-r = run('HOME CATALOG ' + word('ECON') + ' EXE', app='os', SIM_VANILLA='1', **ONE)
-check('+ off: as before, not ours', 'Start Capture' not in r['all'], r['all'][-300:])
+r = run('HOME CATALOG ' + word('ECON') + ' EXE PAUSE=600', app='os', **ONE)
+check('HOME search for ECON opens it', 'Start Measurement' in r['all'], r['all'][-300:])
+r = run('HOME CATALOG ' + word('ECON') + ' EXE PAUSE=600', app='os', SIM_VANILLA='1', **ONE)
+check('+ off: as before, not ours', 'Start Measurement' not in r['all'], r['all'][-300:])
 
 print('passed %d of %d' % (passed, total))

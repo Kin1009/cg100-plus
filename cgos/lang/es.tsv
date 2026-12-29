@@ -23090,58 +23090,6 @@ Vietnam school	Escuela vietnamita
 Top Bar	Barra superior
 Auto-Hide	Ocultar solo
 See-Through	Traslúcida
-Voltage (V)	Tensión (V)
-Off	No
-New Sensor	Sensor nuevo
-Sensor	Sensor
-Name	Nombre
-Unit	Unidad
-2-Point Calibration	Calibrar 2 puntos
-Save	Guardar
-Use x only	Use solo x
-Point 1: value there	Punto 1: su valor
-Point 2: value there	Punto 2: su valor
-must differ	deben ser distintas
-Other	Otra
-Type a name first	Escriba un nombre
-Type f(x) first	Escriba f(x)
-Overwrite?	¿Sobrescribir?
-Can't save	No se puede guardar
-Check the name and storage	Revise nombre y memoria
-Min %s   Max %s   Mean %s	Mín %s   Máx %s   Media %s
-Tools	Herramientas
-Save CSV	Guardar CSV
-Store in Lists	Guardar en listas
-Complete!	¡Completado!
-Yes	Sí
-No	No
-[AC] Stop	[AC] Parar
-Capturing	Capturando
-See TOOLS: Wiring	Ver TOOLS: Cableado
-Too fast for the box	Muy rápido para la caja
-Use a longer time	Use más tiempo
-The box said no	La caja lo rechazó
-Connection lost	Conexión perdida
-Sample %d of %d	Muestra %d de %d
-Manual Capture	Captura manual
-Samples taken: %d	Muestras tomadas: %d
-[EXE] Take one   [BACK] Done	[EXE] Tomar   [BACK] Fin
-Start Capture	Iniciar captura
-not on the box	no está en la caja
-Samples	Muestras
-Time (s)	Tiempo (s)
-Trigger	Disparo
-Graph and Table	Gráfico y tabla
-Edit Sensor	Editar sensor
-Delete Sensor	Borrar sensor
-Zero Channel	Poner a cero
-Wiring	Cableado
-No sensors yet	Aún no hay sensores
-Delete?	¿Borrar?
-No value to zero	No hay valor que anular
-Samples [1~999]	Muestras [1~999]
-Time in seconds [0.001~3600]	Tiempo en s [0.001~3600]
-First list [1~23]	Primera lista [1~23]
 Measure the calculator's	Mida primero el TX
 TX first: 3.3 V at most.	: 3.3 V como mucho.
 2.5 mm plug:	Clavija de 2.5 mm:
@@ -23150,21 +23098,52 @@ Ring: calculator sends,	Anillo: la calc. envía,
   1k to the box's RX	  1k al RX de la caja
 Tip: calculator listens,	Punta: la calc. escucha,
   1k to the box's TX	  1k al TX de la caja
-Connected	Conectado
-x=%s gives %s %s	x=%s da %s %s
-f(x)=   (x: the value read)	f(x)=   (x: el valor leído)
-Point 1: x read	Punto 1: x leído
-Point 2: x read	Punto 2: x leído
-The two readings	Las dos lecturas
-The trigger's channel	El canal del disparo
-is off	está apagado
-Waiting for CH%d to rise to %s	Esperando que CH%d suba a %s
-Waiting for CH%d to fall to %s	Esperando que CH%d baje a %s
-CH%d rises to %s	CH%d sube a %s
-CH%d falls to %s	CH%d baja a %s
-CH%d rises	CH%d sube
-CH%d falls	CH%d baja
-Channel Number	Número de canal
-Box channel [0~9999]	Canal de la caja [0~9999]
-Level (value read)	Nivel (valor leído)
 Pins: 0 to 3.3 V only	Patillas: solo 0 a 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: valor de la caja)
+Use x only	Use solo x
+Box disconnected	Caja desconectada
+The points	Los puntos
+must differ	deben ser distintas
+Save the sensor	Guardar el sensor
+Other	Otra
+Type a name first	Escriba un nombre
+Type f(x) first	Escriba f(x)
+Can't save	No se puede guardar
+Check the name and storage	Revise nombre y memoria
+No data	Sin datos
+msec, /msec	ms, /ms
+sec, /sec	s, /s
+min, /min	min, /min
+hour, /hour	h, /h
+ Level	 Nivel
+ Direction	 Sentido
+ Countdown	 Cuenta atrás
+Set time of measurement	Tiempo de medida
+Set sampling frequency	Frecuencia de muestreo
+Set the start condition	Condición de inicio
+Set the measurement method	Ajustar la medida
+ AC  :Cancel	 AC  :Cancelar
+Counting down	Cuenta atrás
+Too fast for the box	Muy rápido para la caja
+Lower the frequency	Baja la frecuencia
+Too slow	Demasiado lento
+Shorten the duration	Acorta la duración
+The box said no	La caja lo rechazó
+Measuring: %d s	Midiendo: %d s
+Connection lost	Conexión perdida
+[OK]: Sample %d of %d	[OK]: muestra %d de %d
+Set the graph	Ajustar la gráfica
+Box: ESP32	Caja: ESP32
+Box Channel	Canal de la caja
+Sensor   :%s	Sensor   :%s
+Quantity :%s	Magnitud :%s
+Unit     :%s	Unidad   :%s
+Box Ch.  :%d	Canal caja:%d
+Box channel	Canal de la caja
+No value to change	No hay valor
+Box Version	Versión de la caja
+Wiring	Cableado
+Box      :ESP32	Caja     :ESP32
+Protocol :2	Protocolo:2
+Interval :%s ms	Intervalo :%s ms
+First list [1~23]	Primera lista [1~23]
