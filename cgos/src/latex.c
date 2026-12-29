@@ -350,7 +350,6 @@ static expr_t *run(lx_t *p, int upto)
     if(!e || ++p->depth > 14) { bad(p, "", 0); return e; }
     int sub = -1;                                   /* a ^ was put here: a _ after it goes in front of it */
     while(!p->bad) {
-        int n;
         blanks(p);
         if(p->s >= p->e) break;
         char const c = *p->s;
