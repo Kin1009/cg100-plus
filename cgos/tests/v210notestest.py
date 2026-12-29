@@ -102,7 +102,8 @@ check('3. a table alone is no empty note', 'empty' not in block(B)[1], block(B)[
 for size in '012':
     l = [(int(x), int(y), t) for x, y, t in re.findall(r'^TEXT (-?\d+) (-?\d+) (.*)$', block('| %s |\n| a | b | c | d | e |\n' % ' | '.join(W5), SIM_TEXTSIZE=size)[1], re.M)]
     cols = sorted({x for x, y, t in l if t in list('abcde')})
-    got = [''.join(t for _, t in sorted((y, t) for x, y, t in l if x == c and t not in list('abcde'))) for c in cols]
+    last = max(y for x, y, t in l if t in list('abcde'))                  # (a word's end can be one letter too)
+    got = [''.join(t for _, t in sorted((y, t) for x, y, t in l if x == c and y < last)) for c in cols]
     check('3. a table too wide has all its words, size ' + size, got == W5 and cols[-1] < 340, (cols, got))
 p = os.path.join(tempfile.mkdtemp(), 'maths')
 os.mkdir(p)

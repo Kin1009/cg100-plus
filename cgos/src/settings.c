@@ -125,7 +125,6 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_LARGETEXT]  = { "Large Text", NULL, T_TOG },               /* V110FILES */
     [SI_MENUANIM]   = { "Opening Animations", "Off\nSlide\nFade\nZoom\nPush\nCRT", T_LIST },     /* V110MYTHEME, V200ANIM, V200HOMETILE */
     [SI_SELANIM]    = { "Selector Animation", NULL, T_TOG },
-    [SI_SMOOTHTEXT] = { "Smooth Text", NULL, T_TOG },     /* V200FONT */
     [SI_TEXTSIZE]   = { "Text Size", "Small\n" LANG_ID(474, "Normal") "\nLarge", T_LIST },
     [SI_MENUNUM]    = { "Menu Numbers", NULL, T_TOG },     /* V200MENUNUM */
     [SI_HELP]       = { "CG100+ Help", NULL, T_TOG },      /* V200ONB */
@@ -926,7 +925,7 @@ static srow_t const sys_rows[] = {
     /* V110FILES: found by what a student has: their eyes, the colours, the size */
     { "Large Text", "Display Settings", "big bigger larger font size text letters read reading see eyesight vision "
       "zoom magnify accessibility", W_CG, SP_DISPLAY, SI_LARGETEXT },
-    { "Smooth Text", "Display Settings", "font fonts typeface letters text size smooth sharp notes reading read bigger smaller", W_CG, SP_DISPLAY, SI_SMOOTHTEXT },   /* V200FONT */
+    { "Text Size", "Display Settings", "font fonts typeface letters small normal large notes reading read bigger smaller", W_CG, SP_DISPLAY, SI_TEXTSIZE },   /* V200FONT */
     { "Colour-blind Safe", "Display Settings", "colour color colours colors blind colourblind colorblind blindness "
       "graph graphs red green daltonism deuteranopia protanopia tritanopia lines accessibility", W_CG, SP_DISPLAY, SI_GRAPHCOL },
     { "Opening Animations", "Display Settings", "menu animation animate slide transition transitions motion effect effects", W_CG, SP_DISPLAY, SI_MENUANIM },   /* V110MYTHEME */

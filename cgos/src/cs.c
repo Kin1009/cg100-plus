@@ -418,7 +418,7 @@ static int read_text(int x, int y, char const *s, int n, uint16_t c, int x1, boo
         if(u == 2) {
             s++;
             if(--d < 0) d = 0;
-            else if(d < 8 && x1 >= 0 && from[d] < x1) { int by = y + rt_base() - rt_size() * 2 - 9 - 3 * (deep - d); eq_bar(from[d] + (from[d] == x0), by, (x < x1 ? x : x1) - 2, by, c); }
+            else if(d < 8 && x1 >= 0 && from[d] < x1) { int by = y - 3 * (deep - d - 1);      /* (a capital begins two rows down in every size) */ eq_bar(from[d] + (from[d] == x0), by, (x < x1 ? x : x1) - 2, by, c); }
             continue;
         }
         int k = 0;                      /* up to the next bar: the signs are characters too */
@@ -626,7 +626,7 @@ static void show_words(int i)
 {
     char const *s = rtext + ln[i].at;
     int const k = ln[i].kind & 7;
-    bool const bold = rt_smooth() && (k == L_ANSWER || (ln[i].kind & L_BOLD));
+    bool const bold = rt_sized() && (k == L_ANSWER || (ln[i].kind & L_BOLD));
     int const room = (k == L_ANSWER ? at_right(370) : RIGHT) - 4;       /* (V1SMALL: an answer's, as it was) */
     int n = (int)strlen(s), at = 0;
     bool more = false;
@@ -786,7 +786,7 @@ static void draw_result(void)
         else if(k == L_FIXED) draw_text(4, y + 2 + 3 * d->bars, s, d->len, OS_BLACK, RIGHT);
         else if(k == L_BITS) draw_bits(y, d);
         else if(TABLE(k)) draw_cells(y, i, i == i0);
-        else read_text(4 + (d->more ? INDENT : 0), y + 3 * d->bars, s, d->len, k == L_BLUE ? BLUE : OS_BLACK, RIGHT, rt_smooth() && (k == L_ANSWER || (d->kind & L_BOLD)));
+        else read_text(4 + (d->more ? INDENT : 0), y + 3 * d->bars, s, d->len, k == L_BLUE ? BLUE : OS_BLACK, RIGHT, rt_sized() && (k == L_ANSWER || (d->kind & L_BOLD)));
 #ifdef M2_HOST
         if(getenv("SIM_TEXTLOG")) { fprintf(stderr, d->more ? "BNLINE   " : "BNLINE "); log_line(stderr, s, d->len); }
 #endif
@@ -1357,7 +1357,7 @@ bool cs_harness(void)
     if(!s && !b) return false;
     harness_run(s ? s : b, s ? NULL : &cs_basen.t[atoi(b)]);
     if(getenv("SIM_TEXTW"))             /* V1SMALL: each answer row's width (v1smalltest: it fits) */
-        for(int i = 0; i < nd; i++) if((dl[i].kind & 7) == 2) fprintf(stderr, "W %d %d\n", (dl[i].more ? INDENT : 0) + read_text(0, 0, rtext + dl[i].at, dl[i].len, 0, -1, rt_smooth()), at_right(370) - 4);
+        for(int i = 0; i < nd; i++) if((dl[i].kind & 7) == 2) fprintf(stderr, "W %d %d\n", (dl[i].more ? INDENT : 0) + read_text(0, 0, rtext + dl[i].at, dl[i].len, 0, -1, rt_sized()), at_right(370) - 4);
     exit(0);
 }
 #endif
