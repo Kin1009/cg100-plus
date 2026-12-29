@@ -1,7 +1,7 @@
 {
  "version": "2.0.0",
  "parts": {
-  "CGEACT.CGP": {
+  ".CGEACT.CGP": {
    "title": "eActivity's file",
    "about": "What eActivity's strips need: the maths, the sciences and the smooth fonts",
    "default": true,

@@ -3996,6 +3996,7 @@ os_next_t calc_run(void)
                 if(i != 3 && (i != 10 || ev_complex == 1) && (i != 11 || set_v[SI_HELP])) { id[n] = i; it[n++] = items[i]; }
                 if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
             }
+            if(os_extras && solve_off()) for(int i = 0; i < n; i++) if(id[i] >= 5 && id[i] <= 10) it[i].flags |= POP_OFF;
             /* NOV1FIX1: the answer has Working: the list opens on Show Working */
             int at = !os_extras || nhist <= 0 ? 0 : cas_on ? (hist[menu_entry()].nwork > 0 || hist[menu_entry()].symbolic ? 4 : 0) : hist[menu_entry()].nwork > 0 ? 3 : 0;   /* (PF1: its row, one up) */
             int c = os_extras ? calc_popup_at("Tools", it, n, at) : calc_popup("Tools", items, 4);

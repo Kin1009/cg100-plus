@@ -46,9 +46,11 @@ static uint8_t *load(char const *name, int *n)
 }
 #else
 #include "cg.h"
+#include "parts.h"
 static uint8_t *load(char const *name, int *n)
 {
     uint8_t h[12] __attribute__((aligned(4)));
+    name = part_path(name, "CGLANG_1");
     if(file_read_part(name, 0, h, sizeof h) != (int)sizeof h || memcmp(h, "CGPARTS\1", 8)) return NULL;
     *n = (int)be(h + 8);
     if(*n < AT + HEAD || *n > 1 << 20) return NULL;
@@ -72,8 +74,8 @@ static void drop(void)
     for(int i = 0; i < KEPT; i++) { free(kept[i].t); kept[i].t = NULL; }
 }
 
-static char const *const names[LANG_COUNT] = { NULL, "CGLANGFR.CGP", "CGLANGES.CGP", "CGLANGPT.CGP", "CGLANGIT.CGP", "CGLANGNL.CGP",
-    "CGLANGVI.CGP" };
+static char const *const names[LANG_COUNT] = { NULL, ".CGLANGFR.CGP", ".CGLANGES.CGP", ".CGLANGPT.CGP", ".CGLANGIT.CGP", ".CGLANGNL.CGP",
+    ".CGLANGVI.CGP" };
 bool lang_own_load(int l)
 {
     int n = 0;
