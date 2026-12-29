@@ -81,7 +81,7 @@ menunumtest 608 0 61
 mpytest 55 0 4
 nb1test 57 0 2
 noexamtest 7 0 1
-noparttest 113 0 3
+noparttest 122 0 4
 normgttest 44 1 2 image
 notestest 94 3 4 image
 nov0fix1test 37 0 1

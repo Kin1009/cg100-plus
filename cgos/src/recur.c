@@ -14,6 +14,7 @@
    sequence (and its sum with Sigma Display), three value columns on show;
    the cell's value in full at the bottom right, as a fraction where a
    fraction went into it. */
+#include "parts.h"
 #include "gcse_on.h"
 #include "recur_graph.h"
 #include "conic.h"
@@ -752,6 +753,7 @@ static void sequence_tools(int seq)
         if(os_extras) {             /* HOMES4: CG100+'s setups (x_eqx.c) */
             it[n++] = (popitem_t){ "Series Sum", NULL, 0 };
             it[n++] = (popitem_t){ "Induction", NULL, 0 };
+            if(solve_off()) it[n - 2].flags = it[n - 1].flags = POP_OFF;
         }
         art_style = rc_seq[seq < 0 ? 0 : seq].style;
         art_colour = rc_seq[seq < 0 ? 0 : seq].colour;

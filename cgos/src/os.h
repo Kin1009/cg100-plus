@@ -279,6 +279,7 @@ static inline void os_picture(int x, int y, bopti_image_t const *img, int left, 
 #define OS_WHITE 0xffff
 #define ICON_BLUE(lit) ((lit) ? 0x9e9f : 0x037d)      /* V110POLISH: the blue of Casio's icons (measured), on the page and on a lit row */
 #define OS_BLACK 0x0000
+#define OS_OFF_INK(lit) ((lit) ? 0xc618 : 0x8410)     /* a row that can't be used here (+ on only) */
 
 /* V103PERF: rows r0 .. r1 - 1 of a panel kept as two bits a pixel (popup_panel.h, err_assets.h; w columns), its row 0 at screen x, y: 0 leaves
    what is there, 1 is white, 2 and 3 are c2 and c3. What is not left in columns c0 .. c1 - 1 of rows b0 .. b1 - 1 is white (a panel without its sign) */
@@ -374,8 +375,9 @@ int popup_menu(char const *title, char const *const *items, int n, void (*behind
 enum { POP_CHEVRON = 1, POP_CHECK = 2, POP_CHECK_ANY = 4, POP_TOGGLE_ON = 8, POP_TOGGLE_OFF = 16,
        POP_VALUE = 32,         /* an editable value: underlined; badges grey on it */
        POP_PILL = 64,          /* a button row: popup_art draws it, no bar */
-       POP_RAW = 128 };        /* V200LANG: the user's own name or text: never translated */
-typedef struct { char const *label; char const *value; uint8_t flags; } popitem_t;
+       POP_RAW = 128,          /* V200LANG: the user's own name or text: never translated */
+       POP_OFF = 256 };        /* + on: can't be used here: grey (its part file is not installed) */
+typedef struct { char const *label; char const *value; uint16_t flags; } popitem_t;
 /* V110DAILY: a screen of values offered to SHIFT 0's Clipboard (calc.c) */
 void clip_offer_rows(int n, int sel, bool (*row)(int i, popitem_t *it, struct expr *out));
 int popup_list(char const *title, popitem_t const *items, int n, int sel, void (*behind)(void));

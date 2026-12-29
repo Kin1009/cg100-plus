@@ -197,8 +197,8 @@ for n, step in (('same', ''), ('beside', 'put=%s:beside.png' % os.path.abspath('
 SUM = ' '.join(k + ' wait=700' for k in 'AC EXE SHIFT CATALOG MUL 9 RPAR 2 SQUARE EXE XTT POW 4 RIGHT MINUS 4 XTT POW 3 RIGHT PLUS 2 XTT SQUARE PLUS 4 XTT MINUS 1 SHIFT LPAR 0 EXE'.split()) + ' wait=1500 own=%s:' + AT
 GF = partfiles.GIAC_FILE
 p = 'load=%s 1 wait=1000 ' % SG + SUM + ' HOME wait=1500 ' + LINK + 'cable=1 wait=700 EXE wait=5000 cable=0 wait=3500 %s EXE wait=1500 HOME wait=1500 1 wait=1000 ' + SUM
-for n, step in (('same', ''), ('beside', 'put=%s:beside.png' % os.path.abspath('../assets/home_link.png')), ('replaced', 'put=%s:CGGIAC.CGP' % GF),
-                ('deleted', 'del=CGGIAC.CGP'), ('changed', 'flip=%s:%d' % (GF, 0x107000))):
+for n, step in (('same', ''), ('beside', 'put=%s:beside.png' % os.path.abspath('../assets/home_link.png')), ('replaced', 'put=%s:.CGGIAC.CGP' % GF),
+                ('deleted', 'del=.CGGIAC.CGP'), ('changed', 'flip=%s:%d' % (GF, 0x107000))):
     jobs['giac-' + n] = (E.FLASH, p % (P('giac-' + n), step, P('giac-' + n + '-after')))
 # CG100+ puts its own pages in Casio's place now (V210USBSCREENS: v210usbscreensemutest.py). Here it is kept from that, by a filler halfword in
 # the session's code that nothing runs or reads and that isn't the known one: Casio's pages, which stay for an OS that differs in a byte. (HwBigF

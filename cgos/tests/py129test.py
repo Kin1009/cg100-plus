@@ -226,14 +226,14 @@ f=open("a.txt"); f.close(); t(f.read); t(f.close)
 
 #--- 3. protected ----------------------------------------------------------------------------------------
 if part('protected'):
-    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', 'CGMATHS.CGP', 'CGGIAC.CGP')}
+    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', '.CGMATHS.CGP', '.CGGIAC.CGP')}
     SAFE['@MainMem/PICT/x.g3p'] = b'mm'
     OPS = '''names = %r
 bad = []
 def no(what, f, *a):
     try: f(*a)
     except OSError as e:
-        if "protected" in str(e) or (e.errno == 2 and what[1][0] == "r" and "NEW" in names[0]): return
+        if "protected" in str(e) or (e.errno == 2 and what[1][0] == "r" and "NEW" in names[0]) or (names[0][0] == "." and e.errno in (2, 22)): return        # (a hidden file is not there for a script)
         bad.append((what, str(e))); return
     bad.append((what, "done"))
 for n in names:

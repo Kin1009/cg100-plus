@@ -64,6 +64,8 @@ char const *cg_file_watch;
 bool cg_file_touched;
 static bool same_name(char const *a, char const *b)     /* (storage makes no difference between capitals and small letters) */
 {
+    if(*a == '.') a++;      /* (a hidden ".NAME" and the plain NAME are one) */
+    if(*b == '.') b++;
     for(; *a && (*a >= 'a' && *a <= 'z' ? *a - 32 : *a) == *b; a++, b++) ;
     return !*a && !*b;
 }
