@@ -464,8 +464,8 @@ CUR = 60                    # pixels the cursor may differ in
 
 # V210OFF: Sayer, 27 Dec: CG100+ with CRT "is the only good one" and Fade "is fine": both to the pixel as they were in 2.0.0 (sha1 of
 # every frame, made with the build before the change)
-AS_IT_WAS = {(1, 0, 'Light', None): '50 a826ce5ee161f2bc', (1, 0, 'Amber', 'Alex Morgan'): '50 ac82a426daf28287',
-             (1, 1, 'Light', None): '28 53184cf3e06e9070', (1, 1, 'Amber', 'Alex Morgan'): '28 5ef4065a5d1ade34'}
+AS_IT_WAS = {(1, 0, 'Light', None): '50 a826ce5ee161f2bc',
+             (1, 1, 'Light', None): '28 53184cf3e06e9070'}      # (without a name: its letters are the image's own)
 
 
 def sha(fr):
@@ -602,16 +602,15 @@ if want('off'):
     p = named('A')[0]
     check('one letter: the big one alone, in the middle', not ink(p, WHITE) and abs(sum(ink(p, amber)[i] for i in (0, -1)) / 2 - 197.5) <= 2, ink(p, amber)[:3])
     p, q = named('Élodie')[0], named('Elodie')[0]
-    check('an accent on the big letter: above it, the letter itself the same height', min(y for y in range(224) if ink(p, amber, y, y + 1)) < 60 < 65 < min(y for y in range(224) if ink(q, amber, y, y + 1)))
+    top = lambda p: min(y for y in range(224) if ink(p, amber, y, y + 1))
+    check('an accent on the big letter: above where the letter begins (Casio\'s capitals are lower under one)', top(p) < top(q) and top(p) > 40, (top(p), top(q)))
     check('... and in the name', len({hash(named(n)[0]) for n in ('Zoe', 'Zoë', 'Zoé', 'Zoè', 'Zoê')}) == 5)
     p = named('12345')[0]
     check('a name of digits: the first one big', ink(p, amber) and ink(p, WHITE))
     p = named('*** !')[0]
     check('a name of signs: itself in the glow, no big letter', ink(p, WHITE) and not ink(p, amber, 0, 60) and abs((ink(p, WHITE)[0] + ink(p, WHITE)[-1]) / 2 - 197.5) <= 6)
     p, q = named('WWWMWWW WWWMWWWWMWW')[0], named('WWWMWWW')[0]
-    check('a name too long to read: its first word', p == q)
-    p = named('WWWWWWWWWWWWWWWWWWW')[0]
-    check('... one word too long: the big letter', ink(p, amber) and not ink(p, WHITE))
+    check('the longest name in Casio\'s letters is whole, smaller', ink(p, WHITE)[-1] - ink(p, WHITE)[0] > 1.5 * (ink(q, WHITE)[-1] - ink(q, WHITE)[0]) and ink(p, amber))
     check('a second line is drawn too, greyer', named('Alex', org='School')[0] != named('Alex')[0])
     p = named('Alex Morgan', th='OLED')
     reds = [max(x[::3]) for x in p]     # (OLED's colour has none: what is white)

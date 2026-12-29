@@ -281,7 +281,7 @@ def pictures(d):
     put('rgba.png', rgba, Image.alpha_composite(white, rgba))
     put('palette.png', im.convert('P', palette=Image.ADAPTIVE), im.convert('P', palette=Image.ADAPTIVE))
     put('gray.png', im.convert('L'))
-    put('gray16.png', im.convert('L').convert('I').point(lambda v: v * 257), im.convert('L'))
+    put('gray16.png', im.convert('L').convert('I').point(lambda v: v * 257).convert('I;16'), im.convert('L'))
     art = im.convert('L').point(lambda v: 255 if v > 128 else 0).convert('1', dither=Image.NONE)
     put('bw.png', art)
     put('q444.jpg', im, quality=92, subsampling=0)
