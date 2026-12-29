@@ -13,7 +13,7 @@ This is [Kin](https://github.com/Kin1009)'s fork of [CG100+](https://github.com/
 - **Python**: more of `os` and `time`, `json` as on a computer, and compiled `.mpy` files. [What it can do](docs/PYTHON.md).
 - **Memory**: see what a Main Memory entry holds, and hide files whose names start with ".".
 - **Casio's own letters everywhere**, notes included, in place of Smooth Text.
-- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Prob Sim is now a part of its own, which makes room in the core.
+- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Prob Sim is now a part of its own, which makes room in the core. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
 
 > **These additions have not been tested on a real calculator.** They have been checked in the PC simulator, and some in an emulator running Casio's OS. [Casio Unlocked](https://casio.sayer.dev) installs the official CG100+, not this branch; to use it, [build it](#build).
 
@@ -133,9 +133,9 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## The files on the calculator
 
-`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
+`CGOS.g3a` is CG100+ itself, the core. The `.CG*.CGP` files beside it are its parts, hidden by the dot at the start of their names: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `.CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
 
-`CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
+`.CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
 
 [How it is put together](docs/ARCHITECTURE.md).
 
@@ -153,7 +153,7 @@ Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pil
 
     git clone https://github.com/Kin1009/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
-    ./build.sh cgos                 # cgos/CGOS.g3a and its parts, cgos/CG*.CGP
+    ./build.sh cgos                 # cgos/CGOS.g3a and its parts, cgos/.CG*.CGP
 
 Copy those files to the top folder of the calculator in USB Flash mode. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
 
