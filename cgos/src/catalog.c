@@ -3302,8 +3302,9 @@ static __attribute__((noinline)) int home_sci(char const *raw, uint16_t *found, 
     bool term = cs_term(q);
     bool stray = !term && !scope && (lowc >= MISS || !strcmp(q, "table"));    /* a word is missing (PROVE ODD, TWO WAY TABLE), or it is only in "tableau": not Discrete */
     int first = lowc < MISS && term && !behind ? 0 : n, k = first;
-    for(int s = lowc / MISS * MISS, e = s + MISS; s < e && lowc != 255; s++)
-        for(int i = cs0; i < all && at < NSCI - gn; i++) if(sc[i] == s && !(stray && !strcmp(cs_subject(i - cs0), "Discrete"))) {
+    /* (but in Vietnamese, the C++ pages behind the tools that work a question out) */
+    for(int back = 0; back < 2; back++) for(int s = lowc / MISS * MISS, e = s + MISS; s < e && lowc != 255; s++)
+        for(int i = cs0; i < all && at < NSCI - gn; i++) if(sc[i] == s && back == (lang_cur != LANG_VI && cs_is_cpp(i - cs0)) && !(stray && !strcmp(cs_subject(i - cs0), "Discrete"))) {
             memmove(found + k + 1, found + k, (size_t)(n - k) * sizeof *found);
             found[k++] = (uint16_t)(SCI0 + SCISUB + i - sci_count());
             n++; at++;

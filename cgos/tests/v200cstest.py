@@ -605,6 +605,19 @@ def mistakes():
           ('Vernam Cipher;HELLO;0;AB;0;0', err()), ('Caesar Cipher;KHOOR;2;', has('HELLO'))]
     cases('Mistakes, sizes', l)
 
+# ---- the C++ pages: each shows its code and what it prints, in English; the source is notes/cpp
+@test
+def pages():
+    sys.path.insert(0, '../tools')
+    from cpp_pages import parse
+    def shows(p):
+        def chk(o):
+            have = [l.rstrip() for l in o.work]
+            miss = [c for c in p['@code'] + p['@out'] if c.strip() and c.rstrip() not in have]
+            return None if not miss else 'not on the page: %r' % miss[:3]
+        return chk
+    cases('C++ pages', [(p['name'], shows(p)) for ch in parse() for p in ch['pages']])
+
 # ---- the way there
 def keys(k, **more):
     e = dict(os.environ, SIM_APP='os', SIM_TEXTLOG='1', **more)
@@ -617,7 +630,7 @@ def ways():
     ex = lambda t, i: CS + 'DOWN ' * t + 'OK ' + 'DOWN ' * i + 'OK TOOLS OK UP OK'
     l = [('HOME, the last subject', 'LEFT', ['Comp Science']), ('its topics', CS, ['Boolean Algebra', 'Trace Tables', 'Algorithms']),
          ('Simplify typed', CS + 'DOWN OK OK MINUS LPAR ALPHA 4 MUL ALPHA 5 RPAR EXE EXE', ['BNLINE']), ('Truth Table', ex(1, 1), ['BNLINE']), ('Assembly', ex(2, 0), ['|100|101|102|']), ('Pseudocode', ex(2, 1), ['Output']),
-         ('Sort', ex(3, 0), ['Compared']), ('Dijkstra', ex(3, 2), ['Visit']), ('Hash', ex(4, 0), ['collision']), ('FSM', ex(5, 0), ['Rejected']), ('IP', ex(6, 0), ['192.168.32.0']), ('a fact page', CS + 'UP OK OK', ['Half adder'])]
+         ('Sort', ex(3, 0), ['Compared']), ('Dijkstra', ex(3, 2), ['Visit']), ('Hash', ex(4, 0), ['collision']), ('FSM', ex(5, 0), ['Rejected']), ('IP', ex(6, 0), ['192.168.32.0']), ('a fact page', CS + 'UP UP OK OK', ['Half adder']), ('C++ Programming', CS + 'UP OK', ['C++ Basics', 'Branches, loops']), ('a C++ page', CS + 'UP OK DOWN OK OK', ['What it is'])]
     bad = 0
     for name, k, want in l:
         tot += 1
