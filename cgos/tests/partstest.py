@@ -115,7 +115,7 @@ def variant(name, f):
     return p
 def state(files=True, started=True):
     """CG100+'s HOME with every part installed, or with none; started=False: the OS's menu, CG100+ not started yet"""
-    return A.installed('p_%d_%d' % (files, started), {}, g3a=G3A, files=((SCRIPTS['right'], 'module.py'),) + ((partfiles.GIAC_FILE, 'CGGIAC.CGP'),) * GIAC + (tuple((variant('there', f), f) for f in FILE.values()) if files else ()), start=started, parts=False)
+    return A.installed('p_%d_%d' % (files, started), {}, g3a=G3A, files=((SCRIPTS['right'], 'module.py'),) + ((partfiles.GIAC_FILE, '.CGGIAC.CGP'),) * GIAC + (tuple((variant('there', f), f) for f in FILE.values()) if files else ()), start=started, parts=False)
 START = ['launch=CGOS.g3a', 'wait=2500']
 def with_(name, which, more=()):
     """the driver's steps to CG100+'s HOME with every part installed, but which's file as name says (more: and these files)"""
