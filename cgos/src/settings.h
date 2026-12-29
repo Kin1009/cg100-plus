@@ -182,7 +182,9 @@ enum {
     /* BACKPIC: Display Settings > Background (bit 0: 0 Off, the default; 1 the picture in CG100P.BGP, backpic.c), and Picture Level
        (the rest: 0 Medium, 1 Soft, 2 Strong, theme.h BACK_*). + on only, and not in Light. Appended: older files load as Off, Medium */
     SI_BACKPIC,
-
+    /* V210HINT: System > CG100+ > TOOLS Hints: the grey "TOOLS: Working" under an answer (0 Off, the default; 1 On; 2 Until Used: Off for good once
+       Working was opened from TOOLS). + on only. Appended: older files load as Off */
+    SI_TOOLHINT,
     SI_COUNT
 };
 

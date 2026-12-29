@@ -221,7 +221,8 @@ static void picture(void)
     if(raw && kept && kept_is == PLOT_NONE) draw_plot(kept, g3_in_steps(), awake);
     if(!again) os_clear();
     over_bar = over_edge = false;
-    bar_open(23, (uint32_t)(g3_theta * 1024) * 31u ^ (uint32_t)(g3_phi * 1024) * 131071u ^ (uint32_t)g3_zoom << 20 ^ 1u << 31, BAR_PLOT | BAR_RAW);
+    /* (int first: a negative angle as it is would be 0 on the calculator, and the bar came back half way round) */
+    bar_open(23, (uint32_t)(int)(g3_theta * 1024) * 31u ^ (uint32_t)(int)(g3_phi * 1024) * 131071u ^ (uint32_t)g3_zoom << 20 ^ 1u << 31, BAR_PLOT | BAR_RAW);
     if(raw && kept) for(int y = FR_Y + PAGE_TOP, end = FR_Y + (again && tabs ? TABS_ROW - 1 : FR_H); y < end; y++) memcpy(gint_vram + DWIDTH * y + FR_X, kept + DWIDTH * y + FR_X, FR_W * 2);
     else {
         g3_frame_only = !raw;
@@ -327,7 +328,7 @@ static void show(void (*scr)(void), bool same)
     anim_view();                /* V200ANIMALL: it turns in its place */
     scr();
     if(no_room) ;
-    else if(again) os_update_rows(FR_Y + 23, FR_Y + FR_H - 1, FR_X, FR_X + FR_W - 1);
+    else if(again && !bar_sees()) os_update_rows(FR_Y + 23, FR_Y + FR_H - 1, FR_X, FR_X + FR_W - 1);     /* (V220TOPBAR: or the rows under the bar stayed behind) */
     else dupdate();
     again = false;
 }

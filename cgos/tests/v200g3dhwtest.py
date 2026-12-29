@@ -10,6 +10,8 @@ tab key: leaving freed the points, and the app still said the graph was there.
          the same, and the emulator's caches and TLBs on (strict): the picture is there and nothing is found
 3. walk  random keys at random paces on calculators of 12 to 60 MIPS (the seeds of SEEDS; 45 of the first 150 found the empty box before the fix): never an
          empty box. This is what found it; for the next one of its kind: --walk FROM TO
+4. bar   Hide on Scroll and an arrow held: the graph goes on to the top of the screen, the rows where the bar was turn with it, and the bar stays away
+         past 0 degrees (only the rows below it were sent, and a negative angle was 0: Sayer's calculator, 29 Dec)
     python3 tests/v200g3dhwtest.py [-v] [part ...]        CG_REAL_G3A=<CGOS.g3a>: another build
 PRIVATE: the emulator's states are Casio's. Prints 'passed N of M'."""
 import io, os, random, re, subprocess, sys
@@ -24,7 +26,7 @@ if '--walk' in ARGS:
     i = ARGS.index('--walk')
     SEEDS = range(int(ARGS[i + 1]), int(ARGS[i + 2]))
     ARGS[i:i + 3] = ['walk']
-PARTS = [a for a in ARGS if a[0] != '-'] or ['sim', 'emu', 'walk']
+PARTS = [a for a in ARGS if a[0] != '-'] or ['sim', 'emu', 'bar', 'walk']
 SIM = os.environ.get('SIM', '../sim/build/sim')
 WORK = os.environ.get('CG_G3DHW_WORK', os.path.join(HERE, 'out', 'v200g3dhw'))
 passed = total = 0
@@ -97,7 +99,7 @@ def emulator():
 CFG = {'THEME': 23, 'ANGLE': 1, 'HOMEQ': 1}         # Femboy Dark: a black page, the box in white
 P = lambda s, w=700: [x for k in s.split() for x in ('press=' + k, 'wait=%d' % w)]
 ROW1 = [*P('9', 2500), *P('EXE 2', 1000), *P('XTT SQUARE EXE', 400)]
-E = emulator() if 'emu' in PARTS or 'walk' in PARTS else None
+E = emulator() if {'emu', 'bar', 'walk'} & set(PARTS) else None
 
 
 def drv(steps, **env):
@@ -214,6 +216,27 @@ def walk():
     if V or '--walk' in sys.argv: print({x: all_.count(x) for x in sorted(set(all_))})
 
 
+def bar():
+    R, A = E
+    def one(j):
+        t, b = j
+        n = 'bar%d%d-' % j
+        st = A.installed('bar%d%d' % j, dict(CFG, THEME=t, TOPBAR=b, BARHIDE=1), g3a=R.G3A)
+        clean(*[n + x for x in 'abc'])
+        o = drv(['load=' + st, *ROW1, *P('NEXTTAB EXE'), 'wait=4000', *P('PLUS ' * 9, 500), 'wait=4000', 'panel=%sa.png' % n,
+                 'down=RIGHT', 'wait=1300', 'panel=%sb.png' % n, 'wait=300', 'panel=%sc.png' % n, 'up=RIGHT', 'wait=500'])
+        return j, [panel(n + x) for x in 'abc'], 'FAULT' in o, o[-200:]
+    def blue(im, y0, y1):               # columns with the surface in these rows
+        c = im.crop((8, y0, 388, y1)).load()
+        return {x for x in range(380) if any(c[x, y][2] - c[x, y][0] > 40 for y in range(y1 - y0))}
+    with ThreadPoolExecutor(6) as pool:
+        for (t, b), ims, fault, why in pool.map(one, [(t, b) for t in (0, 23) for b in (0, 1, 2)]):
+            for what, im in zip(('at rest', 'held', 'held, past 0 degrees'), ims):
+                up, low = blue(im, 18, 22), blue(im, 30, 34)
+                check('bar: theme %d, bar %d: %s: the graph goes on to the top, no bar' % (t, b, what), len(low) > 20 and len(up & low) > .6 * len(low) and not fault, (len(up), len(low), len(up & low), why))
+
+
 if E and 'emu' in PARTS: emu()
+if E and 'bar' in PARTS: bar()
 if E and 'walk' in PARTS: walk()
 print('v200g3dhwtest: passed %d of %d' % (passed, total))

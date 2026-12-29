@@ -1705,6 +1705,11 @@ void m2_blink_set(bool off)
 
 void theme_key(void) __attribute__((weak));     /* (harnesses build without theme.c) */
 bool m2_line_live;              /* V110KEYS: the key found a cursor on the screen: a line is being typed */
+void m2_blink_keep(void)
+{
+    if(m2_line_live && m2_blink.gen + 1 == key_gen) m2_blink.gen = key_gen;
+}
+
 void m2_blink_key(void)
 {
     CARET(caret_key)();

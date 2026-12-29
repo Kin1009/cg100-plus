@@ -250,6 +250,30 @@ static void lit_row(int y)
     theme_sel_rect(OS_X + 32, OS_Y + y1, OS_X + POP_EDGE_END, OS_Y + y1);
 }
 
+/* Welcome Tour and Search use the same physical-key outline. */
+void popup_key_outline(int x0, int y0, int x1, int y1)
+{
+    drect(x0 + 2, y0, x1 - 2, y0, OS_BLACK);
+    drect(x0 + 2, y1, x1 - 2, y1, OS_BLACK);
+    drect(x0, y0 + 2, x0, y1 - 2, OS_BLACK);
+    drect(x1, y0 + 2, x1, y1 - 2, OS_BLACK);
+    gint_vram[DWIDTH * (y0 + 1) + x0 + 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y0 + 1) + x1 - 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y1 - 1) + x0 + 1] = OS_BLACK;
+    gint_vram[DWIDTH * (y1 - 1) + x1 - 1] = OS_BLACK;
+}
+
+/* The one-pixel corner cut belongs to the selector, not the text it covers. */
+void popup_selection(int x0, int y0, int x1, int y1)
+{
+    os_fill(x0+1, y0, x1-1, y0, OS_BLACK);
+    os_fill(x0, y0+1, x1, y1-1, OS_BLACK);
+    os_fill(x0+1, y1, x1-1, y1, OS_BLACK);
+    theme_sel_rect(x0, y0+1, x1, y1-1);
+    theme_sel_rect(x0+1, y0, x1-1, y0);
+    theme_sel_rect(x0+1, y1, x1-1, y1);
+}
+
 static void bits1(int x, int y, uint32_t const *rows, int h, int w, uint16_t c);
 
 /* V1APPS: the CSV lists' icons, 12 x 13 from the row's top + 2 (measured on

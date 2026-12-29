@@ -137,6 +137,8 @@ void m2_blink_set(bool off);            /* hide (off) or show it, and send the b
 void m2_blink_key(void);                /* a key goes to the app: the cursor is shown again */
 extern bool m2_line_live;
 void m2_blink_drop(void);
+enum { M2_BLINK_KEYBOARD = 2 };  /* OK types a character on the on-screen keyboard */
+void m2_blink_keep(void);        /* the key left the text line untouched */
 void m2_blink_mark(int x0, int y0, int x1, int y1);   /* V1APPS: a cursor drawn by hand */
 void m2_blink_drawn(void);
 void m2_blink_char(int w);              /* V200CARET: the marked one is a text cursor before a character w wide (as drawn_: the shapes) */

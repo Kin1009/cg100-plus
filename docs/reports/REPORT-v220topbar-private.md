@@ -57,7 +57,7 @@ is whole.
 
 Gone at the key that scrolls a page or moves a plot (the arrows, PGUP, PGDOWN; + and - on a plot). Back at any other key, at a menu or a pop-up, at a
 page's start, on Calculate's input line, and while a sum runs. Never gone where nothing scrolls. The page doesn't jump: only the bar's 23 rows
-change. With Selector Animation on it slides in 110 ms, fast then slower; Off: at once.
+change. It goes and comes back at once.
 
 **The bottom tabs stay solid.** The pages end above them, so there is nothing to show through them, and the lit tab has the page's own colour: it
 is the page's lower edge. I didn't draw a see-through one.
@@ -128,3 +128,12 @@ Emulator, a held key, ms between two steps (the middle one, the slowest): Light,
 OLED, Calculate UP: 47, 57; 47, 63. Notes DOWN: 45, 54; 52, 63.
 
 `v200dimtest`: 2064 of 2064; "something of the page shows" looks along the whole bar now (before: right of the signs only, for the patches hid the rest).
+
+## 29 December, after the first day on a calculator
+
+- **No slide.** The bar goes and comes back at once, whatever Selector Animation says.
+- **HOME has nothing under the bar.** It scrolls a whole row at a time, so the names there only jumped. The bar is the plain tint and stays.
+- **3D Graph, a key held:** only the rows below the bar were sent, so a blank strip and a line stayed where the bar had been. All of them are sent now
+  when the bar can be seen through or hides. The simulator always shows the whole screen, so it could not show this; the check is in the emulator
+  (`v200g3dhwtest.py bar`).
+- **3D Graph, past 0 degrees:** the bar came back while the key was still held: a negative angle became 0 on the calculator.

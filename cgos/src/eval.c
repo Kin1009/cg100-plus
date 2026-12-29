@@ -1047,12 +1047,15 @@ uint32_t ev_letters_in(char const *s)
 static value_t fact_of(value_t v)
 {
     int64_t n, d;
-    if(!is_rational(v, &n, &d) || d != 1 || n < 0 || n > 69) /* KINBIG (measured, OS 02.20): the OS's words for a decimal and for a negative; 70! is Math ERROR */
+    /* V210SOLVEWHOLE: a whole number that isn't held as a fraction (the Solver's, a table's, one worked out) is one too, as for nCr */
+    bool given = !v.exact && !v.kind && !v.im && v.d >= 0 && v.d <= 69 && v.d == floor(v.d);
+    if(given) { n = (int64_t)v.d; d = 1; }
+    if((!given && !is_rational(v, &n, &d)) || d != 1 || n < 0 || n > 69) /* KINBIG (measured, OS 02.20): the OS's words for a decimal and for a negative; 70! is Math ERROR */
         return ev_fail(EV_MATH, v.d != floor(v.d) ? fn_why_integer : v.d < 0 ? fn_why_range : "n! needs a whole number from 0 to 69");
     value_t r = rational(1, 1);
     double f = 1;
     for(int64_t k = 2; k <= n; k++) { r = v_mul(r, rational(k, 1)); f *= (double)k; }
-    if(!r.exact) r = inexact(f);
+    if(!r.exact || given) r = inexact(f);
     r.d = f;
     return r;
 }

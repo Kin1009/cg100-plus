@@ -199,6 +199,7 @@ void caret_restore(void)
 static bool near_by(line_t const *n, box_t const *r)
 {
     int k = os_key_last, dx = r->x - at.x, ax = abs(dx);
+    if(k == K_OK && n->kind == M2_BLINK_KEYBOARD) k = -1;
     if(n->app != line.app || n->kind != line.kind || n->ins || line.ins) return false;
     /* V201HOLD (Sayer, 26 Dec): EXE in Calculate and in a program: from the line's end to the start of the next one */
     if((k == K_EXE || k == K_OK) && (n->app == 0 || n->app == PYTHON)) return r->x < at.x || r->y != at.y;

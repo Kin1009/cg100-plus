@@ -1298,6 +1298,7 @@ static cgrow_t const cg_all[] = {
     { "Start in CG100+", PG_POWER, CK_TOG, SI_BOOTSTART, TG(TG_EXTRA, 5), "The calculator switches on in CG100+" },
     { "CAS (Experimental)", PG_CG, CK_TOG, SI_CASHOME, 0, NULL },        /* V210CAS (cw_doc.c) */
     { "Notes on HOME", PG_CG, CK_TOG, SI_NOTESHOME, 0, NULL },           /* V210NOTES (home.c): only with notes on the calculator */
+    { "TOOLS Hints", PG_CG, CK_LIST, SI_TOOLHINT, 0, NULL },             /* V210HINT */
     { "Level", PG_CG, CK_LIST, SI_LEVEL, 0, NULL },
     { NULL, PG_CG, CK_LINE, 0, 0, NULL },        /* what Advanced adds (advanced.c): only when it adds something */
 };

@@ -45,7 +45,7 @@ BAR_FN void bar_work(void);                     /* the ring is about to be shown
 /* the way to the panel */
 BAR_FN void bar_ready(void);                    /* a frame is about to be sent */
 BAR_FN bool bar_live(void);                     /* the bar on the panel is not VRAM's */
-BAR_FN int bar_off(void);                       /* how far it is up: 0 there, TOP_ROWS gone */
+BAR_FN int bar_off(void);                       /* 0: it is there, TOP_ROWS: gone */
 BAR_FN uint32_t bar_context(int y);             /* changes when this row of it has to be made again */
 BAR_FN void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y);   /* dst: the solid bar's row of src, as the panel would have it */
 BAR_FN bool bar_in(void);                       /* Light sends VRAM itself: the bar put into it, and taken out again */
@@ -53,7 +53,5 @@ BAR_FN void bar_out(void);
 BAR_FN bool bar_in_still(void);
 BAR_FN bool bar_retitled(void);                 /* the title in the bar is a new one */
 
-/* the key wait: the slide */
+/* the key wait */
 BAR_FN void bar_key(int k);
-BAR_FN int bar_next(void);
-BAR_FN void bar_step(void);
