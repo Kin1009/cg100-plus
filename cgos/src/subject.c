@@ -10,6 +10,8 @@
 #include "x_eqx.h"
 #include "x_solve.h"
 #include "notes.h"
+#include "lang.h"
+#include "vnsch.h"
 #include "sci.h"           /* (last: its letters would be cas.h's names) */
 #include <ctype.h>
 #include <stdio.h>
@@ -24,13 +26,22 @@ static bool bio_there(void) { return PART_THERE(bio); }
 static bool chem_there(void) { return PART_THERE(chem); }
 static bool phys_there(void) { return PART_THERE(phys); }
 static bool cs_is_there(void) { return PART_THERE(cs); }
-static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas); }
+static bool gcse_there(void) { return (vn_mode() && PART_THERE(vn)) || (PART_THERE(gcse) && PART_THERE(cas)); }
 static bool maths_run(void) { return xq_solve_from(XS_PFRAC, catalog_behind); }
 static bool further_run(void) { return xq_solve_from(XS_FZ, catalog_behind); }
 static bool bio_run(void) { return sci_run(&sci_bio); }
 static bool chem_run(void) { return sci_run(&sci_chem); }
 static bool phys_run(void) { return sci_run(&sci_phys); }
-static bool gcse_run(void) { return sci_run(&sci_gcse); }
+/* Vietnamese: the cell is school maths, with GCSE's screens one row below its grades */
+static bool gcse_run(void)
+{
+    if(!vn_mode() || !PART_READY(vn, NULL)) return sci_run(&sci_gcse);      /* (missing: it says which file) */
+    while(1) {
+        int const r = vn_open(true, PART_THERE(gcse) && PART_THERE(cas));
+        if(r != VN_OLD) return r == VN_HOME;
+        if(sci_run(&sci_gcse)) return true;
+    }
+}
 
 #define B(b) (1 << BD_##b)
 /* (Biology, Chemistry, Physics and Computer Science were made from AQA's specifications: no other board has anything of its own there) */
@@ -54,7 +65,7 @@ bool subject_on(int s) { return subject_taken(s) && subjects[s].there(); }
 bool subject_shown(int s)
 {
     bool sci = s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS;
-    return subject_taken(s) || (os_extras && sci && !(subject_taken(SJ_BIO) || subject_taken(SJ_CHEM) || subject_taken(SJ_PHYS)));
+    return subject_taken(s) || (vn_mode() && s == SJ_GCSE) || (os_extras && sci && !(subject_taken(SJ_BIO) || subject_taken(SJ_CHEM) || subject_taken(SJ_PHYS)));
 }
 bool subject_maths(void) { return subject_taken(SJ_MATHS) || subject_taken(SJ_FURTHER); }
 static int first_board(int s) { int b = 0; while(!(subjects[s].boards >> b & 1)) b++; return b; }

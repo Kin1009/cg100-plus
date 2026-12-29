@@ -199,7 +199,7 @@ v110merge2test 48 8 22 image
 v110mergetest 37 0 2
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1846 73 178 image
+v110polishtest 1835 76 87 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -297,3 +297,4 @@ wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
 wronganstest 137 0 16
+vnschtest 145 0 5 image

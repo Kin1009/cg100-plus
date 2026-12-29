@@ -2488,7 +2488,7 @@ a table has up to 6 columns, the others are not shown	bảng tối đa 6 cột, 
 a table wider than the page	bảng rộng hơn trang
 a line of code over 39 characters	một dòng mã quá 39 kí tự
 not known	không biết
-Comp Science	Tin học
+Comp Science	Tin học HSG
 All boards	Mọi tổ chức khảo thí
 CG100+ subjects	Môn của CG100+
 Add it with the installer: Your subjects	Thêm bằng trình cài đặt: Môn của bạn
@@ -2532,7 +2532,7 @@ Can't open %s	Không mở được %s
 Physics	Vật lí
 Biology	Sinh học
 Chemistry	Hóa học
-GCSE Maths	Toán GCSE
+GCSE Maths	Toán
 Documents	Tài liệu
 Geometry, Financial	Hình học, Tài chính
 Further Maths	Toán nâng cao
@@ -2726,7 +2726,7 @@ Website	Trang web
 Break	Ngắt
 0 to the power 0 has no value	0 mũ 0 không có giá trị
 Try	Thử
-Computer Science	Tin học
+Computer Science	Tin học HSG
 Yes	Có
 Done	Xong
 Row %d	Hàng %d
@@ -25896,3 +25896,4 @@ Grade 9, city	HSG 9 thành phố
 Grade 12, city	HSG 12 thành phố
 National exam	HSG quốc gia
 C++ Programming	Lập trình C++
+Vietnam school	Khoa học VN
