@@ -19,6 +19,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md), and the lists of Display Settings > Background and Picture Level (`backpick.c`) | equations and CAS pages: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
+| `CGVN.CGP` | Vietnam's school science and maths, grades 9 to 12, while the language is Tiếng Việt (`vnsch.c`; the text: `cgos/vn/*.txt`, packed by `tools/mkvn.py`) | |
 | `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). Not finished: `"listed": false` in parts-info.json keeps it out of `parts.json`, so no installer offers it | |
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
@@ -74,6 +75,13 @@ A new English text needs a line in each of the five files, or in `same.txt`: `to
 
 `tests/v200langtexttest.py` draws the screens in the six languages (`ONLY=vi`: one of them): nothing cut, nothing left in English, the numbers of the
 English. To see what is left on any keys: `SIM_LANG=vi SIM_LANGMISS=file` writes each text drawn that has no translation.
+
+## Vietnamese mode
+
+With the language set to Tiếng Việt (`vn_mode()`, `lang.h`): HOME's Science and Maths ("Toán", GCSE Maths's cell) open Vietnam's school pages of grades 9 to 12
+(`CGVN.CGP`), with the English exam's screens in the last row of the grades; the Periodic Table gives the school book's atomic masses (whole, chlorine 35.5) and each
+element's valency; Computer Science is "Tin học HSG" (its title only, so far). The pages are text in `cgos/vn/*.txt`: after a change run `tools/mkvn.py` and commit
+`src/vnsch_data.h` too (`tests/vnschtest.py` checks that). They are read on the sciences' reading screen, in Casio's letters. Searches don't look in them.
 
 ## Adding a subject or a big app: how to add one
 

@@ -1638,11 +1638,12 @@ extern bopti_image_t img_sys_status;
 /* V200FONT: in the letters of readtext.h; GCSE's rows with fractions and powers in them stay Casio's, on the same base line */
 static char const *const *pg_rows;          /* the page's rows, or NULL: the note's lines */
 static char const *pg_title, *pg_note;
-static char *lines[24];                     /* the note, wrapped at its spaces: '-' begins a sentence, ' ' goes on */
+static char *lines[40];                     /* the note, wrapped at its spaces: '-' begins a sentence, ' ' goes on */
 static int pg_n, pg_top;
+static char pg_sep = '|';      /* between a note's sentences */
 static int line_high(int i) { (void)i; return rt_smooth() ? rt_high() + 3 : 22; }
 static read_page_t page_now(void) { return (read_page_t){ pg_n, VALUE_Y, FR_H, line_high, false }; }
-static bool page_maths(char const *s) { return !rt_smooth() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
+static bool page_maths(char const *s) { return rt_casio_only ? false : !rt_smooth() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
 static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
     if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
@@ -1656,17 +1657,17 @@ static int note_wrap(int at)
 {
     int line = 0;
     note_free();
-    for(char const *p = pg_note; *p && pg_n < 24; ) {
+    for(char const *p = pg_note; *p && pg_n < 40; ) {
         char t[120];
         int o = 0, sp = -1;
-        bool dot = p == pg_note || p[-1] == '|';
-        while(p[o] && p[o] != '|' && o < 110) {
+        bool dot = p == pg_note || p[-1] == pg_sep;
+        while(p[o] && p[o] != pg_sep && o < 110) {
             t[o] = p[o]; t[o + 1] = 0;
             if(rt_width(t, false) > FR_W - 30) break;
             if(p[o] == ' ') sp = o;
             o++;
         }
-        bool cut = p[o] && p[o] != '|';
+        bool cut = p[o] && p[o] != pg_sep;
         if(cut && sp > 0) o = sp;
         char *l = malloc(o + 3);
         if(!l) break;
@@ -1676,7 +1677,7 @@ static int note_wrap(int at)
         if(p - pg_note <= at) line = pg_n;
         lines[pg_n++] = l;
         p += o;
-        if(*p == ' ' || *p == '|') p++;
+        if(*p == ' ' || *p == pg_sep) p++;
     }
     return line;
 }
@@ -1732,7 +1733,7 @@ static bool read_page(char const *title, char const *const *page, char const *no
     char *own = lang_list(note);            /* V200LANGTEXT: whole, then wrapped */
     if(own) note = own;
     int start = 0;                          /* where that line begins in a note */
-    if(note) for(int k = from; k > 0 && note[start]; start++) k -= note[start] == '|';
+    if(note) for(int k = from; k > 0 && note[start]; start++) k -= note[start] == pg_sep;
     pg_top = page_set(title, page, note, start);
     if(from > 0) pg_top = page ? from + 1 : pg_top + 1; else pg_top = 0;
     read_page_t const first = page_now();
@@ -1773,6 +1774,18 @@ static bool read_page(char const *title, char const *const *page, char const *no
     pg_title = pg_note = NULL;              /* (they are the subject's: tests/latetest.py) */
     pg_rows = NULL;
     if(keep) { rr = rr0; nrr = nrr0; rtop = rtop0; nrex = nrex0; }
+    return home;
+}
+
+/* a page to read from outside the forms (vnsch.c): the sentences are divided by \037, for a | is maths there; true: HOME */
+bool sci_note_page(char const *title, char const *note)
+{
+    LATE(sci);
+    pg_sep = '\037';
+    rt_casio_only = true;
+    bool const home = read_page(title, NULL, note, 0);
+    rt_casio_only = false;
+    pg_sep = '|';
     return home;
 }
 

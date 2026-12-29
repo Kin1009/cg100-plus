@@ -50,6 +50,8 @@ int keypad_mod(void);   /* SHIFT/ALPHA status: K_7 + ALPHA types M */
 enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "x_eqx.h"
 #include "subject.h"
+#include "lang.h"
+#include "vnsch.h"
 #include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
@@ -151,6 +153,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         if(is_science(s)) ns++;
         else now[n++] = (uint8_t)s;
     }
+    if(vn_mode() && !ns) ns = look ? PART_THERE(vn) : scis;      /* (Vietnam's science is there without the A-level files) */
     bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
     if(n == ntaken && !scis == !ns && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
     notes_n = nt;
@@ -725,10 +728,39 @@ static void subject_open(int s)
 }
 /* The Science cell: a list of those taken; BACK in one comes back to the list, HOME leaves both, and the cell
    opens the one HOME left again */
+static void science_list(void);
+static void vn_science_open(void)
+{
+    bool old = false;
+    for(int i = 0; i < NSJ; i++) old |= is_science(i) && subject_shown(i) && subjects[i].there();
+    while(1) {
+        os_cur_app = 11;
+        ELOG(elog_app, "Science");
+        memory_app_opened(11);
+        parts_look_again();
+        os_key_last = -1;
+        int const r = vn_open(false, old);
+        db_img_free();
+        os_cur_app = -1;
+        os_home_clear();
+        ELOG(elog_app, NULL);
+        os_last_app = 11;
+        vars_app_leave();
+        hs_files_forget();
+        if(r != VN_OLD) return;
+        science_list();
+        if(subj_left >= 0) return;
+    }
+}
 static void science_open(void)
 {
-    static int at;
     if(!python_leave(draw_screen)) return;
+    if(vn_mode() && PART_THERE(vn) && !(subj_left >= 0 && is_science(subj_left))) vn_science_open();
+    else science_list();
+}
+static void science_list(void)
+{
+    static int at;
     bool in = subj_left >= 0 && is_science(subj_left) && subject_shown(subj_left) && subjects[subj_left].there();
     while(1) {
         char const *names[NSJ];

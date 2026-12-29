@@ -14,10 +14,11 @@ static int held_at;
 static uint8_t const high[RT_SIZES] = { 16, 19, 23 }, base[RT_SIZES] = { 12, 14, 17 };
 
 static uint8_t most = RT_LARGE;
+bool rt_casio_only;             /* a page that is in Casio's letters whatever Smooth Text says (vnsch.c) */
 int rt_size(void) { int const s = smooth && set_v[SI_TEXTSIZE] < RT_SIZES ? set_v[SI_TEXTSIZE] : RT_NORMAL; return smooth && s > most ? most : s; }
 void rt_page(void)
 {
-    smooth = os_extras && set_v[SI_SMOOTHTEXT];
+    smooth = os_extras && set_v[SI_SMOOTHTEXT] && !rt_casio_only;
     if(!smooth) return;
     int const s = rt_size();
     smooth = s == RT_SMALL ? PART_QUIET(rfs) : s == RT_LARGE ? PART_QUIET(rfl) : PART_QUIET(rfn);

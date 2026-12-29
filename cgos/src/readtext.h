@@ -16,6 +16,7 @@
 
 enum { RT_SMALL, RT_NORMAL, RT_LARGE, RT_SIZES };
 void rt_page(void);
+extern bool rt_casio_only;
 bool rt_smooth(void);                   /* smooth letters, not Casio's (after rt_page) */
 int rt_size(void);                      /* RT_*; Casio's letters: RT_NORMAL */
 void rt_at_most(int size);              /* a table too wide for the page: no letters above that size, until RT_LARGE is said again */
