@@ -37,7 +37,7 @@ The pictures on this page are from the PC simulator.
 ### Vietnam
 
 - **Tiếng Việt** as a language of CG100+, with its own letters in every font.
-- **School science and maths for grades 9 to 12** when that language is on, and school atomic masses and valencies in the Periodic Table. The same pages build as an add-in of their own, `Science.g3a`.
+- **School science and maths for grades 9 to 12** when that language is on, and school atomic masses and valencies in the Periodic Table. The same pages build as an add-in of their own, `.CGVNSCI.g3a`.
 - **105 C++ pages** for the school informatics contest (HSG Tin học), with search, in Computer Science.
 
 No teacher has checked these pages.
@@ -166,7 +166,7 @@ Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pil
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
     ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/.CG*.CGP
     ./build.sh eactivity            # eactivity/EACT.g3a and its part eactivity/.CGEACT.CGP
-    ./build.sh science              # science/Science.g3a, if you want it
+    ./build.sh science              # science/.CGVNSCI.g3a, if you want it
 
 Copy the files to the top folder of the calculator in USB Flash mode. The part files' names start with ".", so your computer may hide them. Add-ins only open on a calculator that already has Casio Unlocked's add-in menu. The core and its parts must come from the same build.
 
