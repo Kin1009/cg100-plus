@@ -86,7 +86,7 @@ CASIO = '''ANGLE COMPLEX DISPLAY FRAC SIMPLIFY PIRT X10 OPTNUM FMTKEY TABLEGRAPH
 BACKGROUND VIEWWIN Q1Q3 SUBNAME LISTFILE SIGMA AUTOCALC EDITBOX CURSOR PAYMENT DAYS INTEREST MAXSCALE ANIM LOOP LOCUS SPEED 3DAXES BOX 3DLABEL GEO_ANGLE ANGLEUNIT
 LENUNIT GEO_GRID GRIDSPACE GEO_AXES ENG CSVSEP CSVDEC CSVSUB CAPTURE LANG REGION OFFTIME DIMTIME'''.split()
 MATHS = "how Calculate writes and reads answers: a new owner can't choose yet; it is in Calculate's Settings, where it matters"
-NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a new owner', 'SI_NOTESHOME': "only a row with notes on the calculator; On, and its icon says so", 'SI_BIGINT': MATHS, 'SI_REASONS': MATHS, 'SI_EXACTLOG': MATHS, 'SI_LOWER': MATHS, 'SI_ANSFORM': MATHS, 'SI_OLDEXE': MATHS, 'SI_GIACDIGITS': MATHS,
+NOT = {'SI_TOPBAR': 'a look of Display Settings, on by itself', 'SI_CASHOME': 'experimental: for who looks for it, not a question for a new owner', 'SI_NOTESHOME': "only a row with notes on the calculator; On, and its icon says so", 'SI_BIGINT': MATHS, 'SI_REASONS': MATHS, 'SI_EXACTLOG': MATHS, 'SI_LOWER': MATHS, 'SI_ANSFORM': MATHS, 'SI_OLDEXE': MATHS, 'SI_GIACDIGITS': MATHS,
        'SI_LEVEL': 'only there once it does something', 'SI_BATTWARN': 'a warning nobody should switch off on the first day; in Battery Settings',
        'SI_BOARD': 'My Subjects has it, on its own page of the tour', 'SI_OFFFX': 'on the page that the Power-off row opens',
        'SI_SMOOTHTEXT': 'no setting any more: its place in the file',
@@ -94,7 +94,7 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet',
        'SI_OSSAVE': 'no setting: what is still to be saved'}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Top Bar': 'a look of Display Settings, on by itself', 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:

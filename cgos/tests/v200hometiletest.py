@@ -363,7 +363,7 @@ if want('set'):
         for x in b: s = (s * 31 + x) & 0xffffffff
         return struct.pack('<I', s)
     st = tempfile.mkdtemp()
-    ROW = DISP + ' UP UP UP'                    # (Selector Animation, with both Off: Cursor and Background follow)
+    ROW = DISP + ' UP UP UP UP'                    # (Selector Animation, with both Off: Cursor and Background follow)
     r = L.run(ROW + ' OK IDLE', 0, store=st)
     d0 = open(st + '/CG100P.CFG', 'rb').read()
     n = SI.index('SI_SELANIM') + 1 - 80         # (the values up to it: a file of the version it came with)
@@ -386,7 +386,7 @@ if want('set'):
         check('a settings file %s' % what, got == exp, got)
     check('Battery Saver: neither', start(1, n, 1, SI_POWERMODE=0) == (False, set()))
     T = lambda r: [l.split(' ', 3)[3] for l in r.err.split('KEY ')[-1].split('\n') if l.startswith('TEXT ')]
-    t = T(L.run('TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 BACK UP OK UP UP UP OK', 0))
+    t = T(L.run('TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 BACK UP OK UP UP UP UP OK', 0))
     check('switched on in Battery Saver: it says so', 'Battery Saver' in ' '.join(t) and any('Selector' in x for x in t), t)
     for o, s in ((0, 0), (0, 1), (1, 0), (1, 1)):
         t = T(L.run(DISP + ' UP', o, SIM_SELANIM=str(s)))
