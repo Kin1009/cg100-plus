@@ -44,15 +44,16 @@ jobs:
           if grep -rnE 'printf *\([^;]*"[^"]*%[-+ #0]*([0-9]*\.)?\*' lib cgos/src --include=*.c --include=*.h; then
             echo "::error::starred printf width/precision: fxlibc doesn't support it"; exit 1; fi
       - name: Pack the builds for the suites
-        run: tar -czf built.tgz --exclude=cgos/build-cg/lto --exclude=cgos/build-cg/CMakeFiles cgos/sim/build cgos/build-cg cgos/CGOS.g3a cgos/CG*.CGP cgos/parts.json
+        run: tar -czf built.tgz --exclude=cgos/build-cg/lto --exclude=cgos/build-cg/CMakeFiles cgos/sim/build cgos/build-cg cgos/CGOS.g3a cgos/.CG*.CGP cgos/parts.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with: { name: built, path: built.tgz, retention-days: 1, compression-level: 0 }
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: CGOS.g3a
+          include-hidden-files: true   # (the parts are .CG*.CGP)
           path: |
             cgos/CGOS.g3a
-            cgos/CG*.CGP
+            cgos/.CG*.CGP
             cgos/parts.json
 
   suites:
