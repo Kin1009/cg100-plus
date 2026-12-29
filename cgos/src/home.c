@@ -50,6 +50,8 @@ int keypad_mod(void);   /* SHIFT/ALPHA status: K_7 + ALPHA types M */
 enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };
 #include "x_eqx.h"
 #include "subject.h"
+#include "lang.h"
+#include "vnsch.h"
 #include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
@@ -90,6 +92,7 @@ static int link_n(void) { return os_extras ? 1 : 0; }
 static uint32_t gone;                     /* bit a: app a's part file is not in storage; GONE_*: Question's cell, CAS's (taken_update) */
 #define GONE_SOLVE (1u << 30)
 #define GONE_CAS (1u << 31)
+#define GONE_SCI (1u << 29)               /* Vietnamese, and its science's part is not there */
 static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 static int eact_n(void) { return os_extras && eact_index >= 0 ? 1 : 0; }  /* show only when EACT.g3a is installed */
 /* + on: Science after eActivity: Biology, Chemistry and Physics (sci.c),
@@ -162,6 +165,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         if(is_science(s)) ns++;
         else now[n++] = (uint8_t)s;
     }
+    if(vn_mode() && !ns) ns = look ? PART_THERE(vn) : scis;      /* (Vietnam's science is there without the A-level files) */
     bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
     uint32_t g = gone;
     if(look && os_extras) {
@@ -169,6 +173,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         for(int a = 0; a < APP_COUNT; a++) if(app_missing(a)) g |= 1u << a;
         if(solve_off()) g |= GONE_SOLVE;
         if(cas_n() && !PART_THERE(casapp)) g |= GONE_CAS;
+        if(vn_mode() && !PART_THERE(vn)) g |= GONE_SCI;
     }
     if(!os_extras) g = 0;
     bool const same = g == gone;
@@ -421,9 +426,10 @@ static void draw_logo_cell(int x, int y, bool selected, int logo, int cell, char
     }
     logo_draw(logo, x + 34, y + 8, selected);
     draw_place(x, y, cell, selected);
-    if(selected) lit_tile(x, y);
     int w = os_text_width(OSF_NARROW, name);
     os_text(x + (CELL_W - w) / 2, y + 45, OSF_NARROW, OS_BLACK, name);
+    if(cell == SCI_AT && gone & GONE_SCI) grey_cell(x, y, selected);
+    if(selected) lit_tile(x, y);
 }
 static void draw_eact(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_EACT, EACT_AT, "eActivity"); }
 static void draw_sci(int x, int y, bool selected) { draw_logo_cell(x, y, selected, LOGO_SCI, SCI_AT, "Science"); }
@@ -743,10 +749,40 @@ static void subject_open(int s)
 }
 /* The Science cell: a list of those taken; BACK in one comes back to the list, HOME leaves both, and the cell
    opens the one HOME left again */
+static void science_list(void);
+static void vn_science_open(void)
+{
+    bool old = false;
+    for(int i = 0; i < NSJ; i++) old |= is_science(i) && subject_shown(i) && subjects[i].there();
+    while(1) {
+        os_cur_app = 11;
+        ELOG(elog_app, "Science");
+        memory_app_opened(11);
+        parts_look_again();
+        os_key_last = -1;
+        int const r = vn_open(false, old);
+        db_img_free();
+        os_cur_app = -1;
+        os_home_clear();
+        ELOG(elog_app, NULL);
+        os_last_app = 11;
+        vars_app_leave();
+        hs_files_forget();
+        if(r != VN_OLD) return;
+        science_list();
+        if(subj_left >= 0) return;
+    }
+}
 static void science_open(void)
 {
-    static int at;
     if(!python_leave(draw_screen)) return;
+    if(!vn_mode() || (subj_left >= 0 && is_science(subj_left))) science_list();
+    else if(PART_READY(vn, draw_screen)) vn_science_open();
+    else science_list();                    /* (it has said which file is missing: the English pages are still here) */
+}
+static void science_list(void)
+{
+    static int at;
     bool in = subj_left >= 0 && is_science(subj_left) && subject_shown(subj_left) && subjects[subj_left].there();
     while(1) {
         char const *names[NSJ];

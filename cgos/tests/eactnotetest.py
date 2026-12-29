@@ -130,6 +130,7 @@ class Typist:
         r = subprocess.run([SIM, '--utf8'], input='\n'.join('%x' % c for c in codes).encode(), capture_output=True).stdout.decode()
         l = open(os.path.join(SRC, 'latex.c'), encoding='utf-8').read()
         t = re.findall(r'\{\s+(?:NULL|"[^"]+"),\s+"([^"]+)",\s+LX_(\w+)\s+\}', l)
+        t += [(u, 'RAISED') for u in re.findall(r'N\("([^"]+)"\)', l)]
         self.pages = [r.split('\n')[:len(codes)]] + [[u for u, g in t if g == p] for p in ('GREEK', 'OPS', 'SETS', 'ARROWS', 'MORE', 'RAISED')]
 
     def place(self):
