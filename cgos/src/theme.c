@@ -3026,6 +3026,7 @@ static void frame_out_(void);
 /* V220TOPBAR: with no theme VRAM itself is sent: the see-through bar is in it that long */
 static void frame_out(void)
 {
+    if(!work_leaving && !st_on && !show_on) batt_frame();       /* BAT2: the battery icon of the level last read: before the mix, it looks for the icon in VRAM */
     bar_ready();
     bool const in = bar_in();
     frame_out_();
@@ -3048,7 +3049,6 @@ static void frame_out_(void)
     if(st_on) return;
     if(show_on) { show_out(); return; }         /* V210SHOW: with a lesson's bar (rows_out and rect_out too) */
     slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1);  /* V210GLIDE */
-    batt_frame();               /* BAT2: the battery icon of the level last read */
     if(!theme_cur || get_fbuf()) {
         uint16_t const *f = theme_cur ? fbuf : gint_vram;
         if(theme_cur) { dma_transfer_wait(0); theme_present(fbuf); }        /* (the frame before may still be read) */
