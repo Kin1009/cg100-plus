@@ -31,6 +31,11 @@ int part_state_(late_t const *p, char const *name);     /* PART_OK, or why it wo
 /* Is its file there? One look at storage, kept until parts_look_again(): for lists and searches, which leave out what isn't installed */
 bool part_there_(late_t const *p, char const *name);
 void parts_look_again(void);                            /* files may have come or gone (a cable, the Memory app) */
+void parts_files_changed(void);                         /* they have: look for every part again (HOME, after Memory or a computer) */
+/* The files are ".CG...CGP", which Memory's Hide Hidden Files hides. A calculator that was set up before has them without the
+   dot, and those are used as they are: of the two, the one with this mark (8 bytes at 0x10), else whichever is there */
+char const *part_path(char const *file, char const *mark);
+bool solve_off(void);                                   /* + on and Question's part (CGMATHS) not in storage: its menu rows are grey */
 
 /* What the core has of a part that is closed or not installed: the texts of one of its tables (names and key words, for the lists and
    searches). In the part's file, next to the table:

@@ -226,7 +226,7 @@ f=open("a.txt"); f.close(); t(f.read); t(f.close)
 
 #--- 3. protected ----------------------------------------------------------------------------------------
 if part('protected'):
-    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', 'CGMATHS.CGP', 'CGGIAC.CGP')}
+    SAFE = {n: b'SAFE' + n.encode() for n in ('CG100P.LOG', 'CG100P.ZZZ', 'CUSTART.BIN', 'CUHOOKS.BIN', 'PUTPART.BIN', 'CGOS.g3a', 'KhiCAS.g3a', '.CGMATHS.CGP', '.CGGIAC.CGP')}
     SAFE['@MainMem/PICT/x.g3p'] = b'mm'
     OPS = '''names = %r
 bad = []

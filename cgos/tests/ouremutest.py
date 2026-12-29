@@ -100,7 +100,7 @@ for d in ('emu', 'flash', 'shots'): os.mkdir(os.path.join(work, d))
 env = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
 if STATE:                                       # (a path: .../flash/name, with .snap, .flash and .json)
     for f in glob.glob(STATE + '.*'): os.symlink(os.path.abspath(f), os.path.join(work, 'flash', os.path.basename(f)))
-parts = [p for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(G3A)), 'CG*.CGP'))) if 'LANG' not in p and 'GIAC' not in p]
+parts = [p for p in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(G3A)), '.CG*.CGP'))) if 'LANG' not in p and 'GIAC' not in p]
 do = [] if STATE else SETUP + ['put:%s:%s' % (os.path.basename(p), p) for p in parts + [os.path.abspath(MPM), os.path.abspath(G3A)]] + START
 do += [x for _, k in STEPS for x in [press(q) for q in k.split()] + ['wait:20'] * PHASES]
 r = subprocess.run([os.environ['CG100_EMU'], '-test.run', '^TestFlow$', '-test.timeout', '2h'], capture_output=True, text=True,

@@ -87,6 +87,9 @@ static int link_n(void) { return os_extras ? 1 : 0; }
    from ../eactivity), opened as the other add-ins are but from this cell: 35 KB less in CG100+ */
 #define EACT_AT (LINK_AT + link_n())
 #define EACT_CELL (-3)
+static uint32_t gone;                     /* bit a: app a's part file is not in storage; GONE_*: Question's cell, CAS's (taken_update) */
+#define GONE_SOLVE (1u << 30)
+#define GONE_CAS (1u << 31)
 static int eact_index = -1;               /* EACT.g3a's place in the loader's list, -1: not in storage */
 static int eact_n(void) { return os_extras && eact_index >= 0 ? 1 : 0; }  /* show only when EACT.g3a is installed */
 /* + on: Science after eActivity: Biology, Chemistry and Physics (sci.c),
@@ -142,6 +145,14 @@ static int ntaken;
    (notes.h), and while System > CG100+ > Notes on HOME is On, as it is at first */
 #define NOTES_CELL (-6)
 static bool notes_n;
+/* V210CAS: the CAS app's, after the subjects', only when chosen (System > CG100+ > CAS on HOME, Off by default) */
+#define CAS_CELL (-5)
+static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
+bool app_missing(int a)
+{
+    if(!os_extras) return false;
+    return (a == 12 && !PART_THERE(pyplus)) || ((a == 14 || a == 15) && !PART_THERE(apps)) || (a == 16 && !PART_THERE(probsim));     /* Python, Financial, Geometry, Prob Sim */
+}
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {
     uint8_t now[NSJ];
@@ -152,16 +163,23 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         else now[n++] = (uint8_t)s;
     }
     bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
-    if(n == ntaken && !scis == !ns && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
+    uint32_t g = gone;
+    if(look && os_extras) {
+        g = 0;
+        for(int a = 0; a < APP_COUNT; a++) if(app_missing(a)) g |= 1u << a;
+        if(solve_off()) g |= GONE_SOLVE;
+        if(cas_n() && !PART_THERE(casapp)) g |= GONE_CAS;
+    }
+    if(!os_extras) g = 0;
+    bool const same = g == gone;
+    gone = g;
+    if(n == ntaken && !scis == !ns && !memcmp(now, taken, (size_t)n) && nt == notes_n) return !same;
     notes_n = nt;
     scis = (uint8_t)ns;
     memcpy(taken, now, sizeof taken);
     ntaken = n;
     return true;
 }
-/* V210CAS: the CAS app's, after the subjects', only when chosen (System > CG100+ > CAS on HOME, Off by default) */
-#define CAS_CELL (-5)
-static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cells_n(void);
 static int cell_item(int c)
 {
@@ -233,6 +251,20 @@ static void draw_place(int x, int y, int cell, bool selected)
     if(l) draw_badge(x, y, l, selected);
 }
 
+/* V200KINFIX: + on, an app that is not built yet is grey (Kin1009's idea), and so is one whose part file is not in storage:
+   Casio's own dimmed grey for its icon's lines, its badge and its name, a light one for its colours; on the lit tile the grey
+   is on the black, every other dot of the icon (a theme's grey there is nearly its white) */
+static void grey_cell(int x, int y, bool selected)
+{
+    for(int r = 5; r < CELL_H; r++)
+        for(int c = 0; c < CELL_W; c++) {
+            uint16_t *v = gint_vram + DWIDTH * (y + r) + x + c;
+            int g = (*v >> 5 & 63) * 2 + (*v >> 11) + (*v & 31);
+            if(selected && r < 43) { if(g > 60 && c > 8 && c < 83) *v = c < 70 && (r + c) & 1 ? OS_BLACK : 0x8410; }
+            else if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
+        }
+}
+
 static void draw_solve(int x, int y, bool selected)
 {
     dsubimage(x, y, &img_home_solve, 0, selected ? CELL_H : 0, CELL_W, CELL_H, DIMAGE_NONE);
@@ -242,6 +274,7 @@ static void draw_solve(int x, int y, bool selected)
         os_text_raw(x + (CELL_W - os_text_raw_width(OSF_NARROW, t)) / 2, y + 45, OSF_NARROW, OS_BLACK, t);
     }
     draw_place(x, y, SOLVE_AT, selected);      /* (the picture itself has another one) */
+    if(gone & GONE_SOLVE) grey_cell(x, y, selected);
     if(selected) lit_tile(x, y);
 }
 
@@ -261,8 +294,9 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, int 
         dsubimage(x + 14, y + 8, img, 14, 8, 64, 32, DIMAGE_NONE);
     }
     draw_place(x, y, cell, selected);
-    if(selected) lit_tile(x, y);
     cell_text(x, y, false, name);
+    if(cell == CAS_AT && gone & GONE_CAS) grey_cell(x, y, selected);
+    if(selected) lit_tile(x, y);
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, LINK_AT, "Link"); }
 static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, CAS_AT, "CAS"); }     /* tools/mkcas.py */
@@ -523,17 +557,7 @@ static void draw_cell(int i, int x, int y, bool selected)
     int p = app_place(i);
     if(p != i) cell_part(p, x, y, selected, 74, 9, 7, 9);
     cell_name(i, x, y);
-    /* V200KINFIX: + on, an app that is not built yet is grey (Kin1009's idea): Casio's own dimmed grey for its icon's lines, its
-       badge and its name, a light one for its colours; on the lit tile the grey is on the black,
-       every other dot of the icon (a theme's grey there is nearly its white) */
-    if(os_extras && !apps[i].run)
-        for(int r = 5; r < CELL_H; r++)
-            for(int c = 0; c < CELL_W; c++) {
-                uint16_t *v = gint_vram + DWIDTH * (y + r) + x + c;
-                int g = (*v >> 5 & 63) * 2 + (*v >> 11) + (*v & 31);
-                if(selected && r < 43) { if(g > 60 && c > 8 && c < 83) *v = c < 70 && (r + c) & 1 ? OS_BLACK : 0x8410; }
-                else if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
-            }
+    if(os_extras && (!apps[i].run || gone >> i & 1)) grey_cell(x, y, selected);
     if(selected) lit_tile(x, y);
 }
 
@@ -813,6 +837,7 @@ static int home_pick(void)
     key_wait_release();
     country_check();
     solve_moved();
+    if(os_last_app == 17) parts_files_changed();      /* (Memory: a part may have been deleted or renamed) */
     {   /* the lit cell stays the one it is when there are more or fewer before it */
         int it = sel < CELLS ? cell_item(sel) : 0;
         if(taken_update(looked)) {          /* (the first HOME is on the screen before storage is searched: below) */
@@ -848,6 +873,8 @@ static int home_pick(void)
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }
             if(!link_watched() || !link_watch(false)) goto wait;
             if(python_leave(draw_screen)) link_box(draw_screen);
+            parts_files_changed();      /* (a computer may have changed the files) */
+            taken_update(true);
             was = -1;
             continue;
         }
@@ -881,6 +908,8 @@ static int home_pick(void)
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             /* USB1: Link opens as an app would; HOME or BACK comes back here */
             if(python_leave(draw_screen)) link_run(-1);
+            parts_files_changed();
+            taken_update(true);
             link_watch(true);
             was = -1;
             continue;

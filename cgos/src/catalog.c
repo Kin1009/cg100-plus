@@ -3590,14 +3590,16 @@ static int row_width(int item, char const *t) { return os_text_width(OSF_MENU, l
 static int installed(uint16_t *found, int n)
 {
     bool const q = PART_THERE(solve), fin = PART_THERE(apps);
-    if(!os_extras || (q && fin)) return n;
+    bool apps_gone = false;                     /* (and the rows that open an app whose part isn't there) */
+    for(int a = 0; app_missing && a < APP_COUNT; a++) apps_gone |= app_missing(a);
+    if(!os_extras || (q && fin && !apps_gone)) return n;
     int k = 0;
     for(int i = 0; i < n; i++) {
         int it = found[i], s = it - SCREEN0, r = it - HROW0;
         bool gone = it >= SOLVE0 && it < SOLVE0 + XS_N;
         if(s >= 0 && s < NSCREENS) { int d = screens[s].kind; gone = d == SC_FORM || d == SC_CALC || d == SC_EQN || d == SC_LINES || d == SC_TRIG || d == SC_AREA || d == SC_SOLVE; }
         else if(r >= 0 && r < hs_nrows) { int d = hs_rows[r].kind; gone = d == HS_XDIST || d == HS_XEQ || d == HS_FORM || d == HS_FMENU || d == HS_FREEBODY || d == HS_CALCF; }
-        gone = (gone && !q) || (r >= 0 && r < hs_nrows && hs_rows[r].kind == HS_FIN && !fin);
+        gone = (gone && !q) || (r >= 0 && r < hs_nrows && ((hs_rows[r].kind == HS_FIN && !fin) || (hs_rows[r].kind == HS_APP && app_missing && app_missing(hs_rows[r].a))));
         if(!gone) found[k++] = (uint16_t)it;
     }
     return k;

@@ -20,7 +20,7 @@ cg100_addin(TARGET eact FILE "EACT.g3a" NAME "eActivity" ROM 3 ROM_K 2020
   HEAP catalog
   # The parts (docs/ARCHITECTURE.md) are linked with one add-in and fit no other, so CG100+'s are of no use here: eActivity has
   # its own, all in one file beside it. Each is read from there when a strip first needs it
-  PARTS CGEACT.CGP=solve,formula,cas,qbig,furth,bio,chem,phys,gcse,cs,disc,apps,probsim,rfs,rfn,rfl,docs,casapp,nview
+  PARTS .CGEACT.CGP=solve,formula,cas,qbig,furth,bio,chem,phys,gcse,cs,disc,apps,probsim,rfs,rfn,rfl,docs,casapp,nview
   PARTS_NOTE parts-info.json
   PART_TABLES sci_chem sci_bio sci_phys sci_gcse xf_forms
   SOURCES src/main.c ${EACT_SOURCES} "${CGOS}/unlz.S" "${CGOS}/softdf.S")

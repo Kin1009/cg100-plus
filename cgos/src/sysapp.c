@@ -1495,6 +1495,8 @@ static void draw_cg(void)
             drect(FR_X, FR_Y + y, FR_X + list_end(cg_n > VIS), FR_Y + y + 23, OS_BLACK);
             theme_sel_rect(FR_X, FR_Y + y, FR_X + list_end(cg_n > VIS), FR_Y + y + 23);
         }
+        /* + on: what's in a part that isn't installed is grey (its row's OK says so) */
+        if(((r->kind == CK_BACK || r->kind == CK_BACKS) && !PART_THERE(docs)) || (r->item == SI_CASHOME && r->kind == CK_TOG && !PART_THERE(casapp))) fg = OS_OFF_INK(hl);
         os_text(FR_X + 8, FR_Y + y, OSF_MATH, fg, r->name);     /* (x 8: Display Settings' rows) */
         if(r->kind == CK_PAGE) { chevron(y, fg); continue; }
         if(r->kind == CK_TOG || r->kind == CK_FULL) {

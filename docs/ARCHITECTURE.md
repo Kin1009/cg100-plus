@@ -25,6 +25,15 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGGIAC.CGP` | giac: exact answers for what CG100+'s own maths can't do. 3 MB, so only with the 15 MB storage unlock | `CGMATHS.CGP` |
 | `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP`, `CGLANGVI.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 
+**Names.** On the calculator a part is `.CGMATHS.CGP`, with a dot, so Memory's Hide Hidden Files hides it; the tables here leave the dot
+out. Every file CG100+ reads this way (parts, languages, notes, giac, eActivity's `.CGEACT.CGP`) may still have its old name without the dot:
+`part_path` (`parts.c`) takes, of the two, the one with the right mark at 0x10, else whichever is there. On a computer these files are hidden too,
+and a shell's `*.CGP` does not match them.
+
+**When a file is missing** (+ on), what needs it is grey: HOME's cells of Python, Financial, Geometry, Prob Sim, Question and CAS, the rows of
+the Tools menus and of Equation and Distribution that open Question's solver, and Background in System > CG100+. Pressing one says why. Subject
+cells, searches and the Catalog leave it out. HOME looks for the files again after Memory and after a computer.
+
 There is **one build**. People differ only in which parts are on their calculator (below), and in the subjects they take. giac is a part too, but
 not made like the others: "giac", below.
 

@@ -151,7 +151,7 @@ if want('good') or want('AC') or want('battery') or want('cable'):
 
 # (its storage is the 4.7 MB one, and all the parts don't fit in it: with too little left Calculate can't keep its history, an error that the
 # self-test tells. So twice, each time without other parts; those that are still being made stay out, as in an installer: parts-info.json, "listed")
-OUT_200 = {'200': {'CGFURTH.CGP'}, '200b': {'CGDOCS.CGP', 'CGCAS.CGP', 'CGGCSE.CGP'}}
+OUT_200 = {'200': {'.CGFURTH.CGP'}, '200b': {'.CGDOCS.CGP', '.CGCAS.CGP', '.CGGCSE.CGP'}}
 
 
 def on_200(name):
@@ -164,7 +164,7 @@ def on_200(name):
 
 def some_parts():
     d = tmp('parts')
-    st = user(G3A, parts=['put=%s:%s' % f for f in partfiles.of(G3A) if f[1] != 'CGPHYS.CGP'] + ['put=%s:CGGIAC.CGP' % partfiles.GIAC_FILE])
+    st = user(G3A, parts=['put=%s:%s' % f for f in partfiles.of(G3A) if f[1] != '.CGPHYS.CGP'] + ['put=%s:.CGGIAC.CGP' % partfiles.GIAC_FILE])
     return drv(st, START + TO_LOG(d))
 
 

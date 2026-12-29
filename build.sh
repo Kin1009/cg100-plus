@@ -45,15 +45,15 @@ fxsdk build-cg "$@"
 python3 ../tools/cgcache.py save "$(basename "$PWD")" "$PWD/build-cg/lto"
 # V200CORE: the add-in's parts, files of their own beside it (docs/ARCHITECTURE.md), and what they are for whoever sends them
 giac=; [ -z "${CG_WITH_GIAC:-}" ] || [ -n "${CG_NO_GIAC:-}" ] || giac=1       # giac only when asked for: CG_WITH_GIAC=1 ./build.sh cgos
-for f in ./*.CGP; do [ -n "$giac" ] && [ "$f" = ./CGGIAC.CGP ] || rm -f "$f"; done
+for f in ./*.CGP ./.*.CGP; do [ -n "$giac" ] && [ "$f" = ./.CGGIAC.CGP ] || rm -f "$f"; done       # (.*: they are hidden files)
 rm -f parts.json
 if [ -f build-cg/parts/parts.json ]; then
-    cp build-cg/parts/*.CGP .
+    cp build-cg/parts/.*.CGP .
     # V200GIAC: and the one that is no piece of this link: only with CG_WITH_GIAC=1 (tools/build-giac.sh)
     [ ! -d giac ] || [ -z "$giac" ] || CG_TOOLCHAIN=$TC CG_GIAC_OPTIONAL=0 ../tools/build-giac.sh
     # V200LANGTEXT: and CG100+'s own words in the OS's other languages
     [ ! -d lang ] || python3 tools/langpack.py .
     python3 ../lib/partsjson.py build-cg/parts/parts.json "$(grep -l "CGSET:$(sed -n 's/.*"set": "\([0-9a-f]*\)".*/\1/p' build-cg/parts/parts.json)" ./*.g3a | head -1 | cut -c3-)" "$id" parts.json
-    ls -la ./*.CGP
+    ls -la ./.*.CGP
 fi
 ls -la *.g3a
