@@ -151,6 +151,7 @@ stattest 0 0 0 image
 stattest2 6 144 9 image
 statvartest 84 0 1
 stdformtest 16 0 1
+tabcolourtest 54 0 1
 tailtest 25 0 1
 theme2test 528 0 44 counter
 theme3test 144 0 3

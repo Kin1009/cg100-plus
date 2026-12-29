@@ -39,6 +39,7 @@ void conic_mask_shadow(int m, int dx, int dy);              /* its white shadow,
 bool conic_open(void);                                       /* the pictures inflated (Dyna Graph has them too) */
 void conic_close(void);
 void conic_tabs2(int lit, char const *a, char const *b);     /* two tabs: these names, or the bar as it is */
+void conic_tab_words(int lit, char const *a, char const *b);      /* these names over a bar's own, tab lit (0, 1) the white one: any of the OS's */
 void conic_pill(int x, int y, int w, char const *t, bool lit);
 void conic_value_draw(double v, int x, int y, uint16_t fg);
 void conic_cell_show(value_t v, bool edit, expr_t *e);
