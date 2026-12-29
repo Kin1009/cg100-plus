@@ -71,6 +71,7 @@ FIT_OK = {                          # looked at: they touch what they may (the f
     'Circle', '(none)', '(x-axis)', 'From=', 'Backlight:', 'Next', 'Start', 'Param', 'cos \\xe6G', 'CROSS X', '(not needed)', '.', 'Equation'}
 LEFT_OK = re.compile(r'^Great Sage by ')     # (a theme's name and who drew it)
 VI_OK = {'Method:', 'Sum S\\xe5\\xde', 'To=', 'r from', '42', '=', '\\x9c'}      # Vietnamese, looked at: a form's top row, cut off under its title
+GRAPH_VI = re.compile(r'^PT\d:')     # (a graph's own label, over its graph as English's "Eq1:" is)
 ENGLISH = set('the and for with from not are that which there than so by more its to each because both they has have or cannot must between '
               'without most least only if when where how at then into out you your one two first second below above no yes'.split())
 THEIRS = {'fr': {'or', 'if', 'a', 'plus', 'second', 'est'}, 'es': {'no', 'a', 'me'}, 'pt': {'no', 'a', 'as', 'se', 'for'}, 'it': {'no', 'a', 'me'},
@@ -104,7 +105,7 @@ for l in LANGS:
         eng = {(x[0].split()[0], x[1]) for x in walks[i, 'en'][1]}
         for x in f:
             kind, _, y = x[0].split()[:3]
-            if (kind, x[1]) not in eng and x[1] not in (FIT_OK | VI_OK if l == 'vi' else FIT_OK) and int(y) < 196: fit.add('%s (%s) %s' % (x[2], kind, routes[i][1][-60:]))
+            if (kind, x[1]) not in eng and x[1] not in (FIT_OK | VI_OK if l == 'vi' else FIT_OK) and int(y) < 196 and not (l == 'vi' and GRAPH_VI.match(x[1])): fit.add('%s (%s) %s' % (x[2], kind, routes[i][1][-60:]))
         for t in m:
             w = re.findall(r"[A-Za-z']+", re.sub(r'\\xe[567](\\x..|.)', 'a', t))
             if len(w) > 1 and any((x.islower() or x.istitle()) and x.lower() in ENGLISH - THEIRS[l] for x in w) and not LEFT_OK.search(t): left[t] += 1
