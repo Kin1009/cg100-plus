@@ -318,14 +318,14 @@ static void header(void)
 static void legend_vn(void)
 {
     static struct { int16_t x, y, w, h; uint16_t col; char const *word; int16_t ty; } const at[] = {
-        { 182, 42, 34, 9, 0xc618, "Solid (state)", 41 }, { 230, 42, 45, 9, 0x9e9f, "Liquid", 41 }, { 290, 42, 26, 9, 0xffe0, "Gas", 41 },
+        { 182, 42, 34, 9, 0xc618, "Solid (state)", 40 }, { 230, 42, 45, 9, 0x9e9f, "Liquid", 40 }, { 290, 42, 26, 9, 0xffe0, "Gas", 40 },
         { 184, 57, 39, 9, 0xffff, "Metal", 56 }, { 184, 69, 76, 10, 0xffff, "Non-Metal", 68 },
         { 14, 146, 66, 18, 0x4632, "Lanthanoids", 148 }, { 14, 166, 66, 11, 0x9c7f, "Actinoids", 165 },
     };
-    for(int i = 0; i < (int)(sizeof at / sizeof *at); i++) {
-        drect(FR_X + at[i].x, FR_Y + at[i].y, FR_X + at[i].x + at[i].w - 1, FR_Y + at[i].y + at[i].h - 1, OS_BLACK);
-        os_text(FR_X + at[i].x, FR_Y + at[i].ty, OSF_SMALL, at[i].col, TR(at[i].word));
-    }
+    /* every word's place cleared first: a word's room reaches into the next one's */
+    int const n = (int)(sizeof at / sizeof *at);
+    for(int i = 0; i < n; i++) drect(FR_X + at[i].x, FR_Y + at[i].y, FR_X + at[i].x + at[i].w - 1, FR_Y + at[i].y + at[i].h - 1, OS_BLACK);
+    for(int i = 0; i < n; i++) os_text(FR_X + at[i].x, FR_Y + at[i].ty, OSF_SMALL, at[i].col, TR(at[i].word));
 }
 
 static void draw_table(void)
