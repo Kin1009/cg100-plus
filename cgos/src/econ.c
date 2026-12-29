@@ -12,6 +12,7 @@
 #include "csvio.h"
 #include "econ_fs.h"
 #include "econ_link.h"
+#include "eqapp.h"
 #include "eval.h"
 #include "gt.h"
 #include "lang.h"
@@ -349,42 +350,16 @@ static void begin(char const *hint)
 {
     os_clear();
     os_status(&img_status_list);
-    bar(28, 0, FR_W - 1, 23, OS_BLACK);
+    bar(28, 0, FR_W - 1, 22, OS_BLACK);
     if(hint) put(at_mid_x(40), 3, OSF_MENU, OS_WHITE, hint);
 }
 
-/* "|<-" and "->|", the ends of the tab bar */
-static void tab_arrow(int x, int y, bool right)
-{
-    bar(right ? x + 12 : x, y, right ? x + 13 : x + 1, y + 10, OS_WHITE);
-    int tip = right ? x + 10 : x + 3, d = right ? -1 : 1;
-    bar(x + 3, y + 5, x + 10, y + 6, OS_WHITE);
-    for(int i = 0; i < 4; i++) { px(tip + d * i, y + 5 - i, OS_WHITE); px(tip + d * (i + 1), y + 5 - i, OS_WHITE);
-                                 px(tip + d * i, y + 6 + i, OS_WHITE); px(tip + d * (i + 1), y + 6 + i, OS_WHITE); }
-}
-
-/* Preparation | Analysis, the one shown white */
+/* Preparation | Analysis, the one shown lit: the OS's own bar. (A bar drawn here had white gaps: the themes, which look for a black bar with a
+   white tab, lit the wrong tab) */
 static void tabs(int which)
 {
-    int top = at_bottom(192), end = at_bottom(212), mid = at_mid_x(192), right = at_right(356);
-    bar(0, top - 1, FR_W - 1, FR_H - 1, OS_WHITE);
-    bar(2, top, 29, end, OS_BLACK);
-    tab_arrow(9, top + 5, false);
-    bar(right, top, at_right(381), end, OS_BLACK);
-    tab_arrow(right + 6, top + 5, true);
-    /* the tab not shown is black; the shown one has its lower corners round */
-    bar(which ? 32 : mid, top, which ? mid - 1 : right - 3, end, OS_BLACK);
-    static uint8_t const in[6] = { 6, 4, 2, 1, 1, 0 };
-    for(int i = 0; i < 6; i++) {
-        int y = end - i;
-        for(int k = 0; k < in[i]; k++) {
-            if(which) { px(32 + k, y, OS_WHITE); px(mid - 1 - k, y, OS_WHITE); }
-            else { px(mid + k, y, OS_WHITE); px(right - 3 - k, y, OS_WHITE); }
-        }
-    }
-    int a = (32 + mid) / 2, b = (mid + right) / 2;
-    put_mid(a, top + 2, OSF_MENU, which ? OS_WHITE : OS_BLACK, TR("Preparation"));
-    put_mid(b, top + 2, OSF_MENU, which ? OS_BLACK : OS_WHITE, TR("Analysis"));
+    eq_tab_bar(which ? TB_RESULT : TB_EDITOR);
+    conic_tab_words(which, "Preparation", "Analysis");
 }
 
 static void chevron(int x, int y, uint16_t c)

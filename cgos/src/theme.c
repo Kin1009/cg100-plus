@@ -1505,10 +1505,11 @@ static void frame_bars(int *nselp)
     }
     if(!no_tabs && (dimmed || tabs_told ? dim_black(t0, t1) : mostly_black(t0, t1))) {
         bar1_y0 = t0; bar1_y1 = t1;
-        /* THEME2: the active tab is the white one; its top rows are white all across.
+        /* THEME2: the active tab is the white one; its top rows are white all across: the second is above every letter
+           (the third has the top of an accent on an accent, "Số ẩn": the tab ended there).
            V103THEME: never a popup's panel over the bar */
         tab_x0 = tab_x1 = -1;
-        int sy = t0 + 2, best = 0;
+        int sy = t0 + 1, best = 0;
         /* (a popup over the tab bar's top: a row under the tab's name, whose letters would cut the tab up) */
         for(int k = 0; k < popn; k++)
             if(popr[k][1] <= sy && popr[k][3] >= sy && popr[k][3] < t1 - 2) sy = t1 - 2;
