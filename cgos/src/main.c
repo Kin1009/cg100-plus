@@ -58,8 +58,6 @@ int main(void)
                                  at in the first quiet second (V200SNAP) */
     settings_power_apply();   /* CLK1: Power Mode (Normal: the OS's clock, never touched) */
     assets_unpack();          /* big images, LZ-packed in packed_assets.c */
-    if(!st_on && backlight_init() && os_backlight > 0) backlight_set(os_backlight);
-    if(!st_on) batt_start();             /* BAT2: the battery level, before the first screen (batt.c) */
     home_addins_load();         /* HOME's add-in cells, in the loader's order (home.c) */
     if(!apart && backlight_init() && os_backlight > 0) backlight_set(os_backlight);
     if(!apart) batt_start();             /* BAT2: the battery level, before the first screen (batt.c) */
