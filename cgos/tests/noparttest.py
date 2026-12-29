@@ -123,6 +123,7 @@ def ink(keys, no, **env):
     r = run(keys, no, **env)['img']
     return r, run(keys, '', **env)['img']
 for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometry and Financial', 'HOME DOWN DOWN DOWN DOWN', APP2), ('Prob Sim', 'HOME DOWN DOWN DOWN DOWN DOWN', 'probsim'),
+                       ('E-CON5', 'HOME DOWN DOWN DOWN DOWN DOWN RIGHT', 'econ'),
                        ('Question', 'HOME', MATHS), ("Equation's forms", 'HOME 2 DOWN DOWN DOWN', MATHS), ("Calculate's Tools", 'HOME 1 TOOLS DOWN DOWN DOWN DOWN DOWN', MATHS)):
     a, b = ink(keys, no)
     check('%s: grey without its part' % what, a != b)

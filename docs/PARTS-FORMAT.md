@@ -110,6 +110,7 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGPROB.CGP | Prob Sim | 33 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
+| CGECON.CGP | E-CON5 sensors | 15 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
 | CGUNITS.CGP | Units | 21 | | | no | yes |
@@ -164,6 +165,7 @@ are still in the language, and choosing it in System > Language says which file 
 - v210de (for 2.1): CGDIFF.CGP, Slope Field, is new. The format is the same. It writes no file of its own.
 - v210units (for 2.1): CGUNITS.CGP, Units in Calculate, is new. The format did not change.
 - After 2.1: CGPROB.CGP, Prob Sim, is new: it was in the core. An update that leaves it out leaves HOME's Prob Sim saying that it isn't installed. The format did not change.
+- After 2.1: CGECON.CGP, the E-CON5 app, is new. Without it HOME's E-CON5 is grey. The format did not change.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.

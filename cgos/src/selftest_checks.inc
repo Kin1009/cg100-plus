@@ -103,5 +103,6 @@
 { "Check My Working", 0, "SHIFT CATALOG \"check.my @ OK @ XTT SQUARE EXE 2 XTT EXE NEXTTAB @" },
 { "Practise", 0, "SHIFT CATALOG \"practise @ OK @ DOWN*2 @" },
 { "CAS", 0, "\"j UP OK UP OK @ HOME SHIFT CATALOG \"cas OK @ FRAC 1 DOWN 3 RIGHT PLUS FRAC 1 DOWN 6 EXE @ TOOLS @ 6 @ 1 \"sum EXE @" },
+{ "E-CON5", 0, "SHIFT CATALOG \"sensor @ OK @ DOWN OK @" },
 { "Show Me", 0, "SHIFT CATALOG \"show.me @ OK @ OK @" },
 { "Every app, twice", 0, "1 HOME 0 BACK 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 9 HOME \"a HOME \"b HOME \"c HOME \"d HOME \"e HOME \"f HOME \"g HOME \"h HOME \"i HOME \"j HOME @ 1 HOME 2 HOME 3 HOME 4 HOME 5 HOME 6 HOME 7 HOME 8 HOME 9 HOME \"a HOME \"b HOME \"c HOME \"d HOME \"e HOME \"f HOME \"g HOME \"h HOME \"i HOME \"j HOME @" },

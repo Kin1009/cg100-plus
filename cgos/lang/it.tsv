@@ -23111,3 +23111,81 @@ C++ Programming	Programmazione C++
 Top Bar	Barra in alto
 Auto-Hide	Nascondi auto
 See-Through	Trasparente
+Voltage (V)	Tensione (V)
+Off	No
+New Sensor	Nuovo sensore
+Sensor	Sensore
+Name	Nome
+Unit	Unità
+2-Point Calibration	Taratura 2 punti
+Save	Salva
+Use x only	Usa solo x
+Point 1: value there	Punto 1: il valore
+Point 2: value there	Punto 2: il valore
+must differ	devono differire
+Other	Altra
+Type a name first	Scrivi prima un nome
+Type f(x) first	Scrivi prima f(x)
+Overwrite?	Sovrascrivere?
+Can't save	Impossibile salvare
+Check the name and storage	Controlla nome e memoria
+Min %s   Max %s   Mean %s	Min %s   Max %s   Media %s
+Tools	Strumenti
+Save CSV	Salva CSV
+Store in Lists	Salva in liste
+Complete!	Completato!
+Yes	Sì
+No	No
+[AC] Stop	[AC] Ferma
+Capturing	Acquisizione
+See TOOLS: Wiring	Vedi TOOLS: Cablaggio
+Too fast for the box	Troppo veloce per la scatola
+Use a longer time	Usa più tempo
+The box said no	La scatola ha rifiutato
+Connection lost	Connessione persa
+Sample %d of %d	Campione %d di %d
+Manual Capture	Acquisizione manuale
+Samples taken: %d	Campioni presi: %d
+[EXE] Take one   [BACK] Done	[EXE] Misura   [BACK] Fine
+Start Capture	Avvia acquisizione
+not on the box	non nella scatola
+Samples	Campioni
+Time (s)	Tempo (s)
+Trigger	Trigger
+Graph and Table	Grafico e tabella
+Edit Sensor	Modifica sensore
+Delete Sensor	Elimina sensore
+Zero Channel	Azzera canale
+Wiring	Cablaggio
+No sensors yet	Nessun sensore
+Delete?	Eliminare?
+No value to zero	Nessun valore da azzerare
+Samples [1~999]	Campioni [1~999]
+Time in seconds [0.001~3600]	Tempo in s [0.001~3600]
+First list [1~23]	Prima lista [1~23]
+Measure the calculator's	Misura prima il TX
+TX first: 3.3 V at most.	: al massimo 3.3 V.
+2.5 mm plug:	Spina da 2.5 mm:
+Sleeve: GND	Guaina: GND
+Ring: calculator sends,	Anello: la calc. invia,
+  1k to the box's RX	  1k al RX della scatola
+Tip: calculator listens,	Punta: la calc. riceve,
+  1k to the box's TX	  1k al TX della scatola
+Connected	Connesso
+x=%s gives %s %s	x=%s dà %s %s
+f(x)=   (x: the value read)	f(x)=   (x: il valore letto)
+Point 1: x read	Punto 1: x letto
+Point 2: x read	Punto 2: x letto
+The two readings	Le due letture
+The trigger's channel	Il canale del trigger
+is off	è spento
+Waiting for CH%d to rise to %s	Attendo che CH%d salga a %s
+Waiting for CH%d to fall to %s	Attendo che CH%d scenda a %s
+CH%d rises to %s	CH%d sale a %s
+CH%d falls to %s	CH%d scende a %s
+CH%d rises	CH%d sale
+CH%d falls	CH%d scende
+Channel Number	Numero del canale
+Box channel [0~9999]	Canale scatola [0~9999]
+Level (value read)	Livello (valore letto)
+Pins: 0 to 3.3 V only	Pin: solo 0 a 3.3 V
