@@ -86,7 +86,7 @@ def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w
 def calls(o):                           # when a watched function was called (the emulator can stop twice at one call, a slice of 1 ms apart)
     t = sorted({float(t) for t in re.findall(r'^BP \w+ ([\d.]+) ', o, re.M)})
     return [x for i, x in enumerate(t) if not i or x - t[i - 1] > 1.5]
-AHEAD = {n for n, f in packs if f in ('.CGCASIO.CGP', '.CGAPPS.CGP', '.CGFORMS.CGP')}      # HOME opens these while it waits for a key (parts_ahead; packcoreemutest.py is about it)
+AHEAD = {n for n, f in packs if f in ('CGCASIO.CGP', 'CGAPPS.CGP', 'CGFORMS.CGP')}      # HOME opens these while it waits for a key (parts_ahead; packcoreemutest.py is about it)
 def opened(v): return {n for (n, _), x in zip(packs, v) if x} - AHEAD
 def why(v, n): return v >> 8 * (len(packs) - 1 - [p for p, _ in packs].index(n)) & 255
 # (how the test knows that a script ran, and ran right: 'right' ends in an error if the sum is wrong, 'wrong' if it is right)
