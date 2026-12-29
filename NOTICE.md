@@ -10,6 +10,8 @@ source as built: [khicas-cg100](https://github.com/PointOfPressure/khicas-cg100)
 
 Exceptions:
 - `cgos/mpy/` is MicroPython 1.9.4 (MIT, `cgos/mpy/LICENSE`) with changes (`cgos/mpy/CHANGES`), the interpreter of the Python app.
+- `cgos/src/boot_geom.h` (the start's wordmark) is made by `cgos/tools/mkboot.py` from Michroma, Copyright 2011 The Michroma Project Authors
+  (https://github.com/googlefonts/Michroma-font), SIL Open Font License 1.1 (`docs/licences/Michroma-OFL.txt`).
 - `cgos/mpy129/` is MicroPython 1.29.0 (MIT, `cgos/mpy129/LICENSE`) with changes (`cgos/mpy129/CHANGES`), the interpreter of the Python app
   with the + on; the port to CG100+ (its files, clock and `open()`) is by Kin.
 - `cgos/assets/` holds reproductions of CASIO's OS artwork (HOME icons, tabs, status bar pieces), and many files under

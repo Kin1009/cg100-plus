@@ -5,6 +5,7 @@
    Reached from Calculate's and HOME's TOOLS, SHIFT TOOLS in Calculate, System > CG100+ and the search.
    In a part: UP / DOWN a row, PGUP / PGDOWN a page, LEFT / RIGHT the part before / after. */
 #include "os.h"
+#include "topbar.h"
 #include "lang.h"
 #include "osfont.h"
 #include "catalog.h"
@@ -215,15 +216,17 @@ static void draw(void)
     int const shown_ = shown();
     os_clear();
     os_status(ev_angle == ANGLE_DEG ? &img_calc_status_deg : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);     /* V110FIXES: it said Rad in Degree */
-    for(int k = 0, y = TOP; k < nrows - top && page_row(y, PITCH, TOP, TO_PAGE); k++, y += PITCH, page_row_end()) {
+    int const up = bar_open(TOP, (uint32_t)top, BAR_PAGE) ? top < 2 ? top : 2 : 0;       /* V220TOPBAR */
+    for(int k = -up, y = TOP - up * PITCH; k < nrows - top && page_row(y, PITCH, TOP, TO_PAGE); k++, y += PITCH, page_row_end()) {
         hline_t const *r = &rows[top + k];
         if(r->style == H_HEAD) {
             rt_text(FR_X + LEFT_X, FR_Y + y - !rt_sized(), 0x001f, r->t, rt_sized());
-            if(k > 0)                           /* a dotted rule over a heading */
+            if(top + k > 0 && k != 0)           /* a dotted rule over a heading */
                 for(int x = LEFT_X; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + y - 2) + FR_X + x] = OS_BLACK;
         }
         else rt_text(FR_X + LEFT_X + INDENT + (r->style == H_MORE ? INDENT : 0), FR_Y + y - !rt_sized(), OS_BLACK, r->t, false);
     }
+    bar_close();
     /* the scrollbar, as Calculate's */
     int y0 = 24, y1 = FR_H - 3, track = y1 - y0 + 1;
     if(nrows > shown_) {

@@ -105,8 +105,11 @@ extern int gt_gw;                  /* GT4: the window's columns: GW, or the left
    window's either way. */
 #define PX0 (os_full_screen ? 0 : GX0)
 #define PX1 (os_full_screen ? FR_W - 1 : GX1)
-#define PY0 (os_full_screen ? 23 : GY0)
-#define PY1 (os_full_screen ? FR_H - 1 : GY1)
+/* V220TOPBAR: gt_band: what would be over the plot, the rows under a see-through top bar, is being drawn (gt_graph.c, band_draw) */
+extern bool gt_band;
+#define PLOT_Y0 (os_full_screen ? 23 : GY0)
+#define PY0 (gt_band ? 0 : PLOT_Y0)
+#define PY1 (gt_band ? PLOT_Y0 - 1 : os_full_screen ? FR_H - 1 : GY1)
 /* Curves and pointers go in steps of 3 columns from GX0: the first and last
    sample that cover the plot, and the pointer's first and last column */
 #define CX0 (os_full_screen ? GX0 - 9 : GX0)
@@ -202,7 +205,8 @@ void gt_eq_forget(void);
 double gt_eq_f(char const *l, char const *r, double x, double y, bool *ok);         /* V1GRAPH: a row drawn could not be read (Syntax ERROR, then the Function tab) */        /* V1GRAPH: the last Graph Solve said Not Found (the Function tab comes next) */
 double gt_clean(double v, double span);    /* V1GRAPH: v to 12 digits of span (a column's x as the OS's decimals give it) */
 /* gt_sketch.c: Sketch and Modify */
-void gt_sketch_draw(void);          /* what has been sketched, over the graph */
+void gt_sketch_draw(void);
+bool gt_sketch_any(void);          /* what has been sketched, over the graph */
 void gt_sketch_clear(void);
 void gt_pointer_move(int k, int *col, int *row);     /* the arrows, and the number keys' nine places */
 bool gt_ask_x(char const *label, double *v, int first, void (*under)(void));
@@ -215,7 +219,7 @@ bool gt_moves(int i);                  /* V110SLIDER: a y= graph on with a lette
 bool gt_memo(bool on);                 /* V110SLIDER: gt_eval keeps the formula's text (as a curve does); the old setting back */
 extern value_t gt_vars_spare[26];   /* V110SLIDER: scratch copy of ev_vars (gt_graph.c), for one call at a time */
 bool gt_has_letters(int i);
-void gt_close_brackets(expr_t *e);     /* gt_func.c: an entered row's open brackets closed at its end */
+void gt_close_brackets(expr_t *e);     /* math2d.c: an entered row's open brackets closed at its end */
 void gt_fn_copy(int from, int to);     /* gt_func.c: into an unused function memory */
 extern gt_modify_t gt_modify;
 void gt_set_var(int v, double d);

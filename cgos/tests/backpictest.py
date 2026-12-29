@@ -55,7 +55,7 @@ def summed(px):
     return a ^ (b << 7) & 0xffffffff
 def bgp(px, name=b'x.png'): return struct.pack('<III52s', 0x43474250, summed(px), 1, name) + struct.pack('<%dH' % len(px), *px)
 
-ROUTE = 'TAN DOWN DOWN DOWN DOWN OK UP UP'       # System > Display Settings > Background, above Top Bar; with a picture on that is Picture Level
+ROUTE = 'TAN DOWN DOWN DOWN DOWN OK UP'       # System > Display Settings > Background, the last row; with a picture on that is Picture Level
 ON = ROUTE + ' UP'                               # ... and this is Background
 colours = Image.new('RGB', (W, H))
 colours.putdata([(x * 255 // (W - 1), y * 255 // (H - 1), (x + y) * 5 & 255) for y in range(H) for x in range(W)])
@@ -116,8 +116,7 @@ run(ROUTE + ' OK DOWN OK', SIM_STORE=st, SIM_THEME='1')
 check('...and on again: still Strong', run(calc, SIM_STORE=st, SIM_THEME='1')[1] == frames['Strong'])
 
 #  ... kept in CG100P.CFG's third part (settings.c, cfg3_t)
-def part_sum(b):
-    s = 0x5a
+def part_sum(b, s=0x5a):
     for x in b: s = (s * 31 + x) & 0xffffffff
     return struct.pack('<I', s)
 def with_cfg(name, b):
@@ -127,15 +126,15 @@ def with_cfg(name, b):
     return run(calc, SIM_STORE=d, SIM_THEME='1'), d
 good = bgp(want)
 cfg = open(os.path.join(st, 'CG100P.CFG'), 'rb').read()
-check('the file: 128 bytes as before, then a part of its own', len(cfg) == 144 and cfg[139] >= 1 and cfg[128] == 5 and cfg[124:128] == part_sum(cfg[96:124]) and cfg[140:] == part_sum(cfg[128:140]), cfg[96:].hex())
+check('the file: 128 bytes as before, then a part of its own', len(cfg) == 168 and cfg[160] >= 7 and cfg[134] == 5 and cfg[124:128] == part_sum(cfg[96:124]) and cfg[164:] == part_sum(cfg[128:161], 0x5b), cfg[96:].hex())
 check('... its second copy the same', open(os.path.join(st, 'CG100P.CF2'), 'rb').read() == cfg)
 check('... read again: Strong', with_cfg('cfg3', cfg)[0][1] == frames['Strong'])
-for n, b in (('from before it', cfg[:128]), ('its third part cut short', cfg[:140]), ('its third part damaged', cfg[:128] + bytes([1]) + cfg[129:]), ('its third part with too many values', cfg[:139] + bytes([12]) + part_sum(cfg[128:139] + bytes([12])))):
+for n, b in (('from before it', cfg[:128]), ('its third part cut short', cfg[:164]), ('its third part damaged', cfg[:134] + bytes([1]) + cfg[135:]), ('its third part with too many values', cfg[:160] + bytes([33, 0, 0, 0]) + part_sum(cfg[128:160] + bytes([33]), 0x5b))):
     r = with_cfg('cfg3_' + n.replace(' ', '_'), b)[0]
     check('... a file %s: no picture, nothing else lost' % n, r[0] == 0 and r[1] == plain)
 run(ON + ' OK UP OK', SIM_STORE=st, SIM_THEME='1')
 off = open(os.path.join(st, 'CG100P.CFG'), 'rb').read()
-check('... Off: still there, and Off', len(off) == 144 and off[128] == 4 and off[140:] == part_sum(off[128:140]), off[96:].hex())
+check('... Off: still there, and Off', len(off) == 168 and off[134] == 4 and off[164:] == part_sum(off[128:161], 0x5b), off[96:].hex())
 d = store('nopic')
 run('TAN DOWN DOWN DOWN DOWN OK DOWN OK DOWN OK HOME', SIM_STORE=d, SIM_THEME='1')
 check('... no picture chosen yet: the file is as long as before', os.path.exists(os.path.join(d, 'CG100P.CFG')) and os.path.getsize(os.path.join(d, 'CG100P.CFG')) == 128)

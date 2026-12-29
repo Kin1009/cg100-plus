@@ -5,6 +5,7 @@
    but PGUP puts the tab bar away. The numbers stay by the same corners of the box however it is turned. Trace steps
    along the View Window's grids. Only lines and planes have an intersection or a relationship. */
 #include "g3d.h"
+#include "topbar.h"
 #include "conic.h"
 #include "settings.h"
 #include "theme.h"
@@ -36,6 +37,7 @@ static int kept_stage;                  /* the points' stage it was drawn at */
 static bool settled;                    /* AC: what there is is enough */
 static bool no_room;                    /* V200G3DBOX: no memory for the picture: the tab is left with a message, not with an empty box */
 static int kept_theme = -1;
+static int kept_top;                    /* V220TOPBAR: its first row */
 static bool kept_smooth;                /* V200SMOOTH: Graph Lines as it was */
 #define PAGE (sizeof(uint16_t) * DWIDTH * DHEIGHT)
 /* the window's six numbers as they are written, after the page: worked out once, not in every picture of a turn */
@@ -187,8 +189,10 @@ static void draw_plot(uint16_t *to, bool quick, bool (*step)(int, int))
     int stage = g3_points_stage();
     uint32_t two = (uint32_t)g3_page << 16 | g3_page;
     typedef uint32_t __attribute__((may_alias)) two_t;
-    two_t *p = (two_t *)(to + DWIDTH * (FR_Y + 23)), *end = (two_t *)(to + DWIDTH * (FR_Y + FR_H));     /* (DWIDTH is a multiple of 4) */
-    if(to == gint_vram) drect(FR_X, FR_Y + 23, FR_X + FR_W - 1, FR_Y + FR_H - 1, g3_page);
+    int const top = to == gint_vram ? PAGE_TOP : bar_sees() ? 0 : 23;    /* V220TOPBAR: the plot goes on under a see-through bar */
+    g3_top = top ? PLOT_Y0 : 0;
+    two_t *p = (two_t *)(to + DWIDTH * (FR_Y + top)), *end = (two_t *)(to + DWIDTH * (FR_Y + FR_H));     /* (DWIDTH is a multiple of 4) */
+    if(to == gint_vram) drect(FR_X, FR_Y + top, FR_X + FR_W - 1, FR_Y + FR_H - 1, g3_page);
     else for(; p < end; p += 6) p[0] = p[1] = p[2] = p[3] = p[4] = p[5] = two;
     bool whole = g3_render(to, quick, step);
     if(raw) no_room = g3_no_room;
@@ -197,6 +201,7 @@ static void draw_plot(uint16_t *to, bool quick, bool (*step)(int, int))
     kept_stage = stage;
     kept_theme = theme_cur;
     kept_smooth = ln_smooth();
+    kept_top = top;
 }
 /* the plot drawn before it is shown (g3_make, whose bar counts it); false: stopped */
 bool g3_plot(bool quick, bool (*step)(int, int))
@@ -212,11 +217,12 @@ static bool awake(int done, int of) { (void)done; (void)of; key_fresh_down(); re
 static void picture(void)
 {
     if(!kept) { kept = part_malloc(PAGE + 6 * sizeof(num_t)); stale(); }
-    if(kept_theme != theme_cur || kept_smooth != ln_smooth()) stale();
+    if(kept_theme != theme_cur || kept_smooth != ln_smooth() || (kept_top && bar_sees())) stale();
     if(raw && kept && kept_is == PLOT_NONE) draw_plot(kept, g3_in_steps(), awake);
     if(!again) os_clear();
     over_bar = over_edge = false;
-    if(raw && kept) for(int y = FR_Y + 23, end = FR_Y + (again && tabs ? TABS_ROW - 1 : FR_H); y < end; y++) memcpy(gint_vram + DWIDTH * y + FR_X, kept + DWIDTH * y + FR_X, FR_W * 2);
+    bar_open(23, (uint32_t)(g3_theta * 1024) * 31u ^ (uint32_t)(g3_phi * 1024) * 131071u ^ (uint32_t)g3_zoom << 20 ^ 1u << 31, BAR_PLOT | BAR_RAW);
+    if(raw && kept) for(int y = FR_Y + PAGE_TOP, end = FR_Y + (again && tabs ? TABS_ROW - 1 : FR_H); y < end; y++) memcpy(gint_vram + DWIDTH * y + FR_X, kept + DWIDTH * y + FR_X, FR_W * 2);
     else {
         g3_frame_only = !raw;
         draw_plot(gint_vram, false, NULL);
@@ -233,6 +239,7 @@ static void picture(void)
         if(sk[i].t[0]) os_text(FR_X + sk[i].x, FR_Y + sk[i].y, OSF_MENU, c, sk[i].t);
         else gt_dot3(sk[i].x, sk[i].y, c);
     }
+    bar_close();
     if(!theme_cur) return;
     if(raw && again) return;            /* (it is still named) */
     if(raw) { theme_raw_rect(FR_X, FR_Y + 23, FR_X + FR_W - 1, FR_Y + (tabs ? TABS_ROW - 2 : FR_H - 1)); return; }

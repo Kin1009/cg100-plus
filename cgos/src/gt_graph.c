@@ -10,6 +10,7 @@
    around it; labels, sketches and pointers go there too. G-Solve, Zoom and
    the View Window still work on the window alone. */
 #include "gt.h"
+#include "topbar.h"
 #include "letters.h"
 #include "theme.h"
 #include "settings.h"
@@ -115,7 +116,8 @@ bool gt_split_live;              /* V1APPS3: the half window's own tools (gt_spl
 static void plot(int x, int y, uint16_t c)
 {
     if(gt_split_live && x > GX0 + GT_SPLIT_W) return;      /* V1APPS3: not over the table */
-    if(x >= 0 && x < FR_W && y >= 23 && y < FR_H)
+    if(gt_band ? y < 0 || y > PY1 : y < 23) return;
+    if(x >= 0 && x < FR_W && y < FR_H)
         gint_vram[DWIDTH * (FR_Y + y) + FR_X + x] = c;
 }
 
@@ -125,7 +127,7 @@ static void line_dots(int x0, int y0, int x1, int y1, uint16_t c)
     int most = gt_split_live && GX0 + GT_SPLIT_W < FR_W ? GX0 + GT_SPLIT_W : FR_W - 1;
     if(x0 < 0) x0 = 0;
     if(x1 > most) x1 = most;
-    if(y0 < 23) y0 = 23;
+    if(y0 < PAGE_TOP) y0 = PAGE_TOP;
     if(y1 > FR_H - 1) y1 = FR_H - 1;
     for(int y = y0; y <= y1; y++) {
         uint16_t *to = gint_vram + DWIDTH * (FR_Y + y) + FR_X;
@@ -2521,6 +2523,66 @@ static void mod_curves(void)
         if(gt_moves(i)) { if(gt_yfn(i)) y_curve(i, gt_fcol(i), gt_fn[i].style); else other_curve(i); }
 }
 
+/* V220TOPBAR: the plot goes on under a see-through top bar: the same drawing once more, only its rows are the ones over the plot (PY0, PY1). Two
+   passes, not one taller plot: what is in the window is drawn by the same steps as ever and lands on the same pixels. Nothing that is counted or
+   kept for the window changes by it. over: what is drawn over the kept picture (a picked graph, the guides, a sketch...) */
+bool gt_band;
+static uint16_t *band_rows;             /* what is under the bar, of the kept picture */
+static bool band_has;
+static uint32_t band_place(void)
+{
+    double w[4] = { gt_xmin, gt_xmax, gt_ymin, gt_ymax };
+    return key_add(2166136261u, w, sizeof w) | 1;
+}
+static void band_kept(bool put)
+{
+    if(put) { if(band_has && band_rows) bar_rows_put(band_rows, band_place(), BAR_PLOT); return; }
+    if(!keep_on || !(band_rows || (band_rows = malloc(TOP_ROWS * DWIDTH * 2)))) { band_has = false; return; }
+    band_has = bar_rows_get(band_rows);
+}
+static void draw_graph_now(void);
+static void band_draw(bool over, bool mf)
+{
+    if(over && !mf && !gt_extra_draw && !gt_guide_on && gt_hilite < 0 && gt_hilite2 < 0 && !gt_sketch_any()) return;
+    if(!over) band_has = false;
+    if(split_draw || gt_split_live || gt_points_mode || work_halted() || !bar_sees()) return;
+    /* a thick line's lower half reaches into the window's first rows: they stay as the window's own pass left them */
+    enum { LAP = 4 };
+    uint16_t *const first = gint_vram + DWIDTH * (FR_Y + PLOT_Y0), *lap = malloc(LAP * DWIDTH * 2);
+    if(!lap) return;
+    memcpy(lap, first, LAP * DWIDTH * 2);
+    if(!bar_open(PLOT_Y0, band_place(), BAR_PLOT | (over ? BAR_MORE : 0))) { free(lap); return; }
+    value_t was[4];
+    uint32_t const wrote = eval_wrote, eq = eq_shown, shade = shade_shown;
+    int const axn = ax_n;
+    bool const ro = samp_ro, reused = samp_reused;
+    for(int i = 0; i < 4; i++) was[i] = ev_vars[plot_var[i]];
+    gt_band = samp_ro = true;
+    work_span_t const span = work_part(99, 100, 100);
+    if(!over) draw_graph_now();
+    else {
+        if(mf) mod_curves();
+        for(int i = 0; i < gt_nfn; i++)
+            if((i == gt_hilite || i == gt_hilite2) && gt_yfn(i)) {
+                lit_over = true;
+                y_curve(i, (uint16_t)~gt_fcol(gt_hilite), gt_fn[i].style);
+                lit_over = false;
+            }
+        if(gt_extra_draw) gt_extra_draw();
+        if(gt_guide_on) guides(gt_guide_x, gt_guide_y);
+        gt_sketch_draw();
+    }
+    work_whole(span);
+    gt_band = false;
+    samp_ro = ro; samp_reused = reused;
+    for(int i = 0; i < 4; i++) ev_vars[plot_var[i]] = was[i];
+    eval_wrote = wrote; eq_shown = eq; shade_shown = shade; ax_n = axn;
+    memcpy(first, lap, LAP * DWIDTH * 2);
+    free(lap);
+    bar_close();
+    if(!over) band_kept(false);
+}
+
 static int row_parts(int i) { return !gt_fn[i].on || m2_empty(gt_fn[i].e) ? 0 : gt_fn[i].type == GT_EQ ? 6 : gt_yfn(i) ? 2 * gt_members(i) : 2; }
 static uint32_t moved_key;
 static bool drawn;                  /* it wasn't the kept picture */
@@ -2532,7 +2594,8 @@ static void draw_graph_now(void)
     int rows = 0, parts = 0;
     work_span_t const whole = work_part(0, 1, 1);
     anim_view();                /* V200ANIMALL */
-    if(!mf && graph_kept()) goto over;
+    if(gt_band) goto band;
+    if(!mf && graph_kept()) { band_kept(true); goto over; }
     eval_wrote = 0;
     samp_key = content_key_tabs(true);     /* V1GRAPH: the values do not depend on the tab bar */
     if(samp_key != moved_key) { moved_free(); moved_key = samp_key; }
@@ -2541,11 +2604,13 @@ static void draw_graph_now(void)
     if(mf && keep_on && !OS_SLOW && kept && kept_key == mod_key()) {     /* V110SLIDER */
         memcpy(gint_vram, kept, sizeof(uint16_t) * DWIDTH * DHEIGHT);
         COST_ADD(COST_COPY, DWIDTH * DHEIGHT);
+        band_kept(true);
         goto moving;
     }
     os_clear();
     if(gt_status_draw) gt_status_draw();         /* V110CONIC: Conic Graphs' has no list mark */
     else os_status(&img_status_list);
+band:
     if(gt_under_draw) gt_under_draw();
     eq_shown = shade_shown = 0;
     ax_n = 0;
@@ -2561,7 +2626,7 @@ static void draw_graph_now(void)
     /* the values at the plot's edges (the window's own, or Full Screen's) */
     bool fs = os_full_screen;
     double vx0 = fs ? gt_col_x(PX0) : gt_xmin, vx1 = fs ? gt_col_x(PX1) : gt_xmax;
-    double vy0 = fs ? gt_row_y(PY1) : gt_ymin, vy1 = fs ? gt_row_y(PY0) : gt_ymax;
+    double vy0 = fs || gt_band ? gt_row_y(PY1) : gt_ymin, vy1 = fs || gt_band ? gt_row_y(PY0) : gt_ymax;
     /* the last row of the plot that is not under the tab bar */
     int seen = gt_no_tabs ? FR_H - 1 : TABS_ROW - 1;
     /* the cyan grid, when both scales' lines are well apart (measured: there
@@ -2585,14 +2650,14 @@ static void draw_graph_now(void)
     }
     /* axes and ticks */
     int ax = gt_sy(0), ay = gt_sx(0);
-    bool axes = gt_set.axes != GT_AXES_OFF, numbers = gt_set.axes == GT_AXES_SCALE && !gt_plain_axes;
+    bool axes = gt_set.axes != GT_AXES_OFF, numbers = gt_set.axes == GT_AXES_SCALE && !gt_plain_axes && !gt_band;
     bool xon = axes && ax >= PY0 && ax <= PY1, yon = axes && ay >= PX0 && ay <= PX1;
     if(xon) line_dots(gt_plain_axes && yon ? ay : PX0, ax, PX1, ax, OS_BLACK);     /* (measured: a bar graph's starts at the y axis) */
     if(yon) line_dots(ay, PY0, ay, PY1, OS_BLACK);
     /* (V110KEYS, measured: ticks less than a dot apart are a solid band) */
     bool solid_x = gt_xscl * kx < 1, solid_y = gt_yscl * ky < 1;
-    bool above = vy1 < 0 && !fs;        /* V110KEYS (measured): the axis above the window: its ticks along the top, no letters */
-    if(axes && !gt_plain_axes && gt_xscl > 0 && (xon || vy0 > 0 || above)) {
+    bool above = vy1 < 0 && !fs && !gt_band;        /* V110KEYS (measured): the axis above the window: its ticks along the top, no letters */
+    if(axes && !gt_plain_axes && gt_xscl > 0 && (xon || (vy0 > 0 && !gt_band) || above)) {
         /* (with the axis below the screen the ticks sit on the bottom edge) */
         int base = xon ? ax - 1 : above ? PY0 + 2 : PY1;
         for(int x = PX0; solid_x && x <= PX1; x++) for(int d = 0; d < 3; d++) plot(x, base - d, OS_BLACK);
@@ -2816,6 +2881,8 @@ static void draw_graph_now(void)
         gt_fn[i] = (func_t){ 0 };
         gt_nfn--;
     }
+    if(gt_band) return;
+    band_draw(false, false);
     if(mf) {
         if(keep_on && !OS_SLOW && (kept || (kept = malloc(sizeof(uint16_t) * DWIDTH * DHEIGHT)))) {
             memcpy(kept, gint_vram, sizeof(uint16_t) * DWIDTH * DHEIGHT);
@@ -2849,6 +2916,7 @@ over:
     /* Trace and G-Solve: dotted lines from the point to both axes */
     if(gt_guide_on) guides(gt_guide_x, gt_guide_y);
     gt_sketch_draw();
+    band_draw(true, mf);
     int8_t at[NMARK];
     bool left[NMARK];
     for(int i = 0; i < gt_nmark; i++) {      /* (before any is drawn: they don't mind each other) */

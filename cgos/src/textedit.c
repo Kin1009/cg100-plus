@@ -10,7 +10,9 @@
    - Saved with TOOLS > Save, or when it is left (asked). On a pause and at power-off what is not saved goes to
      CG100P.DFT, not to the file; Memory asks about it the next time (ted_restore). */
 #include "os.h"
+#include "topbar.h"
 #include "osfont.h"
+#include "slide.h"
 #include "math2d.h"
 #include "theme.h"
 #include "vars.h"
@@ -291,11 +293,11 @@ static void draw_with(bool cursor)
     else {
         char t[sizeof title + 2];
         snprintf(t, sizeof t, "%s%s", dirty ? "*" : "", title);
-        while(os_text_raw_width(OSF_MENU, t) > mx - 50 && t[1]) cudb_chop(t);
-        os_text_raw(FR_X + 43, FR_Y + 3, OSF_MENU, OS_WHITE, t);
+        row_fit_raw(FR_X + 43, FR_Y + 3, OSF_MENU, OS_WHITE, t, mx - 50, ROW_TITLE);
     }
     int m0 = !marking ? -1 : mark < cur ? mark : cur, m1 = !marking ? -1 : mark < cur ? cur : mark;
-    for(int i = top; i < top + ROWS && i < nrow; i++) {
+    int const up = bar_open(TOP, (uint32_t)top, BAR_PAGE) ? top < 2 ? top : 2 : 0;        /* V220TOPBAR */
+    for(int i = top - up; i < top + ROWS && i < nrow; i++) {
         int y = TOP + PITCH * (i - top), x = LEFT, e = i + 1 < nrow ? row[i + 1] : tn;
         char run[96];                   /* (drawn a stretch at a time) */
         int k = 0, x0 = x;
@@ -320,6 +322,7 @@ static void draw_with(bool cursor)
             p += n;
         }
     }
+    bar_close();
     if(!tn) os_text(FR_X + LEFT + 6, FR_Y + TOP, OSF_MENU, GREY, "Empty: type here");
     if(nrow > ROWS) {
         int h = FR_H - TOP - 2, a = TOP + (int)((long)h * top / nrow), b = TOP + (int)((long)h * (top + ROWS) / nrow) - 1, x = FR_X + LIST_SB_X;
@@ -579,7 +582,7 @@ static bool edit(void)
         os_mod_own = false;
         if(os_type_again()) shift = shift_was;
         else if(k != K_SHIFT) shift_was = shift;
-        if(k == K_HOME) { os_home_clear(); if(leave()) { home = true; break; } continue; }
+        if(k == K_HOME) { os_home_clear(); if(leave()) { home = true; break; } os_leave_drop(); continue; }
         if(k == K_UNDO || k == K_REDO) { shift = marking = false; undo(k == K_REDO); continue; }
         if(k == K_SHIFT) { shift = !shift; continue; }
         bool sh = shift;

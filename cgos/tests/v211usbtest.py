@@ -17,7 +17,7 @@ def check(name, ok, more=''):
 with tempfile.TemporaryDirectory() as tmp:
     # a copy of its own: beside lib/cg.h that would be the one it takes
     with open(SRC) as f, open(os.path.join(tmp, 'scrusb.c'), 'w') as g:
-        g.write(f.read())
+        g.write(f.read().replace('extern gint_driver_t drv_usb;', ''))         # (the first of the list there)
     objs = []
     for n in ('scrfast', 'scrproto'):
         objs.append(os.path.join(tmp, n + '.o'))

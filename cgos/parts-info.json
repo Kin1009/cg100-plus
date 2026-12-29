@@ -1,6 +1,13 @@
 {
- "version": "2.0.1",
+ "version": "2.0.2.2",
  "parts": {
+  ".CGFORMS.CGP": {
+   "title": "Subject Forms",
+   "about": "What draws and solves the forms of Biology, Chemistry, Physics and GCSE Maths. None of them opens without it",
+   "default": true,
+   "required": true,
+   "needs": []
+  },
   ".CGMATHS.CGP": {
    "title": "A-level Maths",
    "about": "Solve a Question, its tools in Equation, Distribution, Calculate and Graph&Table, and the formula forms",
@@ -11,7 +18,9 @@
    "level": "A-level",
    "boards": [
     "aqa",
-    "edexcel"
+    "edexcel",
+    "ocr",
+    "mei"
    ]
   },
   ".CGFURTH.CGP": {
@@ -34,8 +43,16 @@
   },
   ".CGPYTHON.CGP": {
    "title": "Python",
-   "about": "The Python app: Casio's MicroPython 1.9.4, and 1.29 with CG100+ extras on",
+   "about": "The Python app: MicroPython 1.29",
    "default": true,
+   "required": false,
+   "needs": []
+  },
+  ".CGPY194.CGP": {
+   "title": "Python",
+   "about": "Casio's MicroPython 1.9.4, for the tests against Casio's OS: a calculator never has the + off",
+   "listed": false,
+   "default": false,
    "required": false,
    "needs": []
   },
@@ -53,7 +70,9 @@
    "about": "Biology on HOME: AQA A-level (7402)",
    "default": true,
    "required": false,
-   "needs": [],
+   "needs": [
+    ".CGFORMS.CGP"
+   ],
    "subject": "biology",
    "level": "A-level",
    "boards": [
@@ -65,7 +84,9 @@
    "about": "Chemistry on HOME: AQA A-level (7405)",
    "default": true,
    "required": false,
-   "needs": [],
+   "needs": [
+    ".CGFORMS.CGP"
+   ],
    "subject": "chemistry",
    "level": "A-level",
    "boards": [
@@ -77,7 +98,9 @@
    "about": "Physics on HOME: AQA A-level (7408)",
    "default": true,
    "required": false,
-   "needs": [],
+   "needs": [
+    ".CGFORMS.CGP"
+   ],
    "subject": "physics",
    "level": "A-level",
    "boards": [
@@ -90,7 +113,8 @@
    "default": true,
    "required": false,
    "needs": [
-    ".CGMATHS.CGP"
+    ".CGMATHS.CGP",
+    ".CGFORMS.CGP"
    ],
    "subject": "gcse",
    "level": "GCSE",
@@ -129,6 +153,13 @@
     "all"
    ]
   },
+  ".CGCASIO.CGP": {
+   "title": "Casio's apps",
+   "about": "Graph & Table, Statistics, Distribution, Spreadsheet, Equation, 3D Graph, Conics, Recursion, Matrix, My files and Prob Sim",
+   "default": true,
+   "required": true,
+   "needs": []
+  },
   ".CGAPPS.CGP": {
    "title": "Geometry, Financial",
    "about": "The Geometry and Financial apps. Also picks the background picture",
@@ -136,9 +167,18 @@
    "required": false,
    "needs": []
   },
-  ".CGPROB.CGP": {
-   "title": "Prob Sim",
-   "about": "The Prob Sim app",
+  ".CGDIFF.CGP": {
+   "title": "Slope Field",
+   "about": "Equation > Differential Equation: slope fields, solution curves and phase planes drawn",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGMATHS.CGP"
+   ]
+  },
+  ".CGUNITS.CGP": {
+   "title": "Units",
+   "about": "Units in Calculate: 5 km/h × 20 min = 1.67 km, any unit into another, the physical constants with theirs",
    "default": true,
    "required": false,
    "needs": []
@@ -204,18 +244,17 @@
    "required": false,
    "needs": []
   },
-  ".CGVN.CGP": {
-   "title": "Vietnam school",
-   "about": "With the language set to Ti\u1ebfng Vi\u1ec7t: science and maths, grades 9 to 12",
-   "default": true,
-   "required": false,
-   "needs": []
-  },
   ".CGNOTES.CGP": {
    "title": "Notes",
    "about": "What draws and searches the subjects' notes",
-   "listed": false,
-   "default": false,
+   "default": true,
+   "required": true,
+   "needs": []
+  },
+  ".CGVN.CGP": {
+   "title": "Vietnam school",
+   "about": "With the language set to Tiếng Việt: science and maths, grades 9 to 12",
+   "default": true,
    "required": false,
    "needs": []
   }
@@ -231,6 +270,164 @@
     ".CGMATHS.CGP"
    ],
    "storage": "15 MB"
+  },
+  ".CGNMATHS.CGP": {
+   "version": "1",
+   "title": "A-level Maths: notes",
+   "about": "Notes for A-level Maths: AQA, Edexcel, OCR and OCR MEI",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "maths",
+   "level": "A-level",
+   "boards": [
+    "aqa",
+    "edexcel",
+    "ocr",
+    "mei"
+   ]
+  },
+  ".CGNFURTH.CGP": {
+   "version": "1",
+   "title": "Further Maths: notes",
+   "about": "Notes for Further Maths: AQA, Edexcel, OCR and OCR MEI",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "further",
+   "level": "A-level",
+   "boards": [
+    "aqa",
+    "edexcel",
+    "ocr",
+    "mei",
+    "all"
+   ]
+  },
+  ".CGNBIO.CGP": {
+   "version": "1",
+   "title": "Biology: notes",
+   "about": "Notes for AQA A-level Biology (7402), with the required practicals",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "biology",
+   "level": "A-level",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNCHEM.CGP": {
+   "version": "1",
+   "title": "Chemistry: notes",
+   "about": "Notes for AQA A-level Chemistry (7405), with the required practicals",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "chemistry",
+   "level": "A-level",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNPHYS.CGP": {
+   "version": "1",
+   "title": "Physics: notes",
+   "about": "Notes for AQA A-level Physics (7408), with the required practicals",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "physics",
+   "level": "A-level",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNCS.CGP": {
+   "version": "1",
+   "title": "Computer Science: notes",
+   "about": "Notes for AQA A-level Computer Science (7517)",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "computing",
+   "level": "A-level",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNGCSE.CGP": {
+   "version": "1",
+   "title": "GCSE Maths: notes",
+   "about": "Notes for GCSE Maths, Higher: AQA (8300) and Edexcel (1MA1)",
+   "default": true,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "gcse",
+   "level": "GCSE",
+   "boards": [
+    "aqa",
+    "edexcel"
+   ]
+  },
+  ".CGNGBIO.CGP": {
+   "version": "1",
+   "title": "GCSE Biology",
+   "about": "Notes for AQA GCSE Biology (8461) and Combined Science, Higher",
+   "default": false,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "gcsebio",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNGCHEM.CGP": {
+   "version": "1",
+   "title": "GCSE Chemistry",
+   "about": "Notes for AQA GCSE Chemistry (8462) and Combined Science, Higher",
+   "default": false,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "gcsechem",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
+  },
+  ".CGNGPHYS.CGP": {
+   "version": "1",
+   "title": "GCSE Physics",
+   "about": "Notes for AQA GCSE Physics (8463) and Combined Science, Higher",
+   "default": false,
+   "required": false,
+   "needs": [
+    ".CGNOTES.CGP"
+   ],
+   "subject": "gcsephys",
+   "level": "GCSE",
+   "boards": [
+    "aqa"
+   ]
   },
   ".CGLANGFR.CGP": {
    "version": "1",

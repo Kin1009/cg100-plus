@@ -29,6 +29,7 @@ static bool keep(int i, int y0, int y1)
 __attribute__((noinline)) bool page_row(int y, int h, int y0, int y1)
 {
     if(y1 < 0) y1 = y1 == TO_PAGE ? PAGE_END : TABS_END;
+    if(bar_open_to && y0 <= bar_open_to) y0 = -200;      /* V220TOPBAR: bar_close() cuts it */
     if(y >= y0 && y + h - 1 <= y1) return true;
     if(!os_extras || y > y1 || y + h <= y0) return false;
     /* (a letter's tail or a frame may stand a little outside its row) */

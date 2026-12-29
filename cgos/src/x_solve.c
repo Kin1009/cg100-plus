@@ -2715,11 +2715,11 @@ static bool t_proj(A)
 /* the answers to the accuracy asked (xs_acc: the form's Accuracy: row) */
 int xs_acc;
 static char const *const acc_name[] = { "", "3 s.f.", "4 s.f.", "5 s.f.", "1 d.p.", "2 d.p.", "3 d.p.", "4 d.p.", "5 d.p.", "2 s.f." };
-/* V110EDEXCEL: 3 s.f. is that board's own setting ("Inexact answers should be given to three significant figures"):
+/* V110EDEXCEL: 3 s.f. is those boards' own setting (board.h's sf3; Edexcel: "Inexact answers should be given to three significant figures"):
    an answer that is exact as it is (a whole number, 2.5) is not rounded or given zeros */
 static bool acc_exact(double v)
 {
-    if(!board()->edx || xs_acc != 1) return false;
+    if(!board()->sf3 || xs_acc != 1) return false;
     double k = v * (fabs(v) < 1 ? 1000 : fabs(v) < 10 ? 100 : fabs(v) < 100 ? 10 : 1);
     return fabs(k - round(k)) < 1e-9 * (1 + fabs(k));
 }

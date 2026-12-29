@@ -4085,6 +4085,7 @@ Body 2	Lichaam 2
 Body mass	Lichaamsmassa
 Body mass in	Lichaamsmassa in
 Boiling or melting, by a heater: What is heated, The substance. ΔH=+q/n, heat=power×time	Koken of smelten, met een verwarmer: Wat wordt verwarmd, De stof. ΔH=+q/n, warmte=vermogen×tijd
+Bold Maths	Vette formules
 Bond Enthalpies	Bindingsenthalpieën
 Bond Enthalpies (list)	Bindingsenthalpie
 Bond enthalpies are positive	Bindingsenthalpieën zijn positief
@@ -5330,6 +5331,7 @@ DOWN: conclusion	DOWN: conclusie
 D^(⑥0): each λ to that power	D^(⑥0): elke λ tot die macht
 Damped Oscillation	Gedempte trilling
 Dark	Donker
+Dark Tint	Donkere tint
 Dark again at	Weer donker bij
 Darken	Donkerder
 Darken More	Nog donkerder
@@ -5595,7 +5597,6 @@ Displacement	Uitwijking
 Displacement = area (below the axis: minus)	Verplaatsing = oppervlakte (onder de as: min)
 Displacement s	Verplaatsing s
 Displacement: end - start	Verplaatsing: eind - begin
-Dissolve	Oplossen
 Dist	Afst
 Distance	Afstand
 Distance %s to %s=	Afstand %s tot %s=
@@ -6134,8 +6135,9 @@ Entropy S	Entropie S
 Entropy change ΔS	Entropieverandering ΔS
 Epidemic (SIR)	Epidemie (SIR)
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Verg1: een vergelijking in x en Y,\nbijv. Y=2x+1
-Eq2: the other one,\ne.g. x²+Y²=25	Vgl2: de andere,\nbijv. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Verg3: alleen bij drie letters;\nlaat anders leeg
+Eq2: the other one,\ne.g. x²+Y²=25	Vgl2: de andere,\nbijv. x²+Y²=25
+Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	Verg3 tot Verg6: voor meer letters\n(Z, T, U, V); laat anders leeg
 Eq4, Eq5, Eq6: one more for each\nmore letter	Verg4, Verg5, Verg6: één extra voor\nelke extra letter
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Verg: de cirkel, in x en Y,\nbijv. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Verg: de vergelijking, in x of θ,\nbijv. 2sin²x-sin x-1=0
@@ -7690,10 +7692,13 @@ G(t): with T (ALPHA ÷)	G(t): met T (ALPHA ÷)
 G(t): with T (ALPHA ÷),\nor choose X's distribution	G(t): met T (ALPHA ÷),\nof kies de verdeling van X
 G(t): with T (ALPHA ÷); a\nconstant to find: K	G(t): met T (ALPHA ÷); een\nonbekende constante: K
 G: the centre of mass	G: het zwaartepunt
+GCSE Biology	GCSE biologie
+GCSE Chemistry	GCSE scheikunde
 GCSE Formulae	GCSE Formuleblad
 GCSE Formulae  Database	GCSE-formuleblad  Database
 GCSE Maths	GCSE wiskunde
 GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	GCSE Maths op HOME heeft de vraagtypen van het examen. Mijn vakken in Systeem > CG100+ wijzigt het examen
+GCSE Physics	GCSE natuurkunde
 GCSE graphs only slide or reflect	Bij GCSE schuiven of spiegelen grafieken alleen
 GCSE: Formulae	GCSE: formules
 Gain	Versterking
@@ -7827,7 +7832,6 @@ Given: ⑥0 is %s. To show: %s is %s	Gegeven: ⑥0 is %s. Te tonen: %s is %s
 Gives	Geeft
 Glasses for an Eye	Bril voor een oog
 Glasses for an Eye (list)	Bril voor een oog
-Glitch	Storing
 Go from A along n, at right angles to the plane	Ga vanuit A langs n, loodrecht op het vlak
 Go on year by year	Ga jaar voor jaar verder
 Go to End	Naar einde
@@ -8052,6 +8056,7 @@ H: more than the start's height	H: meer dan de beginhoogte
 H: the greatest height	H: de grootste hoogte
 H: the ones in the percentage	H: die van het percentage
 H=%s m above where it lands	H=%s m boven de landing
+H=%s here: type the question's Ar	Hier H=%s: typ de Ar van de vraag
 H=value or the printed form	H=waarde of de gegeven vorm
 HA in the buffer	HA in de buffer
 HA left=%s-%s=%s mol, A⁻=%s mol	HA over=%s-%s=%s mol, A⁻=%s mol
@@ -8205,6 +8210,7 @@ Hess: Same Products	Hess: zelfde producten
 Hex, 4 bits a digit: %s	Hex, 4 bits per cijfer: %s
 Hexadecimal	Hexadecimaal
 Hide Hidden Files	Verberg verborgen
+Hide on Scroll	Weg bij scrollen
 High (ours)	Hoog
 High Contrast	Hoog contrast
 High Contrast Dark	Hoog contrast donker
@@ -9267,6 +9273,7 @@ Its near point	Nabijheidspunt ervan
 Its new duration	Nieuwe duur ervan
 Its normal	De normaal
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	De normaal: als de vergelijking gegeven\nis, om de letters p, q in de kromme\nte vinden
+Its notes: Notes on HOME, or HOME's search	Notities: op HOME, of via zoeken op HOME
 Its nth power, to prove	De n-de macht, om te bewijzen
 Its number of sides	Aantal zijden ervan
 Its numbers	De getallen
@@ -9419,7 +9426,7 @@ Known x	Bekende x
 Known x, its probability: to\nfind an empty mean or SD	Bekende x, de kans: om een leeg\ngemiddelde of lege st.afw. te vinden
 Known: finds t (or a letter, at\nthe time above) from this	Bekend: vindt hieruit t (of een letter,\nop de tijd hierboven)
 Kp needs an amount at equilibrium of each	Kp vraagt van elk een hoeveelheid bij evenwicht
-Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, met p=molfractie×P
+Kp=%s, with p=mole fraction×P	Kp=%s, met p=molfractie×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: kanten vanaf de %s, zonder een die een cykel geeft
 Kruskal: shortest first	Kruskal: kortste eerst
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw is 1.00×10⁻¹⁴ bij 25 °C: typ die van de vraag als die er een geeft
@@ -9684,6 +9691,7 @@ Let u = e④x③, multiply up: ⑥0 = 0	Stel u = e④x③, vermenigvuldig: ⑥0 
 Let u = ⑥0	Stel u = ⑥0
 Let v = the value of the game, and	Stel v = de waarde van het spel, en
 Let x be the change in concentration (%s)	Stel x is de concentratieverandering (%s)
+Let x be the change in pressure (%s)	Stel x is de drukverandering (%s)
 Let y=(x+%s)÷2, halfway from x to %s.	Stel y=(x+%s)÷2, halverwege x en %s.
 Let y=f(x), make x the subject, swap	Stel y=f(x), maak x vrij, wissel om
 Letter Sequence	Rij met letters
@@ -10359,7 +10367,6 @@ Millikan Oil Drop	Millikan-druppel
 Millikan's Oil Drop	Oliedruppel van Millikan
 Min -R when	Min -R als
 Min area	Min oppervlakte
-Minimal	Minimaal
 Minimax: least worst	Minimax: minst slechte
 Minimise	Minimaliseer
 Minimising P is maximising Q = -P	P minimaliseren is Q = -P maximaliseren
@@ -10551,6 +10558,7 @@ More than n tries	Meer dan n pogingen
 More than one case (this OR that)? Work out each case, then add them	Meer dan één geval (dit OF dat)? Bereken elk geval en tel op
 More than one change: Repeated % Change	Meer dan één verandering: Herhaalde %-verandering
 More than one end	Meer dan één einde
+More than one fits: the closest is first	Er past er meer dan één: de beste eerst
 More than one is unknown	Er is meer dan één onbekend
 More than one letter	Meer dan één letter
 More than one start	Meer dan één begin
@@ -12058,6 +12066,7 @@ Only B	Alleen B
 Only C	Alleen C
 Only C, H and O. Anything else: Empirical Formula with the masses	Alleen C, H en O. Iets anders: Empirische formule met de massa's
 Only C, H, N and O are tried; check the Ar used	Alleen C, H, N en O worden geprobeerd; controleer de gebruikte Ar
+Only C, H, N and O tried: not S, Cl, Br, F	Alleen C, H, N en O: niet S, Cl, Br, F
 Only Q	Alleen Q
 Only [A] changes, order %d. The rate is %s× the old one	Alleen [A] verandert, orde %d. De snelheid is %s× de oude
 Only a gas has a volume here	Alleen een gas heeft hier een volume
@@ -12105,6 +12114,8 @@ Only powers of x	Alleen machten van x
 Only powers of x and numbers	Alleen machten van x en getallen
 Only powers with whole numbers	Alleen machten met gehele getallen
 Only real root	Enige reële wortel
+Only solids on one side: Number 0 for them	Aan één kant alleen vaste stoffen: Getal 0 daarvoor
+Only solids there? Number 0 for them	Alleen vaste stoffen? Getal 0 daarvoor
 Only that coordinate changes sign	Alleen die coördinaat verandert van teken
 Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Alleen dat de waarden onafhankelijk zijn. De toets gebruikt de tekens, niet hoe groot de verschillen zijn, en heeft dus minder onderscheidend vermogen dan een Wilcoxon-toets
 Only the %s parts change:	Alleen de %s-delen veranderen:
@@ -13794,7 +13805,6 @@ Rigid or lamina	Star of plaat
 Rigid, lamina	Star, plaat
 Rigid: it does not bend. Lamina: it is flat, with no thickness	Star: het buigt niet. Plaat: vlak, zonder dikte
 Ring on a string	Ring aan een koord
-Rings	Ringen
 Rise of internal energy	Toename inwendige energie
 Rises by	Stijgt
 Rises to h	Stijgt tot h
@@ -14293,7 +14303,7 @@ Shown	Aangetoond
 Shown (below)	Aangetoond (hieronder)
 Shown if %s0	Aangetoond als %s0
 Shown: stationary there	Aangetoond: daar stationair
-Shutter	Sluiter
+Shows the computer's screen here	Toont hier het scherm van de computer
 Shuttle sort	Shuttlesort
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: het volgende getal schuift terug tot het op zijn plaats staat. Hoogstens n(n - 1)/2 = %d vergelijkingen
 Side	Zijde
@@ -15070,6 +15080,7 @@ Student's t-test (unpaired)	Student-t-toets (ongepaard)
 Style	Stijl
 Subgroups	Ondergroepen
 Subject	Vak
+Subject Forms	Formulieren
 Subjects answered	Vakken gekozen
 Subjects, GCSE, statistics	Vakken, GCSE, statistiek
 Subnet mask %s:	Subnetmasker %s:
@@ -22810,7 +22821,264 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve doet ver
 ⑥0≥0, so no solution	⑥0≥0, dus geen oplossing
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ heeft rest ⑥2 bij deling door ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, dus het glijdt eerst, zonder te kantelen
+Stored in y%d	Opgeslagen in y%d
+No calculation yet	Nog geen berekening
+Formulae  CATALOG	Formuleblad  CATALOG
+GCSE Formulae  CATALOG	GCSE Formuleblad  CATALOG
+Unit Circle  CATALOG	Eenheidscirkel  CATALOG
+Exact Values  CATALOG	Exacte waarden  CATALOG
+Physical Constants  CATALOG	Natuurconstanten  CATALOG
+eActivity > My files opens it;	eActivity > My files opent het;
+the "My files" folder: open Link, plug in	map "My files": open Link, sluit een kabel
+a cable, choose USB Flash, drag them in	aan, kies USB Flash, sleep ze erin
+Picture too big	Afbeelding te groot
+1. Exit CG100+ (TOOLS on HOME), then	1. Sluit CG100+ af (TOOLS op HOME) en
+    plug the USB cable into a computer	    sluit de USB-kabel aan op een computer
+No result yet	Nog geen resultaat
+Empty	Leeg
+EXE opens it	EXE opent het
+Empty: EXE opens it	Leeg: EXE opent het
+Full screen	Volledig scherm
+Lists	Lijsten
+Chart	Grafiek
+Type a note, or press TOOLS to add	Typ een notitie, of TOOLS voor
+a strip (an app inside this page) or	een strook (een app in deze pagina) of
+a picture. NEXTTAB starts a calculation	een afbeelding. NEXTTAB begint een som
+Page full	Pagina vol
+Storage full. The last save	Opslag vol. De laatste versie
+Page too big. The last save	Pagina te groot. De laatste versie
+is kept	blijft bewaard
+Already in a Notes strip	Al in een strook Notities
+Strip damaged	Strook beschadigd
+No pictures yet	Nog geen afbeeldingen
+SHIFT ×10 saves one of	SHIFT ×10 bewaart
+any screen	elk scherm
+Picture	Afbeelding
+Can't use this picture	Afbeelding niet bruikbaar
+Memo	Memo
+Memo List	Lijst met memo's
+Heading	Kop
+Bullet	Opsomming
+Text Style	Tekststijl
+Exact / Decimal	Exact / Decimaal
+Large Card	Grote kaart
+Small Card	Kleine kaart
+Move Up	Omhoog
+Move Down	Omlaag
+Line Above	Regel erboven
+Calculate All	Alles berekenen
+Page Title	Paginatitel
+Delete All Memos	Alle memo's wissen
+Page	Pagina
+Strip Title	Titel van de strook
+Delete all memos?	Alle memo's wissen?
+Stay	Blijven
+Leave without saving	Weg zonder opslaan
+Not saved. Leave?	Niet opgeslagen. Weg?
+New Page	Nieuwe pagina
+PC, notes	PC, notities
+Damaged	Beschadigd
+%d line, %d app	%d regel, %d app
+%d lines, %d app	%d regels, %d app
+%d lines, %d apps	%d regels, %d apps
+%d line	%d regel
+%d lines	%d regels
+All pages	Alle pagina's
+Search: %s	Zoeken: %r
+No title has this	Geen titel gevonden
+Not an eActivity page	Geen eActivity-pagina
+Open what is left	Open wat er nog is
+Page damaged	Pagina beschadigd
+nothing can be read	niets is leesbaar
+Storage full	Opslag vol
+Duplicate	Dupliceren
+Delete this page?	Deze pagina wissen?
+Delete the password in	Wis eerst het
+System first	wachtwoord in Systeem
+No graph is switched on	Geen grafiek ingeschakeld
+No graph yet	Nog geen grafiek
+This graph has no table	Deze grafiek heeft geen tabel
+Science	Wetenschap
+Open My Files	My Files openen
+Too many wrong passwords	Te veel foute wachtwoorden
+Wait %d:%d	Wacht %d:%d
+Wrong password	Fout wachtwoord
+Wrong code	Foute code
+Wrong password. %d tries left.	Fout. Nog %d pogingen.
+Wrong password. %d try left.	Fout. Nog %d poging.
+Wrong code. %d tries left.	Fout. Nog %d pogingen.
+Wrong code. %d try left.	Fout. Nog %d poging.
+Checking	Controleren
+Locked	Vergrendeld
+Enter password	Voer het wachtwoord in
+TOOLS: Forgot?	TOOLS: vergeten?
+Recovery Code	Herstelcode
+Type the 12 digits from your paper	Typ de 12 cijfers van uw papier
+Then you choose a new password	Daarna kiest u een nieuw wachtwoord
+Saving	Opslaan
+Write this on paper. It opens the lock	Schrijf dit op papier. Het opent het slot
+if you forget. It is shown only once	als u het vergeet. Het komt maar één keer
+I wrote it down	Opgeschreven
+Password On	Wachtwoord aan
+From now on, the calculator asks for it	Vanaf nu vraagt de rekenmachine erom
+every time you turn it on	telkens als u hem aanzet
+Start in CG100+ is now on and stays on	Starten in CG100+ staat aan en blijft aan
+while there is a password	zolang er een wachtwoord is
+The username was changed	De naam is gewijzigd
+outside CG100+	buiten CG100+
+4 digits	4 cijfers
+6 digits	6 cijfers
+8 digits	8 cijfers
+Custom (letters and digits)	Vrij (letters en cijfers)
+Type 4 digits	Typ 4 cijfers
+Type 6 digits	Typ 6 cijfers
+Type 8 digits	Typ 8 cijfers
+Type 4 to 16 letters or digits	Typ 4 tot 16 letters of cijfers
+Type it once more	Typ het nog een keer
+Next, you type it once more	Daarna typt u het nog een keer
+EXE when done	EXE als u klaar bent
+At least 4 letters or digits	Minstens 4 letters of cijfers
+They were not the same. Try again	Niet hetzelfde. Probeer opnieuw
+It could not be saved	Opslaan is mislukt
+Nothing was changed	Er is niets gewijzigd
+Password changed	Wachtwoord gewijzigd
+New Password	Nieuw wachtwoord
+Use Recovery Code	Herstelcode gebruiken
+Casio HOME (test build)	HOME van Casio (testversie)
+Forgot the Password?	Wachtwoord vergeten?
+The password's files were	De wachtwoordbestanden waren
+damaged, so the lock is	beschadigd: het slot is
+off. Set it again	uit. Stel het opnieuw in
+Change Password	Wachtwoord wijzigen
+New Recovery Code	Nieuwe herstelcode
+Delete Password	Wachtwoord wissen
+Create Password	Wachtwoord maken
+Delete the password?\nThen anyone can turn on\nand use the calculator	Wachtwoord wissen?\nDan kan iedereen de\nrekenmachine aanzetten en gebruiken
+Password deleted	Wachtwoord gewist
+On HOME: {Question}, near the end: [ALPHA] [7]	Op HOME: {Question}, bij het eind: [ALPHA] [7]
+{Periodic Table}: every element's data	{Periodic Table}: gegevens van elk element
+{eActivity}: your own notes and PDFs	{eActivity}: uw eigen notities en pdf's
+Algebra and Functions	Algebra en functies
+Sequences and Series	Rijen en reeksen
+Trigonometry	Goniometrie
+Differentiation	Differentiëren
+Circles and Vectors	Cirkels en vectoren
+Models and Iteration	Modellen en iteratie
+Distributions, Tests	Verdelingen, toetsen
+Data and Histograms	Data en histogrammen
+Forces and Moments	Krachten en momenten
+Further: Matrices, Planes	Verder: matrices, vlakken
+Further: Induction	Verder: inductie
+Further: Algebra and Series	Verder: algebra en reeksen
+Further: Curves, Surfaces	Verder: krommen, vlakken
+Further: Integration	Verder: integreren
+Further: Differential Eqns	Verder: diff.vergelijkingen
+Further: Number and Groups	Verder: getallen en groepen
+Further: Numerical Methods	Verder: numeriek
+Further: Distributions	Verder: verdelingen
+Further: Tests, Intervals	Verder: toetsen, intervallen
+Further: Correlation	Verder: correlatie
+Further: Momentum	Verder: impuls
+Further: Energy, Springs	Verder: energie, veren
+Further: Circles, Centres	Verder: cirkels, middelpunten
+Further: Forces and Motion	Verder: kracht en beweging
+Further: Discrete	Verder: discreet
+No sequence yet	Nog geen rij
+Password & Username	Wachtwoord en naam
+No data yet	Nog geen data
+All the values are the same	Alle waarden zijn gelijk
+%s needs %s too	%s heeft ook %s nodig
+Password/Username	Wachtwoord/Naam
+The password needs this	Het wachtwoord heeft dit nodig
+Delete it first	Wis het eerst
+Username	Gebruikersnaam
+Femboy (Gay)	Femboy (gay)
+Femboy (Gay) Dark	Femboy (gay) donker
+Infinitely Many	Oneindig veel
+No point found that fits all	Geen punt voldoet aan alle
+Type an equation, with	Typ een vergelijking, met
+More letters than equations:\ntype another equation	Meer letters dan vergelijkingen:\ntyp nog een vergelijking
+More solutions	Meer oplossingen
+There may be more solutions	Er kunnen meer oplossingen zijn
+Motion, Projectiles	Beweging, projectielen
+No password	Geen
+New Page (list)	Nieuw
+Factors (last one not split)	Factoren (laatste niet ontbonden)
+The .py file goes first:	Het .py-bestand gaat voor:
+%d Bytes	%d bytes
+C++ Programming	C++-programmeren
+Vietnam school	Vietnamese school
+Top Bar	Bovenbalk
+Auto-Hide	Auto-verbergen
+See-Through	Doorzichtig
+a drawing	een tekening
+Next answer	Volgende antwoord
+Show them	Tonen
+Text with LaTeX	Tekst en LaTeX
+Text and LaTeX	Tekst en LaTeX
+Note Line	Notitieregel
+Drawing	Tekening
+Show Answers	Toon antwoorden
+Cover Answers	Dek antwoorden af
+Study	Studie
+There is no page	Er is geen pagina
+Greek	Grieks
+Maths	Wiskunde
+Sets and Logic	Verzamelingen en logica
+Arrows	Pijlen
+Raised and Lowered	Boven en onder de regel
+Drawing Words	Tekenwoorden
+Can't be read	Niet te lezen
+This can't be read:	Dit is niet te lezen:
+Insert	Invoegen
+Text	Tekst
+Numbered	Genummerd
+Tick	Vinkje
+Statement	Uitspraak
+Formula	Formule
+Formula: Given	Formule: gegeven
+Formula: Learn	Formule: leren
+Definition	Definitie
+Line Across	Horizontale lijn
+Small Gap	Kleine ruimte
+Table	Tabel
+Empty Drawing	Lege tekening
+Area under a Graph	Oppervlakte onder een grafiek
+Shapes and Names	Vormen en namen
+Curly Arrows	Gebogen pijlen
+Circuit	Schakeling
+Network	Netwerk
+Trace Table	Traceertabel
+Numbers to Change	Getallen om te wijzigen
+Step by Step	Stap voor stap
+Square Root	Vierkantswortel
+Other Root	Andere wortel
+Lowered	Index
+Integral with Limits	Integraal met grenzen
+Product	Product
+Logarithm	Logaritme
+Matrix	Matrix
+Column Vector	Kolomvector
+Determinant	Determinant
+Vector	Vector
+Bar over It	Streep erboven
+Dot over It	Punt erboven
+Two Dots over It	Twee punten erboven
+Words	Woorden
+Formula on Its Own Line	Formule op eigen regel
+Bold	Vet
+Link to a Page	Koppeling naar een pagina
+Link to a Form	Koppeling naar een formulier
+Something Moving	Iets dat beweegt
+Raised	Superscript
+Bullet Point	Opsommingsteken
+Absolute Value	Absolute waarde
+Symbols	Symbolen
+More Symbols	Meer symbolen
+More symbols	Meer symbolen
+Kind of Line	Soort regel
 Show Me	Laat zien
+Solid (Casio)	Dicht (Casio)
 Your Turn	Nu u
 Pause	Pauze
 Too much is typed in this form	Er is hier te veel ingevuld
@@ -22905,14 +23173,81 @@ Due Today (%d)	Voor vandaag (%d)
 It comes back tomorrow	Hij komt morgen terug
 It comes back in %d days	Hij komt over %d dagen terug
 Learnt: it was right three times	Geleerd: drie keer goed
+Light Tint	Lichte tint
 That was all for today	Dat was alles voor vandaag
-The .py file goes first:	Het .py-bestand gaat voor:
-%d Bytes	%d bytes
-C++ Programming	C++-programmeren
-Vietnam school	Vietnamese school
-Top Bar	Bovenbalk
-Auto-Hide	Auto-verbergen
-See-Through	Doorzichtig
+Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked	Sluit CG100+ af en open het opnieuw. Komt dit terug, herstel het dan met Casio Unlocked
+CG100+ was updated.	CG100+ is bijgewerkt.
+It starts again now.	Het start nu opnieuw.
+CG100+'s file is damaged	Het bestand van CG100+ is beschadigd
+CG100+'s file is missing	Het bestand van CG100+ ontbreekt
+%s is from another version of CG100+	%s hoort bij een andere versie van CG100+
+TOOLS Key	TOOLS-toets
+Add-in Menu	Add-in-menu
+Extra Key	Extra toets
+Exit Key	Afsluittoets
+Shortcut Keys	Sneltoetsen
+TOOLS on Casio's HOME opens	TOOLS op Casio's HOME opent
+Extra key on Casio's HOME	Extra toets op Casio's HOME
+Exit to Casio's HOME	Naar Casio's HOME afsluiten
+What TOOLS opens on Casio's HOME	Wat TOOLS opent op Casio's HOME
+Hold it down for the add-in menu	Houd ingedrukt voor het add-in-menu
+On Casio's HOME it does what TOOLS does	Doet op Casio's HOME wat TOOLS doet
+TOOLS always works too	TOOLS werkt ook altijd
+From any page straight to Casio's HOME	Van elke pagina naar Casio's HOME
+Leaves CG100+ from any page	Sluit CG100+ af vanaf elke pagina
+Your work is saved	Uw werk wordt opgeslagen
+#You see (test added)\tIt is	#Je ziet (reagens erbij)\tHet is
+#Bromine water	#Broomwater
+Orange to colourless\tAlkene	Oranje wordt kleurloos\tAlkeen
+#Tollens', warm	#Tollens, warm
+Silver mirror\tAldehyde	Zilverspiegel\tAldehyde
+#Fehling's, warm	#Fehling, warm
+Blue to brick-red solid\tAldehyde	Blauw wordt rode vaste stof\tAldehyde
+#NaHCO₃ solution	#NaHCO₃-oplossing
+Fizzes\tCarboxylic acid	Bruist\tCarbonzuur
+#Acidified K₂Cr₂O\xe5\xd7, warm	#Aangezuurd K₂Cr₂O\xe5\xd7, warm
+Orange to green\tPrimary or sec. alcohol	Oranje wordt groen\tPrim. of sec. alcohol
+Orange to green\tAldehyde	Oranje wordt groen\tAldehyde
+Stays orange\tTertiary alcohol, ketone	Blijft oranje\tTert. alcohol, keton
+#NaOH warm, HNO₃, then AgNO₃	#NaOH warm, HNO₃, dan AgNO₃
+White solid\tChloroalkane	Witte vaste stof\tChlooralkaan
+Cream solid\tBromoalkane	Crème vaste stof\tBroomalkaan
+Yellow solid\tIodoalkane	Gele vaste stof\tJoodalkaan
+#HNO₃, then AgNO₃	#HNO₃, dan AgNO₃
+White, dissolves in dil. NH₃\tCl⁻	Wit, lost op in verd. NH₃\tCl⁻
+Cream, dissolves in conc. NH₃\tBr⁻	Crème, lost op in gec. NH₃\tBr⁻
+Yellow, does not dissolve\tI⁻	Geel, lost niet op\tI⁻
+#HCl, then BaCl₂	#HCl, dan BaCl₂
+White solid\tSO₄²⁻	Witte vaste stof\tSO₄²⁻
+#Dilute acid	#Verdund zuur
+Fizzes, limewater goes cloudy\tCO₃²⁻	Bruist, kalkwater troebel\tCO₃²⁻
+#Warm with NaOH	#Verwarmen met NaOH
+Gas turns damp red litmus blue\tNH₄⁺	Gas: rood lakmoes wordt blauw\tNH₄⁺
+#Red litmus paper	#Rood lakmoespapier
+Goes blue\tOH⁻	Wordt blauw\tOH⁻
+#Dilute H₂SO₄	#Verdund H₂SO₄
+White solid\tBa²⁺, Sr²⁺	Witte vaste stof\tBa²⁺, Sr²⁺
+Green solid\tFe²⁺	Groene vaste stof\tFe²⁺
+Brown solid\tFe³⁺	Bruine vaste stof\tFe³⁺
+Blue solid\tCu²⁺	Blauwe vaste stof\tCu²⁺
+White, dissolves in excess\tAl³⁺	Wit, lost op in overmaat\tAl³⁺
+White, stays in excess\tMg²⁺	Wit, blijft in overmaat\tMg²⁺
+Faint white solid\tCa²⁺	Beetje witte vaste stof\tCa²⁺
+Blue-green solid\tCu²⁺	Blauwgroene vaste stof\tCu²⁺
+Brown solid, fizzes\tFe³⁺	Bruine vaste stof, bruist\tFe³⁺
+White solid, fizzes\tAl³⁺	Witte vaste stof, bruist\tAl³⁺
+#Excess NH₃	#Overmaat NH₃
+Deep blue solution\tCu²⁺	Diepblauwe oplossing\tCu²⁺
+Organic Tests	Organische tests
+Tests for Ions	Ionen aantonen
+Casio's apps	Casio-apps
+Your files are still there.	Uw bestanden zijn er nog.
+Formulae: the formulae on pages 2 and 3 of every OCR paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formuleblad: de formules op pagina 2 en 3 van elk examen van OCR (in het Engels), wat u uit het hoofd moet kennen, het GCSE-blad, een eenheidscirkel en de exacte waarden. OK op een rij met een pijl opent het scherm dat het uitrekent. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+OCR: Booklet	OCR: boekje
+Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formuleblad: de formules op pagina 2 en 3 van elk examen van OCR MEI (in het Engels), wat u uit het hoofd moet kennen, het GCSE-blad, een eenheidscirkel en de exacte waarden. OK op een rij met een pijl opent het scherm dat het uitrekent. Mijn vakken in Systeem > CG100+ wijzigt de instantie
+MEI: Booklet	MEI: boekje
+One value has no standard\ndeviation: it divides by n-1	Eén waarde heeft geen standaard-\nafwijking: er wordt door n-1 gedeeld
+Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde van %s)² = %s-%s×%s² = %s
 Voltage (V)	Spanning (V)
 Off	Uit
 New Sensor	Nieuwe sensor

@@ -312,7 +312,7 @@ static void draw_over(void)
             place(c->t, c->y, 0, &x, &y);
             for(int r = -2; r <= 2; r++) for(int k = -2; k <= 2; k++) if(abs(r) + abs(k) < 4) gt_plot((int)round(x) + k, (int)round(y) + r, colour(i));
         }
-        for(int k = 0; k < 2 && line < 2; k++) {
+        for(int k = 0; k < 2 && line < 2 && !gt_band; k++) {
             char t[64];
             if(!stopped(&c->p[k], k, t, sizeof t)) continue;
             /* only what can be seen here */

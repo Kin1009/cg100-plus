@@ -183,12 +183,14 @@ The maths is CG100+'s line form (what Calculate's `m2_to_ascii` writes):
 |---|---|
 | `a/b`, `(a+1)/(b-2)` | a fraction; brackets round a whole top or bottom are dropped |
 | `x^2`, `e^(2x)` | a power; brackets round a whole exponent are dropped |
-| `sqrt(x)`, `root(3,x)` | √x, ³√x |
+| `sqrt(x)`, `√(x)`, `√2`, `root(3,x)` | √x, √x, √2, ³√x |
 | `abs(x)` | \|x\| |
 | `sin(x)` `cos` `tan` `asin` `acos` `atan` `ln` `log` | as Calculate |
 | `log(2,x)` | log₂x |
-| `int(f,a,b)` | ∫ from a to b of f dx |
+| `int(f,a,b)` | ∫ from a to b of f dx; `int(f,u,a,b)` of f du; `int(f,u)` without ends |
 | `sum(f,k,a,b)` | Σ for k = a to b of f |
+| `∫_0^2 x*dx`, `∑_(r=1)^n r` | the large sign with its ends |
+| `[x^2]_0^2`, `col(1,2)`, `cases([[1,x<0],[2,x>0]])` | square brackets with ends; a column vector; one brace |
 | `*` | × between two numbers (`2*3`), else nothing (`2*pi*r` is 2πr) |  `<=` `>=` `<>` | ≤ ≥ ≠ |
 | `pi` `theta` | π θ |
 

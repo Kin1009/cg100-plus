@@ -8,6 +8,7 @@
    nothing unknown left must then hold, which throws out the pairs that do not
    belong together. */
 #include "x_formula.h"
+#include "topbar.h"
 #include "coldstr.h"
 #include "printed.h"
 #include "catalog.h"
@@ -2591,6 +2592,7 @@ static int letter_ans;
 static int letter_mid;                  /* NOV4FIX3: where the answer's own method starts (lines before it: an earlier part's) */
 static void draw_letter_rows(void);
 static bool ap_m_only;
+static int res_h;                       /* V220TOPBAR: how high the first row on show is */
 /* EDXFIX7: Forces & Friction, a asked: |the pull along| < muR, so a body at rest stays at rest; its friction, else -1 */
 static double rest_f(void)
 {
@@ -2603,7 +2605,28 @@ static double rest_f(void)
     double d = fabs(v[4] * cos(v[8] * M_PI / 180) - v[1] * v[2] * sin(v[0] * M_PI / 180));
     return d > 1e-9 && d < v[3] * v[6] * (1 - 1e-9) ? d : -1;
 }
+static void draw_result_page(void);
+/* V220TOPBAR: under a see-through top bar the row that has gone: from the page a step further up, its height higher */
 static void draw_result(void)
+{
+    uint16_t *rows = res_first && nsols <= 1 && !terms_only && BAR_ON(bar_sees) ? malloc(TOP_ROWS * DWIDTH * 2) : NULL;
+    if(rows) {
+        res_first--;
+        res_h = 0;
+        draw_result_page();
+        int const h = res_first++ ? res_h : VALUE_Y - READ_TOP;
+        drect(FR_X + LIST_SB_X - 1, FR_Y + READ_TOP, FR_X + FR_W - 1, FR_Y + FR_H - 1, OS_WHITE);
+        for(int y = 0; y < TOP_ROWS; y++) {
+            uint16_t *p = rows + DWIDTH * y;
+            if(y + h >= READ_TOP && y + h < TABS_END) memcpy(p, gint_vram + DWIDTH * (FR_Y + y + h), DWIDTH * 2);
+            else for(int x = 0; x < DWIDTH; x++) p[x] = OS_WHITE;
+        }
+    }
+    draw_result_page();
+    if(rows) BAR_DO(bar_rows_put)(rows, (uint32_t)res_first, BAR_PAGE);
+    free(rows);
+}
+static void draw_result_page(void)
 {
     eq_blank();
     if(!res_first) eq_put(0, 24, OSF_MATH, EQ_BLUE, lang_fit(form->title, OSF_MATH, 382));
@@ -2668,6 +2691,7 @@ static void draw_result(void)
             m2_draw(shown_e, x, top + up, NULL);
             m2_clip_x(-1000, 1000);
             top += up + (down > 24 ? down : 24);
+            if(shown == 1) res_h = top - RES_Y;
             continue;
         }
         if(isnan(sols[sol_at][i]) && form->f == gp_f && gp_conv < 0 && i == GP_INF) {     /* V110MATHS3 */
@@ -2686,7 +2710,7 @@ static void draw_result(void)
             put_number(x, top, OS_BLACK, i, sols[sol_at][i]);
         }
         top += 24;
-        shown++;
+        if(!shown++) res_h = top - RES_Y;
     }
     /* NOV0FIX2: the line a student writes for the sum, under the results: S=n/2(a+l)=300/2(-7+32)=3750 */
     if(form->f == ap_f && !ap_m_only && !isnan(asked[AP_A]) && !isnan(asked[AP_N]) && !isnan(asked[AP_U]) && isnan(asked[AP_S]) && isfinite(sols[sol_at][AP_S])
@@ -2740,7 +2764,7 @@ static void draw_letter_rows(void)
         if(w > at_right(377) - 6 && form->f == ap_f) {      /* V110MATHS1: too wide: small and wrapped, not cut off */
             top = small_row(work_rows[order[k]], top);
             if(cut) break;
-            shown++;
+            if(!shown++) res_h = top - RES_Y;
             continue;
         }
         if(!page_row(top, h, RES_Y, TO_TABS)) { res_more = true; break; }
@@ -2753,7 +2777,7 @@ static void draw_letter_rows(void)
         page_row_end();
         if(cut) break;
         top += h;
-        shown++;
+        if(!shown++) res_h = top - RES_Y;
     }
     if(res_first || res_more) {
         int track = at_bottom(190) - READ_TOP;

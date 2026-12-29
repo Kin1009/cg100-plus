@@ -7,6 +7,7 @@
    The file is written on a pause in the keys, when the page is left and at power-off, by fx_save: the old one is there until the
    new one is whole. What is being typed is in it too. */
 #include "os.h"
+#include "topbar.h"
 #include "osfont.h"
 #include "math2d.h"
 #include "catalog.h"
@@ -28,7 +29,7 @@
 #include <string.h>
 
 void db_status(char const *text);           /* database.c */
-bool eq_types_something(int k);             /* equation.c */
+bool eq_types_something(int k);             /* popup.c */
 
 #define BLUE    0x001f
 #define GREY    0x8410
@@ -624,13 +625,15 @@ static void draw(void)
     db_status(t);
     if(ed) keypad_mod_icon(FR_X + 16, FR_Y);
     if(!D.n) { os_text(px(X0), py(TOP + 4), OSF_MENU, GREY, "Empty. Type a sum, or press TOOLS"); return; }
+    int const under = bar_open(TOP, (uint32_t)scroll, BAR_PAGE) ? TOP : 0;      /* V220TOPBAR */
     m2_clip(py(TOP), py(FR_H - 1));
-    for(int i = line_at(scroll); i < D.n && ys[i] < scroll + VIEW_H; i++, page_row_end()) {
+    for(int i = line_at(scroll > under ? scroll - under : 0); i < D.n && ys[i] < scroll + VIEW_H; i++, page_row_end()) {
         int y = TOP + ys[i] - scroll;
         if(!page_row(y, D.ln[i].h, TOP, TO_PAGE)) continue;
         if(i == cur) fill(1, y + 1, 3, y + D.ln[i].h - 2, BLUE);
         line(i, y, true);
     }
+    bar_close();
     m2_clip(0, DHEIGHT - 1);
     int total = ys[D.n];
     if(total > VIEW_H) {
@@ -1558,7 +1561,7 @@ bool doc_open(char const *p, int at)
             if(l && l->kind == DL_DEF && plain_number(l->e, l->rhs)) edit_formula(k);
             else if(new_line("= ")) type_line(k, true);
         }
-        if(home) { if(leave()) break; home = false; }
+        if(home) { if(leave()) break; home = false; os_leave_drop(); }
     }
     vars_app_hook(NULL);
     if(ed) ed_end();

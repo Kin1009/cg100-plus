@@ -1,5 +1,6 @@
 /* V210PRACT: Practise (practise.h): the questions, the judge, the screens. A part: CGPRACT.CGP */
 #include "practise.h"
+#include "topbar.h"
 #include "os.h"
 #include "osfont.h"
 #include "math2d.h"
@@ -845,8 +846,10 @@ static void draw_working(void)
     if(!wtop) eq_title("Working");
     read_page_t const pg = { nwr, TOP, FR_H, w_high, false };
     int const end = read_fits(&pg, wtop), y0 = read_y(&pg, wtop);
-    int y = y0;
-    for(int i = read_line(&pg, wtop); i < nwr && (i < end || page_row(y, wr[i].h, y0, TO_PAGE)); page_row_end(), y += wr[i++].h) {
+    int y, title;
+    int const first = read_from(&pg, wtop, &y, &title);
+    if(wtop) read_title(title, "Working");
+    for(int i = first; i < nwr && (i < end || page_row(y, wr[i].h, y0, TO_PAGE)); page_row_end(), y += wr[i++].h) {
         if(wr[i].what == 2) draw_answer(4, y + 2);
         else wv_draw_at(&wr[i].w, 4, y, OS_BLACK, y0, FR_H - 1);
     }

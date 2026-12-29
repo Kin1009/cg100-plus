@@ -8,7 +8,9 @@
            popup: the screen twice, the first popup once
 3. casio   Light as it comes and the + off: Casio's black dots, whatever the setting says
 4. fade    Menu Animations Fade: behind the popup each pixel goes one way, from the screen to the dimmed one
-5. setting its row, kept after the end, an older settings file is read; HOME's search
+5. bar     V220TOPBAR (topbar.h): Top Bar's tints: under the bar the page, elsewhere the same screen; the signs read; a pop-up leaves nothing
+6. hide    Hide on Scroll: gone while a page or a graph moves, back at any other key, never where nothing scrolls; its slide
+7. setting its row, kept after the end, an older settings file is read; HOME's search
     python3 tests/v200dimtest.py [-v] [part ...]
 Prints 'passed N of M'."""
 import scratch
@@ -20,7 +22,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
 V = '-v' in sys.argv
-PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['frame', 'behind', 'casio', 'fade', 'setting']
+PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['frame', 'behind', 'casio', 'fade', 'bar', 'hide', 'setting']
 SIM = os.path.abspath(os.environ.get('SIM', '../sim/build/sim'))
 pool = ThreadPoolExecutor(int(os.environ.get('SIM_JOBS', 8)))
 passed = total = 0
@@ -52,9 +54,9 @@ THEMES = [t for t in dict.fromkeys(THEMES) if t != 'Light']
 lum = lambda c: float(np.asarray(c) @ [.2126, .7152, .0722])
 BASE = '1 1 1 PLUS 2 EXE SQRT 8 EXE'
 # (what is behind has no blinking cursor in the rows compared: a lit row or an answer)
-SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP UP UP'  # (Display Settings, on Behind Menus)
-POP = {'a list': BASE + ' TOOLS', 'the catalog': BASE + ' CATALOG', 'settings': BASE + ' SETTINGS', 'a choice': SET + ' DOWN OK', 'a question': 'TOOLS',
-       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'SQRT DOWN OK OK DOWN OK', 'database search': 'SQRT OK OK TOOLS 2'}
+SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP UP UP UP'  # (Display Settings, on Behind Menus)
+POP = {'a list': BASE + ' TOOLS', 'the catalog': BASE + ' CATALOG', 'settings': BASE + ' SETTINGS', 'a choice': SET + ' DOWN DOWN DOWN OK', 'a question': 'TOOLS',
+       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'OK CATALOG XTT OK DOWN', 'database search': 'SQRT TOOLS 5'}
 
 
 def panel(im):
@@ -206,6 +208,92 @@ if 'fade' in PARTS:
             check('fade: %s: %s: behind it, step by step to the dimmed screen' % (t, ('Automatic', 'Casio', 'Darken', 'Darken More')[s]),
                   len(fr) >= 3 and q[-1] == 0 and all(a >= b for a, b in zip(q, q[1:])) and not up, (len(fr), q, up))
 
+# V220TOPBAR ------------------------------------------------------------------------------------------------------
+LINES = ' '.join('%s PLUS %s EXE' % (c, c) for c in '123456789') + ' 1 PLUS 1 EXE 2 PLUS 2 EXE'
+TRI = 'TOOLS 3 3 5 EXE 6 EXE DOWN 5 0 EXE NEXTTAB'      # (a triangle with two answers)
+GR = 'XTT SQUARE MINUS 2 EXE XTT EXE NEXTTAB OK'
+# (keys to where it has scrolled, keys for its start, the app, the first row that is the same as Solid's: a plot now meets the bar)
+BARS = {'Calculate': (LINES + ' UP UP UP UP', '1 PLUS 1 EXE UP', {}, 23),
+        'a result': (TRI + ' DOWN DOWN DOWN DOWN', TRI, dict(SIM_APP='equation'), 23),
+        'a working': (TRI + ' TOOLS EXE' + ' DOWN' * 7, TRI + ' TOOLS EXE', dict(SIM_APP='equation'), 23),
+        'a graph': (GR + ' RIGHT', None, dict(SIM_APP='gt'), 27),
+        'a 3D graph': ('OK 2 XTT SQUARE MINUS ALPHA MINUS SQUARE EXE NEXTTAB OK OK PLUS PLUS PLUS PLUS PLUS PLUS', None, dict(SIM_APP='g3d'), 27)}
+def lin(c):
+    c = np.asarray(c, float) / 255
+    return np.where(c <= .04045, c / 12.92, ((c + .055) / 1.055) ** 2.4) @ [.2126, .7152, .0722]
+def ratio(a, b):
+    a, b = lin(a), lin(b)
+    return (np.maximum(a, b) + .05) / (np.minimum(a, b) + .05)
+def near(m):                            # the pixels next to these
+    o = m.copy()
+    for dy in (-1, 0, 1):
+        for dx in (-1, 0, 1): o |= np.roll(np.roll(m, dy, 0), dx, 1)
+    return o & ~m
+
+if 'bar' in PARTS:
+    J = [(n, t) for n in BARS for t in ('Light', 'Dark', 'OLED', 'Midnight', 'Ocean', 'Sky')]
+    def job(j):
+        k, k0, env, _ = BARS[j[0]]
+        return [sim(k, j[1], **env, SIM_TOPBAR=b) for b in range(3)] + ([sim(k0, j[1], **env, SIM_TOPBAR=b) for b in range(3)] if k0 else [])
+    for (n, t), r in zip(J, par(job, J)):
+        y = BARS[n][3]
+        s = r[0]
+        paper = s[1, 200]               # (the bar's own colour)
+        bg = (s[1:22] == paper).all(2)
+        ink = ratio(s[1:22], paper) >= (.8 * ratio(s[1:22], paper).max())
+        for b, look in ((1, 'Light Tint'), (2, 'Dark Tint')):
+            name = 'bar: %s: %s: %s: ' % (n, t, look)
+            a = r[b]
+            check(name + 'under the bar the screen is as with Solid', (a[y:] == s[y:]).all(), np.argwhere((a[y:] != s[y:]).any(2))[:3])
+            check(name + 'the signs stay', (a[1:22][ink] == s[1:22][ink]).all())
+            q = ratio(a[1:22][near(ink) & bg], s[1:22][ink].mean(0))
+            check(name + 'the signs read: 4.5 to 1 at least', len(q) and q.min() >= 4.5, len(q) and q.min())
+            check(name + 'something of the page shows', len({tuple(c) for c in a[1:22][bg]}) > 1)
+            if len(r) > 3:
+                p = r[3 + b]
+                far = p[1:22][(r[3][1:22] == paper).all(2)]
+                check(name + 'at its start the bar is one colour', (far == far[0]).all() and (p[y:] == r[3][y:]).all(), {tuple(c) for c in far[:900]})
+        d = [np.abs(r[b][1:22][bg] - paper).mean() for b in (1, 2)]
+        check('bar: %s: %s: the dark tint shows less than the light one' % (n, t), d[1] <= d[0], d)
+    for t in ('Light', 'OLED'):
+        for b in (1, 2):
+            K = BARS['Calculate'][0]
+            a, p, q, e = par(lambda k: sim(k, t, SIM_TOPBAR=b), (K, K + ' TOOLS BACK', K + ' SHIFT SHIFT', K + ' UP DOWN'))
+            name = 'bar: %s: %s: ' % (t, ('', 'Light Tint', 'Dark Tint')[b])
+            check(name + 'a pop-up closed: each pixel is back', (a == p).all(), (a != p).sum())
+            check(name + 'SHIFT and off again: each pixel is back', (a == q).all(), (a != q).sum())
+            check(name + 'there and back: the same', (a == e).all(), (a != e).sum())
+    for n, (k, _, env, _) in BARS.items():
+        if n.startswith('a w'): continue        # (CG100+'s own)
+        v, w = par(lambda e: sim(k, **env, SIM_VANILLA=1, **e), [{}, dict(SIM_TOPBAR=2, SIM_BARHIDE=1)])
+        check('bar: the + off: %s: Casio\'s bar, whatever is chosen' % n, (v == w).all())
+
+if 'hide' in PARTS:
+    for t in ('Light', 'OLED', 'Ocean'):
+        for b in range(3):
+            E = dict(SIM_TOPBAR=b)
+            for n, back in (('Calculate', ('SHIFT', 'ALPHA', 'TOOLS BACK', '1', 'DOWN DOWN DOWN DOWN DOWN')), ('a result', ('SHIFT', 'TOOLS BACK', 'UP UP UP UP UP UP')), ('a working', ('SHIFT', 'UP UP UP UP UP UP UP UP UP')), ('a graph', ('SHIFT', 'ALPHA'))):
+                k, _, env, y = BARS[n]
+                ks = [k] + [k + ' ' + x for x in back]
+                R = par(lambda e: sim(e[0], t, **env, **E, SIM_BARHIDE=e[1]), [(x, h) for x in ks for h in (0, 1)])
+                name = 'hide: %s: %s, %s: ' % (t, ('Solid', 'Light Tint', 'Dark Tint')[b], n)
+                s, h = R[:2]
+                page = h[40:180].reshape(-1, 3)
+                page = np.array(max({tuple(c) for c in page[::97]}, key=lambda c: (page == c).all(1).sum()))
+                check(name + 'gone while it scrolls: the page up to the top', (h[1:22] == page).all(2).mean() > .6 and (h[:22] != s[:22]).any(), (h[1:22] == page).all(2).mean())
+                check(name + 'the page does not jump', (h[y:] == s[y:]).all())
+                for i, x in enumerate(back):
+                    d = (R[2 * i + 3] != R[2 * i + 2]).any(2)
+                    check(name + 'back at %s' % x, not d[:23].any() and not d[y:].any(), d.sum())
+    for n, k in (('HOME', 'RIGHT DOWN'), ('a page that fits', '1 PLUS 1 EXE UP'), ('a menu', 'TAN DOWN')):
+        a, b = par(lambda h: sim(k, SIM_BARHIDE=h), (0, 1))
+        check('hide: %s: nothing scrolls, the bar stays' % n, (a == b).all())
+    K = BARS['Calculate'][0]
+    for sel in (0, 1):
+        steps = [int(x) for x in re.findall(r'^BAR (\d+)', sim(K + ' PAUSE=400', err=True, SIM_BARHIDE=1, SIM_SELANIM=sel, SIM_TOPBARLOG=1)[1], re.M)]
+        ok = len(steps) >= 2 and steps == sorted(steps) and steps[-1] == 23 if sel else not steps
+        check('hide: Selector Animation %s: %s' % (('Off', 'it goes at once'), ('On', 'it slides up, never back'))[sel], ok, steps)
+
 if 'setting' in PARTS:
     def texts(keys, **e):               # the strings of the last screen, with the setting as it is stored
         e = dict({'SIM_BEHIND': ''}, **e)
@@ -239,13 +327,31 @@ if 'setting' in PARTS:
             check('setting: %s chosen and kept after the end' % v, value(SET, SIM_STORE=d) == v, value(SET, SIM_STORE=d))
         texts(SET + ' OK 3 HOME', SIM_STORE=d)
         c = bytearray(open(f, 'rb').read())
-        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] == min(len(SI) - 80, 27) and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
+        check('setting: in the file\'s second part, its first 96 bytes as before', c[96 + at - 80] == DARKEN and c[5] == 80 and c[123] == min(len(SI), 107) - 80 and c[92:96] == csum(c[:92]) and c[124:128] == csum(c[96:124]), c.hex())
         c[96 + at - 80] = 0; c[123] = at - 80; c[12 + SI.index('SI_THEME')] = 1
         c[92:96] = csum(c[:92]); c[124:128] = csum(c[96:124])
         open(f, 'wb').write(c)
         t = texts(SET, SIM_STORE=d)
         u = texts('TAN DOWN DOWN DOWN DOWN OK', SIM_STORE=d)
         check('setting: a file of the version before is read: its theme, and Behind Menus Automatic', 'Automatic' in t and 'Dark' in u, (t, u))
+        # V220TOPBAR: the two rows after it, in the file's third part
+        ROW = SET + ' DOWN'
+        t = texts(ROW)
+        check('setting: Top Bar, Solid at first', 'Top Bar' in t and t[t.index('Top Bar') + 1] == 'Solid (Casio)', t)
+        texts(ROW + ' OK 3 DOWN OK HOME', SIM_STORE=d)
+        c = bytearray(open(f, 'rb').read())
+        i, j = SI.index('SI_TOPBAR') - 107, SI.index('SI_BARHIDE') - 107     # (settings.c, cfg3_t)
+        x = 0x5b
+        for v in c[128:161]: x = (x * 31 + v) & 0xffffffff
+        check('setting: Dark Tint and Hide on Scroll are in it', len(c) == 168 and (c[128 + i], c[128 + j]) == (2, 1) and c[164:168] == struct.pack('<I', x), c[128:].hex())
+        t = texts(ROW, SIM_STORE=d)
+        check('setting: and read at the next start', t[t.index('Top Bar') + 1] == 'Dark Tint', t)
+        for what, b in (('from before it', bytes(c[:128])), ('with a damaged third part', bytes(c[:130]) + b'\x07' + bytes(c[131:]))):
+            open(f, 'wb').write(b)
+            t = texts(ROW, SIM_STORE=d)
+            check('setting: a file %s: Solid, the rest stays' % what, t[t.index('Top Bar') + 1] == 'Solid (Casio)' and t[t.index('Behind Menus') + 1] == 'Automatic', t)
+        t = texts(ROW, SIM_VANILLA=1)
+        check('setting: Top Bar is not there with the + off', 'Top Bar' not in t and 'Hide on Scroll' not in t, t)
     finally: shutil.rmtree(d, ignore_errors=True)
 
 print('v200dimtest: passed %d of %d' % (passed, total))

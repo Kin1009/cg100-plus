@@ -214,7 +214,7 @@ if 'colours' in PARTS:
         J.append(('colours: a theme of one\'s own, %s: words' % n, lambda n=n, five=five: mixed(plain, dict(SIM_THEME=n, THM=custom(n, five)), body)))
     lit = PAGES['Statistics in Words'][0]
     for n in names:
-        if 'Gay' not in n and 'Femboy' not in n: J.append(('colours: %s: a lit row' % n, lambda n=n: mixed(lit, dict(SIM_THEME=n, SIM_BOARD=1), (slice(78, 83), slice(4, 340)))))      # (those lit rows have more colours, or a heart)
+        if not any(w in n for w in ('Gay', 'Femboy', 'Great Sage')): J.append(('colours: %s: a lit row' % n, lambda n=n: mixed(lit, dict(SIM_THEME=n, SIM_BOARD=1), (slice(78, 83), slice(4, 340)))))      # (those lit rows have more colours, a heart or a gold line)
     par(J)
 
 if 'apart' in PARTS:

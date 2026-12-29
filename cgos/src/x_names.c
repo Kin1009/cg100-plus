@@ -20,7 +20,7 @@ int xs_kept(int t)
 }
 bool xs_hidden(int t)
 {
-    if(!xs_shown() || xs_kept(t) != t || (t == XS_P3LDS && maths_board()->edx)) return true;     /* (the cars are AQA's large data set: Edexcel's is in Database) */
+    if(!xs_shown() || xs_kept(t) != t || (t == XS_P3LDS && maths_board()->other_data)) return true;     /* (the cars are AQA's large data set: Edexcel's is in Database) */
     return t == XS_DISCR ? !dm_there() : XS_FURTHER(t) && t != XS_FDRV && !PART_THERE(furth);
 }
 
