@@ -2106,10 +2106,19 @@ void theme_splash(void)
     kept_sage = fb_sage();
 }
 
-/* the first key: the splash line goes (keywait.c) */
+/* HOME holds its line through keys that open nothing (home.c); off: it goes */
+static bool fb_splash_held;
+void theme_splash_hold(bool on)
+{
+    fb_splash_held = on;
+    if(on) theme_splash();
+    else fb_splash_w = 0;
+}
+
+/* a key: the splash line goes, unless it is held (keywait.c) */
 void theme_key(void)
 {
-    fb_splash_w = 0;
+    if(!fb_splash_held) fb_splash_w = 0;
     sage_press();
 }
 
