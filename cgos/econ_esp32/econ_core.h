@@ -7,13 +7,14 @@
      ?                               ECON 2 <shortest interval in us>
      R n1 n2 n3                      V <v1> <v2> <v3>              (-1 for a channel: that column is not used)
      S n period_us c1 c2 c3 t lvl up OK, or ERR <why>     (t: the column, 0-2, whose level starts it, -1: at once;
-                                                           lvl in thousandths; up 1 rising, 0 falling)
+                                                           lvl in thousandths; up 1 rising, 0 falling, 2 either)
      G i                             D <i> <v1> <v2> <v3>, up to EC_BATCH of them, then N <taken> <W|R|F>
      X                               OK                                                        (stop)             */
 #ifndef ECON_CORE_H
 #define ECON_CORE_H
 
 #include <math.h>
+#include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
@@ -158,7 +159,7 @@ static inline void ec_command(ec_dev_t *d, char *s)
         for(int c = 0; c < EC_COLS; c++) d->ch[c] = (int)v[2 + c];
         d->trig = (int)v[5];
         d->trig_level = v[6];
-        d->trig_up = v[7] != 0;
+        d->trig_up = v[7] == 2 ? 2 : v[7] != 0;
         d->have = 0;
         d->state = d->trig < 0 ? 'R' : 'W';
         if(d->state == 'W') d->trig_was = ec_read(d, d->ch[d->trig]);
@@ -196,7 +197,8 @@ static inline void ec_poll(ec_dev_t *d)
 {
     if(d->state == 'W') {
         int32_t v = ec_read(d, d->ch[d->trig]), was = d->trig_was, level = d->trig_level;
-        if(v != EC_NONE && was != EC_NONE && (d->trig_up ? was < level && v >= level : was > level && v <= level)) {
+        bool rose = d->trig_up != 0 && was < level && v >= level, fell = d->trig_up != 1 && was > level && v <= level;
+        if(v != EC_NONE && was != EC_NONE && (rose || fell)) {
             d->state = 'R';
             d->due = d->micros();
         }

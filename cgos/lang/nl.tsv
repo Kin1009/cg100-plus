@@ -23256,58 +23256,6 @@ C++ Programming	C++-programmeren
 Top Bar	Bovenbalk
 Auto-Hide	Auto-verbergen
 See-Through	Doorzichtig
-Voltage (V)	Spanning (V)
-Off	Uit
-New Sensor	Nieuwe sensor
-Sensor	Sensor
-Name	Naam
-Unit	Eenheid
-2-Point Calibration	IJken met 2 punten
-Save	Opslaan
-Use x only	Gebruik alleen x
-Point 1: value there	Punt 1: de waarde
-Point 2: value there	Punt 2: de waarde
-must differ	moeten verschillen
-Other	Anders
-Type a name first	Typ eerst een naam
-Type f(x) first	Typ eerst f(x)
-Overwrite?	Overschrijven?
-Can't save	Opslaan lukt niet
-Check the name and storage	Kijk naam en geheugen na
-Min %s   Max %s   Mean %s	Min %s   Max %s   Gem %s
-Tools	Extra
-Save CSV	CSV opslaan
-Store in Lists	In lijsten zetten
-Complete!	Klaar!
-Yes	Ja
-No	Nee
-[AC] Stop	[AC] Stoppen
-Capturing	Bezig met meten
-See TOOLS: Wiring	Zie TOOLS: Bedrading
-Too fast for the box	Te snel voor het kastje
-Use a longer time	Kies een langere tijd
-The box said no	Het kastje weigerde
-Connection lost	Verbinding verbroken
-Sample %d of %d	Meting %d van %d
-Manual Capture	Met de hand meten
-Samples taken: %d	Genomen metingen: %d
-[EXE] Take one   [BACK] Done	[EXE] Meten   [BACK] Klaar
-Start Capture	Meting starten
-not on the box	niet op het kastje
-Samples	Metingen
-Time (s)	Tijd (s)
-Trigger	Trigger
-Graph and Table	Grafiek en tabel
-Edit Sensor	Sensor bewerken
-Delete Sensor	Sensor wissen
-Zero Channel	Kanaal op nul
-Wiring	Bedrading
-No sensors yet	Nog geen sensoren
-Delete?	Wissen?
-No value to zero	Geen waarde om te nullen
-Samples [1~999]	Metingen [1~999]
-Time in seconds [0.001~3600]	Tijd in s [0.001~3600]
-First list [1~23]	Eerste lijst [1~23]
 Measure the calculator's	Meet eerst de TX
 TX first: 3.3 V at most.	: hoogstens 3.3 V.
 2.5 mm plug:	2.5 mm-stekker:
@@ -23316,21 +23264,52 @@ Ring: calculator sends,	Ring: rekenmachine zendt,
   1k to the box's RX	  1k naar RX van kastje
 Tip: calculator listens,	Punt: rekenmachine leest,
   1k to the box's TX	  1k naar TX van kastje
-Connected	Verbonden
-x=%s gives %s %s	x=%s geeft %s %s
-f(x)=   (x: the value read)	f(x)=   (x: de gemeten waarde)
-Point 1: x read	Punt 1: gemeten x
-Point 2: x read	Punt 2: gemeten x
-The two readings	De twee metingen
-The trigger's channel	Het triggerkanaal
-is off	staat uit
-Waiting for CH%d to rise to %s	Wacht tot CH%d stijgt tot %s
-Waiting for CH%d to fall to %s	Wacht tot CH%d daalt tot %s
-CH%d rises to %s	CH%d stijgt tot %s
-CH%d falls to %s	CH%d daalt tot %s
-CH%d rises	CH%d stijgt
-CH%d falls	CH%d daalt
-Channel Number	Kanaalnummer
-Box channel [0~9999]	Kanaal kastje [0~9999]
-Level (value read)	Niveau (gemeten)
 Pins: 0 to 3.3 V only	Pinnen: alleen 0 tot 3.3 V
+f(x)=   (x: the box's value)	f(x)=   (x: waarde kastje)
+Use x only	Gebruik alleen x
+Box disconnected	Kastje niet verbonden
+The points	De punten
+must differ	moeten verschillen
+Save the sensor	Sensor opslaan
+Other	Anders
+Type a name first	Typ eerst een naam
+Type f(x) first	Typ eerst f(x)
+Can't save	Opslaan lukt niet
+Check the name and storage	Kijk naam en geheugen na
+No data	Geen gegevens
+msec, /msec	ms, /ms
+sec, /sec	s, /s
+min, /min	min, /min
+hour, /hour	uur, /uur
+ Level	 Niveau
+ Direction	 Richting
+ Countdown	 Aftellen
+Set time of measurement	Meetduur instellen
+Set sampling frequency	Meetfrequentie instellen
+Set the start condition	Startvoorwaarde
+Set the measurement method	Meting instellen
+ AC  :Cancel	 AC  :Annuleren
+Counting down	Aftellen
+Too fast for the box	Te snel voor het kastje
+Lower the frequency	Verlaag de frequentie
+Too slow	Te langzaam
+Shorten the duration	Verkort de duur
+The box said no	Het kastje weigerde
+Measuring: %d s	Meten: %d s
+Connection lost	Verbinding verbroken
+[OK]: Sample %d of %d	[OK]: meting %d van %d
+Set the graph	Grafiek instellen
+Box: ESP32	Kastje: ESP32
+Box Channel	Kanaal kastje
+Sensor   :%s	Sensor   :%s
+Quantity :%s	Grootheid:%s
+Unit     :%s	Eenheid  :%s
+Box Ch.  :%d	Kanaal   :%d
+Box channel	Kanaal kastje
+No value to change	Geen waarde
+Box Version	Versie kastje
+Wiring	Bedrading
+Box      :ESP32	Kastje   :ESP32
+Protocol :2	Protocol :2
+Interval :%s ms	Interval  :%s ms
+First list [1~23]	Eerste lijst [1~23]
