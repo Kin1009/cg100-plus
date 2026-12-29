@@ -75,8 +75,8 @@ listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 291 0 7
-menunumtest 608 0 61
 memkeeptest 11 0 4
+menunumtest 608 0 61
 mpytest 55 0 4
 nb1test 57 0 2
 noexamtest 7 0 1
@@ -197,7 +197,7 @@ v110merge2test 48 8 22 image
 v110mergetest 35 1 2 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1848 71 186 image
+v110polishtest 1835 84 90 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
