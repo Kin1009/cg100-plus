@@ -1590,12 +1590,6 @@ static void sim_caret(void)
         caret_step();
     }
 }
-/* V220TOPBAR: the top bar's slide, to its end or a key */
-static void sim_bar(void)
-{
-    if(!bar_next) return;
-    for(int g; (g = bar_next()) >= 0 && !key_fresh_down(); bar_step()) { if(hold_code >= 0 && hold_repeats() && sim_now + 16 >= hold_next) return; sim_now += g ? g : 1; }
-}
 static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_blink_style() != BLINK_CASIO; }
 /* ARR1: the key "BLINK" is the cursor's blink timer firing (its off phase) instead of a key */
 int key_wait_timeout(int ms)
@@ -1618,7 +1612,6 @@ int key_wait_timeout(int ms)
     }
     if(!pause_left && ki < nkeys && !strcmp(keys[ki], "BLINK")) { ki++; return -1; }
     sim_caret();
-    sim_bar();
     if(!pause_left && ki < nkeys && !strncmp(keys[ki], "PAUSE=", 6)) {
         if(textlog) fprintf(stderr, "KEY %s\n", keys[ki]);
         pause_start(atol(keys[ki++] + 6));
@@ -1717,7 +1710,6 @@ int key_wait(void)
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
-    sim_bar();
     int gone = 0;
     while(1) {
         /* V200CARET: ... or fades, as set */
@@ -2363,6 +2355,7 @@ int main(int argc, char **argv)
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
     if(getenv("SIM_TOPBAR")) set_v[SI_TOPBAR] = atoi(getenv("SIM_TOPBAR"));      /* V220TOPBAR: topbar.h TB_* */
     if(getenv("SIM_BARHIDE")) set_v[SI_BARHIDE] = atoi(getenv("SIM_BARHIDE"));
+    if(getenv("SIM_TOOLHINT")) set_v[SI_TOOLHINT] = atoi(getenv("SIM_TOOLHINT"));      /* V210HINT */
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* SIM_TEXTSIZE=0, 1, 2: small, normal, large on the pages that are read. SIM_SMOOTHTEXT: a setting that does nothing now (v200fonttest) */
     if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));

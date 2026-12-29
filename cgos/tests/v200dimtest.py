@@ -9,7 +9,7 @@
 3. casio   Light as it comes and the + off: Casio's black dots, whatever the setting says
 4. fade    Menu Animations Fade: behind the popup each pixel goes one way, from the screen to the dimmed one
 5. bar     V220TOPBAR (topbar.h): Top Bar's tints: under the bar the page, elsewhere the same screen; the signs read; a pop-up leaves nothing
-6. hide    Hide on Scroll: gone while a page or a graph moves, back at any other key, never where nothing scrolls; its slide
+6. hide    Hide on Scroll: gone while a page or a graph moves, back at any other key, never where nothing scrolls; no slide
 7. setting its row, kept after the end, an older settings file is read; HOME's search
     python3 tests/v200dimtest.py [-v] [part ...]
 Prints 'passed N of M'."""
@@ -287,14 +287,17 @@ if 'hide' in PARTS:
                 for i, x in enumerate(back):
                     d = (R[2 * i + 3] != R[2 * i + 2]).any(2)
                     check(name + 'back at %s' % x, not d[:23].any() and not d[y:].any(), d.sum())
-    for n, k in (('HOME', 'RIGHT DOWN'), ('a page that fits', '1 PLUS 1 EXE UP'), ('a menu', 'TAN DOWN')):
+    for n, k in (('HOME', 'RIGHT DOWN'), ('HOME, scrolled', 'DOWN DOWN DOWN DOWN'), ('a page that fits', '1 PLUS 1 EXE UP'), ('a menu', 'TAN DOWN')):
         a, b = par(lambda h: sim(k, SIM_BARHIDE=h), (0, 1))
         check('hide: %s: nothing scrolls, the bar stays' % n, (a == b).all())
+    for t in ('Light', 'OLED'):         # HOME goes a whole row at a time: nothing of it lies under the bar
+        s, a = par(lambda b: sim('DOWN DOWN DOWN DOWN', t, SIM_TOPBAR=b), (0, 1))
+        far = a[1:22][(s[1:22] == s[1, 200]).all(2)]
+        check('hide: HOME, scrolled: %s: the tint is one colour' % t, (far == far[0]).all() and (a[23:] == s[23:]).all(), {tuple(c) for c in far[:900]})
     K = BARS['Calculate'][0]
     for sel in (0, 1):
-        steps = [int(x) for x in re.findall(r'^BAR (\d+)', sim(K + ' PAUSE=400', err=True, SIM_BARHIDE=1, SIM_SELANIM=sel, SIM_TOPBARLOG=1)[1], re.M)]
-        ok = len(steps) >= 2 and steps == sorted(steps) and steps[-1] == 23 if sel else not steps
-        check('hide: Selector Animation %s: %s' % (('Off', 'it goes at once'), ('On', 'it slides up, never back'))[sel], ok, steps)
+        frames = [int(x) for x in re.findall(r'^BAR (\d+)', sim(K + ' PAUSE=400 SHIFT PAUSE=400', err=True, SIM_BARHIDE=1, SIM_SELANIM=sel, SIM_TOPBARLOG=1)[1], re.M)]
+        check('hide: Selector Animation %s: gone and back at once, no slide' % ('Off', 'On')[sel], frames == [0], frames)      # (the one frame that brings it back)
 
 if 'setting' in PARTS:
     def texts(keys, **e):               # the strings of the last screen, with the setting as it is stored

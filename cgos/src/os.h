@@ -139,6 +139,8 @@ static inline void page_on(int k, int at, int n)
 /* ... and only the panel's rows y0 to y1 (of the 224) sent, when nothing has changed since the last frame but in them, and in
    them only in the columns x0 to x1 (inside a popup's panel: a theme maps no more than those) */
 void os_update_rows(int y0, int y1, int x0, int x1);
+bool tool_hints(void);           /* V210HINT (calc.c): the grey rows "TOOLS: Working" are shown (System > CG100+ > TOOLS Hints) */
+void tool_hint_used(void);       /* Working was opened from TOOLS: who knows the way needs no hint again */
 void os_fill(int x0, int y0, int x1, int y1, uint16_t c);      /* (popup.c) */
 
 /* INP1 (keywait.c): SHIFT then AC = OFF from any screen. os_key_filter() takes
@@ -538,6 +540,9 @@ void popup_frame(int y, int h);
 /* CRITDATAFIX: Input Descriptions' panel: five of the n lines (line(i); a tab first: indented) from top on, over an OK row;
    UP, DOWN and the page keys move. behind draws the screen under it. The key that closed it */
 int popup_lines(char const *(*line)(int i), int n, int top, void (*behind)(void));
+/* VRAM coordinates, inclusive. */
+void popup_key_outline(int x0, int y0, int x1, int y1);
+void popup_selection(int x0, int y0, int x1, int y1);
 void popup_row(int y, bool sel, bool dotted, bool checked);
 extern int popup_row_more;      /* set while rows taller than 25 are drawn, 0 after */
 void popup_badge(int x, int y, int k, bool sel);

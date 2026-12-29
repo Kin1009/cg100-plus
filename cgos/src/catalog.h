@@ -70,7 +70,7 @@ extern bool catalog_home;
 extern int (*catalog_home_calc)(void);     /* V110SEARCH: HOME's search opens Calculate (an HS_ result) */           /* V110SEARCH: set for one search, HOME's (calc_search): it lists everything (homesearch.h) */
 /* V1SOLVE: Solve a Question's types (x_solve.h) in the search's look, found by the question's words
    (all of them, in order, before a letter is typed); last: the row lit first. The type, or -1 (AC, BACK) */
-int catalog_solve_pick(void (*behind)(void), int last, int first);      /* first: a letter's key already pressed, -1 none.
+int catalog_solve_pick(void (*behind)(void), int last, int first);      /* first: a letter's key or TOOLS already pressed, -1 none.
                                       A type; -1 none; -2 a row of HOME's search picked: calc_search opens it */
 extern bool catalog_solve_home;    /* V110MATHS1: set while Solve a Question is open over HOME */
 extern bool catalog_solid_edge;     /* BASEN1: set by Base-N round catalog_run: the panel's bottom right edge drawn solid */

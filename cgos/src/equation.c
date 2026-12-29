@@ -1034,7 +1034,7 @@ static void draw_result(void)
     int mult;
     row_value(res_sel, &re, &im, &mult);
     draw_detail(re, im, res_decimal || !root_pi);
-    if(work_offered()) {                /* (as on the Solver's result) */
+    if(work_offered() && tool_hints()) {                /* (as on the Solver's result) */
         int w = os_text_width(OSF_MENU, "TOOLS: Working");
         if(at_right(377) - w > 192) eq_put(at_right(377) - w, 24, OSF_MENU, 0x7bef, "TOOLS: Working");
     }
@@ -1344,7 +1344,7 @@ static void key_result(int k)
     if(k == K_FORMAT) res_decimal = !res_decimal;
     if(k == K_TOOLS && work_offered()) {
         static popitem_t const it[1] = { { "Show Working", NULL, 0 } };
-        if(menu("Tools", it, 1, 0, draw_result) == 0) show_work();
+        if(menu("Tools", it, 1, 0, draw_result) == 0) { tool_hint_used(); show_work(); }
     }
 }
 

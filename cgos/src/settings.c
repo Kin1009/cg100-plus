@@ -159,6 +159,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
     [SI_TOPBAR]     = { "Top Bar", "Solid (Casio)\nLight Tint\nDark Tint", T_LIST },     /* V220TOPBAR */
     [SI_BARHIDE]    = { "Hide on Scroll", NULL, T_TOG },
+    [SI_TOOLHINT]   = { "TOOLS Hints", "Off\nOn\nUntil Used", T_LIST },     /* V210HINT */
 };
 
 /* Each app's list, Casio's order (OS 02.20 frames) */
@@ -1022,6 +1023,7 @@ static srow_t const sys_rows[] = {
     { "My Subjects", "System > CG100+", "subject study studying take", W_CG, SP_CG, SI_SUBJ },   /* V200SUBJ */
     { "Key Repeat", "System > CG100+", "repeat keys hold held holding keep typing type keyboard", W_CG, SP_CG, SI_KEYREP },   /* V200CATBACK */
     { "Menu Numbers", "System > CG100+", "number numbers numbered menus badge badges label labels letters digits row rows shortcut shortcuts", W_CG, SP_CG, SI_MENUNUM },   /* V200MENUNUM */
+    { "TOOLS Hints", "System > CG100+", "working hint hints tag label grey gray text under answer show working", W_CG, SP_CG, SI_TOOLHINT },   /* V210HINT */
     { "CG100+ Help", "System > CG100+", "manual command", W_CG, SP_CG, SI_HELP },   /* V200ONB */
     { "CAS (Experimental)", "System > CG100+", "cas experimental icon", W_CG, SP_CG, SI_CASHOME },   /* V210CAS */
     { "Notes on HOME", "System > CG100+", "home icon cell", W_CG, SP_CG, SI_NOTESHOME },   /* V210NOTES (without notes: none) */

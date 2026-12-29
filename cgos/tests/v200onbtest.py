@@ -91,6 +91,7 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_BOARD': 'My Subjects has it, on its own page of the tour', 'SI_OFFFX': 'on the page that the Power-off row opens',
        'SI_BOLDMATHS': 'for who finds the formulas in notes thin: in a note\'s TOOLS, where they are seen, and under Smooth Text',
        'SI_TOPBAR': "Look has its five rows; the bar as Casio's is what the first day needs", 'SI_BARHIDE': 'as Top Bar',
+       'SI_TOOLHINT': 'no hint to begin with; the row is for who wants one',
        'SI_CASHOME': 'a choice for those who have the part CAS; its app is found by search, and System > CG100+ has the row',
         'SI_SMOOTHTEXT': 'no setting any more: its place in the file',
        'SI_WELCOME': 'no setting: which tour was seen', 'SI_SUBJASKED': 'no setting: the subjects were asked', 'SI_CASIOTIMES': "no setting: Casio's own values, kept",
@@ -98,7 +99,7 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_TOOLSOPEN': KEYS, 'SI_INKEY': KEYS, 'SI_OUTKEY': KEYS,
         'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet'}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'Top Bar': 'as SI_TOPBAR', 'Hide on Scroll': 'as SI_TOPBAR', 'Shortcut Keys': KEYS, 'TOOLS Key': KEYS, 'Extra Key': KEYS, 'Exit Key': KEYS, 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'Top Bar': 'as SI_TOPBAR', 'Hide on Scroll': 'as SI_TOPBAR', 'TOOLS Hints': 'as SI_TOOLHINT', 'Shortcut Keys': KEYS, 'TOOLS Key': KEYS, 'Extra Key': KEYS, 'Exit Key': KEYS, 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:

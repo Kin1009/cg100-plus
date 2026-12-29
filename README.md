@@ -22,6 +22,8 @@ Integrals, derivatives, equations and series give exact answers. Press TOOLS and
 
 On HOME, press CATALOG and type what the question asks for, like stationary points. Fill in what you are given. The answer comes with its method.
 
+The letters printed on the keys type straight away. If you would rather have them in QWERTY order, press **TOOLS** in Search: the arrows and **OK** type on the screen, **EXE** goes to the list, and **TOOLS** again puts the keyboard away.
+
 <p><img src="docs/img/solve.gif" width="792" alt="Typing stationary points on HOME, filling in a cubic, and reading its turning points and the method"></p>
 
 ### Maths
@@ -160,6 +162,10 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 - To leave: HOME, TOOLS, OK, then HOME.
 - To come back: TOOLS on Casio's HOME, then EXE on CG100+.
+
+## Exams
+
+CG100+ is not for exams. Before one, put Casio's own OS back: open Casio Unlocked, then Games and more, then Restore stock OS.
 
 ## The files on the calculator
 

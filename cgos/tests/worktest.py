@@ -34,7 +34,7 @@ def readable(line):
     return pat.sub(lambda m: table[m.group(0)].encode(), b).decode('utf-8', 'replace')
 
 def run(app, keys, deg=False, vanilla=False):
-    env = dict(os.environ, SIM_APP=app, SIM_TEXTLOG='1')
+    env = dict(os.environ, SIM_APP=app, SIM_TEXTLOG='1', SIM_TOOLHINT='1')     # (V210HINT: the hint stays, whatever was opened)
     env.pop('SIM_VANILLA', None); env.pop('SIM_DEG', None)
     if deg: env['SIM_DEG'] = '1'
     if vanilla: env['SIM_VANILLA'] = '1'

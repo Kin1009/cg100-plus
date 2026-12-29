@@ -72,6 +72,7 @@ leveltest 56 56
 tailtest 25 25
 searchtest 692 692
 homesearchtest 49 49
+qwertytest 92 92
 ez1test 53 53
 ez2test 29 29
 themetest 1190 1190
@@ -244,10 +245,10 @@ v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
 groupstest 106 106
-v200carettest 333 333
+v200carettest 335 335
 v200caretemutest 14 14
-v200dimtest 2064 2064
-menunumtest 588 588
+v200dimtest 2067 2067
+menunumtest 590 590
 v200geomboxtest 161 161
 v200kin173test 225 225
 v200syruptest 86 86
@@ -286,7 +287,7 @@ v200readingtest 1208 1208
 costtest 598 598
 v103perftest 90 90
 v200langtexttest 191 191
-v200onbtest 404 404
+v200onbtest 408 408
 v200pridetest 298 298
 questtopictest 140 140
 v210workingtest 47 47
@@ -323,6 +324,8 @@ v210numpyemutest 24 24
 v210notesbuildtest 43 43
 v210practicaltest 188 188
 v210gcsenotestest 57 57
+v210hinttest 37 37
+v210solvewholetest 24 24
 v210landtest 22 22
 v210glidetest 133 133
 v210glideemutest 20 20
@@ -337,7 +340,7 @@ v210findgcsetest 1283 1283
 v210ghfasttest 44 44
 nightlytest 206 206
 v210codespacetest 42 42
-resetalltest 239 239
+resetalltest 243 243
 v210ocrmathstest 161 161
 v210memtest 273 273
 v210perftest 147 147
