@@ -70,7 +70,7 @@ OPEN = {'python': ['press=POW', 'wait=2500', 'press=NEXTTAB', 'wait=4500'],
         'apps': ['press=COMMA', 'wait=2500'],
         'probsim': ['press=SIN', 'wait=2500'],
         'test': word('SELF') + ['press=OK', 'wait=2500'],
-        'docs': CASON + [x for k in 'SQRT DOWN DOWN OK TOOLS 4'.split() for x in ('press=' + k, 'wait=1500')],
+        'docs': [*word('BACKGR'), 'press=DOWN', 'wait=600', 'press=OK', 'wait=3000', 'press=OK', 'wait=3500'],       # Background, Display Settings' (the first row is Graph's)
         'cas': CASON + word('CAS') + ['press=OK', 'wait=2500']}
 PACK = {'python': 'pyplus', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'apps': 'apps', 'probsim': 'probsim', 'test': 'test', 'docs': 'docs', 'cas': 'casapp'}
 DONE = ['peek=%x:4' % sym('late_%s_done' % n) for n, _ in packs]
