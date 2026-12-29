@@ -439,11 +439,14 @@ def busy(j):
 
 
 # (GAYTHEME, SYRUP: these three's gradient ends further from the bar's middle colour: theme.c fbx)
-GAY_END = {'Femboy (Gay)': (0x50, 0x49, 0xCC), 'Femboy (Gay) Dark': (0x50, 0x49, 0xCC), 'Syrup': (0x8A, 0x52, 0x10)}
-# (V200PRIDE: the flags' bars are one plain colour; the bar's last two rows are the flag itself there)
-FLAG_END = {n + d for n in ('Trans', 'Lesbian', 'Bi', 'Nonbinary', 'Pride') for d in ('', ' Dark')}
-def end_tol(t): return 40 if 'Femboy' in t or t in GAY_END else 12
+GAY_END = {'Gay': (0x50, 0x49, 0xCC), 'Gay Dark': (0x2B, 0x2A, 0x70), 'Syrup': (0x8A, 0x52, 0x10)}
+# (V200PRIDE: and the flags' last colours; the bar's last two rows are the flag itself there)
+FLAG_END = {'Trans': (0x5B, 0xCE, 0xFA), 'Trans Dark': (0x1A, 0x5C, 0x80), 'Lesbian': (0xA3, 0x02, 0x62), 'Lesbian Dark': (0x5C, 0x02, 0x38),
+            'Bi': (0x00, 0x38, 0xA8), 'Bi Dark': (0x06, 0x24, 0x68), 'Nonbinary': (0xAC, 0x70, 0xDC), 'Nonbinary Dark': (0x1C, 0x1C, 0x1C),
+            'Pride': (0x73, 0x29, 0x82), 'Pride Dark': (0x4C, 0x1C, 0x58)}
+GAY_END.update(FLAG_END)
 GOLD_END = r'Great Sage by \xe8\x80\xe8\x81'       # (GREATSAGE: the bar's last row is its gold edge)
+def end_tol(t): return 72 if t == 'Trans' else 40 if 'Femboy' in t or t in GAY_END else 12      # (Trans: pink to blue in the bar's last quarter)
 def bar_end(t): r, g, b = GAY_END.get(t, (0, 0, 0)); return rgb((r >> 3) << 11 | (g >> 2) << 5 | b >> 3) if t in GAY_END else rgb(PAL[t]['bar'])
 for t, full, n, ims, last in par(busy, [(t, f) for t in THEMES + ['Light'] for f in (0, 1)]):
     tag = 'busy: %s%s' % (t, ', Full Screen' if full else '')

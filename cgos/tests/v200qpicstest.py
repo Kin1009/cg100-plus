@@ -50,8 +50,6 @@ with tempfile.TemporaryDirectory() as d:
 #include "../src/qpics.c"
 #include "../src/inflate.c"
 uint16_t gint_vram[DWIDTH * DHEIGHT];
-int part_open_(late_t const *p, char const *name) { return 1; }       /* (without the large ones) */
-bool qbig_draw(int t, int x, int y, uint16_t const pal[16]) { return false; }
 int main(void) {
     int t[] = { -1, 9999, XS_STAT, XS_N - 1 };
     for(int again = 0; again < 2; again++, qpic_free()) for(int i = 0; i < 4; i++) for(int lit = 0; lit < 2; lit++) {

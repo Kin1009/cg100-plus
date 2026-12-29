@@ -143,7 +143,7 @@ if 'found' in PARTS:
 
 # pages that are read: app, keys, whether the title is in the maths font at 0, 24, the end of the text's rows
 READ = {
-    'Computer Science, facts': ('computing', 'DOWN UP PGDOWN PGDOWN EXE EXE', {}, 216), 'Computer Science, a result': ('computing', 'DOWN DOWN EXE EXE TOOLS EXE UP EXE', {}, 216),
+    'Computer Science, facts': ('computing', 'DOWN UP PGDOWN PGDOWN UP EXE EXE', {}, 216), 'Computer Science, a result': ('computing', 'DOWN DOWN EXE EXE TOOLS EXE UP EXE', {}, 216),
     'Chemistry, a table': ('chemistry', 'DOWN DOWN DOWN DOWN DOWN DOWN DOWN EXE DOWN DOWN DOWN DOWN EXE', {}, 216),
     'Formulae, booklet': ('os', FORMULAE + ' EXE', {}, 216), 'Formulae, must know': ('os', FORMULAE + ' DOWN EXE', {}, 216), 'Formulae, GCSE': ('os', FORMULAE + ' DOWN DOWN EXE', {}, 216),
     'Formulae, Edexcel': ('os', FORMULAE + ' EXE', dict(SIM_BOARD=1), 216), 'Large Data Set': ('os', FORMULAE + ' PGDOWN EXE EXE', dict(SIM_BOARD=1), 216),

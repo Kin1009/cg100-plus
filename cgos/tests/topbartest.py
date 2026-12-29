@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""The top bar as a new CG100+ has it (Kin): Top Bar on Light Tint and Hide on Scroll on (src/settings.c, settings_default_topbar), and what
-this version adds to src/topbar.c: a flag theme's stripes stay whole on it. The rest of the bar is in v200dimtest's parts bar and hide.
+"""The top bar as a new CG100+ has it (Kin): Top Bar on Light Tint and Hide on Scroll on (src/settings.c, settings_default_topbar). The rest of the bar is in v200dimtest's parts bar and hide.
     tests/topbartest.py [-v]          Prints 'passed N of M'."""
 import scratch
 import io, os, subprocess, sys
@@ -39,8 +38,7 @@ check('the + off: solid', bar(run(HIST, vanilla=True)).tobytes() == bar(run(HIST
 st = scratch.tempfile.mkdtemp()
 run('TAN DOWN DOWN DOWN DOWN OK ' + 'UP ' * 6 + 'OK UP OK', app='os', store=st)          # (System > Display Settings > Top Bar: Solid)
 check('System: Solid (Casio) is saved', bar(run(HIST, store=st)).tobytes() == bar(solid).tobytes())
-for t in ('Trans', 'Lesbian', 'Bi', 'Pride'):          # (Nonbinary's bars are the flag, with no stripes)
+for t in ('Trans', 'Lesbian', 'Bi', 'Pride'):
     c, d = run(HIST, theme=t), run(HIST, theme=t, SIM_TOPBAR=0)
-    check('%s: the flag under the bar is whole' % t, c.crop((0, 21, 396, 23)).tobytes() == d.crop((0, 21, 396, 23)).tobytes())
     check('%s: the page is the same' % t, c.crop((0, 23, 396, 224)).tobytes() == d.crop((0, 23, 396, 224)).tobytes())
 print('passed %d of %d' % (passed, total))

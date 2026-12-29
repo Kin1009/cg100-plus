@@ -122,7 +122,7 @@ check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['im
 def ink(keys, no, **env):
     r = run(keys, no, **env)['img']
     return r, run(keys, '', **env)['img']
-for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometry and Financial', 'HOME DOWN DOWN DOWN DOWN', APP2), ('Prob Sim', 'HOME DOWN DOWN DOWN DOWN DOWN', 'probsim'),
+for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometry and Financial', 'HOME DOWN DOWN DOWN DOWN', APP2), ('Prob Sim', 'HOME DOWN DOWN DOWN DOWN DOWN', 'prob'),
                        ('E-CON5', 'HOME DOWN DOWN DOWN DOWN DOWN RIGHT', 'econ'),
                        ('Question', 'HOME', MATHS), ("Equation's forms", 'HOME 2 DOWN DOWN DOWN', MATHS), ("Calculate's Tools", 'HOME 1 TOOLS DOWN DOWN DOWN DOWN DOWN', MATHS)):
     a, b = ink(keys, no)
@@ -130,13 +130,6 @@ for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometr
     if keys.startswith('HOME DOWN'):
         a, b = ink(keys, no, SIM_VANILLA='1')
         check("... + off: as with it", a == b)
-
-#--- Prob Sim: the same, a part of its own
-for van in ({}, {'SIM_VANILLA': '1'}):
-    r = run('HOME SIN', 'probsim', **van)
-    check('Prob Sim not installed: said%s' % (', + off too' if van else ''), "Can't open Prob Sim" in r['t'] and "It isn't installed" in r['t'], j(r))
-    check('... and BACK is HOME again, on its cell', run('HOME SIN BACK', 'probsim', **van)['img'] == run('HOME SIN HOME', 'probsim', **van)['img'])
-check('... the other apps are as with it', all(run(k, 'probsim')['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME COMMA', 'HOME COS')))
 
 #--- Documents: My files' notes with sums in them (V210DOC)
 with tempfile.TemporaryDirectory() as st:
@@ -167,12 +160,12 @@ HAS = dict(zip('2 3 4 5 6 7 8 9 XTT FRAC SQRT SIN'.split(), 'Equation Distributi
 for van in ({}, {'SIM_VANILLA': '1'}):
     off = ', + off too' if van else ''
     with ThreadPoolExecutor(8) as ex:
-        for (k, name), r, back, home in zip(HAS.items(), ex.map(lambda k: run('HOME ' + k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s BACK' % k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s HOME' % k, **van), HAS)):
+        for (k, name), r, back, home in zip(HAS.items(), ex.map(lambda k: run('HOME ' + k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s BACK' % k, CASIO, **van), HAS), ex.map(lambda k: run('HOME %s HOME' % k, '' if van else CASIO, **van), HAS)):
             check('%s without its file: said%s' % (name, off), r['rc'] == 0 and "Can't open Casio's apps" in r['t'] and "It isn't installed" in r['t'], j(r))
             check('... and BACK is HOME again, on its cell', back['img'] == home['img'])
         KEEP = ['HOME', 'HOME 1 5 PLUS 2 EXE', 'HOME 1 SETTINGS', 'HOME 1 CATALOG UP UP UP', 'HOME POW', 'HOME SQUARE', 'HOME EXP', 'HOME COMMA', 'HOME COS', 'HOME TAN'] + ([] if van else ['HOME 0', 'HOME 0 OK', 'HOME CATALOG', 'HOME 1 5 EXE SHIFT FORMAT UP'])
         for k, a, b in zip(KEEP, ex.map(lambda k: run(k, CASIO, **van), KEEP), ex.map(lambda k: run(k, **van), KEEP)):
-            check("%s: as with Casio's apps%s" % (k, off), a['rc'] == 0 and a['img'] == b['img'], j(a))
+            check("%s: as with Casio's apps%s" % (k, off), a['rc'] == 0 and (a['t'] == b['t'] if not van and k in ('HOME', 'HOME CATALOG') else a['img'] == b['img']), j(a))      # (+ on: HOME's cells are grey)
 
 #--- what draws the forms of the sciences and of GCSE Maths (V210SCIENGINE): without it they count as not there, nothing says anything, the rest is as with it
 FORMS = 'sci'

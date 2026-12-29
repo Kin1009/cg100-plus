@@ -33,7 +33,7 @@ static part_kept_t const *topic(int i)       /* in the order of cs.c's list */
 }
 static int tools(int from, int to) { int n = 0; while(from < to) n += topic(from++)->n; return n; }
 int cs_facts_first(void) { return tools(0, 7); }
-int cs_facts_n(void) { return tools(7, 8); }
+int cs_facts_n(void) { return tools(7, NCS); }          /* (and the C++ pages behind them) */
 bool dm_there(void) { return PART_THERE(cs) && PART_THERE(disc); }
 int cs_count(void)
 {

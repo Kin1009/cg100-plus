@@ -3,7 +3,7 @@ r"""V101FIX item 1: the OS-app hand-off (v1osapp) is gone; HOME's apps that CG10
 
 Sayer, 18 Dec (1.0.1): HOME's Spreadsheet, Geometry, Prob Sim, Conic Graphs, Python and E-CON5 no longer leave
 CG100+ for Casio's own app. Spreadsheet and Prob Sim say "Not built yet" (built next, v101sheet / v101probsim);
-E-CON5 says "Coming in a future update".
+Exam Mode says "Coming in a future update".
 V101SHEET: Spreadsheet is built now (sheet.c): its checks look for the app itself, and BACK stays on its grid.
 V110CONIC: Conic Graphs too (conic.c): BACK stays on its Type tab.
 V110DYNA: Dyna Graph too (dyna.c): BACK stays on its Function tab.
@@ -64,7 +64,7 @@ APPS = {
     'geom':    (15, 'COMMA', 'Geometry',     None),         # V110GEOM: built (geom.c)
     'conic':   (7,  '8',     'Conic Graphs', None),         # V110CONIC: built (conic.c, conic_graph.c)
     'python':  (12, 'POW',   'Python',       None),         # V110PYTHON: built (python.c, mpy/)
-    'econ':    (20, 'RPAR',  'E-CON5',       COMING),
+    'econ':    (20, 'RPAR',  'E-CON5',       None),
     'fin':     (14, 'EXP',   'Financial',    None),         # V110FIN: built (fin.c)
     'dyna':    (9,  'XTT',   'Dyna Graph',   None),         # V110DYNA: built (dyna.c)
     'g3d':     (8,  '9',     '3D Graph',     None),         # V110G3D: built (g3d.c)
@@ -92,6 +92,7 @@ with ThreadPoolExecutor(8) as ex:
 # 1. sim: the pages ---------------------------------------------------------------------------------
 for n, (i, k, name, line) in APPS.items():
     for m in MODES:
+        if n == 'econ' and m: line = COMING         # (built by CG100+ alone: with the + off, the pop-up as ever)
         for how, key in (('', k), ('/arrows', 'arrows + EXE')):
             out, err = res[n + m + how]
             t = texts(err)
@@ -108,10 +109,11 @@ for n, (i, k, name, line) in APPS.items():
 # 2. back -------------------------------------------------------------------------------------------
 for n, (i, k, name, line) in APPS.items():
     for m in MODES:
+        if n == 'econ' and m: line = COMING         # (built by CG100+ alone: with the + off, the pop-up as ever)
         on_it = res[n + m + '/on-it'][0]
         for how in ('home', 'back'):
             out, err = res[n + m + '/' + how]
-            if line is None and how == 'back':      # V101SHEET, V101PROBSIM, V110GEOM, V110CONIC: measured: BACK on the grid / list / drawing does nothing
+            if line is None and how == 'back' and n != 'econ':      # V101SHEET, V101PROBSIM, V110GEOM, V110CONIC: measured: BACK on the grid / list / drawing does nothing
                 check('back %s%s: BACK stays on the %s %s (OS 02.20)' % (n, m, name, {'probsim': 'list', 'geom': 'drawing', 'conic': 'Type tab', 'python': 'file list'}.get(n, 'grid')),
                       out and out == res[n + m][0] and 'LEAVE CG100+' not in err)
                 continue
@@ -137,8 +139,8 @@ check('src: Dyna Graph is built (V110DYNA: dyna.c, no stub)', 'dyna_run' not in 
 check('src: 3D Graph is built (V110G3D: g3d.c, no stub)', 'g3d_run' not in stubs and 'g3d_run' not in later and 'os_next_t g3d_run(void)' in src('cgos/src/g3d.c'), later)
 check('src: Financial is built (V110FIN: fin.c, no stub)', 'fin_run' not in stubs and 'fin_run' not in later and 'os_next_t fin_main(void)' in src('cgos/src/fin.c') and 'return PART_READY(apps, NULL) ? fin_main()' in appsc, later)
 check('src: Python is built (V110PYTHON: python.c, no stub)', 'python_run' not in stubs and 'python_run' not in later and 'os_next_t python_run(void)' in src('cgos/src/python.c'), later)
-check('src apps.c: E-CON5 (and Exam Mode) are the ones not built: app_coming ("Coming in a future update")',
-      later == {'econ_run', 'exam_run'}, later)
+check('src apps.c: Exam Mode is the one not built: app_coming ("Coming in a future update")',
+      later == {'exam_run'}, later)
 check('src apps.c: the pop-up\'s line, and no page of its own', COMING in appsc and 'app_page' not in appsc and 'HOME or BACK returns' not in appsc)
 said = []
 for d in ('cgos/src', 'lib'):

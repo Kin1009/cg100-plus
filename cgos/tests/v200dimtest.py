@@ -56,7 +56,7 @@ BASE = '1 1 1 PLUS 2 EXE SQRT 8 EXE'
 # (what is behind has no blinking cursor in the rows compared: a lit row or an answer)
 SET = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP UP UP UP'  # (Display Settings, on Behind Menus)
 POP = {'a list': BASE + ' TOOLS', 'the catalog': BASE + ' CATALOG', 'settings': BASE + ' SETTINGS', 'a choice': SET + ' DOWN DOWN DOWN OK', 'a question': 'TOOLS',
-       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'OK CATALOG XTT OK DOWN', 'database search': 'SQRT TOOLS 5'}
+       'an error': '1 1 DIV 0 EXE', 'over a tab bar': '5 XTT SQUARE EXE TOOLS', 'a constant': 'SQRT DOWN OK OK DOWN OK', 'database search': 'SQRT OK OK TOOLS 2'}
 
 
 def panel(im):

@@ -150,7 +150,15 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## Build
 
-Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
+**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/Kin1009/cg100-plus), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
+
+    cgos/sim/page.py                    # try it: the simulator's screen and keys, on a page
+    ./build.sh cgos                     # build the files for the calculator
+    cgos/tests/run.sh --public cqtest   # run a test suite
+
+[More on that](docs/DEVELOPING.md#in-the-browser-github-codespaces), with how to get the files onto your calculator.
+
+**On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
 
     git clone https://github.com/Kin1009/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
