@@ -13,6 +13,18 @@ Every note of the Notes app can be an eActivity page (`.g4e`). The Notes app its
 
 Copy the files into the folder `EACT` of the calculator's storage. Do it again when a note changes: nothing does it by itself. There are only two notes so far.
 
+## Every page to read, as files
+
+    python3 cgos/tools/allnotes.py FOLDER
+
+This makes 448 pages (320 KB) in 55 folders by subject and grade: Vietnamese maths and science, the C++ pages in English and Vietnamese, Computer Science, the formula sheets, the science and GCSE tables and notes, and the Notes app's two. Copy what is in FOLDER into `EACT`. eActivity needs to be a build of 29 December 2026 or later, because older ones don't show folders.
+
+- The texts stay where they were (`cgos/vn/`, `cgos/notes/cpp/`, `cgos/tools/sheets.c`, the science files). Change them there and run it again.
+- A formula typed in a line becomes LaTeX only when it can mean one thing. `Line` in `allnotes.py` decides; a new name of two letters or more (`Wđ`, `ZL`) goes in its `WORDS`.
+- `TITLE.TXT` in a folder is its name on the screen. Pages stand in the order of their file names, so they start with 01, 02.
+- The storage takes at most three folders deep: `EACT\VNPHYS\L10\file`. That is why each subject is at the top, not under "Science".
+- `cgos/tests/allnotestest.py` compares the pages with the texts letter by letter and looks for formulas that are too wide.
+
 ## How it works
 
 - One line of a note is one piece of the file (type 8, `docs/g4e.md`). It holds the text as it is written, not a picture of it.
