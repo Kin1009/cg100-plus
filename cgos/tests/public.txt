@@ -62,7 +62,7 @@ giac1test 0 1 0 image giac
 giacparttest 0 0 0 image giac emulator
 gint1test 48 51 0 image private
 greatsagetest 70 0 6
-groupstest 106 0 14
+groupstest 107 0 14
 gt4test 35 74 6 image
 gt5test 9 19 2 image
 gttest2 2 97 11 image
@@ -139,7 +139,7 @@ rigtest 31 0 22
 roundhalftest 28939 0 1
 scitabletest 1810 0 138
 scitest 11553 2 333 image
-searchtest 690 2 17 image
+searchtest 691 1 17 image
 seriestest 372 0 24
 sertest 16 0 75
 settingstest 54 11 3 image
