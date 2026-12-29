@@ -40,7 +40,7 @@ def read(name):
 
 
 # the screens' own words
-WORDS = [('SCI', 'Khoa học'), ('MATH', 'Toán'), ('OLD_SCI', 'A-level (tiếng Anh)'), ('OLD_MATH', 'GCSE (tiếng Anh)')]
+WORDS = [('SCI', 'Khoa học'), ('MATH', 'Toán'), ('OLD_SCI', 'A-level'), ('OLD_MATH', 'GCSE')]
 
 
 def build():
