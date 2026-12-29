@@ -93,3 +93,12 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - MicroPython's own `.mpy` loader trusts the file. Ours (`cgos/mpy129/mpyload.c`) checks the bytecode first. After an update of MicroPython, look for new opcodes and tell its `step()`, then run `mpytest.py`.
 - A sanitizer build of `pyharness129.c` prints nothing unless `ASAN_OPTIONS=detect_stack_use_after_return=0` is set. A test that only looks for errors then seems to pass, so look at one real output first.
 - When testing an `.mpy`, keep the `.py` of that name in another folder: the `.py` goes first, and the `.mpy` is never tried.
+
+## Equations in Graph&Table, and line widths (29 December 2026)
+
+- Before building a feature, try it: upstream's Equation rows already drew any relation in x and y. Forty equations in one contact sheet (each a key list, run in the simulator) showed the real gaps in minutes: the Table, Trace and long texts.
+- The y's of an equation at one x: `gt_eq_ys` in `cgos/src/gt_graph.c`. It rules out stretches of y with `ev_box`, so it misses nothing the boxes can read. `ev_box` reads lines up to 255 characters and 96 steps; a longer one is worked out point by point.
+- The width of every smooth graph line is one line in `ln_begin` (`cgos/src/lines.c`). `GT_THIN` is also what Geometry and the figures draw with, so leave that one alone.
+- After changing a width, `v200eqfasttest` needs its pictures recorded again. Build a second simulator with only the width changed and record from that (`--record`), with Casio's real font (`CG100_OS`), or the test proves nothing about the other changes.
+- The first 11,927,552 bytes of the 875's dump work as `CG100_OS`: suites that say "image" pass with it. Keep it, and a simulator's pictures made with it, out of git.
+- `public.py update` also tidies other suites' lines in `public.txt`. When a cherry-pick has left a line twice, mend it by hand.
