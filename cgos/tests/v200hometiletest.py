@@ -386,7 +386,7 @@ if want('set'):
         check('a settings file %s' % what, got == exp, got)
     check('Battery Saver: neither', start(1, n, 1, SI_POWERMODE=0) == (False, set()))
     T = lambda r: [l.split(' ', 3)[3] for l in r.err.split('KEY ')[-1].split('\n') if l.startswith('TEXT ')]
-    t = T(L.run('TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 BACK UP OK UP UP UP OK', 0))
+    t = T(L.run('TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 BACK UP OK UP UP UP UP OK', 0))
     check('switched on in Battery Saver: it says so', 'Battery Saver' in ' '.join(t) and any('Selector' in x for x in t), t)
     for o, s in ((0, 0), (0, 1), (1, 0), (1, 1)):
         t = T(L.run(DISP + ' UP', o, SIM_SELANIM=str(s)))
