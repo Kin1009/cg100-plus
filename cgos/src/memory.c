@@ -42,6 +42,7 @@
 #include "memory.h"
 #include "memview.h"
 #include "explorer.h"
+#include "lock.h"
 #include "csvio.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -518,16 +519,12 @@ static bool read_folder(void)
 }
 
 /* storage in use: each file rounded up to 4 KB, each folder 4 KB (measured) */
-static uint32_t used_in(char const *folder, int level)
+static uint32_t used_in(char const *folder, int level);
+static uint32_t used_by(file_find_t const *f, int n, char const *folder, int level)
 {
-    char pat[64];
-    snprintf(pat, sizeof pat, "%s%s*", folder, folder[0] ? "\\" : "");
-    file_find_t *f = malloc(SMAX * sizeof *f);
-    if(!f) return 0;
-    int n = file_find(pat, f, SMAX);
     uint32_t u = 0;
     for(int i = 0; i < n; i++) {
-        if(f[i].name[0] == '.') continue;
+        if(f[i].name[0] == '.' || f[i].cut == 1) continue;      /* (cut: file_find leaves it out) */
         if(!f[i].folder) { u += (f[i].size + CLUSTER - 1) / CLUSTER * CLUSTER; continue; }
         u += CLUSTER;
         if(level < DEPTH) {
@@ -536,15 +533,21 @@ static uint32_t used_in(char const *folder, int level)
             u += used_in(sub, level + 1);
         }
     }
+    return u;
+}
+static uint32_t used_in(char const *folder, int level)
+{
+    char pat[64];
+    snprintf(pat, sizeof pat, "%s%s*", folder, folder[0] ? "\\" : "");
+    file_find_t *f = malloc(SMAX * sizeof *f);
+    if(!f) return 0;
+    uint32_t const u = used_by(f, file_find(pat, f, SMAX), folder, level);
     free(f);
     return u;
 }
 static uint32_t smem_free;
-static void count_free(void)
-{
-    uint32_t u = used_in("", 1);
-    smem_free = u >= SMEM_BYTES ? 0 : SMEM_BYTES - u;
-}
+static void free_after(uint32_t u) { smem_free = u >= SMEM_BYTES ? 0 : SMEM_BYTES - u; }
+static void count_free(void) { free_after(used_in("", 1)); }
 /* measured: "13800 KBytes Free", and "7598080 Bytes Free" under 10000000 */
 static void smem_status(void)
 {
@@ -695,6 +698,10 @@ static void smem_tools(void)
             return;
         }
         if(r == 3) {
+            if(!depth && lock_exists() && lock_is_file(si[sel].name)) {      /* LOCK */
+                popup_message("Delete the password in", "System first.", draw_smem);
+                return;
+            }
             if(!ask_delete(draw_smem)) return;
             char full[64];
             child(full, sizeof full, si[sel].name);
@@ -709,6 +716,12 @@ static void smem_tools(void)
 //--- for explorer.c ------------------------------------------------------------------
 
 void mem_count_free(void) { count_free(); }
+/* V210PERF: from all n entries of the root, read already (4 ms a file: the parts are thirty and more) */
+void mem_count_from(file_find_t const *f, int n)
+{
+    if(n < 0 || n >= SMAX) count_free();
+    else free_after(used_by(f, n, "", 1));
+}
 uint32_t mem_free(void) { return smem_free; }
 void mem_status(void) { smem_status(); }
 void mem_status_line(char const *text) { status(text); }

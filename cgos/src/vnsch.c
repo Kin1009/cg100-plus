@@ -31,19 +31,19 @@ static bool pages(char const *title)
     }
 }
 
-int vn_open(bool maths, bool old, int science)
+int vn_open(bool maths, bool old)
 {
     static int at[2], top[2];
     ngrades = maths ? (int)(sizeof vn_math / sizeof *vn_math) : (int)(sizeof vn_sci / sizeof *vn_sci);
     old_row = maths ? VN_OLD_MATH : VN_OLD_SCI;
     while(1) {
         grades = maths ? vn_math : vn_sci;
-        int p = menu_list(maths ? VN_MATH : science < 0 ? VN_SCI : vn_sci[0].groups[science].name, grade_name, ngrades + old, &at[maths], &top[maths]);
+        int p = menu_list(maths ? VN_MATH : VN_SCI, grade_name, ngrades + old, &at[maths], &top[maths]);
         if(p < 0) return p == -2 ? VN_HOME : VN_BACK;
         if(at[maths] >= ngrades) return VN_OLD;
         grade = &grades[at[maths]];
-        if(grade->n == 1 || science >= 0) {     /* maths, or one science's cell: no choice of subject */
-            group = &grade->groups[science < 0 ? 0 : science];
+        if(grade->n == 1) {                 /* maths: no choice of subject */
+            group = grade->groups;
             if(pages(grade->name)) return VN_HOME;
             continue;
         }

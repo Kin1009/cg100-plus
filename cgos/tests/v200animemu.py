@@ -106,9 +106,10 @@ def installed(name, vals, g3a=None, files=(), start=True, parts=True):
     st, kf = WORK + '/' + name + '.state', WORK + '/' + name + '.key'
     key = E.sha(b, c, WORK + '/drv', *[f for f, _ in files]) + repr(files)
     if not os.path.exists(st) or not os.path.exists(kf) or open(kf).read() != key:
-        o = drv('load=' + b, 'put=%s:CG100P.CFG' % c, *['put=%s:%s' % f for f in files],
+        # (a file put there the moment a state is loaded fails at some sizes of what is there: emustore.after waits too)
+        o = drv('load=' + b, 'wait=1000', 'put=%s:CG100P.CFG' % c, *['put=%s:%s' % f for f in files],
                 *(['launch=CGOS.g3a', 'wait=2500'] if start else []), 'save=' + st)
-        if (emustore.STARTED if start else 'put CG100P.CFG') in o: open(kf, 'w').write(key)
+        if 'put CG100P.CFG %d' % os.path.getsize(c) in o and (not start or emustore.STARTED in o): open(kf, 'w').write(key)
         else: print('not installed: %s: %s' % (name, o[-300:]))
     return st
 

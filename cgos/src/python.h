@@ -54,7 +54,7 @@ char const *py_np_pre(char const *pre, char const *text, int cur);      /* what 
 //--- py_run.c -------------------------------------------------------------------------------
 bool py_part(void (*behind)(void));      /* V200CORE: the interpreter is open; false: a message said why not (parts.h) */
 enum { PY_DONE, PY_INPUT };
-bool py_start(void);                    /* a fresh interpreter; false: no memory */
+bool py_start(char **text, unsigned n);  /* a fresh interpreter; false: no memory. text: the caller's own block of n bytes, which may move for it */
 void py_stop(void);
 bool py_live(void);
 bool py_give(void);                     /* parts.c, shut_one: memory is short and another app or form needs it: the scripts' megabyte given back */
@@ -81,6 +81,7 @@ int py_app_call(int (*f)(void));
 extern bool py_files_changed;
 #define FX_PATH 92                      /* the longest path of a script's file: folders three deep */
 bool py_ac(void);                       /* AC stops the script: asked for inside a long call of its (py_run.c) */
+void py_fs_forget(void);                            /* the list of the folder looked in last */
 bool py_fs_path(char const *path, char *out);       /* out: FX_PATH + 1 */
 
 //--- python.c, for py_run.c -----------------------------------------------------------------

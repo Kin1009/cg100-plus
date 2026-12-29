@@ -213,7 +213,7 @@ NOTE = {'fr': "En anglais, comme à l'examen britannique", 'es': 'En inglés, co
         'it': "In inglese, come all'esame britannico", 'nl': 'In het Engels, zoals op het Britse examen', 'vi': 'Trang bằng tiếng Anh, như đề thi Anh'}
 TEXT = lambda log: re.findall(r'^TEXT -?\d+ -?\d+ (.*)$', log[log.rfind('KEY '):], re.M)
 for l in LANGS:
-    log = run('DOWN DOWN DOWN EXE EXE', SIM_APP='db', SIM_LANG=l, SIM_TEXTLOG='1')[1]
+    log = run('HOME OK CATALOG FRAC EXE', SIM_LANG=l, SIM_TEXTLOG='1')[1]
     want = ''.join(chr(c) if 0x20 <= c < 0x7f else '\\x%02x' % c for c in P.casio(NOTE[l]))
     check('%s: the booklet is the exam\'s, and a line says it is in English' % l, not (want in log and 'Binomial expansion' in log) and TEXT(log))
 none = tempfile.mkdtemp()
@@ -229,7 +229,7 @@ for what, keys, at, most in (('Help', '1 SHIFT TOOLS OK', 'OK', 20e6), ('a lette
 
 # 9. HOME's cell, the tour
 for l, name in each(('Exercice', 'Ejercicio', 'Exerc\\xe6\\x0ecio', 'Esercizio', 'Opgave')):
-    got = TEXT(run('HOME', SIM_LANG=l, SIM_HOMEQ='1', SIM_TEXTLOG='1')[1])
+    got = TEXT(run('HOME LEFT', SIM_LANG=l, SIM_HOMEQ='1', SIM_TEXTLOG='1')[1])
     check("%s: HOME's Question cell" % l, name not in got and got)
 got = TEXT(run('OK OK OK', SIM_LANG='fr', SIM_ONBOARD='1', SIM_TEXTLOG='1')[1])
 check('fr: the tour keeps its accents', not any(t.endswith('th\\xe6\\x09mes, animations') for t in got) and got)

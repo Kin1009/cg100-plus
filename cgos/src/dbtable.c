@@ -281,7 +281,10 @@ static void black_page(void)
             for(int x = 300; x < 300 + dx; x++) d[x] = OS_BLACK;
         }
         if(dy > 0) drect(FR_X, FR_Y + 192, FR_X + FR_W - 1, FR_Y + 192 + dy - 1, OS_BLACK);
-        if(dx > 0) drect(FR_X + OS_W, FR_Y + 23, FR_X + FR_W - 1, FR_Y + 191 + dy, OS_BLACK);
+        if(dx > 0) {
+            drect(FR_X + OS_W, FR_Y + 23, FR_X + FR_W - 1, FR_Y + 23, gint_vram[DWIDTH * (FR_Y + 23) + FR_X + OS_W - 1]);
+            drect(FR_X + OS_W, FR_Y + 24, FR_X + FR_W - 1, FR_Y + 191 + dy, OS_BLACK);
+        }
     }
     theme_black_page(FR_X, FR_Y + 23, FR_X + FR_W - 1, FR_Y + 191 + dy);
 }
@@ -300,9 +303,8 @@ static void header(void)
         return;
     }
     char const *s = sym(cur);
-    char sy[5];
-    memcpy(sy, s, 4);
-    sy[4] = 0;
+    char sy[5] = "";
+    strncat(sy, s, 4);          /* (H's text is 2 bytes: a copy of 4 reads past it) */
     os_text(FR_X + 90 - os_text_width(OSF_MATH, sy) / 2, FR_Y + 43, OSF_MATH, OS_WHITE, sy);
     os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, LANG_RAW("No."));
     snprintf(t, sizeof t, "%d", cur);
@@ -328,8 +330,8 @@ static void draw_table(void)
 static void draw_zoom(void)
 {
     status();
-    drect(FR_X, FR_Y + 23, FR_X + 383, FR_Y + 23, OS_WHITE);
-    drect(FR_X, FR_Y + 24, FR_X + 383, FR_Y + 191, OS_BLACK);
+    drect(FR_X, FR_Y + 23, FR_X + at_right(383), FR_Y + 23, OS_WHITE);
+    drect(FR_X, FR_Y + 24, FR_X + at_right(383), FR_Y + at_bottom(191), OS_BLACK);
     db_blit_rect(DBI_ZOOM, 0, 24, 0, 0, 48, 24);
     for(int c = 0; c < 7; c++) db_blit_rect(DBI_ZOOM, 48 + 48 * c, 24, 48 + 48 * (zleft - 1 + c), 0, 48, 24);
     for(int r = 0; r < 6; r++) {

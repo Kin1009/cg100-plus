@@ -62,6 +62,7 @@ static char const *typed(int k, bool sh)
         { K_POW, "**", NULL }, { K_SQRT, "sqrt(|)", NULL }, { K_EXP, "exp(|)", "log(|)" }, { K_SIN, "sin(|)", "asin(|)" },
         { K_COS, "cos(|)", "acos(|)" }, { K_TAN, "tan(|)", "atan(|)" },
     };
+    if(sh && os_extras && (k == K_6 || k == K_MUL)) return k == K_6 ? "{" : "}";     /* CG100+ */
     for(unsigned i = 0; i < sizeof t / sizeof *t; i++) if(t[i].k == k) return sh ? t[i].shifted : t[i].plain;
     return NULL;
 }
@@ -965,15 +966,14 @@ static bool catalog(py_word_t *out)
         { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 },
         /* Casio's last two stay at the bottom, under the modules of the + */
         { "Symbol", PW_SYMBOL }, { "All", 0 } };
-    enum { GROUPS = sizeof groups / sizeof *groups, G_NUMPY = GROUPS - 3, G_SYMBOL, G_ALL, G_CASIO = 6 };
-    bool const np = py_np_there();
-    int n_groups = 0, at[GROUPS];           /* a row's group */
+    enum { GROUPS = sizeof groups / sizeof *groups, G_SYMBOL = GROUPS - 2, G_ALL = GROUPS - 1, G_NUMPY = GROUPS - 3, G_CASIO = 6 };
+    bool const np = os_extras && py_np_there();
+    int at[GROUPS], n_groups = 0;   /* a row's group. + off: Casio's six, Symbol and All; numpy comes after os and time, if its file is there */
     for(int i = 0; i < GROUPS; i++) {
         if(i == G_NUMPY || (!os_extras && i >= G_CASIO && i < G_SYMBOL)) continue;
         at[n_groups++] = i;
-        if(i == G_CASIO + 1 && os_extras && np) at[n_groups++] = G_NUMPY;    /* (numpy after os and time) */
+        if(np && i == G_CASIO + 1) at[n_groups++] = G_NUMPY;
     }
-    int gr = 0;
     if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
     popitem_t root[GROUPS], *it = malloc((py_words() + 200) * sizeof *it);
     char low[26][2];
@@ -984,14 +984,13 @@ static bool catalog(py_word_t *out)
     popup_exit_also = K_CATALOG;
     popup_whole_frame = true;           /* (the titles' chevrons) */
     while(!leave) {
-        gr = popup_list("Catalog", root, n_groups, gr, screen_behind);
-        if(gr < 0) break;
-        g = at[gr];
+        g = popup_list("Catalog", root, n_groups, g, screen_behind);
+        if(g < 0) break;
         lt = 0;
         while(1) {
             char title[48];
             int l = -1;
-            if(g == G_ALL) {            /* All: a list of letters first */
+            if(at[g] == G_ALL) {        /* All: a list of letters first */
                 n_letters = 0;
                 for(int c = 0; c < 26; c++) {
                     bool has = false;
@@ -1013,9 +1012,9 @@ static bool catalog(py_word_t *out)
                 l = all_letter[lt];
                 snprintf(title, sizeof title, "Catalog > All > %c", 'a' + l);
             }
-            else snprintf(title, sizeof title, "Catalog > %s", groups[g].name);
+            else snprintf(title, sizeof title, "Catalog > %s", groups[at[g]].name);
             n_found = 0;
-            bool const nps = g == G_NUMPY;
+            bool const nps = at[g] == G_NUMPY;
             np_example = NULL;
             np_left = false;
             if(nps) {
@@ -1029,7 +1028,7 @@ static bool catalog(py_word_t *out)
             else for(int i = 0; i < py_words(); i++) {
                 py_word_t w;
                 py_word(i, &w);
-                if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[g].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
+                if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[at[g]].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
                 bool twin = false;      /* (sqrt() of math and of cmath: once) */
                 for(int j = n_found - 1; l >= 0 && w.mask & PW_OWN && j >= 0 && j >= n_found - 4; j--) twin |= !strcmp(found[j].all, w.all);
                 if(twin) continue;
@@ -1037,7 +1036,7 @@ static bool catalog(py_word_t *out)
                 if(!os_extras && os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
                 found[n_found++] = w;
             }
-            bool rings = l < 0 && g != G_SYMBOL;
+            bool rings = l < 0 && at[g] != G_SYMBOL;
             popup_art = nps ? np_art : rings ? ring_art : number_art;
             popup_key = nps ? np_key : rings ? ring_key : number_key;
             int r = popup_list(title, it, n_found, 0, screen_behind);
@@ -1406,7 +1405,7 @@ static void shell_line(char const *s)
     snprintf(t, sizeof t, "%s", s);
     if(!py_live()) {                    /* (py_give: what the lines above had set is gone, and it says so) */
         row_text(SK_OUT, "* SHELL Initialized *");
-        if(!py_start()) { no_memory(shell_behind); return; }
+        if(!py_start(&ed, ED_MAX + 1)) { no_memory(shell_behind); return; }
     }
     row_text(SK_IN, t);
     line_n = line_c = 0;
@@ -1430,7 +1429,7 @@ static bool run_script(char const *file, bool asked)
         row_text(SK_GREY, os_extras ? "|CG100+" : "|CASIO COMPUTER CO., LTD.");
     }
     else row_text(SK_OUT, "* SHELL Initialized *");
-    if(!py_start()) {
+    if(!py_start(&ed, ED_MAX + 1)) {
         tab = T_EDIT;
         no_memory(editor_behind);
         return false;

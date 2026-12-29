@@ -510,7 +510,7 @@ static value_t cel(value_t const *a, int n)
 /* the cells of the range in a[0], a[1] holding numbers, in vals (at most max); -1: not a range */
 static int range_values(value_t const *a, int n, value_t *vals, int max)
 {
-    if(n != 2 || a[0].d < 1000000 || a[1].d < 1000000) return -1;
+    if(n != 2 || !(a[0].d >= 1000000 && a[0].d < 2e9) || !(a[1].d >= 1000000 && a[1].d < 2e9)) return -1;    /* (a number typed there can be any) */
     int p = (int)a[0].d - 1000000, q = (int)a[1].d - 1000000, k = 0;
     for(int i = 0; i < sh_count; i++) {
         sh_cell_t const *x = &sh_cell[i];

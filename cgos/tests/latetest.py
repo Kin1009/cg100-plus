@@ -44,8 +44,19 @@ MAC = sys.platform == 'darwin'          # (1. can be checked there; 2. and 3. ne
 obj = lambda f: '../sim/build/obj%s/%s.o' % ('py129', objpath(f)[6:-2]) if '/mpy129/' in f or NUMPY(f) else '../sim/build/obj%s/%s.o' % ('py' if '/mpy/' in f else '', os.path.basename(f)[:-2])
 
 #--- 1. ways in
-@functools.lru_cache(None)
-def nm(o): return [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
+@functools.cache
+def nm(o):
+    if not MAC: return [l.split() for l in subprocess.run(['nm', o], capture_output=True, text=True).stdout.splitlines()]
+    out = []
+    for l in subprocess.run(['nm', '-m', o], capture_output=True, text=True).stdout.splitlines():
+        m = re.match(r'(?:([0-9a-f]+) )?\s*\(([^)]*)\) (.*?)(\S+)$', l)
+        if not m: continue
+        at, sect, how, name = m.groups()
+        name = name.removeprefix('_')
+        if sect == 'undefined': out.append(['w' if 'weak' in how else 'U', name]); continue      # (w: sim.c's checks of what fits, as Linux's nm has them)
+        k = {'__TEXT,__text': 'T', '__DATA,__data': 'D', '__DATA,__const': 'D', '__DATA,__bss': 'B', '__DATA,__common': 'B'}.get(sect, 'B' if sect == 'common' else 'R')     # (a constant that holds pointers is D, as on Linux)
+        out.append([at or '0', k if 'non-external' not in how else k.lower(), name])
+    return out
 every = sorted(glob.glob('../sim/build/obj/*.o') + glob.glob('../sim/build/objpy/*.o') + glob.glob('../sim/build/objpy129/*.o'))
 for name, files in SRC.items():
     own = {os.path.normpath(obj(f)) for f in files}
@@ -78,6 +89,8 @@ for f, s in sorted(READ):
     code = open('../src/' + f, encoding='latin1').read()
     fn = [b for b in re.split(r'\n}\n', code) if re.search(r'\b%s\b' % s, re.sub(r'/\*.*?\*/', '', b, flags=re.S))]
     check('%s asks before it reads %s' % (f, s), fn and all(0 <= b.find('LATE(') < re.search(r'= *&?%s\b' % s, b).start() for b in fn))
+
+if MAC: print('latetest: passed %d of %d (1. only: 2. and 3. need Linux)' % (passed, total)); sys.exit()
 
 #--- 2. a simulator that faults
 HOOK = '''#define _GNU_SOURCE
@@ -272,7 +285,7 @@ try:
     jobs += [(k, None, {'SIM_MENUNUM': '1'}) for k in ('2 3', '3 DOWN 2', CHEM + ' 3', CSCI + ' 2', BIO + ' ALPHA SIN')]
     # CAS (Experimental) and its documents, off by default
     CAS = 'SHIFT CATALOG SQRT XTT MUL OK'
-    jobs += [(k, None, {'SIM_CASHOME': '1'}) for k in (CAS, CAS + ' XTT SQUARE MINUS 1 EXE', CAS + ' CATALOG', 'SQRT DOWN DOWN OK TOOLS 4')]
+    jobs += [(k, None, {'SIM_CASHOME': '1'}) for k in (CAS, CAS + ' XTT SQUARE MINUS 1 EXE', CAS + ' CATALOG', 'CATALOG 7 MINUS OK TOOLS 4')]
     def pair(j):
         runs = j[0] if isinstance(j[0], tuple) else (j[0],)
         return shot('../sim/build/sim', runs, **j[2]), shot(tmp + '/sim', runs, **j[2])
@@ -287,7 +300,7 @@ try:
     #--- 3. the parts
     sciences = [n for n in SHARE if n in SCI and any(os.path.getsize(obj(f)) > 20000 for f in SRC[n])]      # (not one still without forms)
     A = [W('TANGENT') + ' OK', W('PROJECTILE') + ' OK 2 0 EXE 3 0 EXE NEXTTAB', W('SOLVE') + ' OK', W('EIGENVALUES') + ' OK 2 COMMA 1 EXE 1 COMMA 2 EXE NEXTTAB', '2 TOOLS OK', '4 1 EXE 2 EXE 5 EXE TOOLS', '1 1 PLUS 2 EXE TOOLS DOWN OK']
-    B = [CHEM, CHEM + ' OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', CHEM + ' DOWN OK DOWN OK', BIO + ' OK OK 5 EXE', W('TITRATION') + ' OK 1 EXE NEXTTAB TOOLS', W('PHOTOSYNTHESIS') + ' OK TOOLS OK', 'SQRT DOWN DOWN DOWN OK']
+    B = [CHEM, CHEM + ' OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', CHEM + ' DOWN OK DOWN OK', BIO + ' OK OK 5 EXE', W('TITRATION') + ' OK 1 EXE NEXTTAB TOOLS', W('PHOTOSYNTHESIS') + ' OK TOOLS OK', W('FORMULAE SHEET') + ' EXE']
     # (Physics and GCSE Maths, once their files have forms; that one with its exam board only)
     LT = 'SHIFT CATALOG ' + ' '.join(LET[c] for c in 'LESS') + ' DOWN EXE'
     MORE = {'phys': [(W('RESISTIVITY') + ' OK 1 EXE', {})],
@@ -296,15 +309,15 @@ try:
     B += ['POW NEXTTAB 2 POW 1 0 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
     B += [CSCI + ' DOWN DOWN OK OK TOOLS OK UP OK']        # (Computer Science: a trace table)
     B += ['EXP 2 1 EXE 2 EXE', 'COMMA 1 EXE']        # (Financial: a card; Geometry: a triangle's first corner)
-    B += ['SQRT DOWN DOWN OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
+    B += ['CATALOG 7 MINUS OK TOOLS 4 2 EXE DOWN DOWN DOWN RIGHT']        # (a document of My files: a slider moved, all of it again)
     B += [W('CAS') + ' OK 2 XTT PLUS XTT EXE CATALOG 1 2 XTT PLUS 1 EXE', W('CAS') + ' OK SHIFT CATALOG DOWN FORMAT EXE']        # (CAS: sums, the menus, the list)
     B += [W('CAS') + ' OK 1 FRAC 0 EXE VARIABLE', W('CAS') + ' OK XTT SQUARE SHIFT LPAR 9 EXE TOOLS 9 HOME ' + W('CAS') + ' OK TOOLS 7 1']      # (why there is no answer, the letters; a page of CAS and back)
     # Casio's apps (V210PACK): each with something typed and worked out, and a menu of its
     C = ['2 OK OK 1 EXE 2 EXE 3 EXE 4 EXE 5 EXE 6 EXE NEXTTAB', '2 DOWN OK OK 1 EXE 2 EXE 1 EXE NEXTTAB', '3 OK 1 EXE 2 EXE 1 EXE', '4 1 EXE 2 EXE 5 EXE NEXTTAB OK', '5 XTT SQUARE EXE NEXTTAB', '5 XTT SQUARE EXE TOOLS',
          '6 OK 1 EXE 2 EXE', '7 1 EXE NEXTTAB', '8 OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', '9 OK 1 EXE 2 EXE NEXTTAB', 'XTT OK XTT SQUARE EXE NEXTTAB', 'FRAC 1 EXE 2 EXE TOOLS', 'SQRT OK 1', 'SQRT DOWN OK', 'SQRT DOWN DOWN DOWN OK OK',
          'SIN OK OK OK', '1 SHIFT SQUARE 1 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
-    EXPER = (W('CAS') + ' OK', 'SQRT DOWN DOWN OK TOOLS 4')
-    B += ['HOME DOWN DOWN DOWN DOWN DOWN RIGHT OK OK 1 DOWN DOWN OK EXE BACK BACK OK 4']        # (E-CON5: the measurement method, the wiring)
+    B += ['HOME DOWN DOWN DOWN DOWN DOWN OK OK 1 DOWN DOWN OK EXE BACK BACK OK 4']        # (E-CON5: the measurement method, the wiring)
+    EXPER = (W('CAS') + ' OK', 'CATALOG 7 MINUS OK TOOLS 4')
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]
@@ -363,7 +376,7 @@ try:
     check('parts: the map says where the CAS keeps its names', len(slots) == 1, slots)
     # whose grid the steps of undo.c belong to: told apart by its address, which is another's in no part, and never read when the grid is not on the screen
     OWNER = {l.strip() for l in re.sub(r'/\*.*?\*/', '', open('../src/undo.c').read(), flags=re.S).split('\n') if re.search(r'\bowner\b', l)} == {'static undo_grid_t const *owner;', 'if(g != owner) { drop(0); drop(1); owner = g; }',
-        'void undo_grid_drop(void) { drop(0); drop(1); owner = NULL; }', 'if(g != owner || !n[0]) return;', 'if(g != owner || !n[s]) return false;'}
+        'void undo_grid_reset(void) { drop(0); drop(1); owner = NULL; }', 'void undo_grid_drop(void) { drop(0); drop(1); owner = NULL; }', 'if(g != owner || !n[0]) return;', 'if(g != owner || !n[s]) return false;'}
     check('parts: undo.c only compares whose grid it was', OWNER)
     kept, turns = {}, set()
     with ThreadPoolExecutor(int(os.environ.get("SIM_JOBS", "6"))) as ex: res3 = list(ex.map(both, trips))

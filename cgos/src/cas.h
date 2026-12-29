@@ -174,6 +174,7 @@ cx cas_solve_trig(cx eq, int sym);
 cx cas_solve_turn(cx eq, int sym);      /* cas_solve; a trig equation: every root in one turn */
 cx cas_solve_between(cx eq, int sym, double lo, double hi);      /* the same, for lo to hi only */
 cx cas_solve_numeric(cx eq, int sym);   /* every real root by sign changes, exact where p/q or a root fits; 0: another letter */
+cx cas_snap_root(cx f, int s, double x);  /* a root found as a decimal: exact where p/q or a root fits, else the decimal */
 cx cas_tidy(cx a);                      /* |number|, ln of roots and fractions, sqrt(u^2) = |u| */
 cx cas_simplify_more(cx a);             /* simplify( as typed: + rational bottoms, trig identities when shorter */
 cx cas_one_fraction(cx r);              /* a sum of fractions over one factorised bottom */

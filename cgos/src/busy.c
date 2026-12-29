@@ -211,7 +211,7 @@ static void meter_turn(void)
     if(since < METER_STEP_MS) return;
     meter.step = now;
     int was = meter.pos, go = meter.at - was;
-    meter.pos += since >= 3 * METER_STEP_MS ? go * 7 / 8 : since >= 2 * METER_STEP_MS ? go * 3 / 4 : go / 2;
+    meter.pos += since >= 3 * METER_STEP_MS || meter.at >= METER_ONE ? go * 7 / 8 : since >= 2 * METER_STEP_MS ? go * 3 / 4 : go / 2;
     if(meter.alpha < 32) { meter.alpha = meter.alpha > 21 ? 32 : meter.alpha + 11; bar_all(); return; }
     int a = was * (FR_W + 3) / METER_ONE, b = meter.pos * (FR_W + 3) / METER_ONE;
     if(meter.pos != was) bar_send(FR_X + a - 4, FR_X + b + 1);

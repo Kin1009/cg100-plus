@@ -1,7 +1,6 @@
 # Screen Receiver, smoother, and the other way round
 
-Earlier builds of this ran on a real calculator twice on 27 December 2026 (the last two sections). **This version, on CG100+ 2.1, has not.** Sections are in the order
-they were written.
+Branch `screen-receiver`. Nothing here has run on a calculator, and no real USB cable has been used.
 
 ## Calculator to PC (CASIO's Screen Receiver)
 
@@ -124,9 +123,3 @@ chip. `screenrecv_pc.py` builds it the first time and starts it; without Xcode's
 three ways.
 
 `screenview_pc.py --count` says that the screen stays the same instead of 0.0, and the shortest time between two pictures: a held cursor key asks for one every 30 to 50 ms.
-
-## On CG100+ 2.1, on Linux
-
-`cgos/sim/build.sh` and `./build.sh cgos` build; the core has 1,484 bytes left. At or above their records with the stand-in OS image: v110linktest 57, v200screentest 108, v210recvtest 239,
-v210viewtest 108, v211usbtest 320, crithomefixtest 236, and v200kinfixtest, v200usbtest, v200langtest, opt1test, sizetest, groupstest and latetest. Two of the PC tests leaned on
-the Mac's compiler: scrusbhost took the difference of two objects, fasthost didn't free its memory. All suites weren't run on this version.

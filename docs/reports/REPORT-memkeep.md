@@ -1,7 +1,7 @@
 # REPORT memkeep: "Not enough memory" after a while
 
-**Upstream's V210PARTERR is in, with three things of this fork's own. Run in the simulator and built for the calculator. Nothing of this has run on a real calculator. The other branch,
-`casio-latest`, has the same work and passed in CASIO's OS 02.20 in the emulator; this one has not been run there.**
+**Upstream's V210PARTERR is in, with three things of this fork's own. Run in the simulator and built for the calculator. Nothing of this has run on a real calculator. In CASIO's OS 02.20 in the
+emulator the old failures are gone (Tests, below).**
 
 ## What was wrong
 
@@ -38,9 +38,12 @@ once the lists that are meant to be kept are full. `memkeeptest` keeps ten of th
 
 - `memkeeptest` (new, 11): the above, and the size of 30 answers with Working (731 KB on a PC, 1,142 before).
 - `backpictest` (+4): the picture's memory taken in an app, the plain page there, the picture again at HOME.
-- `partstest`: upstream's cases, and three with a Background picture (alone, after two subjects, after Python). **Not run on this branch; its number in baseline.txt is without those three.** On
-  `casio-latest`, with the same memory work, it gave 401 of 402 in the emulator (the one is the busy ring on HOME, which that emulator shows on CASIO's own HOME too).
-- `cfg()` in `v200animemu.py` put Background in the second part of CG100P.CFG, over its count; it belongs in the third.
+- `partstest`, CASIO's OS 02.20 in the emulator on a Mac, this work at bad3352e with the two corrections below: 401 of 402, with three new cases of a Background picture (alone, after two subjects, after Python).
+  The one that fails is the busy ring on HOME; this emulator shows it on CASIO's own HOME too.
+- By hand in the same emulator, 9f588b78 (before) failed all three and bad3352e gave the answer, with no message and no restart: de Moivre with sin(5x) in OLED with Menu Animations; the same search
+  after Python; the same after two subjects.
+- Two mistakes in the tests came out of that run: `cfg()` in `v200animemu.py` put Background in the second part of CG100P.CFG, over its count, and it belongs in the third; `partstest`'s keys to the
+  Documents part no longer reached it, and now go through Background in Display Settings.
 
 ## What can be noticed
 

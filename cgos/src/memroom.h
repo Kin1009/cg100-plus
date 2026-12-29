@@ -7,6 +7,10 @@
 
 void mem_start(void);       /* at the start: from then on a malloc that would fail closes idle parts */
 
+void *mem_plain(size_t size);       /* a block of "_ld1" with nothing closed for it */
+void *mem_keep(size_t size);        /* for what never goes again: apart from the parts, if there is room */
+void mem_running(void);     /* ... and the start has all it keeps: what is small lies apart from now on */
+
 /* One area of the heap as it is now, counted block by block. false: there is no area i (0 on), or no more */
 typedef struct {
     char const *name;
@@ -17,6 +21,9 @@ typedef struct {
 bool mem_area(int i, mem_area_t *out);
 bool mem_big(mem_area_t *out);              /* the area the parts lie in, "_ld1" */
 uint32_t mem_smallest(uint32_t least);      /* ... its smallest free block of at least so many bytes, 0: none */
+/* its blocks in the order they lie: where each one's bytes begin, and how many, | 1: in use. 0: it has more than most */
+typedef struct { uint32_t at, len; } mem_block_t;
+int mem_blocks(mem_block_t *b, int most);
 uint32_t mem_largest(void);                 /* of all the areas */
 uint32_t mem_refused(void);                 /* the last request that got nothing (its bytes; 0: none yet) */
 

@@ -23,20 +23,31 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include <unistd.h>
 #include <stdint.h>
 #include <setjmp.h>
 #include <math.h>
+#ifdef __APPLE__
+#include <mach-o/dyld.h>
+#endif
 static jmp_buf restart;
 extern int sim_os_lang;
 extern int os_cur_app;
+#include "osfont.h"
+#include "lines.h"
 /* V200LANGTEXT: where this program is: the languages' files (tools/langpack.py) lie beside it, SIM_LANGDIR: elsewhere */
 char const *sim_own_dir(void)
 {
     static char d[400];
     if(!d[0]) {
+#ifdef __APPLE__
+        uint32_t n = sizeof d;
+        if(_NSGetExecutablePath(d, &n)) d[0] = 0;       /* (macOS has no /proc) */
+#else
         ssize_t n = readlink("/proc/self/exe", d, sizeof d - 1);
         d[n > 0 ? n : 0] = 0;
+#endif
         char *s = strrchr(d, '/');
         if(s) *s = 0;
     }
@@ -112,6 +123,12 @@ void sim_lang_miss(char const *s)
 #include "onboard.h"
 #include "subject.h"
 #include "database.h"
+#undef drect            /* (os.h: the screens' boxes also tell the theme; this file is the display) */
+#include "lock.h"
+#include "lines.h"
+extern lock_start_t lock_start(void) __attribute__((weak));     /* (the harnesses build without them) */
+extern bool lock_link __attribute__((weak));
+extern int os_resume_keep __attribute__((weak));
 
 uint16_t gint_vram[DWIDTH * DHEIGHT];
 
@@ -326,8 +343,20 @@ static int nkeys, ki;
    tests/costtest.py replays a fixed list of key sequences with this. */
 #include <unistd.h>
 #include <sys/ioctl.h>
+#if defined(__linux__)
 #include <sys/syscall.h>
 #include <linux/perf_event.h>
+#else
+/* macOS has no perf_event: the instruction counts are 0, every other count is as on Linux */
+struct perf_event_attr { uint32_t type, size, config, exclude_kernel, exclude_hv; };
+#define PERF_TYPE_HARDWARE 0
+#define PERF_COUNT_HW_INSTRUCTIONS 0
+#define SYS_perf_event_open 0
+#define PERF_EVENT_IOC_RESET 0
+#define PERF_EVENT_IOC_DISABLE 0
+#define PERF_EVENT_IOC_ENABLE 0
+#define syscall(...) (-1)
+#endif
 long sim_cost[COST_N];
 _Bool sim_slow;
 static int sim_argc;            /* (the keys, for the logs) */
@@ -342,14 +371,19 @@ static int perf_open(struct perf_event_attr *a)          /* HOST_NO_COUNTER: as 
 }
 static void cost_start(void)
 {
-    struct perf_event_attr a;
     sim_slow = getenv("SIM_SLOW") != NULL;
     cost_on = getenv("SIM_COST") != NULL;
     if(!cost_on) return;
+#if defined(__linux__)
+    struct perf_event_attr a;
     memset(&a, 0, sizeof a);
     a.type = PERF_TYPE_HARDWARE; a.size = sizeof a; a.config = PERF_COUNT_HW_INSTRUCTIONS;
     a.exclude_kernel = 1; a.exclude_hv = 1;
     cost_fd = perf_open(&a);
+#else
+    /* No Linux perf_event on macOS: report 0 instructions, keep the other counters. */
+    cost_fd = -1;
+#endif
     memcpy(cost_prev, gint_vram, sizeof cost_prev);
 }
 static void cost_report(void)
@@ -443,11 +477,13 @@ static void panel_frame(void)
     if(fd == -2) {
         fd = -1;
         if(getenv("SIM_PANELCOST")) {
+#if defined(__linux__)
             struct perf_event_attr a;
             memset(&a, 0, sizeof a);
             a.type = PERF_TYPE_HARDWARE; a.size = sizeof a; a.config = PERF_COUNT_HW_INSTRUCTIONS;
             a.exclude_kernel = 1; a.exclude_hv = 1;
             fd = perf_open(&a);
+#endif
         }
     }
     long long i0 = 0, i1 = 0;
@@ -683,7 +719,18 @@ static uint16_t show_pan[DWIDTH * DHEIGHT];
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
 static bool sim_showing(void) { return &show_on && show_on; }
 void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); if(anim_frame) sim_anim(); if(in) bar_out(); }
+/* V210PERF: SIM_PANELSUM=<file>: a number for each frame as the panel shows it, to hold two builds against each other */
+static void frame_sum(void)
+{
+    char const *su = getenv("SIM_PANELSUM");
+    if(!su) return;
+    uint16_t const *p = theme_cur ? sim_panel : gint_vram;
+    uint32_t h = 2166136261u;
+    for(int i = 0; i < DWIDTH * DHEIGHT; i++) h = (h ^ p[i]) * 16777619u;
+    FILE *f = fopen(su, "a");
+    if(f) { fprintf(f, "%08x %s\n", (unsigned)h, cost_key); fclose(f); }
+}
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); frame_sum(); if(anim_frame) sim_anim(); if(in) bar_out(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -783,8 +830,6 @@ bool cg_remote_used(void) { return getenv("SIM_USB_USED") != NULL; }
 /* V200BOOT: SIM_LINKBUSY=<ms>: a computer talks over the cable until then */
 bool cg_remote_busy(void) { char const *b = getenv("SIM_LINKBUSY"); return b && (int)sim_now < atoi(b); }
 bool cg_remote_open(void) { return false; }     /* CLK1 (lib/remote.c): no USB link in the simulator */
-bool cg_remote_start(void) { return true; }
-void cg_remote_stop(void) {}
 void cg_remote_hold(void) {}
 void cg_remote_release(void) {}
 
@@ -864,6 +909,10 @@ bool cg_usb_session(cg_usb_kind_t kind)
     file_write(name, buf, size);
     return true;
 }
+/* LOCK: SIM_LINKLOG=1: a line on stderr each time the link and the emergency exit change */
+bool cg_remote_start(void) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "LINK open\n"); return true; }
+void cg_remote_stop(void) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "LINK closed\n"); }
+void cg_kill_chord(bool on) { if(getenv("SIM_LINKLOG")) fprintf(stderr, "CHORD %d\n", on); }
 uint32_t cg_ms(void) { return sim_now; }
 uint32_t cg_us(void) { return sim_now * 1000; }
 void cg_sleep_ms(int ms) { (void)ms; }
@@ -1010,7 +1059,7 @@ int file_find(char const *pattern, file_find_t *out, int max)
     char const *sep = strrchr(pattern, '\\');
     char sub[64] = "";          /* (no "%.*s": fxprintf.h's printf has no '*') */
     if(sep && sep - pattern < 63) { memcpy(sub, pattern, sep - pattern); sub[sep - pattern] = 0; }
-    snprintf(dir, sizeof dir, "%s/%s", getenv("SIM_STORE"), sub);
+    sim_path(dir, sizeof dir, sub);
     char const *pat = sep ? sep + 1 : pattern;
     DIR *d = opendir(dir);
     if(!d) return -1;
@@ -1088,6 +1137,18 @@ int file_find_all(char const *pattern, file_find_t *out, int max)
     free(list);
     return n;
 }
+/* as lib/files.c's: no folders, nothing shorter than a g3a header, names cut to FILE_NAME_MAX */
+int file_list(char const *pattern, file_entry_t *out, int max)
+{
+    static file_find_t all[256];
+    int n = file_find(pattern, all, 256), k = 0;
+    for(int i = 0; i < n && k < max; i++) {
+        if(all[i].folder || all[i].size < 0x7002) continue;
+        memcpy(out[k].name, all[i].name, sizeof out[k].name);
+        out[k++].size = all[i].size;
+    }
+    return n < 0 ? n : k;
+}
 int file_size(char const *n)
 {
     if(cg_file_fake) return fake(CG_OP_SIZE, n, NULL, NULL, 0, 0, 0);
@@ -1145,6 +1206,7 @@ int file_write_part_exact(char const *n, int offset, void const *d, int size, in
     if(size < 0 || offset < 0 || total < offset + size) return -102;
     if(cg_file_fake) return fake_exact(CG_OP_WRITE_PART, n, d, size, offset, total);
     if(getenv("SIM_FILELOG")) fprintf(stderr, "FILE PART %s %d %d %d\n", n, offset, size, total);
+    if(getenv("SIM_ROOM") && !strncmp(n, "EACT", 4) && total > atoi(getenv("SIM_ROOM"))) return -36;
     if(sim_cut_in(n)) { file_write_part(n, offset, d, size / 2, total); _exit(0); }
     int rc = file_write_part(n, offset, d, size, total);
     if(rc < 0) return rc;
@@ -1266,7 +1328,6 @@ static int th_class(uint16_t raw, int x, int y)
     if(theme_tab_at(x, y)) return 5;
     return theme_bar_row(y) ? 2 : 0;
 }
-#define TH_PALE(c) (((c) >> 11) >= 28 && ((c) >> 5 & 63) >= 56 && ((c) & 31) >= 28)      /* BACKPIC: nearly the page */
 /* V103THEME: a grey of a lit box's blended edge (theme.c TH_ON_EDGE: up to 3 columns from a lit pixel):
    between two surfaces, not text */
 static bool th_edge(uint16_t const *raw, int x, int y)
@@ -1319,7 +1380,7 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
                 else {
                     if(th_de(a, b) < 20) continue;
                     /* BACKPIC: the pale shades that smooth an icon's edge may meet the same shade in the picture; its own colours are held above */
-                    if((set_v[SI_BACKPIC] & 1) && (sa || sb || TH_PALE(a) || TH_PALE(b))) continue;
+                    if((set_v[SI_BACKPIC] & 1) && (sa || sb)) continue;
                     need = th_role(a) && th_role(b) ? 10 : 3;    /* two meanings / a picture's shades */
                     got = th_de(A, B);
                 }
@@ -2084,6 +2145,7 @@ static void solve_shown(char const *lab, expr_t *e)
     fprintf(stderr, "= %s%s\n", lab ? lab : "", t);
 }
 void home_preview(void) __attribute__((weak));   /* (tests/recurvalues.py links without home.c) */
+int home_eact(void) __attribute__((weak));
 /* V200SELFTEST: the self-test's checks (selftest.c), its own player pressing the keys, as main.c starts one. SIM_SELFTEST=n: the nth, a line
    "ST n sum" for each screen it compares; SIM_STDIR=<folder>: those screens as pictures too, n-look.ppm; SIM_SELFTEST=list: their names */
 static int st_from(void) { char const *s = getenv("SIM_SELFTEST"); return s ? atoi(s) : -1; }
@@ -2199,7 +2261,6 @@ bool sim_show_mark(void *mark, int size)
 }
 void show_boot(void) __attribute__((weak));
 
-#include "forms.inc"        /* V210FORMS */
 /* BACKPIC: SIM_BACKBENCH=1: what mapping the whole frame costs, on stderr (with and without a picture: SIM_STORE, tests/backpictest.py) */
 static void sim_backbench(void)
 {
@@ -2213,6 +2274,8 @@ static void sim_backbench(void)
     }
 }
 
+#include "forms.inc"        /* V210FORMS */
+#include "reading.c"                 /* EACT5: in here, for the suites that build sim.c themselves */
 int main(int argc, char **argv)
 {
     static uint8_t os[12 << 20];
@@ -2266,10 +2329,9 @@ int main(int argc, char **argv)
     /* V1ONB: every suite starts at HOME, so the welcome tour counts as shown; SIM_ONBOARD=1 keeps what was
        saved (none: a first start, the tour at once; onbtest.py) */
     if(!getenv("SIM_ONBOARD")) set_v[SI_WELCOME] = ONB_VERSION;
-    /* V102: Question on HOME is Off by default on a calculator (Sayer, 19 Dec). The suites were recorded with the cell
-       there, so the sim turns it on, as it marks the tour shown; SIM_HOMEQ=0 or the tour's own runs (SIM_ONBOARD)
-       keep the real default (v102test checks that) */
-    if(!getenv("SIM_ONBOARD") && !(getenv("SIM_HOMEQ") && getenv("SIM_HOMEQ")[0] == '0')) set_v[SI_HOMEQ] = 1;
+    /* V102: Question on HOME. The suites were recorded with the cell there; SIM_HOMEQ=0 takes it off (it is On by
+       default here, so leaving the default would keep it), and the tour's own runs (SIM_ONBOARD) keep the default */
+    if(!getenv("SIM_ONBOARD")) set_v[SI_HOMEQ] = !(getenv("SIM_HOMEQ") && getenv("SIM_HOMEQ")[0] == '0');
     cg_clock_init();            /* CLK1: as lib's cg_init (the fake registers: the OS's clock) */
     settings_power_apply();     /* ... and main.c's Power Mode */
     if(getenv("SIM_THEME")) {
@@ -2304,7 +2366,6 @@ int main(int argc, char **argv)
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* SIM_TEXTSIZE=0, 1, 2: small, normal, large on the pages that are read. SIM_SMOOTHTEXT: a setting that does nothing now (v200fonttest) */
     if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));
-    if(getenv("SIM_BOLDMATHS")) set_v[SI_BOLDMATHS] = (uint8_t)atoi(getenv("SIM_BOLDMATHS"));          /* V210TEX */
     if(getenv("SIM_TEXTSIZE")) set_v[SI_TEXTSIZE] = atoi(getenv("SIM_TEXTSIZE"));
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;
@@ -2348,6 +2409,7 @@ int main(int argc, char **argv)
     if(getenv("SIM_FBPLAIN")) theme_fb_plain = true;    /* FEMBOY: the extras over the frame left out (tests) */
     /* the angle unit, for tests (cleartest.py); set_v too: a Settings menu writes it back */
     if(getenv("SIM_DEG")) { ev_angle = ANGLE_DEG; set_v[SI_ANGLE] = 0; }
+    if(getenv("SIM_BIGINT")) set_bigint = 1;        /* Unlimited Integers on */
     if(getenv("SIM_ADVANCED")) set_v[SI_LEVEL] = 1;
     if(getenv("SIM_INDEX")) set_v[SI_ANSFORM] = 1;      /* V101INDEX: Answer Form Index (v101indextest.py) */     /* GIAC1: the Advanced tube (giac1test.py) */
     if(getenv("SIM_GIACDIGITS")) set_v[SI_GIACDIGITS] = (uint8_t)atoi(getenv("SIM_GIACDIGITS"));  /* GIAC2: 0..4 */
@@ -2461,6 +2523,14 @@ int main(int argc, char **argv)
         return cudb_cimg_file(argv[2], atoi(argv[3]), atoi(argv[4]));
     }
     if(argc > 1 && !strcmp(argv[1], "--cudb-chars")) { int cudb_chars(void); return cudb_chars(); }     /* V200CHARS */
+    if(argc > 3 && !strcmp(argv[1], "--g4e-fuzz")) {        /* EACT1: broken .g4e files, read and drawn */
+        int g4e_fuzz(uint32_t seed, int count, char const *file);
+        return g4e_fuzz((uint32_t)strtoul(argv[2], NULL, 10), atoi(argv[3]), argc > 4 ? argv[4] : NULL);
+    }
+    if(argc > 1 && !strcmp(argv[1], "--latex")) { int latex_cli(void); return latex_cli(); }          /* EACT4 */
+    if(argc > 1 && !strcmp(argv[1], "--latex-write")) { int latex_write_cli(void); return latex_write_cli(); }
+    if(argc > 1 && !strcmp(argv[1], "--utf8")) { int g4_utf8(uint16_t c, char *o); unsigned c; while(scanf("%x", &c) == 1) { char o[8] = { 0 }; g4_utf8((uint16_t)c, o); puts(o); } return 0; }
+    if(argc > 1 && !strcmp(argv[1], "--reading")) { return reading_cli(); }     /* EACT5 */
     if(argc > 1 && !strcmp(argv[1], "--cudb-math")) { int cudb_math_cli(void); return cudb_math_cli(); }       /* V210NSEARCH */
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);
@@ -2567,7 +2637,7 @@ int main(int argc, char **argv)
     if(argc > 1 && !strcmp(argv[1], "--big")) {
         /* KINBIG: Unlimited Integers (bigint.c) as calc.c uses it, one ASCII line per input line, Ans carried on:
            "W <digits>" a whole answer, "F <value>" another, "LONG", "STOP" (SIM_STOPAT=n: AC at the nth look of a line)
-           or "-" (not one for it), then what the evaluator alone says; "@sci" is the last whole answer by FORMAT */
+           or "-" (not one for it), then what the evaluator alone says; "@sci" is the last whole answer by FORMAT, "@factor N" the prime factors of N */
         char *in = malloc(8192), last[BI_DIGITS + 3] = "0", sci[48];
         while(fgets(in, 8192, stdin)) {
             in[strcspn(in, "\r\n")] = 0;
@@ -2580,6 +2650,20 @@ int main(int argc, char **argv)
                 m2_to_linear(e, lin, sizeof lin);
                 printf("%s\n", lin);
                 m2_free(e);
+                continue;
+            }
+            if(!strncmp(in, "@factor ", 8)) {       /* "2^3*7", "?" after it: the last one is not split; "-" */
+                bool rest;
+                work_begin();
+                char *f = bi_factors(in + 8, &rest);
+                work_end();
+                bool up = false;
+                for(uint8_t *q = (uint8_t *)f; q && *q; q++) {
+                    if(*q == 0xE5) { if(!up) putchar('^'); up = true; putchar(*++q - 0xC0 + '0'); }
+                    else { up = false; putchar(*q == 0xA9 ? '*' : *q); }
+                }
+                puts(f ? rest ? "?" : "" : bi_stopped ? "STOP" : "-");
+                free(f);
                 continue;
             }
             fn_prep(in, 8192);
@@ -2843,11 +2927,16 @@ int main(int argc, char **argv)
     char const *want = getenv("SIM_APP") ? getenv("SIM_APP") : "calc";
     int app = -1;
     extern int home_run(void) __attribute__((weak));    /* (the harnesses build without home.c) */
+    { extern void home_addins_load(void) __attribute__((weak)); if(home_addins_load) home_addins_load(); }   /* as main.c */
+    if(!strcmp(want, "eact")) { bool ea_run(void); vars_save_if_dirty(); os_cur_app = OS_IN_EACT; ea_run(); dump(); return 0; }       /* EACT1: eActivity, a cell of HOME */
     if(!strcmp(want, "home") && home_run) {     /* the HOME screen itself (an app picked: HOME again) */
         cost_start();
         setjmp(restart);
         ELOG(elog_start);       /* V101CRASH: as main.c */
-        while(1) home_run();
+        while(1) {
+            int a = home_run();
+            if(a >= HOME_ADDIN && getenv("SIM_FILELOG")) fprintf(stderr, "ADDIN %d\n", a - HOME_ADDIN);
+        }
     }
     if(!strcmp(want, "forms") && home_run) { setjmp(restart); onb_first_start(); forms_run(); }      /* V210FORMS */
     if(!strcmp(want, "practise") && home_run) { extern void practise_dump(int); setjmp(restart); onb_first_start(); practise_dump(getenv("SIM_SEEDS") ? atoi(getenv("SIM_SEEDS")) : 1); exit(0); }      /* V210PRACT: every question */
@@ -2861,6 +2950,19 @@ int main(int argc, char **argv)
         int resume = os_resume_app ? os_resume_app() : -1;      /* INP1: as main.c */
         extern void home_resume_subject(int s) __attribute__((weak));
         if(os_power_on_black) os_power_on_black();           /* BOOT3: as main.c */
+        lock_start_t lock = LOCK_IN;
+        if(lock_start) {            /* LOCK: as main.c */
+            os_resume_keep = resume;
+            if(getenv("SIM_LOCKPASS")) lock_pass();         /* (as if from eActivity) */
+            lock = lock_start();
+            os_resume_keep = -1;
+        }
+        if(lock != LOCK_IN) {
+            fprintf(stderr, "LEAVE %s\n", lock == LOCK_ASIDE ? "exam mode" : "picked");
+            settings_flush();
+            dump();
+        }
+        if(&lock_link) { lock_link = true; cg_remote_start(); }
         onb_first_start();          /* V1ONB: as main.c */
         if(&show_due && show_due) { show_due = false; show_back(); }       /* V210SHOW: as main.c */
         if(sim_showing()) show_open();
@@ -2870,10 +2972,19 @@ int main(int argc, char **argv)
             theme_splash();
             textlog = tl;
         }
-        if(resume >= APP_COUNT) { home_resume_subject(resume - APP_COUNT); resume = -1; }      /* V200SUBJ */
+        if(resume >= APP_COUNT && resume < OS_AT_EACT) { home_resume_subject(resume - APP_COUNT); resume = -1; }      /* V200SUBJ */
         while(1) {
             int a = resume >= 0 ? resume : home_run();
             if(resume >= 0) { home_select(resume); resume = -1; }
+            if(a == OS_IN_EACT) a = home_eact();         /* EACT2: as main.c; the loader's part: eActivity, then CG100+ again */
+            if(a >= HOME_ADDIN && home_eact() == a) {
+                extern bool ea_run(void);
+                os_cur_app = OS_IN_EACT; ea_run(); os_cur_app = -1;
+                vars_resume = OS_AT_EACT;
+                vars_save_if_dirty();
+                home_select(os_resume_app());
+                continue;
+            }
             if(a == HOME_EXIT && getenv("SIM_EXITLOG")) { fprintf(stderr, "EXIT\n"); dump(); }        /* V210KEYS: CG100+ is left (the keys after it were for Casio's HOME) */
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }

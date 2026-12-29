@@ -73,8 +73,7 @@ MODES = {'': {}, '/vanilla': {'SIM_VANILLA': '1'}}
 
 
 def arrows(i, on):
-    c = i + 1 if on and i >= 1 else i       # + on: HOME's Question cell after Calculate (V101FIX)
-    return ' '.join(['DOWN'] * (c // 4) + ['RIGHT'] * (c % 4))
+    return ' '.join(['DOWN'] * (i // 4) + ['RIGHT'] * (i % 4))      # (Question is after Casio's apps)
 
 
 jobs = {}
@@ -83,6 +82,7 @@ for n, (i, k, name, line) in APPS.items():
         jobs[n + m] = (k, env)
         jobs[n + m + '/arrows'] = (arrows(i, not m) + ' EXE', env)
         jobs[n + m + '/on-it'] = (arrows(i, not m), env)
+        jobs[n + m + '/lit'] = (k + ' BACK' if line and not m else arrows(i, not m), env)
         jobs[n + m + '/home'] = (k + ' HOME', env)
         jobs[n + m + '/back'] = (k + ' BACK', env)
         if n == 'geom' and m == '': jobs[n + '/back'], jobs[n] = (k + ' BACK BACK', env), (k + ' BACK', env)     # (the first BACK puts away its question, v200geomboxtest)
@@ -109,8 +109,8 @@ for n, (i, k, name, line) in APPS.items():
 # 2. back -------------------------------------------------------------------------------------------
 for n, (i, k, name, line) in APPS.items():
     for m in MODES:
-        if n == 'econ' and m: line = COMING         # (built by CG100+ alone: with the + off, the pop-up as ever)
-        on_it = res[n + m + '/on-it'][0]
+        if n == 'econ' and m: line = COMING
+        on_it = res[n + m + '/lit'][0]
         for how in ('home', 'back'):
             out, err = res[n + m + '/' + how]
             if line is None and how == 'back' and n != 'econ':      # V101SHEET, V101PROBSIM, V110GEOM, V110CONIC: measured: BACK on the grid / list / drawing does nothing

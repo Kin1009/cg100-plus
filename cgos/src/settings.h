@@ -201,6 +201,7 @@ extern uint8_t set_v[SI_COUNT];
 extern int32_t set_gridspace;
 /* BOOT1: the start flag file (CUSTART.BIN) made to agree with Start in CG100+:
    written when it is On, deleted when Off. Nothing is written if it already agrees. */
+bool settings_start_on(void);
 void settings_start_sync(void);
 int settings_key_caps(void);        /* V210KEYS: bit 0: this loader reads CUKEYS.BIN; bit 1: this OS image hands CATALOG and VARIABLE on */
 /* CLK1: the CPU clock follows Power Mode (Normal whenever CG100+'s extras are off) */

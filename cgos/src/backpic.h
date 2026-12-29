@@ -15,7 +15,7 @@ char const *back_name(void);
 /* Picture Level: its row is there while a picture is on */
 bool back_on(void);
 char const *back_strength(void);
-/* the rows' lists, backpick.c: PART_READY(apps) first */
+/* the rows' lists, backpick.c: PART_READY(docs) first */
 void back_choose_strength(void (*behind)(void));
 /* the row's list: Off and the pictures in My files */
 void back_choose(void (*behind)(void));

@@ -25,8 +25,8 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGUNITS.CGP` | Units in Calculate: their arithmetic, lists, conversions (`units.c`; the letters' and Ans's units and what a line needs to know of them are `unit.c`, in the core) | |
 | `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). In every installation: `"required": true` | |
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP`, `CGNGBIO.CGP`, `CGNGCHEM.CGP`, `CGNGPHYS.CGP` | A subject's notes; no code in them. `./build.sh cgos` makes one of each folder of `cgos/notes/` that has topics (`tools/notes-files.py`; docs/NOTES.md, "The files"), and an installer sends it with its subject | `CGNOTES.CGP` |
-| `CGECON.CGP` | The E-CON5 app: sensors on an ESP32-C3 on the 3-pin port (docs/ECON5.md) | |
 | `.CGVN.CGP` | Vietnam's school science and maths, grades 9 to 12, while the language is Tiếng Việt (`vnsch.c`; the text: `cgos/vn/*.txt`, packed by `tools/mkvn.py`) | |
+| `.CGECON.CGP` | The E-CON5 app: sensors on an ESP32-C3 on the 3-pin port (docs/ECON5.md) | |
 | `CGTEST.CGP` | System > Version > TOOLS > Self-test (what every start needs of it is in the core: `strun.c`) | |
 | `CGSHOW.CGP` | Show Me: the lessons and what plays them (docs/LESSONS.md; what every start needs of it is in the core: `strun.c`) | |
 | `CGPRACT.CGP` | Practise: questions with new numbers each time, a verdict on the answer, the Working (docs/PRACTISE.md) | what it asks about: the sciences' parts, `CGMATHS.CGP` |
@@ -34,7 +34,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGLANGFR.CGP`, `CGLANGES.CGP`, `CGLANGPT.CGP`, `CGLANGIT.CGP`, `CGLANGNL.CGP`, `CGLANGVI.CGP` | CG100+'s own words in one language; no code in them ("Languages", below) | |
 
 **Names.** On the calculator a part is `.CGMATHS.CGP`, with a dot, so Memory's Hide Hidden Files hides it; the tables here leave the dot
-out. Every file CG100+ reads this way (parts, languages, notes, giac) may still have its old name without the dot:
+out. Every file CG100+ reads this way (parts, languages, notes, giac, eActivity's `.CGEACT.CGP`) may still have its old name without the dot:
 `part_path` (`parts.c`) takes, of the two, the one with the right mark at 0x10, else whichever is there. On a computer these files are hidden too,
 and a shell's `*.CGP` does not match them.
 
@@ -99,7 +99,7 @@ English. To see what is left on any keys: `SIM_LANG=vi SIM_LANGMISS=file` writes
 
 ## Vietnamese mode
 
-With the language set to Tiếng Việt (`vn_mode()`, `lang.h`): HOME's Physics, Chemistry, Biology and Maths ("Toán", GCSE Maths's cell) cells are there, taken or not, and open Vietnam's school pages of grades 9 to 12
+With the language set to Tiếng Việt (`vn_mode()`, `lang.h`): HOME's Science and Maths ("Toán", GCSE Maths's cell) open Vietnam's school pages of grades 9 to 12
 (`.CGVN.CGP`), with the English exam's screens in the last row of the grades; the Periodic Table gives the school book's atomic masses (whole, chlorine 35.5) and each
 element's valency; Computer Science is "Tin học HSG" (its title only, so far). The pages are text in `cgos/vn/*.txt`: after a change run `tools/mkvn.py` and commit
 `src/vnsch_data.h` too (`tests/vnschtest.py` checks that). They are read on the sciences' reading screen, in Casio's letters. Searches don't look in them.
@@ -182,11 +182,17 @@ be open at once and call each other, for no part ever lies where another one is 
 2. Not open: one block of the heap, one read of the file, its bytes' sum compared with the one **the core was linked with**, unpacked (`cgos/src/unlz.S`), data
    cache written back, instruction cache dropped. Then the jump.
 3. It stays open. When memory runs short, parts that no call is in are closed, the one not used longest first. A part that another open one
-   is being called from stays too. After them go the kept screen behind popups, the animations' two pictures (no steps until HOME) and the scripts'
+   is being called from stays too. What has to be in one piece is looked for first (`make_hole`): the stretch of the heap that is free but for idle parts and
+   subjects' indexes, those not used longest; only what lies in it is closed. The indexes of the subjects' notes stay as the parts do, and go like them. After them go the kept screen behind popups, the animations' two pictures (no steps until HOME) and the scripts'
    memory that Python left at HOME (`shut_one`; its Shell starts anew). And as a form holds what it calls, an app or a search that opens closes the
    longest unused parts first if a form of Further Maths, which needs three at once, would find too little (`trim`).
    No block that long, but enough in all: the part gets several, for only its addresses have to follow one another (`scatter`; lib/cg100.cmake
    leaves a page of addresses free behind each part, for the end of the packed bytes).
+   **What lies where** (V210PERF): the largest parts and all variables of parts from the heap's end down, the rest from its beginning up, so that what is
+   free stays together. What is small (12 KB and less), and a picture unpacked for good (`mem_keep`), lies in gint's first area, of which the start leaves 128 KB (`memroom.c`): spread between the
+   parts, 24 KB of it had left Python 736 KB of its megabyte with two free. If there is still no room in one piece, the variables of parts that lie in the way
+   are moved up (`tidy`): code reads them at their own addresses only, so it is a copy and a new entry in the page table. The text of the script in the
+  Editor moves with them (`parts_room_`): it is taken before the megabyte, and lay in the middle of the only room for one.
 4. A part that can't be opened is remembered: its stubs answer 0 (no rows, not found, false) without a look at storage, until its app is opened again.
    The part's message is the only one: `part_told` keeps back what a caller makes of that 0 until the next key wait. CG100P.LOG says which file and
    block it was, and why.
@@ -197,7 +203,7 @@ there too: lib/coldlink.py finds them.)
 
 **Casio's apps are opened ahead** (`parts_ahead`): while HOME waits and no key has come for 0.4 s, it opens a block of `CGCASIO.CGP` or `CGAPPS.CGP` at a time, each once after a start, as long
 as 1 MB of the heap stays free in one piece. All are open 0.7 s after HOME, so an app opens as fast as when it was in the core. Whoever chooses one sooner waits for its
-block (10 to 60 ms). They are closed like any other when memory runs short.
+block (10 to 60 ms). They are closed like any other when memory runs short. The engine of the subjects' forms (`CGFORMS.CGP`) is opened with them.
 
 **A function of a part that the core calls by its address** (an app's state is packed when it is left: `vars_app_hook`) goes through `part_run()`: no stub counts such a call, and the
 part could be closed under it.
@@ -260,11 +266,13 @@ was linked into a second build of CG100+, for calculators with the 15 MB storage
 `cgos/giac/giac.ld`. The two meet in one small header, `cgos/giac/giac_part.h`: a table of functions on each side (start, eval, halt; memory, clock, timer), and a
 mark in the file, `GIACRUN1`, that changes when the header does. So the core is the same bytes whether giac's library was there or not, a core built by GitHub works with
 a file built elsewhere, and an update of CG100+ needn't send 3 MB again.
+In this tree `./build.sh cgos` leaves the file out, also when giac's library is there; `CG_WITH_GIAC=1 ./build.sh cgos` builds it (docs/DEVELOPING.md).
 
 **Its pages are mapped for one call and no longer.** The OS moves files whenever storage is written, also by itself, and running a page that has moved would run
 whatever lies there now. There are too many writers to keep a list of (Python, the variables, My Files, the cable), so there is none. Before each sum
 `src/giac_run.c` asks the OS where each 4 KiB of the file is, puts that in the page table, runs giac, and takes the pages out again. While giac runs nothing writes:
-it has no file calls. That costs 47 ms for each question to giac, whose sums take 100 ms to some seconds.
+it has no file calls. That costs 47 ms, and giac's sums take 100 ms to some seconds. The list is asked for again only when the OS has run since
+(`cg_os_runs`, counted in `lib/cable.c` at the one place that enters it): a sum of the CAS app is six calls to giac.
 
 **Checks.** The header (length, mark, its CRC) at every use. The whole image, 58 ms, before a file's first use, and again when the header is another, after a cable
 session, and when CG100+'s own file calls touched it. Nothing of it is read at the start.

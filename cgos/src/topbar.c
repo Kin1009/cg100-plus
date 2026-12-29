@@ -21,7 +21,7 @@ static uint16_t *under, *solid;         /* one block: what is under the bar (VRA
 static uint16_t *saved;                 /* the rows of VRAM a page draws over while it is open */
 static int saved_rows, open_kind;
 static bool has, raw, tagged, there, popup, black, live, in_vram;
-static uint32_t sum, look_sum, place, frame_place;
+static uint32_t sums[TOP_ROWS], look_sum, place, frame_place;       /* sums: of each row of under */
 static int kind, frame_kind;
 static int16_t litr[4][4], pan[4];
 static int nlit;
@@ -31,7 +31,7 @@ static bool going;
 static uint32_t t0, stepped, title_sum;
 static bool retitled;
 static int amount;                      /* the tint, 32nds */
-static uint16_t base, base_bar, base_page;      /* the bare bar over the bare page, mixed: most of the bar */
+static uint16_t base_bar;               /* the bare bar */
 
 static int look(void) { return os_extras && set_v[SI_TOPBAR] < TB_LOOKS ? set_v[SI_TOPBAR] : TB_SOLID; }
 static bool hides(void) { return os_extras && set_v[SI_BARHIDE]; }
@@ -62,6 +62,7 @@ bool bar_open(int y0, uint32_t p, int k)
     return true;
 }
 
+__attribute__((optimize("O2")))
 static uint32_t sum_of(uint16_t const *p, int n)
 {
     typedef uint32_t __attribute__((may_alias)) two_t;
@@ -70,6 +71,8 @@ static uint32_t sum_of(uint16_t const *p, int n)
     for(n /= 2; n > 0; n--) h = (h ^ *q++) * 16777619u;
     return h;
 }
+
+static void sum_rows(void) { for(int r = 0; r < TOP_ROWS; r++) sums[r] = sum_of(under + DWIDTH * r, DWIDTH); }
 
 void bar_close(void)
 {
@@ -82,7 +85,7 @@ void bar_close(void)
             for(uint16_t *p = under + DWIDTH * y + litr[i][0], *e = p + litr[i][2] - litr[i][0]; p <= e; p++)
                 if(*p == 0x0000) *p = TH_T_SEL; else if(*p == 0xffff) *p = TH_T_SEL_INK;
     tagged = nlit > 0;
-    sum = sum_of(under, N);
+    sum_rows();
     has = true;
     /* the bar again; the few rows between it and the page's first one keep what was drawn there: a letter is not cut in two */
     int const top = (FR_Y + TOP_ROWS) * DWIDTH;
@@ -100,7 +103,7 @@ void bar_rows_put(uint16_t const *f, uint32_t p, int k)
     raw = k & BAR_RAW;
     tagged = false;
     memcpy(under, f, N * 2);
-    sum = sum_of(under, N);
+    sum_rows();
     has = true;
 }
 
@@ -157,8 +160,6 @@ static void base_of(void)
 {
     amount = tint();
     base_bar = theme_cur ? theme_pal(theme_cur)->bar : OS_BLACK;
-    base_page = theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
-    base = theme_mix32(base_bar, base_page, amount);
 }
 
 static int gone_now(void)
@@ -200,11 +201,12 @@ void bar_ready(void)
         retitled = h != title_sum;
         title_sum = h;
     }
-    look_sum = live ? (sum * (has ? 1u : 0u) ^ (uint32_t)(look() << 8 | has << 7 | black << 6 | raw << 5 | at)) * 16777619u | 1 : 0;
+    look_sum = live ? ((uint32_t)(look() << 8 | has << 7 | black << 6 | raw << 5 | at)) * 16777619u | 1 : 0;
 }
 bool bar_live(void) { return live; }
 int bar_off(void) { return live ? at : 0; }
-uint32_t bar_context(void) { return look_sum; }
+/* (V210PERF: each row by itself: the ones between two lines of text stay what they were, and are neither made nor sent again) */
+uint32_t bar_context(int y) { return has ? look_sum ^ sums[y - FR_Y] : look_sum; }
 
 /* menuanim.c: the bar's title is another than in the frame before: asked here, for what has scrolled under it would look like one */
 bool bar_retitled(void) { return retitled; }
@@ -219,13 +221,15 @@ void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
     if(a < 0) a = 0;
     if(b > n) b = n;
     if(a >= b) return;
-    /* what is under it, as the page's rows are shown */
+    /* what is under it. With a page's colours (paged) a pixel is mapped when it is looked at, or all of them when they are shown as they are, or there
+       is a lit box, whose edge looks at the pixels beside it */
     uint16_t ub[DWIDTH] __attribute__((aligned(4))), up[DWIDTH] __attribute__((aligned(4)));
     uint16_t const *u = ub;
+    bool paged = false;
     if(has) {
-        uint16_t const *s = under + DWIDTH * r + x0;
-        if(theme_cur && !raw) theme_page_row(ub, s, a, b, tagged, x0, y);
-        else u = s;
+        u = under + DWIDTH * r + x0;
+        paged = theme_cur && !raw;
+        if(paged && (at || tagged || theme_backed())) { theme_page_row(ub, u, a, b, tagged, x0, y); u = ub; paged = false; }
     }
     else {
         uint16_t const c = black ? theme_cur ? theme_map(0x0000, TH_ON_BLACK) : OS_BLACK : theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
@@ -242,28 +246,29 @@ void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
         else memcpy(up, src, (size_t)n * 2);
         memcpy(dst + a, up + a, (size_t)(b - a) * 2);
     }
-    if(!look()) return;
+    if(!look() || (theme_cur && theme_flag_row(y + at))) return;       /* (a flag's stripes keep their colours) */
     bool const panel = pan[2] >= 0 && y >= pan[1] && y <= pan[3];
-    /* (most of a row is one colour on one colour: a mix is worked out when one of the three is another. A mix a pixel was 15 ms a frame) */
+    /* (most of a row is the bare bar: two pixels at once. A mix a pixel was 15 ms a frame) */
+    bool const pairs = !panel && !(x0 & 1) && !(((uintptr_t)src | (uintptr_t)dst | (uintptr_t)u) & 3);
     uint32_t was = 0, now;
     uint16_t m = 0;
-    typedef uint32_t __attribute__((may_alias)) two_t;
-    bool const pairs = !panel && !(x0 & 1) && !(((uintptr_t)src | (uintptr_t)dst | (uintptr_t)u) & 3);
-    uint32_t const bar2 = (uint32_t)base_bar << 16 | base_bar, page2 = (uint32_t)base_page << 16 | base_page,
-                   base2 = (uint32_t)base << 16 | base;
     for(int i = a; i < b; i++) {
         if(pairs && !(i & 1)) {
-            two_t const *s2 = (two_t const *)(src + i), *u2 = (two_t const *)(u + i);
-            two_t *d2 = (two_t *)(dst + i), *e2 = (two_t *)(dst + (b & ~1));
-            while(d2 < e2 && !*s2 && *u2 == page2 && *d2 == bar2) { *d2++ = base2; s2++; u2++; }
-            i = (int)((uint16_t *)d2 - dst);
+            i = theme_bar_mix(dst, src, u, i, b, base_bar, amount, !paged);
             if(i >= b) break;
         }
         uint16_t const s = src[i];
         if(s == OS_WHITE) continue;
         if(panel && x0 + i >= pan[0] && x0 + i <= pan[2]) continue;
-        now = (uint32_t)dst[i] << 16 | u[i];
-        if(now != was || i == a) { was = now; m = theme_mix32(dst[i], u[i], amount); }
+        uint16_t c = u[i];
+        if(paged && !theme_page_px(c, &c)) {                        /* (a colour whose looks are its row's) */
+            theme_page_row(ub, u, a, b, false, x0, y);
+            u = ub;
+            paged = false;
+            c = u[i];
+        }
+        now = (uint32_t)dst[i] << 16 | c;
+        if(now != was || i == a) { was = now; m = theme_mix32(dst[i], c, amount); }
         if(!s) { dst[i] = m; continue; }
         if(theme_cur && (s == TH_T_DIM || s == TH_T_DIM2)) continue;           /* (behind a popup: it is as it was shown) */
         int k = s >> 5 & 63;            /* a sign's soft edge */
@@ -276,14 +281,9 @@ void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
 bool bar_in(void)
 {
     if(!live || theme_cur || in_vram) return false;
-    uint16_t line[DWIDTH] __attribute__((aligned(4)));
     memcpy(solid, gint_vram + DWIDTH * FR_Y, N * 2);
     in_vram = true;
-    for(int r = 0; r < TOP_ROWS; r++) {
-        memcpy(line, solid + DWIDTH * r, sizeof line);
-        bar_row(line, solid + DWIDTH * r, 0, DWIDTH, FR_Y + r);
-        memcpy(gint_vram + DWIDTH * (FR_Y + r), line, sizeof line);
-    }
+    for(int r = 0; r < TOP_ROWS; r++) bar_row(gint_vram + DWIDTH * (FR_Y + r), solid + DWIDTH * r, 0, DWIDTH, FR_Y + r);
     return true;
 }
 bool bar_in_still(void) { return in_vram; }

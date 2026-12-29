@@ -182,7 +182,7 @@ def find():
 
 
 # --- 6. screens ---------------------------------------------------------------------------------------------------
-MY = 'SQRT DOWN DOWN OK '
+MY = 'CATALOG 7 MINUS OK '
 NOTE = '# La santé\n**Élève, cœur** O₂ → CO₂ ⇌ ½ ℝ 😀\n'
 TABLE = 'Élève;Größe\nŁukasz;2 kΩ\nŞule;½\n'
 SHEET = '$λ = h/(mv)$\n$E = ½mv²$\n$x ≤ 3$\n'
@@ -192,7 +192,7 @@ def screens():
     F = {'My files/B.txt': NOTE.encode(), 'My files/C.csv': TABLE.encode(), 'My files/D.md': SHEET.encode(), 'My files/Été.txt': b'x\n'}
     CHARS = ['é', 'λ', 'µ', '₂', '⇌', '½', 'ℝ', 'ż', 'Ω', '😀', 'а', '→']
     word = lambda w: ' '.join(KEY[c] for c in w)
-    o2 = 'ALPHA 2'
+    o2 = 'ALPHA ALPHA 2'        # (capitals, small letters, digits)
     jobs = {
         'note': (MY + 'OK', F, {}), 'table': (MY + 'DOWN OK', F, {}), 'sheet': (MY + 'DOWN DOWN OK', F, {}), 'list': (MY, F, {}),
         'search': (MY + word('ELEVE') + ' OK', F, {}), 'search title': (MY + word('ETE') + ' OK', F, {}),

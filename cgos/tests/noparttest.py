@@ -13,7 +13,7 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:400] if not ok else ''))
-MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS, UNITS = 'cas,solve,formula', 'python,pyplus,numpy', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs', 'units'
+MATHS, PYTHON, SCI, GCSE, CS, DISC, APP2, DOCS, UNITS = 'cas,solve,formula,qbig', 'python,pyplus,numpy', 'bio,chem,phys', 'gcse', 'cs', 'disc', 'apps', 'docs', 'units'
 FURTH = 'furth'
 ALL = ','.join((MATHS, FURTH, PYTHON, SCI, GCSE, CS, DISC, 'diff', APP2, DOCS, UNITS, 'sci'))
 def run(keys, no='', board=0, **env):
@@ -61,7 +61,7 @@ for w in ('STATISTICS', 'BINOMIAL PROB', 'PYTHON', 'ANGLE', 'SPEED OF LIGHT'):
     check('%s: still found' % w, b['t'][:1] == a['t'][:1] and 'No Match' not in b['t'], j(b))
 r = run('HOME 1 CATALOG UP UP', MATHS)
 check('its Catalog menus go when nothing in them is left', 'Calculus' not in r['t'] and 'Calculus' in run('HOME 1 CATALOG UP UP')['t'], j(r))
-r = run('HOME 1 CATALOG UP UP OK', MATHS)
+r = run('HOME 1 CATALOG UP UP OK OK', MATHS)      # (Algebra > Trigonometry)
 check('... what is not of the symbolic maths stays', any(x.startswith('sec x') for x in r['t']) and not any(x.startswith(('expand', 'factor', 'simplify')) for x in r['t']), j(r))
 r = run('HOME 1 XTT SQUARE SHIFT LPAR 9 EXE', MATHS)
 check('an equation in Calculate: said', "Can't open A-level Maths:" in r['t'] and "It isn't installed" in r['t'], j(r))
@@ -77,7 +77,7 @@ check('... and the editor is as before', run('HOME POW 1 2 3', PYTHON)['img'] ==
 
 #--- Computer Science: its icon on HOME, the search, Base-N's TOOLS
 a, b = run('UP'), run('UP', CS)
-check('Computer Science not installed: not on HOME', 'Comp Science' in a['t'] and 'Comp Science' not in b['t'] and 'Physics' in b['t'], j(b))
+check('Computer Science not installed: not on HOME', 'Comp Science' in a['t'] and 'Comp Science' not in b['t'] and 'Science' in b['t'], j(b))
 for w, name in (('TURING', 'Turing Machine'), ('HASH TABLE', 'Hash Table'), ('COMPUTER SCIENCE', 'Computer Science'), ('STATE MACHINE', 'Finite State Machine')):
     a, b = run(find(w)), run(find(w), CS)
     check('%s: in the search with it, not without' % w, any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any((name in x or 'Computer Science' in x or 'Comp Science' in x) and not x.endswith('  My Subjects') for x in b['t'][1:]), j(b))       # (the subject itself is found: My Subjects says it isn't installed)
@@ -93,7 +93,7 @@ for w, name in (('KRUSKAL', 'Minimum Spanning Tree'), ('ROUTE INSPECTION', 'Rout
             a, b = run(where(w)), run(where(w), no)
             check('%s: there with it, not without %s' % (w, no), any(name in x for x in a['t'][1:]) and b['rc'] == 0 and not any(name in x or 'Discrete' in x for x in b['t'][1:]), j(b))
 a, b, c = run('HOME 0 UP'), run('HOME 0 UP', DISC), run('HOME 0 UP', CS)
-check("Discrete not installed: not in Question's list", 'Further: Discrete, Decision' in a['t'] and not any('Discrete, Dec' in x for x in b['t'] + c['t']) and 'Further: Explain, Mechanics' in b['t'], j(b))
+check("Discrete not installed: not in Question's list", 'Further: Discrete' in a['t'] and not any('Discrete' in x for x in b['t'] + c['t']) and 'Further: Forces and Motion' in b['t'], j(b))
 a, b = run(find('TURING')), run(find('TURING'), DISC)
 check('... Computer Science without it is as with it', a['img'] == b['img'] and run(find('HASH TABLE') + ['OK'], DISC)['img'] == run(find('HASH TABLE') + ['OK'])['img'])
 
@@ -123,8 +123,8 @@ def ink(keys, no, **env):
     r = run(keys, no, **env)['img']
     return r, run(keys, '', **env)['img']
 for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometry and Financial', 'HOME DOWN DOWN DOWN DOWN', APP2), ('Prob Sim', 'HOME DOWN DOWN DOWN DOWN DOWN', 'prob'),
-                       ('E-CON5', 'HOME DOWN DOWN DOWN DOWN DOWN RIGHT', 'econ'),
-                       ('Question', 'HOME', MATHS), ("Equation's forms", 'HOME 2 DOWN DOWN DOWN', MATHS), ("Calculate's Tools", 'HOME 1 TOOLS DOWN DOWN DOWN DOWN DOWN', MATHS)):
+                       ('E-CON5', 'HOME DOWN DOWN DOWN DOWN DOWN', 'econ'),
+                       ('Question', 'HOME DOWN DOWN DOWN DOWN DOWN', MATHS), ("Equation's forms", 'HOME 2 DOWN DOWN DOWN', MATHS), ("Calculate's Tools", 'HOME 1 TOOLS DOWN DOWN DOWN DOWN DOWN', MATHS)):
     a, b = ink(keys, no)
     check('%s: grey without its part' % what, a != b)
     if keys.startswith('HOME DOWN'):
@@ -135,13 +135,13 @@ for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometr
 with tempfile.TemporaryDirectory() as st:
     os.mkdir(st + '/My files')
     open(st + '/My files/Sums.md', 'w').write('# Sums\n\n= u = 5\n= 2u\n')
-    L = 'HOME SQRT DOWN DOWN OK '
+    L = 'HOME CATALOG 7 MINUS OK '          # (My Files by HOME's search: no Database menu with the + on)
     CAS = dict(SIM_CASHOME='1')             # (the documents are a part of CAS (Experimental), which is off by default)
     a, b = run(L + 'TOOLS', SIM_STORE=st, **CAS), run(L + 'TOOLS', DOCS, SIM_STORE=st, **CAS)
     check('Documents not installed: no New Document in My files', 'New Document' in a['t'] and b['rc'] == 0 and 'New Document' not in b['t'], j(b))
     a, b = run(L + 'OK', SIM_STORE=st, **CAS), run(L + 'OK', DOCS, SIM_STORE=st, **CAS)
     check('... a note with sums is read as its text', '10' in a['t'] and b['rc'] == 0 and 'Sums' in b['t'] and '10' not in b['t'], j(b))
-    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 9
+    down = 'HOME 1 1 PLUS 2 EXE TOOLS' + ' DOWN' * 8
     a, b = run(down, **CAS), run(down, DOCS, **CAS)
     check('... Calculate has no Copy to Document', 'Copy to Document' in a['t'] and b['rc'] == 0 and 'Copy to Document' not in b['t'], j(b))
 
@@ -170,7 +170,7 @@ for van in ({}, {'SIM_VANILLA': '1'}):
 #--- what draws the forms of the sciences and of GCSE Maths (V210SCIENGINE): without it they count as not there, nothing says anything, the rest is as with it
 FORMS = 'sci'
 a, b, c = run('UP', SIM_SUBJ='maths,biology,chemistry,physics,computing,gcse'), run('UP', FORMS, SIM_SUBJ='maths,biology,chemistry,physics,computing,gcse'), run('UP', SCI + ',' + GCSE, SIM_SUBJ='maths,biology,chemistry,physics,computing,gcse')
-check("The forms' engine not installed: HOME is as without the four subjects", 'Physics' in a['t'] and 'Physics' not in b['t'] and 'Comp Science' in b['t'] and b['img'] == c['img'], j(b))
+check("The forms' engine not installed: HOME is as without the four subjects", 'Science' in a['t'] and 'Science' not in b['t'] and 'Comp Science' in b['t'] and b['img'] == c['img'], j(b))
 for w, name in (('TITRATION', 'Titration'), ('MITOTIC', 'Mitotic'), ('PHOTON', 'Photon')):
     a, b, c = run(find(w)), run(find(w), FORMS), run(find(w), SCI)
     check('%s: in the search with it, without it what is left without the sciences' % w, any(name in x for x in a['t'][1:]) and b['rc'] == 0 and b['t'] == c['t'] and a['t'] != b['t'], j(b) + ' / ' + j(c))

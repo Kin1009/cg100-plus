@@ -170,8 +170,10 @@ void cg_remote_release(void)
     g_check = now + cg_link_wait(g_closes++);
 }
 
+uint32_t cg_os_runs, cg_os_reads;
 int cg_os_run(gint_call_t call)
 {
+    cg_os_runs++;
     cg_remote_hold();
     if(cg_screen_on()) scr_usb_hold(true);
     int r = gint_world_switch(call);

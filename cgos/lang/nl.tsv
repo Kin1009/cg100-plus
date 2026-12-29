@@ -3818,6 +3818,7 @@ B: from ⑥0° to ⑥1°, it turns through ⑥2°	B: van ⑥0° naar ⑥1°, dra
 B: hangs from the pulley	B: hangt aan de katrol
 B: the other one	B: de andere
 BA.BC=0: right angle at B	BA.BC=0: rechte hoek bij B
+BACK ends it, at any time	BACK stopt het, op elk moment
 BC = ⑥0 AD, so BC and AD are parallel	BC = ⑥0 AD, dus BC en AD zijn evenwijdig
 BC and its length |BC|	BC en de lengte |BC|
 BCD codes each digit on its own (not the whole number in binary)	BCD codeert elk cijfer apart (niet het hele getal binair)
@@ -4298,15 +4299,12 @@ CG100+ presses its own keys in every app, and	CG100+ drukt zelf op zijn toetsen 
 CG100+ subjects	CG100+-vakken
 CG100+'s settings are with Casio's own	CG100+-instellingen: bij die van Casio
 CG100P.THM is too big	CG100P.THM is te groot
-Choose another Theme to see it	Kies een ander thema om het te zien
 CH₃(CH₂)n in a triester: the rest has the three CH₃, and Number of (CH₂)n is 3	CH₃(CH₂)n in een tri-ester: de rest heeft de drie CH₃, en Aantal (CH₂)n is 3
 CMP and the branches change no register: nothing is written for them	CMP en de sprongen wijzigen geen register: er wordt niets voor genoteerd
 CNTRB: the list each (O-E)²/E goes to	Bijdrage: de lijst waar elke (O-E)²/E in komt
 CO2 of 0 or engine size 0 is right for an electric car, else an error	CO2 van 0 of cilinderinhoud 0 klopt bij een elektrische auto, anders is het een fout
 CO2: mean 171 g/km in 2002, 120 g/km in 2016: lower	CO2: gemiddeld 171 g/km in 2002, 120 g/km in 2016: lager
 CO: mean 0.41 g/km in 2002, 0.31 g/km in 2016: lower	CO: gemiddeld 0.41 g/km in 2002, 0.31 g/km in 2016: lager
-Connected: start the program	Verbonden: start het programma
-Copy files to and from a computer	Bestanden kopiëren met een computer
 CO₂ formed	Gevormde CO₂
 CO₂ given out	Afgegeven CO₂
 CO₂, H₂O and O₂ are 0	CO₂, H₂O en O₂ zijn 0
@@ -5028,6 +5026,7 @@ Connected Rates of Change	Gekoppelde veranderingen
 Connected and every vertex has even degree, so it is Eulerian	Samenhangend en elke knoop heeft even graad, dus euleriaans
 Connected with exactly two vertices of odd degree (%s), so it is semi-Eulerian	Samenhangend met precies twee knopen van oneven graad (%s), dus semi-euleriaans
 Connected%s	Samenhangend%s
+Connected: start the program	Verbonden: start het programma
 Consecutive	Opeenvolgend
 Consecutive even	Opeenvolgend even
 Consecutive odd	Opeenvolgend oneven
@@ -5098,6 +5097,7 @@ Coplanar when	In één vlak als
 Copy Colours From	Kleuren kopiëren van
 Copy an Answer	Een antwoord kopiëren
 Copy and Edit	Kopiëren en bewerken
+Copy files to and from a computer	Bestanden kopiëren met een computer
 Copy the lines below	Schrijf de regels hieronder over
 Copy the proof below	Schrijf het bewijs hieronder over
 Copy your animation, POWEROFF.CGA, to the My files folder first	Kopieer eerst uw animatie, POWEROFF.CGA, naar de map My files
@@ -5740,6 +5740,7 @@ Do not reject H₀	H₀ niet verwerpen
 Do not reject H₀: Insufficient evidence at the __%% level to suggest a negative (positive) correlation between ___ and ___	Verwerp H₀ niet: onvoldoende bewijs bij niveau __%% voor een negatieve (positieve) correlatie tussen ___ en ___
 Do the terms go there?	Gaan de termen daarheen?
 Do they reach 0?	Bereiken ze 0?
+Documents	Documenten
 Does it get to that length?	Komt het tot die lengte?
 Does it move?	Beweegt het?
 Does it slide?	Glijdt het?
@@ -8372,7 +8373,6 @@ I(rms)	I(eff)
 I, V, R and Power	I, U, R, vermogen
 I/O controller: between the processor and a device. It turns signals into a form each can use, keeps data until it is wanted, and gives devices one standard way to connect	I/O-controller: tussen de processor en een apparaat. Die zet signalen om in een vorm die elk kan gebruiken, bewaart data tot die nodig is, en geeft één standaardmanier om aan te sluiten
 IF needs something true or false	IF heeft iets nodig dat waar of onwaar is
-Install CASIO's OS from a computer	CASIO's OS installeren via een computer
 INT needs a number	INT heeft een getal nodig
 IP Address	IP-adres
 IP Address, Subnet	IP-adres, subnet
@@ -8708,6 +8708,7 @@ Inside the group: %d!÷(%s) = %s	Binnen de groep: %d!÷(%s) = %s
 Inside the x values of the data: yes	Binnen de x-waarden van de gegevens: ja
 Inside, next to it	Binnen, ernaast
 Inside: a bowl or track. Outside:\non top of a sphere	Binnen: een kom of baan. Buiten:\nboven op een bol
+Install CASIO's OS from a computer	CASIO's OS installeren via een computer
 Install CG100+ again to repair it	Installeer CG100+ opnieuw ter reparatie
 Install CG100+ again with the	Installeer CG100+ opnieuw met de
 Installed, and ready to use	Geïnstalleerd en klaar
@@ -9754,7 +9755,6 @@ Levels are negative: -3.4 eV. Ionisation: the higher one is 0	Niveaus zijn negat
 Levels, how many	Niveaus, hoeveel
 Licence	Licentie
 Light	Licht
-Light has no background	Licht heeft geen achtergrond
 Light Intensity	Lichtsterkte
 Light damping (it oscillates)	Zwakke demping (het trilt)
 Light intensity is proportional to 1/distance²	Lichtintensiteit is evenredig met 1/afstand²
@@ -10734,8 +10734,6 @@ NDuration	NDuur
 NFlow	NStroom
 NLength	NLengte
 NLower	NOnder
-No pictures in My files	Geen afbeeldingen in My files
-Not connected (cable)	Niet verbonden
 NOT XOR: both the same, X④Y+①X②④①Y②	NOT XOR: beide gelijk, X④Y+①X②④①Y②
 NOT needs True or False	NOT heeft Waar of Onwaar nodig
 NOT the printed form	NIET de gedrukte vorm
@@ -11454,6 +11452,7 @@ Not close, so not a good model	Niet dichtbij, dus geen goed model
 Not closed	Niet gesloten
 Not commutative	Niet commutatief
 Not connected	Niet samenhangend
+Not connected (cable)	Niet verbonden
 Not connected: %s can't be reached from %s	Niet samenhangend: %s is niet te bereiken vanaf %s
 Not cyclic	Niet cyclisch
 Not defined: the tangent is straight up	Niet gedefinieerd: de raaklijn is verticaal
@@ -11607,15 +11606,6 @@ Notes in these letters	Notities in deze letters
 %s  %s notes	%s  Notities %s
   Notes	  Notities
 Can't open this	Kan dit niet openen
-Picture Level	Fotoniveau
-Soft	Zacht
-This picture is damaged	Deze afbeelding is beschadigd
-Official software	Officiële software
-On the computer, run	Start op de computer
-Our software (faster)	Onze software (sneller)
-Receive	Ontvangen
-Receive PC screen	Pc-scherm ontvangen
-Share a screen with a computer	Een scherm delen met een computer
 Topic Notes	Notities bij dit thema
 Notes on HOME	Notities op HOME
 Learn	Leren
@@ -11823,6 +11813,7 @@ Of those given only	Alleen van die gegeven zijn
 Of: a number, or px+q	Van: een getal, of px+q
 Of: a value (ln 2), or x\n(empty: x)	Van: een waarde (ln 2), of x\n(leeg: x)
 Off for	Uit gedurende
+Official software	Officiële software
 Offspring that live	Levende nakomelingen
 Offspring: %s	Nakomelingen: %s
 Old Calculations	Oude berekeningen
@@ -11853,6 +11844,7 @@ On its row: LEFT and RIGHT	Op de rij: LINKS en RECHTS
 On the 2nd line, %s=%s: %s=%s	Op de 2e lijn, %s=%s: %s=%s
 On the circle	Op de cirkel
 On the circle, centre O, radius ⑥0	Op de cirkel met middelpunt O en straal ⑥0
+On the computer, run	Start op de computer
 On the curve	Op de kromme
 On the curve: one angle	Op de kromme: één hoek
 On the edge of what it can reach	Op de rand van het bereik
@@ -12271,6 +12263,7 @@ Other θ	Andere θ
 Other: a second group, to\ncompare the two, in sentences	Ander: een tweede groep, om de\ntwee in zinnen te vergelijken
 Other: x and y	Andere: x en y
 Otherwise it has an inverse	Anders heeft ze een inverse
+Our software (faster)	Onze software (sneller)
 Out of (trials)	Van (pogingen)
 Out of the bowl, not back into it	De kom uit, niet terug erin
 Outcomes: %d×%d=%d	Uitkomsten: %d×%d=%d
@@ -13553,6 +13546,8 @@ Rearrange as y = mx + c	Herschrijf als y = mx + c
 Rearrange to the printed form	Herschik tot de gedrukte vorm
 Rearranged	Herschreven
 Rearranged to x is	Herschreven is x
+Receive	Ontvangen
+Receive PC screen	Pc-scherm ontvangen
 Received	Ontvangen
 Received %s, worked out %s: %s	Ontvangen %s, berekend %s: %s
 Received: the checksum sent	Ontvangen: de verstuurde controlesom
@@ -14243,6 +14238,7 @@ Shape: the one in the question\n(Other: its formulas in x and y)	Vorm: die uit d
 Shapes and Scale	Figuren en schaal
 Shapes with x	Figuren met x
 Share %d	Aandeel %d
+Share a screen with a computer	Een scherm delen met een computer
 Share in a Ratio	Verdelen in een verhouding
 Share in a Ratio (list)	Verdelen
 Share into boxes	Verdelen over dozen
@@ -14375,9 +14371,9 @@ Simulation	Simulatie
 Simulation data is cleared	De simulatiegegevens worden gewist
 Simulation data is cleared\nContinue?	De simulatiegegevens worden gewist\nDoorgaan?
 Simulator	Simulator
-Simultaneous (Any)	Stelsel (willekeurig)
-Simultaneous (Any)  Equation	Stelsel (willekeurig)  Vergelijking
-Simultaneous: Any	Stelsel: willekeurig
+Simultaneous (Curves)	Stelsel (krommen)
+Simultaneous (Curves)  Equation	Stelsel (krommen)  Vergelijking
+Simultaneous Curves	Snijdende krommen
 Simultaneous Equations	Stelsel vergelijkingen
 Simultaneous: %s and %s	Samen oplossen: %s en %s
 Sine Rule	Sinusregel
@@ -18051,7 +18047,7 @@ Units don't go in a list, matrix,\n∫, d/dx or Σ	Geen eenheden in een lijst, m
 Units in Calculate	Eenheden
 Units: %s	Eenheden: %s
 Unlimited Integers	Onbeperkte gehele getallen
-Unlimited Integers: whole numbers up to 2700 digits (1000!)	Onbeperkte gehele getallen: tot 2700 cijfers (1000!)
+Unlimited Integers: whole numbers up to 2700 digits (1000!). SHIFT FORMAT > Prime Factorization works on them too	Onbeperkte gehele getallen: tot 2700 cijfers (1000!). SHIFT FORMAT > Priemfactorisatie werkt er ook mee
 Unsigned	Zonder teken
 Unstable Node	Instabiele knoop
 Unstable Spiral	Instabiele spiraal
@@ -18461,7 +18457,6 @@ W is whole, so add 0.5: z = (%s+0.5-%s)÷√%s = %s	W is geheel, dus tel 0.5 op:
 W+ (above)	W+ (erboven)
 W, or number +	W, of aantal +
 W- (below)	W- (eronder)
-What a cable does on HOME	Wat een kabel doet op HOME
 WHILE needs something true or false	WHILE heeft iets nodig dat waar of onwaar is
 WPA2 encryption, SSID broadcast off, MAC address allow list	WPA2-versleuteling, SSID niet uitzenden, lijst met toegestane MAC-adressen
 WPredecessors	WVoorgangers
@@ -18528,6 +18523,7 @@ What Graphs Mean (list)	Grafieken lezen
 What Is ≥0	Wat is ≥0
 What P Means	Wat P betekent
 What a bond costs and what it earns	Wat een obligatie kost en opbrengt
+What a cable does on HOME	Wat een kabel doet op HOME
 What a constant means	Wat een constante betekent
 What a thing is worth as it gets old	Wat iets waard is naarmate het ouder wordt
 What do you study?	Wat studeert u?
@@ -22563,7 +22559,7 @@ yes: stop	ja: stop
 yes: the factors are equal	ja: de factoren zijn gelijk
 you get	u krijgt
 you pay	u betaalt
-you've got this, cutie	jij kunt dit, schatje
+you've got this, cutie <3	jij kunt dit, schatje <3
 younger	jonger
 y≥0, so e^y≥1: only the + sign	y≥0, dus e^y≥1: alleen het plusteken
 z = ⑥0 goes to w = ⑥1	z = ⑥0 gaat naar w = ⑥1
@@ -23004,6 +23000,12 @@ Motion, Projectiles	Beweging, projectielen
 No password	Geen
 New Page (list)	Nieuw
 Factors (last one not split)	Factoren (laatste niet ontbonden)
+This picture is damaged	Deze afbeelding is beschadigd
+No pictures in My files	Geen afbeeldingen in My files
+Light has no background	Licht heeft geen achtergrond
+Choose another Theme to see it	Kies een ander thema om het te zien
+Picture Level	Fotoniveau
+Soft	Zacht
 The .py file goes first:	Het .py-bestand gaat voor:
 %d Bytes	%d bytes
 C++ Programming	C++-programmeren
@@ -23248,18 +23250,6 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: boekje
 One value has no standard\ndeviation: it divides by n-1	Eén waarde heeft geen standaard-\nafwijking: er wordt door n-1 gedeeld
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde van %s)² = %s-%s×%s² = %s
-Use x only	Gebruik alleen x
-must differ	moeten verschillen
-Other	Anders
-Type a name first	Typ eerst een naam
-Type f(x) first	Typ eerst f(x)
-Can't save	Opslaan lukt niet
-Check the name and storage	Kijk naam en geheugen na
-Too fast for the box	Te snel voor het kastje
-The box said no	Het kastje weigerde
-Connection lost	Verbinding verbroken
-Wiring	Bedrading
-First list [1~23]	Eerste lijst [1~23]
 Measure the calculator's	Meet eerst de TX
 TX first: 3.3 V at most.	: hoogstens 3.3 V.
 2.5 mm plug:	2.5 mm-stekker:
@@ -23270,9 +23260,16 @@ Tip: calculator listens,	Punt: rekenmachine leest,
   1k to the box's TX	  1k naar TX van kastje
 Pins: 0 to 3.3 V only	Pinnen: alleen 0 tot 3.3 V
 f(x)=   (x: the box's value)	f(x)=   (x: waarde kastje)
+Use x only	Gebruik alleen x
 Box disconnected	Kastje niet verbonden
 The points	De punten
+must differ	moeten verschillen
 Save the sensor	Sensor opslaan
+Other	Anders
+Type a name first	Typ eerst een naam
+Type f(x) first	Typ eerst f(x)
+Can't save	Opslaan lukt niet
+Check the name and storage	Kijk naam en geheugen na
 No data	Geen gegevens
 msec, /msec	ms, /ms
 sec, /sec	s, /s
@@ -23287,10 +23284,13 @@ Set the start condition	Startvoorwaarde
 Set the measurement method	Meting instellen
  AC  :Cancel	 AC  :Annuleren
 Counting down	Aftellen
+Too fast for the box	Te snel voor het kastje
 Lower the frequency	Verlaag de frequentie
 Too slow	Te langzaam
 Shorten the duration	Verkort de duur
+The box said no	Het kastje weigerde
 Measuring: %d s	Meten: %d s
+Connection lost	Verbinding verbroken
 [OK]: Sample %d of %d	[OK]: meting %d van %d
 Set the graph	Grafiek instellen
 Box: ESP32	Kastje: ESP32
@@ -23302,8 +23302,8 @@ Box Ch.  :%d	Kanaal   :%d
 Box channel	Kanaal kastje
 No value to change	Geen waarde
 Box Version	Versie kastje
+Wiring	Bedrading
 Box      :ESP32	Kastje   :ESP32
 Protocol :2	Protocol :2
 Interval :%s ms	Interval  :%s ms
-Documents	Documenten
-BACK ends it, at any time	BACK stopt het, op elk moment
+First list [1~23]	Eerste lijst [1~23]

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Vietnamese mode (src/vnsch.c, cgos/vn/*.txt), played from HOME in the simulator:
   1. the packed text is what cgos/vn gives, and every page fits the reading screen's lines
-  2. the Physics, Chemistry, Biology and Maths cells open the school pages of every grade, and the English screens are the last row
+  2. Science and Maths open the school pages, every grade and subject, and the English screens are the last row
   3. the Periodic Table: whole masses but chlorine's, and the valency; with the language English neither
     python3 tests/vnschtest.py [-v]"""
 import os, re, subprocess, sys, tempfile
@@ -33,31 +33,30 @@ for name in ('science.txt', 'maths.txt'):
                 # (a line of the screen holds 30 letters at the very least; 40 lines are kept)
                 check('%s %s %s: fits' % (grade, sub, page), sum(len(l) // 30 + 1 for l in lines) <= 40 and lines, len(lines))
 
-SCI, MATHS, TABLE = 'ALPHA 9', 'ALPHA 5', 'ALPHA SQRT OK'     # (HOME's Data: its first row is the table)
-SUBJECT = ('ALPHA 9', 'ALPHA 8', 'ALPHA 7')           # HOME's Physics, Chemistry, Biology (the order of science.txt)
+SCI, MATHS, TABLE = 'ALPHA 9', 'ALPHA 5', 'ALPHA SQRT'
 # (without the OS image, the stand-in has no Vietnamese: the screens can't be played)
-if 'Physics' in run(SCI)[1]:
+if 'Science' in run(SCI)[1]:
     print('the screens need the OS image')
     print('passed %d of %d' % (passed, total))
     sys.exit(passed != total)
-for cell, title in ((SCI, 'Vật lí'), (MATHS, 'Toán')):
+for cell, title in ((SCI, 'Khoa học'), (MATHS, 'Toán')):
     rc, t = run(cell)
     check(title + ': its grades', not rc and vi(title) in t and all(vi('Lớp %d' % g) in t for g in (9, 10, 11, 12)), t)
 for g, (grade, subs) in enumerate(mkvn.read('science.txt')):
     for s, (sub, pages) in enumerate(subs):
-        rc, t = run(' '.join([SUBJECT[s]] + ['DOWN'] * g + ['OK', 'OK']))
+        rc, t = run(' '.join([SCI] + ['DOWN'] * g + ['OK'] + ['DOWN'] * s + ['OK', 'OK']))
         check('%s %s: the first page' % (grade, sub), not rc and vi(pages[0][0]) in t, t)
 for g, (grade, subs) in enumerate(mkvn.read('maths.txt')):
     rc, t = run(' '.join([MATHS] + ['DOWN'] * g + ['OK', 'OK']))
     check('%s maths: the first page' % grade, not rc and vi(subs[0][1][0][0]) in t, t)
 rc, t = run(SCI + ' DOWN DOWN DOWN DOWN OK')
-check("Physics' last row: the A-level screens", not rc and vi('Lớp 9') not in t, t)
+check("Science's last row: the A-level sciences", not rc and vi('Vật lí') in t or vi('Sinh học') in t, t)
 
-# the part's file not there: it says which, then shows the English screens
+# the part's file not there: it says which, then shows the English sciences
 rc, t = run(SCI, SIM_NOPART='vn')
-check('without .CGVN.CGP: Physics says it is not installed', not rc and any(vi('Khoa học VN') in x for x in t) and vi('Lớp 9') not in t, t)
+check('without .CGVN.CGP: Science says it is not installed', not rc and any(vi('Khoa học VN') in x for x in t) and vi('Lớp 9') not in t, t)
 rc, t = run(SCI + ' BACK', SIM_NOPART='vn')
-check('... then the English screens', not rc and vi('Lớp 9') not in t, t)
+check('... then the English sciences', not rc and vi('Vật lí') in t and vi('Lớp 9') not in t, t)
 
 for keys, want in (('RIGHT RIGHT OK', ('7', 'I')), ('DOWN RIGHT OK', ('9', 'II'))):
     rc, t = run(TABLE + ' ' + keys)
