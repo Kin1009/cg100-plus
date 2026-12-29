@@ -29,6 +29,8 @@ critpythonfixtest 21 12 5 image
 critsubjectsfixtest 76 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
+eactnotetest 356 0 15
+eacttest 394 0 25
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
@@ -286,7 +288,7 @@ v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210notesemutest 0 0 0 image
-v210notestest 157 0 8
+v210notestest 158 0 8
 v210recvtest 239 0 13
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image

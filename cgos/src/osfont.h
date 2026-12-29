@@ -37,6 +37,8 @@ int math_cell(unsigned char const *s, int *len);
 #define VI_ROWS 28
 /* the first character of s in OSF_LARGE, as such rows; *len: its bytes. A space: none, 5 wide */
 int os_large_rows(char const *s, int *len, uint32_t r[VI_ROWS]);
+/* EACT4: the sign E8 c, one of ours, as 18 rows of 24 dots (bit 23 the leftmost): its width, 0 if there is none */
+int os_own_rows(unsigned c, uint32_t r[18]);
 int os_vi_rows(osfont_t font, unsigned n, uint32_t r[VI_ROWS]);
 
 /* Casio character codes used in Calculate */

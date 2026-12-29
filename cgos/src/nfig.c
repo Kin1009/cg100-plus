@@ -41,9 +41,15 @@ struct nfig {
 };
 static int bad;                             /* nfig_check */
 static char const *bad_at;
+char *nfig_why;                             /* EACT4 */
 static void wrong(char const *what, char const *w)
 {
-    (void)what; (void)w;
+    if(nfig_why && !*nfig_why && w && (!strncmp(what, "not k", 5) || !strncmp(what, "can't", 5))) {      /* (its line, for the person who typed it) */
+        int n = 0;
+        while(n < NFIG_WHY - 1 && w[n] && w[n] != '\n') n++;
+        memcpy(nfig_why, w, (size_t)n);
+        nfig_why[n] = 0;
+    }
 #ifdef M2_HOST
     if(bad_at) { fprintf(stderr, "NFIG %s: %s: %s\n", bad_at, what, w ? w : ""); bad++; }
 #endif
@@ -267,6 +273,7 @@ static int text_px(double x, double y, char const *utf, char side, uint16_t c, b
 {
     char t[160];
     casio(utf, t, sizeof t);
+    if(!(fabs(x) < 4000 && fabs(y) < 4000)) x = y = -4000;       /* (nowhere near: no overflow) */
     int const w = st.mono ? mono_len(t) * MONO_W : rt_label_width(t, bold), at = (int)floor(x + .5) - (side == 'c' ? w / 2 : side == 'r' ? w : 0);
     if(at < ox - 2 || at + w > ox + fw + 2) wrong("a text outside the drawing", utf);
     if(st.mono) mono(at, (int)floor(y + .5) - MONO_H / 2, t, c);
@@ -305,7 +312,7 @@ static bool draw_line(nfig_t *f, char const *p)
     if(IS("poly") || IS("curve") || IS("shape")) {      /* straight and closed; smooth and open; smooth and closed */
         int const n = places(1, gx, gy, 64);
         npt = 0;
-        if(IS("poly")) { for(int i = 0; i <= n; i++) pt(gx[i % n], gy[i % n]); }
+        if(IS("poly")) { for(int i = 0; n && i <= n; i++) pt(gx[i % n], gy[i % n]); }
         else smooth(gx, gy, n, IS("shape"));
         if(st.fill >= 0) to_fill(fill_colour());
         to_ink();
@@ -574,8 +581,8 @@ static void cell_text(char const *s, int n, char *t, int size)
 /* a cell that is one formula: $...$. Free it */
 static expr_t *cell_math(char const *s, int n, int *w, int *up, int *down)
 {
-    char b[160];
-    if(n < 3 || n > 159 || *s != '$' || s[n - 1] != '$' || memchr(s + 1, '$', (size_t)n - 2)) return NULL;
+    char b[400];
+    if(n < 3 || n > (int)sizeof b - 1 || *s != '$' || s[n - 1] != '$' || memchr(s + 1, '$', (size_t)n - 2)) return NULL;
     for(int i = 0; i < n; i++) b[i] = s[i] == BAR ? '|' : s[i];
     expr_t *x = cudb_math(b + 1, n - 2);
     if(!x) return NULL;

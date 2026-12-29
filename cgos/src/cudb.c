@@ -25,6 +25,7 @@
 #include "vars.h"
 #include "theme.h"
 #include "cudb.h"
+#include "latex.h"
 #include "readtext.h"
 #include "cudb_img.h"
 #include "elog.h"
@@ -807,7 +808,7 @@ static int nmaths, cap_maths;
 enum { BK_GIVEN = -3, BK_LEARN = -2 };
 static nfig_t **blocks;
 static int nblocks, cap_blocks;
-static struct { bool on, cover; int lit, group, shown; } nt;
+static struct nt { bool on, cover; int lit, group, shown; } nt;
 
 static bool grow(void **p, int *cap, int n, int size)
 {
@@ -883,7 +884,7 @@ static void line_atoms(int at, int n, bool sheet, int kind)
         int s = at + runs[r].at, e = s + runs[r].len;
         if(!in) nt.group = nt.on && runs[r].kind == RUN_BOLD && !heading && kind != ML_LINK && all < 250 ? ++groups : 0;
         if(runs[r].kind == RUN_MATH) {
-            expr_t *x = runs[r].len <= CUDB_MATH_MAX ? cudb_math(nb + s, runs[r].len) : NULL;
+            expr_t *x = cudb_math(nb + s, runs[r].len);
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 if(nt.on) m2_set_small(x);
@@ -966,7 +967,7 @@ static int block_at(int at)
         kind = NF_TABLE;
         s = at;
         for(e = at; e < nn && table_row(e); e += e < nn) EOL(e);
-        at = e - 1;
+        at = e == nn && nb[e - 1] != '\n' ? nn : e - 1;     /* (the text can end in it, eActivity's lines do) */
     }
     else return 0;
     if(!PART_QUIET(nview)) return at;
@@ -1020,7 +1021,7 @@ static bool note_layout(bool sheet, bool cut)
             int a0 = natoms, end = e;
             while(end > at && nb[end - 1] != '$') end--;
             int s = at + body, len = end - 2 - s;
-            expr_t *x = len > 0 && len <= CUDB_MATH_MAX ? cudb_math(nb + s, len) : NULL;
+            expr_t *x = cudb_math(nb + s, len);
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 m2_measure(x, &w, &up, &down);
@@ -1145,22 +1146,19 @@ static void given_mark(int y, bool given)
     rt_label(pxx(x), pxy(y - 7), given ? GREY : BLUE, s, false);
 }
 
-static void draw_note(int scroll, bool cut)
+/* the rows, the first of them at y0, between the status bar and row last (TO_PAGE: the page's end) */
+static void draw_rows(int y0, int last)
 {
-    rt_page();
-    os_clear();
-    if(fnd.n) find_status();
-    else status_title(NULL);
-    int width = VIEW_W - 10;
+    int const width = VIEW_W - 10, end = last < 0 ? FR_H : last + 1;
     /* the first row on screen */
     int lo = 0, hi = nvrows - 1;
-    while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= scroll) lo = m; else hi = m - 1; }
-    m2_clip(pxy(TOP), pxy(FR_H - 1));
+    while(lo < hi) { int m = (lo + hi + 1) / 2; if(vrows[m].y <= TOP - y0) lo = m; else hi = m - 1; }
+    m2_clip(pxy(TOP), pxy(end - 1));
     for(int r = lo; r < nvrows; r++, page_row_end()) {
         vrow_t const *v = &vrows[r];
-        int y = TOP + v->y - scroll;
-        if(y >= FR_H) break;
-        if(!page_row(y, v->h, TOP, TO_PAGE)) continue;
+        int y = y0 + v->y;
+        if(y >= end) break;
+        if(!page_row(y, v->h, TOP, last)) continue;
         int x = indent_of(v->kind) + (nt.on && v->kind == ML_NUMBER && !v->first) * NUMBER_IN;
         if(v->kind == ML_RULE) { if(y + 5 >= TOP) fill(4, y + 5, width, y + 5, GREY); continue; }
         if(v->kind == ML_BLOCK) { nfig_draw(blocks[v->blk], pxx(12), pxy(y + 2), nt.on && r == nt.lit); continue; }
@@ -1203,11 +1201,19 @@ static void draw_note(int scroll, bool cut)
             x += a->w;
         }
     }
+    m2_clip(0, DHEIGHT - 1);
+}
+static void draw_note(int scroll, bool cut)
+{
+    rt_page();
+    os_clear();
+    if(fnd.n) find_status();
+    else status_title(NULL);
+    draw_rows(TOP - scroll, TO_PAGE);
     if(cut && nvrows) {
         int y = TOP + vrows[nvrows - 1].y - scroll;
         if(y >= TOP && y < FR_H) os_text(pxx(4), pxy(y + 1), OSF_MENU, GREY, "(cut: over 64 KB)");
     }
-    m2_clip(0, DHEIGHT - 1);
     if(note_empty()) os_text(pxx(12), pxy(TOP + 8), OSF_MENU, GREY, "This note is empty.");
     int total = nvrows ? vrows[nvrows - 1].y + vrows[nvrows - 1].h : 0;
     if(total > VIEW_H) scrollbar(total, scroll, VIEW_H, TOP + 2, VIEW_H - 4);
@@ -1483,6 +1489,197 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
     m2_lower = lower; m2_small_mid = mid; m2_small_line = line;
     return ret;
 }
+//--- EACT4: a line of a note, a table, a drawing on its own: a line of an eActivity page ------------------------------------------------
+/* It is laid out and drawn by what lays out and draws a whole note: its rows are put in the note's place for as long as it takes */
+struct cudb_piece {
+    char *nb;
+    atom_t *atoms;
+    vrow_t *vrows;
+    expr_t **maths;
+    nfig_t **blocks;
+    int nn, natoms, nvrows, nmaths, nblocks, groups, letters;      /* letters: their height when it was laid out */
+    struct nt nt;
+};
+static struct { bool lower, mid, line; } piece_was;
+static void piece_in(cudb_piece_t *p)
+{
+    piece_was.lower = m2_lower; piece_was.mid = m2_small_mid; piece_was.line = m2_small_line;
+    m2_lower = false;
+    m2_small_mid = m2_small_line = true;
+    cudb_math_as = latex_expr;
+    nb = p->nb; nn = p->nn;
+    atoms = p->atoms; natoms = cap_atoms = p->natoms;
+    vrows = p->vrows; nvrows = cap_vrows = p->nvrows;
+    maths = p->maths; nmaths = cap_maths = p->nmaths;
+    blocks = p->blocks; nblocks = cap_blocks = p->nblocks;
+    groups = p->groups;
+    nt = p->nt;
+}
+static void piece_out(cudb_piece_t *p)
+{
+    p->atoms = atoms; p->natoms = natoms;
+    p->vrows = vrows; p->nvrows = nvrows;
+    p->maths = maths; p->nmaths = nmaths;
+    p->blocks = blocks; p->nblocks = nblocks;
+    p->groups = groups;
+    p->nt = nt;
+    nb = NULL; atoms = NULL; vrows = NULL; maths = NULL; blocks = NULL;
+    nn = natoms = nvrows = nmaths = nblocks = groups = cap_atoms = cap_vrows = cap_maths = cap_blocks = 0;
+    memset(&nt, 0, sizeof nt);
+    cudb_math_as = NULL;
+    m2_lower = piece_was.lower; m2_small_mid = piece_was.mid; m2_small_line = piece_was.line;
+}
+/* a page has hundreds: no more memory than each needs */
+static void fit(void **p, int n, int size)
+{
+    if(!n) { free(*p); *p = NULL; return; }
+    void *q = realloc(*p, (size_t)n * size);
+    if(q) *p = q;
+}
+static bool piece_layout(cudb_piece_t *p)
+{
+    bool const ok = note_layout(true, false);
+    p->letters = rt_high();
+    fit((void **)&atoms, natoms, sizeof *atoms);
+    fit((void **)&vrows, nvrows, sizeof *vrows);
+    fit((void **)&maths, nmaths, sizeof *maths);
+    fit((void **)&blocks, nblocks, sizeof *blocks);
+    return ok;
+}
+cudb_piece_t *cudb_piece_open(char const *s, int n)
+{
+    cudb_piece_t *p = calloc(1, sizeof *p);
+    if(!p || !(p->nb = malloc((size_t)n + 1))) { free(p); return NULL; }
+    if(n) memcpy(p->nb, s, (size_t)n);
+    p->nb[n] = 0;
+    p->nn = n;
+    p->nt.on = true;
+    p->nt.lit = -1;
+    piece_in(p);
+    bool const ok = piece_layout(p);
+    piece_out(p);
+    if(!ok) { cudb_piece_close(p); return NULL; }
+    return p;
+}
+void cudb_piece_close(cudb_piece_t *p)
+{
+    if(!p) return;
+    piece_in(p);
+    layout_free();
+    piece_out(p);
+    free(p->nb);
+    free(p);
+}
+int cudb_piece_high(cudb_piece_t *p)
+{
+    rt_page();
+    if(p->letters != rt_high()) {           /* (another Text Size since; what was chosen in its drawing stays) */
+        nfig_state_t was = { 0 };
+        bool const f = p->nblocks == 1;
+        piece_in(p);
+        if(f) nfig_keep(blocks[0], &was);
+        layout_free();
+        piece_layout(p);
+        if(f && nblocks == 1) nfig_put(blocks[0], &was);
+        piece_out(p);
+    }
+    return p->nvrows ? p->vrows[p->nvrows - 1].y + p->vrows[p->nvrows - 1].h : 0;
+}
+void cudb_piece_draw(cudb_piece_t *p, int y, int last, bool lit)
+{
+    rt_page();
+    piece_in(p);
+    nt.lit = -1;
+    for(int r = 0; lit && r < nvrows; r++) if(row_lights(r)) { nt.lit = r; break; }
+    draw_rows(y, last);
+    piece_out(p);
+}
+int cudb_piece_key(cudb_piece_t *p, int k, char to[CUDB_LINK])
+{
+    int got = CP_NO;
+    piece_in(p);
+    for(int r = 0; r < nvrows; r++) if(row_lights(r)) {
+        if(vrows[r].kind == ML_BLOCK) { if(nfig_key(blocks[vrows[r].blk], k)) got = CP_TAKEN; }
+        else if(k == K_OK) {
+            int a = 0, e = nn;
+            while(a < e && !(nb[a] == ']' && nb[a + 1] == '(')) a++;
+            while(e > a && nb[e - 1] != ')') e--;
+            int const l = e - a - 3;
+            if(l > 0 && l < CUDB_LINK) { memcpy(to, nb + a + 2, (size_t)l); to[l] = 0; got = CP_LINK; }
+        }
+        break;
+    }
+    piece_out(p);
+    return got;
+}
+int cudb_piece_does(cudb_piece_t const *p)
+{
+    for(int r = 0; r < p->nvrows; r++) {
+        if(p->vrows[r].kind == ML_LINK) return CP_LINK;
+        if(p->vrows[r].kind == ML_BLOCK && nfig_lights(p->blocks[p->vrows[r].blk])) return CP_TAKEN;
+    }
+    return CP_NO;
+}
+void cudb_piece_cover(cudb_piece_t *p, bool on)
+{
+    piece_in(p);
+    cover_all(on);
+    piece_out(p);
+}
+bool cudb_piece_show(cudb_piece_t *p)
+{
+    bool any = false;
+    piece_in(p);
+    for(int i = 0; nt.cover && i < nblocks && !any; i++) any = nfig_show(blocks[i]);
+    if(!any && nt.cover && nt.shown < groups) { nt.shown++; any = true; }
+    piece_out(p);
+    return any;
+}
+bool cudb_piece_wrong(cudb_piece_t *p, char why[40])
+{
+    bool bad = false;
+    why[0] = 0;
+    piece_in(p);
+    for(int k = 0; k < nn && !bad && memcmp(nb, FENCE, nn < 3 ? (size_t)nn + 1 : 3); k++) if(nb[k] == '$' && (!k || nb[k - 1] != '\\')) {
+        int a = k + 1, e;
+        while(a < nn && nb[a] == '$') a++;
+        for(e = a; e < nn && nb[e] != '$' && nb[e] != '\n'; ) e++;
+        if(e >= nn || nb[e] != '$') { k = e; continue; }        /* (a dollar on its own is one) */
+        expr_t *x = latex_expr(nb + a, e - a);
+        if(!x) snprintf(why, 40, "%s", latex_why[0] ? latex_why : "{ } ( ) [ ]");
+        bad = !x;
+        m2_free(x);
+        k = e + (a - k - 1);
+    }
+    if(!bad && nblocks) {
+        nfig_why = why;
+        for(int i = 0; i < nblocks; i++) nfig_check(blocks[i], "");
+        nfig_why = NULL;
+        bad = why[0];
+    }
+    piece_out(p);
+    return bad;
+}
+int cudb_piece_ms(cudb_piece_t *p) { return p->nblocks == 1 ? nfig_ms(p->blocks[0]) : 0; }
+void cudb_piece_tick(cudb_piece_t *p, int ms, int y, int last)
+{
+    nfig_tick(p->blocks[0], ms);
+    fill(4, y < TOP ? TOP : y, VIEW_W - 8, y + p->vrows[0].h - 1 > last ? last : y + p->vrows[0].h - 1, OS_WHITE);
+    cudb_piece_draw(p, y, last, true);
+}
+#ifdef M2_HOST
+/* what the checks say about one (tests/eacttest.py): a formula that can't be read, a drawing's mistakes */
+int cudb_piece_check(cudb_piece_t *p)
+{
+    int bad = 0;
+    piece_in(p);
+    for(int i = 0; i < natoms; i++) if(atoms[i].font != F_MATH && memchr(nb + atoms[i].at, '$', (size_t)atoms[i].len)) { fprintf(stderr, "WRONG maths can't be read: %s\n", nb); bad++; break; }
+    for(int i = 0; i < nblocks; i++) bad += nfig_check(blocks[i], "a drawing");
+    piece_out(p);
+    return bad;
+}
+#endif
+
 /* tools/notes.py: what is wrong in the note, how high it is, and one picture of it (SIM_NOTESHOT="scroll" or "scroll row step") */
 #ifdef M2_HOST
 static void blank_sign(int at)              /* V210NSEARCH: a sign of the formula at that byte left no picture (math2d.c) */
@@ -2715,8 +2912,10 @@ static expr_t *seq(mp_t *p, char stop)
     return e;
 }
 
+expr_t *(*cudb_math_as)(char const *s, int n);
 expr_t *cudb_math(char const *s, int n)
 {
+    if(cudb_math_as) return cudb_math_as(s, n);
     if(n <= 0 || n > CUDB_MATH_MAX) return NULL;
     mp_t p = { s, s + n, 0, false };
     expr_t *e = seq(&p, 0);
@@ -2752,6 +2951,7 @@ int cudb_chars(void)
 }
 /* V210NSEARCH: sim --cudb-math: each line of stdin, a formula as between $ signs, as it is drawn: what stands over, in and under what
    in { }, a letter past ASCII as <its code>; "?" when it can't be read (tests/v210notestest.py) */
+static FILE *mt;
 static void math_tree(expr_t const *e)
 {
     static char const *const name[] = { [IT_FRAC] = "frac", [IT_SQRT] = "sqrt", [IT_NROOT] = "root", [IT_POW] = "^", [IT_LOGB] = "log", [IT_POWB] = "powb",
@@ -2760,16 +2960,22 @@ static void math_tree(expr_t const *e)
     for(int i = 0; e && i < e->n; i++) {
         item_t const *it = &e->it[i];
         if(it->kind == IT_CHAR) {
-            if(m2_opens(it->code) && it->code != '(' && it->code != '[') printf("%s(", it->code == TOK_SIN ? "sin" : it->code == TOK_COS ? "cos" : it->code == TOK_TAN ? "tan" : it->code == TOK_LN ? "ln" : it->code == TOK_LOG ? "log" : "arc");
-            else if(it->code >= ' ' && it->code < 0x7f) putchar(it->code);
-            else if(it->code == 0x90) putchar('x');
-            else printf("<%x>", it->code);
+            if(m2_opens(it->code) && it->code != '(' && it->code != '[') fprintf(mt, "%s(", it->code == TOK_SIN ? "sin" : it->code == TOK_COS ? "cos" : it->code == TOK_TAN ? "tan" : it->code == TOK_LN ? "ln" : it->code == TOK_LOG ? "log" : "arc");
+            else if(it->code >= ' ' && it->code < 0x7f) fputc(it->code, mt);
+            else if(it->code == 0x90) fputc('x', mt);
+            else fprintf(mt, "<%x>", it->code);
             continue;
         }
         expr_t const *const s[4] = { it->a, it->b, it->c, it->d };
-        fputs(it->kind == IT_NOTE ? over[it->code] : name[it->kind], stdout);
-        for(int k = 0; k < 4; k++) if(s[k]) { putchar('{'); math_tree(s[k]); putchar('}'); }
+        fputs(it->kind == IT_NOTE ? over[it->code] : it->kind == IT_SUM && it->code == 1 ? "prod" : name[it->kind], mt);
+        for(int k = 0; k < 4; k++) if(s[k]) { fputc('{', mt); math_tree(s[k]); fputc('}', mt); }
     }
+}
+void math_tree_out(expr_t const *e, char *o, int size)      /* (latex.c) */
+{
+    mt = fmemopen(o, (size_t)size, "w");
+    math_tree(e);
+    fclose(mt);
 }
 int cudb_math_cli(void)
 {
@@ -2778,6 +2984,7 @@ int cudb_math_cli(void)
     while(fgets(in, sizeof in, stdin)) {
         expr_t *e = cudb_math(in, (int)strcspn(in, "\n"));
         if(!e) { puts("?"); continue; }
+        mt = stdout;
         math_tree(e);
         for(int small = 0; small < 2; small++) {        /* (then the signs it has no picture for: on a line of its own, and small) */
             m2_blank = 0;

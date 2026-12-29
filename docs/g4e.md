@@ -36,9 +36,12 @@ The title comes first, then the page's lines from top to bottom.
 | 5 | picture | size on the page in 16ths (1), then one picture: width (2), height (2), length of the rows (4), each row's offset (4 each), the rows |
 | 6 | strip | app (1), length of the title (1), title, CRC-32 of the rest (4), the app's work |
 | 7 | memo | text, at most 120 characters: belongs to the line before it |
+| 8 | note line | text in the language of [NOTES.md](NOTES.md): one line, one whole table, one whole drawing or code block (from ` ```fig ` to ` ``` `), or nothing: a small gap |
 
 A reader keeps a chunk of any other type as it is and writes it back, so an older CG100+ does not lose what a
 newer one added.
+
+An eActivity from before 29 December 2026 opens a page with note lines, leaves them out on the screen and keeps them in the file.
 
 **Runs** (text): kind (1), length (2), bytes. Kind 0 is UTF-8 text, kind 1 an expression drawn inside the line.
 A Casio character that Unicode lacks is U+100000 plus its Casio code.
@@ -67,9 +70,34 @@ app chooses, 1 the picture, 2 the table, 3 small); older versions keep them and 
 Notes is a whole `.g4e` file. The others' is the records of `CG100P.VAR` (src/vars.c) that the
 app uses: type (1), index (1), length (4, little-endian), data.
 
+## Note lines
+
+What the Notes app shows can stand on a page (chunk type 8), and looks the same: words with `**bold**`, headings, points, ticks, tables, drawings with
+sliders and movement, code. Two things differ from a note's file:
+
+- **Formulas are LaTeX**, between `$` and `$`, or `$$` and `$$` for a line of its own (then ` given` or ` learn` for the mark at its right). A note's own
+  `frac{1}{2}` is not known here; `tools/notes.py pages` writes it as `\frac{1}{2}`.
+- **Links** also go to a page: `[Damping](page:P3614)` or `[Damping](page:P3614#Resonance)`, the file's name and the words of a heading. `form:`, `solve:` and
+  `search:` work as in a note. `practise:`, `show:` and `note:` don't.
+
+### The LaTeX that is read
+
+| written | what |
+|---|---|
+| `\frac{}{}` `\dfrac` `\tfrac` `\sqrt{}` `\sqrt[3]{}` `^{}` `_{}` | fractions, roots, powers, lowered; one sign needs no braces: `x^2`, `\frac12` |
+| `\int_{0}^{1} x \,dx` `\sum_{r=1}^{n}` `\prod_{i=1}^{n}` `\lim_{x\to 0}` | with or without limits; an integral ends at its `dx` |
+| `\sin \cos \tan \sec \cosec \cot \arcsin \sinh \ln \log_{2}(8) \exp \max \min \det \arg \gcd \Re \Im` and the like | upright names |
+| `\begin{bmatrix}1&2\\3&4\end{bmatrix}` `pmatrix` `matrix` `vmatrix` | matrices, a determinant. All matrices have square brackets |
+| `\vec{} \underline{} \overline{} \bar{} \dot{} \ddot{} \text{} \mathrm{}` | over, under, upright words |
+| `\left( \right) \lvert \rvert \left\| \right\|` | brackets are one size; `\left\|` and `\lvert` are the absolute value |
+| Greek letters, `\times \div \cdot \pm \leq \geq \neq \approx \equiv \propto \infty \partial \nabla`, `\in \subset \cup \cap \emptyset \forall \exists \neg \wedge \vee \mathbb{R}`, `\to \Rightarrow \iff \rightleftharpoons`, `\angle \perp \parallel \therefore \because \hbar \ell` ... | signs; CATALOG > Symbols shows all, by group, with their names. As Unicode signs they work too |
+
+Anything else is named when the line is closed ("This can't be read: \foo") and the line is kept as it was typed. `sim --latex` reads formulas from its input, one a
+line, and `sim --latex-write` writes a note's formulas as LaTeX.
+
 ## Limits
 
-500 lines, 600 characters in a line, 1 MiB in a file.
+500 lines, 600 characters in a line, 1 MiB in a file. A formula: 800 bytes of LaTeX.
 
 ## Saving
 

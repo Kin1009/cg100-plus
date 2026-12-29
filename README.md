@@ -14,7 +14,7 @@ The pictures on this page are from the PC simulator.
 
 ### New apps
 
-- **eActivity**: pages that mix text, calculations, pictures, live graphs and the work of other apps. It is a second add-in, `EACT.g3a`. [How to use it](docs/casio/eactivity.md).
+- **eActivity**: pages that mix text, calculations, pictures, live graphs, the work of other apps, and notes with LaTeX formulas, tables and moving drawings. It is a second add-in, `EACT.g3a`. [How to use it](docs/casio/eactivity.md).
 - **Science** and **Periodic Table** on HOME. Science has Biology, Chemistry and Physics in one place.
 - **A password** for CG100+, asked at the start and after ON, with a recovery code. It does not encrypt anything. [How it works](docs/casio/system-link-password.md).
 
