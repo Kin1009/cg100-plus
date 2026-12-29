@@ -235,4 +235,4 @@ notes come with its tick and are no choice of their own. Send it when its size o
 - 29 Dec (v210gcsenotes, for 2.1): the notes of the GCSE sciences are written: CGNGBIO.CGP, CGNGCHEM.CGP and CGNGPHYS.CGP, 314 KB together, are in parts.json with "default": false: nobody gets
   them who hasn't ticked GCSE Biology, GCSE Chemistry or GCSE Physics; whoever ticks one gets its file, as with every subject. The format did not change.
 - 29 Dec (casiofont): CGFONT.CGP is gone: those pages are always in CASIO's letters, which are in the calculator. One left from before is not opened and can be deleted. The format did not change.
-- Kin's version: CGECON.CGP, the E-CON5 app, is new. Without it HOME's E-CON5 is grey. The format did not change.
+- CGECON.CGP, the E-CON5 app, is new. Without it HOME's E-CON5 is grey. The format did not change.
