@@ -38,7 +38,7 @@ export RENAME
 compile() {
     dir=$1; shift
     rm -rf "$dir"; mkdir -p "$dir"
-    for f in sim.c $FILES; do echo "$f"; done | xargs -P "$J" -I{} sh -c '
+    for f in sim.c reading.c $FILES; do echo "$f"; done | xargs -P "$J" -I{} sh -c '
         f=$1; d=$2; shift 2; r=; case "$f" in */osfont.c|*/math2d.c) r=$RENAME ;; esac; exec "$@" $r -c "$f" -o "$d/$(basename "$f" .c).o"' sh {} "$dir" $CC "$@"
 }
 # fxprintf.h: printf without '*', as on the calculator; os_text wrapped for SIM_TEXTLOG (sim.c)

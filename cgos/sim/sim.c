@@ -1016,7 +1016,7 @@ int file_find(char const *pattern, file_find_t *out, int max)
     char const *sep = strrchr(pattern, '\\');
     char sub[64] = "";          /* (no "%.*s": fxprintf.h's printf has no '*') */
     if(sep && sep - pattern < 63) { memcpy(sub, pattern, sep - pattern); sub[sep - pattern] = 0; }
-    snprintf(dir, sizeof dir, "%s/%s", getenv("SIM_STORE"), sub);
+    sim_path(dir, sizeof dir, sub);
     char const *pat = sep ? sep + 1 : pattern;
     DIR *d = opendir(dir);
     if(!d) return -1;
@@ -2358,6 +2358,7 @@ int main(int argc, char **argv)
     if(argc > 1 && !strcmp(argv[1], "--latex")) { int latex_cli(void); return latex_cli(); }          /* EACT4 */
     if(argc > 1 && !strcmp(argv[1], "--latex-write")) { int latex_write_cli(void); return latex_write_cli(); }
     if(argc > 1 && !strcmp(argv[1], "--utf8")) { int g4_utf8(uint16_t c, char *o); unsigned c; while(scanf("%x", &c) == 1) { char o[8] = { 0 }; g4_utf8((uint16_t)c, o); puts(o); } return 0; }
+    if(argc > 1 && !strcmp(argv[1], "--reading")) { int reading_cli(void); return reading_cli(); }     /* EACT5 */
     if(argc > 1 && !strcmp(argv[1], "--cudb-math")) { int cudb_math_cli(void); return cudb_math_cli(); }       /* V210NSEARCH */
     if(argc > 3 && !strcmp(argv[1], "--cudb-fuzz")) {       /* V1DB: the My files readers on broken files */
         int cudb_fuzz(uint32_t seed, int count);

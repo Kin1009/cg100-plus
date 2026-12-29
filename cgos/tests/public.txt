@@ -1,6 +1,7 @@
 # What each suite can do in a public checkout, without CASIO's OS image (tests/public.py; README.md, "Without the OS image"):
 #   suite, checks that pass there, checks that don't, CPU seconds, what the rest needs (public.py NEEDS)
 # 0 passing: it isn't started there. Written by  cgos/tests/run.sh --public --update suite...  Never let a number of passing checks go down.
+allnotestest 2095 0 20
 apps1test 62 50 7 image
 arrtest 2 20 1 image
 as2test 43 0 2
