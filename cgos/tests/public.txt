@@ -33,6 +33,7 @@ disttest 269 52 4 image
 dtabletest 43 0 2
 eactnotetest 6181 0 15
 eacttest 394 0 25
+econtest 29 0 0
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
@@ -76,6 +77,8 @@ inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 34 0 2
 latetest 3819 0 501
+latecalltest 27 0 1
+latetest 2900 0 162
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -90,6 +93,7 @@ nb1test 57 0 2
 nightlytest 206 0 40
 noexamtest 7 0 1
 noparttest 198 0 10
+noparttest 124 0 2
 normgttest 44 1 2 image
 notestest 94 3 4 image
 nov0fix1test 37 0 1
@@ -155,8 +159,11 @@ theme3test 144 0 3
 topbartest 14 0 5
 theme2test 528 0 44 counter
 themetest 1894 0 54
+theme2test 517 82 44 image counter
+themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
+topbartest 16 0 5
 tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 9 image
@@ -279,6 +286,7 @@ v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
 v200selftest 466 0 12
+v200selftest 464 0 4
 v200selftestemu 0 1 0 image
 v200smoothtest 482 8 7 image
 v200snaptest 26 26 7 image emulator

@@ -61,7 +61,7 @@ check('the mark has room for all of them', len(CHECKS) <= mark)
 keys_said = ' '.join(k for n, f, k in CHECKS)
 names = ' '.join(n for n, f, k in CHECKS)
 apps = re.search(r'app_names\[APP_COUNT\] = \{(.*?)\};', read('apps.c'), re.S)[1]
-OTHER = {'Database': 'Periodic Table', 'Exam Mode': None, 'E-CON5': None}      # (those two are not in CG100+)
+OTHER = {'Database': 'Periodic Table', 'Exam Mode': None}      # (not in CG100+)
 for a in re.findall(r'"([^"]+)"', apps):
     w = OTHER.get(a, a)
     if w: check('there is a check of %s' % a, w in names, names)
@@ -71,7 +71,7 @@ for w in 'Biology|Chemistry|Physics|Computer Science|GCSE Maths|Discrete|polar c
 NEEDS = {'CGMATHS': 'Question: tangent', 'CGFURTH': 'polar curve', 'CGPYTHON': 'Python: typing', 'CGNUMPY': 'Python: numpy', 'CGBIO': 'Biology', 'CGCHEM': 'Chemistry', 'CGFORMS': 'Chemistry', 'CGPHYS': 'Physics',
          'CGGCSE': 'GCSE Maths', 'CGCS': 'Computer Science', 'CGVN': 'Vietnamese: school pages', 'CGDISC': 'Discrete', 'CGAPPS': 'Geometry', 'CGDIFF': 'Slope Field', 'CGUNITS': 'Calculate: units',
          'CGTEST': 'System: Version', 'CGPRACT': 'Practise', 'CGDOCS': 'CAS', 'CGCAS': 'CAS', 'CGSHOW': 'Show Me', 'CGNOTES': 'My files: text',
-         'CGCASIO': 'Statistics'}
+         'CGCASIO': 'Statistics', 'CGECON': 'E-CON5'}
 for p in __import__('json').load(open('../parts-info.json'))['parts']:
     if p == '.CGPY194.CGP': continue         # (the + off's Python, which no calculator runs)
     w = NEEDS.get(p[1:-4])              # (.CGNAME.CGP)
@@ -152,7 +152,7 @@ got = [b' '.join(x) for x in a[:5]]
 check('its own run gives the same checksums', [b' '.join(b'%08x' % v for v in sums.run_check(SIM, i)) for i in range(5)] == got)
 old = [once(i, SIM_OSVER='02.00') for i in range(len(CHECKS))]
 diff = [CHECKS[i][0] for i in range(len(CHECKS)) if old[i] != a[i]]
-check('OS 02.00: only HOME with its last row is different', diff == ['Link'], diff)
+check('OS 02.00: only HOME with its last row, and E-CON5, which its HOME has not, are different', diff == ['E-CON5', 'Link'] or diff == ['Link', 'E-CON5'], diff)
 
 # 5 ------------------------------------------------------------------------------------------------------------------------------
 want = {n: i for i, (n, f, k) in enumerate(CHECKS)}

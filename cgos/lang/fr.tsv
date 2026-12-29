@@ -23214,3 +23214,87 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: livret
 One value has no standard\ndeviation: it divides by n-1	Une seule valeur n'a pas\nd'écart-type : on divise par n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(moyenne de %s)² = %s-%s×%s² = %s
+The .py file goes first:	Le fichier .py passe avant :
+%d Bytes	%d octets
+C++ Programming	Programmation C++
+Top Bar	Barre du haut
+Auto-Hide	Masquage auto
+See-Through	Transparente
+Voltage (V)	Tension (V)
+Off	Non
+New Sensor	Nouveau capteur
+Sensor	Capteur
+Name	Nom
+Unit	Unité
+2-Point Calibration	Étalonnage 2 points
+Save	Enregistrer
+Use x only	Seulement x
+Point 1: value there	Point 1 : sa valeur
+Point 2: value there	Point 2 : sa valeur
+must differ	doivent différer
+Other	Autre
+Type a name first	Saisir d'abord un nom
+Type f(x) first	Saisir d'abord f(x)
+Overwrite?	Remplacer ?
+Can't save	Enregistrement impossible
+Check the name and storage	Vérifier nom et mémoire
+Min %s   Max %s   Mean %s	Min %s   Max %s   Moy %s
+Tools	Outils
+Save CSV	Enregistrer en CSV
+Store in Lists	Mettre en listes
+Complete!	Terminé !
+Yes	Oui
+No	Non
+[AC] Stop	[AC] Arrêter
+Capturing	Acquisition
+See TOOLS: Wiring	Voir TOOLS : Câblage
+Too fast for the box	Trop rapide pour le boîtier
+Use a longer time	Choisir plus long
+The box said no	Le boîtier a refusé
+Connection lost	Connexion perdue
+Sample %d of %d	Mesure %d sur %d
+Manual Capture	Acquisition manuelle
+Samples taken: %d	Mesures prises : %d
+[EXE] Take one   [BACK] Done	[EXE] Mesurer   [BACK] Fini
+Start Capture	Lancer l'acquisition
+not on the box	pas sur le boîtier
+Samples	Mesures
+Time (s)	Durée (s)
+Trigger	Déclenchement
+Graph and Table	Graphe et tableau
+Edit Sensor	Modifier capteur
+Delete Sensor	Supprimer capteur
+Zero Channel	Mettre à zéro
+Wiring	Câblage
+No sensors yet	Aucun capteur
+Delete?	Supprimer ?
+No value to zero	Aucune valeur à annuler
+Samples [1~999]	Mesures [1~999]
+Time in seconds [0.001~3600]	Durée en s [0.001~3600]
+First list [1~23]	Première liste [1~23]
+Measure the calculator's	Mesurer d'abord le TX
+TX first: 3.3 V at most.	: 3.3 V au plus.
+2.5 mm plug:	Fiche 2.5 mm :
+Sleeve: GND	Manchon : GND
+Ring: calculator sends,	Bague : la calc. émet,
+  1k to the box's RX	  1k vers le RX du boîtier
+Tip: calculator listens,	Pointe : la calc. reçoit,
+  1k to the box's TX	  1k vers le TX du boîtier
+Connected	Connecté
+x=%s gives %s %s	x=%s donne %s %s
+f(x)=   (x: the value read)	f(x)=   (x : la valeur lue)
+Point 1: x read	Point 1 : x lu
+Point 2: x read	Point 2 : x lu
+The two readings	Les deux lectures
+The trigger's channel	La voie du déclenchement
+is off	est coupée
+Waiting for CH%d to rise to %s	Attente : CH%d monte à %s
+Waiting for CH%d to fall to %s	Attente : CH%d descend à %s
+CH%d rises to %s	CH%d monte à %s
+CH%d falls to %s	CH%d descend à %s
+CH%d rises	CH%d monte
+CH%d falls	CH%d descend
+Channel Number	Numéro de voie
+Box channel [0~9999]	Voie du boîtier [0~9999]
+Level (value read)	Niveau (valeur lue)
+Pins: 0 to 3.3 V only	Broches : 0 à 3.3 V

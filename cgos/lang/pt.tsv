@@ -23438,3 +23438,87 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: caderno
 One value has no standard\ndeviation: it divides by n-1	Um só valor não tem desvio\npadrão: divide-se por n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(média de %s)² = %s-%s×%s² = %s
+The .py file goes first:	O arquivo .py vem primeiro:
+%d Bytes	%d bytes
+C++ Programming	Programação C++
+Top Bar	Barra superior
+Auto-Hide	Ocultar auto
+See-Through	Translúcida
+Voltage (V)	Tensão (V)
+Off	Não
+New Sensor	Novo sensor
+Sensor	Sensor
+Name	Nome
+Unit	Unidade
+2-Point Calibration	Calibrar 2 pontos
+Save	Guardar
+Use x only	Use apenas x
+Point 1: value there	Ponto 1: o valor
+Point 2: value there	Ponto 2: o valor
+must differ	têm de diferir
+Other	Outra
+Type a name first	Escreva um nome
+Type f(x) first	Escreva f(x)
+Overwrite?	Substituir?
+Can't save	Não dá para guardar
+Check the name and storage	Veja nome e memória
+Min %s   Max %s   Mean %s	Mín %s   Máx %s   Média %s
+Tools	Ferramentas
+Save CSV	Guardar CSV
+Store in Lists	Guardar em listas
+Complete!	Concluído!
+Yes	Sim
+No	Não
+[AC] Stop	[AC] Parar
+Capturing	A capturar
+See TOOLS: Wiring	Ver TOOLS: Ligações
+Too fast for the box	Rápido demais para a caixa
+Use a longer time	Use mais tempo
+The box said no	A caixa recusou
+Connection lost	Ligação perdida
+Sample %d of %d	Amostra %d de %d
+Manual Capture	Captura manual
+Samples taken: %d	Amostras tiradas: %d
+[EXE] Take one   [BACK] Done	[EXE] Medir   [BACK] Fim
+Start Capture	Iniciar captura
+not on the box	não está na caixa
+Samples	Amostras
+Time (s)	Tempo (s)
+Trigger	Disparo
+Graph and Table	Gráfico e tabela
+Edit Sensor	Editar sensor
+Delete Sensor	Apagar sensor
+Zero Channel	Pôr a zero
+Wiring	Ligações
+No sensors yet	Ainda sem sensores
+Delete?	Apagar?
+No value to zero	Sem valor para anular
+Samples [1~999]	Amostras [1~999]
+Time in seconds [0.001~3600]	Tempo em s [0.001~3600]
+First list [1~23]	Primeira lista [1~23]
+Measure the calculator's	Meça primeiro o TX
+TX first: 3.3 V at most.	: 3.3 V no máximo.
+2.5 mm plug:	Ficha de 2.5 mm:
+Sleeve: GND	Manga: GND
+Ring: calculator sends,	Anel: a calc. envia,
+  1k to the box's RX	  1k ao RX da caixa
+Tip: calculator listens,	Ponta: a calc. recebe,
+  1k to the box's TX	  1k ao TX da caixa
+Connected	Ligado
+x=%s gives %s %s	x=%s dá %s %s
+f(x)=   (x: the value read)	f(x)=   (x: o valor lido)
+Point 1: x read	Ponto 1: x lido
+Point 2: x read	Ponto 2: x lido
+The two readings	As duas leituras
+The trigger's channel	O canal do disparo
+is off	está desligado
+Waiting for CH%d to rise to %s	À espera que CH%d suba a %s
+Waiting for CH%d to fall to %s	À espera que CH%d desça a %s
+CH%d rises to %s	CH%d sobe a %s
+CH%d falls to %s	CH%d desce a %s
+CH%d rises	CH%d sobe
+CH%d falls	CH%d desce
+Channel Number	Número do canal
+Box channel [0~9999]	Canal da caixa [0~9999]
+Level (value read)	Nível (valor lido)
+Pins: 0 to 3.3 V only	Pinos: só 0 a 3.3 V

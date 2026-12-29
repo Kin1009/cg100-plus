@@ -166,6 +166,7 @@ bool app_missing(int a)
     case 11: return !PART_THERE(data);
     case 12: return !PART_THERE(pyplus);
     case 14: case 15: return !PART_THERE(apps);                         /* Financial, Geometry */
+    case 20: return !PART_THERE(econ);                                  /* E-CON5 */
     }
     return false;
 }
