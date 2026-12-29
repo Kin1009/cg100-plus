@@ -159,6 +159,25 @@ extern struct expr *(*cudb_math_as)(char const *s, int n);
 typedef struct { int32_t y; int16_t lit; bool cover; } cudb_place_t;
 char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_place_t *p);
 
+/* EACT4: one line of such a note, a table, a drawing or lines of code, on a page of eActivity's: the same letters, places and keys, its
+   formulas in LaTeX (latex.h). NULL: no memory */
+#define CUDB_LINK 160
+typedef struct cudb_piece cudb_piece_t;
+cudb_piece_t *cudb_piece_open(char const *s, int n);
+void cudb_piece_close(cudb_piece_t *p);
+int cudb_piece_high(cudb_piece_t *p);
+void cudb_piece_draw(cudb_piece_t *p, int y, int last, bool lit);       /* from row y of the frame, none under row last */
+enum { CP_NO, CP_TAKEN, CP_LINK };                                      /* (CP_LINK: OK on a link; where it goes is in to) */
+int cudb_piece_key(cudb_piece_t *p, int k, char to[CUDB_LINK]);
+int cudb_piece_does(cudb_piece_t const *p);                             /* CP_LINK: it is one; CP_TAKEN: keys change it */
+void cudb_piece_cover(cudb_piece_t *p, bool on);                        /* "Cover the Answers"; show: the next one comes out, false: none is covered */
+bool cudb_piece_show(cudb_piece_t *p);
+/* what in it can't be read (at most 39 bytes), for whoever typed it: a formula's command, a drawing's line. false: nothing. It draws on the
+   screen: draw that again */
+bool cudb_piece_wrong(cudb_piece_t *p, char why[40]);
+int cudb_piece_ms(cudb_piece_t *p);                                     /* it moves: the time to its next picture, 0: it stands */
+void cudb_piece_tick(cudb_piece_t *p, int ms, int y, int last);
+
 //--- table ------------------------------------------------------------------------
 
 typedef struct {

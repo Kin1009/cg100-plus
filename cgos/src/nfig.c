@@ -41,9 +41,15 @@ struct nfig {
 };
 static int bad;                             /* nfig_check */
 static char const *bad_at;
+char *nfig_why;                             /* EACT4 */
 static void wrong(char const *what, char const *w)
 {
-    (void)what; (void)w;
+    if(nfig_why && !*nfig_why && w && (!strncmp(what, "not k", 5) || !strncmp(what, "can't", 5))) {      /* (its line, for the person who typed it) */
+        int n = 0;
+        while(n < NFIG_WHY - 1 && w[n] && w[n] != '\n') n++;
+        memcpy(nfig_why, w, (size_t)n);
+        nfig_why[n] = 0;
+    }
 #ifdef M2_HOST
     if(bad_at) { fprintf(stderr, "NFIG %s: %s: %s\n", bad_at, what, w ? w : ""); bad++; }
 #endif
@@ -574,8 +580,8 @@ static void cell_text(char const *s, int n, char *t, int size)
 /* a cell that is one formula: $...$. Free it */
 static expr_t *cell_math(char const *s, int n, int *w, int *up, int *down)
 {
-    char b[160];
-    if(n < 3 || n > 159 || *s != '$' || s[n - 1] != '$' || memchr(s + 1, '$', (size_t)n - 2)) return NULL;
+    char b[400];
+    if(n < 3 || n > (int)sizeof b - 1 || *s != '$' || s[n - 1] != '$' || memchr(s + 1, '$', (size_t)n - 2)) return NULL;
     for(int i = 0; i < n; i++) b[i] = s[i] == BAR ? '|' : s[i];
     expr_t *x = cudb_math(b + 1, n - 2);
     if(!x) return NULL;

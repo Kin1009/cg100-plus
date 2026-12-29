@@ -39,6 +39,13 @@ static struct { char const *name, *utf; uint8_t g; } const signs[] = {
     { "bigcirc", "○", LX_MORE }, { "bullet", "●", LX_MORE }, { "star", "★", LX_MORE }, { "dagger", "†", LX_MORE },
     { "mathbb{R}", "ℝ", LX_SETS }, { "mathbb{N}", "ℕ", LX_SETS }, { "mathbb{Z}", "ℤ", LX_SETS }, { "mathbb{Q}", "ℚ", LX_SETS }, { "mathbb{C}", "ℂ", LX_SETS },
     { "sum", "Σ", LX_GROUPS }, { "prod", "∏", LX_GROUPS }, { "mid", "|", LX_GROUPS }, { "vert", "|", LX_GROUPS }, { "colon", ":", LX_GROUPS },
+    /* (no names: typed as they are) */
+    { NULL, "⁰", LX_RAISED }, { NULL, "¹", LX_RAISED }, { NULL, "²", LX_RAISED }, { NULL, "³", LX_RAISED }, { NULL, "⁴", LX_RAISED }, { NULL, "⁵",
+    LX_RAISED }, { NULL, "⁶", LX_RAISED }, { NULL, "⁷", LX_RAISED }, { NULL, "⁸", LX_RAISED }, { NULL, "⁹", LX_RAISED }, { NULL, "⁺", LX_RAISED }, { NULL,
+    "⁻", LX_RAISED }, { NULL, "ⁿ", LX_RAISED }, { NULL, "₀", LX_RAISED }, { NULL, "₁", LX_RAISED }, { NULL, "₂", LX_RAISED }, { NULL, "₃", LX_RAISED }, {
+    NULL, "₄", LX_RAISED }, { NULL, "₅", LX_RAISED }, { NULL, "₆", LX_RAISED }, { NULL, "₇", LX_RAISED }, { NULL, "₈", LX_RAISED }, { NULL, "₉", LX_RAISED
+    }, { NULL, "₊", LX_RAISED }, { NULL, "₋", LX_RAISED }, { NULL, "ₙ", LX_RAISED }, { NULL, "½", LX_RAISED }, { NULL, "¼", LX_RAISED }, { NULL, "¾",
+    LX_RAISED }, { NULL, "⅓", LX_RAISED }, { NULL, "−", LX_RAISED }, { NULL, "–", LX_RAISED }, { NULL, "£", LX_RAISED }, { NULL, "€", LX_RAISED },
 };
 #define SIGNS (int)(sizeof signs / sizeof *signs)
 static struct { char const *name; uint16_t tok; } const fns[] = { { "sin", TOK_SIN }, { "cos", TOK_COS }, { "tan", TOK_TAN }, { "arcsin", TOK_ASIN },
@@ -57,7 +64,12 @@ static uint16_t code_of(char const *utf)
     cudb_next(utf, (int)strlen(utf), o, &k);
     return k == 2 ? (uint16_t)((uint8_t)o[0] << 8 | (uint8_t)o[1]) : k == 1 ? (uint8_t)o[0] : 0;
 }
-char const *latex_sign(int g, int i, char casio[4])
+char const *latex_utf8(uint16_t code)
+{
+    for(int i = 0; i < SIGNS; i++) if(code_of(signs[i].utf) == code) return signs[i].utf;
+    return NULL;
+}
+char const *latex_sign(int g, int i, char casio[4], char const **name)
 {
     for(int k = 0; k < SIGNS; k++) if(signs[k].g == g && !i--) {
         uint16_t const c = code_of(signs[k].utf);
@@ -65,7 +77,8 @@ char const *latex_sign(int g, int i, char casio[4])
         if(c > 0xff) casio[n++] = (char)(c >> 8);
         casio[n++] = (char)c;
         casio[n] = 0;
-        return signs[k].name;
+        *name = signs[k].name;
+        return signs[k].utf;
     }
     return NULL;
 }
@@ -387,7 +400,9 @@ static bool command(lx_t *p, expr_t *e)             /* what starts with a \ (beh
             int const n = (int)strlen(kinds[i]);
             if(is(p, kinds[i]) && p->s + n < p->e && p->s[n] == '}') { p->s += n + 1; grid(p, e, kinds[i], n); return true; }
         }
-        bad(p, a - 1, (int)(p->e - a + 1 < 16 ? p->e - a + 1 : 16));
+        int k = 6;
+        while(a + k < p->e && a[k - 1] != '}') k++;
+        bad(p, a - 1, k + 1);
         return true;
     }
     if(DO("text") || DO("mathrm") || DO("textrm") || DO("operatorname")) { words(p, e); return true; }
@@ -395,7 +410,7 @@ static bool command(lx_t *p, expr_t *e)             /* what starts with a \ (beh
     if(DO("quad")) { put(e, ' '); return true; }
     if(DO("qquad")) { put(e, ' '); put(e, ' '); return true; }
     if(DO("displaystyle") || DO("limits") || DO("big") || DO("Big")) return true;
-    for(int i = 0; i < SIGNS; i++) if(DO(signs[i].name)) {
+    for(int i = 0; i < SIGNS; i++) if(signs[i].name && DO(signs[i].name)) {
         put(e, code_of(signs[i].utf));
         return true;
     }
@@ -493,7 +508,7 @@ static void sign(out_t *t, uint16_t code)
     if(code < 0x80 && strchr("{}%$_#&", code)) { w[0] = '\\'; w[1] = (char)code; add(t, w); return; }
     if(code == '|') { name(t, "mid"); return; }
     if(code == '^' || code == '\\' || code == '~') { add(t, "\\text{"); w[0] = (char)code; add(t, w); add(t, "}"); return; }
-    if(code >= 0x80) for(int i = 0; i < SIGNS; i++) if(code_of(signs[i].utf) == code) { name(t, signs[i].name); return; }
+    if(code >= 0x80) for(int i = 0; i < SIGNS; i++) if(signs[i].name && code_of(signs[i].utf) == code) { name(t, signs[i].name); return; }
     w[g4_utf8(code, w)] = 0;
     add(t, w);
 }

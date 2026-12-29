@@ -485,6 +485,9 @@ static char const *typed(int k, bool sh)
 }
 static void type(char const *s) { if(put(cur, 0, s, (int)strlen(s)) && (!s[1] || ((s[0] & 0x80) && !s[2]))) os_typed(); }
 
+ted_more_t const *ted_more;
+static void type_back(char const *s, int back) { if(s) { type(s); cur -= back; want_x = -1; } }
+
 static bool is_move(int k) { return k == K_LEFT || k == K_RIGHT || k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN; }
 static void move(int k, bool sh)
 {
@@ -595,14 +598,17 @@ static bool edit(void)
         if(sh) {
             if(k == K_0) { marking = true; mark = cur; continue; }
             if(k == K_DOT) { if(clip) put(cur, 0, clip, clip_n); continue; }
-            char const *s = typed(k, true);
-            if(s) type(s);
+            int back = 0;
+            char const *s = ted_more ? ted_more->key(k, true, tb, tn, cur, &back) : NULL;
+            if(!s) s = typed(k, true);
+            type_back(s, back);
             continue;
         }
         if(k == K_BACK) { if(leave()) break; continue; }
         if(k == K_TOOLS) { tools(); continue; }
         if(k == K_VARIABLE) { letter_case = (letter_case + 1) % 3; continue; }
-        if(k == K_CATALOG) { char const *s = sign(); if(s) type(s); continue; }
+        if(k == K_CATALOG) { int back = 0; char const *s = ted_more ? ted_more->pick(draw, tb, tn, cur, &back) : sign(); type_back(s, back); continue; }
+        if(k == K_FORMAT && ted_more) { ted_more->show(tb, tn); continue; }
         if(k == K_OK || k == K_EXE) { type("\n"); continue; }
         if(k == K_DEL) { int p = before(cur); if(cur) put(p, cur - p, "", 0); continue; }
         if(letters) {
@@ -612,8 +618,10 @@ static bool edit(void)
             if(k == K_EXP10) c[0] = '"';
             if(c[0]) { type(c); continue; }
         }
-        char const *s = typed(k, false);
-        if(s) type(s);
+        int back = 0;
+        char const *s = ted_more ? ted_more->key(k, false, tb, tn, cur, &back) : NULL;
+        if(!s) s = typed(k, false);
+        type_back(s, back);
     }
     if(!part_keep) close_text();
     key_wait_release();
@@ -625,7 +633,7 @@ bool ted_part(char const *name, char **text, int *n, int at, void (*keep)(char c
     drafted = false;
     if(!take(*text, *n)) { close_text(); popup_message("Not enough memory", NULL, NULL); return false; }
     snprintf(title, sizeof title, "%s", name);
-    letter_case = 0;
+    letter_case = ted_more && ted_more->small ? 2 : 0;
     cur = at < 0 ? 0 : at > tn ? tn : at;
     part_keep = keep;
     bool home = edit();
