@@ -602,6 +602,7 @@ uint16_t theme_map(uint16_t c, int bar)
     if(bar == TH_ON_BAR2) {
         if(c == 0x0000) return bar2;
         if(c == 0xffff) return bar2_ink;
+        if((c == 0x8410 || c == 0x7412) && p->extras == EX_SAGE) return p->muted;       /* (GREATSAGE: it has to read on the mail's gold too) */
         if(c == 0x8410 || c == 0x7412) return readable_gray(c, bar2, bar2_ink);
         return scale(c, bar2, bar2_ink);
     }
