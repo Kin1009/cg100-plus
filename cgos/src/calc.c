@@ -4410,7 +4410,7 @@ os_next_t calc_run(void)
                 if(i == 7 && doc) { id[n] = 12; it[n++] = items[12]; }
                 if(i == 7) { id[n] = 14; it[n++] = items[14]; }
             }
-            if(os_extras && solve_off()) for(int i = 0; i < n; i++) if(id[i] >= 5 && id[i] <= 10) it[i].flags |= POP_OFF;
+            if(os_extras && solve_off()) for(int i = 0; i < n; i++) if((id[i] >= 5 && id[i] <= 10) || id[i] == 14) it[i].flags |= POP_OFF;
             /* NOV1FIX1: the answer has Working: the list opens on Show Working */
             int at = !os_extras || nhist <= 0 ? 0 : cas_on ? (hist[menu_entry()].nwork > 0 || hist[menu_entry()].symbolic ? 4 : 0) : hist[menu_entry()].nwork > 0 ? 3 : 0;   /* (PF1: its row, one up) */
             popup_lead = lead;
