@@ -105,6 +105,8 @@ static bool cable_gone(void) { return cable_look(false) == 0; }
 
 //--- The pages of a session (V210USBSCREENS) ----------------------------------------------
 
+#define PIC_H 28                /* a row's picture in img_link_pics, plain then lit (tools/mklink.py) */
+
 /* What is on the screen while Casio's code runs: these, in Casio's place (lib/usbflash.c). Link's look: its title, its picture, and what to
    do. Every line is short enough for one row in every language. The status bar and the rest are the same on all of them: the OS puts the later
    ones up, the middle 384 x 216 of the screen */
@@ -121,7 +123,7 @@ static void usb_page_draw(cg_usb_kind_t kind, int page)
     os_status(&img_sys_status);
     char const *title = kind == CG_USB_FLASH ? "USB Flash" : "OS Update";       /* (Portuguese: Atualizar sistema operativo) */
     os_text(FR_X, FR_Y + 24, os_text_width(OSF_MATH, title) > OS_W ? OSF_LARGE : OSF_MATH, 0x001f, title);
-    dsubimage((DWIDTH - 84) / 2, FR_Y + 66, &img_link_pics, 0, (kind == CG_USB_FLASH ? 0 : 96) + 6, 84, 36, DIMAGE_NONE);
+    dsubimage((DWIDTH - 84) / 2, FR_Y + 70, &img_link_pics, 0, PIC_H * (kind == CG_USB_FLASH ? 0 : 2), 84, PIC_H, DIMAGE_NONE);
     for(int i = 0; i < 2; i++) os_text((DWIDTH - os_text_width(OSF_MENU, t[i])) / 2, FR_Y + 118 + 22 * i, OSF_MENU, OS_BLACK, t[i]);
     if(kind == CG_USB_FLASH) return;
 #ifndef M2_HOST
@@ -367,7 +369,6 @@ static char const *const row_name[NROWS] = { "USB Flash", "OS Update", "Screen R
 static char const *const row_what[NROWS] = { "Copy files to and from a computer", "Install CASIO's OS from a computer",
     "Share a screen with a computer", "What a cable does on HOME" };
 #define ROW_H 36
-#define PIC_H 28                /* a row's picture (tools/mklink.py) */
 static char const *const plug_name[] = { "Ask", "Nothing", "Remote" };
 static int lsel;
 static bool waiting;            /* the lit row was picked with no cable: it starts when the cable goes in */
