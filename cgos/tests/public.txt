@@ -37,6 +37,7 @@ edxhunttest 166 0 9
 edxmechtest 132 0 15
 edxsearchtest 1368 8 71 image
 edxstatstest 90 0 7
+eqtabletest 103 0 2
 eqtest 0 0 0 image
 evaltest 20068 9 1 image
 ex1test 57 0 2
@@ -266,7 +267,7 @@ v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
 v200selftest 460 0 6
 v200selftestemu 0 1 0 image
-v200smoothtest 366 8 16 image
+v200smoothtest 480 8 8 image
 v200snaptest 26 26 7 image emulator
 v200stoptest 230 17 11 image emulator
 v200subjsearchtest 287 0 14
