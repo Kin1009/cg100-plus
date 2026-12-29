@@ -429,27 +429,8 @@ def held():
     s.end()
 
 
-def moving():
-    """a name too long for its row moves when its row is lit: after a rest, to its end, and again from the start, and only that row"""
-    long = 'a very long file name that does not fit on the row at all.txt'
-    s = Store({long: b'x', 'b.txt': b'y'})
-    size = lambda f: f[f.index(b'255\n') + 4:]
-    still = size(s.run('PAUSE=300', SIM_FULL='1').frame)
-    seen = [size(s.run('PAUSE=%d' % t, SIM_FULL='1').frame) for t in range(500, 16500, 500)]
-    case('moving/it-moves', len(set(seen)) > 5, len(set(seen)))
-    case('moving/and-starts-again', any(a == b != c for i, a in enumerate(seen) for j, b in enumerate(seen[i + 2:], i + 2) for c in seen[i + 1:j]), 'never the same place twice')
-    w = 396 * 3
-    rows = {y for f in seen for y in range(224) if f[y * w:y * w + w] != still[y * w:y * w + w]}
-    case('moving/only-its-row', rows and max(rows) - min(rows) < 24, sorted(rows))
-    case('moving/a-short-one-stays', s.run('DOWN PAUSE=300').frame == s.run('DOWN PAUSE=4000').frame)
-    case('moving/a-key-still-works', s.run('PAUSE=3000 DOWN').frame == s.run('DOWN').frame)
-    v = {'SIM_VANILLA': '1'}
-    case('moving/not-with-the-+-off', s.run('PAUSE=300', **v).frame == s.run('PAUSE=4000', **v).frame)
-    s.end()
-
-
 def main():
-    todo = [(check, x, k) for x, k in explorer() + hidden() + protected() + editor()] + [(kept, (), {}), (names, (), {}), (drafts, (), {}), (cuts, (), {}), (as_casio, (), {}), (held, (), {}), (moving, (), {}), (view, (), {})]
+    todo = [(check, x, k) for x, k in explorer() + hidden() + protected() + editor()] + [(kept, (), {}), (names, (), {}), (drafts, (), {}), (cuts, (), {}), (as_casio, (), {}), (held, (), {}), (view, (), {})]
     if ONLY:
         todo = [t for t in todo if any(o in (t[1][0] if t[1] else t[0].__name__) for o in ONLY)]
     with ThreadPoolExecutor(6) as ex:

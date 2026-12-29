@@ -74,10 +74,10 @@ def t_shown():
     r = subprocess.run([sys.executable, os.path.join(HERE, '..', 'tools', 'allnotes.py'), out], capture_output=True, text=True)
     check('it runs', r.returncode == 0, r.stderr[-800:])
     files = sorted(glob.glob(out + '/**/*.G4E', recursive=True))
-    check('448 pages or more', len(files) >= 448, len(files))
+    check('1,790 pages or more', len(files) >= 1790, len(files))
     for d, dirs, names in os.walk(out):
         if d != out:
-            check('%s fits the list' % d, len(dirs) + len(names) <= 200 and 'TITLE.TXT' in names and len(d) - len(out) <= 20, len(names))
+            check('%s fits the list' % d, len(dirs) + len(names) <= 400 and 'TITLE.TXT' in names and len(d) - len(out) <= 20, len(names))
 
     def one(f):
         with tempfile.TemporaryDirectory() as st:

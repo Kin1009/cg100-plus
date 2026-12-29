@@ -44,6 +44,7 @@ static struct { char const *name, *utf; uint8_t g; } const signs[] = {
     N("⁰"), N("¹"), N("²"), N("³"), N("⁴"), N("⁵"), N("⁶"), N("⁷"), N("⁸"), N("⁹"), N("⁺"), N("⁻"),
     N("ⁿ"), N("₀"), N("₁"), N("₂"), N("₃"), N("₄"), N("₅"), N("₆"), N("₇"), N("₈"), N("₉"), N("₊"),
     N("₋"), N("ₙ"), N("½"), N("¼"), N("¾"), N("⅓"), N("−"), N("–"), N("£"), N("€"),
+    N("ₓ"), N("ᵢ"), N("ᵣ"), N("ₛ"), N("ₘ"), N("ₑ"), N("ˣ"), N("µ"), N("∗"), N("•"), N("″"),
     #undef N
 };
 #define SIGNS (int)(sizeof signs / sizeof *signs)
@@ -85,7 +86,7 @@ char const *latex_sign(int g, int i, char casio[4], char const **name)
 //--- reading --------------------------------------------------------------------------
 
 typedef struct { char const *s, *e; int depth; bool bad; } lx_t;
-enum { UP_END, UP_BRACE, UP_SQUARE, UP_DX, UP_CELL, UP_BAR, UP_ROUND, UP_TERM };      /* what a run ends at */
+enum { UP_END, UP_BRACE, UP_SQUARE, UP_CELL, UP_BAR, UP_ROUND, UP_TERM };      /* what a run ends at */
 
 static expr_t *run(lx_t *p, int upto);
 static expr_t *arg(lx_t *p);
@@ -129,6 +130,13 @@ static void note(expr_t *e, int nd, expr_t *a)
     m2_insert_note(&c, nd, a);
     m2_free(a);
 }
+/* V210TYPESET, as in the Notes app (cudb.c, put_ends): a big sign alone, or [a], with its ends above each other */
+static void ends(expr_t *e, int nd, expr_t *a, expr_t *lo, expr_t *hi)
+{
+    cursor_t c = { e, e->n };
+    m2_insert_ends(&c, nd, a, lo, hi);
+    m2_free(a); m2_free(lo); m2_free(hi);
+}
 static void raise(expr_t *e, expr_t *x)
 {
     int const at = e->n;
@@ -166,39 +174,6 @@ static void limits(lx_t *p, expr_t **lo, expr_t **hi)
         blanks(p);
     }
 }
-/* the d of an integral at p: "dx", "\,dx", "\mathrm{d}x", "d\theta"; its length, *n of it before the letter */
-static int dx_at(char const *s, char const *e, int *n)
-{
-    static char const *const d[] = { "\\mathrm{d}", "\\text{d}", "d" };
-    char const *const a = s;
-    for(int i = 0; i < 3; i++) {
-        int const k = (int)strlen(d[i]);
-        if(e - s <= k || memcmp(s, d[i], (size_t)k)) continue;
-        s += k;
-        while(s < e && *s == ' ') s++;
-        *n = (int)(s - a);
-        if(s < e && letter(*s)) return *n + 1;
-        if(s < e && *s == '\\') for(int g = 0; g < SIGNS; g++) if(signs[g].g == LX_GREEK) {
-            int const m = (int)strlen(signs[g].name);
-            if(e - s > m && !memcmp(s + 1, signs[g].name, (size_t)m) && (s + 1 + m == e || !letter(s[1 + m]))) return *n + 1 + m;
-        }
-        return 0;
-    }
-    return 0;
-}
-/* a d for the integral that starts at s, before the group it stands in ends */
-static bool has_dx(char const *s, char const *e)
-{
-    int depth = 0, n;
-    for(; s < e; s++) {
-        if(!depth && dx_at(s, e, &n)) return true;
-        if(*s == '\\') { while(s + 1 < e && letter(s[1])) s++; if(s + 1 < e && !letter(*s)) s++; continue; }
-        if(*s == '{') depth++;
-        if(*s == '}' && --depth < 0) return false;
-        if(*s == '&') return false;
-    }
-    return false;
-}
 static void grid(lx_t *p, expr_t *e, char const *name, int n)
 {
     expr_t *v[36] = { 0 };
@@ -229,6 +204,8 @@ static void grid(lx_t *p, expr_t *e, char const *name, int n)
             m2_insert_grid(&c, rows, cols);
             for(int i = 0; i < cells && g->n; i++) { expr_t *to = m2_grid_cell(&g->it[0], i); if(to) put_all(to, v[i]); }
             if(det) note(e, ND_DET, g);
+            else if(*name == 'c') note(e, ND_CASES, g);
+            else if(*name == 'p') ends(e, ND_COL, g, NULL, NULL);
             else { put_all(e, g); m2_free(g); }
         }
     }
@@ -237,12 +214,14 @@ static void grid(lx_t *p, expr_t *e, char const *name, int n)
 /* words between braces as they are */
 static void words(lx_t *p, expr_t *e)
 {
+    int from = e->n;
     blanks(p);
     if(p->s >= p->e || *p->s++ != '{') { bad(p, "", 0); return; }
     while(p->s < p->e && *p->s != '}') {
         char o[4];
         int k, n = cudb_next(p->s, (int)(p->e - p->s), o, &k);
-        for(int i = 0; i < k; i += cudb_char_len(o + i)) put(e, cudb_char_len(o + i) == 2 ? (uint16_t)((uint8_t)o[i] << 8 | (uint8_t)o[i + 1]) : (uint8_t)o[i]);
+        for(int i = 0; i < k; i += cudb_char_len(o + i)) put(e, cudb_char_len(o + i) == 2 ? (uint16_t)((uint8_t)o[i] << 8 | (uint8_t)o[i + 1]) : o[i] == 'x' ? 0x90 : (uint8_t)o[i]);
+        for(; from < e->n; from++) e->it[from].up = 1;       /* (upright, as in the Notes app) */
         p->s += n;
     }
     if(p->s < p->e) p->s++;
@@ -272,69 +251,8 @@ static bool command(lx_t *p, expr_t *e)             /* what starts with a \ (beh
         else tpl(e, IT_SQRT, x, NULL, NULL, NULL);
         return true;
     }
-    if(DO("int")) {
-        expr_t *lo, *hi;
-        limits(p, &lo, &hi);
-        if(p->bad || !has_dx(p->s, p->e)) {         /* its sign, and what stands at it */
-            put(e, code_of("∫"));
-            if(lo) note(e, ND_SUB, lo);
-            if(hi) raise(e, hi);
-            return true;
-        }
-        expr_t *x = run(p, UP_DX), *d = m2_new(NULL, 0, false);
-        int n = 0, all = dx_at(p->s, p->e, &n);
-        if(!all || !d) bad(p, "", 0);
-        else {
-            lx_t q = { p->s + n, p->s + all, p->depth, false };
-            expr_t *y = run(&q, UP_END);
-            put_all(d, y);
-            m2_free(y);
-            p->s += all;
-        }
-        if(d && d->n == 1 && d->it[0].code == 0x90) { m2_free(d); d = NULL; }
-        if(lo && hi) tpl(e, d ? M2_INTLIM : IT_INTEG, x, lo, hi, d);
-        else {                                      /* (one limit: a region under it, say) */
-            if(!d && (d = m2_new(NULL, 0, false))) put(d, 0x90);
-            if(lo || hi) { put(e, code_of("∫")); if(lo) note(e, ND_SUB, lo); if(hi) raise(e, hi); put_all(e, x); put(e, 'd'); put_all(e, d); m2_free(x); m2_free(d); }
-            else tpl(e, M2_INT, x, NULL, NULL, d);
-        }
-        return true;
-    }
-    if(DO("sum") || DO("prod")) {
-        bool const prod = *a == 'p';
-        expr_t *lo, *hi, *x = NULL, *var = NULL, *from = NULL;
-        limits(p, &lo, &hi);
-        int eq = 0;
-        while(lo && eq < lo->n && !(lo->it[eq].kind == IT_CHAR && lo->it[eq].code == '=')) eq++;
-        if(p->bad || !lo || !hi || eq >= lo->n) {
-            put(e, code_of(prod ? "Π" : "Σ"));
-            if(lo) note(e, ND_SUB, lo);
-            if(hi) raise(e, hi);
-            return true;
-        }
-        var = m2_copy_range(lo, 0, eq);
-        from = m2_copy_range(lo, eq + 1, lo->n);
-        m2_free(lo);
-        blanks(p);
-        if(p->s < p->e && *p->s == '{') x = arg(p);
-        else {                                      /* all that is multiplied: up to a + or - or = */
-            x = m2_new(NULL, 0, false);
-            while(x && !p->bad) {
-                blanks(p);
-                if(p->s >= p->e || strchr("+-=<>,;)}]&", *p->s) || is(p, "\\\\") || is(p, "\\end") || is(p, "\\right") || is(p, "\\rvert") || is(p, "\\leq") || is(p, "\\geq") || is(p, "\\approx")) break;
-                bool const round = *p->s == '(';
-                if(round) p->s++;
-                expr_t *y = round ? part(p, UP_ROUND) : run(p, UP_TERM);
-                if(round) put(x, '(');
-                put_all(x, y);
-                if(round) put(x, ')');
-                m2_free(y);
-                while(!p->bad && p->s < p->e && (*p->s == '^' || *p->s == '_')) { bool const up = *p->s++ == '^'; y = arg(p); if(y) { if(up) raise(x, y); else note(x, ND_SUB, y); } }
-            }
-        }
-        tpl(e, prod ? M2_PROD : IT_SUM, x, var, from, hi);
-        return true;
-    }
+    static struct { char const *name; uint8_t nd; } const big[] = { { "int", ND_INT }, { "sum", ND_SUM }, { "prod", ND_PROD } };
+    for(int i = 0; i < 3; i++) if(DO(big[i].name)) { expr_t *lo, *hi; limits(p, &lo, &hi); ends(e, big[i].nd, NULL, lo, hi); return true; }
     if(DO("lim")) {
         expr_t *lo, *hi;
         limits(p, &lo, &hi);
@@ -389,13 +307,22 @@ static bool command(lx_t *p, expr_t *e)             /* what starts with a \ (beh
             tpl(e, IT_ABS, x, NULL, NULL, NULL);
         }
         else if(p->s < p->e && *p->s == '.') p->s++;
+        else if(p->s < p->e && *p->s == '[') {      /* [x^2]_0^2: what is left after integrating */
+            lx_t q = *p;
+            q.s++;
+            expr_t *lo = NULL, *hi = NULL, *x = run(&q, UP_SQUARE);
+            bool const whole = !q.bad && q.s < q.e && *q.s == ']';
+            if(whole) { q.s++; limits(&q, &lo, &hi); }
+            if(whole && !q.bad && (lo || hi)) { *p = q; ends(e, ND_ENDS, x, lo, hi); }
+            else { m2_free(x); m2_free(lo); m2_free(hi); }
+        }
         return true;
     }
     if(DO("right")) { blanks(p); if(p->s < p->e && *p->s == '.') p->s++; return true; }
     if(is(p, "begin{")) {
-        static char const *const kinds[] = { "bmatrix", "pmatrix", "vmatrix", "matrix" };
+        static char const *const kinds[] = { "bmatrix", "pmatrix", "vmatrix", "matrix", "cases" };
         p->s += 6;
-        for(int i = 0; i < 4; i++) {
+        for(int i = 0; i < 5; i++) {
             int const n = (int)strlen(kinds[i]);
             if(is(p, kinds[i]) && p->s + n < p->e && p->s[n] == '}') { p->s += n + 1; grid(p, e, kinds[i], n); return true; }
         }
@@ -430,9 +357,8 @@ static expr_t *run(lx_t *p, int upto)
         if(c == '}' || c == '&') { if(upto == UP_END) bad(p, p->s, 1); break; }
         if(c == ']' && upto == UP_SQUARE) break;
         if(c == ')' && upto == UP_ROUND) break;
-        if(upto == UP_DX && dx_at(p->s, p->e, &n)) break;
-        if(is(p, "\\\\") || is(p, "\\end{")) { if(upto != UP_CELL && upto != UP_DX && upto != UP_TERM) bad(p, "\\\\", 2); break; }
-        if(is(p, "\\rvert") || is(p, "\\right|")) { if(upto != UP_BAR && upto != UP_TERM && upto != UP_DX) bad(p, p->s, 6); break; }
+        if(is(p, "\\\\") || is(p, "\\end{")) { if(upto != UP_CELL && upto != UP_TERM) bad(p, "\\\\", 2); break; }
+        if(is(p, "\\rvert") || is(p, "\\right|")) { if(upto != UP_BAR && upto != UP_TERM) bad(p, p->s, 6); break; }
         if(e->n > 500) { bad(p, "", 0); break; }
         if(c == '^' || c == '_') {
             p->s++;
@@ -535,6 +461,7 @@ static int fn_at(expr_t const *e, int i, char const **w)
     }
     return 0;
 }
+static bool plain(item_t const *it) { return it->kind == IT_CHAR && it->up && !(it->code < 0x80 && strchr("{}\\$|", it->code)); }
 static void all(out_t *t, expr_t const *e)
 {
     int skip = -1;
@@ -544,6 +471,13 @@ static void all(out_t *t, expr_t const *e)
         int const k = it->kind == IT_CHAR && it->code < 0x7f && letter((char)it->code) ? fn_at(e, i, &w) : 0;
         if(k) { name(t, w); i += k - 1; skip = i + 1 + (e->it[i + 1].kind == IT_POW); continue; }
         if(i == skip) { if(t->n < t->size) t->o[t->n++] = ' '; t->word = t->one = false; continue; }
+        if(plain(it)) {                             /* words: \text{...} */
+            add(t, "\\text{");
+            for(; i < e->n && plain(&e->it[i]); i++) { char w[8] = { 0 }; w[g4_utf8(e->it[i].code, w)] = 0; add(t, w); }
+            add(t, "}");
+            i--;
+            continue;
+        }
         switch(it->kind) {
         case IT_CHAR: sign(t, it->code); break;
         case IT_FRAC: name(t, "frac"); braces(t, it->a); braces(t, it->b); break;
@@ -584,6 +518,13 @@ static void all(out_t *t, expr_t const *e)
             if(it->code == ND_SUB) raised(t, "_", it->a);
             else if(it->code == ND_DET) { if(it->a && it->a->n) grid_out(t, &it->a->it[0], "vmatrix"); }
             else if(it->code == ND_LIM) { name(t, "lim"); add(t, "_"); braces(t, it->a); }
+            else if(it->code == ND_COL || it->code == ND_CASES) { if(it->a && it->a->n) grid_out(t, &it->a->it[0], it->code == ND_COL ? "pmatrix" : "cases"); }
+            else if(it->code >= ND_INT && it->code <= ND_ENDS) {
+                if(it->code == ND_ENDS) { name(t, "left"); add(t, "["); all(t, it->a); name(t, "right"); add(t, "]"); }
+                else name(t, it->code == ND_INT ? "int" : it->code == ND_SUM ? "sum" : "prod");
+                if(it->b) raised(t, "_", it->b);
+                if(it->c) raised(t, "^", it->c);
+            }
             else { name(t, nd[it->code]); braces(t, it->a); }
             break;
         }

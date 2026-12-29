@@ -2213,7 +2213,7 @@ static bool edit_page(void)
 
 //--- The list -----------------------------------------------------------------------------
 
-#define PAGES 200
+#define PAGES 400                       /* (Further Maths' notes are 325 in one folder) */
 #define LCOLS 3
 #define LROWS 2
 #define PEEK_MAX 40000                      /* bytes of a page that is read for what is in it */

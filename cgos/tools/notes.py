@@ -797,10 +797,12 @@ def note_page(note, text, link):
         parts.append(p)
     def rule(p):
         return None if p.startswith('```code') else DRAWN if p.startswith('```') else MATHS
-    tex = to_latex(m[2] for p in parts if rule(p) for m in rule(p).finditer(p))
+    # (in a table's row a | in maths is \|)
+    bare = lambda p, f: f.replace('\\|', '|') if p.startswith('|') else f
+    tex = to_latex(bare(p, m[2]) for p in parts if rule(p) for m in rule(p).finditer(p))
     for p in parts:
         def one(m):
-            t = tex[m[2]]
+            t = tex[bare(p, m[2])]
             if t is None:
                 wrong.append("maths can't be read: " + m[2])
                 return m[0]

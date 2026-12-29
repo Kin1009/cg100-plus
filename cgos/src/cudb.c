@@ -848,6 +848,7 @@ int groups;                          /* V210NOTES: how many places can be covere
 static void maths_fit(expr_t *x, int wide, int *w, int *up, int *down)
 {
     m2_measure(x, w, up, down);
+    if(*w > wide) { m2_set_small(x); m2_measure(x, w, up, down); }
 }
 static void line_atoms(int at, int n, bool sheet, int kind)
 {
@@ -864,9 +865,10 @@ static void line_atoms(int at, int n, bool sheet, int kind)
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 if(nt.on) m2_set_small(x);
-                maths_fit(x, MATHS_W - 2 - indent_of(kind) - (kind == ML_NUMBER) * NUMBER_IN, &w, &up, &down);
+                int const wide = MATHS_W - 2 - indent_of(kind) - (kind == ML_NUMBER) * NUMBER_IN;
+                maths_fit(x, wide, &w, &up, &down);
                 maths[nmaths] = x;
-                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on ? 2 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
+                add_atom(s, runs[r].len, F_MATH, (int16_t)(w + (nt.on ? 2 : w + 2 > wide ? 0 : 4)), nmaths++);       /* (a note's letters have their room themselves) */
                 continue;
             }
             if(x) m2_free(x);
@@ -1017,7 +1019,9 @@ bool note_layout(bool sheet, bool cut)
             if(x) {
                 int const mark = nt.on && end < e && nb[e - 1] == 'n' ? nb[e - 2] == 'r' ? BK_LEARN : BK_GIVEN : 0;
                 nt.group = nt.on && body == 4 && groups < 250 ? ++groups : 0;
-                bool const ok = nt.on ? maths_rows(x, s, len, mark) : maths_row(x, s, len, true, 0);
+                int w, up, down;
+                if(!nt.on) maths_fit(x, MATHS_W, &w, &up, &down);
+                bool const ok = nt.on || w > MATHS_W ? maths_rows(x, s, len, mark) : maths_row(x, s, len, true, 0);
                 nt.group = 0;
                 if(!ok) return false;
             }
@@ -1320,12 +1324,13 @@ struct cudb_piece {
     int nn, natoms, nvrows, nmaths, nblocks, groups, letters;      /* letters: their height when it was laid out */
     struct note_own nt;
 };
-static struct { bool lower, mid, line; } piece_was;
+static struct { bool lower, mid, line, face; } piece_was;
 static void piece_in(cudb_piece_t *p)
 {
     piece_was.lower = m2_lower; piece_was.mid = m2_small_mid; piece_was.line = m2_small_line;
     m2_lower = false;
     m2_small_mid = m2_small_line = true;
+    piece_was.face = m2_notes_face(true);   /* (its maths as in the Notes app) */
     cudb_math_as = latex_expr;
     nb = p->nb; nn = p->nn;
     atoms = p->atoms; natoms = cap_atoms = p->natoms;
@@ -1347,6 +1352,7 @@ static void piece_out(cudb_piece_t *p)
     nn = natoms = nvrows = nmaths = nblocks = groups = cap_atoms = cap_vrows = cap_maths = cap_blocks = 0;
     memset(&nt, 0, sizeof nt);
     cudb_math_as = NULL;
+    m2_notes_face(piece_was.face);
     m2_lower = piece_was.lower; m2_small_mid = piece_was.mid; m2_small_line = piece_was.line;
 }
 /* a page has hundreds: no more memory than each needs */
@@ -1466,7 +1472,7 @@ int cudb_piece_wide(cudb_piece_t *p)
     piece_in(p);
     for(int r = 0; r < nvrows; r++) for(int i = 0; i < vrows[r].na; i++) {
         atom_t const *a = &atoms[vrows[r].a0 + i];
-        int const over = a->w - (VIEW_W - 12 - indent_of(vrows[r].kind));
+        int const over = a->w - (VIEW_W - 12 - (vrows[r].kind == ML_MATH ? 0 : indent_of(vrows[r].kind)));       /* (a line of maths stands in the middle) */
         if(a->font == F_MATH && over > most) most = over;
     }
     piece_out(p);

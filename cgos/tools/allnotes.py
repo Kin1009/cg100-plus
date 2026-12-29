@@ -10,7 +10,7 @@ Made from the texts the apps themselves are made from, so after a change to one 
   src/cs_facts.c                 Computer Science: Facts to Learn                       COMPSCI
   tools/sheets.c                 the formula sheets and the tables                      FORMULAE
   src/sci_*.c                    Physics, Chemistry, Biology, GCSE Maths: the tables a page each, the forms' notes a page a topic
-  notes/                         the Notes app's (tools/notes.py)                       NOTES
+  notes/                         the Notes app's (tools/notes.py)                       NOTES, a folder a subject
 A folder's TITLE.TXT is its name on the screen. The pages stand in the order of their files' names: the app's own order."""
 import os, re, shutil, subprocess, sys, unicodedata
 
@@ -630,10 +630,11 @@ def subjects(rows):
 def formulae():
     import mksheets
     s = [x.strip(b'\0').split(b'\0') for x in mksheets.raw().split(b'\0\0') if x.strip(b'\0')]
-    book, know, gcse, edx, norm, pmcc, rand, lds, words, gknow = s
+    book, know, gcse, edx, norm, pmcc, rand, lds, words, gknow, ocr, mei = s
     cells = lambda t: [[row(c) for c in r.split(b'\t')] for r in t]
     link = {b'Percentage Points of The Normal Distribution': 'page:06PERCEN', b'Critical Values: Product Moment Coefficient': 'page:07CRITIC', b'Random Numbers': 'page:08RANDOM'}
-    pages = [('AQA: Formulae Booklet', sheet(book)), ('Edexcel: Formulae Booklet', sheet(edx, link)), ('A-level: Must Know', sheet(know)),
+    pages = [('AQA: Formulae Booklet', sheet(book)), ('Edexcel: Formulae Booklet', sheet(edx, link)), ('OCR: Formulae Booklet', sheet(ocr)), ('OCR MEI: Formulae Booklet', sheet(mei)),
+             ('A-level: Must Know', sheet(know)),
              ('GCSE: Formulae Sheet', sheet(gcse)), ('GCSE: Must Know', sheet(gknow)),
              ('Percentage Points, Normal', [table(cells(norm))]), ('Critical Values, PMCC', [table(cells(pmcc))]),
              ('Random Numbers', ['```code\n' + '\n'.join(' '.join(x.decode() for x in r.split(b'\t')[k:k + 10]) for k in (0, 10) for r in rand) + '\n```']),
@@ -645,12 +646,18 @@ def app_notes():
     all_ = notes.pages_of([notes.NOTES])
     def link(note, target):
         return notes.link_of(all_, note, target)
-    out = []
+    def short(t):                           # (eActivity's titles have 32 characters)
+        for a, b in ((' and ', ' & '), (', ', ' & '), (' of ', ' ')):
+            if len(t) > 32: t = t.replace(a, b)
+        while len(t) > 32: t = t[:t.rindex(' ')].rstrip(' &,:')
+        return t
+    out = {}
     for name, title, n, board, text in all_:
         l, wrong = notes.note_page(n, text, link)
         for w in wrong: sys.exit(name + ': ' + w)
-        out.append((name, title, [x.decode() for x in l]))
-    return [(('NOTES',), ('Notes',), out)]
+        out.setdefault(n.subject if n.subject in notes.TITLES else '', []).append((name, short(title), [x.decode() for x in l]))
+    # a folder a subject: no list is longer than eActivity's (eact.c PAGES), and a note's links stay in its folder
+    return [(('NOTES',) + ((s.upper()[:8],) if s else ()), ('Notes',) + ((notes.TITLES[s],) if s else ()), p) for s, p in out.items()]
 
 
 def everything():

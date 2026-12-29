@@ -206,7 +206,6 @@ edxhunttest 166 166
 edxfix2test 165 165
 solveidtest 132 132
 seriestest 372 372
-anytest 152 152
 eqtabletest 103 103
 ourstest 49 49
 cntrytest 13 13

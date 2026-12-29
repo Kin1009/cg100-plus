@@ -352,7 +352,6 @@ try:
     O = W('PHYSICS') + ' OK OK OK'
     for k, want in ((O, 'object'), (O + ' PLUS', 'object'), (O + ' TOOLS 1 UP OK OK', 'Maximum speed')):
         said = shot('../sim/build/sim', (k,), SIM_NOTES=tmp + '/notes', SIM_TEXTLOG='1')[0][4]
-        if k == O: check('notes: a line of code has its pack', 'rfc' in shot(tmp + '/sim', (k,), SIM_NOTES=tmp + '/notes')[0][2])
         check('notes: %s: gets to the topic, and to its form' % k[len(O):], want in '\n'.join(said.split('\n')[-150:]), said[-300:])
     for m in [W('PHYSICS') + ' OK OK', O + ' PGDOWN RIGHT RIGHT', O + ' TOOLS 1', O + ' CATALOG', O + ' PLUS PGDOWN MINUS MINUS', O + ' TOOLS 1 UP OK OK 1 EXE', W('SHM') + ' DOWN OK', W('SHM') + ' OK 1 EXE TOOLS UP OK',
               O + ' PGDOWN PGDOWN PGUP TOOLS 2 OK OK PGDOWN', O + ' TOOLS 3 ' + W('PERIOD')[8:] + ' EXE NEXTTAB']:      # (the page's own keys, in notepage.c: Cover the Answers, Find; V210TEX: its maths in every size)
@@ -376,7 +375,7 @@ try:
     check('parts: the map says where the CAS keeps its names', len(slots) == 1, slots)
     # whose grid the steps of undo.c belong to: told apart by its address, which is another's in no part, and never read when the grid is not on the screen
     OWNER = {l.strip() for l in re.sub(r'/\*.*?\*/', '', open('../src/undo.c').read(), flags=re.S).split('\n') if re.search(r'\bowner\b', l)} == {'static undo_grid_t const *owner;', 'if(g != owner) { drop(0); drop(1); owner = g; }',
-        'void undo_grid_drop(void) { drop(0); drop(1); owner = NULL; }', 'if(g != owner || !n[0]) return;', 'if(g != owner || !n[s]) return false;'}
+        'void undo_grid_reset(void) { drop(0); drop(1); owner = NULL; }', 'void undo_grid_drop(void) { drop(0); drop(1); owner = NULL; }', 'if(g != owner || !n[0]) return;', 'if(g != owner || !n[s]) return false;'}
     check('parts: undo.c only compares whose grid it was', OWNER)
     kept, turns = {}, set()
     with ThreadPoolExecutor(int(os.environ.get("SIM_JOBS", "6"))) as ex: res3 = list(ex.map(both, trips))

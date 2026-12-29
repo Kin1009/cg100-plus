@@ -331,7 +331,7 @@ SAVER = 'TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 HOME '
 r = run(SAVER + 'OK TOOLS', SIM_ANIMLOG='1', SIM_MENUANIM='1')
 q = r.err[r.err.rindex('KEY OK'):] if 'KEY OK' in r.err else 'ANIM'
 check('animations: Battery Saver chosen: none from then on', 'Battery Saver' in r.err and 'ANIM' not in q and 'FRAME' in q, q[-300:])
-r = run(SAVER.replace('HOME', 'BACK UP OK UP UP UP UP UP OK 2'))
+r = run(SAVER.replace('HOME', 'BACK UP OK UP UP UP UP OK 2'))
 check('animations: turned on in Battery Saver: says when they come', re.search(r'while Power Mode is Battery\n.* Saver', r.last), r.last[-200:])
 c = open('../src/menuanim.c').read()
 check('animations: never in Battery Saver, never for a held key\'s repeats', 'set_v[SI_POWERMODE] != 0' in c and 'key_held_ms()' in c)

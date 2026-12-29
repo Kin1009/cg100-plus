@@ -178,7 +178,7 @@ if part('numworks'):                    # kandinsky and ion: what NumWorks' own 
         check('numworks: not with the + off', red(k[2]) > 300, red(k[2]))
 if part('build'):
     cm, info = open('../CMakeLists.txt').read(), json.load(open('../parts-info.json'))['parts']
-    check('build: a part of its own', 'CGNUMPY.CGP=numpy' in cm and 'PART_INSIDE numpy=pyplus' in cm and info['CGNUMPY.CGP']['needs'] == ['CGPYTHON.CGP'])
+    check('build: a part of its own', '.CGNUMPY.CGP=numpy' in cm and 'PART_INSIDE numpy=pyplus' in cm and info['.CGNUMPY.CGP']['needs'] == ['.CGPYTHON.CGP'])
     check('build: no variables that start with a value', not any(int(l.split()[1]) for f in glob.glob(O + 'objpy129/numpy_*.o') for l in subprocess.run(['size', '-A', f], capture_output=True, text=True).stdout.split('\n') if re.match(r'\.data\s', l)))
     check('build: no * in a printf', not re.search(r'"[^"\n]*%[-0-9]*\.?\*[^"\n]*"', ''.join(open(f).read() for f in glob.glob('../numpy/*.c'))))
 print('v210numpytest: passed %d of %d' % (passed, total))

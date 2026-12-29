@@ -303,9 +303,8 @@ static void header(void)
         return;
     }
     char const *s = sym(cur);
-    char sy[5];
-    memcpy(sy, s, 4);
-    sy[4] = 0;
+    char sy[5] = "";
+    strncat(sy, s, 4);          /* (H's text is 2 bytes: a copy of 4 reads past it) */
     os_text(FR_X + 90 - os_text_width(OSF_MATH, sy) / 2, FR_Y + 43, OSF_MATH, OS_WHITE, sy);
     os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, LANG_RAW("No."));
     snprintf(t, sizeof t, "%d", cur);
