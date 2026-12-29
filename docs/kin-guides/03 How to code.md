@@ -1,5 +1,7 @@
 # How to code CG100+
 
+> **Changed since 24 December (read first).** Branch from `casio-latest`, not `casio-combined`. The size limit is now **2,097,152 bytes** for the core, with big things in part files: copy `CGOS.g3a` with **all** its `.CG*.CGP` parts from one build. The old `mpm.bin` sizes in section 10 are history: see [19 Newer add-in menu](19%20Newer%20add-in%20menu%20for%202.20%20on%20the%20875.md). Current setup and test commands are in [31](31%20Setting%20up.md).
+
 > **Newer, 26 December 2026:** the work goes on in `/Volumes/Code/cg100-plus`, branch `casio-latest`, on the owner's newest code. CG100+ is `CGOS.g3a` plus files, not in flash. See [13 Porting to the newest upstream](13%20Porting%20to%20the%20newest%20upstream.md). Where this page says otherwise (`.work/combo`, `casio-combined`, sizes), that page is right.
 
 CG100+ is written in C. You can write and test nearly everything on the Mac, with no calculator.

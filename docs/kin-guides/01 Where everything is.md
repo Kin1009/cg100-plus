@@ -1,5 +1,7 @@
 # Where everything is
 
+> **Out of date (29 December).** Branches and folders are now in [31 Setting up](31%20Setting%20up.md). `casio-combined` and `.work/combo` are finished with. The work is on `casio-latest`. Only "Inside the code", "What must never be put online" and "Back it up" below still hold.
+
 > **Newer, 26 December 2026:** the work goes on in `/Volumes/Code/cg100-plus`, branch `casio-latest`, on the owner's newest code. CG100+ is `CGOS.g3a` plus files, not in flash. See [13 Porting to the newest upstream](13%20Porting%20to%20the%20newest%20upstream.md). Where this page says otherwise (`.work/combo`, `casio-combined`, sizes), that page is right.
 
 ## The short answer

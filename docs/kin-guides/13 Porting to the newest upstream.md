@@ -1,5 +1,7 @@
 # 13 Porting to the newest upstream
 
+> **29 December:** to update from upstream, follow [32](32%20Updating%20to%20upstream.md). `casio-latest` is pushed now. The traps and test tips below still help.
+
 Written 26 December 2026, from doing it. "Upstream" is the owner's `main`, `PointOfPressure/cg100-plus`. "Ours" is Kin's version.
 
 ## The short answer

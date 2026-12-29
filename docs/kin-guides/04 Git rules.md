@@ -1,5 +1,7 @@
 # Git rules
 
+> **Changed since 24 December.** Work is pushed now. Branch from `casio-latest`. PRs inside Kin's forks may be merged by Claude; upstream PRs wait for Kin's go. On the Mac `origin` is upstream and `kin` is the fork. See [32](32%20Updating%20to%20upstream.md) and [33](33%20Pull%20requests.md). The safety rules (no force, no reset, no bare stash, nothing private) still hold.
+
 > **Newer, 26 December 2026:** the work goes on in `/Volumes/Code/cg100-plus`, branch `casio-latest`, on the owner's newest code. CG100+ is `CGOS.g3a` plus files, not in flash. See [13 Porting to the newest upstream](13%20Porting%20to%20the%20newest%20upstream.md). Where this page says otherwise (`.work/combo`, `casio-combined`, sizes), that page is right.
 
 ## The rules
