@@ -194,4 +194,11 @@ check('+ off: CATALOG after a move does nothing', V('v catalog moved') == V('v h
 check('+ off: SHIFT CATALOG then N: the 8 badge key (Conic Graphs)', V('v shift catalog n') == V('v 8')
       and 'Conic Graphs' in said(van['v shift catalog n'][1]))
 check('+ off: TOOLS after CATALOG: Exit CG100+?', 'Exit CG100+?' in said(van['v tools'][1]))
+# 5. an add-in's name is no slip for a word one letter off (TEAR was read as Tera: the search didn't list Tear)
+import tempfile
+with tempfile.TemporaryDirectory() as d:
+    open(d + '/TEAR.g3a', 'wb').write(bytes(0x40) + b'Tear'.ljust(16, b'\0') + bytes(0x7002))
+    p = subprocess.run([SIM] + HOME_S('TEAR').split(), capture_output=True, timeout=60, env=dict({k: v for k, v in os.environ.items() if not k.startswith('SIM_')}, SIM_APP='os', SIM_TEXTLOG='1', SIM_STORE=d))
+    last = p.stderr.decode('latin-1'); last = last[last.rfind('KEY '):]
+    check('TEAR lists the add-in Tear', re.search(r'^TEXT \S+ \S+ Tear( |$)', last, re.M), re.findall(r'^TEXT .*', last, re.M)[:12])
 print('passed %d of %d' % (passed, total))
