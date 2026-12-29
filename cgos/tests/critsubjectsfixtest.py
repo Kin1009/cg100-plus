@@ -86,7 +86,7 @@ JOBS = [
     ('11 Computer Science asks', CS + '11200;{TOOLS}1', ['Clear All?'], []),
     ('11 OK', CS + '11200;{TOOLS}1{OK}', ['Number='], ['200']),
     ('11 Discrete asks', DISC + '31;{XTT};3;;;{TOOLS}1', ['Clear All?'], []),
-    ('12 a long address', MF + '___{OK}', ['https://www', 'worked-examples.html', 'more.'], ['~/mechanics/elastic-strings-and-springs'], 'a'),
+    ('12 a long address', MF + '___{OK}', ['https://www', 'worked-examples.html', 'more.'], ['~a-level/further/mechanics/elastic-strings-and-springs/worked'], 'a'),
     ('13 more files than rows', MF + '{UP}', ['more files than this list shows'], [], 'm'),
     ('13 a search says so', MF + '"zz"{EXE}', ['No file has this', 'more files than this list shows'], [], 'm'),
     ('13 20 files: nothing', MF + '{UP}', ['n019'], ['more files'], 'few'),

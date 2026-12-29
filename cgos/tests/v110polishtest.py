@@ -542,7 +542,8 @@ for t, im in zip(THEMES, par(lambda t: run('SQRT OK OK TOOLS', SIM_THEME=t, **Q0
     a = im[24:33, 200:380].reshape(-1, 3).astype(float)
     r = ref[:9].reshape(-1, 3).astype(float)
     # (dimmed: brighter pixels stay the brighter: the photo's light and dark, not turned over)
-    c = np.corrcoef(lum(a), lum(r))[0, 1]
+    # (without the OS image nothing is drawn there: one colour, and what corrcoef made of its rounding passed or not by chance)
+    c = np.corrcoef(lum(a), lum(r))[0, 1] if len(np.unique(r, axis=0)) > 1 and len(np.unique(a, axis=0)) > 1 else 0
     check('photos: %s: an element\'s photo behind Tools is itself, dimmed' % t, c > .9, round(float(c), 3))
 
 # --- 9. the new screens --------------------------------------------------------------------------------------------

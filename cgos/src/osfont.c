@@ -399,6 +399,24 @@ static int cell_ink(int cell, int *lo)
     return b - a + 1;
 }
 
+int os_large_rows(char const *s, int *len, uint32_t r[VI_ROWS])
+{
+    int lo, cell = math_cell((unsigned char const *)s, len);
+    memset(r, 0, VI_ROWS * sizeof *r);
+    if(cell == -2) {
+        int b;
+        if(!vi_rows(OSF_LARGE, (unsigned char)s[1], r)) return 5;
+        vi_ink(r, &lo, &b);
+        for(int i = 0; i < VI_ROWS; i++) r[i] <<= lo;
+        return b - lo + 1;
+    }
+    int const w = cell_ink(cell, &lo);
+    if(!w) return 5;
+    uint8_t const *g = OS_AT(os_rom(MATH_BASE + 72 * cell));
+    for(int i = 0; i < 24; i++, g += 3) r[VI_UP + i] = ((uint32_t)g[0] << 24 | (uint32_t)g[1] << 16 | (uint32_t)g[2] << 8) << lo;
+    return w;
+}
+
 /* V200LANG: the small, bold and serif fonts have no accented letters (the OS writes its languages in none of them):
    the plain letter, with its accent over it where the letter leaves room, else in the row above */
 static int accented(int x, int y, propfont_t const *f, bool capital, int code, uint16_t color, int draw)
@@ -510,6 +528,8 @@ int os_text_raw(int x, int y, osfont_t font, uint16_t color, char const *str)
 #endif
     return run(x, y, font, color, str, 1);
 }
+
+int os_text_part(int x, int y, osfont_t font, uint16_t color, char const *str) { return run(x, y, font, color, str, 1); }
 
 int os_text_raw_width(osfont_t font, char const *str)
 {

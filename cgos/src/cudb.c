@@ -720,7 +720,7 @@ static int find_key(int k, char w[24], void (*behind)(void), popitem_t const *mo
     int const f = n;
     it[n++] = (popitem_t){ "Find", NULL, 0 };
     if(fnd.n > 1) { it[n++] = (popitem_t){ "Find Next", NULL, 0 }; it[n++] = (popitem_t){ "Find Previous", NULL, 0 }; }
-    int const size = text && rt_smooth() ? n : -2;
+    int const size = text && rt_sized() ? n : -2;
     if(size > 0) it[n++] = rt_item();
     if(more && last) it[n++] = *more;
     bool whole = popup_whole_frame;
@@ -822,7 +822,7 @@ static int word_part(int s, int e, int font, int width)
     if(e - s < 16) return e;
     int k = s, got = cudb_text(nb + s, e - s, t, sizeof t);
     if(s + got >= e && rt_width(t, font == F_BOLD) <= width) return e;
-    int const more = font == F_BOLD && !rt_smooth();        /* (Casio's bold is a pixel wider, once a word) */
+    int const more = rt_width("", font == F_BOLD);        /* (what bold adds once a word) */
     int w = more, n;
     while(k < e) {
         char c[5];
@@ -1072,7 +1072,7 @@ static void draw_marks(atom_t const *a, char const *t, int x, int y, int h, uint
         if(e > a->len) e = a->len;
         char p[160];
         casio_of(a->at, s, p, sizeof p);
-        int x0 = x + rt_width(p, a->font == F_BOLD) - (a->font == F_BOLD && !rt_smooth());
+        int x0 = x + rt_width(p, a->font == F_BOLD) - rt_width("", a->font == F_BOLD);
         casio_of(a->at + s, e - s, p, sizeof p);
         int x1 = x0 + rt_width(p, a->font == F_BOLD) - 1;
         bool now = i == fnd.now;
@@ -1103,7 +1103,6 @@ static void tick_mark(int x, int y, bool ok)
 static void given_mark(int y, bool given)
 {
     char const *s = given ? "Given" : "Learn";
-    rt_label_page();
     int const w = rt_label_width(s, false), x = VIEW_W - 16 - w;
     fill(x - 5, y - 8, x + w + 4, y + 8, given ? GREY : BLUE);
     fill(x - 4, y - 7, x + w + 3, y + 7, OS_WHITE);
@@ -1164,7 +1163,7 @@ static void draw_note(int scroll, bool cut)
                 continue;
             }
             rt_text(pxx(x), pxy(yy), col, t, a->font == F_BOLD);
-            if(fnd.n) draw_marks(a, t, x, yy, rt_smooth() ? rt_high() - 1 : 18, col);
+            if(fnd.n) draw_marks(a, t, x, yy, rt_sized() ? rt_high() - 1 : 18, col);
             x += a->w;
         }
     }
@@ -1388,7 +1387,7 @@ char const *cudb_view_text(char *text, int n, char const *title, int at, cudb_pl
         if(k == K_TOOLS) {
             popitem_t it[5] = { { "Contents", NULL, 0 }, { nt.cover ? "Show the Answers" : "Cover the Answers", NULL, 0 }, { "Find", NULL, 0 }, { "Search All Notes", NULL, 0 } };
             int m = 4;
-            if(rt_smooth()) it[m++] = rt_item();
+            if(rt_sized()) it[m++] = rt_item();
             bool const whole = popup_whole_frame;
             popup_whole_frame = true;
             int const r = popup_list("Tools", it, m, 0, draw_note_again);
@@ -1739,7 +1738,7 @@ static void table_layout(void)
     cudb_csv_t const *t = &tv.t;
     int *w = tv.w;
     rt_page();
-    tv.high = rt_smooth() ? rt_high() + 2 : 20;
+    tv.high = rt_sized() ? rt_high() + 2 : 20;
     tv.head = tv.high + 2;
     tv.vis = (VIEW_H - tv.head) / tv.high;
     int const widest = rt_size() == RT_LARGE ? CELL_W * 5 / 4 : CELL_W;
