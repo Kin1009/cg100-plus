@@ -10,6 +10,8 @@
 #include "x_eqx.h"
 #include "x_solve.h"
 #include "notes.h"
+#include "lang.h"
+#include "vnsch.h"
 #include "sci.h"           /* (last: its letters would be cas.h's names) */
 #include <ctype.h>
 #include <stdio.h>
@@ -24,13 +26,27 @@ static bool bio_there(void) { return PART_THERE(bio); }
 static bool chem_there(void) { return PART_THERE(chem); }
 static bool phys_there(void) { return PART_THERE(phys); }
 static bool cs_is_there(void) { return PART_THERE(cs); }
-static bool gcse_there(void) { return PART_THERE(gcse) && PART_THERE(cas); }
+static bool gcse_there(void) { return (vn_mode() && PART_THERE(vn)) || (PART_THERE(gcse) && PART_THERE(cas)); }
 static bool maths_run(void) { return xq_solve_from(XS_STAT, catalog_behind); }
 static bool further_run(void) { return xq_solve_from(XS_FZ, catalog_behind); }
-static bool bio_run(void) { return sci_run(&sci_bio); }
-static bool chem_run(void) { return sci_run(&sci_chem); }
-static bool phys_run(void) { return sci_run(&sci_phys); }
-static bool gcse_run(void) { return sci_run(&sci_gcse); }
+static bool bio_english(void) { return sci_run(&sci_bio); }
+static bool chem_english(void) { return sci_run(&sci_chem); }
+static bool phys_english(void) { return sci_run(&sci_phys); }
+static bool gcse_english(void) { return sci_run(&sci_gcse); }
+/* Vietnamese: a subject's cell opens its school pages of each grade, and the English exam's screens are one row below */
+static bool school_run(bool (*english)(void), bool maths, bool old, int science)
+{
+    if(!vn_mode() || !PART_READY(vn, NULL)) return english();      /* (missing: it says which file) */
+    while(1) {
+        int const r = vn_open(maths, old, science);
+        if(r != VN_OLD) return r == VN_HOME;
+        if(english()) return true;
+    }
+}
+static bool bio_run(void) { return school_run(bio_english, false, true, 2); }
+static bool chem_run(void) { return school_run(chem_english, false, true, 1); }
+static bool phys_run(void) { return school_run(phys_english, false, true, 0); }
+static bool gcse_run(void) { return school_run(gcse_english, true, PART_THERE(gcse) && PART_THERE(cas), -1); }
 
 #define B(b) (1 << BD_##b)
 /* (Biology, Chemistry, Physics and Computer Science were made from AQA's specifications: no other board has anything of its own there) */
@@ -51,6 +67,11 @@ char const *board_name(int b) { return bd_name[b]; }
 
 bool subject_taken(int s) { return os_extras && set_v[SI_SUBJ + s] > SUBJ_NO; }
 bool subject_on(int s) { return subject_taken(s) && subjects[s].there(); }
+/* HOME has its cell: taken, and in Vietnamese the school's subjects too, taken or not */
+bool subject_shown(int s)
+{
+    return subject_taken(s) || (vn_mode() && (s == SJ_BIO || s == SJ_CHEM || s == SJ_PHYS || s == SJ_GCSE));
+}
 bool subject_maths(void) { return subject_taken(SJ_MATHS) || subject_taken(SJ_FURTHER); }
 static int first_board(int s) { int b = 0; while(!(subjects[s].boards >> b & 1)) b++; return b; }
 int subject_board(int s)

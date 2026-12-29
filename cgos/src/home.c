@@ -45,6 +45,7 @@
 extern bopti_image_t img_home_u0, img_home_u1, img_home_u2, img_home_sel, img_home_lit, img_statusbar_home, img_home_solve, img_home_link, img_home_cas, img_home_notes, img_home_subj;
 #include "x_eqx.h"
 #include "subject.h"
+#include "lang.h"
 #include "notes.h"        /* V210NOTES */
 #include "database.h"
 #include "db_assets.h"
@@ -114,7 +115,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 {
     uint8_t now[NSJ];
     int n = 0;
-    for(int s = 0; s < NSJ; s++) if(subjects[s].cell && (look ? subject_on(s) : subject_taken(s))) now[n++] = (uint8_t)s;
+    for(int s = 0; s < NSJ; s++) if(subjects[s].cell && subject_shown(s) && (!look || subjects[s].there())) now[n++] = (uint8_t)s;
     bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
     uint32_t g = gone;
     if(look && os_extras) {

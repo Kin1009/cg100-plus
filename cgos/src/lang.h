@@ -23,6 +23,8 @@
 enum { LANG_EN, LANG_FR, LANG_ES, LANG_PT, LANG_IT, LANG_NL, LANG_VI, LANG_COUNT, LANG_OS_COUNT = LANG_VI };
 
 extern uint8_t lang_cur;                /* the language on show */
+/* Vietnamese mode: school science and maths are Vietnam's (vnsch.c), the Periodic Table its school book's (dbtable.c). (os.h) */
+#define vn_mode() (os_extras && lang_cur == LANG_VI)
 
 /* The text in the current language (s itself: English, or no translation). The result is in flash or static: it
    lasts until 8 more calls */
