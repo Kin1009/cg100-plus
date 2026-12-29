@@ -255,6 +255,10 @@ static void draw_row(int s, int y, bool sb)
     /* right: its board, with an arrow where there is a choice */
     bool pick = there && subject_choice(s);
     char const *v = !there ? "Not installed" : pick ? (on ? board_name(subject_board(s)) : "") : "Made for AQA";
+    if(there && vn_mode()) {            /* in Vietnamese these two open Vietnam's own pages, not an exam board's */
+        if(s == SJ_CS) v = "C++";
+        else if(s == SJ_GCSE && on) v = "Grades 9 to 12";
+    }
     int right = at_right(pick ? 354 : 370);
     os_text(FR_X + right - os_text_width(OSF_MENU, v), FR_Y + y + 1, OSF_MENU, pick ? fg : dim, v);
     if(pick) for(int r = 0; r < 6; r++) {
