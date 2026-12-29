@@ -139,6 +139,7 @@ statvartest 84 0 1
 stdformtest 16 0 1
 tailtest 25 0 1
 theme2test 517 82 44 image counter
+topbartest 16 0 5
 themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
