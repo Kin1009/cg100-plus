@@ -75,7 +75,7 @@ OPEN = {'casio': ['press=2', 'wait=2500'],
         'show': word('INTEGRAL') + ['press=DOWN', 'wait=600', 'press=OK', 'wait=2500'],
         'test': word('SELF') + ['press=OK', 'wait=2500'],
         'practise': word('PRACT') + ['press=OK', 'wait=2500'],
-        'docs': CASON + [x for k in 'SQRT DOWN DOWN OK TOOLS 4'.split() for x in ('press=' + k, 'wait=1500')],
+        'docs': CASON + [x for k in 'CATALOG 7 MINUS OK TOOLS 4'.split() for x in ('press=' + k, 'wait=1500')],
         'cas': CASON + word('CAS') + ['press=OK', 'wait=2500'],
         'units': ['press=1', 'wait=1500', 'press=SHIFT', 'wait=600', 'press=VARIABLE', 'wait=1500']}
 PACK = {'casio': 'prob', 'python': 'pyplus', 'numpy': 'numpy', 'maths': 'solve', 'further': 'furth', 'sciences': 'chem', 'forms': 'sci', 'biology': 'bio', 'physics': 'phys', 'gcse': 'gcse', 'cs': 'cs', 'disc': 'disc', 'diff': 'diff', 'apps': 'apps', 'test': 'test', 'practise': 'pract', 'docs': 'docs', 'cas': 'casapp', 'show': 'show', 'units': 'units'}

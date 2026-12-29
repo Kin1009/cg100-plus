@@ -710,11 +710,13 @@ int home_open_app(int a)
 }
 
 /* EACT2: eActivity: its add-in, for the loader. Not in storage: say so; My Files needs no add-in */
+bool home_files_out;            /* HOME was pressed in those (homesearch.c: the search closes too) */
 int home_eact(void)
 {
+    home_files_out = false;
     if(eact_index >= 0 && file_size(EACT_FILE) > 0) return HOME_ADDIN + eact_index;
     static char const *const items[] = { "Open My Files", "Cancel" };
-    if(!eact_n() || popup_ask(EACT_FILE " is not in storage", items, 2, draw_screen) == 0) cudb_run();     /* (never there: its cell isn't either, so this is a search's "My files") */
+    if(!eact_n() || popup_ask(EACT_FILE " is not in storage", items, 2, draw_screen) == 0) home_files_out = cudb_run();     /* (never there: its cell isn't either, so this is a search's "My files") */
     return -1;
 }
 bool home_is_eact(int app) { return eact_index >= 0 && app == HOME_ADDIN + eact_index; }

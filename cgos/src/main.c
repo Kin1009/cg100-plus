@@ -96,8 +96,6 @@ int main(void)
         /* EACT2: back from eActivity (HOME), or turned off in it (open it again) */
         if(app == OS_IN_EACT) app = home_eact();
         if(app == OS_AT_EACT || app == -1) continue;
-        if(app == HOME_EXIT)
-            break;                  /* back to the loader's add-in list */
         if(app == HOME_EXIT) {
             rc = HOME_OUT;          /* V210KEYS: Casio's HOME, not the add-in menu */
             break;

@@ -756,7 +756,7 @@ static int hs_open1(int r, void (*behind)(void))
     case HS_DB: {
         if(h->a == 1) { catalog_open_consts = true; return home_open_app(0); }      /* their one menu: Catalog > Sci Constants */
         int e = home_eact ? home_eact() : -1;                /* (its add-in, or My files without it) */
-        if(e < HOME_ADDIN) return HS_BACK;
+        if(e < HOME_ADDIN) return home_of(home_eact && home_files_out);
         catalog_home_exit = e;              /* (HOME_ADDIN + n: home.c returns it as it is) */
         return HS_HOME;
     }

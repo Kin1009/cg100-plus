@@ -86,6 +86,7 @@ int hs_find_files(char const *words);   /* ... My files searched for them, the w
 
 /* home.c: app a opened from the search, as main.c's loop opens one (os_from_search set while it runs) */
 int home_eact(void) __attribute__((weak));
+extern bool home_files_out __attribute__((weak));
 int home_open_app(int a) __attribute__((weak));     /* (weak: tests link src/ without home.c) */
 extern bool os_from_search;     /* an app opened by HOME's search: BACK where it opened leaves it */
 

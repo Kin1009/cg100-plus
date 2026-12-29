@@ -256,6 +256,7 @@ int home_place(void);
 void home_place_set(int p);
 void home_opened(int app);      /* V110DAILY: HOME's Recent list (home.c) */
 int home_eact(void);            /* HOME_ADDIN + n for EACT.g3a, or -1: not in storage (it says so) */
+extern bool home_files_out;     /* ... and My files, shown in its place, were left with HOME */
 bool home_is_eact(int app);      /* what home_run() gave back is EACT.g3a */
 
 /* A new screen: black panel, white frame. Every screen starts with it. */
