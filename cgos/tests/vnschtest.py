@@ -15,10 +15,10 @@ def check(name, ok, info=''):
     global passed, total
     total += 1; passed += bool(ok)
     if not ok or '-v' in sys.argv: print('%-4s %s %s' % ('ok' if ok else 'FAIL', name, str(info)[:600] if not ok else ''))
-def run(keys, lang='vi'):
+def run(keys, lang='vi', **more):
     e = {k: v for k, v in os.environ.items() if not k.startswith('SIM_')}
     with tempfile.TemporaryDirectory() as d:
-        e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_LANG=lang, SIM_STORE=d)
+        e.update(SIM_APP='os', SIM_TEXTLOG='1', SIM_LANG=lang, SIM_STORE=d, **more)
         p = subprocess.run([SIM] + keys.split(), capture_output=True, timeout=200, env=e, cwd=HERE + '/..')
     log = re.sub(r'\\x([0-9a-f]{2})', lambda g: chr(int(g.group(1), 16)), p.stderr.decode('latin-1'))
     last = re.split(r'(?:^|\n)KEY ', log)[-1]
@@ -51,6 +51,12 @@ for g, (grade, subs) in enumerate(mkvn.read('maths.txt')):
     check('%s maths: the first page' % grade, not rc and vi(subs[0][1][0][0]) in t, t)
 rc, t = run(SCI + ' DOWN DOWN DOWN DOWN OK')
 check("Science's last row: the A-level sciences", not rc and vi('Vật lí') in t or vi('Sinh học') in t, t)
+
+# the part's file not there: it says which, then shows the English sciences
+rc, t = run(SCI, SIM_NOPART='vn')
+check('without .CGVN.CGP: Science says it is not installed', not rc and any(vi('Khoa học VN') in x for x in t) and vi('Lớp 9') not in t, t)
+rc, t = run(SCI + ' BACK', SIM_NOPART='vn')
+check('... then the English sciences', not rc and vi('Vật lí') in t and vi('Lớp 9') not in t, t)
 
 for keys, want in (('RIGHT RIGHT OK', ('7', 'I')), ('DOWN RIGHT OK', ('9', 'II'))):
     rc, t = run(TABLE + ' ' + keys)
