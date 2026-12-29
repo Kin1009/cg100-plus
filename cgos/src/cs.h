@@ -142,6 +142,7 @@ bool dm_there(void);                                    /* (core) both parts are
 int cs_count(void);
 char const *cs_subject(int i);                          /* "Computer Science" or "Discrete" */
 char const *cs_name(int i, char const **keys);
+bool cs_is_cpp(int i);                                   /* (core) a C++ page (cs_cpp.c) */
 bool cs_term(char const *q);                              /* HOME's search: words that mean nothing in A-level Maths (small letters): the tools go first */
 bool cs_run(void);                                      /* its icon on HOME; true: HOME was pressed */
 bool cs_open_any(int i);                                /* (core) HOME's search: the i-th of all the tools, Discrete's behind Computer Science's */
