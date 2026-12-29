@@ -10,6 +10,7 @@
    around it; labels, sketches and pointers go there too. G-Solve, Zoom and
    the View Window still work on the window alone. */
 #include "gt.h"
+#include "lang.h"
 #include "topbar.h"
 #include "letters.h"
 #include "theme.h"
@@ -3100,7 +3101,7 @@ static void fn_label_at(int i, int y)
         if(gt_fn[i].e2) label(gt_fn[i].e2, l2, sizeof l2);
         snprintf(t, sizeof t, "f%d=%s,%s", i + 1, lin, l2);
     }
-    if(gt_fn[i].type == GT_EQ) snprintf(t, sizeof t, "Eq%d:%s", i + 1, lin);     /* V1GRAPH: as the Function tab names it */
+    if(gt_fn[i].type == GT_EQ) snprintf(t, sizeof t, "%s%d:%s", TR("Eq"), i + 1, lin);     /* V1GRAPH: as the Function tab names it */
     gt_readout(0, y, gt_fcol(i), t);
 }
 

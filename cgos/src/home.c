@@ -180,7 +180,7 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
         else now[n++] = (uint8_t)s;
     }
     if(vn_mode() && !ns) ns = look ? PART_THERE(vn) : scis;      /* (Vietnam's science is there without the A-level files) */
-    bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
+    bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n && !vn_mode());
     uint32_t g = gone;
     if(look && os_extras) {
         g = 0;

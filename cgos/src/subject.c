@@ -129,7 +129,7 @@ bool notes_give(void)
     return false;
 }
 void notes_drop(int s) { free(notes_ix[s].b); free(notes_ix[s].sums); memset(&notes_ix[s], 0, sizeof notes_ix[s]); }
-bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
+bool notes_there(int s) { return os_extras && !vn_mode() && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
 bool notes_home_can(void)
 {
     bool any = false;

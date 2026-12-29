@@ -1,5 +1,6 @@
 /* CG100+: Graph&Table, the Table tab (and Table Setting, Store List). */
 #include "gt.h"
+#include "lang.h"
 #include "vars.h"
 #include "settings.h"
 #include "csvio.h"
@@ -290,7 +291,7 @@ static void table_cells(bool split)
         int ty = nf ? gt_fn[COLROW(f[0])].type : GT_Y;
         if(c && gt_fn[COLROW(cols[c])].type == GT_R) snprintf(h, sizeof h, "r%d", COLROW(cols[c]) + 1);
         if(c && gt_fn[COLROW(cols[c])].type == GT_PARAM) snprintf(h, sizeof h, "%ct%d", cols[c] & YT ? 'Y' : 'X', COLROW(cols[c]) + 1);
-        if(c && gt_fn[COLROW(cols[c])].type == GT_EQ) snprintf(h, sizeof h, "Eq%d", COLROW(cols[c]) + 1);
+        if(c && gt_fn[COLROW(cols[c])].type == GT_EQ) snprintf(h, sizeof h, "%s%d", TR("Eq"), COLROW(cols[c]) + 1);
         if(!c && ty == GT_R) snprintf(h, sizeof h, "\xE6\x47");
         int nudge = !c && ty == GT_R ? -1 : 0;        /* (measured: the theta sits 1 px left of where an x would) */
         if(!c && ty == GT_PARAM) snprintf(h, sizeof h, "T");
@@ -576,7 +577,7 @@ static void table_csv(void)
         char *h = csv_head[c + 1];
         if(gt_fn[COLROW(k)].type == GT_R) snprintf(h, 9, "r%d", row);
         else if(gt_fn[COLROW(k)].type == GT_PARAM) snprintf(h, 9, "%ct%d", k & YT ? 'Y' : 'X', row);
-        else if(gt_fn[COLROW(k)].type == GT_EQ) snprintf(h, 9, "Eq%dY%d", row, (k >> EQ_Q) + 1);
+        else if(gt_fn[COLROW(k)].type == GT_EQ) snprintf(h, 9, "%s%dY%d", TR("Eq"), row, (k >> EQ_Q) + 1);
         else if(k & DERIV) snprintf(h, 9, "dY%ddX", row);
         else snprintf(h, 9, "Y%d", row);
     }
@@ -858,7 +859,7 @@ void gt_live_col(livecard_t *l, int c, int col)
     }
     else if(ty == GT_R) snprintf(l->head[c], sizeof l->head[c], "r%d", row + 1);
     else if(ty == GT_PARAM) snprintf(l->head[c], sizeof l->head[c], "%ct%d", col & YT ? 'Y' : 'X', row + 1);
-    else if(ty == GT_EQ) snprintf(l->head[c], sizeof l->head[c], "Eq%d", row + 1);
+    else if(ty == GT_EQ) snprintf(l->head[c], sizeof l->head[c], "%s%d", TR("Eq"), row + 1);
     else snprintf(l->head[c], sizeof l->head[c], "y%s%d", col & DERIV ? "'" : "", row + 1);
     l->ccol[c] = col < 0 ? OS_BLACK : gt_fcol(row);
     for(int r = 0; r < l->n; r++) {

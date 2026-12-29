@@ -298,6 +298,7 @@ static void header(void)
     char t[24];
     if(cur == LSTAR || cur == ASTAR) {
         char const *s = cur == LSTAR ? "Lant." : "Acti.";
+        if(vn_mode()) s = TR(cur == LSTAR ? "La (cell)" : "Ac (cell)");
         os_text(FR_X + 75, FR_Y + 43, OSF_MATH, OS_WHITE, s);       /* (not centred: measured) */
         os_text(FR_X + 75, FR_Y + 69, OSF_SMALL, OS_WHITE, cur == LSTAR ? "No.57~71" : "No.89~103");
         return;
@@ -306,17 +307,32 @@ static void header(void)
     char sy[5] = "";
     strncat(sy, s, 4);          /* (H's text is 2 bytes: a copy of 4 reads past it) */
     os_text(FR_X + 90 - os_text_width(OSF_MATH, sy) / 2, FR_Y + 43, OSF_MATH, OS_WHITE, sy);
-    os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, LANG_RAW("No."));
+    os_text(FR_X + 117, FR_Y + 54, OSF_SMALL, OS_WHITE, vn_mode() ? TR("No. (element)") : LANG_RAW("No."));
     snprintf(t, sizeof t, "%d", cur);
     os_text(FR_X + 134, FR_Y + 49, OSF_MENU, OS_WHITE, t);
     weight_text(cur, t, sizeof t);
     os_text(FR_X + 117 - os_text_width(OSF_SMALL, t) / 2, FR_Y + 69, OSF_SMALL, OS_WHITE, t);
 }
 
+/* Vietnamese: the legend is part of Casio's picture, in English: its words are written over */
+static void legend_vn(void)
+{
+    static struct { int16_t x, y, w, h; uint16_t col; char const *word; int16_t ty; } const at[] = {
+        { 182, 42, 34, 9, 0xc618, "Solid (state)", 40 }, { 230, 42, 45, 9, 0x9e9f, "Liquid", 40 }, { 290, 42, 26, 9, 0xffe0, "Gas", 40 },
+        { 184, 57, 39, 9, 0xffff, "Metal", 56 }, { 184, 69, 76, 10, 0xffff, "Non-Metal", 68 },
+        { 14, 146, 66, 18, 0x4632, "Lanthanoids", 148 }, { 14, 166, 66, 11, 0x9c7f, "Actinoids", 165 },
+    };
+    /* every word's place cleared first: a word's room reaches into the next one's */
+    int const n = (int)(sizeof at / sizeof *at);
+    for(int i = 0; i < n; i++) drect(FR_X + at[i].x, FR_Y + at[i].y, FR_X + at[i].x + at[i].w - 1, FR_Y + at[i].y + at[i].h - 1, OS_BLACK);
+    for(int i = 0; i < n; i++) os_text(FR_X + at[i].x, FR_Y + at[i].ty, OSF_SMALL, at[i].col, TR(at[i].word));
+}
+
 static void draw_table(void)
 {
     status();
     db_blit(DBI_PTBASE, 0, 23, 0, -1);
+    if(vn_mode()) legend_vn();
     if(series >= 0) db_blit(DBI_SER0 + series, ser_x[series], ser_y[series], 0, -1);
     header();
     int r, c;
@@ -366,6 +382,11 @@ static void draw_lan(void)
 {
     status();
     db_blit(lanscr == 2 ? DBI_ACT : DBI_LAN, 0, 23, 0, -1);
+    if(vn_mode()) {                     /* (the title is part of the picture) */
+        char const *t = TR(lanscr == 2 ? "Actinoids" : "Lanthanoids");
+        drect(FR_X, FR_Y + 24, FR_X + 383, FR_Y + 49, lanscr == 2 ? 0x925a : 0x3d2e);
+        os_text(FR_X + 192 - os_text_width(OSF_MENU, t) / 2, FR_Y + 28, OSF_MENU, OS_WHITE, t);
+    }
     db_blit(DBI_ZBAR, 0, 192, 0, -1);
     int i = cur - (lanscr == 2 ? 89 : 57);
     ring(72 + 48 * (i % 5), 85 + 24 * (i / 5), 48, 24);
