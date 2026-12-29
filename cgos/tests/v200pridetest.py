@@ -2,9 +2,9 @@
 """V200PRIDE: the section LGBTQ+ of the Theme picker and the five flags' themes (Trans, Lesbian, Bi, Nonbinary, Pride, each light and dark).
 1. the palettes: numbers 32 to 41, after every older one (a saved theme keeps its number); every text pair at 4.5, the lit row, the
    icons' hues and the graph colours at 3; the colour-blind-safe graph colours at 2.5, as every theme's;
-2. the bars: one colour each, nothing blended (Kin, 26 Dec), the text at 4.5 on it; the flag's own stripes, whole, in order and
+2. the bars: one colour each, nothing blended, the text at 4.5 on it; the flag's own stripes, whole, in order and
    of the flag's colours alone, on two rows of the status bar's edge; the mark at the end is the only thing over the frame, on the
-   bar alone, and gone with a screen's own things there. Nonbinary's two (Kin, 27 Dec: "flag stack") have no stripes on the edge: the
+   bar alone, and gone with a screen's own things there. Nonbinary's two have no stripes on the edge: the
    screen itself is the flag, top to bottom yellow, white, purple, black: the status bar, the page, the lit row, the bar at the bottom;
 3. the section: one row over Syrup; OK, EXE and RIGHT open it, its themes in order, each shown at once; OK keeps, BACK and LEFT come back
    to its row with the theme as it was; it has the check, and the picker opens inside, with a theme of it in use;

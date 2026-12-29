@@ -6,9 +6,9 @@ themes: Trans, Lesbian, Bi, Nonbinary and Pride, each light and dark. **Nothing 
 Pictures: [the ten: HOME, Calculate, Question](../shots/v200pride/themes.png), [the section](../shots/v200pride/section.png),
 [more screens](../shots/v200pride/screens.png), [switching off](../shots/v200pride/power-off.png). The first one went to the private channel. They show the bars as they were first.
 
-## Later: plain bars (Kin, 26 Dec 2026)
+## Later: plain bars (26 Dec 2026)
 
-Kin found the blended bars ugly: neighbouring flag colours mix into brown and grey. None of the ten has a gradient now. This part replaces what "The ten themes" below says of the bars.
+The blended bars were ugly: neighbouring flag colours mix into brown and grey. None of the ten has a gradient now. This part replaces what "The ten themes" below says of the bars.
 
 - **Bars:** one colour each: Trans the flag's blue, Lesbian its deep rose, Bi its blue, Nonbinary its black, Pride a dark ink. The dark themes have a darker one.
 - **The flag:** its real colours, unblended, in two rows along the bottom of the status bar (a third would touch the bar's icons). The tab bar has none, as the open tab cut the flag into bits.
@@ -16,7 +16,7 @@ Kin found the blended bars ugly: neighbouring flag colours mix into brown and gr
 - Femboy, Femboy (Gay) and Syrup keep their bars.
 - `v200pridetest.py` checks that each bar is one colour and that the flag is whole.
 
-## Later: Nonbinary is the flag from top to bottom (Kin, 27 Dec 2026)
+## Later: Nonbinary is the flag from top to bottom (27 Dec 2026)
 
 - **The screen is the flag's four stripes in order:** a yellow status bar, a white page, a purple lit row and a black tab bar. The dark one has a near-black page, and its tab
   bar is a dark purple grey with the open tab purple. This replaces what the parts above and below say of Nonbinary's bars, page and lit row.

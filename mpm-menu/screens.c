@@ -7,7 +7,7 @@ int cfg_shortcut = 255;
 
 /* ---- mpm.cfg ----
    'M', 4, dark, list, shortcut, developer mode, checksum, 0. Developer mode has no
-   screens here; its byte is kept for Kin's mpm. */
+   screens here; its byte is kept for the external mpm. */
 static uint16_t const CFG_PATH[] = u"\\\\fls0\\mpm.cfg";
 static uint8_t cfg_dev;
 

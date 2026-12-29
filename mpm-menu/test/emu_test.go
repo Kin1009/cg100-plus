@@ -1,6 +1,6 @@
 package cg50emu
 
-// The menu under the Casio Unlocked loader, in Kin's CG100 emulator. run.sh lays
+// The menu under the Casio Unlocked loader, in a CG100 emulator. run.sh lays
 // this file over the emulator's folder (go test -overlay); nothing is written there.
 // Unlike the emulator's own MPM tests, TOOLS goes through the real hook code of the
 // Casio Unlocked OS 02.00 image.

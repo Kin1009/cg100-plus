@@ -324,7 +324,7 @@ point | sqrt(x+4)+Y^(2)-2^(Y)=6.57842712474619;x*x-4*Y+3*x^(2)=72 | (x=4,Y=-2)
 point | 1/x-abs(x)+x*e^(x)=-2.36787944117144;sqrt(Y)+sin(Y)=1.24319750469207 | (x=-1,Y=4)
 point | x^(2)-e^(Y)+Y/x=-3.33553692318766;2^(Y)+2*x^(2)=40 | (x=4,Y=3)
 point | ln(x)+sin(x)+x^(2)=16.629491865812;sqrt(x+5)+Z*e^(Z)=221.392600132577;3/Y+ln(Y+x)+2^(x)=23.5040773967763 | (x=4,Y=0.5,Z=4)
-# from Kin's anytest: every answer from SymPy's solve() or mpmath
+# from anytest: every answer from SymPy's solve() or mpmath
 all 1 | x+Y=7;x-Y=1 | (x=4,Y=3)
 all 2 | Y=x^2-4*x+3;Y=x-1 | (x=1,Y=0) (x=4,Y=3)
 all 2 | x^2+Y^2=25;Y=x+1 | (x=3,Y=4) (x=-4,Y=-3)

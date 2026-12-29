@@ -381,7 +381,7 @@ static void build_text(void)
 
 #ifdef WITH_NAME
 /* ---- V210OFF: the picture "Name": the first letter of the User Name as the C is, in the theme's colour, and the name beside
-   it as the wordmark is. The letters are CASIO's own, the large ones of the calculator (Kin: CASIO's font everywhere): their dots are read
+   it as the wordmark is. The letters are CASIO's own, the large ones of the calculator (CASIO's font everywhere): their dots are read
    from the OS and the line round them is the outline (letter_out), so nothing of a font is kept in here */
 #include "owner.h"
 #include "osfont.h"
