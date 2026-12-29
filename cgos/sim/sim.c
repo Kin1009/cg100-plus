@@ -2183,6 +2183,7 @@ int main(int argc, char **argv)
        tests/run.sh sets SIM_LOWER=0 (only the default: saved settings still win) */
     { char const *lw = getenv("SIM_LOWER"); if(lw) settings_default_lower = lw[0] != '0'; }
     settings_default_anim = getenv("SIM_ANIMDEF") != NULL;     /* V200ANIM: Slide for a new setup; the suites: only when asked */
+    settings_default_topbar = getenv("SIM_TOPBAR") ? atoi(getenv("SIM_TOPBAR")) : TOPBAR_SOLID;
     settings_default_full = getenv("SIM_FULLDEF") != NULL;      /* V110FIXES: Full Screen On for a new setup; the suites: only when asked */
     settings_default_start = getenv("SIM_STARTDEF") != NULL;    /* V200ONB: Start in CG100+ On for a new setup; the suites: only when asked */
     /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_LANG=vi: CG100+'s alone; SIM_OSLANG=fr: only the OS's
