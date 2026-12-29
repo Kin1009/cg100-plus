@@ -1,7 +1,7 @@
-# eActivity, Link, a password, and the rest of this branch
+# eActivity, Link, a password and more
 
-This folder describes what this branch adds to CG100+ and how to use it. Everything here is a CG100+ extra: with the
-+ off, Casio's screens stay as they are on `main` (see "Checked" below).
+This folder describes these additions to CG100+ and how to use them. Everything here is a CG100+ extra: with the
++ off, Casio's screens stay as they are (see "Checked" below).
 
 | Page | What is in it |
 |---|---|
@@ -12,11 +12,11 @@ This folder describes what this branch adds to CG100+ and how to use it. Everyth
 | [science-memory-python.md](science-memory-python.md) | Science, Memory's file explorer and editor, Python 1.29 |
 | [../g4e.md](../g4e.md) | the file format of an eActivity page |
 
-## Where this replaces what is on `main`
+## Where this replaces earlier screens
 
-These are choices, not fixes. Each can be taken out on its own if the maintainers prefer the screen on `main`.
+These are choices, not fixes. Each can be taken out on its own.
 
-| On `main` | Here |
+| Before | Now |
 |---|---|
 | System > User Name | Password/Username, on the same row |
 | Database on HOME: Periodic Table, Physical Constants, My files, Formulae, Chemistry, Biology | Periodic Table and Science on HOME; the constants in CATALOG > Sci Constants; Formulae in CATALOG; My files in eActivity |
@@ -29,9 +29,6 @@ These are choices, not fixes. Each can be taken out on its own if the maintainer
 | CATALOG's search: the typed words centred in the title | "Search:" with a line to type on |
 | Dark themes: the popup's shadow in the frame's colour | the shadow stays black, the frame is one line |
 
-Everything `main` has and this branch does not name here is as on `main`: the CAS app, documents, the languages, Link with
-Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, Geometry, Financial and the parts (`.CGP`).
-
 ## HOME
 
 ![HOME, first and last page](../shots/casio/home.png)
@@ -39,7 +36,8 @@ Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, 
 - After Casio's apps come **Question**, **Link**, **eActivity** (once its two files are on the calculator) and **Science**,
   then Comp Science, GCSE Maths and CAS if they are on, and add-ins in storage. **Notes** is the last one, once a notes file is there.
 - `ALPHA` and a cell's letter opens it: `ALPHA 7` is Question (M). The letters follow the order of the cells: one that isn't there (eActivity not installed, Question switched off) leaves no letter out.
-- Exam Mode and E-CON5 are not built yet and are grey. Opening one says so and stays on HOME.
+- Exam Mode is not built yet and is grey. Opening it says so and stays on HOME.
+- **E-CON5** is grey without its part file ([how to use it](../ECON5.md)).
 - `CATALOG` searches every app, tool, formula and setting.
 - With Country set to International, the apps are in the order of Casio's international models.
 
@@ -50,7 +48,7 @@ Screen Receiver, Memory's tools, MicroPython 1.29, Self-test, the welcome tour, 
 ![The first-start pages](../shots/casio/first-start-1.png)
 ![Exam board and first choices](../shots/casio/first-start-2.png)
 
-`main`'s seven pages, with the words that name our apps. `OK` goes on, `BACK` skips. When a password is set, choosing
+Seven pages, with the words that name these apps. `OK` goes on, `BACK` skips. When a password is set, choosing
 Start in CG100+ asks for it.
 
 ## Themes and popups
@@ -71,7 +69,7 @@ Start in CG100+ asks for it.
 
 ## Checked
 
-- **In the PC simulator, and in part in an emulator with Casio's OS.** This version has not run on a real calculator.
+- **In the PC simulator, and in part in an emulator with Casio's OS.** These have not run on a real calculator.
 - Some of the screens, side by side in Light and in Femboy Dark:
   [1](../shots/casio/light-and-femboy-dark-1.png), [2](../shots/casio/light-and-femboy-dark-2.png),
   [3](../shots/casio/light-and-femboy-dark-3.png), [4](../shots/casio/light-and-femboy-dark-4.png).
