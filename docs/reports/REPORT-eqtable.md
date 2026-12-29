@@ -16,13 +16,13 @@ There is still one engine: `ev_box` and `eq_walk`. **Nothing here has run on a c
   nearest the middle. Typing an x went nowhere when that point was over 8 dots from the pointer; now it goes to the nearest y there, or says "No points found".
 - **Long equations.** Up to about 500 characters (it was 200, then Syntax ERROR), and lines of up to 255 characters and 96 steps go through the boxes (128 and 48).
   What is still worked out point by point goes in boxes of 3 dots where the curve is: two branches under 6 dots apart were joined by a false end.
-- **Graph lines** (Smooth): Normal 2.75 dots wide (1.75), as wide as CASIO's own 3; Thick 4.5 (3.25); Broken and Dot to match; Thin as it was. Kin asked for it. Every app that
+- **Graph lines** (Smooth): Normal 2.75 dots wide (1.75), as wide as CASIO's own 3; Thick 4.5 (3.25); Broken and Dot to match; Thin as it was. Every app that
   draws with Normal has it: Statistics, Distribution, Recursion, Conic Graphs, Dyna Graph. Graph Lines > Casio, and the + off, are untouched.
 
 ## How it was checked
 
 - `eqtabletest.py`: every y of 17 equations at x = 1 to 5 against NumPy's roots or the formula (2 in 10^9), the cells, Trace, long equations against short ones.
-- `v200eqfasttest.py`: its reference pictures were recorded again, with a simulator that is casio-latest plus only the new widths; the new code draws the same 150.
+- `v200eqfasttest.py`: its reference pictures were recorded again, with a simulator of the code before plus only the new widths; the new code draws the same 150.
 - `v200smoothtest.py`: the widths it expects are the new ones.
 - `critgraphfixtest.py`: x^2=4 for "has no table", not a circle.
 
