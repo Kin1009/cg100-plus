@@ -88,7 +88,7 @@ for (build, g3a, (tn, _, _), kind), after, clean in res:
         check('emu %s: %s: no tag colours in the Light frames' % (build, tn),
               os.path.exists(after) and tags(after) == 0 and tags(clean) == 0, '%d, %d' % (tags(after), tags(clean)))
 if not os.path.exists(E.GIAC):
-    for i in range(len(THEMES) * 4): check('emu giac: no cgos/CGGIAC.CGP (tools/build-giac.sh)', False)
+    for i in range(len(THEMES) * 4): check('emu giac: no cgos/.CGGIAC.CGP (tools/build-giac.sh)', False)
 # the fix in the source
 th, kw = open('../src/theme.c').read(), open('../src/keywait.c').read()
 check('src: a new frame buffer drops its cache lines (ocbp)', 'ocbp' in th)

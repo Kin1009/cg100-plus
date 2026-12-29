@@ -168,8 +168,8 @@ kinds = [n for n in notes.names()['solve'] if 'inomial' in n]
 if kinds: put(src, 'maths/a.md', open(src + '/maths/a.md', encoding='utf-8').read().replace('solve:Binomial Expansion', 'solve:' + kinds[0]))
 with contextlib.redirect_stdout(io.StringIO()): notes.build(out, [src], False)
 files = sorted(os.listdir(out))
-check('5. a file a subject', files == ['CGNCS.CGP', 'CGNMATHS.CGP', 'CGNPHYS.CGP'], files)
-raw = open(out + '/CGNPHYS.CGP', 'rb').read()
+check('5. a file a subject', files == ['.CGNCS.CGP', '.CGNMATHS.CGP', '.CGNPHYS.CGP'], files)
+raw = open(out + '/.CGNPHYS.CGP', 'rb').read()
 check('5. its head', raw[:8] == b'CGPARTS\1' and raw[16:24] == b'CGNOTE_1' and int.from_bytes(raw[8:12], 'big') == len(raw))
 
 
@@ -267,10 +267,10 @@ for name, at, k in (('index', 160 + z // 2, 'OK'), ('text', len(raw) - 9, 'OK OK
     shutil.copytree(out, bad + '/' + name)
     b = bytearray(raw)
     b[at] ^= 0x41
-    open(bad + '/' + name + '/CGNPHYS.CGP', 'wb').write(b)
+    open(bad + '/' + name + '/.CGNPHYS.CGP', 'wb').write(b)
     r = Run(P, k, bad + '/' + name, **M)
     check('7. damaged: ' + name, r.rc == 0 and "Can't open" in r.all, (r.rc, r.all))
-open(bad + '/index/CGNPHYS.CGP', 'wb').write(raw[:len(raw) // 2])
+open(bad + '/index/.CGNPHYS.CGP', 'wb').write(raw[:len(raw) // 2])
 r = Run(P, 'OK DOWN OK OK', bad + '/index', **M)
 check('7. cut off', r.rc == 0 and r.png[:2] == b'P6', r.rc)
 check('7. damaged: HOME\'s search goes on', Run('os', 'CATALOG ' + T('quark'), bad + '/mark', **M).rc == 0)

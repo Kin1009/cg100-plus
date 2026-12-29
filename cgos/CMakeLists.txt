@@ -27,7 +27,7 @@ cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
   HEAP catalog
   # (mpy/switch.S is not in one: both interpreters go through it)
   # and these, code and all, are files of their own, read when they are opened (docs/ARCHITECTURE.md, src/parts.h)
-  PARTS CGPYTHON.CGP=python,pyplus CGNUMPY.CGP=numpy CGMATHS.CGP=solve,formula,cas,check CGFURTH.CGP=furth CGBIO.CGP=bio CGCHEM.CGP=chem CGPHYS.CGP=phys CGGCSE.CGP=gcse CGCS.CGP=cs CGDISC.CGP=disc CGAPPS.CGP=apps CGPROB.CGP=probsim CGUNITS.CGP=units CGDIFF.CGP=diff CGFONT.CGP=rfs,rfn,rfl CGTEST.CGP=test CGPRACT.CGP=pract CGSHOW.CGP=show CGDOCS.CGP=docs CGCAS.CGP=casapp CGNOTES.CGP=nview
+  PARTS .CGPYTHON.CGP=python,pyplus .CGNUMPY.CGP=numpy .CGMATHS.CGP=solve,formula,cas,check .CGFURTH.CGP=furth .CGBIO.CGP=bio .CGCHEM.CGP=chem .CGPHYS.CGP=phys .CGGCSE.CGP=gcse .CGCS.CGP=cs .CGDISC.CGP=disc .CGAPPS.CGP=apps .CGPROB.CGP=probsim .CGUNITS.CGP=units .CGDIFF.CGP=diff .CGFONT.CGP=rfs,rfn,rfl .CGTEST.CGP=test .CGPRACT.CGP=pract .CGSHOW.CGP=show .CGDOCS.CGP=docs .CGCAS.CGP=casapp .CGNOTES.CGP=nview
   PARTS_NOTE parts-info.json
   PART_INSIDE numpy=pyplus
   PART_TABLES sci_chem sci_bio sci_phys sci_gcse xf_forms

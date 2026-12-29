@@ -579,6 +579,7 @@ list:;
         }
         bool s = (i == sel), lit = s;      /* lit: a pill row's button */
         uint16_t fg = s ? OS_WHITE : OS_BLACK;
+        if(it->flags & POP_OFF) fg = OS_OFF_INK(s);
         if(it->flags & POP_PILL) {
             s = false;                         /* the button itself lights up */
             fg = OS_BLACK;

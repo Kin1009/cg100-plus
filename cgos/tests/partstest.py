@@ -28,7 +28,7 @@ A.build()
 def sym(n):
     try: return A.sym(n, ELF)
     except KeyError: return min((not k.startswith(n + '.lto_priv'), v) for k, v in A._sym[ELF].items() if k.startswith(n + '.'))[1]      # (link-time optimised: name.lto_priv.0, before a function's own static name.2)
-FILE = {'python': 'CGPYTHON.CGP', 'numpy': 'CGNUMPY.CGP', 'maths': 'CGMATHS.CGP', 'further': 'CGFURTH.CGP', 'sciences': 'CGCHEM.CGP', 'biology': 'CGBIO.CGP', 'physics': 'CGPHYS.CGP', 'gcse': 'CGGCSE.CGP', 'cs': 'CGCS.CGP', 'disc': 'CGDISC.CGP', 'diff': 'CGDIFF.CGP', 'apps': 'CGAPPS.CGP', 'probsim': 'CGPROB.CGP', 'font': 'CGFONT.CGP', 'test': 'CGTEST.CGP', 'practise': 'CGPRACT.CGP', 'docs': 'CGDOCS.CGP', 'cas': 'CGCAS.CGP', 'show': 'CGSHOW.CGP', 'units': 'CGUNITS.CGP'}
+FILE = {'python': '.CGPYTHON.CGP', 'numpy': '.CGNUMPY.CGP', 'maths': '.CGMATHS.CGP', 'further': '.CGFURTH.CGP', 'sciences': '.CGCHEM.CGP', 'biology': '.CGBIO.CGP', 'physics': '.CGPHYS.CGP', 'gcse': '.CGGCSE.CGP', 'cs': '.CGCS.CGP', 'disc': '.CGDISC.CGP', 'diff': '.CGDIFF.CGP', 'apps': '.CGAPPS.CGP', 'probsim': '.CGPROB.CGP', 'font': '.CGFONT.CGP', 'test': '.CGTEST.CGP', 'practise': '.CGPRACT.CGP', 'docs': '.CGDOCS.CGP', 'cas': '.CGCAS.CGP', 'show': '.CGSHOW.CGP', 'units': '.CGUNITS.CGP'}
 UNLISTED = [f for f, i in json.load(open(os.path.join(CG, 'parts-info.json')))['parts'].items() if not i.get('listed', True)]     # being made: no installer is told of it
 def setting(n):                         # its number in set_v (settings.h's list, in order)
     import onbcfg
@@ -252,7 +252,7 @@ def block(b, name):
     for i in range(struct.unpack('>H', b[64:66])[0]):
         r = b[96 + 32 * i:128 + 32 * i]
         if r[:12].rstrip(b'\0').decode() == name: return struct.unpack('>II', r[12:20])
-MATHS = data('CGMATHS.CGP')
+MATHS = data('.CGMATHS.CGP')
 AT, ZLEN = block(MATHS, 'cas')
 cut = {'damaged': MATHS[:AT + ZLEN // 2] + bytes([MATHS[AT + ZLEN // 2] ^ 0x10]) + MATHS[AT + ZLEN // 2 + 1:], 'cut in it': MATHS[:AT + 1000], 'cut before it': MATHS[:AT - 1000], 'whole': MATHS}
 REASON = {'damaged': rb'damaged: sum [0-9A-F]{8}, not [0-9A-F]{8}', 'cut in it': rb'damaged: cut short, \d+ of %d bytes' % ZLEN, 'cut before it': rb'damaged: cut short, 0 of %d bytes' % ZLEN}
@@ -267,7 +267,7 @@ def with_block(how, ask, again=True):
     before, act = ASK[ask]
     shot = os.path.join(A.WORK, 's_cas_%s_%s' % (how.replace(' ', '_'), re.sub(r'\W', '', ask)))
     ok = press('OK') + ['wait=1500']
-    return A.drv('load=' + state(True, False), 'put=%s:CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
+    return A.drv('load=' + state(True, False), 'put=%s:.CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
                  'peek=8C7FE00C:3000', *ok, 'panel=%s_2.png' % shot, *(act if again else []), 'wait=500', 'panel=%s_3.png' % shot)
 jobs = [(h, a) for h in cut for a in ASK]
 n = len(packs)
@@ -291,7 +291,7 @@ FILES = ((SCRIPT, 'module.py'),) + tuple(partfiles.of(A.E.NORMAL))
 def mem_state(name, vals, files=FILES): return A.installed('mem_' + name, vals, files=files, parts=False)
 OLED = dict(A.THEMES)['OLED']
 damaged = os.path.join(A.WORK, 'cas_damaged.CGP')
-bad = tuple((damaged if n == 'CGMATHS.CGP' else p, n) for p, n in FILES)
+bad = tuple((damaged if n == '.CGMATHS.CGP' else p, n) for p, n in FILES)
 MEM = {'quiet': mem_state('quiet', dict(THEME=OLED, MENUANIM=0)), 'dark': mem_state('dark', dict(THEME=OLED, MENUANIM=1)), 'light': mem_state('light', {}),
        'full': mem_state('full', dict(THEME=dict(A.THEMES)['Femboy Dark'], MENUANIM=1, full=1)), 'bad': mem_state('bad', dict(THEME=OLED, MENUANIM=1), bad)}
 # MEMKEEP: with a picture of one's own behind every screen (Background), 177 KB more

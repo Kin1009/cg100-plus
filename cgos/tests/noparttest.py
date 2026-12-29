@@ -113,16 +113,28 @@ for k, name in (('EXP', 'Financial'), ('COMMA', 'Geometry')):
     for van in ({}, {'SIM_VANILLA': '1'}):
         r = run('HOME ' + k, APP2, **van)
         check('%s not installed: said%s' % (name, ', + off too' if van else ''), "Can't open Geometry, Financial" in r['t'] and "It isn't installed" in r['t'], j(r))
-        check('... and BACK is HOME again, on its cell', run('HOME %s BACK' % k, APP2, **van)['img'] == run('HOME %s HOME' % k, **van)['img'])
+        check('... and BACK is HOME again, on its cell', run('HOME %s BACK' % k, APP2, **van)['img'] == run('HOME %s HOME' % k, APP2, **van)['img'])
 a, b = run(find('DAYS')), run(find('DAYS'), APP2)
 check("Financial's calculations: in the search with it, not without", any('Days and Dates' in x for x in a['t'][1:]) and b['rc'] == 0 and not any('Days and Dates' in x for x in b['t'][1:]), j(b))
 check('... the other apps are as with it', all(run(k, APP2)['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME 5', 'HOME 4', 'HOME SQRT', 'HOME COS')))
+
+#--- + on: what needs a part that isn't installed is grey (HOME's cells, the Tools menus); with + off HOME is as Casio's
+def ink(keys, no, **env):
+    r = run(keys, no, **env)['img']
+    return r, run(keys, '', **env)['img']
+for what, keys, no in (('Python', 'HOME DOWN DOWN DOWN DOWN', PYTHON), ('Geometry and Financial', 'HOME DOWN DOWN DOWN DOWN', APP2), ('Prob Sim', 'HOME DOWN DOWN DOWN DOWN DOWN', 'probsim'),
+                       ('Question', 'HOME DOWN DOWN DOWN DOWN DOWN', MATHS), ("Equation's forms", 'HOME 2 DOWN DOWN DOWN', MATHS), ("Calculate's Tools", 'HOME 1 TOOLS DOWN DOWN DOWN DOWN DOWN', MATHS)):
+    a, b = ink(keys, no)
+    check('%s: grey without its part' % what, a != b)
+    if keys.startswith('HOME DOWN'):
+        a, b = ink(keys, no, SIM_VANILLA='1')
+        check("... + off: as with it", a == b)
 
 #--- Prob Sim: the same, a part of its own
 for van in ({}, {'SIM_VANILLA': '1'}):
     r = run('HOME SIN', 'probsim', **van)
     check('Prob Sim not installed: said%s' % (', + off too' if van else ''), "Can't open Prob Sim" in r['t'] and "It isn't installed" in r['t'], j(r))
-    check('... and BACK is HOME again, on its cell', run('HOME SIN BACK', 'probsim', **van)['img'] == run('HOME SIN HOME', **van)['img'])
+    check('... and BACK is HOME again, on its cell', run('HOME SIN BACK', 'probsim', **van)['img'] == run('HOME SIN HOME', 'probsim', **van)['img'])
 check('... the other apps are as with it', all(run(k, 'probsim')['img'] == run(k)['img'] for k in ('HOME 1 1 PLUS 2 EXE', 'HOME COMMA', 'HOME COS')))
 
 #--- Documents: My files' notes with sums in them (V210DOC)

@@ -374,8 +374,9 @@ int popup_menu(char const *title, char const *const *items, int n, void (*behind
 enum { POP_CHEVRON = 1, POP_CHECK = 2, POP_CHECK_ANY = 4, POP_TOGGLE_ON = 8, POP_TOGGLE_OFF = 16,
        POP_VALUE = 32,         /* an editable value: underlined; badges grey on it */
        POP_PILL = 64,          /* a button row: popup_art draws it, no bar */
-       POP_RAW = 128 };        /* V200LANG: the user's own name or text: never translated */
-typedef struct { char const *label; char const *value; uint8_t flags; } popitem_t;
+       POP_RAW = 128,          /* V200LANG: the user's own name or text: never translated */
+       POP_OFF = 256 };        /* + on: can't be used here: grey (its part file is not installed) */
+typedef struct { char const *label; char const *value; uint16_t flags; } popitem_t;
 /* V110DAILY: a screen of values offered to SHIFT 0's Clipboard (calc.c) */
 void clip_offer_rows(int n, int sel, bool (*row)(int i, popitem_t *it, struct expr *out));
 int popup_list(char const *title, popitem_t const *items, int n, int sel, void (*behind)(void));

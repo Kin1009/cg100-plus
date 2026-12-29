@@ -21,6 +21,7 @@
    Result: rows 24 apart from 54; cells x 51-122 (51-218 with a complex
    root) with the value ending at x1 + 1, brackets at x 39 and x1 + 7; the
    selected value exactly at the bottom right (ending at x 384). */
+#include "parts.h"
 #include "equation.h"
 #include "theme.h"
 #include "catalog.h"
@@ -311,7 +312,7 @@ static void draw_type(void)
         if(s) { eq_bar(0, y, list_end(nt > 3), y + 47, OS_BLACK);
                 eq_sel(0, y, list_end(nt > 3), y + 47); }
         menu_number(y, 48, k, s);
-        eq_put(MENU_X, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, k < 3 ? type_names[k] : xq_type_name(k - 3));
+        eq_put(MENU_X, y + 15, OSF_MENU, k >= 3 && solve_off() ? OS_OFF_INK(s) : s ? OS_WHITE : OS_BLACK, k < 3 ? type_names[k] : xq_type_name(k - 3));
         if(k < 3) part(at_right(295), y, &img_eq_icons, 0, 48 * (k + (s ? 3 : 0)), 84, 48);
         else xq_type_icon(k - 3, at_right(295), y, s);
     }
@@ -1271,7 +1272,10 @@ static void editor_tools(void)
     /* HOMES2: Polynomial's extra tools (CG100+ extras only), on the coefficients typed */
     static popitem_t const tools[5] = { { "Edit", NULL, 0 }, { "Delete All", NULL, 0 },
         { "Divide", NULL, POP_CHEVRON }, { "Factor Theorem", NULL, 0 }, { "Root Patterns", NULL, POP_CHEVRON } };
-    int r = menu("Tools", tools, os_extras && type == TYPE_POLY ? 5 : 2, 0, draw_editor);
+    popitem_t t[5];
+    memcpy(t, tools, sizeof t);
+    if(os_extras && type == TYPE_POLY && solve_off()) for(int i = 2; i < 5; i++) t[i].flags |= POP_OFF;
+    int r = menu("Tools", t, os_extras && type == TYPE_POLY ? 5 : 2, 0, draw_editor);
     if(r >= 2) {
         if(xq_poly(r - 2, tab[type].c[0], tab[type].num, draw_editor)) go_home = true;
         return;

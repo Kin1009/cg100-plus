@@ -7,6 +7,7 @@
    apart from x 48, headed by their number over a rule at y 45; rows 24
    apart, their text from y 54; thin brackets at 10 outside the columns, from
    y 54; the lit entry's bar from y 51, 21 rows. */
+#include "parts.h"
 #include "os.h"
 #include "theme.h"
 #include "osfont.h"
@@ -191,10 +192,12 @@ static void window_behind(void) { window_draw(shown); }
 
 //--- Dialogs ----------------------------------------------------------------------
 
+static unsigned menu_off;               /* the next menu's grey rows (parts.h, solve_off) */
 static int menu(char const *title, char const *const *labels, int n, unsigned subs, void (*behind)(void))
 {
     popitem_t it[5];
-    for(int i = 0; i < n; i++) it[i] = (popitem_t){ labels[i], NULL, (subs >> i & 1) ? POP_CHEVRON : 0 };
+    for(int i = 0; i < n; i++) it[i] = (popitem_t){ labels[i], NULL, (uint16_t)(((subs >> i & 1) ? POP_CHEVRON : 0) | ((menu_off >> i & 1) ? POP_OFF : 0)) };
+    menu_off = 0;
     bool whole = popup_whole_frame;
     popup_whole_frame = true;           /* (it draws the line under the title) */
     int r = popup_list(title, it, n, 0, behind);
@@ -797,6 +800,7 @@ static bool letters_run(int slot)
         }
         else if(k == K_TOOLS) {
             static char const *const it[3] = { "Determinant", "Inverse", "Edit" };
+            menu_off = os_extras && solve_off() ? 3u : 0;
             int c = menu("Tools", it, 3, 0, window_behind);
             if(c == 2 || c < 0) { if(c == 2) { w.entry = m2_copy(w.sym[at], NULL, 0); w.cur = (cursor_t){ w.entry, w.entry->n }; } continue; }
             if(c == 1 && n > 3) { popup_message("Dimension ERROR", "Inverse: 2x2 or 3x3", window_behind); continue; }
@@ -925,6 +929,7 @@ bool mat_ui_list_key(bool vct, int i, int key, void (*behind)(void))
         static char const *const items[4] = { "Dimension", "CSV", "Delete", "Delete All" };
         static char const *const vitems[4] = { "Dimension", "Delete", "Delete All", "Lines & Planes" };
         static char const *const csv[2] = { "Load", "Save As" };
+        menu_off = vct && os_extras && solve_off() ? 8u : 0;
         int s = vct ? menu("Tools", vitems, os_extras ? 4 : 3, 0, behind) : menu("Tools", items, 4, 2, behind);
         if(vct && s == 3) return xq_vectors(behind);        /* HOMES2 (CG100+ extras only) */
         if(!vct && s > 0) {

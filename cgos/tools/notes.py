@@ -337,8 +337,8 @@ def line_of_row(r, row, line_of):
 # A part file's header and row (docs/PARTS-FORMAT.md; mark CGNOTE_1), then from byte 128, big-endian. Where each thing is: docs/NOTES.md.
 # src/notes.c reads it.
 
-FILES = {'maths': 'CGNMATHS.CGP', 'further': 'CGNFURTH.CGP', 'biology': 'CGNBIO.CGP', 'chemistry': 'CGNCHEM.CGP', 'physics': 'CGNPHYS.CGP',
-         'computing': 'CGNCS.CGP', 'gcse': 'CGNGCSE.CGP'}
+FILES = {'maths': '.CGNMATHS.CGP', 'further': '.CGNFURTH.CGP', 'biology': '.CGNBIO.CGP', 'chemistry': '.CGNCHEM.CGP', 'physics': '.CGNPHYS.CGP',
+         'computing': '.CGNCS.CGP', 'gcse': '.CGNGCSE.CGP'}
 TITLES = {'maths': 'A-level Maths', 'further': 'Further Maths', 'biology': 'Biology', 'chemistry': 'Chemistry', 'physics': 'Physics',
           'computing': 'Computer Science', 'gcse': 'GCSE Maths'}
 VERSION = '1'

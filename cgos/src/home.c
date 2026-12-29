@@ -68,6 +68,9 @@ static uint16_t *add_icon[MAX_ADDINS][2]; /* unselected, selected */
    its badge). With + off HOME is Casio's, cell for cell. A cell is an app, SOLVE_CELL, or an add-in. */
 #define SOLVE_AT 1
 #define SOLVE_CELL (-1)
+static uint32_t gone;                     /* bit a: app a's part file is not in storage; GONE_*: Question's cell, CAS's (taken_update) */
+#define GONE_SOLVE (1u << 30)
+#define GONE_CAS (1u << 31)
 static int solve_n(void) { return os_extras && set_v[SI_HOMEQ] == 1 ? 1 : 0; }   /* V102: only when chosen (Off by default) */
 /* V200COUNTRY: the app at each place (apps.c's numbers, the United Kingdom's order), as OS 02.20 orders HOME in
    each country; Portugal's is International's. A place keeps its key and its badge, whatever app is there */
@@ -99,13 +102,31 @@ static int ntaken;
    (notes.h), and while System > CG100+ > Notes on HOME is On, as it is at first */
 #define NOTES_CELL (-4)
 static bool notes_n;
+/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS (Experimental), Off by default) */
+#define CAS_CELL (-3)
+static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
+bool app_missing(int a)
+{
+    if(!os_extras) return false;
+    return (a == 12 && !PART_THERE(pyplus)) || ((a == 14 || a == 15) && !PART_THERE(apps)) || (a == 16 && !PART_THERE(probsim));     /* Python, Financial, Geometry, Prob Sim */
+}
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {
     uint8_t now[NSJ];
     int n = 0;
     for(int s = 0; s < NSJ; s++) if(subjects[s].cell && (look ? subject_on(s) : subject_taken(s))) now[n++] = (uint8_t)s;
     bool const nt = os_extras && set_v[SI_NOTESHOME] == 1 && (look ? notes_home_can() : notes_n);
-    if(n == ntaken && !memcmp(now, taken, (size_t)n) && nt == notes_n) return false;
+    uint32_t g = gone;
+    if(look && os_extras) {
+        g = 0;
+        for(int a = 0; a < APP_COUNT; a++) if(app_missing(a)) g |= 1u << a;
+        if(solve_off()) g |= GONE_SOLVE;
+        if(cas_n() && !PART_THERE(casapp)) g |= GONE_CAS;
+    }
+    if(!os_extras) g = 0;
+    bool const same = g == gone;
+    gone = g;
+    if(n == ntaken && !memcmp(now, taken, (size_t)n) && nt == notes_n) return !same;
     notes_n = nt;
     memcpy(taken, now, sizeof taken);
     ntaken = n;
@@ -113,9 +134,6 @@ static bool taken_update(bool look)     /* false: they are what they were. look:
 }
 /* V200KINFIX: + on, Link (usblink.c) after them: no badge, as every key has its app */
 #define LINK_CELL (-2)
-/* V210CAS: the CAS app's, before it, only when chosen (System > CG100+ > CAS (Experimental), Off by default) */
-#define CAS_CELL (-3)
-static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 static int cells_n(void);
 static int cell_item(int c)
 {
@@ -161,6 +179,20 @@ static void lit_tile(int x, int y)
 /* V101FIX: the Solve a Question cell, a picture as Casio's cells are (assets/home_solve.png, unselected
    over selected: the icon and its badge 0 in the apps' colours, the lit tile, the name "Question" in the
    narrow font, black on the page; "Solve a Question" is 112 px in it, a cell has 90) */
+/* + on: the cell of an app whose part file is not in storage is grey, as one that is not built yet:
+   Casio's own dimmed grey for its icon's lines, its badge and its name, a light one for its colours; on the lit tile the grey
+   is on the black, every other dot of the icon (a theme's grey there is nearly its white) */
+static void grey_cell(int x, int y, bool selected)
+{
+    for(int r = 5; r < CELL_H; r++)
+        for(int c = 0; c < CELL_W; c++) {
+            uint16_t *v = gint_vram + DWIDTH * (y + r) + x + c;
+            int g = (*v >> 5 & 63) * 2 + (*v >> 11) + (*v & 31);
+            if(selected && r < 43) { if(g > 60 && c > 8 && c < 83) *v = c < 70 && (r + c) & 1 ? OS_BLACK : 0x8410; }
+            else if(g < 180) *v = g < 60 ? 0x8410 : 0xc618;
+        }
+}
+
 static void draw_solve(int x, int y, bool selected)
 {
     dsubimage(x, y, &img_home_solve, 0, selected ? CELL_H : 0, CELL_W, CELL_H, DIMAGE_NONE);
@@ -169,6 +201,7 @@ static void draw_solve(int x, int y, bool selected)
         os_fill(x, y + 44, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
         os_text_raw(x + (CELL_W - os_text_raw_width(OSF_NARROW, t)) / 2, y + 45, OSF_NARROW, OS_BLACK, t);
     }
+    if(gone & GONE_SOLVE) grey_cell(x, y, selected);
     if(selected) lit_tile(x, y);
 }
 
@@ -187,8 +220,9 @@ static void draw_own(int x, int y, bool selected, bopti_image_t const *img, char
         os_fill(x, y, x + CELL_W - 1, y + CELL_H - 1, OS_WHITE);
         dsubimage(x + 14, y + 8, img, 14, 8, 64, 32, DIMAGE_NONE);
     }
-    if(selected) lit_tile(x, y);
     cell_text(x, y, false, name);
+    if(img == &img_home_cas && gone & GONE_CAS) grey_cell(x, y, selected);
+    if(selected) lit_tile(x, y);
 }
 static void draw_link(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_link, "Link"); }
 static void draw_cas(int x, int y, bool selected) { draw_own(x, y, selected, &img_home_cas, "CAS"); }     /* tools/mkcas.py */
@@ -334,6 +368,7 @@ static void draw_cell(int i, int x, int y, bool selected)
        nothing else of a cell differs), from the cell that has it */
     int p = app_place(i);
     if(p != i) cell_part(p, x, y, selected, 74, 9, 7, 9);
+    if(os_extras && gone >> i & 1) grey_cell(x, y, selected);
     if(selected) lit_tile(x, y);
     /* V200KINFIX: + on, the icon of an app that is not built yet is grey (Kin1009's idea): Casio's own dimmed grey for
        its lines, a light one for its colours. Its badge and name, and the lit cell, stay */
@@ -584,6 +619,7 @@ static int home_pick(void)
     key_wait_release();
     country_check();
     solve_moved();
+    if(os_last_app == 17) parts_files_changed();      /* (Memory: a part may have been deleted or renamed) */
     {   /* the lit cell stays the one it is when there are more or fewer before it */
         int it = sel < CELLS ? cell_item(sel) : 0;
         if(taken_update(looked)) {          /* (the first HOME is on the screen before storage is searched: below) */
@@ -620,6 +656,8 @@ static int home_pick(void)
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }
             if(!link_watched() || !link_watch(false)) goto wait;
             if(python_leave(draw_screen)) link_box(draw_screen);
+            parts_files_changed();      /* (a computer may have changed the files) */
+            taken_update(true);
             was = -1;
             continue;
         }
@@ -639,6 +677,8 @@ static int home_pick(void)
         }
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
             if(python_leave(draw_screen)) link_run(-1);
+            parts_files_changed();
+            taken_update(true);
             link_watch(true);
             was = -1;
             continue;

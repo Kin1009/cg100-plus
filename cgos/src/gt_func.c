@@ -8,6 +8,7 @@
    the list shows the defined functions and one empty row; the selected row
    is a black bar (x 0-378) with a "•••" button; the Draw Graph / Display
    Table buttons follow the last row. */
+#include "parts.h"
 #include "gt.h"
 #include "theme.h"
 #include "x_eqx.h"
@@ -982,6 +983,7 @@ static void graph_tools(void)
             if(gt_vw_preset) gt_tab = 0;     /* a preset drops the graph (measured) */
         }
         if(t == 1) {
+            if(os_extras && solve_off()) gs[8].flags |= POP_OFF;
             if(lang_cur) gs[8].label = "Range of f";      /* V200LANGTEXT: the OS's word for "Range" is an interval's */
             int s = popup_list("Tools > Graph Solve", gs, os_extras ? 10 : 8, 0, gt_behind_graph);
             if(s < 0) continue;

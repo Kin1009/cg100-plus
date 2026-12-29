@@ -215,7 +215,7 @@ check("... to AQA, OCR and MEI it is another board's", n['aqa'] > n['edexcel'] a
 #--- 7. a part that is missing --------------------------------------------------------------------------------------
 HOW = 'Add it with the installer: Your subjects'
 PART = {'further': 'furth', 'biology': 'bio', 'chemistry': 'chem', 'physics': 'phys', 'computing': 'cs', 'gcse': 'gcse'}
-FILE = {'further': 'CGFURTH.CGP', 'biology': 'CGBIO.CGP', 'chemistry': 'CGCHEM.CGP', 'physics': 'CGPHYS.CGP', 'computing': 'CGCS.CGP', 'gcse': 'CGGCSE.CGP'}
+FILE = {'further': '.CGFURTH.CGP', 'biology': '.CGBIO.CGP', 'chemistry': '.CGCHEM.CGP', 'physics': '.CGPHYS.CGP', 'computing': '.CGCS.CGP', 'gcse': '.CGGCSE.CGP'}
 for k, part in PART.items():
     i = KEYS.index(k)
     r = run(PAGE, SIM_NOPART=part, SIM_SUBJ=ALL)

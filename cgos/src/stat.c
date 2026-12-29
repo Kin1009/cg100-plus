@@ -17,6 +17,7 @@
    on the right or bottom edge follows that edge, the list's columns and rows
    spread, and a graph keeps its scale and fills the larger plot. The pop_
    helpers draw on top of popups, in the popup's own centred coordinates. */
+#include "parts.h"
 #include "memory.h"
 #include "os.h"
 #include "board.h"
@@ -392,6 +393,7 @@ static void cell_colour_move(int l, int a, int b)
 
 static int menu_at;     /* the row a Tools menu opens on */
 
+static unsigned off;                    /* the next labels_menu's grey rows */
 static int labels_menu(char const *title, char const *const *l, int n, unsigned sub,
                        void (*behind)(void))
 {
@@ -399,8 +401,9 @@ static int labels_menu(char const *title, char const *const *l, int n, unsigned 
     for(int i = 0; i < n && i < 16; i++) {
         it[i].label = l[i];
         it[i].value = NULL;
-        it[i].flags = (sub & (1u << i)) ? POP_CHEVRON : 0;
+        it[i].flags = (uint16_t)(((sub & (1u << i)) ? POP_CHEVRON : 0) | ((off & (1u << i)) ? POP_OFF : 0));
     }
+    off = 0;
     int at = menu_at;
     menu_at = 0;
     return menu(title, it, n, at, behind);
@@ -2909,6 +2912,7 @@ static void key_form(int k)
         if(os_extras && stype == ST_CALC) {
             /* HOMES4: Linearise a Model (x_eqx.c) */
             static char const *const tc[2] = { "Input Descriptions", "Linearise a Model" };
+            off = solve_off() ? 2u : 0;
             int r = labels_menu("Tools", tc, 2, 0, draw_form);
             if(r == 0) descriptions();
             if(r == 1 && xq_linmodel(draw_form)) go_home = true;
