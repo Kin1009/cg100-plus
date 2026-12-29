@@ -636,6 +636,7 @@ static int home_pick(void)
     while(1) {
         if(os_leave_take()) return HOME_EXIT;       /* V210KEYS: pressed in what is closed now */
         cas_free();
+        theme_splash_hold(true);    /* the Femboy welcome line, back after anything opened over HOME */
         if(back_again()) was = -1;  /* MEMKEEP */
         if(set_full_waits && !cg_screen_on()) { link_full_back(); was = -1; }      /* V200CASIOLINK */
         if(was >= 0 && was_scroll == scroll && !OS_SLOW) cells(was);
@@ -662,6 +663,7 @@ static int home_pick(void)
         if(k < 0) {
             if(set_full_waits && !cg_screen_on()) { link_watch(false); continue; }
             if(!link_watched() || !link_watch(false)) goto wait;
+            theme_splash_hold(false);
             if(python_leave(draw_screen)) link_box(draw_screen);
             parts_files_changed();      /* (a computer may have changed the files) */
             taken_update(true);
@@ -685,6 +687,7 @@ static int home_pick(void)
             if(k == K_ALPHA) { was = sel; continue; }
         }
         if((k == K_OK || k == K_EXE) && cell_item(sel) == LINK_CELL) {
+            theme_splash_hold(false);
             if(python_leave(draw_screen)) link_run(-1);
             parts_files_changed();
             taken_update(true);
@@ -694,6 +697,7 @@ static int home_pick(void)
         }
 
         if((k == K_OK || k == K_EXE) && cell_item(sel) == CAS_CELL) {
+            theme_splash_hold(false);
             cas_app_open();
             link_watch(true);
             key_wait_release();
@@ -711,6 +715,7 @@ static int home_pick(void)
                 if(scroll == s0 && !OS_SLOW) cells(was);
                 else draw();
             }
+            theme_splash_hold(false);
             os_home_nest(true);         /* V110DAILY: HOME from any of its screens */
             catalog_solve_home = true;  /* V110MATHS1: its search lists what HOME's does, opened as from there */
             catalog_home_exit = search_lit = -1;
@@ -723,6 +728,7 @@ static int home_pick(void)
             int it = cell_item(sel);
             if(IS_SUBJ(it) || it == NOTES_CELL) {
                 catalog_home_exit = search_lit = -1;
+                theme_splash_hold(false);
                 if(it == NOTES_CELL) notes_app_open();
                 else subject_open(it - SUBJ_CELL);
                 if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;     /* V200SUBJSEARCH: its search went on everywhere */
@@ -750,6 +756,7 @@ static int home_pick(void)
             if(t == 1) k = K_CATALOG;
             else if(t == 4) k = K_HOME;
             else {
+                if(t >= 2) theme_splash_hold(false);
                 if(t == 2) onb_run();
                 if(t == 3) help_run();
                 /* (the tour's subjects and Question: other cells, the same one lit) */
@@ -770,6 +777,7 @@ static int home_pick(void)
                 keep_visible();
                 draw();
                 catalog_home_exit = search_lit = -1;
+                theme_splash_hold(false);
                 subject_open(a - APP_COUNT);
                 if(catalog_home_exit >= 0 || search_lit >= 0) goto searched;
                 link_watch(true);
@@ -791,6 +799,7 @@ static int home_pick(void)
         }
         if(k == K_SETTINGS) {
             /* V1APPS: the OS's Get Started page (Website, the calculator's ID, a QR code) */
+            theme_splash_hold(false);
             website_page();
             was = -1;
             continue;
@@ -801,6 +810,7 @@ static int home_pick(void)
                typed in Calculate's line and Calculate opens; anything else comes back here */
             /* V110SEARCH: what is picked opens over the search (Calculate too); HOME after Calculate lights it */
             search_lit = -1;
+            theme_splash_hold(false);
             os_home_nest(true);         /* V110DAILY: HOME from any of its screens (V110MERGE: and from what it opened) */
             calc_search(draw_screen);
             os_home_nest(false);
@@ -874,6 +884,7 @@ int home_run(void)
 {
     while(1) {
         int a = home_pick();
+        theme_splash_hold(false);
         if(a == PYTHON_APP || python_leave(draw_screen)) return a;
     }
 }
