@@ -248,8 +248,8 @@ v200carettest 335 0 111
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
-v200cstest 2040 0 2
 v200crashtest 72 0 9
+v200cstest 2040 0 2
 v200dimtest 2040 24 105 image
 v200disctest 1550 0 15
 v200edgestest 693 80 220 image
@@ -332,7 +332,7 @@ v210showtest 523 7 31 image
 v210unitsemutest 0 1 0 image
 v210unitstest 686 0 2
 v210usbscreensemutest 0 77 0 image
-v210usbscreenstest 49 5 1 image
+v210usbscreenstest 51 5 1 image
 v210viewtest 108 0 23
 v210whytest 1127 47 7 image
 v210workingtest 47 0 1
