@@ -87,5 +87,6 @@ int main(void)
         else return 2;
         fflush(stdout);
     }
+    free(out), free(room), free(f);
     return 0;
 }
