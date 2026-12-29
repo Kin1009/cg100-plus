@@ -190,6 +190,7 @@ static int own_rows(unsigned c, uint32_t r[18])
     for(int i = 0; i < own_mark[mk].n; i++) r[own_letter[c].y + i] |= (uint32_t)own_mark[mk].bits[i] << 8 >> x;
     return own_mark[mk].w > 1 && x + mw + 1 > w ? x + mw + 1 : w;
 }
+int os_own_rows(unsigned c, uint32_t r[18]) { return own_rows(c, r); }        /* (math2d.c) */
 /* (not a part of run(), which draws every letter there is: with this in it each took longer) */
 static __attribute__((noinline)) int own_char(int x, int y, unsigned c, uint16_t color, int draw)
 {

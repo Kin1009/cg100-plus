@@ -151,6 +151,8 @@ int cudb_runs(char const *s, int n, bool sheet, cudb_run_t *out, int max);
    (cudb.c then draws the text). Builds with math2d (cudb.c). */
 struct expr;
 struct expr *cudb_math(char const *s, int n);
+/* EACT4: what reads it instead of the line form (eActivity's note lines: latex_expr); NULL: the line form */
+extern struct expr *(*cudb_math_as)(char const *s, int n);
 
 /* V210NOTES: a subject's note on this page (docs/NOTES.md). text: malloc'd, given back here; its lines for other boards are gone already.
    at: the byte to open at, or -1: where p says it was left. A link's target ("form:Half-Life"), "HOME", "find" (CATALOG: the search over all of them), or NULL: BACK */

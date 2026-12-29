@@ -883,7 +883,7 @@ static void line_atoms(int at, int n, bool sheet, int kind)
         int s = at + runs[r].at, e = s + runs[r].len;
         if(!in) nt.group = nt.on && runs[r].kind == RUN_BOLD && !heading && kind != ML_LINK && all < 250 ? ++groups : 0;
         if(runs[r].kind == RUN_MATH) {
-            expr_t *x = runs[r].len <= CUDB_MATH_MAX ? cudb_math(nb + s, runs[r].len) : NULL;
+            expr_t *x = cudb_math(nb + s, runs[r].len);
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 if(nt.on) m2_set_small(x);
@@ -1020,7 +1020,7 @@ static bool note_layout(bool sheet, bool cut)
             int a0 = natoms, end = e;
             while(end > at && nb[end - 1] != '$') end--;
             int s = at + body, len = end - 2 - s;
-            expr_t *x = len > 0 && len <= CUDB_MATH_MAX ? cudb_math(nb + s, len) : NULL;
+            expr_t *x = cudb_math(nb + s, len);
             if(x && grow((void **)&maths, &cap_maths, nmaths, sizeof *maths)) {
                 int w, up, down;
                 m2_measure(x, &w, &up, &down);
@@ -2715,8 +2715,10 @@ static expr_t *seq(mp_t *p, char stop)
     return e;
 }
 
+expr_t *(*cudb_math_as)(char const *s, int n);
 expr_t *cudb_math(char const *s, int n)
 {
+    if(cudb_math_as) return cudb_math_as(s, n);
     if(n <= 0 || n > CUDB_MATH_MAX) return NULL;
     mp_t p = { s, s + n, 0, false };
     expr_t *e = seq(&p, 0);
@@ -2752,6 +2754,7 @@ int cudb_chars(void)
 }
 /* V210NSEARCH: sim --cudb-math: each line of stdin, a formula as between $ signs, as it is drawn: what stands over, in and under what
    in { }, a letter past ASCII as <its code>; "?" when it can't be read (tests/v210notestest.py) */
+static FILE *mt;
 static void math_tree(expr_t const *e)
 {
     static char const *const name[] = { [IT_FRAC] = "frac", [IT_SQRT] = "sqrt", [IT_NROOT] = "root", [IT_POW] = "^", [IT_LOGB] = "log", [IT_POWB] = "powb",
@@ -2760,16 +2763,22 @@ static void math_tree(expr_t const *e)
     for(int i = 0; e && i < e->n; i++) {
         item_t const *it = &e->it[i];
         if(it->kind == IT_CHAR) {
-            if(m2_opens(it->code) && it->code != '(' && it->code != '[') printf("%s(", it->code == TOK_SIN ? "sin" : it->code == TOK_COS ? "cos" : it->code == TOK_TAN ? "tan" : it->code == TOK_LN ? "ln" : it->code == TOK_LOG ? "log" : "arc");
-            else if(it->code >= ' ' && it->code < 0x7f) putchar(it->code);
-            else if(it->code == 0x90) putchar('x');
-            else printf("<%x>", it->code);
+            if(m2_opens(it->code) && it->code != '(' && it->code != '[') fprintf(mt, "%s(", it->code == TOK_SIN ? "sin" : it->code == TOK_COS ? "cos" : it->code == TOK_TAN ? "tan" : it->code == TOK_LN ? "ln" : it->code == TOK_LOG ? "log" : "arc");
+            else if(it->code >= ' ' && it->code < 0x7f) fputc(it->code, mt);
+            else if(it->code == 0x90) fputc('x', mt);
+            else fprintf(mt, "<%x>", it->code);
             continue;
         }
         expr_t const *const s[4] = { it->a, it->b, it->c, it->d };
-        fputs(it->kind == IT_NOTE ? over[it->code] : name[it->kind], stdout);
-        for(int k = 0; k < 4; k++) if(s[k]) { putchar('{'); math_tree(s[k]); putchar('}'); }
+        fputs(it->kind == IT_NOTE ? over[it->code] : it->kind == IT_SUM && it->code == 1 ? "prod" : name[it->kind], mt);
+        for(int k = 0; k < 4; k++) if(s[k]) { fputc('{', mt); math_tree(s[k]); fputc('}', mt); }
     }
+}
+void math_tree_out(expr_t const *e, char *o, int size)      /* (latex.c) */
+{
+    mt = fmemopen(o, (size_t)size, "w");
+    math_tree(e);
+    fclose(mt);
 }
 int cudb_math_cli(void)
 {
@@ -2778,6 +2787,7 @@ int cudb_math_cli(void)
     while(fgets(in, sizeof in, stdin)) {
         expr_t *e = cudb_math(in, (int)strcspn(in, "\n"));
         if(!e) { puts("?"); continue; }
+        mt = stdout;
         math_tree(e);
         for(int small = 0; small < 2; small++) {        /* (then the signs it has no picture for: on a line of its own, and small) */
             m2_blank = 0;
