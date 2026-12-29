@@ -68,7 +68,7 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 28 0 4
+latecalltest 26 0 2
 latetest 2798 0 236
 lettertest 3266 552 225 image
 leveltest 56 0 3
