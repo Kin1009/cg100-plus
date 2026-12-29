@@ -150,6 +150,7 @@ static sdef_t const defs[SI_COUNT] = {
     [SI_BACKPIC]    = { "Background", NULL, T_TOG },         /* BACKPIC: a row of its own (sysapp.c) */
     [SI_BEHIND]     = { "Behind Menus", "Automatic\nCasio\nDarken\nDarken More", T_LIST },     /* V200DIM */
     [SI_KEYREP]     = { "Key Repeat", NULL, T_TOG },     /* V200CATBACK */
+    [SI_TOPBAR]     = { "Top Bar", "Auto-Hide\nSee-Through\nCasio", T_LIST },
 };
 
 /* Each app's list, Casio's order (OS 02.20 frames) */
@@ -910,6 +911,7 @@ static srow_t const sys_rows[] = {
     { "Theme", "Display Settings", "themes colour colours color colors dark light look appearance oled black night amoled custom personalise", W_CG, SP_DISPLAY, SI_THEME },
     { "Background", "Display Settings", "wallpaper picture photo image png bmp behind strength", W_CG, SP_DISPLAY, SI_BACKPIC },     /* BACKPIC */
     { "Full Screen", "Display Settings", "fullscreen border bigger frame", W_CG, SP_DISPLAY, CG_FULL },
+    { "Top Bar", "Display Settings", "status bar translucent transparent see through retract hide solid", W_CG, SP_DISPLAY, SI_TOPBAR },
     { "Power-off", "Display Settings", "power off poweroff animation animations effect effects screen shutdown boot", W_CG, SP_DISPLAY, SI_OFFANIM },
     { "Power Mode", "Power Properties", "speed fast faster slow slower battery saver clock performance", W_CG, SP_POWER, 2 },
     { "Start in CG100+", "Power Properties", "startup autostart launch boot", W_CG, SP_POWER, 3 },

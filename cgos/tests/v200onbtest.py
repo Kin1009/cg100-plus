@@ -94,7 +94,7 @@ NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a n
        'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet',
        'SI_OSSAVE': 'no setting: what is still to be saved'}
 NOT.update({n: "My Subjects, the tour's own page" for n in SI if re.fullmatch(r'SI_SUBJ\d*', n)})
-NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
+NOT_ROWS = {'Background': 'as SI_BACKPIC', 'Picture Level': 'as SI_BACKPIC', 'CAS (Experimental)': 'as SI_CASHOME', 'Notes on HOME': 'as SI_NOTESHOME', 'Backlight Level': "Casio's own row", 'Top Bar': 'a look of Display Settings, on by itself', 'Cursor': 'its three rows are, themselves', 'My Subjects': 'the tour asks it on a page of its own', 'Welcome Tour': 'it is the tour',
             'Open Help': 'a page, there once CG100+ Help is on', 'Level': 'only there once it does something', 'Style': 'on the page the Power-off row opens', 'Effect': 'on the page the Power-off row opens'}
 
 if 'table' in PARTS:
