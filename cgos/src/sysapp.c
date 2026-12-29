@@ -764,7 +764,6 @@ static struct { int x, y; char const *s; } const licence_lines[] = {
     { 8, 136, "and gint-cu, both on branch v1giac:" },
     { 22, 153, "github.com/PointOfPressure/khicas-cg100" },
     { 22, 170, "github.com/PointOfPressure/gint-cu" },
-    { 8, 191, "Smooth Text: Inter, (C) The Inter Project, SIL OFL 1.1" },      /* V200FONT */
 };
 static void draw_licence(void)
 {
@@ -1253,7 +1252,7 @@ static cgrow_t const cg_all[] = {
     { "Start-up", PG_DISPLAY, CK_LIST, SI_STARTANIM, TG(TG_LOOK, 4), "What you see when it switches on" },          /* V200ANIM */
     /* V110FILES: bigger letters in lists and menus (popup.c), graph colours apart for colour-blind eyes (theme.c) */
     { "Large Text", PG_DISPLAY, CK_TOG, SI_LARGETEXT, TG(TG_READ, 4), "Lists in these letters" },
-    { "Smooth Text", PG_DISPLAY, CK_TOG, SI_SMOOTHTEXT, TG(TG_READ, 3), "Notes in these letters" },       /* V200FONT (readtext.h) */
+    { "Text Size", PG_DISPLAY, CK_LIST, SI_TEXTSIZE, TG(TG_READ, 3), "Notes in these letters" },       /* V200FONT (readtext.h) */
     { "Colour-blind Safe", PG_DISPLAY, CK_TOG, SI_GRAPHCOL, TG(TG_READ, 5), "Graphs in these colours" },
     { "Graph Lines", PG_DISPLAY, CK_LIST, SI_LINES, TG(TG_EXTRA, 3), "Curves drawn like this" },           /* V200SMOOTH (lines.h) */
     { "Behind Menus", PG_DISPLAY, CK_LIST, SI_BEHIND, TG(TG_LOOK, 5), "The screen behind an open menu" },         /* V200DIM (theme.h) */
@@ -1312,6 +1311,7 @@ static uint8_t const style_order[ST_COUNT] = { ST_CG, ST_SCREEN, ST_THEME, ST_MI
 static char const *const fx_names[FX_COUNT] = { "CRT", "Fade", "Shutter", "Dissolve", "Glitch", "Rings" };
 static char const *const anim_names[ANIM_STYLES] = { "Off", "Slide", "Fade", "Zoom", "Push", "CRT" };
 static char const *const speed_names[3] = { "Fast", "Normal", "Relaxed" };
+static char const *const size_names[RT_SIZES] = { "Small", "Normal", "Large" };
 static char const *const line_names[2] = { "Smooth", "Casio" };
 static char const *const behind_names[BM_STYLES] = { "Automatic", "Casio", "Darken", "Darken More" };
 static char const *const start_names[SU_COUNT] = { "Your Screen", "CG100+", "Fade", "CRT", "Your Own" };   /* V200CARET: was "None": the screen you left, at once */
@@ -1331,7 +1331,7 @@ static cglist_t const cg_lists[] = {
     { SI_OFFANIM, ST_COUNT, style_names, "Power-off Style:" }, { SI_OFFFX, FX_COUNT, fx_names, "Power-off Effect:" },
     { SI_MENUANIM, ANIM_STYLES, anim_names, "Opening Animations:" }, { SI_ANIMSPEED, 3, speed_names, "Animation Speed:" },
     { SI_STARTANIM, SU_COUNT, start_names, "Start-up Animation:" }, { SI_LEVEL, 2, level_names, "Level:" },
-    { SI_LINES, 2, line_names, "Graph Lines:" },
+    { SI_LINES, 2, line_names, "Graph Lines:" }, { SI_TEXTSIZE, RT_SIZES, size_names, "Text Size:" },
     { SI_CARET, CARET_SPEEDS, caret_names, "Smooth Cursor:" }, { SI_CARETBLINK, BLINK_COUNT, blink_names, "Blink:" }, { SI_CARETSHAPE, SHAPE_COUNT, shape_names, "Shape:" },
     { SI_BEHIND, BM_STYLES, behind_names, "Behind Menus:" }, { SI_POWERMODE, 3, sys_pm_names, "Power Mode:" },
 };
@@ -1456,10 +1456,10 @@ static void tour_foot(cgrow_t const *r)
     char const *s = r->hint;
     onb_group_keys();
     if(!s) return;
-    if(it == SI_SMOOTHTEXT) {
+    if(it == SI_TEXTSIZE) {
         rt_page();
         int const w = rt_text(x, y, c, TR(s), false);
-        if(rt_smooth()) rt_text(x + w, y, c, TR(" (size: + and -)"), false);
+        if(rt_sized()) rt_text(x + w, y, c, TR(" (size: + and -)"), false);
         rt_sign();
         return;
     }
@@ -1604,7 +1604,7 @@ static os_next_t cg_page(int page, int item)
             continue;
         }
         cgrow_t const *r = cg_rows[cg_sel];
-        if(page >= PG_TOUR && r->item == SI_SMOOTHTEXT) rt_key(k);      /* V200ONB: as on the pages it is for */
+        if(page >= PG_TOUR && r->item == SI_TEXTSIZE) rt_key(k);      /* V200ONB: as on the pages it is for */
         if(k != K_OK && k != K_EXE && k != K_RIGHT) continue;
         if(r->kind == CK_PAGE) {
             int const top = cg_top;

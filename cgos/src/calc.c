@@ -806,7 +806,7 @@ void working_view(expr_t const *q, expr_t *const *work, int nwork)
     }
     bool const notes = working_notes;       /* V200FONT */
     working_notes = false;
-    if(notes) { rt_page(); wv_read = rt_smooth(); }
+    if(notes) { rt_page(); wv_read = rt_sized(); }
     wv_rows = L;
     wv_v.title = title;
     wv_v.top = wv_v.hx = 0;

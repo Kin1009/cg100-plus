@@ -108,7 +108,6 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGPYTHON.CGP | Python | 203 | | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 124 | | | no | yes |
 | CGPROB.CGP | Prob Sim | 33 | | | no | yes |
-| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 123 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental, off by default) | 40 | | | no | yes |
 | CGCAS.CGP | CAS (experimental, off by default) | 89 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGTEST.CGP | Self-test (System > Version > TOOLS) | 15 | | | no | yes |
@@ -169,3 +168,4 @@ are still in the language, and choosing it in System > Language says which file 
   they are of another version), as before.
 - Room: from the giac build it needs none more: 7.5 MB before and after.
 - 26 Dec 07:00 (v200font): CGFONT.CGP is new, no subject's, ticked by default. Without it those pages are in Casio's letters. The format did not change.
+- 29 Dec (casiofont): CGFONT.CGP is gone: those pages are always in CASIO's letters, which are in the calculator. One left from before is not opened and can be deleted. The format did not change.

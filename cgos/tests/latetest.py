@@ -247,7 +247,7 @@ try:
     # keys from HOME, and the packs they need; ('a', 'b'): b after the next start
     WAYS = [('', set()), ('1 1 PLUS 2 EXE', None), ('SETTINGS', None), ('CATALOG', None), (W('MASS'), SEARCH), (W('MASS') + ' OK', SEARCH),
             (W('NORMAL') + ' OK', SEARCH), ('SQRT', set()), ('UP LEFT OK', None), (CHEM, SEARCH | {'chem'}),
-            (BIO + ' OK OK', SEARCH | {'bio'}), (CSCI + ' OK', SEARCH | {'cs'}), (CSCI + ' OK OK TOOLS OK UP OK', SEARCH | {'cs'}), (W('EIGENVALUES') + ' OK', SEARCH | {'furth', 'solve'}), (W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc', 'rfn'}), ('0 ' + W('KRUSKAL')[8:] + ' OK', None), (W('SELF TEST') + ' OK', SEARCH | {'test'}), ('0 ' + W('DECISION')[8:] + ' UP OK OK OK', None), (W('FLOATING') + ' OK', None), ('XTT TOOLS OK', None), ('2 TOOLS', None), ('2 TOOLS 1 1 2 0 EXE NEXTTAB', None),
+            (BIO + ' OK OK', SEARCH | {'bio'}), (CSCI + ' OK', SEARCH | {'cs'}), (CSCI + ' OK OK TOOLS OK UP OK', SEARCH | {'cs'}), (W('EIGENVALUES') + ' OK', SEARCH | {'furth', 'solve'}), (W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc'}), ('0 ' + W('KRUSKAL')[8:] + ' OK', None), (W('SELF TEST') + ' OK', SEARCH | {'test'}), ('0 ' + W('DECISION')[8:] + ' UP OK OK OK', None), (W('FLOATING') + ' OK', None), ('XTT TOOLS OK', None), ('2 TOOLS', None), ('2 TOOLS 1 1 2 0 EXE NEXTTAB', None),
             ('POW', set()), ('POW CATALOG', set()), ('POW NEXTTAB 2 POW 1 0 EXE', {'pyplus'}), ('1 CATALOG', {'catalog'}), ('1 CATALOG 1 OK', {'catalog'})]
     WAYS += [('HOME ' + k + e, None) for k in ('0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'XTT', 'FRAC', 'SQUARE', 'EXP', 'COMMA', 'SIN', 'COS')
              for e in ('', ' OK', ' TOOLS', ' TOOLS OK', ' TOOLS DOWN DOWN OK', ' CATALOG', ' VARIABLE', ' OK 2 EXE 3 EXE')]
@@ -257,9 +257,6 @@ try:
         for lang in ('fr', 'it'): jobs.append((k, None, {'SIM_LANG': lang}))
         for then in ('', 'HOME', '1 1 PLUS 2 EXE', 'SQRT', 'SHIFT BACK'): jobs.append(((k + ' PAUSE=3000', then), None, {}))
     # Menu Numbers on (V200MENUNUM): the badges are drawn, and a row opened, from the menus that are in packs too
-    # the reading letters (V200FONT): each size when it is asked for, over a subject's page, a note and Help
-    for keys, need in ((W('KRUSKAL') + ' OK TOOLS OK UP OK', SEARCH | {'cs', 'disc'}), (BIO + ' OK OK TOOLS OK', SEARCH | {'bio'})):
-        jobs += [(keys + ' ' + k, need | {'rfn', p}, {}) for k, p in (('PLUS', 'rfl'), ('MINUS', 'rfs'), ('PLUS MINUS DOWN', 'rfl'))]
     jobs += [(k, None, {'SIM_MENUNUM': '1'}) for k in ('2 3', '3 DOWN 2', CHEM + ' 3', CSCI + ' 2', BIO + ' ALPHA SIN')]
     # CAS (Experimental) and its documents, off by default
     CAS = 'SHIFT CATALOG SQRT XTT MUL OK'

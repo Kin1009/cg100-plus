@@ -283,7 +283,7 @@ if want('pages'):
     for q in ('CURSOR', 'CARET', 'SMOOTH', 'TYPING'):
         t = rows(run('CATALOG ' + ' '.join(LET[c] for c in q), **SV))
         check('search "%s"' % q.lower(), any('Smooth Cursor' in x for x in t), t)
-    r = run('CATALOG ' + ' '.join(LET[c] for c in 'SMOOTH') + ' DOWN OK', **SV)       # (V200FONT: Smooth Text is first)
+    r = run('CATALOG ' + ' '.join(LET[c] for c in 'SMOOTH') + ' OK', **SV)
     check('... OK opens it', 'Smooth Cursor' in rows(r) or 'Medium' in rows(r), rows(r))
     # Battery Saver: no glide, Casio's blink, but Solid stays
     s2 = tempfile.mkdtemp()
