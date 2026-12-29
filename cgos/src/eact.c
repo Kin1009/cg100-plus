@@ -1738,7 +1738,7 @@ static void rich_edit(int at)
     ted_more = note_more(b, n);
     keypad_mod_lock(false);
     os_mod_own = false;
-    if(ted_part(kind >= NL_FORMULA && kind <= NL_LEARN ? "LaTeX" : kind >= 0 ? "Text and LaTeX" : *b == '|' ? "Table" : b[3] == 'c' ? "Code" : "Drawing", &b, &n, at, rich_keep)) leave_home = true;
+    if(ted_part(TR(kind >= NL_FORMULA && kind <= NL_LEARN ? "LaTeX" : kind >= 0 ? "Text and LaTeX" : *b == '|' ? "Table" : b[3] == 'c' ? "Code" : "Drawing"), &b, &n, at, rich_keep)) leave_home = true;
     ted_more = NULL;
     os_mod_own = true;
     vars_app_hook(page_idle);
