@@ -93,3 +93,10 @@ CG100_SIM=$PWD/cgos/sim/build/sim python3.13 "~/Desktop/how to do CG100+ by Clau
 - A black box on a page that isn't a selected row. The theme may take it for one. `theme.h` has functions for these cases.
 - Looking only at the simulator in Light.
 - Believing the simulator completely. On the calculator, a themed screen sends only the rows that changed. A popup that left old bits behind was seen on the real calculator, and never in the simulator.
+
+## The bar of tabs at the bottom (29 December 2026)
+
+- The theme finds the lit tab by its pixels: the longest white run on the bar's second row (`frame_bars` in `theme.c`). Vietnamese letters with a mark on a mark (ẩ, ế) reach the third row, so it must not look lower.
+- A bar with long words can be less than half black. It is then coloured as part of the page and the wrong tab looks lit. Draw bars with `os_tabs`, `os_strip_rows`, `eq_tab_bar` or `conic_tabs`, which call `theme_tabbar()`. Never draw one by hand with white gaps, as E-CON5 did.
+- Other words on Casio's bar: `conic_tab_words(lit, "A", "B")`.
+- After any change to a bar or its words, run `tabcolourtest.py` and look at the page **in Vietnamese and in a dark theme**. English in Light shows none of these faults.
