@@ -23,6 +23,7 @@
    keeps its scales: it stays centred sideways, its x axis keeps its height
    above the bottom edge, and it goes on to the sides, up to row 72 and down
    to the tab bar (or the bottom edge), showing more of the plane. */
+#include "parts.h"
 #include "os.h"
 #include "theme.h"
 #include "lines.h"
@@ -302,7 +303,7 @@ static void draw_select(void)
         if(s) { bar(0, y, x1, y + 47, OS_BLACK); theme_sel_rect(FR_X, FR_Y + y, FR_X + x1, FR_Y + y + 47); }
         menu_number(y, 48, i, s);
         if(i >= D_COUNT) {
-            put_text(MENU_X, y + 15, OSF_MENU, s ? OS_WHITE : OS_BLACK, xq_dist_name(i - D_COUNT));
+            put_text(MENU_X, y + 15, OSF_MENU, solve_off() ? OS_OFF_INK(s) : s ? OS_WHITE : OS_BLACK, xq_dist_name(i - D_COUNT));
             xq_dist_icon(i - D_COUNT, at_right(304), y, s);
             continue;
         }
@@ -1722,6 +1723,7 @@ static void key_setup(int k)
         if(os_extras && (dsel == D_BINOMIAL || dsel == D_GEOMETRIC)) {
             tl[nt] = (popitem_t){ "Least n", NULL, 0 }; il = nt++;
             tl[nt++] = (popitem_t){ "r-th Success", NULL, 0 };
+            if(solve_off()) tl[il].flags = tl[il + 1].flags = POP_OFF;
         }
         if(ns > 2) { tl[nt] = own[2]; ia = nt++; }
         int r = menu("Tools", tl, nt, 0, behind_setup);

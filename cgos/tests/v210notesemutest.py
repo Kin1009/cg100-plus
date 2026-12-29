@@ -27,14 +27,14 @@ A.build()
 D = A.WORK + '/packs'
 os.makedirs(D, exist_ok=True)
 with contextlib.redirect_stdout(io.StringIO()): notes.build(D, [os.path.join(HERE, '..', 'notes')], False)
-P = D + '/CGNPHYS.CGP'
+P = D + '/.CGNPHYS.CGP'
 b = bytearray(open(P, 'rb').read())
 b[-9] ^= 0x41
 open(D + '/bad.cgp', 'wb').write(b)
 open(D + '/s.txt', 'w').write('CG100+ subjects 1\nmaths=aqa\nphysics\n')
 OPTS = {'full': 1, 'CASHOME': 1, 'STARTANIM': 0, 'MENUANIM': 0}
 SUBJ = ((D + '/s.txt', 'CGSUBJ.TXT'),)
-none, there, bad = [A.installed(n, OPTS, files=SUBJ + f) for n, f in (('none', ()), ('there', ((P, 'CGNPHYS.CGP'),)), ('bad', ((D + '/bad.cgp', 'CGNPHYS.CGP'),)))]
+none, there, bad = [A.installed(n, OPTS, files=SUBJ + f) for n, f in (('none', ()), ('there', ((P, '.CGNPHYS.CGP'),)), ('bad', ((D + '/bad.cgp', '.CGNPHYS.CGP'),)))]
 LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
 T = lambda w: ' '.join(LET[c] for c in w)
 keys = lambda s, w=700: [x for k in s.split() for x in ('press=' + k, 'wait=%d' % w)]

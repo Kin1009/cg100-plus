@@ -11,8 +11,26 @@
 #include "theme.h"
 #include "python.h"
 #include <stdio.h>
+#include "cg.h"
 #include <stdlib.h>
 #include <string.h>
+
+char const *part_path(char const *file, char const *mark)
+{
+    uint8_t h[24];
+    char const *there = NULL;
+    for(int i = 0; i < 2; i++) {
+        if(file_read_part(file + i, 0, h, sizeof h) != (int)sizeof h) continue;      /* (i = 1: past the dot) */
+        if(!memcmp(h + 16, mark, 8)) return file + i;
+        if(!there) there = file + i;
+    }
+    return there ? there : file;
+}
+bool solve_off(void)
+{
+    extern bool os_extras;
+    return os_extras && !PART_THERE(solve);
+}
 
 char const *part_why(int why)
 {
@@ -347,13 +365,14 @@ static int open_part(int i)
     }
     if(!raw) { ELOG(elog_part, q->file, q->name, PART_MEMORY, 0, (int)most, 0, 0); return PART_MEMORY; }
     uint8_t *mem = io ? q->pack->ram : cg_codemap_place(q->pack->ram, raw), *z = mem + at;
+    char const *const file = part_path(q->file, part_set + 6);
     int const step = io ? IO : READ_PIECE;
     /* the sum the add-in was linked with says whether it will do; what the file says it is, only why it won't */
     /* V200CATBACK: in pieces: no key is seen while the OS reads, and one tapped in the middle of a long read would be lost */
     int why = PART_OK, n = 0;
     uint32_t got_sum = 0;
     while(n < q->zlen) {
-        int got = file_read_part(q->file, q->at + n, io ? io : z + n, q->zlen - n < step ? q->zlen - n : step);
+        int got = file_read_part(file, q->at + n, io ? io : z + n, q->zlen - n < step ? q->zlen - n : step);
         if(got <= 0) { if(!n) n = got; break; }
         if(io) memcpy(z + n, io, (size_t)got);
         n += got;
@@ -361,7 +380,7 @@ static int open_part(int i)
     if(n != q->zlen || (got_sum = sum(z, n)) != q->sum) {
         /* (V210PARTERR: nothing read, but its first bytes are there: cut off before this block, not "not installed") */
         uint8_t *head = io ? io : mem;
-        int h = file_read_part(q->file, 0, head, HEAD);
+        int h = file_read_part(file, 0, head, HEAD);
         why = n < 0 && h < 0 ? PART_MISSING : h == HEAD && !memcmp(head, "CGPARTS\1", 8) && memcmp(head + 16, part_set + 6, 8) ? PART_OTHER : PART_DAMAGED;
     }
     else if(unlz(mem, z, n) != q->len) why = PART_DAMAGED;
@@ -462,25 +481,32 @@ void parts_look_again(void)
     memset(part_failed, 0, sizeof part_failed);
     giac_look_again();
 }
+static bool part_is(char const *name, char const *file) { return !strcmp(name, file) || !strcmp(name, file + 1); }
 /* One search of storage for all of them (V210NOTES: and for the subjects' notes, which are asked for again when giac's is) */
 static uint8_t notes_seen;                      /* a bit each; NSJ's: looked */
 static void look(void)
 {
-    enum { FILES = PARTS_MAX + 24 };            /* (the languages' too) */
+    enum { FILES = 2 * PARTS_MAX + 40 };        /* (the languages' too, and both names of each) */
     file_find_t *f = malloc(FILES * sizeof *f);
     cg_file_watch = GIAC_PART_FILE;             /* (from now on) */
-    int n = f ? file_find("CG*.CGP", f, FILES) : -1;
+    int n = f ? file_find("*.CGP", f, FILES) : -1;
     for(int k = -1; k < 0 || (k < PARTS_MAX && part_list[k].pack); k++) {
         uint8_t *seen = k < 0 ? &giac_seen : &part_seen[k];
         if(*seen == 1) continue;
         *seen = n < 0 ? 1 : 2;                  /* (no memory to look: as if it is, and opening it says) */
-        for(int j = 0; j < n; j++) if(!strcmp(f[j].name, k < 0 ? GIAC_PART_FILE : part_list[k].file)) *seen = 1;
+        for(int j = 0; j < n; j++) if(part_is(f[j].name, k < 0 ? GIAC_PART_FILE : part_list[k].file)) *seen = 1;
     }
     notes_seen = 1 << NSJ;
-    for(int j = 0; j < n; j++) for(int s = 0; s < NSJ; s++) if(!strcmp(f[j].name, notes_file[s])) notes_seen |= (uint8_t)(1 << s);
+    for(int j = 0; j < n; j++) for(int s = 0; s < NSJ; s++) if(part_is(f[j].name, notes_file[s])) notes_seen |= (uint8_t)(1 << s);
     free(f);
 }
 uint32_t notes_files(void) { if(!notes_seen) look(); return notes_seen; }
+void parts_files_changed(void)
+{
+    memset(part_seen, 0, sizeof part_seen);
+    memset(part_failed, 0, sizeof part_failed);
+    giac_file_again();
+}
 bool part_there_(late_t const *p, char const *name)
 {
     (void)name;
@@ -507,6 +533,7 @@ bool part_uses(late_t const *p, int more) { return late_test_uses(p, more); }
 bool part_uses(late_t const *p, int more) { (void)p; (void)more; return false; }
 #endif
 void parts_look_again(void) { }
+void parts_files_changed(void) { }
 uint32_t notes_files(void)                      /* SIM_NOTES: the folder they are in */
 {
 #ifdef M2_HOST
