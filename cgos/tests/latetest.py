@@ -285,7 +285,7 @@ try:
     jobs += [(k, None, {'SIM_MENUNUM': '1'}) for k in ('2 3', '3 DOWN 2', CHEM + ' 3', CSCI + ' 2', BIO + ' ALPHA SIN')]
     # CAS (Experimental) and its documents, off by default
     CAS = 'SHIFT CATALOG SQRT XTT MUL OK'
-    jobs += [(k, None, {'SIM_CASHOME': '1'}) for k in (CAS, CAS + ' XTT SQUARE MINUS 1 EXE', CAS + ' CATALOG', 'SQRT DOWN DOWN OK TOOLS 4')]
+    jobs += [(k, None, {'SIM_CASHOME': '1'}) for k in (CAS, CAS + ' XTT SQUARE MINUS 1 EXE', CAS + ' CATALOG', 'CATALOG 7 MINUS OK TOOLS 4')]
     def pair(j):
         runs = j[0] if isinstance(j[0], tuple) else (j[0],)
         return shot('../sim/build/sim', runs, **j[2]), shot(tmp + '/sim', runs, **j[2])
@@ -316,7 +316,7 @@ try:
     C = ['2 OK OK 1 EXE 2 EXE 3 EXE 4 EXE 5 EXE 6 EXE NEXTTAB', '2 DOWN OK OK 1 EXE 2 EXE 1 EXE NEXTTAB', '3 OK 1 EXE 2 EXE 1 EXE', '4 1 EXE 2 EXE 5 EXE NEXTTAB OK', '5 XTT SQUARE EXE NEXTTAB', '5 XTT SQUARE EXE TOOLS',
          '6 OK 1 EXE 2 EXE', '7 1 EXE NEXTTAB', '8 OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', '9 OK 1 EXE 2 EXE NEXTTAB', 'XTT OK XTT SQUARE EXE NEXTTAB', 'FRAC 1 EXE 2 EXE TOOLS', 'SQRT OK 1', 'SQRT DOWN OK', 'SQRT DOWN DOWN DOWN OK OK',
          'SIN OK OK OK', '1 SHIFT SQUARE 1 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
-    EXPER = (W('CAS') + ' OK', 'SQRT DOWN DOWN OK TOOLS 4')
+    EXPER = (W('CAS') + ' OK', 'CATALOG 7 MINUS OK TOOLS 4')
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]

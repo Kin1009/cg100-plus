@@ -341,22 +341,26 @@ if part('off'):
     OS, TIME = {'import os', 'from os import *', 'os.', 'chdir()', 'getcwd()', 'listdir()', 'makedirs()', 'mkdir()', 'remove()', 'rename(,)', 'replace(,)', 'rmdir()', 'stat()', 'walk()'}, \
                {'import time', 'from time import *', 'time.', 'time()', 'localtime()', 'strftime()', 'asctime()', 'ctime()', 'monotonic()', 'perf_counter()', 'sleep()', 'sleep_ms()', 'ticks_ms()', 'ticks_diff(,)'}
     FILE = {'open(,)', 'with open:', '.close()', '.read()', '.readline()', '.readlines()', '.write()'}
-    o, t = words('CATALOG 7', 15), words('CATALOG 8', 8)
+    o, t = words('CATALOG 7', 24), words('CATALOG 8', 16)
     check('on: os has its words and open()\'s', OS | FILE <= o and not o & TIME, o)
     check('on: time has its words only', TIME <= t and not t & (OS | FILE), t)
     for i, n in enumerate(('Built-in', 'math', 'random', 'matplotlib.pyplot', 'turtle', 'casioplot', 'Symbol'), 1):
-        a, b = (re.findall(r'TEXT 6\d \d+ (\S.*)\n', Run('', plus=p, keys=('CATALOG UP UP OK' if p and n == 'Symbol' else 'CATALOG %d' % i) + ' DOWN' * 170).log) for p in (False, True))    # (the + has Symbol at the bottom)
+        a, b = (re.findall(r'TEXT 6\d \d+ (\S.*)\n', Run('', plus=p, keys=('CATALOG UP UP OK' if p and n == 'Symbol' else 'CATALOG %d' % i) + ' DOWN' * 170).log.split('KEY OK' if p and n == 'Symbol' else 'KEY %d' % i)[-1]) for p in (False, True))    # (the + has Symbol at the bottom: the list it is chosen from is not counted)
         more = set(MODS.get(n.upper(), []))
         a, b = [list(dict.fromkeys(re.sub(r'(matplotlib\.pyplot impo).*', r'\1', w) for w in l)) for l in (a, b)]     # (Casio's one cut word: V210GLIDE's cut is a letter longer)
         check('on: %s is as with the + off%s' % (n, ', and what 1.29 has more' if more else ''), [x for x in b if x not in more or x in a] == a and set(b) - set(a) == more - set(a) and len(set(a)) > 5, set(a) ^ set(b))
     #    each word of the lists is one its module has (a .word: something the module makes)
     q = 'import kandinsky,ion,array,binascii,cmath,collections,datetime,errno,fractions,functools,gc,heapq,io,itertools,json,re,statistics,string,struct,sys,os,time,math,random\nD=datetime.datetime(2026,1,2)\nT=[open("out.txt","w"),io.StringIO(),D,D-D,collections.deque([],3),fractions.Fraction(1,2),re.match("a","a"),statistics.NormalDist()]\nbad=[]\n'
-    for m, ws in MODS.items():
-        for w in ws:
-            w = w.split('(')[0]
-            q += ('if not any([hasattr(t,"%s") for t in T]): bad.append("%s")\n' % (w[1:], w) if w[0] == '.' else '%s\n' % w if w == 'open' else 'try: %s.%s\nexcept AttributeError: bad.append("%s.%s")\n' % (m.lower(), w, m, w))
-    r = Run(q + 'T[0].write("bad:"+" ".join(bad))\n')
-    check('on: the modules have the words of their lists', r.out == 'bad:', r.out or r.log[-400:])
+    head, got = q, []
+    for part_ in range(3):                  # (a script may not be longer than Casio's limit)
+        q = head
+        for m, ws in list(MODS.items())[part_::3]:
+            for w in ws:
+                w = w.split('(')[0]
+                q += ('if not any([hasattr(t,"%s") for t in T]): bad.append("%s")\n' % (w[1:], w) if w[0] == '.' else '%s\n' % w if w == 'open' else 'try: %s.%s\nexcept AttributeError: bad.append("%s.%s")\n' % (m.lower(), w, m, w))
+        r = Run(q + 'T[0].write("bad:"+" ".join(bad))\n')
+        got.append(r.out or r.log[-400:])
+    check('on: the modules have the words of their lists', got == ['bad:'] * 3, got)
     # ... and a word goes into the Editor whole
     r = Run('', keys='ALPHA ALPHA CATALOG 8 OK TOOLS 2 3')
     check('on: a word goes into the script', b'import *' in r.tree['module.py'] or len(r.tree['module.py']) > 2, r.tree)

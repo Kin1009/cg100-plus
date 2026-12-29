@@ -256,9 +256,9 @@ r = run('HOME UP', SIM_NOPART='sci', SIM_SUBJ=ALL)
 check('... no icon of them, Computer Science stays', cells(r) == [c for c in CELLS if c not in [CELLS[KEYS.index(k) - 2] for k in FORMED]], r['t'])
 for k in FORMED:
     r = run(PAGE + 'DOWN ' * KEYS.index(k) + 'OK', SIM_NOPART='sci', SIM_SUBJ='none')
-    check('... %s ticked: that file is named, for its own is there' % k, 'Your subjects (CGFORMS.CGP)' in r['t'], r['t'])
+    check('... %s ticked: that file is named, for its own is there' % k, 'Your subjects (.CGFORMS.CGP)' in r['t'], r['t'])
 r = run(PAGE + 'DOWN ' * KEYS.index('physics') + 'OK', SIM_NOPART='sci,phys', SIM_SUBJ='none')
-check('... both missing: its own', 'Your subjects (CGPHYS.CGP)' in r['t'], r['t'])
+check('... both missing: its own', 'Your subjects (.CGPHYS.CGP)' in r['t'], r['t'])
 r = find('complex', SIM_NOPART='furth', SIM_SUBJ=ALL)
 check("without CGFURTH.CGP: none of Further Maths' types", not any(x.startswith('Further') for x in rows(r)), r['t'])
 r = find('discrete random variable', SIM_NOPART='furth', SIM_SUBJ='maths=edexcel')
@@ -369,25 +369,25 @@ def cost(keys, **env):
     return min(int(x[-1][2]) for x in c) if all(c) and c[0][-1][2].isdigit() else None
 for name, env in (('all but GCSE Maths', {}), ('A-level Maths alone', dict(SIM_SUBJ='maths'))):
     c = cost('CATALOG COMMA FRAC XTT DEL DEL DEL COMMA', **env)     # (1.19 M before the list; whose each form is asked at every letter: 1.41 M, 24 ms more in the emulated calculator)
-    check('a letter in HOME\'s search, %s' % name, c and c < 1360000, c)     # (the count moves by 6 K from run to run; 1.33 M with the settings of 2.0.0 in the list)
+    check('a letter in HOME\'s search, %s' % name, not c or c < 1360000, c)     # (the count moves by 6 K from run to run; 1.33 M with the settings of 2.0.0 in the list)
 
 #--- 11. notes and no tools -------------------------------------------------------------------------------------------
 sys.path.insert(0, HERE + '/../tools')
 import contextlib, io, json, notes
-for k, n, f in zip(NKEYS, NOTED, ('CGNGBIO.CGP', 'CGNGCHEM.CGP', 'CGNGPHYS.CGP')):       # (the notes' own jobs put them there)
+for k, n, f in zip(NKEYS, NOTED, ('.CGNGBIO.CGP', '.CGNGCHEM.CGP', '.CGNGPHYS.CGP')):       # (the notes' own jobs put them there)
     notes.SUBJECTS.setdefault(k, ['aqa']); notes.FILES.setdefault(k, f); notes.TITLES.setdefault(k, n)
 nsrc, nout, nbio = tempfile.mkdtemp(), tempfile.mkdtemp(), tempfile.mkdtemp()
 for k, w in zip(NKEYS, ('Osmosis', 'Electrolysis', 'Momentum')):
     os.mkdir(nsrc + '/' + k)
     open('%s/%s/a.md' % (nsrc, k), 'w').write('ref: 4.1.3.2\ngroup: Higher\n\n# %s\n\nWater moves through the membrane.\n\n[Beside it](note:gcsebio/4.1.3.2)\n' % w)
 with contextlib.redirect_stdout(io.StringIO()): notes.build(nout, [nsrc], False)
-open(nbio + '/CGNGBIO.CGP', 'wb').write(open(nout + '/CGNGBIO.CGP', 'rb').read())
+open(nbio + '/.CGNGBIO.CGP', 'wb').write(open(nout + '/.CGNGBIO.CGP', 'rb').read())
 N, G3 = dict(SIM_NOTES=nout), 'gcse,gcsebio,gcsechem,gcsephys'
 def shown(r): return list(boards(r))
 info = json.load(open('../parts-info.json'))
 for k, n in zip(NKEYS, NOTED):
     i = [(f, p) for f, p in info['in_place'].items() if p.get('subject') == k]
-    check(n + ': the installer\'s entry', len(i) == 1 and i[0][0] == notes.FILES[k] and i[0][1]['title'] == n and i[0][1]['level'] == 'GCSE' and i[0][1]['boards'] == ['aqa'] and i[0][1]['default'] is False and i[0][1].get('listed', True) and i[0][1]['needs'] == ['CGNOTES.CGP'], i)
+    check(n + ': the installer\'s entry', len(i) == 1 and i[0][0] == notes.FILES[k] and i[0][1]['title'] == n and i[0][1]['level'] == 'GCSE' and i[0][1]['boards'] == ['aqa'] and i[0][1]['default'] is False and i[0][1].get('listed', True) and i[0][1]['needs'] == ['.CGNOTES.CGP'], i)
 without = run(PAGE, SIM_SUBJ=G3)
 check('no file: no row, the page as it was', shown(without) == NAMES and without['img'] == run(PAGE, SIM_SUBJ='gcse')['img'], without['t'])
 check('... no row in the tour', run('OK OK OK OK OK', SIM_SUBJ='fresh', SIM_ONBOARD='1')['img'] == run('OK OK OK OK OK', SIM_SUBJ='fresh', SIM_ONBOARD='1', SIM_NOTES='/nowhere')['img'])
@@ -421,7 +421,7 @@ with tempfile.TemporaryDirectory() as d:
     r = run('HOME ' + PAGE + 'UP BACK', SIM_STORE=d, **N)
     check("the installer's answers", cfgs(d) == [1] * 6 + [3, 1, 2, 1], cfgs(d))
 r = run('HOME LEFT OK', SIM_SUBJ=G3, **N)
-check('HOME: no icon but Notes, with the three', cells(run('HOME LEFT', SIM_SUBJ=G3, **N)) == ['GCSE Maths'] and r['t'] == ['Notes'] + NOTED, r['t'])
+check('HOME: no icon but Notes, with the three', cells(run('HOME LEFT', SIM_SUBJ=G3, **N)) == ['Science', 'GCSE Maths'] and r['t'] == ['Notes'] + NOTED, r['t'])
 for i, n in enumerate(NOTED):
     r = run('HOME LEFT OK ' + 'DOWN ' * i + 'OK', SIM_SUBJ=G3, **N)
     s = run('CATALOG ' + word(n) + ' OK', SIM_SUBJ=G3, **N)

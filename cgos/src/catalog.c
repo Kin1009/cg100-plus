@@ -3107,7 +3107,7 @@ static char const *sci_name(int i, char const **keys)
     else if(own >= 0) { l = cs_name(own, &k); where = cs_subject(own); }
     else {
         l = subjects[s].name;
-        where = !(subject_shown(s) && subjects[s].there()) ? "My Subjects" : subjects[s].opens ? subjects[s].opens : "HOME";
+        where = !(subject_shown(s) && subject_there(s)) ? "My Subjects" : subjects[s].opens ? subjects[s].opens : "HOME";
     }
     if(keys) { *keys = k; return l; }
     snprintf(t, sizeof t, "%s  %s", l, where);
@@ -4582,7 +4582,7 @@ static bool screen_open(cat_screen_t const *sc, cursor_t *c, bool *typed)
 static bool sci_pick(int picked)
 {
     int i = picked - SCI0, s = i - SCISUB;
-    return s < 0 ? sci_open(i) : s >= NSJ ? cs_open_any(s - NSJ) : subject_shown(s) && subjects[s].there() ? subject_run(s) : subject_page_at(s);
+    return s < 0 ? sci_open(i) : s >= NSJ ? cs_open_any(s - NSJ) : subject_shown(s) && subject_there(s) ? subject_run(s) : subject_page_at(s);
 }
 static int home_pick(int picked, cursor_t *c)
 {

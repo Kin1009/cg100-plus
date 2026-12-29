@@ -1007,7 +1007,6 @@ static int rawn;
 void theme_sel_pill(int x0, int y0, int x1, int y1)
 {
     if(bar_open_to && !bar_lit(x0, &y0, x1, y1)) return;        /* V220TOPBAR: the part under the bar */
-    anim_lit(x0, y0, x1, y1);
     if(!theme_cur || seln >= SEL_MAX) return;
     selr[seln][0] = x0 < 0 ? 0 : x0;
     selr[seln][1] = y0 < 0 ? 0 : y0;
@@ -1018,7 +1017,8 @@ void theme_sel_pill(int x0, int y0, int x1, int y1)
 
 void theme_sel_rect(int x0, int y0, int x1, int y1)
 {
-    anim_lit(x0, y0, x1, y1);
+    if(bar_open_to && !bar_lit(x0, &y0, x1, y1)) return;
+    anim_lit(x0, y0, x1, y1);           /* (a pill: the selector finds its shape by itself) */
     theme_sel_pill(x0, y0, x1, y1);
 }
 
@@ -2514,7 +2514,7 @@ again:
                 }
                 uint16_t c = src[i];
                 if(c == 0x0000) dst[i] = g[x0 + i];
-                else if(c == 0x8410 || c == 0x7412) dst[i] = readable_gray(c, g[x0 + i], p->bar_ink);     /* (Femboy Dark's gradient is lighter than its bar) */
+                else if((c == 0x8410 || c == 0x7412) && p->extras != EX_SAGE) dst[i] = readable_gray(c, g[x0 + i], p->bar_ink);     /* (Femboy Dark's gradient is lighter than its bar) */
                 else if(c != 0xffff) dst[i] = grad_shift(dst[i], c, g[x0 + i], p->bar);
             }
         }

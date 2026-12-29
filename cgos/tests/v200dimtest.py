@@ -126,6 +126,8 @@ if 'behind' in PARTS:
     A = dict(zip(J, par(lambda j: sim(BG[j[1]][0], j[0], j[2]), J)))
     for t, n, s in J:
         a, b, m = A[t, n, s], R[t, n, s], outside(*Q[n])
+        if n == 'Element':          # (its photo: black goes to the page's dim colour, which is lighter in a theme)
+            m = m.copy(); m[22:122, 190:] = False
         name = 'behind: %s: %s: %s' % (t, n, ('', 'Casio', 'Darken', 'Darken More')[s])
         check(name + ': the status bar is the same', (a[:23] == b[:23]).all())
         if s == CASIO:
