@@ -102,3 +102,10 @@ Simultaneous (every solution) needs no PR: upstream 2.1 has it.
 - After changing a width, `v200eqfasttest` needs its pictures recorded again. Build a second simulator with only the width changed and record from that (`--record`), with Casio's real font (`CG100_OS`), or the test proves nothing about the other changes.
 - The first 11,927,552 bytes of the 875's dump work as `CG100_OS`: suites that say "image" pass with it. Keep it, and a simulator's pictures made with it, out of git.
 - `public.py update` also tidies other suites' lines in `public.txt`. When a cherry-pick has left a line twice, mend it by hand.
+
+## Hidden part files (29 December 2026)
+
+- The parts are `.CG*.CGP`, hidden files. A shell or Python glob such as `CG*.CGP` skips them: write `.CG*.CGP`. GitHub's upload step also needs `include-hidden-files: true`.
+- A test that builds names from `parts-info.json` or the old names fails after a rename, and the emulator suites do not run in the cloud. Search all of `cgos/tests` and `tools` for the old names, then run them on the Mac.
+- Python on the calculator cannot open a name that starts with a dot.
+- After a merge, look at the pictures under `cgos/tests` that a test run rewrote, and do not commit them.
