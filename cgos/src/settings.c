@@ -457,6 +457,7 @@ void settings_reset_setup(void)
 
 uint8_t settings_default_angle = 0;    /* GT5: Degree for a fresh CG100+ (the simulator's SIM_RAD: Radian) */
 uint8_t settings_default_full = 1;     /* V110FIXES: Full Screen On for a new setup, no CG100P.CFG (the simulator: only SIM_FULLDEF=1) */
+uint8_t settings_default_topbar = TOPBAR_AUTO;   /* (the simulator: Casio's unless SIM_TOPBAR says, so that the suites' screens keep their bar) */
 uint8_t settings_default_anim = 1;     /* V200ANIM: Slide for a new CG100+ and one from before the setting */
 uint8_t settings_default_start = 1;    /* V200ONB (Sayer, 26 Dec): Start in CG100+ On for a new CG100+, no settings file yet, where it can work (the simulator: only SIM_STARTDEF=1).
                                           A damaged file, or one from before: Off, or as it is there */
@@ -492,6 +493,7 @@ void calc_load_settings(void)
     memcpy(set_v, factory, SI_COUNT);
     set_v[SI_ANGLE] = settings_default_angle;
     set_v[SI_LOWER] = settings_default_lower;
+    set_v[SI_TOPBAR] = settings_default_topbar;
     if(!settings_default_anim) set_v[SI_MENUANIM] = set_v[SI_SELANIM] = set_v[SI_CARET] = set_v[SI_CARETBLINK] = 0;
     set_gridspace = 100;
     push();
