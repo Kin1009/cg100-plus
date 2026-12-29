@@ -97,7 +97,7 @@ full storage, damaged files, and every theme with and without Full Screen. `cgos
 pixel for pixel, and types each one on an empty page. One test stops the power at each step of a save
 and checks that the page is the old one or the new one.
 
-It is two files for the calculator, `EACT.g3a` (1,824,352 bytes) and its part `.CGEACT.CGP` (2,369,756 bytes); it needs both. **This version has not run on a real calculator.** How fast it
+It is two files for the calculator, `EACT.g3a` (1,832,516 bytes) and its part `.CGEACT.CGP` (2,405,020 bytes); it needs both. **This version has not run on a real calculator.** How fast it
 is, and how saving behaves on real storage, are not known.
 
 ## Limits
