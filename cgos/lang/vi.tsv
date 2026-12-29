@@ -27742,3 +27742,172 @@ In a search: TOOLS shows it	Khi đang tìm: bấm TOOLS để hiện
 OK types a letter, EXE ends	OK gõ chữ, EXE để xong
 TOOLS Hints	Gợi ý TOOLS
 Until Used	Đến khi dùng
+Check the %s: %s=%s %s%s%s	Kiểm tra %s: %s=%s %s%s%s
+There is %s%s probability (%s %) that the %s is due to chance	Xác suất %s%s (%s %) để %s là do ngẫu nhiên
+In a year: ①365×24×60×60②%s②=%s more	Trong một năm: ①365×24×60×60②%s②=%s lần thêm
+Row %s, column %s: E=%s, ①(%s-%s)²②%s②=%s	Hàng %s, cột %s: E=%s, ①(%s-%s)²②%s②=%s
+% change=①%s-%s②%s②×100=%s %	% thay đổi=①%s-%s②%s②×100=%s %
+First: ①%s②100②×%s=%s	Lần một: ①%s②100②×%s=%s
+Second: ①%s②100②×%s=%s	Lần hai: ①%s②100②×%s=%s
+ratio=①%s②%s②=%s	tỉ số=①%s②%s②=%s
+P%s%s, which is %s %s	P%s%s, tức là %s %s
+Group %s%s%s	Nhóm %s%s%s
+Mean \xc2=①Σx②n②=①%s②%s②=%s	TB \xc2=①Σx②n②=①%s②%s②=%s
+Electrons=protons-charge=%s-(%s)=%s	Electron=proton-điện tích=%s-(%s)=%s
+CxHy+(x+①y②4②)O₂ → xCO₂+①y②2②H₂O (liquid)	CxHy+(x+①y②4②)O₂ → xCO₂+①y②2②H₂O (lỏng)
+A needs %s×①%s②%s②=%s mol of B	A cần %s×①%s②%s②=%s mol B
+B in its gas=①%s②100②×%s=%s %s	B trong khí=①%s②100②×%s=%s %s
+%s %s of A needs %s×①%s②%s②=%s %s of B	%s %s A cần %s×①%s②%s②=%s %s B
+Experiments %s and %s: [%s] ×%s%s, rate ×%s	Thí nghiệm %s và %s: [%s] ×%s%s, tốc độ ×%s
+k=①rate②%s②=%s %s (experiment %s)	k=①tốc độ②%s②=%s %s (thí nghiệm %s)
+Experiment %s: [%s]%s=①%s②%s②, [%s]=%s	Thí nghiệm %s: [%s]%s=①%s②%s②, [%s]=%s
+%s at equilibrium=%s%s%s=%s %s	%s lúc cân bằng=%s%s%s=%s %s
+%s at equilibrium=%s%s①%s②%s②×%s=%s %s	%s lúc cân bằng=%s%s①%s②%s②×%s=%s %s
+%s at the start=%s%s①%s②%s②×%s=%s %s	%s lúc đầu=%s%s①%s②%s②×%s=%s %s
+%s at the start=%s%s%s=%s %s	%s lúc đầu=%s%s%s=%s %s
+Gradient=-①Ea②R②, Ea=%s×%s=%s J mol⁻¹	Hệ số góc=-①Ea②R②, Ea=%s×%s=%s J mol⁻¹
+Units: ①mol dm⁻³ s⁻¹②%s②=%s	Đơn vị: ①mol dm⁻³ s⁻¹②%s②=%s
+Mass=①%s②100②×%s=%s g	Khối lượng=①%s②100②×%s=%s g
+H atoms=①2×%s②%s②=%s	Số nguyên tử H=①2×%s②%s②=%s
+O atoms=①%s②16.0②=%s	Số nguyên tử O=①%s②16.0②=%s
+%s needed=%s×①%s②%s②=%s %s	%s cần dùng=%s×①%s②%s②=%s %s
+%s formed=%s×①%s②%s②=%s %s	%s tạo thành=%s×①%s②%s②=%s %s
+Start: [H⁺]=③Ka×[HA]②, pH=%s	Lúc đầu: [H⁺]=③Ka×[HA]②, pH=%s
+Moles of H⁺=%s×%s%s=%s mol	Số mol H⁺=%s×%s%s=%s mol
+Moles of OH⁻=%s×%s%s=%s mol	Số mol OH⁻=%s×%s%s=%s mol
+Reversed: K becomes ①1②K②	Đảo chiều: K thành ①1②K②
+New K=(%s)④%s②=%s	K mới=(%s)④%s②=%s
+  %s=%s④%s②: order %s for %s	  %s=%s④%s②: bậc %s theo %s
+Kc=%s, with [ ]=①moles②V②	Kc=%s, với [ ]=①số mol②V②
+ln A=intercept, A=e④%s②=%s	ln A=tung độ gốc, A=e④%s②=%s
+Mean=①%s②%s②=%s cm³	TB=①%s②%s②=%s cm³
+k=①rate②%s②=①%s②%s②=%s	k=①tốc độ②%s②=①%s②%s②=%s
+%s taken as %s %	%s lấy là %s %
+Mean=①%s②%s②=%s	TB=①%s②%s②=%s
+①%s②%s②=%s each	①%s②%s②=%s mỗi phần
+1 part=①%s②%s②=%s	1 phần=①%s②%s②=%s
+%s factor, %s to %s: %s%s%s	Hệ số %s, %s sang %s: %s%s%s
+Multiplier=①%s②%s②=%s	Hệ số nhân=①%s②%s②=%s
+Year %s: %s×%s%s%s=%s	Năm %s: %s×%s%s%s=%s
+Put it into %s: %s%s%s=%s	Thay vào %s: %s%s%s=%s
+Gradient=①%s-%s②%s-%s②=%s	Hệ số góc=①%s-%s②%s-%s②=%s
+Length=③%s④2②+%s④2②②=③%s②	Độ dài=③%s④2②+%s④2②②=③%s②
+Term %s	Số hạng %s
+Mean: ①%s②%s②=%s	TB: ①%s②%s②=%s
+Pythagoras: a④2②+b④2②=hyp④2②	Pythagore: a④2②+b④2②=huyền④2②
+%s%s%s: %s line %s	%s%s%s: %s đường %s
+cube root of %s%s=	căn bậc ba của %s%s=
+Common factor %s: %s%s	Thừa số chung %s: %s%s
+Why: %s rounded %s%s	Vì sao: %s làm tròn %s%s
+Years=①%s②%s②=%s	Số năm=①%s②%s②=%s
+Group %s: %s×%s=%s	Nhóm %s: %s×%s=%s
+Map=①%s②%s②=%s cm	Bản đồ=①%s②%s②=%s cm
+Rest: %s+%s%s%s=%s parts	Còn lại: %s+%s%s%s=%s phần
+Edges %sk, %sk, %s%sk	Các cạnh %sk, %sk, %s%sk
+Time=①%s②%s②=%s %s	Thời gian=①%s②%s②=%s %s
+People=①%s②%s②=%s	Số người=①%s②%s②=%s
+Original=①%s②%s②=%s	Ban đầu=①%s②%s②=%s
+Area=①1②2②×%s×%s=%s	Diện tích=①1②2②×%s×%s=%s
+Two of	Hai trong số
+parallel, %s=%s%s	song song, %s=%s%s
+yes, %s=%s%s	đúng, %s=%s%s
+P(none)=%s×%s×%s=%s	P(không lần nào)=%s×%s×%s=%s
+P(second) if not=①%s②%s②=%s	P(lần hai) nếu không=①%s②%s②=%s
+P(both)=%s×%s=%s	P(cả hai)=%s×%s=%s
+P(neither)=%s×%s=%s	P(không cái nào)=%s×%s=%s
+P(exactly one)=%s+%s=%s	P(đúng một)=%s+%s=%s
+P(second)=%s+%s=%s	P(lần hai)=%s+%s=%s
+Trials=①%s②%s②=%s	Số lần thử=①%s②%s②=%s
+%s in a row: (%s)④%s②=%s	%s lần liên tiếp: (%s)④%s②=%s
+Total=①%s②%s②=%s	Tổng=①%s②%s②=%s
+Probability=①%s②%s②	Xác suất=①%s②%s②
+Expected: ①%s②%s②×%s=%s	Kì vọng: ①%s②%s②×%s=%s
+P(not A)=①%s②%s②	P(không A)=①%s②%s②
+P(at least one A)=1-%s=%s	P(ít nhất một A)=1-%s=%s
+SOH: sin x=①opp②hyp②	sin x=①đối②huyền②
+CAH: cos x=①adj②hyp②	cos x=①kề②huyền②
+TOA: tan x=①opp②adj②	tan x=①đối②kề②
+k=D×b, the total	k=D×b, tổng số
+U, a parabola	Chữ U, parabol
+Read as 0.%s%s%s... For 0.0%s... type 0.0	Đọc là 0.%s%s%s... Với 0.0%s... hãy nhập 0.0
+Of the %s in %s, %s %s: ①%s②%s②×%s=%s	Trong %s ở %s, %s %s: ①%s②%s②×%s=%s
+As a percentage: ①%s②%s②×100=%s %	Theo phần trăm: ①%s②%s②×100=%s %
+%s has x: %s%s%sx=%s(%s+x)	%s có x: %s%s%sx=%s(%s+x)
+%s: density=①%s②%s②=%s	%s: mật độ=①%s②%s②=%s
+Scaled: ①%s②%s②×%s=%s	Quy đổi: ①%s②%s②×%s=%s
+Mean=①total②how many②: total=%s=%s	TB=①tổng②số lượng②: tổng=%s=%s
+Over 100%: it is full before that, the rest runs over	Quá 100%: đã đầy trước đó, phần dư tràn ra
+%s of them: %s×%s=%s%s	%s cái: %s×%s=%s%s
+%s%s after each year, not only at the end	%s%s sau mỗi năm, không chỉ ở cuối
+%s%s and %s%s: from one point?	%s%s và %s%s: cùng xuất phát một điểm?
+%s%s and %s%s are not one side	%s%s và %s%s không phải cùng một cạnh
+%s  Angle %s%s%s=angle %s%s%s: %s	%s  Góc %s%s%s=góc %s%s%s: %s
+b④2②-4ac=%s is negative: no solutions	b④2②-4ac=%s âm: vô nghiệm
+Strip %s, triangle: ①1②2②×%s×%s=%s	Dải %s, tam giác: ①1②2②×%s×%s=%s
+Strip %s, trapezium: ①1②2②(%s+%s)×%s=%s	Dải %s, hình thang: ①1②2②(%s+%s)×%s=%s
+%s×a whole number is a multiple of %s	%s×số nguyên là bội của %s
+y=a%s%s, and x=%s gives a×%s=%s, so a=%s	y=a%s%s, và x=%s cho a×%s=%s, nên a=%s
+y=a(%s)④2②%s%s, and x=%s gives 0, so a=%s	y=a(%s)④2②%s%s, và x=%s cho 0, nên a=%s
+y=a%s%s, and x=0 gives a×%s=%s, so a=%s	y=a%s%s, và x=0 cho a×%s=%s, nên a=%s
+y=a(%s)④2②%s%s, and x=0 gives %s, so a=%s	y=a(%s)④2②%s%s, và x=0 cho %s, nên a=%s
+Half of %s is %s: (%s)④2②-%s④2②%s%s	Nửa của %s là %s: (%s)④2②-%s④2②%s%s
+Gradient of the radius: ①%s②%s②%s%s	Hệ số góc bán kính: ①%s②%s②%s%s
+Difference of two squares: %s%s④2②-%s④2②	Hiệu hai bình phương: %s%s④2②-%s④2②
+1st as a % of the 2nd=①%s②%s②×100=%s %	Số 1 theo % số 2=①%s②%s②×100=%s %
+2nd as a % of the 1st=①%s②%s②×100=%s %	Số 2 theo % số 1=①%s②%s②×100=%s %
+%s out of the total=①%s②%s②=%s=%s %	%s trên tổng=①%s②%s②=%s=%s %
+Rate=①%s②%s②×100=%s %	Lãi suất=①%s②%s②×100=%s %
+Group %s: ①%s②%s②×%s=%s	Nhóm %s: ①%s②%s②×%s=%s
+%s=①%s②%s②: ①%s②%s② and ①%s②%s②	%s=①%s②%s②: ①%s②%s② và ①%s②%s②
+1 cm on the map is ①%s②%s②=%s	1 cm trên bản đồ là ①%s②%s②=%s
+1 part=①%s②%s②=%s, rest=%s×%s=%s	1 phần=①%s②%s②=%s, còn lại=%s×%s=%s
+The rest is 1-%s%s%s=%s of the total	Phần còn lại là 1-%s%s%s=%s của tổng
+1 cm represents ③%s②=%s %s	1 cm ứng với ③%s②=%s %s
+1 cm² represents %s④2②=%s %s	1 cm² ứng với %s④2②=%s %s
+Distance=③%s④2②+%s④2②②=%s	Khoảng cách=③%s④2②+%s④2②②=%s
+Bearing of A from B: %s%s180=%s°	Góc phương vị của A từ B: %s%s180=%s°
+Bearing of B from C: %s%s180=%s°	Góc phương vị của B từ C: %s%s180=%s°
+Bearing of A from C: %s%s%s=%s°	Góc phương vị của A từ C: %s%s%s=%s°
+Volume=%s%sk×%sk×%sk=%sk④3②	Thể tích=%s%sk×%sk×%sk=%sk④3②
+New work=①%s②%s②×%s=%s	Công việc mới=①%s②%s②×%s=%s
+Percentage=①part②whole②×100=①%s②%s②×100=%s %	Phần trăm=①phần②toàn thể②×100=①%s②%s②×100=%s %
+Percentage %s=①change②original②×100	Phần trăm %s=①thay đổi②ban đầu②×100
+100 %%s%s %=%s %, so multiply by %s	100 %%s%s %=%s %, nên nhân với %s
+%s bound: %s x=①%s②%s②, x=%s°	Cận %s: %s x=①%s②%s②, x=%s°
+%s=%s(%s)=%s%s, a multiple: %s and %s are parallel	%s=%s(%s)=%s%s, là bội: %s và %s song song
+P(second) if it did=P(both)÷P(first)=①%s②%s②=%s	P(lần hai) nếu có=P(cả hai)÷P(lần một)=①%s②%s②=%s
+P(second) if it did=①%s②%s②=%s	P(lần hai) nếu có=①%s②%s②=%s
+Independent? P(A)×P(B)=①%s②%s②×①%s②%s②=%s, P(A and B)=①%s②%s②=%s: %s	Độc lập? P(A)×P(B)=①%s②%s②×①%s②%s②=%s, P(A và B)=①%s②%s②=%s: %s
+%s picked, not put back: ①%s②%s② make %s	Lấy %s, không hoàn lại: ①%s②%s② được %s
+%s parts, so 1 part=①%s②%s②=%s	%s phần, nên 1 phần=①%s②%s②=%s
+P(all A)=(①%s②%s②)④n②   P(all B)=(①%s②%s②)④n②	P(toàn A)=(①%s②%s②)④n②   P(toàn B)=(①%s②%s②)④n②
+Its length: ③%s④2②+%s④2②②=%s	Độ dài: ③%s④2②+%s④2②②=%s
+%s%s: no unit chosen, counted as %s	%s%s: chưa chọn đơn vị, tính là %s
+Quadratic: 2πr④2②+2πhr=S	Phương trình bậc hai: 2πr④2②+2πhr=S
+cos z=①l②d② in the base	cos z=①l②d② ở mặt đáy
+Pythagoras: a④2②+b④2②=c④2②, c is the hypotenuse	Pythagore: a④2②+b④2②=c④2②, c là cạnh huyền
+%s: mean=①%s②%s②=%s	%s: TB=①%s②%s②=%s
+%s: how many=①%s②%s②=%s	%s: số lượng=①%s②%s②=%s
+%s how many=①%s②%s②=%s	%s số lượng=①%s②%s②=%s
+mgh=①1②2②mv④2②+①1②2②Iω④2②, with ω=①v②r②	mgh=①1②2②mv④2②+①1②2②Iω④2②, với ω=①v②r②
+sin θ is at most 1: n=①d②λ②=①%s②%s②=%s	sin θ lớn nhất là 1: n=①d②λ②=①%s②%s②=%s
+Levels=2④%s②=%s	Số mức=2④%s②=%s
+Alphas=①%s-%s②4②=%s	Số hạt α=①%s-%s②4②=%s
+Force=①%s②%s②=%s N	Lực=①%s②%s②=%s N
+Force=①%s②%s×sin(%s°)②=%s N	Lực=①%s②%s×sin(%s°)②=%s N
+Distance=①%s②%s②=%s m	Quãng đường=①%s②%s②=%s m
+Resultant=③%s④2②+%s④2②②=%s	Hợp lực=③%s④2②+%s④2②②=%s
+λ(seen)	λ(quan sát)
+F(grav)	F(hấp dẫn)
+ΔV(lines)	ΔV(đường dây)
+\xe6\x44(each)	\xe6\x44(mỗi)
+V(base)	V(bazơ)
+density(A)	KLR(A)
+density(B)	KLR(B)
+A phase boundary is	Ranh giới pha là
+2 s.f.	2 CSCN
+3 s.f.	3 CSCN
+4 s.f.	4 CSCN
+1 d.p.	1 CSTP
+2 d.p.	2 CSTP
+3 d.p.	3 CSTP
