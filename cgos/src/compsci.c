@@ -43,6 +43,7 @@ int cs_count(void)
     return n[dm_there()];
 }
 char const *cs_subject(int i) { return i < tools(0, NCS) ? "Computer Science" : "Discrete"; }
+bool cs_is_cpp(int i) { return i >= tools(0, 8) && i < tools(0, NCS); }
 bool cs_open_any(int i)
 {
     int ours = tools(0, NCS);

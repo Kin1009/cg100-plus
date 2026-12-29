@@ -118,7 +118,7 @@ int main() {
 }
 @out
 2 3
-== Dijkstra | Dijkstra
+== Dijkstra in C++ | Dijkstra
 k: dijkstra shortest path weights duong di ngan nhat trong so
 @en
 Always settle the closest unfinished vertex, using a min priority_queue. O(m log n). No negative edges.

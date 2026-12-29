@@ -129,7 +129,7 @@ int main() {
 @out
 2021
 == Sweep line | Đường quét
-k: sweep line events union length segments duong quet doan thang phu
+k: sweep line events union length duong quet doan thang phu
 @en
 Turn each object into events, sort them by position, and walk along keeping count of what is open.
 > Total covered length, most overlaps at once.

@@ -3959,7 +3959,7 @@ static cs_tool_t const t9[] = {
     { "DFS", "DFS", "dfs depth first connected components duyet chieu sau thanh phan lien thong", 0, NULL, page, .page = p72 },
     { "BFS", "BFS", "bfs breadth first shortest path unweighted duyet chieu rong duong di ngan nhat", 0, NULL, page, .page = p73 },
     { "Flood fill", "Flood fill", "flood fill grid regions loang vet dau loang mien", 0, NULL, page, .page = p74 },
-    { "Dijkstra", "Dijkstra", "dijkstra shortest path weights duong di ngan nhat trong so", 0, NULL, page, .page = p75 },
+    { "Dijkstra in C++", "Dijkstra in C++", "dijkstra shortest path weights duong di ngan nhat trong so", 0, NULL, page, .page = p75 },
     { "Floyd, Bellman", "Floyd, Bellman", "floyd warshall bellman ford negative cycle all pairs chu trinh am", 0, NULL, page, .page = p76 },
     { "Union-find", "Union-find", "union find disjoint set dsu hop nhom tap khong giao nhau", 0, NULL, page, .page = p77 },
     { "Spanning tree", "Spanning tree", "kruskal prim minimum spanning tree cay khung nho nhat", 0, NULL, page, .page = p78 },
@@ -4801,7 +4801,7 @@ static cs_tool_t const t11[] = {
     { "Z function", "Z function", "z function prefix match ham z", 0, NULL, page, .page = p94 },
     { "Rectangles", "Rectangles", "rectangle overlap area intersection hinh chu nhat giao nhau dien tich", 0, NULL, page, .page = p95 },
     { "Compress coords", "Compress coords", "coordinate compression nen toa do roi rac hoa", 0, NULL, page, .page = p96 },
-    { "Sweep line", "Sweep line", "sweep line events union length segments duong quet doan thang phu", 0, NULL, page, .page = p97 },
+    { "Sweep line", "Sweep line", "sweep line events union length duong quet doan thang phu", 0, NULL, page, .page = p97 },
     { "Convex hull", "Convex hull", "convex hull cross product geometry area bao loi tich co huong hinh hoc", 0, NULL, page, .page = p98 },
     { "Game theory, Nim", "Game theory, Nim", "nim game theory win lose grundy tro choi thang thua", 0, NULL, page, .page = p99 },
 };
