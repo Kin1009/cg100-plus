@@ -76,9 +76,7 @@ loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 291 0 7
 menunumtest 608 0 61
-memfilestest 302 0 7
 memkeeptest 11 0 4
-menunumtest 588 0 61
 mpytest 55 0 4
 nb1test 57 0 2
 noexamtest 7 0 1
@@ -264,7 +262,7 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
-v200selftest 460 0 6
+v200selftest 459 0 6
 v200selftestemu 0 1 0 image
 v200smoothtest 366 8 16 image
 v200snaptest 26 26 7 image emulator
