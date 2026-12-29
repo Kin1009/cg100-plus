@@ -1974,6 +1974,7 @@ static void typo_scan(void)
     typo_whole = false;
     for(int n = 1, ne = hs_elements(); n <= ne; n++) typo_text(hs_elem_name(n));
     for(int i = 0; i < HS_NCONST; i++) typo_text(hs_const_name(i));
+    for(int i = 0, n = home_addins ? home_addins() : 0; i < n; i++) typo_text(home_addin_name(i));      /* (TEAR is Tear, no slip for Tera) */
     if(lang_cur) {                          /* V200LANG: the names in the language: a word of theirs is no slip */
         for(int s = 0; s < NSCREENS; s++) typo_text(lang_name(screens[s].label, LANG_APP));
         for(int r = 0; r < hs_nrows; r++) typo_text(lang_name(hs_rows[r].label, LANG_APP));
