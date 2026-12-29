@@ -69,6 +69,8 @@ homes2test 177 71 4 image
 homes3test 242 98 4 image
 homesearchtest 48 0 2
 homes4test 251 120 5 image
+homes4test 248 120 4 image
+homesearchtest 49 0 2
 imp2test 306 0 18
 inflate64test 22 0 29
 inp1test 85 10 4 image
