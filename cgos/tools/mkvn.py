@@ -44,7 +44,7 @@ WORDS = [('SCI', 'Khoa học'), ('MATH', 'Toán'), ('OLD_SCI', 'A-level (tiếng
 
 
 def build():
-    out = ['/* made by tools/mkvn.py from cgos/vn/*.txt: do not edit */']
+    out = ['/* made by tools/mkvn.py from the .txt files in cgos/vn: do not edit */']
     for file, top in (('science.txt', 'vn_sci'), ('maths.txt', 'vn_math')):
         grades = read(file)
         for g, (_, subs) in enumerate(grades):

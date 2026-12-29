@@ -103,6 +103,7 @@ static bool stack_make(void)
 }
 
 bool py_live(void) { return live(); }
+#pragma weak late_pyplus   /* eActivity has no Python+ part, and links this file */
 
 /* V210PARTERR: HOME leaves the interpreter as it is, with its megabyte, until another app opens; a form opened from HOME's search is none, and
    Further Maths found no memory. What it holds is the core's to free: its part may be closed. The Shell keeps its lines and starts anew at the

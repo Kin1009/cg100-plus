@@ -5,7 +5,7 @@
 #include "boot.h"
 #include "owner.h"
 #include "offstyle.h"
-#include "inflate.h"
+#include "osfont.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -112,36 +112,57 @@ static void minimal_row_at(uint16_t *o, int y)
     }
 }
 
-/* ---- Name: the User Name, large. The letters are Inter's (SIL OFL), 48 px high in 16 greys, made smaller to fit */
-extern uint8_t const namefont_z[];
-extern int const namefont_zlen, namefont_len;
-extern uint32_t const namefont_at[96];  /* a letter's first byte: its width, how far to the next, then its rows */
-#define NF_H 60
-#define NF_BASE 46                      /* rows above the line they stand on */
+/* ---- Name: the User Name, large, in CASIO's maths font: four times as large with its corners rounded, then made smaller to fit, in greys */
+#define NF_X 4
+#define NF_H (VI_ROWS * NF_X)
+#define NF_BASE ((VI_UP + 20) * NF_X)   /* rows above the line they stand on */
 static struct { uint8_t *px; int w, h, y; } line[2];    /* a line, 0 to 255 */
 
 static void name_free(void) { for(int i = 0; i < 2; i++) { free(line[i].px); line[i].px = NULL; } }
-static void name_line(int i, char const *t, uint8_t const *font, int most, int size)
+/* the picture at p (w x h, from the top left of rows of `row` bytes) twice as large in its place: a corner between two alike neighbours is cut */
+static void name_twice(uint8_t *p, int row, int w, int h)
 {
-    int w = 0, n = (int)strlen(t);
-    for(int k = 0; k < n; k++) { int c = (uint8_t)t[k]; if(c < 32 || c > 126) c = '?'; w += font[namefont_at[c - 32] + 1]; }
+    for(int y = h - 1; y >= 0; y--) for(int x = w - 1; x >= 0; x--) {      /* (from the end: what is still to be read isn't written over but for its own) */
+        uint8_t *o = p + 2 * y * row + 2 * x;
+        o[0] = o[1] = o[row] = o[row + 1] = p[y * row + x];
+    }
+}
+static void name_round(uint8_t *p, int row, int w, int h)
+{
+    for(int y = 1; y < h - 1; y++) for(int x = 1; x < w - 1; x++) {
+        uint8_t *o = p + 2 * y * row + 2 * x;
+        /* (its neighbours, each at the pixel furthest from this one: those are never changed before they are read) */
+        int const e = o[0] & 1, up = o[-2 * row] & 1, dn = o[2 * row] & 1, lf = o[-2] & 1, rt = o[2] & 1;
+        if(up == dn || lf == rt) continue;
+        int const v[4] = { up == lf ? up : e, up == rt ? up : e, dn == lf ? dn : e, dn == rt ? dn : e };
+        for(int k = 0; k < 4; k++) o[(k >> 1) * row + (k & 1)] |= (uint8_t)(v[k] << 1);
+        o[0] |= 4;
+    }
+    for(int y = 0; y < h; y++) for(int x = 0; x < w; x++) {
+        uint8_t *o = p + 2 * y * row + 2 * x;
+        if(o[0] & 4) for(int k = 0; k < 4; k++) { uint8_t *v = o + (k >> 1) * row + (k & 1); *v = *v >> 1 & 1; }
+    }
+}
+static void name_line(int i, char const *t, int most, int size)
+{
+    uint32_t r[VI_ROWS];
+    int w = 0, len, got;
+    for(char const *s = t; *s; s += len) w += os_large_rows(s, &len, r) + 2;
     if(!w) return;
-    int q = w * size > most * 256 ? most * 256 / w : size;                  /* Q8 */
-    uint8_t *big = calloc(w + 8, NF_H);
-    int ow = (w * q >> 8) + 2, oh = (NF_H * q >> 8) + 1;
+    int const row = NF_X * (w + 2);
+    int q = size * 35 / (19 * NF_X);                                        /* Q8; (a capital is 19 rows; at size 256 it is 35) */
+    if(row * q > most * 256) q = most * 256 / row;
+    uint8_t *big = calloc(row, NF_H);
+    int ow = (row * q >> 8) + 2, oh = (NF_H * q >> 8) + 1;
     uint8_t *out = calloc(ow, oh);
     if(!big || !out) { free(big); free(out); return; }
-    for(int k = 0, x = 0; k < n; k++) {
-        int c = (uint8_t)t[k];
-        if(c < 32 || c > 126) c = '?';
-        uint8_t const *g = font + namefont_at[c - 32];
-        int gw = g[0], at = 0;
-        for(int y = 0; y < NF_H; y++) for(int j = 0; j < gw; j++, at++) {
-            int v = (g[2 + (at >> 1)] >> (at & 1 ? 0 : 4) & 15) * 17;
-            if(v && x + j < w + 8) big[y * (w + 8) + x + j] = (uint8_t)v;
-        }
-        x += g[1];
+    int x0 = 1;
+    for(char const *s = t; *s; s += len, x0 += got + 2) {
+        got = os_large_rows(s, &len, r);
+        for(int y = 0; y < VI_ROWS; y++) for(int j = 0; j < got; j++) if(r[y] << j & 0x80000000u) big[y * row + x0 + j] = 1;
     }
+    for(int m = 1; m < NF_X; m *= 2) { name_twice(big, row, (w + 2) * m, VI_ROWS * m); name_round(big, row, (w + 2) * m, VI_ROWS * m); }
+    for(int k = 0; k < row * NF_H; k++) big[k] = big[k] ? 255 : 0;
     /* each small pixel: what it covers of the large ones */
     for(int y = 0; y < oh; y++) for(int x = 0; x < ow; x++) {
         int y0 = y * 65536 / q, y1 = (y + 1) * 65536 / q, x0 = x * 65536 / q, x1 = (x + 1) * 65536 / q, s = 0, a = 0;   /* Q8 */
@@ -150,7 +171,7 @@ static void name_line(int i, char const *t, uint8_t const *font, int most, int s
             for(int u = x0 >> 8; u << 8 < x1; u++) {
                 int hx = (x1 < (u + 1) << 8 ? x1 : (u + 1) << 8) - (x0 > u << 8 ? x0 : u << 8), k = hx * hy >> 6;
                 a += k;
-                if(u < w + 8) s += k * big[v * (w + 8) + u];
+                if(u < row) s += k * big[v * row + u];
             }
         }
         out[y * ow + x] = (uint8_t)(a ? s / a : 0);
@@ -165,12 +186,8 @@ static void name_begin(void)
     name_free();
     owner_read(t[0], t[1]);
     if(!t[0][0]) { memcpy(t[0], t[1], sizeof t[0]); t[1][0] = 0; }
-    uint8_t *font = malloc(namefont_len);
-    if(font && zinflate(font, namefont_len, namefont_z, namefont_zlen) == namefont_len) {
-        name_line(0, t[0], font, W - 48, 256);
-        name_line(1, t[1], font, W - 120, 96);
-    }
-    free(font);
+    name_line(0, t[0], W - 48, 256);
+    name_line(1, t[1], W - 120, 96);
     line[0].y = (line[1].px ? 112 : 120) - line[0].y;
     line[1].y = 164 - line[1].y;
 }

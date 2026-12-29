@@ -1,4 +1,4 @@
-/* Vietnam's school science and maths (cgos/vn/*.txt, tools/mkvn.py), shown while the language is Vietnamese. A part: CGVN.CGP */
+/* Vietnam's school science and maths (the .txt files in cgos/vn, tools/mkvn.py), shown while the language is Vietnamese. A part: CGVN.CGP */
 #ifndef VNSCH_H
 #define VNSCH_H
 #include <stdbool.h>
