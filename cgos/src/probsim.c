@@ -1964,7 +1964,7 @@ static void ps_unpack(void)
 
 static bool inited;
 
-os_next_t probsim_main(void)
+os_next_t probsim_run(void)
 {
     key_wait_release();
     if(!inited) { for(int a = 0; a < A_N; a++) su_init(a); inited = true; ps_unpack(); }

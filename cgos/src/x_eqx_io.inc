@@ -117,7 +117,7 @@ static bool io_open(int n, int how)
     else if(w == X_SOLVE && n != solve_t) io_free(w), io_empty(w), memset(carried, 0, sizeof carried);
     bool const new_type = w == X_SOLVE && (io->fresh || n != solve_t);
     if(w == X_SOLVE) solve_t = n;
-    for(int k = 0; new_type && board()->edx && n >= XS_BTEST && k < sform(n)->nf; k++)      /* (as solve_form has it) */
+    for(int k = 0; new_type && board()->sf3 && n >= XS_BTEST && k < sform(n)->nf; k++)      /* (as solve_form has it) */
         if(!strcmp(sform(n)->f[k].name, "Accuracy:")) ch[X_SOLVE][k] = 1;
     if(io_graphs(w) && !io_graph_form(w)) { io->open = true; io_close(); return false; }
     enter_form(w);

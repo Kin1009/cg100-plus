@@ -5,6 +5,7 @@
    read (V200FONT, readtext.h: three sizes; until then in the small maths font), bits a cell each and tables' columns as wide as they need. UP/DOWN scroll, LEFT/RIGHT move a table wider than the screen, BACK goes
    back to the form with everything still typed in. */
 #include "cs.h"
+#include "topbar.h"
 #include "coldstr.h"
 #include "basen.h"
 #include "osfont.h"
@@ -20,6 +21,7 @@
 #include "sci.h"
 #include "formio.h"
 #include "cs_cpp.h"
+#include "formio.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -781,8 +783,10 @@ static void draw_result(void)
     if(!rtop || pg.stays) eq_title(T->title);
     if(rx > w - room) rx = w - room;
     if(rx < 0) rx = 0;
-    int const i0 = read_line(&pg, rtop), y0 = read_y(&pg, rtop);
-    for(int i = i0, y = y0; i < nd && page_row(y, height(i), y0, TO_PAGE); y += height(i), i++, page_row_end()) {
+    int y, title;
+    int const i0 = read_line(&pg, rtop), y0 = read_y(&pg, rtop), first = read_from(&pg, rtop, &y, &title);
+    if(rtop && !pg.stays) read_title(title, T->title);
+    for(int i = first; i < nd && page_row(y, height(i), y0, TO_PAGE); y += height(i), i++, page_row_end()) {
         show_t const *d = &dl[i];
         char const *s = rtext + d->at;
         int const k = d->kind & 7;

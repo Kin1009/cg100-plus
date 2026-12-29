@@ -9,12 +9,12 @@ This is [Kin](https://github.com/Kin1009)'s fork of [CG100+](https://github.com/
 - **Vietnamese** as a language of CG100+.
 - **Screen Receiver**: smoother, with our own faster program for the computer (`tools/screenview_pc.py`), and the computer's screen on the calculator (`tools/screenrecv_pc.py`). [Report](docs/reports/REPORT-screenreceiver-smooth.md).
 - **Your own picture behind every screen**: System > Display Settings > Background. [Report](docs/reports/REPORT-background.md).
-- **A see-through top bar that can hide** in Calculate: System > Display Settings > Top Bar is Auto-Hide (the start), See-Through or Casio's solid bar. [Report](docs/reports/REPORT-topbar.md).
+- **A see-through top bar that can hide**, on every page: System > Display Settings > Top Bar is Light Tint (the start), Dark Tint or Casio's solid bar, and Hide on Scroll takes it away while you scroll down. It is upstream's ([report](docs/reports/REPORT-upstream-dec29.md)).
 - **Graph&Table**: an equation in x and y has a table and can be traced anywhere; equations can be much longer; graph lines are thicker. [Report](docs/reports/REPORT-eqtable.md).
 - **Python**: more of `os` and `time`, `json` as on a computer, and compiled `.mpy` files. [What it can do](docs/PYTHON.md).
 - **Memory**: see what a Main Memory entry holds, and hide files whose names start with ".".
 - **Casio's own letters everywhere**, notes included, in place of Smooth Text.
-- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Prob Sim is now a part of its own, which makes room in the core. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
+- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Casio's apps are a part of their own and the core is packed, which makes room in it. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
 
 > **These additions have not been tested on a real calculator.** They have been checked in the PC simulator, and some in an emulator running Casio's OS. [Casio Unlocked](https://casio.sayer.dev) installs the official CG100+, not this branch; to use it, [build it](#build).
 
@@ -46,7 +46,7 @@ On HOME, press CATALOG and type what the question asks for, like stationary poin
 
 A-level Maths, Further Maths, Biology, Chemistry, Physics, Computer Science and GCSE Maths. Only the ones you tick are shown.
 
-Maths is for AQA or Edexcel, and Further Maths for OCR and OCR MEI too. The sciences and Computer Science are made for AQA.
+A-level Maths and Further Maths have AQA, Edexcel, OCR and OCR MEI: each with its own formulae, its rounding and its order of topics. [OCR's page](docs/exam-boards/OCR-MATHS.md) says what is different there, what was checked and what is not there yet. The sciences and Computer Science are made for AQA.
 
 <p><img src="docs/img/subjects.png" width="792" alt="My Subjects, with a tick and an exam board for each subject"></p>
 
@@ -134,7 +134,7 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## The files on the calculator
 
-`CGOS.g3a` is CG100+ itself, the core. The `.CG*.CGP` files beside it are its parts, hidden by the dot at the start of their names: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `.CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
+`CGOS.g3a` is CG100+ itself, the core. The `.CG*.CGP` files beside it are its parts, hidden by the dot at the start of their names: one for each subject, one for Python, one for Geometry and Financial, one for Casio's own apps. Only the ones you chose are there, and a part takes no memory until it is opened. `.CGMATHS.CGP` and `.CGCASIO.CGP` are always needed. The core and its parts must come from the same version.
 
 `.CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
 
@@ -150,7 +150,15 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## Build
 
-Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
+**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/Kin1009/cg100-plus), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
+
+    cgos/sim/page.py                    # try it: the simulator's screen and keys, on a page
+    ./build.sh cgos                     # build the files for the calculator
+    cgos/tests/run.sh --public cqtest   # run a test suite
+
+[More on that](docs/DEVELOPING.md#in-the-browser-github-codespaces), with how to get the files onto your calculator.
+
+**On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
 
     git clone https://github.com/Kin1009/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
@@ -184,6 +192,7 @@ Copy those files to the top folder of the calculator in USB Flash mode. Add-ins 
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
 - [giac and KhiCAS](https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html) by Bernard Parisse.
 - [MicroPython](https://micropython.org) by Damien P. George and others.
+
 
 ## Licence
 

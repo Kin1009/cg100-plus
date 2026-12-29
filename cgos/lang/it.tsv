@@ -4114,6 +4114,7 @@ Body 2	Corpo 2
 Body mass	Massa corporea
 Body mass in	Massa corporea in
 Boiling or melting, by a heater: What is heated, The substance. ΔH=+q/n, heat=power×time	Bollire o fondere, con un riscaldatore: Cosa si scalda, La sostanza. ΔH=+q/n, calore=potenza×tempo
+Bold Maths	Formule marcate
 Bond Enthalpies	Entalpie di legame
 Bond Enthalpies (list)	Entalpie di legame
 Bond enthalpies are positive	Le entalpie di legame sono positive
@@ -5367,6 +5368,7 @@ DOWN: conclusion	DOWN: conclusione
 D^(⑥0): each λ to that power	D^(⑥0): ogni λ a quella potenza
 Damped Oscillation	Oscillazione smorzata
 Dark	Scuro
+Dark Tint	Tinta scura
 Dark again at	Di nuovo buio a
 Darken	Scurisci
 Darken More	Scurisci di più
@@ -5638,7 +5640,6 @@ Displacement	Spostamento
 Displacement = area (below the axis: minus)	Spostamento = area (sotto l'asse: meno)
 Displacement s	Spostamento s
 Displacement: end - start	Spostamento: fine - inizio
-Dissolve	Dissolvi
 Distance	Distanza
 Distance %s to %s=	Distanza da %s a %s=
 Distance 1	Distanza 1
@@ -6180,8 +6181,9 @@ Entropy S	Entropia S
 Entropy change ΔS	Variazione di entropia ΔS
 Epidemic (SIR)	Epidemia (SIR)
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	Eq1: un'equazione in x e Y,\nes. Y=2x+1
-Eq2: the other one,\ne.g. x²+Y²=25	Eq2: l'altra,\nes. x²+Y²=25
 Eq3: only for three letters;\nelse leave it empty	Eq3: solo con tre lettere;\naltrimenti lasciarla vuota
+Eq2: the other one,\ne.g. x²+Y²=25	Eq2: l'altra,\nes. x²+Y²=25
+Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	Eq3 a Eq6: per altre lettere\n(Z, T, U, V); se no lasciarle vuote
 Eq4, Eq5, Eq6: one more for each\nmore letter	Eq4, Eq5, Eq6: una in più per ogni\nlettera in più
 Eq: the circle, in x and Y,\ne.g. x²+Y²-6x+4Y-12=0	Eq: la circonferenza, in x e Y,\nes. x²+Y²-6x+4Y-12=0
 Eq: the equation, in x or θ,\ne.g. 2sin²x-sin x-1=0	Eq: l'equazione, in x o θ,\nes. 2sin²x-sin x-1=0
@@ -7747,10 +7749,13 @@ G(t): with T (ALPHA ÷)	G(t): con T (ALPHA ÷)
 G(t): with T (ALPHA ÷),\nor choose X's distribution	G(t): con T (ALPHA ÷),\no scegliere la distribuzione di X
 G(t): with T (ALPHA ÷); a\nconstant to find: K	G(t): con T (ALPHA ÷); una\ncostante da trovare: K
 G: the centre of mass	G: il centro di massa
+GCSE Biology	Biologia GCSE
+GCSE Chemistry	Chimica GCSE
 GCSE Formulae	Formulario GCSE
 GCSE Formulae  Database	Formulario GCSE  Database
 GCSE Maths	Matematica GCSE
 GCSE Maths on HOME has the exam's question types. My Subjects in System > CG100+ changes the board	GCSE Maths in HOME ha i tipi di quesito dell'esame. Le mie materie, in Sistema > CG100+, cambia l'esame
+GCSE Physics	Fisica GCSE
 GCSE graphs only slide or reflect	Nel GCSE i grafici solo scorrono o si riflettono
 GCSE: Formulae	GCSE: formule
 Gain	Guadagno
@@ -7884,7 +7889,6 @@ Given: ⑥0 is %s. To show: %s is %s	Dato: ⑥0 è %s. Da dimostrare: %s è %s
 Gives	Dà
 Glasses for an Eye	Occhiali per un occhio
 Glasses for an Eye (list)	Occhiali
-Glitch	Disturbo
 Go from A along n, at right angles to the plane	Andare da A lungo n, perpendicolare al piano
 Go on year by year	Continuare anno per anno
 Go to End	Vai alla fine
@@ -8109,6 +8113,7 @@ H: more than the start's height	H: più dell'altezza iniziale
 H: the greatest height	H: l'altezza massima
 H: the ones in the percentage	H: quelli della percentuale
 H=%s m above where it lands	H=%s m sopra l'arrivo
+H=%s here: type the question's Ar	Qui H=%s: usare l'Ar del quesito
 H=value or the printed form	H=valore o la forma data
 HA in the buffer	HA nel tampone
 HA left=%s-%s=%s mol, A⁻=%s mol	HA rimasto=%s-%s=%s mol, A⁻=%s mol
@@ -8262,6 +8267,7 @@ Hess: Same Products	Hess: stessi prodotti
 Hex, 4 bits a digit: %s	Hex, 4 bit per cifra: %s
 Hexadecimal	Esadecimale
 Hide Hidden Files	Nascondi nascosti
+Hide on Scroll	Nascondi scorrendo
 High (ours)	Alto
 High Contrast	Contrasto elevato
 High Contrast Dark	Contrasto elevato scuro
@@ -9332,6 +9338,7 @@ Its near point	Il suo punto prossimo
 Its new duration	La nuova durata
 Its normal	La sua normale
 Its normal: when its equation is\ngiven, to find the letters p, q\nin the curve	La sua normale: quando è data la sua\nequazione, per trovare le lettere p, q\ndella curva
+Its notes: Notes on HOME, or HOME's search	Le sue note: Note su HOME, o la ricerca
 Its nth power, to prove	La sua n-esima potenza, da dimostrare
 Its number of sides	Il suo numero di lati
 Its numbers	I suoi numeri
@@ -9484,7 +9491,7 @@ Known x	x noto
 Known x, its probability: to\nfind an empty mean or SD	x noto, la sua probabilità: per\ntrovare la media o la dev. standard\nvuota
 Known: finds t (or a letter, at\nthe time above) from this	Noto: trova t (o una lettera, al tempo\nsopra) da questo
 Kp needs an amount at equilibrium of each	Kp richiede la quantità di ognuno all'equilibrio
-Kp=①%s②%s②, with p=mole fraction×P	Kp=①%s②%s②, con p=frazione molare×P
+Kp=%s, with p=mole fraction×P	Kp=%s, con p=frazione molare×P
 Kruskal: arcs from the %s on, leaving out one that makes a cycle	Kruskal: archi dal %s in poi, escludendo quello che fa un ciclo
 Kruskal: shortest first	Kruskal: prima il più breve
 Kw is 1.00×10⁻¹⁴ at 25 °C: type the question's own if it gives one	Kw è 1.00×10⁻¹⁴ a 25 °C: scrivere quella del quesito se la dà
@@ -9751,6 +9758,7 @@ Let u = e④x③, multiply up: ⑥0 = 0	Sia u = e④x③, moltiplicare: ⑥0 = 0
 Let u = ⑥0	Sia u = ⑥0
 Let v = the value of the game, and	Sia v = il valore del gioco, e
 Let x be the change in concentration (%s)	Sia x la variazione di concentrazione (%s)
+Let x be the change in pressure (%s)	Sia x la variazione di pressione (%s)
 Let y=(x+%s)÷2, halfway from x to %s.	Sia y=(x+%s)÷2, a metà strada da x a %s.
 Let y=f(x), make x the subject, swap	Porre y=f(x), ricavare x, scambiare
 Letter Sequence	Successione: let.
@@ -10430,7 +10438,6 @@ Millikan Oil Drop	Goccia Millikan
 Millikan's Oil Drop	Goccia d'olio di Millikan
 Min -R when	Min -R quando
 Min area	Area min
-Minimal	Minimo
 Minimax	minimax
 Minimax: least worst	Minimax: minor peggiore
 Minimise	Minimizza
@@ -10628,6 +10635,7 @@ More than n tries	Più di n prove
 More than one case (this OR that)? Work out each case, then add them	Più di un caso (questo O quello)? Calcolare ogni caso, poi sommare
 More than one change: Repeated % Change	Più di una variazione: Variazioni % ripetute
 More than one end	Più di una fine
+More than one fits: the closest is first	Va bene più di una: prima la più vicina
 More than one is unknown	Più di uno è incognito
 More than one letter	Più di una lettera
 More than one start	Più di un inizio
@@ -12139,6 +12147,7 @@ Only B	Solo B
 Only C	Solo C
 Only C, H and O. Anything else: Empirical Formula with the masses	Solo C, H e O. Altro: Formula empirica con le masse
 Only C, H, N and O are tried; check the Ar used	Si provano solo C, H, N e O; controllare gli Ar usati
+Only C, H, N and O tried: not S, Cl, Br, F	Si provano solo C, H, N, O: non S, Cl, Br, F
 Only Q	Solo Q
 Only [A] changes, order %d. The rate is %s× the old one	Cambia solo [A], ordine %d. La velocità è %s× quella vecchia
 Only a gas has a volume here	Solo un gas ha un volume qui
@@ -12186,6 +12195,8 @@ Only powers of x	Solo potenze di x
 Only powers of x and numbers	Solo potenze di x e numeri
 Only powers with whole numbers	Solo potenze con numeri interi
 Only real root	Unica radice reale
+Only solids on one side: Number 0 for them	Solo solidi da un lato: Numero 0 per loro
+Only solids there? Number 0 for them	Solo solidi lì? Numero 0 per loro
 Only that coordinate changes sign	Solo quella coordinata cambia segno
 Only that the values are independent. It uses the signs, not how far off they are, so it is less powerful than a Wilcoxon test	Solo che i valori sono indipendenti. Usa i segni, non l'ampiezza degli scarti, quindi è meno potente di un test di Wilcoxon
 Only the %s parts change:	Cambiano solo le parti %s:
@@ -13893,7 +13904,6 @@ Rigid or lamina	Rigido o lamina
 Rigid, lamina	Rigido, lamina
 Rigid: it does not bend. Lamina: it is flat, with no thickness	Rigido: non si piega. Lamina: è piana, senza spessore
 Ring on a string	Anello su corda
-Rings	Anelli
 Rise of internal energy	Aumento di energia interna
 Rises by	Sale di
 Rises to h	Risale a h
@@ -14397,7 +14407,7 @@ Shown	Dimostrato
 Shown (below)	Dimostrato (sotto)
 Shown if %s0	Dimostrato se %s0
 Shown: stationary there	Dimostrato: lì è stazionario
-Shutter	Otturatore
+Shows the computer's screen here	Mostra qui lo schermo del computer
 Shuttle: the next number moves back until it is in place. At most n(n - 1)/2 = %d comparisons	Shuttle: il numero successivo torna indietro fino al suo posto. Al massimo n(n - 1)/2 = %d confronti
 Side	Lato
 Side (ours)	Lato
@@ -15178,6 +15188,7 @@ Student's t-test (unpaired)	Test t di Student (non appaiato)
 Style	Stile
 Subgroups	Sottogruppi
 Subject	Materia
+Subject Forms	Moduli delle materie
 Subjects answered	Materie scelte
 Subjects, GCSE, statistics	Materie, GCSE, statistica
 Subnet mask %s:	Maschera di sottorete %s:
@@ -23009,7 +23020,262 @@ zsolve does z and z* equations.\nFor z to a power = w: EXE, a+bi	zsolve risolve 
 ⑥0≥0, so no solution	⑥0≥0, quindi nessuna soluzione
 ⑥0④⑥1③ has the remainder ⑥2 on dividing by ⑥3	⑥0④⑥1③ ha resto ⑥2 nella divisione per ⑥3
 ⑥1 < ⑥0, so it slides first, without toppling	⑥1 < ⑥0, quindi scivola prima, senza ribaltarsi
+Stored in y%d	Salvato in y%d
+No calculation yet	Ancora nessun calcolo
+Formulae  CATALOG	Formulario  CATALOG
+GCSE Formulae  CATALOG	Formulario GCSE  CATALOG
+Unit Circle  CATALOG	Cerchio unitario  CATALOG
+Exact Values  CATALOG	Valori esatti  CATALOG
+Physical Constants  CATALOG	Costanti fisiche  CATALOG
+eActivity > My files opens it;	eActivity > My files lo apre;
+the "My files" folder: open Link, plug in	cartella "My files": aprire Link, collegare
+a cable, choose USB Flash, drag them in	un cavo, scegliere USB Flash, trascinarli
+Picture too big	Immagine troppo grande
+1. Exit CG100+ (TOOLS on HOME), then	1. Uscire da CG100+ (TOOLS in HOME), poi
+    plug the USB cable into a computer	    collegare il cavo USB a un computer
+No result yet	Ancora nessun risultato
+Empty	Vuoto
+EXE opens it	EXE per aprire
+Empty: EXE opens it	Vuoto: EXE per aprire
+Full screen	Schermo intero
+Lists	Elenchi
+Chart	Grafico
+Type a note, or press TOOLS to add	Scrivere una nota, o TOOLS per aggiungere
+a strip (an app inside this page) or	una striscia (un'app nella pagina) o
+a picture. NEXTTAB starts a calculation	un'immagine. NEXTTAB inizia un calcolo
+Page full	Pagina piena
+Storage full. The last save	Memoria piena. L'ultimo
+Page too big. The last save	Pagina troppo grande. L'ultimo
+is kept	salvataggio è conservato
+Already in a Notes strip	Già in una striscia Note
+Strip damaged	Striscia danneggiata
+No pictures yet	Ancora nessuna immagine
+SHIFT ×10 saves one of	SHIFT ×10 salva
+any screen	qualsiasi schermata
+Picture	Immagine
+Can't use this picture	Immagine non utilizzabile
+Memo	Memo
+Memo List	Elenco memo
+Heading	Intestazione
+Bullet	Punto elenco
+Text Style	Stile del testo
+Exact / Decimal	Esatto / Decimale
+Large Card	Scheda grande
+Small Card	Scheda piccola
+Move Up	Sposta su
+Move Down	Sposta giù
+Line Above	Riga sopra
+Calculate All	Calcola tutto
+Page Title	Titolo della pagina
+Delete All Memos	Elimina i memo
+Page	Pagina
+Strip Title	Titolo della striscia
+Delete all memos?	Eliminare tutti i memo?
+Stay	Resta
+Leave without saving	Esci senza salvare
+Not saved. Leave?	Non salvato. Uscire?
+New Page	Nuova pagina
+PC, notes	PC, note
+Damaged	Danneggiato
+%d line, %d app	%d riga, %d app
+%d lines, %d app	%d righe, %d app
+%d lines, %d apps	%d righe, %d app
+%d line	%d riga
+%d lines	%d righe
+All pages	Tutte le pagine
+Search: %s	Cerca: %r
+No title has this	Nessun titolo trovato
+Not an eActivity page	Non è una pagina eActivity
+Open what is left	Apri ciò che resta
+Page damaged	Pagina danneggiata
+nothing can be read	non si può leggere nulla
+Storage full	Memoria piena
+Duplicate	Duplica
+Delete this page?	Eliminare questa pagina?
+Delete the password in	Eliminare prima la
+System first	password in Sistema
+No graph is switched on	Nessun grafico attivato
+No graph yet	Ancora nessun grafico
+This graph has no table	Questo grafico non ha tabella
+Science	Scienze
+Open My Files	Apri My Files
+Too many wrong passwords	Troppe password errate
+Wait %d:%d	Attendere %d:%d
+Wrong password	Password errata
+Wrong code	Codice errato
+Wrong password. %d tries left.	Errata. Ancora %d tentativi.
+Wrong password. %d try left.	Errata. Ancora %d tentativo.
+Wrong code. %d tries left.	Errato. Ancora %d tentativi.
+Wrong code. %d try left.	Errato. Ancora %d tentativo.
+Checking	Verifica in corso
+Locked	Bloccato
+Enter password	Inserire la password
+TOOLS: Forgot?	TOOLS: dimenticata?
+Recovery Code	Codice di recupero
+Type the 12 digits from your paper	Digitare le 12 cifre del foglio
+Then you choose a new password	Poi si sceglie una nuova password
+Saving	Salvataggio
+Write this on paper. It opens the lock	Scriverlo su carta. Sblocca se si
+if you forget. It is shown only once	dimentica. Appare una sola volta
+I wrote it down	L'ho scritto
+Password On	Password attivata
+From now on, the calculator asks for it	D'ora in poi la calcolatrice la chiede
+every time you turn it on	a ogni accensione
+Start in CG100+ is now on and stays on	L'avvio in CG100+ resta attivo
+while there is a password	finché c'è una password
+The username was changed	Il nome è stato cambiato
+outside CG100+	fuori da CG100+
+4 digits	4 cifre
+6 digits	6 cifre
+8 digits	8 cifre
+Custom (letters and digits)	Libera (lettere e cifre)
+Type 4 digits	Digitare 4 cifre
+Type 6 digits	Digitare 6 cifre
+Type 8 digits	Digitare 8 cifre
+Type 4 to 16 letters or digits	Digitare da 4 a 16 lettere o cifre
+Type it once more	Digitarla di nuovo
+Next, you type it once more	Poi si digita di nuovo
+EXE when done	EXE per finire
+At least 4 letters or digits	Almeno 4 lettere o cifre
+They were not the same. Try again	Non coincidono. Riprovare
+It could not be saved	Impossibile salvare
+Nothing was changed	Nulla è stato cambiato
+Password changed	Password cambiata
+New Password	Nuova password
+Use Recovery Code	Usa il codice di recupero
+Casio HOME (test build)	HOME di Casio (prova)
+Forgot the Password?	Password dimenticata?
+The password's files were	I file della password erano
+damaged, so the lock is	danneggiati: il blocco è
+off. Set it again	disattivato. Crearla di nuovo
+Change Password	Cambia password
+New Recovery Code	Nuovo codice di recupero
+Delete Password	Elimina password
+Create Password	Crea password
+Delete the password?\nThen anyone can turn on\nand use the calculator	Eliminare la password?\nChiunque potrà accendere\ne usare la calcolatrice
+Password deleted	Password eliminata
+On HOME: {Question}, near the end: [ALPHA] [7]	In HOME: {Question}, verso la fine: [ALPHA] [7]
+{Periodic Table}: every element's data	{Periodic Table}: dati di ogni elemento
+{eActivity}: your own notes and PDFs	{eActivity}: i propri appunti e PDF
+Algebra and Functions	Algebra e funzioni
+Sequences and Series	Successioni e serie
+Trigonometry	Trigonometria
+Differentiation	Derivazione
+Circles and Vectors	Cerchi e vettori
+Models and Iteration	Modelli e iterazione
+Distributions, Tests	Distribuzioni, test
+Data and Histograms	Dati e istogrammi
+Forces and Moments	Forze e momenti
+Further: Matrices, Planes	Avanzata: matrici, piani
+Further: Induction	Avanzata: induzione
+Further: Algebra and Series	Avanzata: algebra e serie
+Further: Curves, Surfaces	Avanzata: curve, superfici
+Further: Integration	Avanzata: integrazione
+Further: Differential Eqns	Avanzata: eq. differenziali
+Further: Number and Groups	Avanzata: numeri e gruppi
+Further: Numerical Methods	Avanzata: metodi numerici
+Further: Distributions	Avanzata: distribuzioni
+Further: Tests, Intervals	Avanzata: test, intervalli
+Further: Correlation	Avanzata: correlazione
+Further: Momentum	Avanzata: quantità di moto
+Further: Energy, Springs	Avanzata: energia, molle
+Further: Circles, Centres	Avanzata: cerchi, centri
+Further: Forces and Motion	Avanzata: forze e moto
+Further: Discrete	Avanzata: discreta
+No sequence yet	Ancora nessuna successione
+Password & Username	Password e nome
+No data yet	Ancora nessun dato
+All the values are the same	Tutti i valori sono uguali
+%s needs %s too	%s richiede anche %s
+Password/Username	Password/Nome
+The password needs this	La password ne ha bisogno
+Delete it first	Eliminarla prima
+Username	Nome utente
+Femboy (Gay)	Femboy (gay)
+Femboy (Gay) Dark	Femboy (gay) scuro
+Infinitely Many	Infinite
+No point found that fits all	Nessun punto le soddisfa tutte
+Type an equation, with	Scrivere un'equazione, con
+More letters than equations:\ntype another equation	Più lettere che equazioni:\nscrivere un'altra equazione
+More solutions	Altre soluzioni
+There may be more solutions	Possono esserci altre soluzioni
+Motion, Projectiles	Moto, proiettili
+No password	Nessuna
+New Page (list)	Nuova
+Factors (last one not split)	Fattori (ultimo non scomposto)
+The .py file goes first:	Il file .py ha la precedenza:
+%d Bytes	%d byte
+C++ Programming	Programmazione C++
+Vietnam school	Scuola vietnamita
+Top Bar	Barra in alto
+Auto-Hide	Nascondi auto
+See-Through	Trasparente
+a drawing	un disegno
+Next answer	Risposta successiva
+Show them	Mostrale
+Text with LaTeX	Testo e LaTeX
+Text and LaTeX	Testo e LaTeX
+Note Line	Riga di nota
+Drawing	Disegno
+Show Answers	Mostra risposte
+Cover Answers	Copri risposte
+Study	Studio
+There is no page	Non c'è nessuna pagina
+Greek	Greco
+Maths	Matematica
+Sets and Logic	Insiemi e logica
+Arrows	Frecce
+Raised and Lowered	Apici e pedici
+Drawing Words	Parole del disegno
+Can't be read	Illeggibile
+This can't be read:	Questo è illeggibile:
+Insert	Inserisci
+Text	Testo
+Numbered	Numerato
+Tick	Spunta
+Statement	Enunciato
+Formula	Formula
+Formula: Given	Formula: data
+Formula: Learn	Formula: da imparare
+Definition	Definizione
+Line Across	Linea orizzontale
+Small Gap	Spazio piccolo
+Table	Tabella
+Empty Drawing	Disegno vuoto
+Area under a Graph	Area sotto un grafico
+Shapes and Names	Forme e nomi
+Curly Arrows	Frecce curve
+Circuit	Circuito
+Network	Rete
+Trace Table	Tabella di traccia
+Numbers to Change	Numeri da cambiare
+Step by Step	Passo passo
+Square Root	Radice quadrata
+Other Root	Altra radice
+Lowered	Pedice
+Integral with Limits	Integrale con estremi
+Logarithm	Logaritmo
+Matrix	Matrice
+Column Vector	Vettore colonna
+Determinant	Determinante
+Bar over It	Barra sopra
+Dot over It	Punto sopra
+Two Dots over It	Due punti sopra
+Words	Parole
+Formula on Its Own Line	Formula su una riga propria
+Bold	Grassetto
+Link to a Page	Collegamento a una pagina
+Link to a Form	Collegamento a un modulo
+Something Moving	Qualcosa in movimento
+Raised	Apice
+Bullet Point	Punto elenco
+Absolute Value	Valore assoluto
+Symbols	Simboli
+More Symbols	Altri simboli
+More symbols	Altri simboli
+Kind of Line	Tipo di riga
 Show Me	Mostrami
+Solid (Casio)	Opaca (Casio)
 Your Turn	Tocca a te
 Pause	Pausa
 Too much is typed in this form	Qui è scritto troppo
@@ -23104,14 +23370,93 @@ Due Today (%d)	Per oggi (%d)
 It comes back tomorrow	Torna domani
 It comes back in %d days	Torna tra %d giorni
 Learnt: it was right three times	Imparato: giusto tre volte
+Light Tint	Tinta chiara
 That was all for today	È tutto per oggi
-The .py file goes first:	Il file .py ha la precedenza:
-%d Bytes	%d byte
-C++ Programming	Programmazione C++
-Vietnam school	Scuola vietnamita
-Top Bar	Barra in alto
-Auto-Hide	Nascondi auto
-See-Through	Trasparente
+Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked	Uscire da CG100+ e riaprirlo. Se si ripete, ripararlo con Casio Unlocked
+CG100+ was updated.	CG100+ è stato aggiornato.
+It starts again now.	Ora si riavvia.
+CG100+'s file is damaged	Il file di CG100+ è danneggiato
+CG100+'s file is missing	Manca il file di CG100+
+%s is from another version of CG100+	%s è di un'altra versione di CG100+
+TOOLS Key	Tasto TOOLS
+Add-in Menu	Menu add-in
+Extra Key	Altro tasto
+Exit Key	Tasto di uscita
+Shortcut Keys	Tasti rapidi
+TOOLS on Casio's HOME opens	TOOLS nella HOME di Casio apre
+Extra key on Casio's HOME	Altro tasto nella HOME di Casio
+Exit to Casio's HOME	Uscita alla HOME di Casio
+What TOOLS opens on Casio's HOME	Cosa apre TOOLS nella HOME di Casio
+Hold it down for the add-in menu	Tenerlo premuto per il menu add-in
+On Casio's HOME it does what TOOLS does	Nella HOME di Casio fa ciò che fa TOOLS
+TOOLS always works too	Anche TOOLS funziona sempre
+From any page straight to Casio's HOME	Da ogni pagina alla HOME di Casio
+Leaves CG100+ from any page	Esce da CG100+ da ogni pagina
+Your work is saved	Il lavoro viene salvato
+#You see (test added)\tIt is	#Vedi (reagente aggiunto)\tÈ
+#Bromine water	#Acqua di bromo
+Orange to colourless\tAlkene	Da arancione a incolore\tAlchene
+#Tollens', warm	#Tollens, a caldo
+Silver mirror\tAldehyde	Specchio d'argento\tAldeide
+#Fehling's, warm	#Fehling, a caldo
+Blue to brick-red solid\tAldehyde	Da blu a solido rosso\tAldeide
+#NaHCO₃ solution	#Soluzione di NaHCO₃
+Fizzes\tCarboxylic acid	Effervescenza\tAcido carbossilico
+#Acidified K₂Cr₂O\xe5\xd7, warm	#K₂Cr₂O\xe5\xd7 acido, a caldo
+Orange to green\tPrimary or sec. alcohol	Da arancione a verde\tAlcol prim. o sec.
+Orange to green\tAldehyde	Da arancione a verde\tAldeide
+Stays orange\tTertiary alcohol, ketone	Resta arancione\tAlcol terz., chetone
+#NaOH warm, HNO₃, then AgNO₃	#NaOH a caldo, HNO₃, poi AgNO₃
+White solid\tChloroalkane	Solido bianco\tCloroalcano
+Cream solid\tBromoalkane	Solido crema\tBromoalcano
+Yellow solid\tIodoalkane	Solido giallo\tIodoalcano
+#HNO₃, then AgNO₃	#HNO₃, poi AgNO₃
+White, dissolves in dil. NH₃\tCl⁻	Bianco, solubile in NH₃ dil.\tCl⁻
+Cream, dissolves in conc. NH₃\tBr⁻	Crema, solubile in NH₃ conc.\tBr⁻
+Yellow, does not dissolve\tI⁻	Giallo, non si scioglie\tI⁻
+#HCl, then BaCl₂	#HCl, poi BaCl₂
+White solid\tSO₄²⁻	Solido bianco\tSO₄²⁻
+#Dilute acid	#Acido diluito
+Fizzes, limewater goes cloudy\tCO₃²⁻	Gas che intorbida acqua di calce\tCO₃²⁻
+#Warm with NaOH	#Scaldare con NaOH
+Gas turns damp red litmus blue\tNH₄⁺	Gas: tornasole rosso a blu\tNH₄⁺
+#Red litmus paper	#Cartina tornasole rossa
+Goes blue\tOH⁻	Diventa blu\tOH⁻
+#Dilute H₂SO₄	#H₂SO₄ diluito
+White solid\tBa²⁺, Sr²⁺	Solido bianco\tBa²⁺, Sr²⁺
+Green solid\tFe²⁺	Solido verde\tFe²⁺
+Brown solid\tFe³⁺	Solido bruno\tFe³⁺
+Blue solid\tCu²⁺	Solido blu\tCu²⁺
+White, dissolves in excess\tAl³⁺	Bianco, solubile in eccesso\tAl³⁺
+White, stays in excess\tMg²⁺	Bianco, resta in eccesso\tMg²⁺
+Faint white solid\tCa²⁺	Solido bianco tenue\tCa²⁺
+Blue-green solid\tCu²⁺	Solido verde-azzurro\tCu²⁺
+Brown solid, fizzes\tFe³⁺	Solido bruno, bollicine\tFe³⁺
+White solid, fizzes\tAl³⁺	Solido bianco, bollicine\tAl³⁺
+#Excess NH₃	#NH₃ in eccesso
+Deep blue solution\tCu²⁺	Soluzione blu intenso\tCu²⁺
+Organic Tests	Saggi organici
+Tests for Ions	Saggi degli ioni
+Casio's apps	App Casio
+Your files are still there.	I file ci sono ancora.
+Formulae: the formulae on pages 2 and 3 of every OCR paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formulario: le formule delle pagine 2 e 3 di ogni prova OCR (in inglese), ciò che va saputo a memoria, il foglio GCSE, una circonferenza goniometrica e i valori esatti. OK su una riga con freccia apre la schermata che fa il calcolo. Le mie materie, in Sistema > CG100+, cambia l'ente
+OCR: Booklet	OCR: libretto
+Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Formulario: le formule delle pagine 2 e 3 di ogni prova OCR MEI (in inglese), ciò che va saputo a memoria, il foglio GCSE, una circonferenza goniometrica e i valori esatti. OK su una riga con freccia apre la schermata che fa il calcolo. Le mie materie, in Sistema > CG100+, cambia l'ente
+MEI: Booklet	MEI: libretto
+One value has no standard\ndeviation: it divides by n-1	Un solo valore non ha dev.\nstandard: si divide per n-1
+Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(media di %s)² = %s-%s×%s² = %s
+Use x only	Usa solo x
+must differ	devono differire
+Other	Altra
+Type a name first	Scrivi prima un nome
+Type f(x) first	Scrivi prima f(x)
+Can't save	Impossibile salvare
+Check the name and storage	Controlla nome e memoria
+Too fast for the box	Troppo veloce per la scatola
+The box said no	La scatola ha rifiutato
+Connection lost	Connessione persa
+Wiring	Cablaggio
+First list [1~23]	Prima lista [1~23]
 Measure the calculator's	Misura prima il TX
 TX first: 3.3 V at most.	: al massimo 3.3 V.
 2.5 mm plug:	Spina da 2.5 mm:
@@ -23122,16 +23467,9 @@ Tip: calculator listens,	Punta: la calc. riceve,
   1k to the box's TX	  1k al TX della scatola
 Pins: 0 to 3.3 V only	Pin: solo 0 a 3.3 V
 f(x)=   (x: the box's value)	f(x)=   (x: valore letto)
-Use x only	Usa solo x
 Box disconnected	Scatola scollegata
 The points	I punti
-must differ	devono differire
 Save the sensor	Salva il sensore
-Other	Altra
-Type a name first	Scrivi prima un nome
-Type f(x) first	Scrivi prima f(x)
-Can't save	Impossibile salvare
-Check the name and storage	Controlla nome e memoria
 No data	Nessun dato
 msec, /msec	ms, /ms
 sec, /sec	s, /s
@@ -23146,13 +23484,10 @@ Set the start condition	Condizione di avvio
 Set the measurement method	Imposta la misura
  AC  :Cancel	 AC  :Annulla
 Counting down	Conto alla rovescia
-Too fast for the box	Troppo veloce per la scatola
 Lower the frequency	Riduci la frequenza
 Too slow	Troppo lento
 Shorten the duration	Riduci la durata
-The box said no	La scatola ha rifiutato
 Measuring: %d s	Misura: %d s
-Connection lost	Connessione persa
 [OK]: Sample %d of %d	[OK]: campione %d di %d
 Set the graph	Imposta il grafico
 Box: ESP32	Scatola: ESP32
@@ -23164,8 +23499,8 @@ Box Ch.  :%d	Can. scat.:%d
 Box channel	Canale scatola
 No value to change	Nessun valore
 Box Version	Versione scatola
-Wiring	Cablaggio
 Box      :ESP32	Scatola  :ESP32
 Protocol :2	Protocollo:2
 Interval :%s ms	Intervallo:%s ms
-First list [1~23]	Prima lista [1~23]
+Documents	Documenti
+BACK ends it, at any time	BACK termina, in ogni momento

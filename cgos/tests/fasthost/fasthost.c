@@ -18,8 +18,11 @@ static int need(int n)
 
 int main(void)
 {
-    fast_t *f = malloc(sizeof *f);
-    uint8_t *room = malloc(FAST_ROOM), *out = malloc(FAST_SLOT);
+    static fast_t *f;                   /* (static: need() may leave in the middle, and what they point to is no leak) */
+    static uint8_t *room, *out;
+    f = malloc(sizeof *f);
+    room = malloc(FAST_ROOM);
+    out = malloc(FAST_SLOT);
     bool drawn = true;
     uint32_t ms = 5;
     fast_init(f, room);

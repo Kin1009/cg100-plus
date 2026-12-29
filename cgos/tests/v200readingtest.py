@@ -46,7 +46,7 @@ def ink(a, x0, y0, x1, y1):
 
 # the subjects: how to get there, how many topics
 SUBJ = {'biology': ('biology', 'DOWN UP', {}, 10), 'chemistry': ('chemistry', 'DOWN UP', {}, 8), 'physics': ('physics', 'DOWN UP', {}, 17),
-        'gcse': ('gcse', 'DOWN UP', dict(SIM_SUBJ='maths,gcse'), 17), 'computing': ('computing', 'DOWN UP', {}, 8),
+        'gcse': ('gcse', 'DOWN UP', dict(SIM_SUBJ='maths,gcse'), 17), 'computing': ('computing', 'DOWN UP', {}, 9),
         'discrete': ('os', '0 ' + ' '.join(LET[c] for c in 'DISCRETE DECISION') + ' OK DOWN UP', {}, 7)}
 FORMULAE = 'HOME SQRT DOWN DOWN DOWN EXE'
 def rows_of(t, x): return [(y, s) for a, y, s in t if a == x and y >= 48]
@@ -143,7 +143,7 @@ if 'found' in PARTS:
 
 # pages that are read: app, keys, whether the title is in the maths font at 0, 24, the end of the text's rows
 READ = {
-    'Computer Science, facts': ('computing', 'DOWN UP PGDOWN PGDOWN EXE EXE', {}, 216), 'Computer Science, a result': ('computing', 'DOWN DOWN EXE EXE TOOLS EXE UP EXE', {}, 216),
+    'Computer Science, facts': ('computing', 'DOWN UP PGDOWN PGDOWN UP EXE EXE', {}, 216), 'Computer Science, a result': ('computing', 'DOWN DOWN EXE EXE TOOLS EXE UP EXE', {}, 216),
     'Chemistry, a table': ('chemistry', 'DOWN DOWN DOWN DOWN DOWN DOWN DOWN EXE DOWN DOWN DOWN DOWN EXE', {}, 216),
     'Formulae, booklet': ('os', FORMULAE + ' EXE', {}, 216), 'Formulae, must know': ('os', FORMULAE + ' DOWN EXE', {}, 216), 'Formulae, GCSE': ('os', FORMULAE + ' DOWN DOWN EXE', {}, 216),
     'Formulae, Edexcel': ('os', FORMULAE + ' EXE', dict(SIM_BOARD=1), 216), 'Large Data Set': ('os', FORMULAE + ' PGDOWN EXE EXE', dict(SIM_BOARD=1), 216),

@@ -5,7 +5,7 @@
 2. name     User Name on an OS whose own record is not known: kept in CG100P.USR; a failed save is said
 3. os200    HOME on OS 02.00: no E-CON5, the others' places, keys and badges, in each country (against frames of the real
             02.00: Casio's, not in the repo: ref/v200kinfix, tests/README.md; without them the order alone)
-4. coming   Exam Mode and E-CON5: a pop-up over HOME, from the key, OK, and search; grey icons with + on only
+4. coming   Exam Mode (with + off E-CON5 too): a pop-up over HOME, from the key, OK, and search; grey icons with + on only
 5. link     HOME's cell, search, the screen's states, USB Flash and OS Update, the setting, HOME's own pop-up
 (The cable's wake note, 1a, is in pwr1test.) Prints 'passed N of M'."""
 import io, os, re, subprocess, sys, tempfile
@@ -123,7 +123,8 @@ check('an unknown version is 02.20\'s HOME', (pic(run('LEFT', SIM_OSVER='09.00',
 
 # 4. not built yet -----------------------------------------------------------------------------------
 SOON = 'Coming in a future update.'
-for key, name, left in (('LPAR', 'Exam Mode', 3), ('RPAR', 'E-CON5', 2)):
+check('E-CON5, + off: the pop-up', SOON in texts(run('RPAR', **V)[1]))      # (with the + on it is an app: econtest)
+for key, name, left in (('LPAR', 'Exam Mode', 3),):
     lit = ' '.join(['LEFT'] * left)
     on_it = pic(run(lit)[0])
     for how in (key, lit + ' OK', lit + ' EXE'):
@@ -138,7 +139,7 @@ for key, name, left in (('LPAR', 'Exam Mode', 3), ('RPAR', 'E-CON5', 2)):
     t = texts(run(key, **V)[1])
     check('%s, + off: the pop-up too' % name, SOON in t, t)
 t = texts(run('CATALOG %s OK' % WORD('ECON'))[1])
-check('from HOME\'s search', SOON in t, t)
+check('from HOME\'s search: E-CON5 opens', SOON not in t and 'Setup' in t, t)
 
 
 def cell(p, left):
@@ -151,7 +152,7 @@ for theme in ('light', 'dark', 'amber', 'mono', 'femboy-dark'):
     on, off = pic(run('LEFT', SIM_THEME=theme)[0]), pic(run('UP', SIM_THEME=theme, **V)[0])
     row = on[157:195]
     sat = lambda x: int((x.max(2) - x.min(2) > 90).sum())
-    check('grey icons, %s: less colour in the two than in + off\'s' % theme, sat(row[:, 20:68]) + sat(row[:, 112:160]) <= sat(off[157:195, 20:68]) + sat(off[157:195, 112:160]))
+    check('grey icon, %s: less colour in Exam Mode than in + off\'s' % theme, sat(row[:, 20:68]) <= sat(off[157:195, 20:68]))
 
 # 5. Link --------------------------------------------------------------------------------------------
 check('the last cell of HOME is Link', texts(run('LEFT OK')[1])[:2] == ['Link', 'Not connected'], texts(run('LEFT OK')[1]))

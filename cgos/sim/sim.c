@@ -14,7 +14,8 @@
      SIM_THEME=<n|name>  a theme (theme.c), as if chosen in Display Settings;
                       SIM_FBPLAIN=1: Femboy's extras over the frame left out (tests);
                       SIM_THEMECHECK=1 SIM_THEMELOG=<file>: frames in Casio's
-                      colours, the themed frame checked (theme_check)
+                      colours, the themed frame checked (theme_check); =2: the frame
+                      as it is seen, checked
      RESTART (a key)  leave to a fresh start of the app from anywhere. */
 #define FXPRINTF_IMPL
 #include "fxprintf.h"
@@ -159,8 +160,18 @@ int sim_sprintf(char *out, char const *fmt, ...)
 static int textlog;
 static void forms_saw(char const *s);       /* V210FORMS: forms.inc */
 /* (V200LANG: without LANG_ID's mark; text drawn as it is, os_text_raw, is logged here too) */
+extern bool slide_making __attribute__((weak));      /* V210GLIDE: a long row's picture is made: nothing of it is on the screen */
+/* GREATSAGE: a theme's name, a character of ours as SIM_TEXTLOG and the source write it */
+static char const *plain_name(char const *s)
+{
+    static char name[96];
+    char *e = name;
+    for(*e = 0; *s && e < name + 88; s++) e += sprintf(e, (unsigned char)*s < 0x7f ? "%c" : "\\x%02x", (unsigned char)*s);
+    return name;
+}
 void sim_raw_log(int x, int y, int font, char const *str)
 {
+    if(&slide_making && slide_making) return;
     if(*str == LANG_MARK && strchr(str + 1, LANG_MARK)) str = strchr(str + 1, LANG_MARK) + 1;
     forms_saw(str);
     if(!textlog) return;
@@ -477,7 +488,10 @@ static void panel_frame(void)
     if(chk) {
         static uint16_t fresh[DWIDTH * DHEIGHT];
         theme_frame();
+        extern bool sage_afresh __attribute__((weak));      /* GREATSAGE: HOME's picture too, not the kept one */
+        if(&sage_afresh) sage_afresh = true;
         for(int y = 0; y < DHEIGHT; y++) theme_row(fresh + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        if(&sage_afresh) sage_afresh = false;
         int bad = 0, first = -1;
         for(int y = 0; y < DHEIGHT; y++)
             if(memcmp(fresh + DWIDTH * y, sim_panel + DWIDTH * y, DWIDTH * 2)) { bad++; if(first < 0) first = y; }
@@ -486,7 +500,7 @@ static void panel_frame(void)
             if(f) {
                 int fx = 0;
                 while(fx < DWIDTH && fresh[DWIDTH * first + fx] == sim_panel[DWIDTH * first + fx]) fx++;
-                fprintf(f, "%s rows=%d first=%d x=%d raw=%04x panel=%04x fresh=%04x key=%s |", theme_pal(theme_cur)->name, bad, first, fx,
+                fprintf(f, "%s rows=%d first=%d x=%d raw=%04x panel=%04x fresh=%04x key=%s |", plain_name(theme_pal(theme_cur)->name), bad, first, fx,
                         gint_vram[DWIDTH * first + fx], sim_panel[DWIDTH * first + fx], fresh[DWIDTH * first + fx], cost_key);
                 for(int i = 1; i < sim_argc; i++) fprintf(f, " %s", sim_argv[i]);
                 fprintf(f, "\n");
@@ -507,6 +521,8 @@ static void panel_frame(void)
    steps have sent all of it, and "FRAME MISSED n" when n pixels of the panel are not the frame's */
 #include "menuanim.h"
 #include "caret.h"
+#include "slide.h"
+#include "topbar.h"
 extern int anim_frame(uint16_t const *f, int y0, int y1) __attribute__((weak));
 extern void anim_keep(uint16_t const *f) __attribute__((weak));
 extern void anim_keep_box(int x0, int y0, int x1, int y1, uint16_t const *px, int stride) __attribute__((weak));
@@ -640,6 +656,14 @@ void caret_shown(int x, int y, int w, int h, int level)
     anim_sent = 0;
     anim_shot();
 }
+/* V210GLIDE: a long row's steps, in a PAUSE= of the keys: "SLIDE x y w h off end ms <pixels sent>" (off -1: as it was drawn) */
+void slide_shown(int x, int y, int w, int h, int off, int end)
+{
+    anim_steps++;
+    if(getenv("SIM_ANIMLOG")) fprintf(stderr, "SLIDE %d %d %d %d %d %d %u %d\n", x, y, w, h, off, end, cg_ms(), anim_sent);
+    anim_sent = 0;
+    anim_shot();
+}
 /* V200EQFAST: the loading bar (busy.c). SIM_BARLOG=1: "BAR ms done" for each time its rows are sent (done: how many columns are the
    accent's, in tenths of a percent; -1: it is gone); SIM_ANIMDIR has them as the others' steps */
 bool work_bar_in(uint16_t *f) __attribute__((weak));
@@ -659,7 +683,7 @@ static uint16_t show_pan[DWIDTH * DHEIGHT];
 void panel_lines(void (*line)(uint16_t *px, int y), int y0, int n) { for(int y = y0; y < y0 + n; y++) line(show_pan + DWIDTH * y, y); }
 static bool sim_showing(void) { return &show_on && show_on; }
 void dupdate(void) { if(sim_showing()) { if(caret_restore) caret_restore(); show_out(); return; } bar_f = NULL; frame_sent(); if(bar_f) work_bar_out(bar_f, true); }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ if(anim_frame) sim_anim(); }
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); if(anim_frame) sim_anim(); if(in) bar_out(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -710,15 +734,14 @@ static void sim_anim_box(int x0, int y0, int x1, int y1)
     if(x1 < x0 || y1 < y0) return;
     for(int y = y0; y <= y1; y++) {
         uint16_t *d = px + DWIDTH * y + x0;
-        if(theme_cur) theme_row(d, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
-        else memcpy(d, gint_vram + DWIDTH * y + x0, (x1 - x0 + 1) * 2);
+        theme_shown(d, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
         memcpy(anim_pan + DWIDTH * y + x0, d, (x1 - x0 + 1) * 2);
     }
     if(anim_keep_box) anim_keep_box(x0, y0, x1, y1, px + DWIDTH * y0 + x0, DWIDTH);
 }
 bool (*cg_file_busy)(int what);
 #define FILE_BUSY(w) do { if(cg_file_busy) cg_file_busy(w); } while(0)
-void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
+void cg_update_rect(int x0, int y0, int x1, int y1) { if(sim_showing()) { show_out(); return; } if(cg_file_busy && !busy_quiet) busy_shot(x0, y0, x1, y1); if(batt_frame) batt_frame(); if(slide_sent) slide_sent(x0, y0, x1, y1); pz_rects++; pz_rectpx += (long)(x1 - x0 + 1) * (y1 - y0 + 1); if(theme_cur) theme_dirty(y0, y1); if((anim_on && anim_on()) || getenv("SIM_ANIMDIR")) sim_anim_box(x0, y0, x1, y1); }
 void cg_tick_ms(int ms) { (void)ms; }
 /* CLK1: the real lib/clock.c, with its own register file instead of the CPG (here, so
    that every harness that builds sim.c has it too) */
@@ -1307,9 +1330,9 @@ static void theme_check(uint16_t const *raw, uint16_t const *shown)
     if(!bad || !log) return;
     FILE *f = fopen(log, "a");
     if(!f) return;
-    if(wt) fprintf(f, "%s pairs=%ld worst text %04x/%04x -> %04x/%04x contrast %.2f -> %.2f at %d,%d |", theme_pal(theme_cur)->name,
+    if(wt) fprintf(f, "%s pairs=%ld worst text %04x/%04x -> %04x/%04x contrast %.2f -> %.2f at %d,%d |", plain_name(theme_pal(theme_cur)->name),
                    bad, wa, wb, wA, wB, th_cr(wa, wb), th_cr(wA, wB), wx, wy);
-    else fprintf(f, "%s pairs=%ld worst edge %04x/%04x -> %04x/%04x dE %.1f -> %.1f at %d,%d |", theme_pal(theme_cur)->name,
+    else fprintf(f, "%s pairs=%ld worst edge %04x/%04x -> %04x/%04x dE %.1f -> %.1f at %d,%d |", plain_name(theme_pal(theme_cur)->name),
                  bad, wa, wb, wA, wB, th_de(wa, wb), th_de(wA, wB), wx, wy);
     fprintf(f, " %s", getenv("SIM_APP") ? getenv("SIM_APP") : "");
     for(int i = 1; i < sim_argc; i++) fprintf(f, " %s", sim_argv[i]);
@@ -1355,7 +1378,10 @@ static void dump(void)
     else if(theme_cur) {
         theme_frame(); if(getenv("SIM_BACKBENCH")) sim_backbench();
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
-        if(getenv("SIM_THEMECHECK")) {
+        char const *check = getenv("SIM_THEMECHECK");
+        static uint16_t seen[DWIDTH * DHEIGHT];     /* (2: checked too, and written as it is seen: one run for both) */
+        if(check && check[0] == '2') { memcpy(seen, shown, sizeof seen); fb = seen; }
+        if(check) {
             /* FEMBOY: the extras over the frame (hearts, the cursor's heart) are not the
                screen's colours and are checked by tests/femboytest.py (they cover only
                empty page or bar): the frame is checked without them */
@@ -1366,9 +1392,13 @@ static void dump(void)
             }
             theme_check(gint_vram, shown);
             theme_blue_untag();         /* V103THEME2 */
-            for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = theme_untag_at(i);
+            if(fb != seen) for(int i = 0; i < DWIDTH * DHEIGHT; i++) gint_vram[i] = theme_untag_at(i);
         }
         else fb = shown;
+    }
+    else if(bar_live && bar_live() && !getenv("SIM_BARVRAM")) {      /* V220TOPBAR: SIM_BARVRAM=1: VRAM, whose bar is solid */
+        for(int y = 0; y < DHEIGHT; y++) theme_shown(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        fb = shown;
     }
     printf("P6\n%d %d\n255\n", w, h);
     for(int y = 0; y < h; y++)
@@ -1421,6 +1451,11 @@ static void sim_pass(long ms)
     pause_left -= ms;
     for(int guard = 0; ms > 0 && guard < 1000; guard++) {
         int n = os_idle_next ? os_idle_next() : -1;
+        for(int g; slide_next && (g = slide_next()) >= 0 && g < ms && (n < 0 || g < n); ) {     /* V210GLIDE: as keywait.c */
+            sim_now += g; ms -= g; sim_slept += g;
+            if(n >= 0) n -= g;
+            slide_step();
+        }
         if(n < 0 || n > ms) break;
         sim_now += n; ms -= n;
         sim_slept += n;     /* BATLOG1: the key wait sleeps */
@@ -1494,6 +1529,12 @@ static void sim_caret(void)
         caret_step();
     }
 }
+/* V220TOPBAR: the top bar's slide, to its end or a key */
+static void sim_bar(void)
+{
+    if(!bar_next) return;
+    for(int g; (g = bar_next()) >= 0 && !key_fresh_down(); bar_step()) { if(hold_code >= 0 && hold_repeats() && sim_now + 16 >= hold_next) return; sim_now += g ? g : 1; }
+}
 static bool sim_soft(void) { return caret_blink_style && m2_blink.text && caret_blink_style() != BLINK_CASIO; }
 /* ARR1: the key "BLINK" is the cursor's blink timer firing (its off phase) instead of a key */
 int key_wait_timeout(int ms)
@@ -1516,6 +1557,7 @@ int key_wait_timeout(int ms)
     }
     if(!pause_left && ki < nkeys && !strcmp(keys[ki], "BLINK")) { ki++; return -1; }
     sim_caret();
+    sim_bar();
     if(!pause_left && ki < nkeys && !strncmp(keys[ki], "PAUSE=", 6)) {
         if(textlog) fprintf(stderr, "KEY %s\n", keys[ki]);
         pause_start(atol(keys[ki++] + 6));
@@ -1614,6 +1656,7 @@ int key_wait(void)
     if(os_home_forced) { int h = os_home_forced(); if(h < 0 && work_back) h = work_back(); if(h >= 0) return h; }     /* V110DAILY: HOME from anywhere (keywait.c) */
     if(os_wait_begin) os_wait_begin();      /* KEYS1: a capture asked for (keywait.c) */
     sim_caret();
+    sim_bar();
     int gone = 0;
     while(1) {
         /* V200CARET: ... or fades, as set */
@@ -1786,7 +1829,10 @@ void sim_frame_shown(char const *what)
         for(int y = 0; y < DHEIGHT; y++) theme_row(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
         sim_frame(what, shown);
     }
-    else sim_frame(what, gint_vram);
+    else {
+        for(int y = 0; y < DHEIGHT; y++) theme_shown(shown + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
+        sim_frame(what, shown);
+    }
 }
 /* BOOT2: a key written "!KEY" next in the script: pressed while the power-off plays */
 /* V200SNAP: "!ON" next: pressed while SHIFT AC's off plays (taken here: the screen after does not get it) */
@@ -2183,7 +2229,7 @@ int main(int argc, char **argv)
        tests/run.sh sets SIM_LOWER=0 (only the default: saved settings still win) */
     { char const *lw = getenv("SIM_LOWER"); if(lw) settings_default_lower = lw[0] != '0'; }
     settings_default_anim = getenv("SIM_ANIMDEF") != NULL;     /* V200ANIM: Slide for a new setup; the suites: only when asked */
-    settings_default_topbar = getenv("SIM_TOPBAR") ? atoi(getenv("SIM_TOPBAR")) : TOPBAR_SOLID;
+    settings_default_topbar = getenv("SIM_NEWBAR") != NULL;        /* (Casio's bar, but for the test of what a new one starts with) */
     settings_default_full = getenv("SIM_FULLDEF") != NULL;      /* V110FIXES: Full Screen On for a new setup; the suites: only when asked */
     settings_default_start = getenv("SIM_STARTDEF") != NULL;    /* V200ONB: Start in CG100+ On for a new setup; the suites: only when asked */
     /* V200LANG: SIM_LANG=fr: the OS's language (en fr es pt it nl), CG100+'s too; SIM_LANG=vi: CG100+'s alone; SIM_OSLANG=fr: only the OS's
@@ -2232,9 +2278,9 @@ int main(int argc, char **argv)
         char const *t = getenv("SIM_THEME");
         int n = atoi(t);
         for(int i = 0; i < theme_count; i++) {
-            char a[32], b[32]; int la = 0, lb = 0;
-            for(char const *p = palettes[i].name; *p && la < 31; p++) if(*p != ' ') a[la++] = *p | 0x20;
-            for(char const *p = t; *p && lb < 31; p++) if(*p != ' ' && *p != '-' && *p != '_') b[lb++] = *p | 0x20;
+            char a[40], b[40]; int la = 0, lb = 0;
+            for(char const *p = plain_name(palettes[i].name); *p && la < 39; p++) if(*p != ' ') a[la++] = *p | 0x20;
+            for(char const *p = t; *p && lb < 39; p++) if(*p != ' ' && *p != '-' && *p != '_') b[lb++] = *p | 0x20;
             a[la] = b[lb] = 0;
             if(!strcmp(a, b)) n = i;
         }
@@ -2253,13 +2299,17 @@ int main(int argc, char **argv)
     if(getenv("SIM_CASHOME")) set_v[SI_CASHOME] = atoi(getenv("SIM_CASHOME"));       /* V210CAS */
     if(getenv("SIM_NOTESHOME")) set_v[SI_NOTESHOME] = atoi(getenv("SIM_NOTESHOME"));
     if(getenv("SIM_BEHIND")) set_v[SI_BEHIND] = atoi(getenv("SIM_BEHIND"));  /* V200DIM: Behind Menus (theme.h BM_*) */
+    if(getenv("SIM_TOPBAR")) set_v[SI_TOPBAR] = atoi(getenv("SIM_TOPBAR"));      /* V220TOPBAR: topbar.h TB_* */
+    if(getenv("SIM_BARHIDE")) set_v[SI_BARHIDE] = atoi(getenv("SIM_BARHIDE"));
     if(getenv("SIM_LINES")) set_v[SI_LINES] = atoi(getenv("SIM_LINES"));     /* V200SMOOTH: 0 Smooth, 1 Casio (the suites': run.sh) */
     /* SIM_TEXTSIZE=0, 1, 2: small, normal, large on the pages that are read. SIM_SMOOTHTEXT: a setting that does nothing now (v200fonttest) */
     if(getenv("SIM_SMOOTHTEXT")) set_v[SI_SMOOTHTEXT] = atoi(getenv("SIM_SMOOTHTEXT"));
+    if(getenv("SIM_BOLDMATHS")) set_v[SI_BOLDMATHS] = (uint8_t)atoi(getenv("SIM_BOLDMATHS"));          /* V210TEX */
     if(getenv("SIM_TEXTSIZE")) set_v[SI_TEXTSIZE] = atoi(getenv("SIM_TEXTSIZE"));
     /* V200HOMETILE: SIM_MENUANIM=n Opening Animations, and Selector Animation with it as a saved Menu Animations has it; SIM_SELANIM=0, 1: that one */
     if(getenv("SIM_MENUANIM")) set_v[SI_SELANIM] = (set_v[SI_MENUANIM] = atoi(getenv("SIM_MENUANIM"))) != 0;
     if(getenv("SIM_MENUNUM")) set_v[SI_MENUNUM] = atoi(getenv("SIM_MENUNUM"));    /* V200MENUNUM: Menu Numbers: 0 Off, 1 On */
+    if(getenv("SIM_OUTKEY")) set_v[SI_OUTKEY] = (uint8_t)atoi(getenv("SIM_OUTKEY"));             /* V210KEYS */
     if(getenv("SIM_HELP")) set_v[SI_HELP] = atoi(getenv("SIM_HELP"));    /* V200ONB: CG100+ Help: 0 Off (as it starts), 1 On */
     if(getenv("SIM_SELANIM")) set_v[SI_SELANIM] = atoi(getenv("SIM_SELANIM"));
     if(getenv("SIM_CARET")) set_v[SI_CARET] = atoi(getenv("SIM_CARET"));
@@ -2318,7 +2368,7 @@ int main(int argc, char **argv)
             int i = k < theme_count ? k : TH_CUSTOM + k - theme_count;
             palette_t const *p = theme_pal(i);
             printf("PAL %d|%s|bg=%04x ink=%04x bar=%04x bar_ink=%04x sel=%04x sel_ink=%04x accent=%04x muted=%04x hi=%04x "
-                   "dim=%04x bezel=%04x red=%04x green=%04x magenta=%04x cyan=%04x yellow=%04x ic1=%04x ic2=%04x ic3=%04x ex=%x\n", i, p->name,
+                   "dim=%04x bezel=%04x red=%04x green=%04x magenta=%04x cyan=%04x yellow=%04x ic1=%04x ic2=%04x ic3=%04x ex=%x\n", i, plain_name(p->name),
                    p->bg, p->ink, p->bar, p->bar_ink, p->sel, p->sel_ink, p->accent, p->muted, p->hi, p->dim, p->bezel,
                    p->red, p->green, p->magenta, p->cyan, p->yellow, p->ic1, p->ic2, p->ic3, p->extras);
         }
@@ -2824,6 +2874,7 @@ int main(int argc, char **argv)
         while(1) {
             int a = resume >= 0 ? resume : home_run();
             if(resume >= 0) { home_select(resume); resume = -1; }
+            if(a == HOME_EXIT && getenv("SIM_EXITLOG")) { fprintf(stderr, "EXIT\n"); dump(); }        /* V210KEYS: CG100+ is left (the keys after it were for Casio's HOME) */
             if(a >= 0 && a < APP_COUNT) { if(&os_cur_app) os_cur_app = a; if(sim_home_opened) sim_home_opened(a); ELOG(elog_app, app_names[a]); if(memory_app_opened) memory_app_opened(a); apps[a].run(); if(&os_cur_app) os_cur_app = -1; if(os_home_clear) os_home_clear(); ELOG(elog_app, NULL); if(&os_last_app) os_last_app = a; vars_app_leave(); }
         }
     }
@@ -2841,7 +2892,7 @@ int main(int argc, char **argv)
         ELOG(elog_start);
         ELOG(elog_app, subjects[i].name);
         if(&os_cur_app) { os_cur_app = 11; os_cur_subject = i; }
-        while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subjects[i].run(); if(os_home_clear) os_home_clear(); vars_app_leave(); }
+        while(1) { vars_save_if_dirty(); if(memory_app_opened) memory_app_opened(11); db_resume = subject_run(i); if(os_home_clear) os_home_clear(); vars_app_leave(); }
     }
     /* V210NOTES: SIM_APP=note SIM_NOTE=<file> SIM_NOTETITLE=...: one note's text, as tools/notes.py makes it for a board (sim_note, cudb.c) */
     extern void sim_note(void) __attribute__((weak));

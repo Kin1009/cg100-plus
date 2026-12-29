@@ -9,6 +9,7 @@
    - turtle and matplotlib.pyplot are Casio's own files, read from the OS in flash (py_text.c).
    CG100+'s extras: Undo and Redo (SHIFT BACK, SHIFT OK); BACK after an error opens the line that failed. */
 #include "apps.h"
+#include "topbar.h"
 #include "python.h"
 #include "parts.h"
 #include "osfont.h"
@@ -445,10 +446,11 @@ static void draw_editor(bool with_cursor)
         if(hs) drect(FR_X + at_right(313) - k + 1, FR_Y + 3 + r, FR_X + at_right(313), FR_Y + 3 + r, OS_WHITE);
         if(widest - hs >= w) drect(FR_X + at_right(318), FR_Y + 3 + r, FR_X + at_right(318) + k - 1, FR_Y + 3 + r, OS_WHITE);
     }
-    drect(FR_X, FR_Y + PY_TOP, FR_X + 27, FR_Y + at_bottom(191), GUTTER);
+    int const up = bar_open(PY_TOP, (uint32_t)top, BAR_PAGE);        /* V220TOPBAR */
+    drect(FR_X, FR_Y + (up ? 0 : PY_TOP), FR_X + 27, FR_Y + at_bottom(191), GUTTER);
     int m0 = clip ? (mark < cur ? mark : cur) : -1, m1 = clip ? (mark < cur ? cur : mark) : -1;
     static uint8_t col[PY_LINE + 1];
-    for(int r = 0; r <= PY_ROWS; r++) {
+    for(int r = -up; r <= PY_ROWS; r++) {
         int i = top + r, y = PY_TOP + PY_ROW * r;
         char t[8];
         snprintf(t, sizeof t, "%d", i + 1);
@@ -482,6 +484,7 @@ static void draw_editor(bool with_cursor)
             drect(FR_X + gx, FR_Y + y + 16, FR_X + ge, FR_Y + y + 17, GHOST);
         }
     }
+    bar_close();
     drect(FR_X, FR_Y + at_bottom(192), FR_X + FR_W - 1, FR_Y + at_bottom(192), OS_WHITE);
     cut();
     scrollbar(nlines, top);
@@ -1031,7 +1034,7 @@ static bool catalog(py_word_t *out)
                 for(int j = n_found - 1; l >= 0 && w.mask & PW_OWN && j >= 0 && j >= n_found - 4; j--) twin |= !strcmp(found[j].all, w.all);
                 if(twin) continue;
                 it[n_found] = (popitem_t){ w.all, NULL, POP_RAW };
-                if(os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
+                if(!os_extras && os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
                 found[n_found++] = w;
             }
             bool rings = l < 0 && g != G_SYMBOL;
@@ -1327,7 +1330,8 @@ static void draw_shell(bool with_cursor)
     int lit = sh_sel < 0 ? prompt : sh_sel;
     if(lit < sh_top) sh_top = lit;
     if(lit >= sh_top + PY_ROWS) sh_top = lit - PY_ROWS + 1;
-    for(int i = sh_top, y = PY_TOP; i < total && page_row(y, PY_ROW, PY_TOP, TO_TABS); i++, y += PY_ROW, page_row_end()) {
+    int const up = bar_open(PY_TOP, (uint32_t)sh_top, sh_sel < 0 ? BAR_INPUT : BAR_PAGE);       /* V220TOPBAR */
+    for(int i = sh_top - up, y = PY_TOP - up * PY_ROW; i < total && page_row(y, PY_ROW, PY_TOP, TO_TABS); i++, y += PY_ROW, page_row_end()) {
         if(i == prompt) continue;
         row_t const *p = rows[i];
         int x0 = 0;
@@ -1356,6 +1360,7 @@ static void draw_shell(bool with_cursor)
             if(right) drect(FR_X + xr, FR_Y + y + 3 + k, FR_X + xr + n - 1, FR_Y + y + 3 + k, YELLOW);
         }
     }
+    bar_close();
     if(!py_live() || with_cursor || line_n || sh_sel >= 0 || !running) if(page_row(PY_TOP + PY_ROW * (prompt - sh_top), PY_ROW, PY_TOP, TO_TABS)) {
         int y = PY_TOP + PY_ROW * (prompt - sh_top), l = lead(), room = w - 1 - l;
         if(!py_waiting) for(int j = 0; j < 3; j++) py_char(PY_COL * j, y, OS_BLACK, '>');

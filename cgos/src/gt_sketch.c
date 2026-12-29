@@ -6,7 +6,7 @@
 #include "cas.h"
 #include "conic.h"
 #include "lines.h"
-bool eq_types_something(int k);         /* equation.c: a key that types */
+bool eq_types_something(int k);         /* popup.c: a key that types */
 bool keypad_type(cursor_t *c, int k);
 
 /* Settings > Plot/Line Color (green to begin with) and Sketch Line */
@@ -144,6 +144,7 @@ static void draw_one(sketch_t const *s)
     }
 }
 
+bool gt_sketch_any(void) { return nsk > 0; }
 void gt_sketch_draw(void)
 {
     for(int i = 0; i < nsk; i++) draw_one(&sk[i]);

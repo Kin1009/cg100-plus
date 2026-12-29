@@ -173,8 +173,7 @@ static uint32_t sent;
 static void live_line(uint16_t *px, int y)
 {
     uint16_t const *v = gint_vram + DWIDTH * y;
-    if(theme_cur) theme_row(px, v, 0, DWIDTH, y);
-    else memcpy(px, v, DWIDTH * 2);
+    theme_shown(px, v, 0, DWIDTH, y);
 }
 static bool with_bar(void)
 {

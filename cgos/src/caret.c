@@ -12,6 +12,7 @@
 #include "os.h"
 #include "settings.h"
 #include "theme.h"
+#include "topbar.h"
 #include "math2d.h"
 #include "menuanim.h"
 #include "caret.h"
@@ -73,8 +74,7 @@ static void map_box(box_t const *b, uint16_t *o)
 {
     for(int y = b->y; y < b->y + b->h; y++, o += b->w) {
         uint16_t const *v = gint_vram + DWIDTH * y + b->x;
-        if(theme_cur) theme_row(o, v, b->x, b->w, y);
-        else memcpy(o, v, b->w * 2);
+        theme_shown(o, v, b->x, b->w, y);
     }
 }
 static void vram_box(uint16_t const *s)

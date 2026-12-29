@@ -1,5 +1,7 @@
 # The see-through top bar (29 December 2026)
 
+> Replaced on 29 December 2026 by upstream's top bar (every page, Light Tint, Hide on Scroll): REPORT-upstream-dec29.md.
+
 System > Display Settings > **Top Bar** (the + on):
 
 - **Auto-Hide** (default): see-through, and off while Calculate's history is looked through (UP from the input line). SHIFT and ALPHA bring it back.
