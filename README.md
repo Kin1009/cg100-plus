@@ -9,12 +9,12 @@ This is [Kin](https://github.com/Kin1009)'s fork of [CG100+](https://github.com/
 - **Vietnamese** as a language of CG100+.
 - **Screen Receiver**: smoother, with our own faster program for the computer (`tools/screenview_pc.py`), and the computer's screen on the calculator (`tools/screenrecv_pc.py`). [Report](docs/reports/REPORT-screenreceiver-smooth.md).
 - **Your own picture behind every screen**: System > Display Settings > Background. [Report](docs/reports/REPORT-background.md).
-- **A see-through top bar that can hide** in Calculate: System > Display Settings > Top Bar is Auto-Hide (the start), See-Through or Casio's solid bar. [Report](docs/reports/REPORT-topbar.md).
+- **A see-through top bar that can hide**, on every page: System > Display Settings > Top Bar is Light Tint (the start), Dark Tint or Casio's solid bar, and Hide on Scroll takes it away while you scroll down. It is upstream's ([report](docs/reports/REPORT-upstream-dec29.md)).
 - **Graph&Table**: an equation in x and y has a table and can be traced anywhere; equations can be much longer; graph lines are thicker. [Report](docs/reports/REPORT-eqtable.md).
 - **Python**: more of `os` and `time`, `json` as on a computer, and compiled `.mpy` files. [What it can do](docs/PYTHON.md).
 - **Memory**: see what a Main Memory entry holds, and hide files whose names start with ".".
 - **Casio's own letters everywhere**, notes included, in place of Smooth Text.
-- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Prob Sim is now a part of its own, which makes room in the core. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
+- **Fixes**: "Not enough memory" after a while, the screen staying dim after a key, and menu keys in Python and CATALOG. Casio's apps are a part of their own and the core is packed, which makes room in it. What needs a missing part file is greyed out, and a damaged drawing in Notes no longer crashes.
 
 > **These additions have not been tested on a real calculator.** They have been checked in the PC simulator, and some in an emulator running Casio's OS. [Casio Unlocked](https://casio.sayer.dev) installs the official CG100+, not this branch; to use it, [build it](#build).
 
@@ -134,7 +134,7 @@ CG100+ has no switch that turns its additions off. Leave it instead, and you are
 
 ## The files on the calculator
 
-`CGOS.g3a` is CG100+ itself, the core. The `.CG*.CGP` files beside it are its parts, hidden by the dot at the start of their names: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `.CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
+`CGOS.g3a` is CG100+ itself, the core. The `.CG*.CGP` files beside it are its parts, hidden by the dot at the start of their names: one for each subject, one for Python, one for Geometry and Financial, one for Casio's own apps. Only the ones you chose are there, and a part takes no memory until it is opened. `.CGMATHS.CGP` and `.CGCASIO.CGP` are always needed. The core and its parts must come from the same version.
 
 `.CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
 
