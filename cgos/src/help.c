@@ -25,7 +25,7 @@ static hline_t *rows;
 static int nrows, cap, from, top;
 
 #define TOP    27
-#define PITCH  (rt_smooth() ? rt_high() : 19)
+#define PITCH  (rt_sized() ? rt_high() : 19)
 #define LEFT_X 4
 #define INDENT 14
 #define MAXW   (FR_W - 12)
@@ -60,7 +60,7 @@ static void add(char const *s, int style)
         memcpy(try_ + n + (n ? 1 : 0), s, w);
         try_[n + (n ? 1 : 0) + w] = 0;
         int room = MAXW - (style == H_HEAD ? 0 : INDENT) - (first ? 0 : INDENT);
-        if(n && rt_width(try_, style == H_HEAD && rt_smooth()) > room) {
+        if(n && rt_width(try_, style == H_HEAD && rt_sized()) > room) {
             push(buf, first ? style : H_MORE);
             first = 0;
             n = 0;
@@ -100,7 +100,7 @@ static char const *const help_page[] = {
     "Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C.",
     "In System > Display Settings:",
     "Large Text: bigger letters in lists and questions, where every row has room. The search, the Catalog and the pages keep theirs.",
-    "Smooth Text: notes, results in lines and this Help in smooth letters. There + and - change their size.",     /* V200FONT */
+    "Text Size: how large the letters of notes, results in lines and this Help are. There + and - change it too.",     /* V200FONT */
     "Colour-blind Safe: graph colours that stay apart for colour-blind eyes.",     /* V110FILES */
     "Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file.",     /* V110MYTHEME */
     "#Graph&Table",
@@ -218,11 +218,11 @@ static void draw(void)
     for(int k = 0, y = TOP; k < nrows - top && page_row(y, PITCH, TOP, TO_PAGE); k++, y += PITCH, page_row_end()) {
         hline_t const *r = &rows[top + k];
         if(r->style == H_HEAD) {
-            rt_text(FR_X + LEFT_X, FR_Y + y - !rt_smooth(), 0x001f, r->t, rt_smooth());
+            rt_text(FR_X + LEFT_X, FR_Y + y - !rt_sized(), 0x001f, r->t, rt_sized());
             if(k > 0)                           /* a dotted rule over a heading */
                 for(int x = LEFT_X; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + y - 2) + FR_X + x] = OS_BLACK;
         }
-        else rt_text(FR_X + LEFT_X + INDENT + (r->style == H_MORE ? INDENT : 0), FR_Y + y - !rt_smooth(), OS_BLACK, r->t, false);
+        else rt_text(FR_X + LEFT_X + INDENT + (r->style == H_MORE ? INDENT : 0), FR_Y + y - !rt_sized(), OS_BLACK, r->t, false);
     }
     /* the scrollbar, as Calculate's */
     int y0 = 24, y1 = FR_H - 3, track = y1 - y0 + 1;

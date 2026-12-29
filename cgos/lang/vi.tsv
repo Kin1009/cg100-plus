@@ -444,7 +444,6 @@ Slide	Trượt
 Fade	Mờ dần
 Push	Đẩy
 Selector Animation	Hoạt hình ô chọn
-Smooth Text	Chữ mịn
 Menu Numbers	Đánh số menu
 Animation Speed	Tốc độ hoạt hình
 Relaxed	Chậm rãi
@@ -3285,7 +3284,7 @@ Error Reasons: a line under Math ERROR that says why.	Lí do lỗi: một dòng 
 Lowercase Letters: ALPHA letters show as a, b, c. They are the same memories A, B, C.	Chữ thường: chữ gõ bằng ALPHA hiện thành a, b, c. Chúng vẫn là các biến nhớ A, B, C.
 In System > Display Settings:	Trong Hệ thống > Cài đặt hiển thị:
 Large Text: bigger letters in lists and questions, where every row has room. The search, the Catalog and the pages keep theirs.	Chữ to: chữ lớn hơn trong danh sách và bài tập, nơi mỗi dòng đủ chỗ. Phần tìm kiếm, Danh mục và các trang giữ cỡ chữ cũ.
-Smooth Text: notes, results in lines and this Help in smooth letters. There + and - change their size.	Chữ mịn: ghi chú, kết quả theo dòng và phần Hướng dẫn này dùng chữ mịn. Ở đó + và - đổi cỡ chữ.
+Text Size: how large the letters of notes, results in lines and this Help are. There + and - change it too	Cỡ chữ: độ lớn của chữ trong ghi chú, kết quả theo dòng và phần Hướng dẫn này. Ở đó, + và - cũng đổi được
 Colour-blind Safe: graph colours that stay apart for colour-blind eyes.	Màu cho người mù màu: các màu đồ thị mà người mù màu vẫn phân biệt được.
 Theme > New Theme: your own colours. TOOLS there edits or copies a theme, or says how to share one as a file.	Giao diện > Giao diện mới: màu do bạn chọn. TOOLS ở đó để sửa hoặc chép giao diện, hoặc xem cách chia sẻ bằng tệp.
 Graph tab, TOOLS > Graph Solve: Root, Maximum, Minimum, Intersection, x-Cal and y-Cal show the exact value in blue above Casio's decimals. TOOLS on a result: Show Working.	Thẻ Đồ thị, TOOLS > Phân tích đồ thị: Nghiệm, Cực đại, Cực tiểu, Giao điểm, x-Cal và y-Cal hiện giá trị đúng màu xanh phía trên số thập phân của Casio. Bấm TOOLS ở kết quả: Xem lời giải.

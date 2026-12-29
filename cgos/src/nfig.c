@@ -626,7 +626,7 @@ static void table_size(nfig_t *f)
     int most[NCOL], least[NCOL], hard[NCOL], all = 0, stiff = 0, low;
     /* longer words than the page has room for: smaller letters, and if those don't do, words that go on in the next line. No column is ever cut */
     f->size = (uint8_t)rt_size();
-    while((low = table_wants(f, most, least, hard)) > f->w && f->size > RT_SMALL && rt_smooth()) rt_at_most(--f->size);
+    while((low = table_wants(f, most, least, hard)) > f->w && f->size > RT_SMALL && rt_sized()) rt_at_most(--f->size);
     for(int c = 0; c < f->ncol; c++) { all += most[c]; stiff += hard[c]; }
 #ifdef M2_HOST
     f->over = (int16_t)(low > f->w ? low - f->w : 0);
@@ -824,7 +824,6 @@ void nfig_draw(nfig_t *f, int x, int y, bool lit)
     rt_page();
     if(f->kind == NF_TABLE) { draw_table(f, x, y); return; }
     if(f->kind == NF_CODE) { draw_code(f, x, y); return; }
-    rt_label_page();
     value_t was[27];
     memcpy(was, ev_vars, sizeof was);
     int const angle = ev_angle;

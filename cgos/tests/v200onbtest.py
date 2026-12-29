@@ -89,7 +89,7 @@ MATHS = "how Calculate writes and reads answers: a new owner can't choose yet; i
 NOT = {'SI_CASHOME': 'experimental: for who looks for it, not a question for a new owner', 'SI_NOTESHOME': "only a row with notes on the calculator; On, and its icon says so", 'SI_BIGINT': MATHS, 'SI_REASONS': MATHS, 'SI_EXACTLOG': MATHS, 'SI_LOWER': MATHS, 'SI_ANSFORM': MATHS, 'SI_OLDEXE': MATHS, 'SI_GIACDIGITS': MATHS,
        'SI_LEVEL': 'only there once it does something', 'SI_BATTWARN': 'a warning nobody should switch off on the first day; in Battery Settings',
        'SI_BOARD': 'My Subjects has it, on its own page of the tour', 'SI_OFFFX': 'on the page that the Power-off row opens',
-       'SI_TEXTSIZE': 'not a row: [+] and [-] on Smooth Text, as on the pages it is for',
+       'SI_SMOOTHTEXT': 'no setting any more: its place in the file',
        'SI_CASHOME': 'a choice for those who have the part CAS; its app is found by search, and System > CG100+ has the row',
        'SI_WELCOME': 'no setting: which tour was seen', 'SI_SUBJASKED': 'no setting: the subjects were asked', 'SI_CASIOTIMES': "no setting: Casio's own values, kept",
        'SI_BACKPIC': 'it asks for a picture in My files: a new owner has none there yet',
@@ -153,7 +153,7 @@ if 'same' in PARTS:
         check('same: %s: which is not as it was' % n, moved, wa)
     d = tempfile.mkdtemp()
     sim(group(3, 'DOWN DOWN PLUS HOME'), d)
-    check('same: [+] on Smooth Text: Large, saved', values(d)['SI_TEXTSIZE'] == 2, values(d)['SI_TEXTSIZE'])
+    check('same: [+] on Text Size: Large, saved', values(d)['SI_TEXTSIZE'] == 2, values(d)['SI_TEXTSIZE'])
     shutil.rmtree(d, True)
 
 STUDY, NEW, YOURS, WELCOME = 'What do you study?', 'New in CG100+ 2.0.0', 'Make it yours', 'Welcome to CG100+'
@@ -253,11 +253,11 @@ if 'live' in PARTS:
     def differ(a, b, rows=slice(0, 216), cols=slice(0, 384)): return (a[0][rows, cols] != b[0][rows, cols]).any()
     A, B = sim(group(3, 'DOWN OK BACK')), sim(group(3, 'DOWN BACK'))
     check('live: Menu Numbers: the groups have their numbers', differ(A, B, slice(48, 72), slice(8, 34)) and [x for x, y, t in A[1] if t == 'Look'][0] > [x for x, y, t in B[1] if t == 'Look'][0])
-    for what, g, down, key in (('Menu Numbers', 3, 1, 'OK'), ('Smooth Text', 3, 2, 'OK'), ('Large Text', 3, 3, 'OK'), ('Colour-blind Safe', 3, 4, 'OK'), ('Graph Lines', 4, 2, 'OK DOWN OK')):
+    for what, g, down, key in (('Menu Numbers', 3, 1, 'OK'), ('Text Size', 3, 2, 'OK DOWN OK'), ('Large Text', 3, 3, 'OK'), ('Colour-blind Safe', 3, 4, 'OK'), ('Graph Lines', 4, 2, 'OK DOWN OK')):
         a, b = sim(group(g, 'DOWN ' * down)), sim(group(g, 'DOWN ' * down + key))
         check('live: %s: its line is as it is set' % what, differ(a, b, HINT), what)
     sizes = [sim(group(3, 'DOWN DOWN ' + k)) for k in ('MINUS', 'PLUS MINUS', 'PLUS')]
-    check('live: Smooth Text: [+] and [-] change the size of its line', all(differ(a, b, HINT) for a, b in ((sizes[0], sizes[1]), (sizes[1], sizes[2]))))
+    check('live: Text Size: [+] and [-] change the size of its line', all(differ(a, b, HINT) for a, b in ((sizes[0], sizes[1]), (sizes[1], sizes[2]))))
     check('live: ... only on that row', not differ(sim(group(3, 'DOWN PLUS')), sim(group(3, 'DOWN'))))
     a, b = sim(group(2, 'DOWN DOWN PAUSE=1500')), sim(group(2, 'DOWN DOWN OK DOWN DOWN OK PAUSE=1500'))
     check('live: Shape: the example under the rows has it', differ(a, b, slice(126, 190)))
@@ -320,7 +320,7 @@ if 'lang' in PARTS:
         box = [(int(a), int(b), int(c)) for a, b, c in re.findall(r'^TEXTW (-?\d+) (-?\d+) (\d+)', seg, re.M)]
         row = {}
         for x, y, r in set(box): row.setdefault(y // 12, []).append((x, r))
-        if 'SI_SMOOTHTEXT' == (TOUR[3][k.count('DOWN') - 4]['item'] if n == NAMES[3] else ''):       # (its line is in other letters than TEXTW measures: by its pixels)
+        if 'SI_TEXTSIZE' == (TOUR[3][k.count('DOWN') - 4]['item'] if n == NAMES[3] else ''):       # (its line is in other letters than TEXTW measures: by its pixels)
             row = {y: q for y, q in row.items() if y != 169 // 12}
             if (im[170:192, 380:] != im[170, 380]).any(): row[0] = [(0, 999), (1, 999)]
         over = [(y, a, b) for y, q in row.items() for a, b in zip(sorted(q), sorted(q)[1:]) if b[0] < a[1] - 1]

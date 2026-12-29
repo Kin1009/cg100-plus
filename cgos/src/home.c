@@ -353,15 +353,9 @@ static void draw_country_badge(void)
     if(country_cur == CTRY_UK) return;
     if(country_cur == CTRY_INT) drect(FR_X + 39, FR_Y + 2, FR_X + 73, FR_Y + 19, OS_BLACK);
     else {
-        /* (letters of its own, in none of the fonts) */
-        static uint32_t const letters[2][12] = {
-            { 0xfc1fe, 0xfe1fe, 0xc7030, 0xc3030, 0xc7030, 0xfe030, 0xfc030, 0xc0030, 0xc0030, 0xc0030, 0xc0030, 0xc0030 },   /* PT */
-            { 0xc30fc, 0xc31fe, 0xc3186, 0xc3180, 0xc31c0, 0xc30f8, 0xc307c, 0xc300e, 0xc3006, 0xc3186, 0xff1fe, 0x3c0fc },   /* US */
-        };
+        char const *const t = country_cur == CTRY_US ? "US" : "PT";
         drect(FR_X + 41, FR_Y + 4, FR_X + 71, FR_Y + 17, OS_BLACK);
-        for(int r = 0; r < 12; r++)
-            for(int i = 0; i < 20; i++)
-                if(letters[country_cur == CTRY_US][r] >> (19 - i) & 1) dpixel(FR_X + 47 + i, FR_Y + 5 + r, OS_WHITE);
+        os_text_raw(FR_X + 57 - os_text_raw_width(OSF_MENU, t) / 2, FR_Y + 3, OSF_MENU, OS_WHITE, t);
     }
 }
 
