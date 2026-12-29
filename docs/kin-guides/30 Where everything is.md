@@ -1,4 +1,4 @@
-# Where everything is
+# 30 Where everything is
 
 > **Out of date (29 December).** Parts of the lower half are old: for branches and folders use [31 Setting up](31%20Setting%20up.md). `casio-combined` and `.work/combo` are finished with.
 

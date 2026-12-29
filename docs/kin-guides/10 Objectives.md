@@ -52,5 +52,5 @@ If you can't answer 1, don't build it.
 - Plain words, numbered steps, one thing at a time.
 - Lead with the result. Show a picture.
 - Ask one question at a time, with a suggestion.
-- Kin decides on pull requests to upstream and anything that touches the calculator. Pushes and PRs in Kin's own forks are fine (see [30](30%20Start%20to%20end.md)).
+- Kin decides on pull requests to upstream and anything that touches the calculator. Pushes and PRs in Kin's own forks are fine (see [01](01%20Start%20here.md)).
 - Be honest when something failed, or when you don't know.

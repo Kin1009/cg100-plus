@@ -1,6 +1,6 @@
 # Progress and handoff
 
-> **History only, up to 24 December. Don't act on it.** Its branches (`casio-combined`), folders (`.work/combo`), size limit, "Kin's rules" (no push) and "what to do next" are all out of date. Today's state is [02 Where we are now](02%20Where%20we%20are%20now.md), the rules are [30 Start to end](30%20Start%20to%20end.md), and what was built is [35](35%20What%20was%20built.md).
+> **History only, up to 24 December. Don't act on it.** Its branches (`casio-combined`), folders (`.work/combo`), size limit, "Kin's rules" (no push) and "what to do next" are all out of date. Today's state is [02 Where we are now](02%20Where%20we%20are%20now.md), the rules are [01 Start here](01%20Start%20here.md), and what was built is [35](35%20What%20was%20built.md).
 
 **CG100+ in flash (setup, dump, self-update): start with [FLASH-CONTINUE-HERE.md](FLASH-CONTINUE-HERE.md).** Setup done on the real 875, 24 December 13:13:29, both parts read back; it starts and TOOLS opens CG100+ (Kin, 13:15). Don't run the normal installer on it now.
 

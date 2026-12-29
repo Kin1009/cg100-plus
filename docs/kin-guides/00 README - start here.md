@@ -6,19 +6,19 @@ Written by Claude for Kin, 24 December 2026. It is for Kin, or for any person or
 
 ## Start here
 
-**New to the project, person or AI: read [30 Start to end](30%20Start%20to%20end.md), then [02 Where we are now](02%20Where%20we%20are%20now.md).** They lead to setting up (31), updating to upstream's latest commit (32), pull requests (33), the installer and the calculator (34) and what was built (35). Where an older page says something else, 30 to 35 count.
+**New to the project, person or AI: read [01 Start here](01%20Start%20here.md), then [02 Where we are now](02%20Where%20we%20are%20now.md).** They lead to setting up (31), updating to upstream's latest commit (32), pull requests (33), the installer and the calculator (34) and what was built (35). Where an older page says something else, 01 and 31 to 35 count.
 
 ## The guides
 
 | Read this | For |
 | --- | --- |
-| [30 Start to end](30%20Start%20to%20end.md) | How a task goes, the standing rules, and where to read next |
+| [01 Start here](01%20Start%20here.md) | How a task goes, the standing rules, and where to read next |
 | [31 Setting up](31%20Setting%20up.md) | Repos, branches, the Mac, the cloud, building, tests, emulator |
 | [32 Updating to upstream](32%20Updating%20to%20upstream.md) | **Updating to upstream's latest commit, step by step** |
 | [33 Pull requests](33%20Pull%20requests.md) | PRs in the forks and to upstream, and the text format |
 | [34 Installer and calculator](34%20Installer%20and%20calculator.md) | Packing, self-test, flashing, recovery |
 | [35 What was built](35%20What%20was%20built.md) | Every feature, what never ran on a calculator, open problems |
-| [01 Where everything is](01%20Where%20everything%20is.md) | Which folder and branch is which, and how to back it up |
+| [30 Where everything is](30%20Where%20everything%20is.md) | Which folder and branch is which, and how to back it up |
 | [02 Where we are now](02%20Where%20we%20are%20now.md) | What is finished, what is not, what to do next |
 | [03 How to code](03%20How%20to%20code.md) | Build, simulator, tests, size limit, calculator safety |
 | [04 Git rules](04%20Git%20rules.md) | Commits, branches, pull requests |
@@ -88,6 +88,6 @@ python3.13 ~/Desktop/"how to do CG100+ by Claude"/scripts/screenshot.py ~/Deskto
 
 Give it this folder and paste this first:
 
-> You are helping me with CG100+, an add-in for the Casio fx-CG100. Read "30 Start to end.md" and "02 Where we are now.md" in this folder, then `AGENTS.md` and `docs/PLAN.md` in the repository. Work on a new branch made from the newest `casio-latest`. Never open a pull request to upstream or write to my calculator unless I say so for that step. Show me a picture before you build a new screen. Explain things step by step in plain words, and tell me what you tested and what you did not.
+> You are helping me with CG100+, an add-in for the Casio fx-CG100. Read "01 Start here.md" and "02 Where we are now.md" in this folder, then `AGENTS.md` and `docs/PLAN.md` in the repository. Work on a new branch made from the newest `casio-latest`. Never open a pull request to upstream or write to my calculator unless I say so for that step. Show me a picture before you build a new screen. Explain things step by step in plain words, and tell me what you tested and what you did not.
 
 Do not let it read `/Volumes/Code/API-KEYS.txt`. Give it the `cg100-plus` folder, not the whole `/Volumes/Code` drive.
