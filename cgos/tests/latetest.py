@@ -304,7 +304,7 @@ try:
          '6 OK 1 EXE 2 EXE', '7 1 EXE NEXTTAB', '8 OK OK 1 EXE 2 EXE 3 EXE NEXTTAB', '9 OK 1 EXE 2 EXE NEXTTAB', 'XTT OK XTT SQUARE EXE NEXTTAB', 'FRAC 1 EXE 2 EXE TOOLS', 'SQRT OK 1', 'SQRT DOWN OK', 'SQRT DOWN DOWN DOWN OK OK',
          'SIN OK OK OK', '1 SHIFT SQUARE 1 EXE', '1 XTT SQUARE SHIFT LPAR 9 EXE']
     EXPER = (W('CAS') + ' OK', 'SQRT DOWN DOWN OK TOOLS 4')
-    B += ['HOME DOWN DOWN DOWN DOWN DOWN RIGHT OK DOWN DOWN OK TOOLS DOWN DOWN DOWN DOWN OK']        # (E-CON5: a channel's menu, the wiring)
+    B += ['HOME DOWN DOWN DOWN DOWN DOWN RIGHT OK OK 1 DOWN DOWN OK EXE BACK BACK OK 4']        # (E-CON5: the measurement method, the wiring)
     IN = ['CATALOG', 'OK CATALOG', '1 CATALOG', 'VARIABLE', 'TOOLS', 'SETTINGS', 'OK SHIFT CATALOG']         # (keys that open something over a screen)
     trips = ['%s HOME %s HOME %s' % (a, b, a) for a in A for b in B] + ['%s HOME %s HOME %s' % (b, a, b) for a in A for b in B]
     trips += ['%s HOME %s' % (a, b) for a in B for b in B if a != b]

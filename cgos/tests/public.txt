@@ -29,6 +29,7 @@ critpythonfixtest 21 12 5 image
 critsubjectsfixtest 76 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
+econtest 43 0 1
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
@@ -63,9 +64,7 @@ gt5test 9 19 2 image
 gttest2 2 97 11 image
 homes2test 177 71 4 image
 homes3test 242 98 4 image
-homesearchtest 48 0 2
 homes4test 251 120 5 image
-homes4test 248 120 4 image
 homesearchtest 49 0 2
 imp2test 306 0 18
 inflate64test 22 0 29
@@ -335,4 +334,3 @@ wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
 wronganstest 137 0 16
-econtest 29 0 0
