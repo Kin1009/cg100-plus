@@ -2026,8 +2026,12 @@ static void fb_row(uint16_t *dst, uint16_t const *src, int x0, int y, int a, int
    font into VRAM (HOME then draws its whole screen over it) and kept as a mask */
 void theme_splash(void)
 {
+    /* HOME shows it again after each thing opened from the kept mask: VRAM is not touched then */
+    static int kept;
+    static bool kept_sage;
     fb_splash_w = 0;
     if(!fb_hearts() && !fb_sage()) return;
+    if(kept && kept_sage == fb_sage()) { fb_splash_w = kept; return; }
     char const *text = fb_sage() ? sage_line() : theme_splash_text;
     int w = os_text_width(OSF_SMALL, text);
     if(w <= 0 || w > FB_SPW) return;
@@ -2040,13 +2044,23 @@ void theme_splash(void)
             else fb_splash_mask[y][x >> 3] &= ~(0x80 >> (x & 7));
         }
     drect(0, 0, FB_SPW + 1, FB_SPH + 1, OS_WHITE);
-    fb_splash_w = w;
+    fb_splash_w = kept = w;
+    kept_sage = fb_sage();
 }
 
-/* the first key: the splash line goes (keywait.c) */
+/* HOME holds its line through keys that open nothing (home.c); off: it goes */
+static bool fb_splash_held;
+void theme_splash_hold(bool on)
+{
+    fb_splash_held = on;
+    if(on) theme_splash();
+    else fb_splash_w = 0;
+}
+
+/* a key: the splash line goes, unless it is held (keywait.c) */
 void theme_key(void)
 {
-    fb_splash_w = 0;
+    if(!fb_splash_held) fb_splash_w = 0;
     sage_press();
 }
 

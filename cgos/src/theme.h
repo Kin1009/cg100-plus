@@ -188,8 +188,11 @@ uint16_t theme_untag(uint16_t c);
      each side, only over the page), blinking as the normal one;
    - pictures and icons on the page: a pastel tint;
    - theme_splash() (main.c, at the start, before HOME): a line in HOME's status
-     bar until the first key (theme_key, from math2d.c's m2_blink_key: every key). */
+     bar until the first key (theme_key, from math2d.c's m2_blink_key: every key);
+   - theme_splash_hold() (home.c): on HOME the line stays through keys, until
+     something is opened. */
 void theme_splash(void);
+void theme_splash_hold(bool on);
 void theme_key(void);
 /* (tests) the splash line's text; theme_fb_plain: the extras that go over the
    frame (hearts, sparkles, the splash, the cursor's colour) left out, so a test
