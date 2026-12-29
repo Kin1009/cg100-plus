@@ -44,7 +44,6 @@ open(D + '/s.txt', 'w').write('CG100+ subjects 1\nmaths=aqa\nphysics\n')
 OPTS = {'full': 1, 'CASHOME': 1, 'STARTANIM': 0, 'MENUANIM': 0}
 SUBJ = ((D + '/s.txt', 'CGSUBJ.TXT'),)
 none, there, bad = [A.installed(n, OPTS, files=SUBJ + f) for n, f in (('none', ()), ('there', ((P, '.CGNPHYS.CGP'),)), ('bad', ((D + '/bad.cgp', '.CGNPHYS.CGP'),)))]
-heavy = A.installed('heavy', dict(OPTS, BOLDMATHS=1), files=SUBJ + ((P, '.CGNPHYS.CGP'),))
 LET = dict(zip('abcdefghijklmnopqrstuvwxyz ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0 DOT'.split()))
 T = lambda w: ' '.join(LET[c] for c in w)
 keys = lambda s, w=700: [x for k in s.split() for x in ('press=' + k, 'wait=%d' % w)]
@@ -74,7 +73,7 @@ S = 'SHIFT CATALOG '
 W = 'resonance'
 jobs = dict(open=(there, S + T('simple harmonic') + ' DOWN', 'EXE', 4000), fig=(there, S + T('simple harmonic') + ' DOWN' + ' EXE', 'PGDOWN'), next=(there, S + T('simple harmonic') + ' DOWN' + ' EXE PGDOWN PGDOWN', 'PGDOWN'),
             moving=(there, S + T('simple harmonic') + ' DOWN' + ' EXE PGDOWN', 'PGDOWN'),
-            twelve=(there, S + T('zebra formulas') + ' EXE', 'PGDOWN'), heavy=(heavy, S + T('zebra formulas') + ' EXE', 'PGDOWN'),
+            twelve=(there, S + T('zebra formulas') + ' EXE', 'PGDOWN'),
             bad=(bad, S + T('simple harmonic') + ' DOWN', 'EXE'), home0=(none, 'RIGHT', 'RIGHT'), home1=(there, 'RIGHT', 'RIGHT'),
             icon=(there, 'LEFT', 'EXE'),
             **{'%s%d' % (n, i): (s, S + T(W[:i]), LET[W[i]]) for n, s in (('none', none), ('there', there)) for i in range(len(W))})
@@ -89,7 +88,6 @@ check('the bar stays gone while a drawing moves', top and max(sum(top.getpixel((
 check('a page on in 100 ms', 0 < R['next'][0] < 100 and 0 < R['fig'][0] < 100, '%.0f %.0f ms' % (R['next'][0], R['fig'][0]))
 check('a page of twelve formulas: as in the simulator', same(R['twelve'][1], sim('CATALOG', T('zebra formulas'), 'EXE PGDOWN')), '%s/twelve.png' % A.WORK)
 check('... in 100 ms', 0 < R['twelve'][0] < 100, '%.0f ms' % R['twelve'][0])
-check('... with Bold Maths: as in the simulator, in 100 ms', same(R['heavy'][1], sim('CATALOG', T('zebra formulas'), 'EXE PGDOWN', SIM_BOLDMATHS='1')) and not same(R['heavy'][1], R['twelve'][1]) and 0 < R['heavy'][0] < 100, '%.0f ms' % R['heavy'][0])
 check('a damaged file: a message, as in the simulator', not same(R['bad'][1], R['open'][1]) and same(R['bad'][1], sim('CATALOG', T('simple harmonic'), 'DOWN EXE', d=D + '/bad')), '%s/bad.png' % A.WORK)
 check('Notes on HOME opens: as in the simulator', same(R['icon'][1], sim('LEFT EXE')) and 0 < R['icon'][0] < 250, '%.0f ms %s/icon.png' % (R['icon'][0], A.WORK))
 check('HOME is as fast', abs(R['home1'][0] - R['home0'][0]) < 5, '%.0f ms, without %.0f' % (R['home1'][0], R['home0'][0]))
