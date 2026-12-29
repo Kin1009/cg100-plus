@@ -28,6 +28,7 @@ Written by Claude for Kin, 24 December 2026. It is for Kin, or for any person or
 | [18 Fast builds](18%20Fast%20builds.md) | Why builds were slow, the shared cache, the limit of 8 busy programs, the quick installer build |
 | [19 Memory that runs short](19%20Memory%20that%20runs%20short.md) | "Not enough memory": what holds memory, how it is given back, how to look for a leak |
 | [20 Vietnamese mode and school pages](20%20Vietnamese%20mode%20and%20school%20pages.md) | Science and Maths for Vietnam's grades 9 to 12, how to change a page, and traps |
+| [21 Notes as eActivity pages and LaTeX](21%20Notes%20as%20eActivity%20pages%20and%20LaTeX.md) | Making `.g4e` pages from notes, LaTeX in eActivity, how the two repositories stay in step |
 | [FLASH-CONTINUE-HERE](FLASH-CONTINUE-HERE.md) | Dropped: CG100+ in flash. Kept as a record, and for what to do if a setup was cut off |
 | [PICTURES-AND-CHOICES](PICTURES-AND-CHOICES.md) | The design pictures, what Kin chose, and what to do with them |
 | [FLASH-OVERVIEW](FLASH-OVERVIEW.md) | Dropped: CG100+ in flash, the layout, rules, tests and mistakes not to repeat |
