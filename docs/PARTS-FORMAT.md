@@ -206,7 +206,7 @@ notes come with its tick and are no choice of their own. Send it when its size o
   "It isn't installed"; so: send every part with "required": true, as above. CGOS.g3a is packed: its size and SHA-256 are the file's as it is, the marks are readable as before, and it is
   0.85 MB smaller. The languages' files are a fifth smaller and have the mark CGLANG_2: send the language with the update. A part file's format did not change.
 
-- Kin's version: Prob Sim had a part of its own, CGPROB.CGP, for some days. It is in CGCASIO.CGP now; one left from before is not opened and can be deleted.
+- For some days Prob Sim had a part of its own, CGPROB.CGP. It is in CGCASIO.CGP now; one left from before is not opened and can be deleted.
 
 ## CGGIAC.CGP: giac, a part with a mark of its own
 - In parts.json its entry has two more fields: "mark": "GIACRUN1" and "storage": "15 MB", and a "version" of its own.

@@ -1,7 +1,7 @@
 #pragma once
 #include "ui.h"
 
-/* mpm.cfg, in the format Kin's mpm writes */
+/* mpm.cfg, in the format the external mpm writes */
 extern bool cfg_list;       /* rows instead of icons */
 extern int cfg_shortcut;    /* what CATALOG starts, counted in shown add-ins; 255: none */
 

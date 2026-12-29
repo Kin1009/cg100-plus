@@ -1,13 +1,13 @@
 # CG100+'s mpm
 
 The menu of the [Casio Unlocked loader](https://github.com/PointOfPressure/cu-loader) (the `mpm.bin` CG100+ is
-started from), redrawn in the style of **Kin's mpm**. Two different things share the name:
+started from), redrawn in the style of **the external mpm**. Two different things share the name:
 
 - **CG100+'s mpm**: this folder. The Casio Unlocked loader, compiled from its source as it is, with its `menu.c`,
   `draw.c` and `nav.c` replaced by ours. Finding, loading, mapping and starting add-ins is the loader's code, so
   exit codes 3 and `0x40 + n` (CG100+'s add-ins on HOME), add-ins run from flash, the hand-over to CASIO's apps and
   the power-on start all stay as they are.
-- **Kin's mpm**: a separate, external project (Kin1009's fork of MPM, 1.2.2b2). Only its look was taken: icon grid
+- **The external mpm**: a separate project (a fork of MPM, 1.2.2b2). Only its look was taken: icon grid
   or list, dark and light theme, ADD-IN INFO, SETTINGS, the `mpm.cfg` format. Its logo is not used, and none of its
   code: the drawing code here was written for this menu.
 
@@ -15,7 +15,7 @@ Two files go on the calculator:
 
 - `mpm.bin`: loader and menu.
 - `SYSTEM.g3a`: hidden helper that writes `mpm.cfg` when a setting changes. Without it everything else runs, but
-  settings can't be saved. Kin's mpm has a helper of the same name; this one replaces it and is not compatible.
+  settings can't be saved. The external mpm has a helper of the same name; this one replaces it and is not compatible.
 
 ## Keys
 

@@ -1,4 +1,4 @@
-/* CG100+'s mpm: the menu of the Casio Unlocked loader, in the style of Kin's mpm
+/* CG100+'s mpm: the menu of the Casio Unlocked loader, in the style of the external mpm
    (an external project). Finding, loading and starting add-ins is all the loader's
    (cu.h); this only draws and reads keys. */
 #include "menu.h"

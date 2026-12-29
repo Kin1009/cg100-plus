@@ -102,10 +102,10 @@ palette_t const palettes[] = {
        text, and a drip in the status bar's corner. extras = 5 (fbx): the gradient, none of Femboy's hearts */
     PALX("Syrup",           0x381D0C, 0xFFF0D8, 0x5E3410, 0xFFF4E0, 0xE8A62C, 0x2A1404, 0x9CC2FF, 0xCDB08C, 0x5E3614, 0x120802, 0x1C0D04, 0xFF8672, 0x86DC92, 0xF29CDC, 0x6CDCE8, 0xFFD028, 0xF2C860, 0xF09040, 0xFFE2A0, 5),
     /* V200PRIDE (Sayer, 25 Dec: "add a lgtbq themes section ... and then make a few more themes for that"): five flags, light and
-       dark (extras = 6 to 15, fbx). Kin, 26 Dec ("the gradient colors ... look at the pic"): no blends. Each bar is one colour of
+       dark (extras = 6 to 15, fbx). No blends: neighbouring colours mix into muddy ones. Each bar is one colour of
        the flag, or a dark one, with the flag itself in clean stripes along its edge (EDGE rows) and its mark in the corner; a
        quiet page; the lit row is another of the flag's colours. Trans: the flag's blue, a rose lit row. Lesbian: its deep rose,
-       a burnt orange; dark: its pink. Bi: its blue, its magenta. Nonbinary (Kin, 27 Dec: "flag stack"): the screen is
+       a burnt orange; dark: its pink. Bi: its blue, its magenta. Nonbinary: the screen is
        the flag from top to bottom: a yellow bar, a white page, a purple lit row, a black tab bar (fbx's bar2), and no stripes
        on the edge; dark: the page is its black. Pride: ink bars, a violet
        lit row; dark: its orange: the rainbow is the stripes' alone */
@@ -2381,7 +2381,7 @@ static void bg_span(uint16_t *dst, uint16_t const *src, int i, int e, int x0, in
     }
 }
 
-/* Picture Level (Kin, 27 Dec: "let user choose"): the least contrast (tenths) words keep on the picture's brightest part (its darkest
+/* Picture Level (the user chooses): the least contrast (tenths) words keep on the picture's brightest part (its darkest
    in a light theme): text, titles and grey text; red, a colour for words too ("y2=" on a function's line); and graphs' and icons' colours
    (or what they have on the plain page, less an eighth). High Contrast's text keeps its own 7:1 and its
    colours Soft's, at each. sim.c's theme_check has these too, a tenth lower: theme_contrast's table is that much off */

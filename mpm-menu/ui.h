@@ -1,5 +1,5 @@
 /* Drawing for the menu: colours, text, top bar, rows, boxes, icons. Written for this
-   menu: the look follows Kin's mpm (an external project), none of its code is used. */
+   menu: the look follows the external mpm (another project), none of its code is used. */
 #pragma once
 #include "cu.h"
 

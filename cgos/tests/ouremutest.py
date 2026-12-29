@@ -1,4 +1,4 @@
-r"""OUREMU: a suite of ours (Kin1009's branch), not one of the owner's: the calculator's own build against the simulator.
+r"""OUREMU: a suite of ours, not one of the owner's: the calculator's own build against the simulator.
     tests/ouremutest.py [-v] [--keep DIR]      needs CG100_EMU, CG100_EMU_IMG; CG100_G3A=path: another build; about 25 minutes
     CG100_EMU_STATE=name: goes on from that snapshot (CG100+ and its parts put, its HOME on the screen): about 5 minutes
 CGOS.g3a (the SH-4 code) and its parts run in the calculator emulator on Casio's OS 02.00, started with the launcher (TOOLS on

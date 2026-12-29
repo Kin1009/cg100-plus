@@ -1,4 +1,4 @@
-/* SYSTEM.g3a: the menu starts this add-in to write mpm.cfg, as the helper of Kin's mpm
+/* SYSTEM.g3a: the menu starts this add-in to write mpm.cfg, as the helper of the external mpm
    does: a file written from the menu itself was unreliable on a real calculator.
    It draws nothing. Started any other way, it ends at once. */
 #include "cg.h"
