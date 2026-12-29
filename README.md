@@ -55,6 +55,7 @@ No teacher has checked these pages.
 ### Look
 
 - **Your own picture behind every screen**, from a PNG, BMP or JPEG ([how](docs/reports/REPORT-background.md)).
+- **A see-through top bar that can hide** in Calculate: System > Display Settings > Top Bar is Auto-Hide (the start: it goes while you look back through the history, and SHIFT or ALPHA brings it back), See-Through or Casio's solid bar ([report](docs/reports/REPORT-topbar.md)).
 - More themes, and the flag themes drawn as plain stripes.
 - Everything is written in the calculator's own fonts, notes included.
 
