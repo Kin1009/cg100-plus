@@ -1640,9 +1640,9 @@ static char const *const *pg_rows;          /* the page's rows, or NULL: the not
 static char const *pg_title, *pg_note;
 static char *lines[24];                     /* the note, wrapped at its spaces: '-' begins a sentence, ' ' goes on */
 static int pg_n, pg_top;
-static int line_high(int i) { (void)i; return rt_smooth() ? rt_high() + 3 : 22; }
+static int line_high(int i) { (void)i; return rt_sized() ? rt_high() + 3 : 22; }
 static read_page_t page_now(void) { return (read_page_t){ pg_n, VALUE_Y, FR_H, line_high, false }; }
-static bool page_maths(char const *s) { return !rt_smooth() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
+static bool page_maths(char const *s) { return !rt_sized() || (ls == &sci_gcse && strpbrk(s, "\1\3\4^")); }
 static int page_put(int x, int y, uint16_t c, char const *s, bool bold)
 {
     if(page_maths(s)) return put_maths(x, y + 1 + rt_base() - 14, OSF_MENU, c, s, true);
@@ -1661,10 +1661,13 @@ static int note_wrap(int at)
         int o = 0, sp = -1;
         bool dot = p == pg_note || p[-1] == '|';
         while(p[o] && p[o] != '|' && o < 110) {
-            t[o] = p[o]; t[o + 1] = 0;
+            uint8_t const c = (uint8_t)p[o];
+            int const n = (c == 0x7f || c >= 0xe5) && p[o + 1] ? 2 : 1;     /* (a character is never cut in two) */
+            memcpy(t + o, p + o, (size_t)n);
+            t[o + n] = 0;
             if(rt_width(t, false) > FR_W - 30) break;
-            if(p[o] == ' ') sp = o;
-            o++;
+            if(c == ' ') sp = o;
+            o += n;
         }
         bool cut = p[o] && p[o] != '|';
         if(cut && sp > 0) o = sp;
@@ -1697,7 +1700,7 @@ static void page_draw(void)
         char const *s = pg_rows ? pg_rows[r] : lines[r];
         if(!pg_rows) { if(s[0] == '-') eq_bar(6, y + rt_base() - 6, 8, y + rt_base() - 4, EQ_BLUE); page_put(14, y, OS_BLACK, s + 1, false); continue; }
         char const *tab = strchr(s, '\t');
-        bool const head = s[0] == '#', bold = head && rt_smooth();
+        bool const head = s[0] == '#', bold = head && rt_sized();
         uint16_t const c = head ? EQ_BLUE : OS_BLACK;
         char a[64];
         snprintf(a, sizeof a, "%s", s + head);

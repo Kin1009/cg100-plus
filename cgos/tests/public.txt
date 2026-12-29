@@ -26,7 +26,7 @@ critgraphfixtest 556 16 19 image
 crithomefixtest 234 0 9
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
-critsubjectsfixtest 75 0 3
+critsubjectsfixtest 76 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
 edxalgebratest 98 0 7
@@ -70,7 +70,7 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 18 0 3
-latetest 2688 0 182
+latetest 2670 0 163
 lettertest 3264 542 233 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -170,7 +170,7 @@ v101settest 48 50 4 image emulator
 v101sheettest 30 221 13 image
 v101tlbtest 20 28 0 image emulator
 v101worktest 273 0 7 giac
-v103perftest 7 1 29 image
+v103perftest 4 1 12 image
 v103powertest 19 24 1 image emulator
 v103theme2test 647 0 42
 v103themetest 118 0 630 image
@@ -196,7 +196,7 @@ v110maths1test 118 0 8
 v110maths2test 119 0 9
 v110maths3test 80 0 7
 v110merge2test 48 8 22 image
-v110mergetest 35 1 4 image
+v110mergetest 37 0 2
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
 v110polishtest 1846 73 178 image
@@ -241,7 +241,7 @@ v200edgestest 669 86 224 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
 v200fmoptstest 156 0 13
-v200fonttest 189 0 24
+v200fonttest 175 1 15
 v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
@@ -255,7 +255,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 22 image
 v200langtexttest 43 148 50 image
 v200notefindtest 48 0 5
-v200onbtest 389 0 22
+v200onbtest 392 0 13
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 409 0 23
