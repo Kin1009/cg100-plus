@@ -205,7 +205,7 @@ def build(lang):
     return f + struct.pack('>I', zlib.crc32(f + b'\0' * 4 + row)) + row + data, n, len(pats), sum(map(len, blocks))
 
 
-def name(lang): return 'CGLANG%s.CGP' % lang.upper()
+def name(lang): return '.CGLANG%s.CGP' % lang.upper()
 
 
 def check(allow=False):

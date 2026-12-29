@@ -62,7 +62,7 @@ def copy(to):
     subprocess.run(git + ['init', '-q'], check=True)
     subprocess.run(git + ['add', '-A'], check=True)
     subprocess.run(git + ['commit', '-qm', 'copy'], check=True)
-    for p in ['sim/build', 'CGOS.g3a', 'parts.json'] + [os.path.relpath(p, ROOT + '/cgos') for p in glob.glob(ROOT + '/cgos/CG*.CGP')]:
+    for p in ['sim/build', 'CGOS.g3a', 'parts.json'] + [os.path.relpath(p, ROOT + '/cgos') for p in glob.glob(ROOT + '/cgos/.CG*.CGP')]:
         a, b = ROOT + '/cgos/' + p, to + '/cgos/' + p
         if os.path.isdir(a): shutil.copytree(a, b, symlinks=True, ignore=shutil.ignore_patterns('sim-giac', 'giac_host.o', 'objg'))      # (GitHub has no giac)
         elif os.path.exists(a): shutil.copy2(a, b)
