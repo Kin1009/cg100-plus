@@ -55,7 +55,7 @@ def summed(px):
     return a ^ (b << 7) & 0xffffffff
 def bgp(px, name=b'x.png'): return struct.pack('<III52s', 0x43474250, summed(px), 1, name) + struct.pack('<%dH' % len(px), *px)
 
-ROUTE = 'TAN DOWN DOWN DOWN DOWN OK UP UP'       # System > Display Settings > Background, above Top Bar; with a picture on that is Picture Level
+ROUTE = 'TAN DOWN DOWN DOWN DOWN OK UP'       # System > Display Settings > Background, the last row; with a picture on that is Picture Level
 ON = ROUTE + ' UP'                               # ... and this is Background
 colours = Image.new('RGB', (W, H))
 colours.putdata([(x * 255 // (W - 1), y * 255 // (H - 1), (x + y) * 5 & 255) for y in range(H) for x in range(W)])

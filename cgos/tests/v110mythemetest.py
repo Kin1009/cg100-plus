@@ -324,7 +324,7 @@ z = frames(run('1 TOOLS', SIM_ANIMLOG='1', SIM_MENUANIM='1'))
 check('animations: moving in a popup glides its lit row (V200ANIM), nothing else', {f[1].split()[0] for f in q[len(z):] if f[0] == 'ANIM'} == {'sel'}, (len(q), len(z)))
 r = run('1 TOOLS', SIM_ANIMLOG='1', SIM_MENUANIM='1', SIM_VANILLA='1')
 check('animations: vanilla: none', not [f for f in frames(r) if f[0] == 'ANIM'])
-ROW = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP UP'        # (Display Settings: before Selector Animation, Cursor, Background and Top Bar, while both animations are Off)
+ROW = 'TAN DOWN DOWN DOWN DOWN OK UP UP UP UP'        # (Display Settings: before Selector Animation, Cursor and Background, while both animations are Off)
 r = run(ROW + ' OK 2 HOME OK', SIM_ANIMLOG='1')
 check('animations: the setting: Display Settings > Opening Animations, Off at first; 2, Slide, turns it on', 'Opening Animations' in r.err and [f for f in frames(r) if f[0] == 'ANIM'], r.last[-200:])
 SAVER = 'TAN DOWN DOWN DOWN DOWN DOWN OK DOWN DOWN OK 1 HOME '
