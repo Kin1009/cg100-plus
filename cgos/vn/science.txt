@@ -41,7 +41,7 @@ Cảm ứng điện từ: số đường sức từ qua cuộn dây biến thiê
 Máy phát điện xoay chiều biến cơ năng thành điện năng.
 Nam châm điện mạnh hơn khi tăng dòng điện hoặc số vòng dây.
 Dòng điện xoay chiều có chiều đổi liên tục, dùng để truyền tải điện qua máy biến áp.
-= Năng lượng và đời sống
+= Nguồn năng lượng
 Nguồn không tái tạo: than, dầu mỏ, khí đốt, hạt nhân.
 Nguồn tái tạo: mặt trời, gió, nước, sinh khối, địa nhiệt.
 Đốt nhiên liệu hoá thạch thải CO2, gây biến đổi khí hậu.
@@ -81,7 +81,7 @@ Ethylic alcohol C2H5OH: tác dụng với Na, cháy, lên men giấm.
 Độ cồn = số mL alcohol trong 100 mL dung dịch.
 Acetic acid CH3COOH: là acid yếu, làm quỳ tím đỏ.
 Ester hoá: acid + alcohol <-> ester + nước (H2SO4 đặc, đun).
-= Chất béo và polymer
+= Lipid và polymer
 Lipid: ester của glycerol và acid béo, thuỷ phân cho xà phòng.
 Glucose C6H12O6 có phản ứng tráng gương.
 Saccharose, tinh bột, cellulose thuỷ phân được.
@@ -117,7 +117,7 @@ Giảm phân: 1 tế bào thành 4 giao tử n, tăng biến dị tổ hợp.
 Phả hệ giúp xác định tính trội, lặn và liên kết giới tính.
 Bệnh di truyền: hội chứng Down (3 NST 21), bạch tạng, máu khó đông.
 Tư vấn di truyền, không kết hôn gần giúp giảm bệnh.
-= Công nghệ và tiến hoá
+= CN và tiến hoá
 Công nghệ di truyền chuyển gene để tạo sinh vật có đặc tính mới.
 Darwin: chọn lọc tự nhiên giữ lại cá thể thích nghi.
 Chọn lọc nhân tạo tạo giống vật nuôi, cây trồng.
@@ -294,7 +294,7 @@ v = -ω.A.sin(ωt + φ), tốc độ cực đại ω.A.
 a = -ω².x.
 Con lắc lò xo: ω = √(k/m). Con lắc đơn: ω = √(g/l).
 Cơ năng W = m.ω².A²/2 không đổi.
-= Tắt dần, cộng hưởng
+= Cộng hưởng
 Lực cản làm biên độ giảm dần: dao động tắt dần.
 Dao động cưỡng bức có tần số bằng tần số ngoại lực.
 Cộng hưởng: tần số ngoại lực bằng tần số riêng, biên độ cực đại.
@@ -305,7 +305,7 @@ Cường độ sóng tỉ lệ với bình phương biên độ.
 Sóng âm không truyền được trong chân không.
 Tốc độ âm trong không khí khoảng 340 m/s.
 Đo bằng cộng hưởng ống: λ = 2.(L2 - L1).
-= Giao thoa, sóng dừng
+= Sóng: giao thoa
 Hai nguồn cùng pha: cực đại d2 - d1 = kλ; cực tiểu (k + 1/2)λ.
 Khoảng vân ánh sáng: i = λD/a.
 Sóng dừng hai đầu cố định: l = k.λ/2.
@@ -320,7 +320,7 @@ Cường độ E = F/q; điện tích điểm: E = k.|Q|/(eps.r²).
 Trường đều: U = E.d.
 Công của lực điện A = q.U.
 Tụ điện: C = Q/U, năng lượng W = C.U²/2.
-= Dòng điện, mạch điện
+= Dòng và mạch điện
 I = q/t = n.e.v.S.
 R = ρ.l/S; ρ tăng khi kim loại nóng lên.
 Toàn mạch: I = E/(R + r).
@@ -388,14 +388,14 @@ Dầu mỏ là hỗn hợp hydrocarbon.
 Chưng cất phân đoạn cho khí, xăng, dầu hoả, dầu diesel, nhựa đường.
 Cracking và reforming tăng chất lượng xăng; chỉ số octane.
 % Sinh học
-= Trao đổi chất ở cây
+= Trao đổi ở cây
 Rễ hút nước và khoáng, vận chuyển lên nhờ mạch gỗ.
 Thoát hơi nước qua khí khổng tạo lực kéo.
 Quang hợp C3, C4, CAM khác nhau về cách cố định CO2.
 Hô hấp cần O2; thiếu O2 thì lên men.
 Thực vật hút N dưới dạng NH4+ và NO3-.
 Pha sáng cần ánh sáng, pha tối là chu trình Calvin.
-= Dinh dưỡng, tuần hoàn
+= Cơ thể động vật
 Tiêu hoá: biến thức ăn thành chất hấp thụ được.
 Trao đổi khí qua da, mang, ống khí, phổi.
 Hệ tuần hoàn hở và kín; tim có tính tự động.
@@ -423,7 +423,7 @@ Người: điều hoà bằng hormone; có biện pháp tránh thai.
 Thận lọc máu, tái hấp thu nước và chất cần, thải urea.
 Hormone insulin, glucagon giữ đường huyết.
 Nội môi ổn định nhờ liên hệ ngược âm.
-= CĐ: Dinh dưỡng, bệnh
+= CĐ: Dinh dưỡng
 Khoáng đa lượng N, P, K, Ca, Mg, S; vi lượng Fe, Zn, Cu.
 Bệnh dịch: cúm, sốt xuất huyết, lao, tả; phòng bằng vaccine, vệ sinh.
 An toàn thực phẩm: không ăn đồ ôi thiu, chú ý độc tố, chất bảo quản.
@@ -513,7 +513,7 @@ IA: ns¹, khử rất mạnh, giữ trong dầu hoả.
 IIA: ns², Ca, Ba tác dụng với nước.
 Nước cứng chứa nhiều Ca²⁺, Mg²⁺; làm mềm bằng Na2CO3 hoặc trao đổi ion.
 NaHCO3 lưỡng tính, nhiệt phân.
-= Chuyển tiếp, phức chất
+= KL chuyển tiếp
 Dãy đầu (Sc đến Zn): nhiều số oxi hoá, hợp chất có màu.
 Fe: +2, +3. Cu: +1, +2.
 Phức chất: nguyên tử trung tâm và phối tử liên kết cho - nhận.
@@ -557,12 +557,12 @@ Bảo vệ đa dạng sinh học, phát triển bền vững.
 Gene ngoài nhân (ti thể, lục lạp) di truyền theo dòng mẹ.
 Người: phả hệ, trẻ đồng sinh, xét nghiệm gene.
 Liệu pháp gene đưa gene lành thay gene hỏng.
-= CĐ: Sinh học phân tử
+= CĐ: SH phân tử
 Tách chiết DNA: phá tế bào, loại protein, kết tủa bằng cồn.
 Công nghệ gene: cắt (restrictase), nối (ligase), chuyển bằng plasmid.
 PCR nhân bản DNA.
 CRISPR-Cas9 chỉnh sửa gene chính xác.
-= CĐ: Sinh thái người
+= CĐ: Sinh thái
 Kiểm soát sinh học: dùng thiên địch thay thuốc hoá học.
 Sinh thái nhân văn: con người, môi trường, đô thị, nông nghiệp.
 Bảo tồn: khu bảo tồn, phục hồi hệ sinh thái.

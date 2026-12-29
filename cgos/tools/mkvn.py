@@ -32,7 +32,7 @@ def read(name):
             if pages is None:
                 pages = []
                 subs.append((None, pages))
-            if len(line) - 2 > 22: sys.exit('%s: a name over 22 letters' % where)
+            if len(line) - 2 > 18: sys.exit('%s: a name over 18 letters' % where)
             pages.append((line[2:], []))
         else:
             pages[-1][1].append(line)

@@ -26,7 +26,7 @@ Cạnh góc vuông = cạnh kia × tan góc đối.
 = Hàm số y = ax²
 Đồ thị là parabol đỉnh O, đối xứng qua trục Oy.
 a > 0: bề lõm lên trên; a < 0: xuống dưới.
-= Phương trình bậc hai
+= PT bậc hai
 ax² + bx + c = 0, Δ = b² - 4ac.
 Δ > 0: x = (-b + √Δ)/(2a) hoặc (-b - √Δ)/(2a).
 Δ = 0: x = -b/(2a). Δ < 0: vô nghiệm.
@@ -58,7 +58,7 @@ P → Q sai chỉ khi P đúng, Q sai.
 Phủ định của "mọi" là "tồn tại".
 Giao A∩B, hợp A∪B, hiệu A\B, phần bù.
 n(A∪B) = n(A) + n(B) - n(A∩B).
-= Bất phương trình 2 ẩn
+= BPT hai ẩn
 Miền nghiệm của ax + by ≤ c là nửa mặt phẳng.
 Thử một điểm không nằm trên đường thẳng.
 Hệ: lấy phần chung; GTLN, GTNN của F đạt ở đỉnh.
@@ -173,7 +173,7 @@ f'(x) > 0 đồng biến, < 0 nghịch biến.
 Cực trị: f' đổi dấu; cực đại khi đổi từ + sang -.
 GTLN, GTNN trên đoạn: so giá trị tại đầu mút và điểm cực trị.
 Tiệm cận đứng x = a, ngang y = b, xiên y = ax + b.
-= Vectơ trong không gian
+= Vectơ không gian
 a = (x; y; z), |a| = √(x² + y² + z²).
 a.b = x1x2 + y1y2 + z1z2.
 Tích có hướng [a, b] vuông góc cả hai.
@@ -192,19 +192,19 @@ Thể tích xoay quanh Ox: V = π∫f² dx.
 = Mặt phẳng
 Qua M(x0;y0;z0), pháp tuyến (A;B;C): A(x-x0) + B(y-y0) + C(z-z0) = 0.
 Khoảng cách: |Ax0+By0+Cz0+D| / √(A²+B²+C²).
-= Đường thẳng, mặt cầu
+= Đ.thẳng, mặt cầu
 Đường thẳng: x = x0 + at, y = y0 + bt, z = z0 + ct.
 Mặt cầu: (x-a)² + (y-b)² + (z-c)² = R².
 Góc: dùng tích vô hướng các vectơ.
-= Xác suất có điều kiện
+= XS có điều kiện
 P(A|B) = P(AB)/P(B).
 Công thức toàn phần: P(A) = P(B)P(A|B) + P(B')P(A|B').
 Bayes: P(B|A) = P(B)P(A|B)/P(A).
-= CĐ: Biến ngẫu nhiên
+= CĐ: Biến n.nhiên
 E(X) = tổng x.p; V(X) = E(X²) - E(X)².
 Bernoulli: P(1) = p. Nhị thức: P(k) = C(n,k) p^k (1-p)^(n-k).
 E = np, V = np(1-p).
-= CĐ: Tối ưu, tài chính
+= CĐ: Toán tài chính
 Tối ưu: lập hàm một biến rồi tìm GTLN, GTNN bằng đạo hàm.
 Quy hoạch tuyến tính: xét giá trị tại các đỉnh.
 Lãi kép: A = P(1 + r)^n. Góp đều: A = m((1+r)^n - 1)/r.
