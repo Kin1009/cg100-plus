@@ -32,7 +32,7 @@ static uint16_t const more_chars[] = {
 int note_sign(void (*behind)(void), int *page, char const **latex, char const **text)
 {
     static uint8_t at[PAGES];
-    static char const *const names[PAGES] = { NULL, "Greek", "Maths", "Sets and Logic", "Arrows", "More Signs", "Raised and Lowered" };
+    static char const *const names[PAGES] = { NULL, "Greek", "Maths", "Sets and Logic", "Arrows", "More Symbols", "Raised and Lowered" };
     int const cw = 21, ch = 19, x0 = 42;
     static char own[8];
     int was = -1, got = 0;
@@ -68,7 +68,7 @@ int note_sign(void (*behind)(void), int *page, char const **latex, char const **
             }
             os_text_raw(x + (cw - w) / 2, y, OSF_MENU, i == sel ? OS_WHITE : OS_BLACK, s);
         }
-        static char const *const keys[] = { "EXE", "OK", "~", "More signs", "BACK", "Cancel", NULL };
+        static char const *const keys[] = { "EXE", "OK", "~", "More symbols", "BACK", "Cancel", NULL };
         card_hints(keys);
         dupdate();
         int const k = key_wait();
@@ -98,8 +98,8 @@ int note_sign(void (*behind)(void), int *page, char const **latex, char const **
 
 //--- The kinds of line ----------------------------------------------------------------------
 
-char const *const note_kinds[NL_KINDS] = { "Text", "Title", "Heading", "Point", "Numbered", "Tick", "Cross", "Statement", "Formula", "Formula: Given", "Formula: Learn",
-    "Definition", "Link", "Line Across", "Small Gap" };
+char const *const note_kinds[NL_KINDS] = { "Text", "Title", "Heading", "Bullet Point", "Numbered", "Tick", "Cross", "Statement", "Formula", "Formula: Given", "Formula: Learn",
+    "Definition", "Link to a Page", "Line Across", "Small Gap" };
 static char const *const marks[NL_FORMULA] = { "", "# ", "## ", "- ", "1. ", "+ ", "! ", "> " };
 
 static bool starts(char const *b, int n, char const *w) { int const k = (int)strlen(w); return n >= k && !memcmp(b, w, (size_t)k); }
@@ -155,7 +155,7 @@ char const *note_new(int kind, int *at)
     return t[kind];
 }
 
-char const *const note_figs[] = { "Empty Drawing", "Graph", "Area under a Graph", "Shapes and Names", "Curly Arrows", "Forces", "Circuit", "Network", "Trace Table", "Numbers to Change", "Moving", "Step by Step" };
+char const *const note_figs[] = { "Empty Drawing", "Graph", "Area under a Graph", "Shapes and Names", "Curly Arrows", "Forces", "Circuit", "Network", "Trace Table", "Numbers to Change", "Something Moving", "Step by Step" };
 static char const *const figs[] = {
     "```fig 100\n\n```",
     "```fig 130\nview 30 10 340 120 -4 4 -5 5\naxes \"x\" \"y\"\ntick x 2 \"2\"\ntick y 2 \"2\"\nplot x^2-4 blue thick\ndot 2 0 3 red\n```",
@@ -238,9 +238,9 @@ static char const *key(int k, bool sh, char const *b, int n, int at, int *back)
 
 typedef struct { char const *name, *text; int8_t back; } give_t;
 static give_t const gives[] = {
-    { "Fraction", "\\frac{}{}", 3 }, { "Square Root", "\\sqrt{}", 1 }, { "Other Root", "\\sqrt[]{}", 3 }, { "Power", "^{}", 1 }, { "Lowered", "_{}", 1 },
+    { "Fraction", "\\frac{}{}", 3 }, { "Square Root", "\\sqrt{}", 1 }, { "Other Root", "\\sqrt[]{}", 3 }, { "Raised", "^{}", 1 }, { "Lowered", "_{}", 1 },
     { "Integral", "\\int \\,dx", 4 }, { "Integral with Limits", "\\int_{}^{} \\,dx", 9 }, { "dy/dx", "\\frac{dy}{dx}", 0 }, { "Sum", "\\sum_{r=1}^{n}{}", 1 }, { "Product", "\\prod_{r=1}^{n}{}", 1 },
-    { "Limit", "\\lim_{x\\to }", 1 }, { "Logarithm", "\\log_{}()", 3 }, { "Modulus", "\\lvert \\rvert", 6 }, { "Matrix", "\\begin{bmatrix}&\\\\&\\end{bmatrix}", 17 },
+    { "Limit", "\\lim_{x\\to }", 1 }, { "Logarithm", "\\log_{}()", 3 }, { "Absolute Value", "\\lvert \\rvert", 6 }, { "Matrix", "\\begin{bmatrix}&\\\\&\\end{bmatrix}", 17 },
     { "Column Vector", "\\begin{bmatrix}\\\\\\end{bmatrix}", 15 }, { "Determinant", "\\begin{vmatrix}&\\\\&\\end{vmatrix}", 17 }, { "Vector", "\\underline{}", 1 }, { "Bar over It", "\\overline{}", 1 },
     { "Dot over It", "\\dot{}", 1 }, { "Two Dots over It", "\\ddot{}", 1 }, { "Words", "\\text{}", 1 },
 };
@@ -257,7 +257,7 @@ static give_t const drawn[] = {
     { "blue red green purple teal yellow grey white", "blue ", 0 }, { "fill:blue", "fill:blue ", 0 }, { "full:blue", "full:blue ", 0 }, { "thick thin dash dot bold", "thick ", 0 },
 };
 static give_t const lines[] = {
-    { "Formula", "$$", 1 }, { "Formula on Its Own Line", "$$$$", 2 }, { "Bold", "****", 2 }, { "Heading", "## ", 0 }, { "Point", "- ", 0 }, { "Numbered", "1. ", 0 }, { "Tick", "+ ", 0 }, { "Cross", "! ", 0 },
+    { "Formula", "$$", 1 }, { "Formula on Its Own Line", "$$$$", 2 }, { "Bold", "****", 2 }, { "Heading", "## ", 0 }, { "Bullet Point", "- ", 0 }, { "Numbered", "1. ", 0 }, { "Tick", "+ ", 0 }, { "Cross", "! ", 0 },
     { "Statement", "> ", 0 }, { "Definition", " :: ", 0 }, { "Link to a Page", "[](page:)", 8 }, { "Link to a Form", "[](form:)", 8 }, { "Table", "|  |  |\n|---|---|\n|  |  |", 21 }, { "Drawing", "```fig 100\n\n```", 4 }, { "Code", "```code\n\n```", 4 },
 };
 static give_t const *give(char const *title, give_t const *g, int n, uint8_t *at, void (*behind)(void), bool raw)
@@ -284,7 +284,7 @@ static char const *pick(void (*behind)(void), char const *b, int n, int at, int 
     int const in = place(b, n, at);
     give_t const *g = NULL;
     if(in == IN_CODE) return sign_text(false, behind);
-    popitem_t it[4] = { { "Signs", NULL, POP_CHEVRON }, { "LaTeX", NULL, POP_CHEVRON }, { in == IN_FIG ? "Drawing Words" : "Notes", NULL, POP_CHEVRON } };
+    popitem_t it[4] = { { "Symbols", NULL, POP_CHEVRON }, { "LaTeX", NULL, POP_CHEVRON }, { in == IN_FIG ? "Drawing Words" : "Notes", NULL, POP_CHEVRON } };
     int const r = popup_list("Insert", it, in == IN_MATHS ? 2 : 3, top, behind);
     if(r < 0) return NULL;
     top = (uint8_t)r;

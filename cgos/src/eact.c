@@ -1563,7 +1563,7 @@ static int sheet_cells(int tab, cell_t *c)
     if(tab == 3) {                          /* EACT4 */
         ADD(T_NOTE, "Text with LaTeX"); ADD(T_FORMULA, "Formula"); ADD(T_KIND, "Note Line"); ADD(T_TABLE, "Table"); ADD(T_FIG, "Drawing"); ADD(T_CODE, "Code");
         if(kind == G4_RICH) ADD(T_EDIT, "Edit");
-        if(kind == G4_RICH && note_kind((char const *)CUR->data, (int)CUR->len) >= 0) ADD(T_STYLE, "Line Style");
+        if(kind == G4_RICH && note_kind((char const *)CUR->data, (int)CUR->len) >= 0) ADD(T_STYLE, "Kind of Line");
         if(any_head()) ADD(T_CONTENTS, "Contents");
         if(any_rich()) ADD(T_COVER, covered ? "Show Answers" : "Cover Answers");
     }
