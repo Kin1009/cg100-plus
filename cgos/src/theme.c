@@ -3122,9 +3122,11 @@ static void rows_out(int y0, int y1, int x0, int x1)
     y0 = y0 < 0 ? 0 : y0 & ~7;
     y1 = y1 > DHEIGHT - 1 ? DHEIGHT - 1 : y1 | 7;
     if(y1 < y0) return;
+    bool const in = y0 < FR_Y + TOP_ROWS && bar_in();   /* V220TOPBAR: the blocks begin in the bar's rows when the page's first row is just under it */
     if(anim_on()) for(int y = y0; y <= y1; y++) anim_keep_box(0, y, DWIDTH - 1, y, anim_row(f, y), 0);
-    if(!off_panel_take()) return;
-    cg_panel_send(f, y0, y1 - y0 + 1, false);          /* (theme_present waits for it) */
+    if(!off_panel_take()) { if(in) bar_out(); return; }
+    cg_panel_send(f, y0, y1 - y0 + 1, in);              /* (theme_present waits for it) */
+    if(in) bar_out();
     off_panel_give();
 }
 
