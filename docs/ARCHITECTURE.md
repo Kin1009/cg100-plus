@@ -17,7 +17,6 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGDISC.CGP` | Discrete (AQA Further Maths 7367, and what Edexcel's and OCR's Decision ask beyond it) in Solve a Question | `CGCS.CGP` |
 | `CGAPPS.CGP` | The Geometry and Financial apps, and the lists of Display Settings > Background and Picture Level (`backpick.c`) | |
 | `CGPROB.CGP` | The Prob Sim app (`probsim.c`, its pictures `probsim_anim_data.c`; Casio's generator, `probsim_rng.c`, is in the core) | |
-| `CGFONT.CGP` | Smooth Text: the letters of what is read, in three sizes (`readtext.h`). Each size is a pack, only the one in use is in RAM. Without it Casio's letters | |
 | `CGDOCS.CGP` | Documents: notes of My files with lines that are worked out (docs/documents.md) | equations, CAS pages and pages that check working: `CGMATHS.CGP` |
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |

@@ -3122,7 +3122,7 @@ An empty place, or all looked at: it is not there	Une place vide, ou toutes rega
 An entry that is no element:\nnot closed, so not a group	Une case n'est pas un élément :\npas stable, donc pas un groupe
 An equation 3sin x+4cos x=2,\nan identity to prove, or a\nfunction to integrate	Une équation 3sin x+4cos x=2,\nune identité à démontrer, ou une\nfonction à intégrer
 An equation cancels to 0 = 0	Une équation se réduit à 0 = 0
-An equation has no table	Une équation n'a pas de tableau
+It has no y for a table	Elle n'a pas de y pour un tableau
 An equation in Z and W, with	Une équation en Z et W, avec
 An equation in x and y with\nsquares, or xy	Une équation en x et y avec\ndes carrés, ou xy
 An equation in x and y:\nimplicit() differentiates it	Une équation en x et y :\nimplicit() la dérive
@@ -14426,8 +14426,7 @@ Smallest size seen	Plus petite taille vue
 Smooth	Lisses
 Smooth Cursor	Curseur fluide
 Smooth Cursor is off	Curseur fluide coupé
-Smooth Text	Texte lissé
-Smooth Text: notes, results in lines and this Help in smooth letters. There + and - change their size	Texte lissé : les notes, les résultats en lignes et cette aide en lettres lissées. + et - y changent leur taille
+Text Size: how large the letters of notes, results in lines and this Help are. There + and - change it too	Taille du texte : la taille des lettres des notes, des résultats en lignes et de cette aide. Là, + et - la changent aussi
 Smooth pulley, peg or ring	Poulie, appui ou anneau lisse
 Smooth pulley, peg, ring	Poulie, appui lisses
 Smooth spheres: the impulse is along the line of centres, so only the %s parts change	Sphères lisses : l'impulsion suit la ligne des centres, donc seules les parties %s changent

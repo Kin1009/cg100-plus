@@ -24,6 +24,7 @@
 - simulttest.py: simultaneous equations vs reviewed answers (simulttest_expected.txt).
 - simanytest.py: Equation > Simultaneous (Any), 2 to 6 equations of any kind: 322 systems with answers from scipy or made round a
   known point (simanytest_cases.txt), then the screen from HOME, AC, and the linear ones against Casio's own.
+- eqtabletest.py: Graph&Table's Equation rows in the Table (against NumPy), Trace anywhere on them, long ones.
 - ineqtest.py: inequalities vs reviewed answers (ineqtest_expected.txt; --update after checking by hand).
 - inttest.py (SymPy): every integral in inttest_cases.txt must integrate and differentiate back.
 - castest.py (needs SymPy: ~/dev/cg100/venv/bin/python tests/castest.py): the symbolic core against SymPy.
@@ -372,9 +373,9 @@ separate characters, as builds before TOK1 typed it) gives the same text to the 
 
 - `v200geomboxtest.py`: Geometry with the + on: the first cards, the toolbox, the measurements against sums made here. `v101geomtest.py` has the OS's screens, + off.
 - `menunumtest.py`: a number on a full-screen menu opens its row; past the last row, with Show Option Numbers off, with the + off.
-- `v200fonttest.py`: Smooth Text: the pages that are read in three sizes, [+] [-] and TOOLS, the place kept, every theme's edges, off and without its file;
+- `v200fonttest.py`: the pages that are read in three sizes of CASIO's letters, [+] [-] and TOOLS, the place kept, two colours in every theme, the same words in every size;
 - `v200onbtest.py`: the end of the welcome tour and CG100+ Help: every setting is in the tour or in its list of why not (a new one in neither fails); what the tour changes is what System shows; who sees which page at the start.
-  that menus, lists, forms and results have the same pixels with it on and off. The other suites have it off (run.sh, SIM_SMOOTHTEXT=0).
+  that menus, lists, forms and results have the same pixels in every size.
 - `v200kin173test.py`: HOME behind its search; constants from the search; Question's letters; a number has EXE's animation; every calculation of
   Financial with its cards against the + off (144 random ones); what can be typed there and in Geometry's strip, wrong input, BACK and AC half way.
 - `v200syruptest.py`: the theme Syrup (its colours, bars and the drip, chosen and saved) and Version > TOOLS > Contributors (every name and what they did, scrolling, + off).

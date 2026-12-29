@@ -109,7 +109,6 @@ Damaged = wrong magic, size at 0x08 not the file's size, or a wrong CRC.
 | CGNUMPY.CGP | numpy for Python scripts | 45 | CGPYTHON.CGP | | no | yes |
 | CGAPPS.CGP | Geometry, Financial | 128 | | | no | yes |
 | CGPROB.CGP | Prob Sim | 33 | | | no | yes |
-| CGFONT.CGP | Smooth Text (the letters notes and Help are read in, three sizes) | 127 | | | no | yes |
 | CGDOCS.CGP | Documents (experimental) | 50 | | | no | no |
 | CGCAS.CGP | CAS (experimental, off by default) | 101 | CGDOCS.CGP, CGMATHS.CGP | | no | no |
 | CGDIFF.CGP | Slope Field (Equation > Differential Equation) | 34 | CGMATHS.CGP | | no | yes |
@@ -182,3 +181,4 @@ are still in the language, and choosing it in System > Language says which file 
 - v210check (for 2.1): CGMATHS.CGP has a pack more, Check My Working.
 - 27 Dec (v210land, for 2.1): all of these are together. CGDOCS.CGP and CGCAS.CGP are "default": false. The pictures beside Solve a Question's list moved from the core into
   CGMATHS.CGP, which only its list draws. The format did not change.
+- 29 Dec (casiofont): CGFONT.CGP is gone: those pages are always in CASIO's letters, which are in the calculator. One left from before is not opened and can be deleted. The format did not change.

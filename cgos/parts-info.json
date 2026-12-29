@@ -143,13 +143,6 @@
    "required": false,
    "needs": []
   },
-  ".CGFONT.CGP": {
-   "title": "Smooth Text",
-   "about": "Smooth letters in three sizes for My files, notes and Help",
-   "default": true,
-   "required": false,
-   "needs": []
-  },
   ".CGDIFF.CGP": {
    "title": "Slope Field",
    "about": "Equation > Differential Equation: slope fields, solution curves and phase planes drawn",

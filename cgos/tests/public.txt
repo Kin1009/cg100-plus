@@ -25,7 +25,7 @@ critgraphfixtest 556 16 19 image
 crithomefixtest 236 0 9
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 19 image
-critsubjectsfixtest 75 0 3
+critsubjectsfixtest 75 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
 edxalgebratest 98 0 7
@@ -37,6 +37,7 @@ edxhunttest 166 0 9
 edxmechtest 132 0 15
 edxsearchtest 1368 8 71 image
 edxstatstest 90 0 7
+eqtabletest 103 0 2
 eqtest 0 0 0 image
 evaltest 20068 9 1 image
 ex1test 57 0 2
@@ -68,17 +69,15 @@ inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
 latecalltest 28 0 4
-latetest 2814 0 250
+latetest 2798 0 236
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
 loadertest 9 0 0
 mattest 3205 60 11 image
 memfilestest 291 0 7
-menunumtest 608 0 61
-memfilestest 302 0 7
 memkeeptest 11 0 4
-menunumtest 588 0 61
+menunumtest 608 0 61
 mpytest 55 0 4
 nb1test 57 0 2
 noexamtest 7 0 1
@@ -170,7 +169,7 @@ v101settest 48 50 4 image emulator
 v101sheettest 30 221 13 image
 v101tlbtest 20 28 0 image emulator
 v101worktest 273 0 7 giac
-v103perftest 7 1 29 image
+v103perftest 4 1 13 image
 v103powertest 19 24 1 image emulator
 v103theme2test 647 0 42
 v103themetest 117 6 630 image
@@ -196,10 +195,10 @@ v110maths1test 118 0 8
 v110maths2test 119 0 9
 v110maths3test 80 0 7
 v110merge2test 48 8 22 image
-v110mergetest 35 1 4 image
+v110mergetest 35 1 2 image
 v110mythemetest 157 0 167
 v110ontest 20 5 5 image
-v110polishtest 1848 71 186 image
+v110polishtest 1835 84 90 image
 v110searchtest 337 31 5 image
 v110slidertest 100 8 4 image counter
 v110tracetest 159 0 8
@@ -241,7 +240,7 @@ v200edgestest 681 83 220 image
 v200eqfastemutest 0 1 0 image
 v200eqfasttest 190 120 10 image
 v200fmoptstest 156 0 13
-v200fonttest 189 0 24
+v200fonttest 175 1 13
 v200g3dboxtest 168 0 9 emulator
 v200g3dhwtest 80 0 6
 v200g3dtest 142 0 6 emulator
@@ -255,7 +254,7 @@ v200kinfixtest 132 0 5 image
 v200langtest 12 16 24 image
 v200langtexttest 48 143 49 image
 v200notefindtest 48 0 5
-v200onbtest 394 0 26
+v200onbtest 394 0 12
 v200paperstest 97 0 6
 v200powertest 0 1 0 image
 v200pridetest 297 0 23
@@ -264,9 +263,9 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
-v200selftest 460 0 6
+v200selftest 459 0 6
 v200selftestemu 0 1 0 image
-v200smoothtest 366 8 16 image
+v200smoothtest 480 8 8 image
 v200snaptest 26 26 7 image emulator
 v200stoptest 230 17 11 image emulator
 v200subjsearchtest 287 0 14
