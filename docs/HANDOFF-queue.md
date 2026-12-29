@@ -20,7 +20,7 @@ has run on a calculator.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,055,080 bytes, **42,072 left** of 2,097,152 (29 December, after the menu fixes).
+- `casio-latest`: CGOS.g3a 2,061,212 bytes, **35,940 left** of 2,097,152 (equations in the Table and Trace took about 6 KB).
 - The fork's `main`: 2,066,764 bytes, **30,388 left** (same day, pull request 12 in).
 - Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
   - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
@@ -56,6 +56,7 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   Still to run, with CASIO's OS in the emulator: `cgos/tests/partstest.py`. Its three new cases have a Background picture; when they pass, put the real count in `baseline.txt` (377 now, without them).
 - **Small menu fixes: done** (29 December). Python's CATALOG ends Symbol, All (so a suite that pressed `CATALOG 8` / `9` / `0` for All / os / time with the + on needs `7` / `8` for os / time and `CATALOG UP` for All). `{` `}` on SHIFT 6 and SHIFT x (the + only). Sci Constants and Formulae follow Unit Conversions in every country's Catalog. Main Memory entries are drawn as Memory's lists (`docs/shots/menufix/`). Kin's "colour glitch" report was dropped by Kin on 29 December without a change. Full run without the OS image (29 December): the suites below their record are the ones listed above as red before, `femboytest` and `v103themetest`; `ourstest` catalog/python and three `cntrytest` checks fail only on the stand-in (59/59 and 13/13 with the image). The run needs SymPy and NumPy (`pip install sympy numpy`), or five suites stop early. Not run on a calculator.
 - **Version:** this branch is 2.0.2.1 (`cgos/parts-info.json`). The installer prefers the online CG100+ when that is the same or later, so raise ours when upstream releases something newer.
+- **Graph&Table, any equation: done** (`docs/reports/REPORT-eqtable.md`). Upstream's engine (Equation rows) already drew them; it is the only one. New: the Table has a column for each y, Trace starts and jumps anywhere on the curve, equations up to about 500 characters. Graph lines are thicker (Normal 2.75 dots, `cgos/src/lines.c`), for every app that draws with them. `v200eqfasttest`'s pictures hold the line widths: after changing a width, record them from a build with only that change, with the real OS image. Not run on a calculator; the Table of an equation that isn't a quadratic in y is the one to time.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)

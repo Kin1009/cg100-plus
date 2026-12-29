@@ -22,6 +22,7 @@
   its own test without SIM_VANILLA.
 - trigtest.py: trig equations in an interval vs reviewed answers (trigtest_expected.txt; --update after checking by hand).
 - simulttest.py: simultaneous equations vs reviewed answers (simulttest_expected.txt).
+- eqtabletest.py: Graph&Table's Equation rows in the Table (against NumPy), Trace anywhere on them, long ones.
 - anytest.py: Equation > Simultaneous > Any: the first point of 2 to 6 equations of any kind vs SymPy's answers
   (anytest_cases.txt), and its screens, messages, AC and saved state.
 - ourstest.py: screens CG100+ gained with the password, eActivity, Science, Question's categories and CATALOG, key by key
