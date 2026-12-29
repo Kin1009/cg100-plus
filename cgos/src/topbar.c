@@ -12,8 +12,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define SLIDE_MS 110
-#define STEP_MS 16
 #define MOST 29                         /* 32nds of the bar's colour, at most */
 #define N (TOP_ROWS * DWIDTH)
 
@@ -26,9 +24,8 @@ static int kind, frame_kind;
 static int16_t litr[4][4], pan[4];
 static int nlit;
 static bool scrolled, fresh;            /* the last key was one that scrolls; no frame since it */
-static int at, from, to;                /* how far up it is, on its way from and to */
-static bool going;
-static uint32_t t0, stepped, title_sum;
+static int at;                          /* how far up it is: 0 there, TOP_ROWS gone. It goes and comes back at once, with no slide (Sayer, 29 Dec) */
+static uint32_t title_sum;
 static bool retitled;
 static int amount;                      /* the tint, 32nds */
 static uint16_t base_bar;               /* the bare bar */
@@ -162,38 +159,21 @@ static void base_of(void)
     base_bar = theme_cur ? theme_pal(theme_cur)->bar : OS_BLACK;
 }
 
-static int gone_now(void)
-{
-    int d = (int)(cg_ms() - t0);
-    if(!going || d >= SLIDE_MS) return to;
-    int const k = 256 - d * 256 / SLIDE_MS;             /* fast, then slower */
-    return to + (from - to) * (k * k >> 8) / 256;
-}
-static void go(int where)
-{
-    if(where == to) return;
-    from = gone_now();
-    to = where;
-    going = anim_glides();
-    t0 = stepped = cg_ms();
-}
-void bar_show(void) { to = at = 0; going = false; }
+void bar_show(void) { at = 0; }
 
 void bar_ready(void)
 {
     live = there && bar_sees() && theme_status_bar() && room();
     if(live && hides() && !popup) {
         bool const moved = place != frame_place || kind != frame_kind;
-        if(!has || kind & BAR_INPUT || !scrolled) go(0);
-        else if(moved && fresh) go(TOP_ROWS);
-        else if(kind & BAR_PLOT && fresh) go(0);
+        if(!has || kind & BAR_INPUT || !scrolled) at = 0;
+        else if(moved && fresh) at = TOP_ROWS;
+        else if(kind & BAR_PLOT && fresh) at = 0;
     }
     else bar_show();
     fresh = false;
     frame_place = place; frame_kind = kind;
-    at = gone_now();
-    if(at == to) going = false;
-    if(live && !look() && !at && !going) live = false;          /* Solid, and it is there: VRAM's */
+    if(live && !look() && !at) live = false;          /* Solid, and it is there: VRAM's */
     if(live && look()) base_of();
     if(live && anim_glides()) {
         uint32_t h = 0;
@@ -211,19 +191,18 @@ uint32_t bar_context(int y) { return has ? look_sum ^ sums[y - FR_Y] : look_sum;
 /* menuanim.c: the bar's title is another than in the frame before: asked here, for what has scrolled under it would look like one */
 bool bar_retitled(void) { return retitled; }
 
-static bool plain;                      /* bar_row wants the solid bar */
 __attribute__((optimize("O2")))
 void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
 {
     int const r = y - FR_Y;
-    if(!live || plain || r < 0 || r >= TOP_ROWS) return;
+    if(!live || r < 0 || r >= TOP_ROWS) return;
     int a = FR_X - x0, b = FR_X + FR_W - x0;
     if(a < 0) a = 0;
     if(b > n) b = n;
     if(a >= b) return;
     /* what is under it. With a page's colours (paged) a pixel is mapped when it is looked at, or all of them when they are shown as they are, or there
        is a lit box, whose edge looks at the pixels beside it */
-    uint16_t ub[DWIDTH] __attribute__((aligned(4))), up[DWIDTH] __attribute__((aligned(4)));
+    uint16_t ub[DWIDTH] __attribute__((aligned(4)));
     uint16_t const *u = ub;
     bool paged = false;
     if(has) {
@@ -235,18 +214,13 @@ void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y)
         uint16_t const c = black ? theme_cur ? theme_map(0x0000, TH_ON_BLACK) : OS_BLACK : theme_cur ? theme_map(OS_WHITE, 0) : OS_WHITE;
         for(int i = a; i < b; i++) ub[i] = c;
         if(theme_cur && !black) {       /* (the background picture) */
+            uint16_t up[DWIDTH] __attribute__((aligned(4)));
             for(int i = a; i < b; i++) up[i] = OS_WHITE;
             theme_page_row(ub, up, a, b, false, x0, y);
         }
     }
-    if(at) {                            /* on its way: the bar's row that is here now */
-        if(r + at >= TOP_ROWS) { memcpy(dst + a, u + a, (size_t)(b - a) * 2); return; }
-        src = (in_vram ? solid : gint_vram + DWIDTH * FR_Y) + DWIDTH * (r + at) + x0;
-        if(theme_cur) { plain = true; theme_row(up, src, x0, n, y + at); plain = false; }
-        else memcpy(up, src, (size_t)n * 2);
-        memcpy(dst + a, up + a, (size_t)(b - a) * 2);
-    }
-    if(!look() || (theme_cur && theme_flag_row(y + at))) return;       /* (a flag's stripes keep their colours) */
+    if(at) { memcpy(dst + a, u + a, (size_t)(b - a) * 2); return; }          /* it is gone: the page's */
+    if(!look() || (theme_cur && theme_flag_row(y))) return;       /* (a flag's stripes keep their colours) */
     bool const panel = pan[2] >= 0 && y >= pan[1] && y <= pan[3];
     /* (most of a row is the bare bar: two pixels at once. A mix a pixel was 15 ms a frame) */
     bool const pairs = !panel && !(x0 & 1) && !(((uintptr_t)src | (uintptr_t)dst | (uintptr_t)u) & 3);
@@ -294,7 +268,7 @@ void bar_out(void)
     in_vram = false;
 }
 
-//--- the slide -----------------------------------------------------------------------
+//--- there and gone -----------------------------------------------------------------------
 
 static void send(void)
 {
@@ -309,9 +283,10 @@ void bar_key(int k)
     scrolled = k == K_UP || k == K_DOWN || k == K_PGUP || k == K_PGDOWN || k == K_LEFT || k == K_RIGHT
                || (frame_kind & BAR_PLOT && (k == K_PLUS || k == K_MINUS));
     fresh = true;
-    if(scrolled || !to) return;
-    go(0);                              /* SHIFT's and ALPHA's signs are on it */
-    if(!going) { at = 0; send(); if(!look()) live = false; }
+    if(scrolled || !at) return;
+    at = 0;                             /* SHIFT's and ALPHA's signs are on it */
+    send();
+    if(!look()) live = false;
 }
 void bar_work(void)
 {
@@ -319,20 +294,4 @@ void bar_work(void)
     bar_show();
     send();
     if(!look()) live = false;
-}
-int bar_next(void)
-{
-    if(!going || !live) return -1;
-    int const left = STEP_MS - (int)(cg_ms() - stepped);
-    return left > 0 ? left : 0;
-}
-void bar_step(void)
-{
-    if(!going || !live || (int)(cg_ms() - stepped) < STEP_MS) return;
-    stepped = cg_ms();
-    int const was = at;
-    at = gone_now();
-    if(at == to) going = false;
-    if(at != was) send();
-    if(!going && !at && !look()) live = false;
 }

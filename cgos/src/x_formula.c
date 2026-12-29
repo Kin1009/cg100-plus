@@ -2557,6 +2557,18 @@ static void draw_form(void) { draw_form_with(NULL, NULL); }
 
 /* The unknowns that were asked for: four at most (a form has no more
    equations of its own), so they always fit */
+/* NOV2FIX2: the grey row Calculate's answers have, under the results (on the title row when they fill the window) */
+static bool can_work(void);
+static void work_hint(int y)
+{
+    if(!can_work() || !tool_hints()) return;
+    int w = os_text_width(OSF_MENU, "TOOLS: Working");
+    if(y + 19 > VALUE_Y + WINDOW && res_first) return;      /* (the title's row is the text's now; at the top it is said) */
+    int hy = y + 19 <= VALUE_Y + WINDOW ? y : 24;
+    if(hy == 24 && lang_cur && os_text_width(OSF_MATH, lang_fit(form->title, OSF_MATH, 382)) > at_right(377) - w - 6) return;    /* a longer title than the English one */
+    os_text(FR_X + at_right(377) - w, FR_Y + hy, OSF_MENU, 0x7bef, "TOOLS: Working");
+}
+
 /* NOV2FIX2: a Working row under the results, small and wrapped as the Solver's extra lines (never cut off); the next y */
 static int small_row(expr_t const *row, int top)
 {
@@ -2645,6 +2657,7 @@ static void draw_result_page(void)
     }
     if(terms_only) {                    /* NOV2FIX2: the terms' lines are the result */
         for(int k = 0; k < terms_n; k++) top = small_row(terms_rows[k], top);
+        work_hint(top);
         eq_tab_bar(TB_SOLVED);
         return;
     }
@@ -2728,6 +2741,7 @@ static void draw_result_page(void)
         eq_bar(LIST_SB_X, y0, LIST_SB_X, y1, OS_BLACK);
         eq_bar(LIST_SB_X - 1, y0 + 1, LIST_SB_X + 1, y1 - 1, OS_BLACK);
     }
+    work_hint(top);
     eq_tab_bar(TB_SOLVED);
 }
 
@@ -3235,7 +3249,7 @@ static bool tools_menu(bool result)
     if(r < 0) return false;
     if(act[r] == 0) input_descriptions();
     if(act[r] == 1) show_notes();
-    if(act[r] == 2) show_work();
+    if(act[r] == 2) { tool_hint_used(); show_work(); }
     if(act[r] == 3) diagram();
     return true;
 }

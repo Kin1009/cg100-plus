@@ -9,7 +9,8 @@ key | HOME | 6 PGUP = 2.5 2.5 2.7
 key | HOME | 7 TOOLS = 24.2 24.2 24.6
 key | HOME | 8 BACK = 13.9 13.9 14.0
 key | HOME search | 1 Q = 34.2 93.5 93.7
-key | HOME search | 2 U = 73.6 73.6 73.6
+# (2 U: 49 ms after the letter is there the notes' texts are read ahead. It was always so: the clock's second hid it from the measure, or not)
+key | HOME search | 2 U = 73.6 73.6 122.3
 key | HOME search | 3 A = 93.0 93.0 93.2
 key | HOME search | 4 D = 73.6 73.6 73.8
 key | HOME search | 5 DOWN = 2.3 2.3 2.5

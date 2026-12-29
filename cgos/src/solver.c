@@ -215,7 +215,11 @@ static void draw_setup_with(int edit_line, expr_t const *edit, cursor_t const *c
         bool lit = line == L_EQ && edit_line < 0;
         /* V200EDGES: a tall equation is cut at the page's top, not gone as soon as its first rows are (Casio's is) */
         if(os_extras ? page_row(ey, h, 48, TO_TABS) : ey > 24) {
-            if(lit) eq_bar(0, ey, list_end(max), ey + h - 1, OS_BLACK);     /* V101FIX */
+            if(lit) {
+                eq_bar(0, ey, list_end(max), ey + h - 1, OS_BLACK);     /* V101FIX */
+                /* V210SOLVEWHOLE (Sayer, 29 Dec: "Eq:" struck through): the row of a wide fraction's bar isn't found as part of the lit row by its looks */
+                theme_sel_rect(FR_X, FR_Y + ey, FR_X + list_end(max), FR_Y + ey + h - 1);
+            }
             eq_put(0, ey + up, OSF_MATH, lit ? OS_WHITE : OS_BLACK, "Eq:");
             m2_clip(48, at_bottom(191));
             if(lit) m2_draw_color(eqn, eq_x(), ey + up, OS_WHITE);
@@ -449,6 +453,10 @@ static void draw_extras(int y)
             m2_free(s);
         }
     }
+    if(!tool_hints()) return;
+    int w = os_text_width(OSF_MENU, "TOOLS: Working");
+    int hy = y + 19 <= B ? y : 24;
+    os_text(FR_X + at_right(377) - w, FR_Y + hy, OSF_MENU, 0x7bef, "TOOLS: Working");
 }
 
 void solver_draw_result(void)
@@ -627,6 +635,56 @@ static bool bisect(int v, double x0, double *root)
     return false;
 }
 
+/* V210SOLVEWHOLE (Sayer, 29 Dec: 40C18 = 40!/(18! p!)): n!, nCr and nPr are there for whole numbers only, so a slope or a change of
+   sign finds nothing. Where the equation has no value between them, whole numbers are tried outwards from x0, then further apart
+   until the sign changes, which is halved down. An answer is one both sides really meet at */
+#define WHOLE_NEAR 1000
+static bool whole_at(int v, double x, double *f, bool *hit)
+{
+    double l, r;
+    *hit = false;
+    if(x < lower || x > upper || !side_values(v, x, &l, &r) || !isfinite(l - r)) return false;
+    *f = l - r;
+    *hit = fabs(*f) <= 1e-12 * (fabs(l) + fabs(r));
+    return true;
+}
+/* 1: a root; 0: this is no such equation; -1: it is, and none was found */
+static int whole(int v, double x0, double *root)
+{
+    static double const between[4] = { 0.5, 3.5, 12.5, 60.5 };
+    double f;
+    for(int i = 0; i < 4; i++) if(f_at(v, between[i], &f)) return 0;
+    x0 = fabs(x0) < 1e9 ? floor(x0 + 0.5) : 0;
+    if(x0 < lower) x0 = ceil(lower);
+    if(x0 > upper) x0 = floor(upper);
+    if(!(fabs(x0) < 1e9)) return -1;
+    bool hit, below = x0 > 0, had = false;
+    for(int k = 1; k <= 3 && !below; k++) below = whole_at(v, x0 - k, &f, &hit);
+    double last = 0;
+    for(int k = 0; k <= WHOLE_NEAR && !work_stop(); k++) {
+        had = whole_at(v, x0 + k, &f, &hit);
+        if(hit) { *root = x0 + k; return 1; }
+        if(had) last = f;
+        if(k && below && whole_at(v, x0 - k, &f, &hit) && hit) { *root = x0 - k; return 1; }
+    }
+    if(!had) return -1;
+    double a = x0 + WHOLE_NEAR;
+    for(double step = WHOLE_NEAR; a < 1e10 && !work_stop(); step *= 2) {
+        double b = a + step;
+        if(!whole_at(v, b, &f, &hit)) return -1;
+        if((f < 0) == (last < 0) && !hit) { a = b; last = f; continue; }
+        while(!hit && b - a > 1) {
+            double m = floor((a + b) / 2);
+            if(!whole_at(v, m, &f, &hit)) return -1;
+            if(hit || (f < 0) != (last < 0)) b = m;
+            else a = m;
+        }
+        *root = b;
+        return hit ? 1 : -1;
+    }
+    return -1;
+}
+
 static void execute(void)
 {
     if(!sides()) { eq_error("Syntax ERROR", NULL, solver_draw_setup); return; }
@@ -637,7 +695,9 @@ static void execute(void)
     int rc = lower > upper ? 2 : newton(v, keep.d, &x);
     if(rc && lower <= upper) {
         double other;
-        if(bisect(v, keep.d, &other)) { x = other; rc = 0; }
+        int w = bisect(v, keep.d, &other) ? 1 : os_extras ? whole(v, keep.d, &other) : 0;
+        if(w > 0) { x = other; rc = 0; }
+        else if(w < 0) rc = 2;          /* (Continue would only look at the same numbers again) */
     }
     int how = work_end();
     if(how) {
@@ -852,6 +912,7 @@ int solver_key(int k)
             int r = popup_list("Tools", it, 1, 0, solver_draw_result);
             popup_whole_frame = false;
             if(r == 0) {
+                tool_hint_used();
                 snprintf(working_title, sizeof working_title, "Working: Solver");
                 working_view(eqn, sv_work, sv_nwork);
             }

@@ -213,8 +213,8 @@ int question_pick(int last, bool inside)
                 topic = topic_was = tops.row[tops.sel];
             }
         }
-        else if(letter_key(k)) {
-            /* the search by words, over this screen (with ALPHA before it or not: no letter's key does anything else here) */
+        else if(letter_key(k) || (k == K_TOOLS && os_extras)) {
+            /* the search by words, over this screen (with ALPHA before it or not: no letter's key does anything else here); TOOLS: with its keyboard */
             int t = catalog_solve_pick(draw, topic >= 0 ? types.row[types.sel] : first_of(tops.row[tops.sel]), k);
             if(t >= 0) { go_to(t, true); got = t; }
             else if(t == -2) got = -3;          /* a row of HOME's search (catalog.h) */

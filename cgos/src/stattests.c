@@ -660,7 +660,7 @@ static char const *run_model(void)
             stat_line("", 0, t);
         }
     if(fit->small) stat_line("", 0, "Warning: some E<5");
-    stat_line("", 0, "TOOLS: show cells");
+    if(tool_hints()) stat_line("", 0, "TOOLS: show cells");
     dfree = fit->df;
     st_view = SV_TEXT;
     return NULL;
