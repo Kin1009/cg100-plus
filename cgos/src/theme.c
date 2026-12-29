@@ -3026,6 +3026,7 @@ static void frame_out_(void);
 /* V220TOPBAR: with no theme VRAM itself is sent: the see-through bar is in it that long */
 static void frame_out(void)
 {
+    if(!work_leaving && !st_on && !show_on) batt_frame();       /* BAT2: the battery icon of the level last read: before the mix, it looks for the icon in VRAM */
     bar_ready();
     bool const in = bar_in();
     frame_out_();
@@ -3048,7 +3049,6 @@ static void frame_out_(void)
     if(st_on) return;
     if(show_on) { show_out(); return; }         /* V210SHOW: with a lesson's bar (rows_out and rect_out too) */
     slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1);  /* V210GLIDE */
-    batt_frame();               /* BAT2: the battery icon of the level last read */
     if(!theme_cur || get_fbuf()) {
         uint16_t const *f = theme_cur ? fbuf : gint_vram;
         if(theme_cur) { dma_transfer_wait(0); theme_present(fbuf); }        /* (the frame before may still be read) */
@@ -3122,9 +3122,11 @@ static void rows_out(int y0, int y1, int x0, int x1)
     y0 = y0 < 0 ? 0 : y0 & ~7;
     y1 = y1 > DHEIGHT - 1 ? DHEIGHT - 1 : y1 | 7;
     if(y1 < y0) return;
+    bool const in = y0 < FR_Y + TOP_ROWS && bar_in();   /* V220TOPBAR: the blocks begin in the bar's rows when the page's first row is just under it */
     if(anim_on()) for(int y = y0; y <= y1; y++) anim_keep_box(0, y, DWIDTH - 1, y, anim_row(f, y), 0);
-    if(!off_panel_take()) return;
-    cg_panel_send(f, y0, y1 - y0 + 1, false);          /* (theme_present waits for it) */
+    if(!off_panel_take()) { if(in) bar_out(); return; }
+    cg_panel_send(f, y0, y1 - y0 + 1, in);              /* (theme_present waits for it) */
+    if(in) bar_out();
     off_panel_give();
 }
 
