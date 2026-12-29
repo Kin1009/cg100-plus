@@ -1489,7 +1489,7 @@ static bool screens_tables;                 /* (maths_board()->tables, set where
 #define SOLVE0 0xD000                       /* V1SOLVE: found[] holds SOLVE0 + t for Solve a Question's type t */
 #define SCI0 0xB000                         /* + a subject's form (sci.h), or + SCISUB + a subject (subject.h), or + SCISUB + NSJ + one of Computer Science's tools */
 #define SCISUB 0x800
-#define SCI_MOST (SCI_MAX + 90)                       /* forms, subjects and Computer Science's tools together, at most */
+#define SCI_MOST (SCI_MAX + 200)                      /* forms, subjects and Computer Science's tools together, at most */
 #define NSCI 24                             /* the most listed */
 #define HROW0 0xC000                        /* + a row of hs_rows */
 #define ELEM0 0xC100                        /* + an element's number, 1..118 */

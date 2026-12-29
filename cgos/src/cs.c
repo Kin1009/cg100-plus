@@ -18,6 +18,7 @@
 #include "undo.h"
 #include "subject.h"
 #include "sci.h"
+#include "cs_cpp.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -37,14 +38,16 @@ enum { MOD_NONE, MOD_SHIFT, MOD_ALPHA, MOD_ALOCK, MOD_ALOCK_SHIFT };    /* calc.
 static cs_topic_t const *const own[] = {
     &cs_basen,
     &cs_boolean, &cs_trace, &cs_algo, &cs_data, &cs_theory, &cs_net, &cs_facts,       /* (compsci.c has them in this order too) */
+    CPP_TOPICS,             /* the C++ pages, a topic a chapter (cs_cpp.c) */
 };
+#define NAQA 8                          /* the topics before those */
 #define NOWN (int)(sizeof own / sizeof *own)
 /* Another subject on these screens (V200DISC: Discrete, a part of its own) brings its topics with the call that opens it, and
    they go with it: no address of that part may stay here. NULL: Computer Science */
 static cs_subject_t const *sub;
 #define NTOPICS (sub ? sub->n : NOWN)
 #define TOPIC(i) (sub ? sub->topic[i] : own[i])
-#define MAXOWN 64                       /* its tools' rows are kept behind ours */
+#define MAXOWN 200                      /* its tools' rows are kept behind ours */
 #define MAXTOOLS (MAXOWN + 48)
 #define PROG(kind) ((kind) == CF_PROG)
 #define LINE(row) ((row) >= 100)
@@ -1153,7 +1156,7 @@ static bool find_here(bool result)
     if(!f) return false;
     f->subject = sub ? SJ_FURTHER : SJ_CS;
     f->name = sub ? sub->title : subjects[SJ_CS].name;
-    f->first = sci_count() + NSJ + (sub ? cs_facts_first() + cs_facts.n : 0);      /* (as catalog.c numbers them) */
+    f->first = sci_count() + NSJ + (sub ? cs_facts_first() + cs_facts.n + CPP_PAGES : 0);      /* (as catalog.c numbers them) */
     f->open = topic_open;
     for(int i = 0; i < NTOPICS; i++) find_topic(f, TOPIC(i)->name, TOPIC(i)->n);
     bool const home = over_this(result, open_find, f);
@@ -1164,7 +1167,6 @@ static bool find_here(bool result)
 static bool open_notes(void *s) { (void)s; return notes_run(SJ_CS); }
 static bool open_topic(void *h) { note_hit_t const *const n = h; return notes_open(n->src - NS_TOPIC, n->id, n->line); }
 static bool topic_here(note_hit_t *h) { return over_this(false, open_topic, h); }
-static char const *topic_row(int i, bool list) { return i ? topic_name(i - 1, list) : "Notes"; }
 static bool list_find(void) { return find_here(false); }
 
 #ifdef M2_HOST
@@ -1178,27 +1180,61 @@ void cs_fit_all(void)
     sub = NULL;
 }
 #endif
+/* Computer Science has two lists: AQA A-level's topics, and the C++ pages (HSG Tin hoc). In Vietnamese the app opens on the C++
+   pages with AQA's a row below them; in the other languages it is the other way round. Another subject has its topics only */
+enum { R_NOTES = -1, R_SEARCH = -2, R_OTHER = -3 };
+static int8_t code[NOWN + 2];           /* what each row on show is: a topic's number, or R_ */
+static bool cpp_root, in_cpp;
+static char const *root_row(int i, bool list)
+{
+    int const c = code[i];
+    if(c >= 0) return topic_name(c, list);
+    if(c == R_NOTES) return "Notes";
+    if(c == R_SEARCH) return "Search";
+    return cpp_root ? "A-level (AQA)" : "C++ Programming";
+}
+static int root_rows(void)
+{
+    int n = 0;
+    if(in_cpp) {
+        code[n++] = R_SEARCH;
+        for(int i = NAQA; i < NOWN; i++) code[n++] = (int8_t)i;
+    }
+    else {
+        if(!sub && notes_there(SJ_CS)) code[n++] = R_NOTES;
+        for(int i = 0; i < (sub ? sub->n : NAQA); i++) code[n++] = (int8_t)i;
+    }
+    if(!sub && in_cpp == cpp_root) code[n++] = R_OTHER;
+    return n;
+}
 static bool run_subject(char const *title)
 {
     LANG_OURS;
-    static int g, gt, at, top, deep;     /* (gt, top: the lists' first rows on show) HOME left it in the topics, in a topic, in a tool */
-    static bool gn;                     /* V210NOTES: "Notes" is lit */
+    static int g, at, top, deep;        /* HOME left it in a list of topics, in a topic, in a tool */
+    static int sel[2], first[2];        /* each list's lit row and first row on show */
     static bool was;                    /* ... of the other subject */
     int in = db_resume && was == !!sub ? deep : 0;
     was = !!sub;
-    if(!db_resume) g = gt = at = top = 0, gn = true;
+    cpp_root = !sub && lang_cur == LANG_VI;
+    if(!db_resume) g = at = top = 0, sel[0] = sel[1] = first[0] = first[1] = 0, in_cpp = cpp_root;
+    if(sub) in_cpp = false;
     db_resume = false;
     while(1) {
         if(!in) {
             deep = 0;
             menu_find = list_find;
-            bool const notes = !sub && notes_there(SJ_CS);
-            int row = notes ? gn ? 0 : g + 1 : g;
-            int p = menu_list(title, notes ? topic_row : topic_name, NTOPICS + notes, &row, &gt);
-            gn = notes && !row;
-            if(!gn) g = row - notes;
-            if(p < 0) return p == -2;
-            if(gn) { if(over_this(false, open_notes, NULL)) return true; continue; }
+            int const n = root_rows();
+            char const *head = sub || in_cpp == cpp_root ? title : in_cpp ? "C++ Programming" : "A-level (AQA)";
+            int p = menu_list(head, root_row, n, &sel[in_cpp], &first[in_cpp]);
+            if(p == -2) return true;
+            if(p < 0) {
+                if(!sub && in_cpp != cpp_root) { in_cpp = cpp_root; continue; }
+                return false;
+            }
+            if(code[p] == R_NOTES) { if(over_this(false, open_notes, NULL)) return true; continue; }
+            if(code[p] == R_SEARCH) { if(find_here(false)) return true; continue; }
+            if(code[p] == R_OTHER) { in_cpp = !in_cpp; continue; }
+            g = code[p];
             at = top = 0;
         }
         while(1) {
