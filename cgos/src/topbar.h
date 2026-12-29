@@ -46,7 +46,7 @@ BAR_FN void bar_work(void);                     /* the ring is about to be shown
 BAR_FN void bar_ready(void);                    /* a frame is about to be sent */
 BAR_FN bool bar_live(void);                     /* the bar on the panel is not VRAM's */
 BAR_FN int bar_off(void);                       /* how far it is up: 0 there, TOP_ROWS gone */
-BAR_FN uint32_t bar_context(void);              /* changes when its rows have to be made again */
+BAR_FN uint32_t bar_context(int y);             /* changes when this row of it has to be made again */
 BAR_FN void bar_row(uint16_t *dst, uint16_t const *src, int x0, int n, int y);   /* dst: the solid bar's row of src, as the panel would have it */
 BAR_FN bool bar_in(void);                       /* Light sends VRAM itself: the bar put into it, and taken out again */
 BAR_FN void bar_out(void);

@@ -19,15 +19,8 @@ enum { AT = 128, HEAD = 24, MOST = 1 << 20 };       /* the head: a sum, the inde
 enum { P_TOPICS, P_SECTIONS, P_LISTS, P_LETTERS = P_LISTS + 5, P_WORDS, P_LINKS, P_BLOCKS, P_STRINGS, NPART };
 enum { TOPIC = 14, SECTION = 10, LISTED = 12, LINK = 8, BLOCKS = 12 };       /* bytes of one */
 
-typedef struct {
-    uint8_t *b;                             /* the index */
-    uint8_t const *p[NPART];
-    int len[NPART];
-    int nt, ns, nlink, nblk, boards;
-    int texts;                              /* where they lie in the file */
-    uint32_t *sums;                         /* of each block */
-} nindex_t;
-static nindex_t ix[NSJ];
+_Static_assert((int)NPART == (int)NOTES_PARTS, "notes.h");
+#define ix notes_ix
 _Static_assert(NSJ < 16, "NSJ");       /* (a bit for each: bad, and notes_seen in parts.c) */
 static uint16_t bad;                        /* a bit for a subject whose file can't be read: not tried again until notes_close */
 
@@ -64,7 +57,6 @@ static int piece(int s, int at, void *to, int n)
 }
 #endif
 
-static void drop(int s) { free(ix[s].b); free(ix[s].sums); memset(&ix[s], 0, sizeof ix[s]); }
 static bool load(int s)
 {
     nindex_t *x = &ix[s];
@@ -77,6 +69,7 @@ static bool load(int s)
     int const zr = (zn + 3) & ~3;           /* (as it lies in the file) */
     uint8_t *z = part_malloc((size_t)(4 * nb + zr)), *b = part_malloc((size_t)n + 4);
     x->b = b;
+    x->size = n + 4;
     if(!z || !b || piece(s, AT + HEAD, z, 4 * nb + zr) != 4 * nb + zr || sum(z + 4 * nb, zr) != be32(h + AT + 12)) goto no;
     if(!(x->sums = malloc((size_t)nb * 4))) goto no;
     for(int i = 0; i < nb; i++) x->sums[i] = be32(z + 4 * i);
@@ -95,18 +88,20 @@ static bool load(int s)
     return true;
 no:
     free(z);
-    drop(s);
+    notes_drop(s);
     return false;
 }
 bool notes_loaded(int s) { return ix[s].b || bad >> s & 1; }
 bool notes_load(int s)
 {
-    if(ix[s].b) return true;
+    notes_used = true;
+    if(ix[s].b && notes_there(s)) return true;
+    if(ix[s].b) notes_drop(s);                    /* (its file has gone) */
     if(bad >> s & 1 || !notes_there(s)) return false;
     if(!load(s)) bad |= (uint16_t)(1 << s);
     return ix[s].b != NULL;
 }
-void notes_close(void) { for(int s = 0; s < NSJ; s++) if(ix[s].b) drop(s); bad = 0; }
+void notes_close(void) { notes_used = false; notes_turn = parts_turn; bad = 0; }
 
 static char const *str(nindex_t const *x, uint8_t const *at) { uint32_t const o = be32(at); return o < (uint32_t)x->len[P_STRINGS] ? (char const *)x->p[P_STRINGS] + o : ""; }
 static uint8_t const *topic(nindex_t const *x, int i) { return x->p[P_TOPICS] + TOPIC * i; }
@@ -205,10 +200,17 @@ bool notes_asks(char const *w)
         "happens happen called mean means meant reason reasons between difference two one some could would should can has have had did will "
         "a an the of to and for in on by with find show that fully justify hence your answer been no so than their them he she his her you we our into out up down per each "
         "also very more most only same other such any all both ";
+    /* (V210PERF: asked for the same few words by every row and every subject: 6 ms a letter) */
+    static struct { char w[32]; bool is; } was[8];
     char t[36];
     if(w[0] && !w[1]) return true;          /* (a letter: P value, a point C) */
+    size_t const l = strlen(w);
+    int const k = (int)((uint8_t)w[0] + 3 * l) & 7;
+    if(*w && !strcmp(was[k].w, w)) return was[k].is;
     snprintf(t, sizeof t, " %s ", w);
-    return strstr(words, t) != NULL;
+    bool const is = strstr(words, t) != NULL;
+    if(l < sizeof was[k].w) { memcpy(was[k].w, w, l + 1); was[k].is = is; }
+    return is;
 }
 /* one letter changed, missing, extra, or two swapped; the first one right */
 static bool one_out(char const *a, int n, char const *q, int m)
@@ -236,7 +238,25 @@ static int like(char const *a, int n, char const *w, int l, int stem)
 }
 enum { W_HEAD = 4, W_TOP, W_TITLE };
 static uint8_t const worth[8] = { 0, 2, 4, 6, 7, 8, 9, 9 };       /* by the place: body, bold, find:, heading, the note's find:, its title */
-/* For each word how good every section is, 0 to 72 (a byte each, out): its best word there. How many sections have it */
+/* the sections that have a word g good for the one looked for: how many of them had none until now */
+static int word_at(nindex_t const *x, uint8_t const *p, uint8_t const *pe, int g, uint8_t *out)
+{
+    int have = 0;
+    for(uint32_t s = 0; p < pe; ) {
+        uint32_t const v = varint(&p, pe);
+        s += v >> 3;
+        if(s >= (uint32_t)x->ns) break;
+        int const y = g * worth[v & 7];
+        have += !out[s];
+        if(y > out[s]) out[s] = (uint8_t)y;
+    }
+    return have;
+}
+/* For each word how good every section is, 0 to 72 (a byte each, out): its best word there. How many sections have it.
+   The words of a letter are in their order, each with how many letters it shares with the one before (tools/notes.py). V210PERF: so a word
+   isn't put together to be compared (like): all that says how good it is is how many letters it begins with that w begins with (same), and
+   that stays when it shares more than those with the one before. 15 ms a letter in HOME's search with ten subjects */
+__attribute__((optimize("O2")))
 static int word_in(nindex_t const *x, char const *w, int l, int stem, uint8_t *out)
 {
     int const c = digit_or_letter(*w);
@@ -244,31 +264,38 @@ static int word_in(nindex_t const *x, char const *w, int l, int stem, uint8_t *o
     uint8_t const *const L = x->p[P_LETTERS] + 4 * c, *const V = x->p[P_WORDS];
     uint32_t const a = be32(L), b = be32(L + 4);
     if(b > (uint32_t)x->len[P_WORDS] || a > b) return 0;
-    int have = 0;
-    for(int slips = 0; slips < 1 + (stem > 0) && !have; slips++) {           /* (a slip only when no word is right; stem 0: never) */
-        uint8_t const *p = V + a, *const e = V + b;
-        char t[34];
-        while(p + 2 < e) {
-            int const k = p[0] & 31, m = p[1] & 31, n = k + m < 33 ? k + m : 32;
-            memcpy(t + k, p + 2, (size_t)(n - k));
-            p += 2 + m;
-            varint(&p, e);
-            int const len = (int)varint(&p, e);
-            uint8_t const *const pe = len > e - p ? e : p + len;
-            int g = like(t, n, w, l, stem);
-            if(slips ? g == 1 : g > 1) {
-                if(g == 1) g = 5;
-                for(uint32_t s = 0; p < pe; ) {
-                    uint32_t const v = varint(&p, pe);
-                    s += v >> 3;
-                    if(s >= (uint32_t)x->ns) break;
-                    int const y = g * worth[v & 7];
-                    have += !out[s];
-                    if(y > out[s]) out[s] = (uint8_t)y;
-                }
-            }
-            p = pe;
+    uint8_t const *p = V + a, *const e = V + b;
+    bool const forms = stem < l && stem > 3;
+    int have = 0, need = w[l - 1] == 's' ? l - 1 : l;     /* (with fewer letters the same it is none of them) */
+    if(forms && stem < need) need = stem;
+    for(int same = 0; p + 2 < e; ) {
+        int const k = p[0] & 31, m = p[1] & 31, n = k + m < 33 ? k + m : 32;
+        uint8_t const *const own = p + 2 - k;               /* (own[k] is the first letter it has of its own) */
+        p += 2 + m;
+        varint(&p, e);
+        int const len = (int)varint(&p, e);
+        uint8_t const *const pe = len > e - p ? e : p + len;
+        if(k <= same) {
+            same = k;
+            while(same < n && same < l && own[same] == (uint8_t)w[same]) same++;
+            if(same < need && same < n && own[same] > (uint8_t)w[same]) break;       /* (all that follow come after w) */
         }
+        int const g = n >= l && same == l ? n == l || (n == l + 1 && own[l] == 's') ? 8 : n - l < 3 && l > 3 ? 7 : l > 2 ? 6 : 0
+            : l == n + 1 && same == n && w[n] == 's' ? 8 : forms && n >= stem && n <= l + 4 && same >= stem ? 7 : 0;
+        if(g) have += word_at(x, p, pe, g, out);
+        p = pe;
+    }
+    if(have || stem <= 0 || l < 5) return have;             /* (a slip only when no word is right; stem 0: never) */
+    char t[34];
+    for(p = V + a; p + 2 < e; ) {
+        int const k = p[0] & 31, m = p[1] & 31, n = k + m < 33 ? k + m : 32;
+        for(int i = k; i < n; i++) t[i] = (char)p[2 + i - k];
+        p += 2 + m;
+        varint(&p, e);
+        int const len = (int)varint(&p, e);
+        uint8_t const *const pe = len > e - p ? e : p + len;
+        if(n - l <= 1 && l - n <= 1 && like(t, n, w, l, stem) == 1) have += word_at(x, p, pe, 5, out);
+        p = pe;
     }
     return have;
 }
@@ -283,6 +310,7 @@ static void put(note_hit_t *out, int *n, int max, note_hit_t h, int score, int *
     out[at] = h;
     scores[at] = score;
 }
+static void zero(uint8_t *p, int n) { for(uint32_t *q = (uint32_t *)(void *)p; n > 0; n -= 4) *q++ = 0; }        /* (of a block of its own, up to 3 bytes more) */
 static note_hit_t hit(int s, int t, int sect, int score)
 {
     char const *h = str(&ix[s], section(&ix[s], sect) + 4);
@@ -347,9 +375,9 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
     /* (a question's little words come last: they count for a topic that has them, COMPLETE the square, but none needs them) */
     int use[NW], nu = 0, must = 0;
     if(nw > NW) nw = NW;
-    uint8_t *v = nw ? part_malloc((size_t)(nw * x->ns)) : NULL;
+    uint8_t *v = nw ? part_malloc((size_t)(nw * x->ns + 4)) : NULL;
     if(!v) return 0;
-    memset(v, 0, (size_t)x->ns);
+    zero(v, x->ns);
     bool little[NW];
     char pair[32];                          /* P VALUE: the index has PVALUE for it, too (tools/notes.py, tokens) */
     int first = -1;
@@ -363,16 +391,17 @@ int notes_search(int s, char const *q, char const (*w)[32], int8_t const *stem, 
     }
     for(int pass = 0; pass < 2; pass++) { for(int j = 0; j < nw; j++) if(little[j] == pass) use[nu++] = j; if(!pass) must = nu; }
     if(!must) must = nu;
-    memset(v, 0, (size_t)(nu * x->ns));
-    int idf[NW], all = 0;
+    zero(v, nu * x->ns);
+    int idf[NW], all = 0, any = 0;
     for(int j = 0; j < nu; j++) {
         char const *const wj = use[j] == first ? pair : w[use[j]];
         int const l = (int)strlen(wj), have = word_in(x, wj, l, wj == pair ? 0 : stem[use[j]], v + j * x->ns);
         idf[j] = 2;                         /* a word that is in few sections says more */
         for(int k = x->ns; j < must && k > (have ? have : 1); k >>= 1) idf[j]++;
         if(!have && notes_asks(wj)) idf[j] = 0;          /* (SHOW THAT: no index has THAT, tools/notes.py STOP) */
-        if(j < must) all += idf[j];
+        if(j < must) { all += idf[j]; any += have; }
     }
+    if(all && !any) { free(v); return n; }  /* (no topic of this subject could be listed) */
     uint32_t const mine = my_boards(s);
     for(int i = 0; i < nl; i++) {
         int const t = (int)be16(list + LISTED * i), a = T_FIRST(topic(x, t)), ns = T_SECTS(topic(x, t));

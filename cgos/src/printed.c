@@ -166,10 +166,11 @@ static int match(char const *s, int i)          /* s[i] == '(': the index of its
 }
 void pn_ascii_powers(char *s, int size)
 {
-    for(int guard = 0; guard < 16; guard++) {
+    for(int guard = 0; guard < 16 && strchr(s, '^'); guard++) {
         bool done = false;
         for(int p = 0; s[p] && !done; p++) {
             for(int k = 0; k < NNAMES && !done; k++) {
+                if(*names[k] != s[p]) continue;         /* (V210PERF: every name was measured at every character of every formula) */
                 int n = (int)strlen(names[k]);
                 if(strncmp(s + p, names[k], n) || s[p + n] != '^' || s[p + n + 1] != '(') continue;
                 int q = match(s, p + n + 1);

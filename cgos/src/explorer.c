@@ -21,6 +21,9 @@
 #include <stdlib.h>
 #include <string.h>
 
+#ifndef M2_HOST
+#include "../../lib/cable.h"
+#endif
 #ifdef M2_HOST
 #define cg_files_sandbox false          /* (lib/files.c: nothing is written; not in the simulator) */
 #endif
@@ -207,6 +210,7 @@ static void read_names(void)
     char pat[FX_PATH + 3];
     snprintf(pat, sizeof pat, "%s%s*", dir, dir[0] ? "\\" : "");
     int n = file_find_all(pat, ent, LISTED), k = 0;
+    if(!dir[0]) mem_count_from(ent, n);
     more = n == LISTED;
     for(int i = 0; i < n; i++)
         if(ent[i].name[0] != '@' && !dots(ent[i].name) && !(ent[i].name[0] == '.' && hiding()))     /* (the OS's own, and hidden ones) */
@@ -218,8 +222,14 @@ static void read_dir(void)
     read_names();
     if(recover()) read_names();
     qsort(ent, n_ent, sizeof *ent, by_order);
-    mem_count_free();
+    if(dir[0]) mem_count_free();
 }
+/* V210PERF: how often the OS has done more than read files */
+#ifdef M2_HOST
+static uint32_t written(void) { static uint32_t n; return n++; }
+#else
+static uint32_t written(void) { return cg_os_runs - cg_os_reads; }
+#endif
 static void light(char const *name)
 {
     for(int i = 0; i < n_ent; i++) if(!strcmp(ent[i].name, name)) sel = i;
@@ -658,8 +668,9 @@ int explorer_tab(void)
     depth = sel = top = 0;
     home = false;
     read_dir();
+    uint32_t const was = written();
     if(ted_restore(draw)) home = true;
-    else read_dir();
+    else if(written() != was) read_dir();
     while(!home) {
         draw();
         dupdate();

@@ -96,7 +96,7 @@ DARK = 1                                                                # theme.
 
 def big():
     def make(st):
-        drv(E.FLASH, 'load=' + E.base(), 'put=%s:HwBigF.g3a' % os.path.abspath(BIG), 'launch=HwBigF.g3a wait=2500', 'save=' + st)
+        drv(E.FLASH, 'load=' + E.base(), 'wait=1000', 'put=%s:HwBigF.g3a' % os.path.abspath(BIG), 'launch=HwBigF.g3a wait=2500', 'save=' + st)
     return E.cached('hwbigf', E.sha(E.base(), BIG, EMU), make)
 
 
@@ -111,7 +111,7 @@ def look(g3a, name, full, theme):
     c = usbemu.cfg(W, full, theme)
     more = partfiles.of(g3a)                    # (the parts, and giac's file: My files is in Casio's apps' one)
     def make(st):
-        drv(E.FLASH, 'load=%s put=%s:CGOS.g3a put=%s:CG100P.CFG' % (E.base(), g3a, c), *('put=%s:%s' % f for f in more), 'launch=CGOS.g3a wait=2500 save=' + st)
+        drv(E.FLASH, 'load=%s wait=1000 put=%s:CGOS.g3a put=%s:CG100P.CFG' % (E.base(), g3a, c), *('put=%s:%s' % f for f in more), 'launch=CGOS.g3a wait=2500 save=' + st)
     return E.cached(name, E.sha(E.base(), g3a, c, EMU, *(p for p, _ in more)), make)
 
 

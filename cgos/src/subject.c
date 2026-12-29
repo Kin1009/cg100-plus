@@ -15,6 +15,7 @@
 #include "sci.h"           /* (last: its letters would be cas.h's names) */
 #include <ctype.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 void calc_save_settings(void);
@@ -110,6 +111,24 @@ void subject_answered(void)
 char const *const notes_file[NSJ] = { [SJ_MATHS] = ".CGNMATHS.CGP", [SJ_FURTHER] = ".CGNFURTH.CGP", [SJ_BIO] = ".CGNBIO.CGP", [SJ_CHEM] = ".CGNCHEM.CGP",
     [SJ_PHYS] = ".CGNPHYS.CGP", [SJ_CS] = ".CGNCS.CGP", [SJ_GCSE] = ".CGNGCSE.CGP",
     [SJ_GBIO] = ".CGNGBIO.CGP", [SJ_GCHEM] = ".CGNGCHEM.CGP", [SJ_GPHYS] = ".CGNGPHYS.CGP" };
+/* V210PERF: the indexes the search and the lists use (notes.c) */
+nindex_t notes_ix[NSJ];
+bool notes_used;
+uint32_t notes_turn;
+uint32_t notes_held(void)
+{
+    uint32_t n = note_texts_held();
+    if(!notes_used) for(int s = 0; s < NSJ; s++) if(notes_ix[s].b) n += (uint32_t)notes_ix[s].size;
+    return n;
+}
+bool notes_give(void)
+{
+    if(!notes_held()) return false;
+    if(note_texts_held()) { note_texts_give(); return true; }
+    for(int s = 0; s < NSJ; s++) if(notes_ix[s].b) { notes_drop(s); return true; }
+    return false;
+}
+void notes_drop(int s) { free(notes_ix[s].b); free(notes_ix[s].sums); memset(&notes_ix[s], 0, sizeof notes_ix[s]); }
 bool notes_there(int s) { return os_extras && s >= 0 && s < NSJ && notes_files() >> s & 1 && PART_THERE(nview); }
 bool notes_home_can(void)
 {

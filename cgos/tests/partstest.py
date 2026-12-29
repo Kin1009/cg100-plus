@@ -86,7 +86,7 @@ def peeks(o): return [int(x.replace(' ', ''), 16) for x in re.findall(r'^peek \w
 def calls(o):                           # when a watched function was called (the emulator can stop twice at one call, a slice of 1 ms apart)
     t = sorted({float(t) for t in re.findall(r'^BP \w+ ([\d.]+) ', o, re.M)})
     return [x for i, x in enumerate(t) if not i or x - t[i - 1] > 1.5]
-AHEAD = {n for n, f in packs if f in ('CGCASIO.CGP', 'CGAPPS.CGP')}      # HOME opens these while it waits for a key (parts_ahead; packcoreemutest.py is about it)
+AHEAD = {n for n, f in packs if f in ('.CGCASIO.CGP', '.CGAPPS.CGP', '.CGFORMS.CGP')}      # HOME opens these while it waits for a key (parts_ahead; packcoreemutest.py is about it)
 def opened(v): return {n for (n, _), x in zip(packs, v) if x} - AHEAD
 def why(v, n): return v >> 8 * (len(packs) - 1 - [p for p, _ in packs].index(n)) & 255
 # (how the test knows that a script ran, and ran right: 'right' ends in an error if the sum is wrong, 'wrong' if it is right)
@@ -123,7 +123,7 @@ def with_(name, which, more=()):
     """the driver's steps to CG100+'s HOME with every part installed, but which's file as name says (more: and these files)"""
     if name == 'there' and not more: return ['load=' + state()]
     put = [] if name == 'there' else [(variant(name, FILE[which]), FILE[which])] if name != 'missing' else [(variant('there', f), f) for w, f in FILE.items() if w != which]
-    return ['load=' + state(name != 'missing', False)] + ['put=%s:%s' % p for p in put + list(more)] + START
+    return ['load=' + state(name != 'missing', False), 'wait=1000'] + ['put=%s:%s' % p for p in put + list(more)] + START
 
 def run_python(name, plus, script='right'):
     shot = os.path.join(A.WORK, 's_%s_%d_%s.png' % (name, plus, script))
@@ -212,7 +212,7 @@ check('a file that comes while CG100+ runs is found', len(v) == 2 * n + 1 and 'c
 if not GIAC:
     o = A.drv('load=' + state(), 'call=%x@%x:CGOS.g3a' % (sym('file_delete'), sym('key_wait_timeout')), 'ls', *OPEN['sciences'], *DONE)
     check("the core's file is gone while it runs: parts open", 'call ok 0' in o and 'chem' in opened(peeks(o)) and 'FAULT' not in o, o[-300:])
-    o = A.drv('load=' + state(True, False), 'put=%s:PLUS.g3a' % G3A, 'launch=PLUS.g3a', 'wait=2500', *OPEN['sciences'], *DONE)
+    o = A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:PLUS.g3a' % G3A, 'launch=PLUS.g3a', 'wait=2500', *OPEN['sciences'], *DONE)
     check('the core under another name: parts open', 'launch PLUS.g3a settled true' in o and 'chem' in opened(peeks(o)) and 'FAULT' not in o, o[-300:])
 
 #--- several at once, one after the other from HOME; storage is written in between (the settings, the script), what is open still runs
@@ -244,10 +244,14 @@ check('the heap that parts use', len(ld1) == 1, (ptrs, [const(a[4], 5) for a in 
 if ld1:
     was = arenas[ptrs.index(ld1[0])][0]
     none = struct.unpack('>I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', A.drv('load=' + state(), 'peek=%x:4' % sym('kmalloc_arena_osheap')), re.M).group(1).replace(' ', '')))[0]
-    full, free = 'poke=%x:%08x' % (ld1[0], none), 'poke=%x:%08x' % (ld1[0], was)
+    # (V210PERF: parts.c asks gint's own function too, past the area's: mem_plain, memroom.c. Both say no, then both are as they were)
+    gint = struct.unpack('>I', bytes.fromhex(re.search(r'^peek \w+ ((?:\w\w ?)+)', A.drv('load=' + state(), 'peek=%x:4' % sym('heap_malloc')), re.M).group(1).replace(' ', '')))[0]
+    check('no memory: the function that is replaced is the one in use', gint not in (0, none, was), (gint, none, was))
+    full = ['poke=%x:%08x' % (ld1[0], none), 'poke=%x:%08x' % (sym('heap_malloc'), none)]
+    free = ['poke=%x:%08x' % (ld1[0], was), 'poke=%x:%08x' % (sym('heap_malloc'), gint)]
     home = ['press=HOME', 'wait=1500']
-    o = A.drv('load=' + state(), *OPEN['sciences'], *DONE, *home, full, 'bpt=%x:9' % sym('can_not'), *OPEN['maths'], *DONE, 'shot=%s/s_full.png' % A.WORK,
-              free, 'press=BACK', 'wait=900', *home, *OPEN['maths'], *DONE, 'shot=%s/s_free.png' % A.WORK, *home, *OPEN['sciences'], *DONE, 'shot=%s/s_again.png' % A.WORK)
+    o = A.drv('load=' + state(), *OPEN['sciences'], *DONE, *home, *full, 'bpt=%x:9' % sym('can_not'), *OPEN['maths'], *DONE, 'shot=%s/s_full.png' % A.WORK,
+              *free, 'press=BACK', 'wait=900', *home, *OPEN['maths'], *DONE, 'shot=%s/s_free.png' % A.WORK, *home, *OPEN['sciences'], *DONE, 'shot=%s/s_again.png' % A.WORK)
     v = peeks(o)
     check('no memory: no crash', 'FAULT' not in o and len(v) == 4 * n, (v, o[-300:]))
     if len(v) == 4 * n:
@@ -277,7 +281,7 @@ def with_block(how, ask, again=True):
     before, act = ASK[ask]
     shot = os.path.join(A.WORK, 's_cas_%s_%s' % (how.replace(' ', '_'), re.sub(r'\W', '', ask)))
     ok = press('OK') + ['wait=1500']
-    return A.drv('load=' + state(True, False), 'put=%s:.CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
+    return A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:.CGMATHS.CGP' % f, *START, 'press=HOME', 'wait=1500', *before, 'slice=1', 'bpt=%s:20' % SAID, 't0', *act, 'panel=%s_1.png' % shot, *DONE, *WHYS,
                  'peek=8C7FE00C:3000', *ok, 'panel=%s_2.png' % shot, *(act if again else []), 'wait=500', 'panel=%s_3.png' % shot)
 jobs = [(h, a) for h in cut for a in ASK]
 n = len(packs)
@@ -355,7 +359,7 @@ ANS = os.path.join(A.WORK, 'CGSUBJ.TXT')
 open(ANS, 'w', newline='').write('CG100+ subjects 1\r\nmaths=edexcel\r\nphysics\r\nastronomy=aqa\r\n')
 SHOT = '%s/s_subj_%%d.png' % A.WORK
 taken = 'peek=%x:7' % (sym('set_v') + setting('SI_SUBJ'))
-o = A.drv('load=' + state(True, False), 'put=%s:CGSUBJ.TXT' % ANS, *START, 'panel=' + SHOT % 1, taken, 'wait=9000', 'panel=' + SHOT % 2,
+o = A.drv('load=' + state(True, False), 'wait=1000', 'put=%s:CGSUBJ.TXT' % ANS, *START, 'panel=' + SHOT % 1, taken, 'wait=9000', 'panel=' + SHOT % 2,
           'press=HOME', 'wait=300', 'press=TOOLS', 'wait=500', 'press=OK', 'wait=3000', 'press=EXE', 'wait=3000', taken,       # (left, and started again from the loader's list)
           'call=%x@%x:CGSUBJ.TXT' % (sym('file_size'), sym('key_wait_timeout')), 'press=DOWN', 'wait=600')
 v = peeks(o)

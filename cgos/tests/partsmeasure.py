@@ -31,8 +31,7 @@ off = A.installed('m0', {'BOARD': BOARD, 'HOMEQ': 1}, g3a=g3a, files=files, star
 def peek(o): return [bytes.fromhex(x.replace(' ', '')) for x in re.findall(r'^peek \w+ ((?:\w\w ?)+)', o, re.M)]
 ptrs = [p for p in struct.unpack('>8I', peek(A.drv('load=' + st, 'peek=%x:32' % sym('arenas')))[0]) if p]
 ar = [struct.unpack('>7I', x) for x in peek(A.drv('load=' + st, *['peek=%x:28' % p for p in ptrs]))]
-names = [x.split(b'\0')[0] for x in peek(A.drv('load=' + st, *['peek=%x:8' % a[4] for a in ar]))]
-START = ar[names.index(b'_ld1')][5]
+START = max(ar, key=lambda a: a[6] - a[5] if a[6] > a[5] else 0)[5]        # ("_ld1": its name is in flash, which peek doesn't read)
 FRAME = '%x' % sym('__wrap_dupdate', 'wrap_dupdate', 'dupdate')
 LET = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'XTT FRAC SQRT POW SQUARE EXP COMMA SIN COS TAN LPAR RPAR 7 8 9 4 5 6 MUL DIV 1 2 3 PLUS MINUS 0'.split()))
 word = lambda w: 'CATALOG ' + ' '.join(LET[c] for c in w)

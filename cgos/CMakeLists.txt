@@ -13,7 +13,7 @@ file(GLOB CGOS_MPY129 CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/*.c"
 set(CGOS_PYPLUS pyplus=mpy129/*.c.obj,mpy/py/formatfloat.c.obj)      # (LATE, below: in front of python, for it prints decimals with that one's file)
 # V210NUMPY: numpy for the + 's Python, written with its interpreter's own calls
 file(GLOB CGOS_NUMPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/numpy/*.c")
-list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
+list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/mem.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
   ICON_UNS assets/icon-uns.png ICON_SEL assets/icon-sel.png
   # (V210PACK: no COLD files, whose text is deflated by itself: build.sh packs all of the add-in, cgos/stub/README.md)
@@ -63,7 +63,7 @@ endif()
 # V110FMMECH: and catalog, the search's text: with it a key pressed at once after a long off was heard 20 ms later (v200snaptest)
 # V110PYTHON: not the interpreter (mpy/): it keeps its own flags, and its stack switch is no code to move about
 set(CGOS_OWN ${CGOS_SOURCES})
-list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
+list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/mem.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 foreach(f ${CGOS_OWN})
   get_filename_component(n "${f}" NAME_WE)
   if(NOT n MATCHES "^(g3d_draw|cudb_img|fxdraw|theme|inflate|keywait|boot)$")

@@ -220,15 +220,15 @@ purehunttest 514 514
 packstest 49 49
 v200edgestest 773 773
 roundhalftest 28939 28939
-partstest 545 545
-partsgiactest 401 401
+partstest 546 546
+partsgiactest 402 402
 noparttest 188 188
 v200cstest 1933 1933
 latecalltest 39 39
 partscachetest 53 53
 v201cachetest 8 8
 v200powertest 182 182
-v200crashtest 71 71
+v200crashtest 72 72
 v200kinfixtest 130 130
 memfilestest 267 267
 v200usbtest 163 163
@@ -243,7 +243,7 @@ v200aqafmtest 208 208
 v200disctest 1550 1550
 v200fmoptstest 156 156
 v200notefindtest 48 48
-groupstest 105 105
+groupstest 106 106
 v200carettest 333 333
 v200caretemutest 14 14
 v200dimtest 2064 2064
@@ -339,3 +339,5 @@ nightlytest 206 206
 v210codespacetest 42 42
 resetalltest 239 239
 v210ocrmathstest 161 161
+v210memtest 273 273
+v210perftest 147 147

@@ -250,6 +250,9 @@ v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
 v200crashtest 71 0 698
 v200cstest 2040 0 2
+v200countrytest 53 0 3 emulator
+v200crashtest 72 0 9
+v200cstest 1933 0 4
 v200dimtest 2040 24 105 image
 v200disctest 1550 0 15
 v200edgestest 693 80 220 image
@@ -315,6 +318,7 @@ v210keysemutest 0 96 0 image
 v210keystest 337 5 40 image
 v210landtest 22 0 201
 v210matrixtest 90 0 5
+v210memtest 273 0 2
 v210newcoretest 10 54 1 image
 v210notesbuildtest 43 0 5
 v210notesemutest 0 0 0 image
@@ -322,6 +326,7 @@ v210notestest 268 3 86 image
 v210numpyemutest 0 0 0 image
 v210numpytest 789 8 3 image
 v210ocrmathstest 161 0 26
+v210perftest 2 0 0
 v210practest 1923 0 52
 v210practicaltest 188 0 19
 v210recvtest 239 0 13

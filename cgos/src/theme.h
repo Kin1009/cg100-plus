@@ -109,6 +109,9 @@ void theme_frame(void);
 void theme_shown(uint16_t *dst, uint16_t const *src, int x0, int n, int y);
 void theme_page_row(uint16_t *dst, uint16_t const *src, int a, int b, bool lit, int x0, int y);
 bool theme_flag_row(int y);         /* a flag's stripes are on this row of the status bar */
+bool theme_backed(void);            /* a background picture is shown */
+int theme_bar_mix(uint16_t *dst, uint16_t const *src, uint16_t const *under, int i, int e, uint16_t bar, int amount, bool plain);
+bool theme_page_px(uint16_t c, uint16_t *out);
 /* ... and whether VRAM row y was found to be a bar's (tests) */
 bool theme_bar_row(int y);
 /* THEME2: ... and whether (x, y) is on the active tab (tests) */

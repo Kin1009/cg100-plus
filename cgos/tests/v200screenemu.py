@@ -58,7 +58,7 @@ def P(name): return os.path.join(W, 'shots', name + '.png')
 
 def look(full, theme):
     c = usbemu.cfg(W, full, theme)
-    def make(st): drv(E.FLASH, 'load=%s put=%s:CGOS.g3a put=%s:CG100P.CFG launch=CGOS.g3a wait=2500 save=%s' % (E.base(), E.NORMAL, c, st))
+    def make(st): drv(E.FLASH, 'load=%s wait=1000 put=%s:CGOS.g3a put=%s:CG100P.CFG launch=CGOS.g3a wait=2500 save=%s' % (E.base(), E.NORMAL, c, st))
     return E.cached('scr-%d%d' % (full, theme), E.sha(E.base(), E.NORMAL, c, EMU), make)
 
 

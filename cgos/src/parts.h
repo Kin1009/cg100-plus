@@ -65,6 +65,7 @@ typedef struct { int32_t n; char const *const *text; void const *raw; } part_kep
 
 /* Memory wanted for something else: parts that nothing is running in are closed until size bytes are free (or none is left) */
 void parts_make_room(uint32_t size);
+void *parts_room_(late_t const *with, uint32_t size, char **mine, uint32_t n);  /* ... in one block, beside that part; *mine (n bytes of the big area) may move for it */
 void *parts_alloc(uint32_t size);                       /* the same, and the block (kfree it); NULL: there is no more */
 extern uint32_t parts_turn;                             /* counts openings: who was used last */
 void giac_file_again(void);                             /* it may have come: look the next time */
@@ -72,7 +73,8 @@ bool giac_file_there(void);                             /* giac's file (giac_run
 /* V200REAL: for memroom.c (a malloc that would fail does the same by itself) and for the error log */
 bool parts_close_one(void);                             /* the one used least recently that nothing runs in; false: there is none */
 bool parts_spare_room(uint32_t size);                   /* MEMKEEP: idle parts are closed until there is a block of so many bytes, nothing else is given up */
-uint32_t parts_idle(void);                              /* the bytes that would free */
+bool parts_make_hole(uint32_t size);                     /* V210PERF: the fewest of them, so that so much is free in one piece; false: it can't be */
+uint32_t parts_idle(uint32_t enough);                    /* the bytes that would free (counted no further than enough) */
 int parts_missed(char *t, int size);                    /* V200SELFTEST: asked for since the start and not there: how many, their titles */
 int parts_open_names(char *t, int size);                /* the files' titles of those that are open, and " (in use)" */
 /* malloc, and if there is no memory left, parts that are only open go first (V200SMOOTH: with all of them open, the symbolic maths found
@@ -89,6 +91,7 @@ static inline void *part_malloc(size_t size)
 #if defined CG_COLD || defined CG_LATE_TEST
 #define PART_OPEN(name) ({ extern late_t const late_##name; part_open_(&late_##name, #name); })
 #define PART_IS_OPEN(name) ({ extern late_t const late_##name; part_is_open_(&late_##name); })
+#define PART_ROOM(name, size, mine, n) ({ extern late_t const late_##name; parts_room_(&late_##name, size, mine, n); })
 #define PART_HOLD(name) ({ extern late_t const late_##name; part_uses(&late_##name, 1); })      /* (open: it stays, until PART_FORGET) */
 #define PART_FORGET(name) ({ extern late_t const late_##name; part_forget_(&late_##name); })
 #define PART_READY(name, behind) ({ extern late_t const late_##name; part_ready_(&late_##name, #name, behind); })
@@ -99,6 +102,7 @@ static inline void *part_malloc(size_t size)
 #else
 #define PART_OPEN(name) part_open_(NULL, #name)
 #define PART_IS_OPEN(name) (part_open_(NULL, #name) == PART_OK)
+#define PART_ROOM(name, size, mine, n) ((void *)NULL)
 #define PART_HOLD(name) ((void)0)
 #define PART_FORGET(name) part_forget_(NULL)
 #define PART_READY(name, behind) part_ready_(NULL, #name, behind)
