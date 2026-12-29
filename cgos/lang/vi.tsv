@@ -4920,7 +4920,7 @@ Line y=: the line typed,\ne.g. 2x+1	Đường y=: gõ đường thẳng,\nví d�
 Eq: the equation, in x or θ,\ne.g. sin 2x=cos x	PT: phương trình theo x hoặc θ,\nví dụ sin 2x=cos x
 From: where the range starts	Từ: đầu khoảng cần xét
 To: where the range ends\n(° in Degree, rad in Radian)	Đến: cuối khoảng cần xét\n(° nếu Độ, rad nếu Radian)
-Simultaneous Curves	Hệ hai đường cong
+Simultaneous Curves	Hệ các đường cong
 Eq1: an equation in x and Y,\ne.g. Y=2x+1	PT1: phương trình của x và Y,\nví dụ Y=2x+1
 Eq2: the other one,\ne.g. x²+Y²=25	PT2: phương trình còn lại,\nví dụ x²+Y²=25
 Eq3 to Eq6: for more letters\n(Z, T, U, V), else leave empty	PT3 đến PT6: khi có thêm ẩn\n(Z, T, U, V), không thì để trống
@@ -26011,3 +26011,1592 @@ Box      :ESP32	Hộp      :ESP32
 Protocol :2	Giao thức:2
 Interval :%s ms	Khoảng   :%s ms
 First list [1~23]	Danh sách đầu [1~23]
+                 Done	                 Xong
+             - Disp -	             - Hiện -
+     No Sheets	     Không có trang
+     Weight Data?	     Dữ liệu khối lượng?
+ Color	 Màu
+ Maximum	 Lớn nhất
+ Minimum	 Nhỏ nhất
+ OK to refresh	 OK để làm mới
+ SD Card    :[2]	 Thẻ SD     :[2]
+ Storage Mem:[1]	 Bộ nhớ lưu:[1]
+ Storage Mem:[2]	 Bộ nhớ lưu:[2]
+ Style	 Kiểu
+ V-Window?	 Cửa sổ V?
+ background	 nền
+ \xe5\x94 Press [OK]	 \xe5\x94 Nhấn [OK]
+% Sto Mem	% bộ nhớ lưu
+(Positive integer)	(Số nguyên dương)
+(connected) calculator*	(đã kết nối)*
+(n≤N,M≤N integer)	(n≤N,M≤N nguyên)
+*Graphic calculator	*Máy tính đồ họa
+*Row	*Hàng
+*Row+	*Hàng+
+-3D Graph	-Đồ thị 3D
+-Auto Zoom	-Tự thu phóng
+-Base-N	-Cơ số N
+-Conic Graphs	-Đồ thị conic
+-DMS Calculation	-Tính độ phút giây
+-Data Transfer	-Truyền dữ liệu
+-Database	-Cơ sở dữ liệu
+-Distribution	-Phân phối
+-Dyna Graph	-Đồ thị động
+-Engineering Symbols	-Ký hiệu kỹ thuật
+-Equation	-Phương trình
+-Financial	-Tài chính
+-Geometry	-Hình học
+-Inequality Graph	-Đồ thị bất PT
+-Interval Calculation	-Tính theo khoảng
+-Memory	-Bộ nhớ
+-Num Ineq	-Bất PT số
+-On time expiration	-Khi hết giờ
+-Picture Plot	-Vẽ trên ảnh
+-Prime Factorization	-Phân tích thừa số
+-Prob Sim	-Mô phỏng XS
+-QR Code	-Mã QR
+-Regression Calculation	-Tính hồi quy
+-Regression Graph	-Đồ thị hồi quy
+-Scientific Notation Display	-Ký hiệu khoa học
+-Screen Receiver	-Nhận màn hình
+-Solve Calculation	-Giải phương trình
+-Solve Intersection	-Giải giao điểm
+-Solve Relationship	-Giải quan hệ
+-Statistical Graphs	-Đồ thị thống kê
+-Storage Memory Access	-Truy cập bộ nhớ lưu
+-Test Calculation	-Tính kiểm định
+-Unit Conversions	-Đổi đơn vị
+-Using a 2.5mm plug cable	-Dùng cáp 2,5 mm
+-Using a USB cable	-Dùng cáp USB
+-Vector Calculations	-Tính vectơ
+-√ π Result	-Kết quả √ π
+-ΣDisplay	-Hiện Σ
+1 Entry	1 mục
+1. Go to Statistics App	1. Vào ứng dụng Thống kê
+1. Unplug CLAB from calculator	1. Rút CLAB khỏi máy tính
+12 hours elapsed	Đã qua 12 giờ
+2 Entries	2 mục
+2. Go to graph	2. Xem đồ thị
+2. Measure	2. Đo
+3 Entries	3 mục
+3D View Window	Cửa sổ xem 3D
+A file with this name already	Đã có tệp trùng tên
+A sensor with this name	Đã có cảm biến trùng tên
+A setup with this name	Đã có thiết lập trùng tên
+AC :Cancel	AC :Hủy
+Abort	Hủy bỏ
+Acc	Gia tốc
+Accelerometer	Gia tốc kế
+Acti	Hoạt.
+Actinoids	Họ Actini
+Adjust initial value or bounds	Chỉnh giá trị đầu hoặc cận
+Advanced Function	Hàm nâng cao
+Allotrope of carbon with atoms	Dạng thù hình cacbon, nguyên tử
+Analyze Graph	Phân tích đồ thị
+Analyzing Data of Ball Bounce	Phân tích dữ liệu bóng nảy
+Animations	Hoạt hình
+Application ERROR	LỖI ứng dụng
+Apps & Functions	Ứng dụng & hàm
+Area-	Diện tích-
+Assign Variables	Gán biến
+Australia	Úc
+Auto/L	Tự/L
+Auto/N	Tự/N
+Average	Trung bình
+Ball Bounce	Bóng nảy
+Base Prefix	Tiền tố cơ số
+Bat Settings	Cài đặt pin
+Before unplugging USB cable	Trước khi rút cáp USB
+Black/L	Đen/L
+Black/N	Đen/N
+Blue/L	Lam/L
+Blue/N	Lam/N
+Border Color	Màu viền
+Box Color	Màu hộp
+Brand	Nhãn hiệu
+By time	Theo thời gian
+By value	Theo giá trị
+Bytes Free	Byte trống
+CLAB Version	Phiên bản CLAB
+CLAB button	Nút CLAB
+CLAB disconnected	CLAB đã ngắt
+CLAB is not connected	CLAB chưa kết nối
+Calcium carbonate precipitated	Canxi cacbonat kết tủa
+Calculate I%	Tính I%
+Calibration	Hiệu chuẩn
+Calibration failed	Hiệu chuẩn thất bại
+Can't Simplify	Không rút gọn được
+Can't save file	Không lưu được tệp
+Can't save sensor	Không lưu được cảm biến
+Can't save setup	Không lưu được thiết lập
+Cannot Add Animation	Không thể thêm hoạt hình
+Card ERROR	LỖI thẻ
+Card is protected	Thẻ bị khóa
+Caution	Chú ý
+Change Unit	Đổi đơn vị
+Change color of 2nd line	Đổi màu đường thứ 2
+Change color of graph line	Đổi màu đường đồ thị
+Change in values	Biến thiên giá trị
+Change line and dot style	Đổi kiểu đường và chấm
+Change maximum for X-axis	Đổi giá trị lớn nhất trục X
+Change maximum for Y-axis	Đổi giá trị lớn nhất trục Y
+Change maximum for Y₂-axis	Đổi giá trị lớn nhất trục Y₂
+Change minimum for X-axis	Đổi giá trị nhỏ nhất trục X
+Change minimum for Y-axis	Đổi giá trị nhỏ nhất trục Y
+Change minimum for Y₂-axis	Đổi giá trị nhỏ nhất trục Y₂
+Change style of 2nd line	Đổi kiểu đường thứ 2
+Choose 5 or \xe5\xbe10 V sensor type	Chọn cảm biến 5 hoặc \xe5\xbe10 V
+Choose Trigger source	Chọn nguồn kích hoạt
+Choose X-axis quantity	Chọn đại lượng trục X
+Choose Y-axis quantity	Chọn đại lượng trục Y
+Choose conversion function	Chọn hàm chuyển đổi
+Choose number of Entries	Chọn số mục
+Choose sensor used as Source	Chọn cảm biến làm Nguồn
+Clear Data?	Xóa dữ liệu?
+Clear current setup?	Xóa thiết lập hiện tại?
+Coin	Đồng xu
+Coin 1	Đồng xu 1
+Coin 2	Đồng xu 2
+Coin 3	Đồng xu 3
+Color Command	Lệnh màu
+Color Link	Liên kết màu
+Complex Number In Data	Có số phức trong dữ liệu
+Complex Number In List	Có số phức trong danh sách
+Complex Number In Matrix	Có số phức trong ma trận
+Complex Number In Vector	Có số phức trong vectơ
+Computing\xe5\x94	Đang tính\xe5\x94
+Configure Screen Receiver	Cài đặt nhận màn hình
+Connect to	Kết nối với
+Connect to PC via USB and save	Nối PC qua USB và lưu
+Connect to PC	Nối với PC
+Connected	Đã kết nối
+Continue	Tiếp tục
+Continue with fewer samples	Tiếp tục với ít mẫu hơn
+Continue with fewer samples?	Tiếp tục với ít mẫu hơn?
+Continue with lower frequency?	Tiếp tục với tần số thấp hơn?
+Continue without trigger?	Tiếp tục không kích hoạt?
+Continue?	Tiếp tục?
+Convert	Chuyển đổi
+Copy protection ERROR	LỖI chống sao chép
+Copy to	Chép đến
+Countdown	Đếm ngược
+Countdown to start	Đếm ngược để bắt đầu
+Counting down\xe5\x94	Đang đếm ngược\xe5\x94
+Create filled-in figure	Tạo hình tô đặc
+Crystals grown to form silicon wafers	Tinh thể nuôi để làm tấm silic
+Current File Name	Tên tệp hiện tại
+Custom	Tùy chỉnh
+Custom 1	Tùy chỉnh 1
+Custom 2	Tùy chỉnh 2
+Custom 3	Tùy chỉnh 3
+Custom Graph	Đồ thị tùy chỉnh
+Custom Sensor	Cảm biến tùy chỉnh
+Cyan/L	Lục lam/L
+Cyan/N	Lục lam/N
+Data Reading ERROR	LỖI đọc dữ liệu
+Data is protected	Dữ liệu bị khóa
+Deadly poison	Chất độc chết người
+Decimal Digits	Số chữ số thập phân
+Delete Custom Graph	Xóa đồ thị tùy chỉnh
+Delete Custom Graph?	Xóa đồ thị tùy chỉnh?
+Delete Custom Sensor	Xóa cảm biến tùy chỉnh
+Delete Geometry File?	Xóa tệp hình học?
+Delete List	Xóa danh sách
+Delete Memory	Xóa bộ nhớ
+Delete Memory?	Xóa bộ nhớ?
+Delete Table	Xóa bảng
+Delete custom sensor?	Xóa cảm biến tùy chỉnh?
+Describe X-axis	Mô tả trục X
+Describe Y-axis	Mô tả trục Y
+Descrive Y₂-axis	Mô tả trục Y₂
+Detected	Đã phát hiện
+Detecting sensors\xe5\x94	Đang dò cảm biến\xe5\x94
+Did you collect the data at CH1?	Đã thu dữ liệu ở CH1 chưa?
+Die	Xúc xắc
+Die 1	Xúc xắc 1
+Die 2	Xúc xắc 2
+Die 3	Xúc xắc 3
+Digits₁	Chữ số₁
+Digits₂	Chữ số₂
+Digits₃	Chữ số₃
+Disabled	Đã tắt
+Display Setting	Cài đặt hiển thị
+DisplayZ: Displays Z-Scores	DisplayZ: hiện điểm Z
+Dot 3	Chấm 3
+Dot 5	Chấm 5
+Dot 7	Chấm 7
+Download ERROR	LỖI tải xuống
+Downloading ERROR	LỖI khi đang tải
+Downloading Samples\xe5\x94	Đang tải mẫu\xe5\x94
+Downloading information	Đang tải thông tin
+Downloading samples	Đang tải mẫu
+Downloading	Đang tải xuống
+Downloading\xe5\x94	Đang tải\xe5\x94
+Draw at least two points	Vẽ ít nhất hai điểm
+Duration	Thời lượng
+Dynamic Func	Hàm động
+E-CON5 file	Tệp E-CON5
+Edit Value	Sửa giá trị
+Edit custom sensor	Sửa cảm biến tùy chỉnh
+Elapsed Time	Thời gian đã qua
+Enabled	Đã bật
+Enables blue coloring	Bật tô màu xanh
+Enter Exam Mode	Vào chế độ thi
+Enter Exam Mode?	Vào chế độ thi?
+Enter X-Value	Nhập giá trị X
+Enter Y-Value	Nhập giá trị Y
+Enter Z-Value	Nhập giá trị Z
+Enter new value	Nhập giá trị mới
+Enter quantity name	Nhập tên đại lượng
+Enter sensor name	Nhập tên cảm biến
+Enter setup name	Nhập tên thiết lập
+Enter the 1st value	Nhập giá trị thứ 1
+Enter the 2nd value	Nhập giá trị thứ 2
+Enter the 3rd value	Nhập giá trị thứ 3
+Enter unit sign	Nhập ký hiệu đơn vị
+Entering Exam Mode	Đang vào chế độ thi
+Entry	Mục
+Exam Mode Help	Trợ giúp chế độ thi
+Exam Mode Manager	Quản lý chế độ thi
+Examination Mode	Chế độ thi
+Examination Mode consumes	Chế độ thi làm tốn
+Examination Mode for IB	Chế độ thi cho IB
+Examination Mode for NL	Chế độ thi cho Hà Lan
+Examination Mode for Portugal	Chế độ thi cho Bồ Đào Nha
+Examination Mode for Texas (USA)	Chế độ thi cho Texas (Mỹ)
+Examination Mode for UK	Chế độ thi cho Anh
+Examination Mode function	Chức năng chế độ thi
+Exponential Function	Hàm mũ
+Fade I/O	Mờ dần vào/ra
+Fall-Fall	Xuống-Xuống
+Fall-Rise	Xuống-Lên
+Fatal ERROR	LỖI nghiêm trọng
+File System ERROR	LỖI hệ thống tệp
+Fit	Khớp
+Flank	Sườn
+Folder has over 200 files. Some	Thư mục có hơn 200 tệp. Một số
+France	Pháp
+Free Line	Đường tự do
+Frequency too high	Tần số quá cao
+Geometry File List	Danh sách tệp hình học
+Geometry File Name	Tên tệp hình học
+Get measured data	Lấy dữ liệu đo
+Go to the ExamMode App	Vào ứng dụng ExamMode
+Graph Func	Hàm đồ thị
+Graph Type	Loại đồ thị
+Graph View	Xem đồ thị
+Graph contains too many points	Đồ thị có quá nhiều điểm
+Green/L	Lục/L
+Green/N	Lục/N
+Hello	Xin chào
+Hex Value	Giá trị Hex
+High purity gold known as gold bullion	Vàng tinh khiết làm vàng thỏi
+Horiz	Ngang
+How to Exit	Cách thoát
+If not, go to the Link App	Nếu không, vào ứng dụng Link
+If not, press	Nếu không, nhấn
+If that calculator has	Nếu máy tính đó có
+Images	Hình ảnh
+Improper Number of Elements	Số phần tử không hợp lệ
+In progress	Đang thực hiện
+Included in hot spring water	Có trong nước suối nóng
+Included in natural substances	Có trong chất tự nhiên
+Included in pure crystal aquamarine	Có trong ngọc aquamarine
+Information	Thông tin
+Information will be registered	Thông tin sẽ được đăng ký
+Init All Atomic	Khởi tạo toàn bộ
+Initialize Current Setup	Khởi tạo thiết lập hiện tại
+Initialize setup?	Khởi tạo thiết lập?
+Input value must be a	Giá trị nhập phải là
+Input value must be a vector	Giá trị nhập phải là vectơ
+Inside Color	Màu bên trong
+Invalid Card	Thẻ không hợp lệ
+Invalid Data Number	Số dữ liệu không hợp lệ
+Invalid Name	Tên không hợp lệ
+Invalid file name	Tên tệp không hợp lệ
+Invalid interval source	Nguồn khoảng không hợp lệ
+Invalid list or matrix	Danh sách/ma trận không hợp lệ
+Invalid list, matrix or vector	List, ma trận, vectơ không hợp lệ
+Jump to	Đi đến
+KBytes Free	KByte trống
+L.List: Lower Boundary List	L.List: danh sách cận dưới
+Lant	Họ Lantan
+Lanthanoids	Họ Lantan
+Large amounts found in giant meteorites	Có nhiều trong thiên thạch lớn
+Large amounts included in oxygen tanks	Có nhiều trong bình ôxi
+Last Sampled Data	Dữ liệu mẫu cuối
+Library	Thư viện
+Lighter	Nhạt hơn
+Line in the Form	Đường dạng
+Line+Dot 3	Đường+Chấm 3
+Line+Dot 5	Đường+Chấm 5
+Line+Dot 7	Đường+Chấm 7
+Linear (through Origin)	Tuyến tính (qua gốc)
+List Lines	Các đường DS
+List: List Number	List: số danh sách
+Load from	Tải từ
+Logic Operation	Phép toán logic
+Lower: Lower boundary	Lower: cận dưới
+M: Number of successes	M: số lần thành công
+Magnt/L	Đỏ tím/L
+Magnt/N	Đỏ tím/N
+MainMemory Update	Cập nhật bộ nhớ chính
+Make Custom Graph	Tạo đồ thị tùy chỉnh
+Man1	Tay1
+Man2	Tay2
+Man3	Tay3
+Manual entries	Nhập tay
+Manual1	Tay1
+Manual2	Tay2
+Manual3	Tay3
+Marble	Bi
+Mark	Dấu
+Mark Color	Màu dấu
+Mass of the ball (kg)	Khối lượng bóng (kg)
+Matrix Editor	Trình sửa ma trận
+Measure with/without calc	Đo có/không tính
+Measurement ERROR	LỖI đo
+Measurement Method	Cách đo
+Measurement is interrupted	Phép đo bị gián đoạn
+Measuring	Đang đo
+Measuring data	Đang đo dữ liệu
+Mem Error	Lỗi bộ nhớ
+Memory Name	Tên bộ nhớ
+Metals	Kim loại
+Mismatch	Không khớp
+Move beginning of interval	Dời đầu khoảng
+Move cursor to trace value	Di con trỏ để dò giá trị
+Move end of interval	Dời cuối khoảng
+Move to inspect derivative	Di chuyển để xem đạo hàm
+N: Population size	N: cỡ tổng thể
+Nesting ERROR	LỖI lồng nhau
+New Custom Sensor	Cảm biến tùy chỉnh mới
+New Value	Giá trị mới
+Newtonian constant	Hằng số hấp dẫn
+Next Step	Bước tiếp
+Next Tasks	Việc tiếp theo
+No Card	Không có thẻ
+No File	Không có tệp
+No Memory Found	Không tìm thấy bộ nhớ
+No data available	Không có dữ liệu
+No data to export	Không có dữ liệu để xuất
+No entry defined	Chưa định nghĩa mục nào
+No graph available	Không có đồ thị
+No interval source specified	Chưa chọn nguồn khoảng
+No samples available in CLAB	CLAB không có mẫu nào
+No sensor defined	Chưa định nghĩa cảm biến
+No sensor detected	Không phát hiện cảm biến
+No sensor found	Không tìm thấy cảm biến
+Non-Metals	Phi kim
+Not Supported	Không hỗ trợ
+Nothing to download	Không có gì để tải
+Nothing to measure	Không có gì để đo
+Number of samples	Số mẫu
+Numtrial: Number of trials (n)	Numtrial: số phép thử (n)
+On the computer	Trên máy vi tính
+On the computer, terminate the	Trên máy vi tính, kết thúc
+On the other	Trên máy kia
+On this calculator	Trên máy tính này
+Only metal that is liquid at	Kim loại duy nhất ở thể lỏng tại
+Only some will be saved	Chỉ lưu được một số
+Open Memory	Mở bộ nhớ
+Open Memory?	Mở bộ nhớ?
+Optimization	Tối ưu hóa
+Optimization was stopped	Đã dừng tối ưu hóa
+Optimize	Tối ưu
+Outlier Color	Màu ngoại lệ
+Overflow ERROR	LỖI tràn số
+Overwrite	Ghi đè
+Overwrite Memory?	Ghi đè bộ nhớ?
+Overwrite OK?	Ghi đè được không?
+Overwrite sensor?	Ghi đè cảm biến?
+Overwrite?	Ghi đè?
+Paint Command	Lệnh tô
+Param	Tham số
+Please select next action	Chọn thao tác tiếp theo
+Plot Change	Đổi điểm
+Plot Off	Tắt điểm
+Plot On	Bật điểm
+Poison	Chất độc
+Preparation	Chuẩn bị
+Preparing USB	Đang chuẩn bị USB
+Preparing\xe5\x94	Đang chuẩn bị\xe5\x94
+Press HOME Key	Nhấn phím HOME
+Press [OK] to add	Nhấn [OK] để thêm
+Press [OK] to sample	Nhấn [OK] để lấy mẫu
+Press [OK]: Measuring Start	Nhấn [OK]: bắt đầu đo
+Press button on CLAB\xe5\x94	Nhấn nút trên CLAB\xe5\x94
+Provided by CASIO	CASIO cung cấp
+Pwr Properties	Thuộc tính lũy thừa
+Python app will	Ứng dụng Python sẽ
+Python file?	Tệp Python?
+Quadratic Function	Hàm bậc hai
+Quantity Name	Tên đại lượng
+Quantity₁	Đại lượng₁
+Quantity₂	Đại lượng₂
+Quantity₃	Đại lượng₃
+Radioactive element	Nguyên tố phóng xạ
+Re-Enter Exam Mode	Vào lại chế độ thi
+Re-Enter Exam Mode?	Vào lại chế độ thi?
+Re-Entering Exam Mode	Đang vào lại chế độ thi
+Read Error	Lỗi đọc
+Recall From	Gọi lại từ
+Receiving	Đang nhận
+Red/L	Đỏ/L
+Red/N	Đỏ/N
+Remove Sensor	Gỡ cảm biến
+Repeat Interval measurement	Đo lại khoảng
+Repeat measurement	Đo lại
+Repeat measurement?	Đo lại?
+Required	Bắt buộc
+Reset OK?	Đặt lại được không?
+Reset Value	Đặt lại giá trị
+Reset to Zero	Đặt về không
+Restart the calculator	Khởi động lại máy tính
+Restricted Applications	Ứng dụng bị hạn chế
+Restricted Functions	Chức năng bị hạn chế
+Retry	Thử lại
+Rise-Fall	Lên-Xuống
+Rise-Rise	Lên-Lên
+Rot X	Quay X
+Rot Y	Quay Y
+Row+	Hàng+
+Rslt 1	KQ 1
+Rslt 2	KQ 2
+Rslt 3	KQ 3
+Rslt 4	KQ 4
+Rslt 5	KQ 5
+Rslt 6	KQ 6
+SD Card	Thẻ SD
+SD Card Full	Thẻ SD đầy
+Samples	Mẫu
+Save CSV	Lưu CSV
+Save Current Setup	Lưu thiết lập hiện tại
+Save Format	Định dạng lưu
+Save data to PC	Lưu dữ liệu vào PC
+Save file to @MainMem folder	Lưu tệp vào thư mục @MainMem
+Save measurement data?	Lưu dữ liệu đo?
+Save to	Lưu vào
+Save to Main Memory	Lưu vào bộ nhớ chính
+Screen Receiver Mode!	Chế độ nhận màn hình!
+Seed	Hạt giống
+Sel	Chọn
+Select Data	Chọn dữ liệu
+Select First List	Chọn danh sách đầu
+Select Graph	Chọn đồ thị
+Select Matrix	Chọn ma trận
+Select Matrix Name	Chọn tên ma trận
+Select Number	Chọn số
+Select Plot Change point	Chọn điểm đổi
+Select Plot Off point	Chọn điểm tắt
+Select Plot On point	Chọn điểm bật
+Select Range	Chọn phạm vi
+Select Statistical Graph	Chọn đồ thị thống kê
+Select Trigger Direction	Chọn hướng kích hoạt
+Select diameter start point	Chọn điểm đầu đường kính
+Select flanks for Interval	Chọn sườn cho khoảng
+Select the applicable	Chọn mục phù hợp
+Select the graph	Chọn đồ thị
+Select time to start meas	Chọn lúc bắt đầu đo
+Select trigger Level	Chọn mức kích hoạt
+Select/EXE	Chọn/EXE
+Send Setup to CLAB	Gửi thiết lập tới CLAB
+Send any file to	Gửi tệp bất kỳ đến
+Sensor	Cảm biến
+Sensor Information	Thông tin cảm biến
+Sensor Menu	Menu cảm biến
+Set Quantity name	Đặt tên đại lượng
+Set Threshold level	Đặt mức ngưỡng
+Set Unit Duration/Frequency	Đặt khoảng thời gian/tần số
+Set between	Đặt giữa
+Set between: 0\xe5\x945 V	Đặt trong: 0\xe5\x945 V
+Set coefficient "a"	Đặt hệ số "a"
+Set coefficient "b"	Đặt hệ số "b"
+Set coefficient "c"	Đặt hệ số "c"
+Set decimal digits of entry 1	Số chữ số thập phân mục 1
+Set decimal digits of entry 2	Số chữ số thập phân mục 2
+Set decimal digits of entry 3	Số chữ số thập phân mục 3
+Set graph name	Đặt tên đồ thị
+Set initial value?	Đặt giá trị đầu?
+Set maximum value	Đặt giá trị lớn nhất
+Set measured value	Đặt giá trị đo được
+Set measurement Duration	Đặt thời gian đo
+Set measurement Frequency	Đặt tần số đo
+Set minimum value	Đặt giá trị nhỏ nhất
+Set number of Samples	Đặt số mẫu
+Set number of decimal digits	Đặt số chữ số thập phân
+Set quantity name of Entry 1	Đặt tên đại lượng mục 1
+Set quantity name of Entry 2	Đặt tên đại lượng mục 2
+Set quantity name of Entry 3	Đặt tên đại lượng mục 3
+Set unit name of Entry 1	Đặt tên đơn vị mục 1
+Set unit name of Entry 2	Đặt tên đơn vị mục 2
+Set unit name of Entry 3	Đặt tên đơn vị mục 3
+Set unit name	Đặt tên đơn vị
+Setting up measurement	Đang thiết lập phép đo
+Setting up\xe5\x94	Đang thiết lập\xe5\x94
+Setup Memory	Bộ nhớ thiết lập
+Signed area sum	Tổng diện tích có dấu
+Sine Function	Hàm sin
+Specify measurement type	Chọn loại đo
+Specify paint order	Chọn thứ tự tô
+Spreadsheet List	Danh sách bảng tính
+Standalone	Độc lập
+Start Measurement	Bắt đầu đo
+Starting measurement\xe5\x94	Đang bắt đầu đo\xe5\x94
+Starting	Đang bắt đầu
+Status	Trạng thái
+Stop measuring	Dừng đo
+Storage Mem	Bộ nhớ lưu
+Store In	Lưu vào
+Store Picture	Lưu hình
+Sub-folders in this folder	Thư mục con trong thư mục này
+Sum of A-(X,Y,Z)	Tổng của A-(X,Y,Z)
+System ERROR	LỖI hệ thống
+Table Clear	Xóa bảng
+Table contains too many elements	Bảng có quá nhiều phần tử
+Table+Graph	Bảng+Đồ thị
+Tests	Kiểm định
+Texas (USA)	Texas (Mỹ)
+The Netherlands	Hà Lan
+The function is interrupted	Hàm bị gián đoạn
+The most common element in the universe	Nguyên tố phổ biến nhất vũ trụ
+The next time the	Lần sau khi
+The settings of Statistics App	Cài đặt của ứng dụng Thống kê
+Then try again	Rồi thử lại
+This Examination Mode	Chế độ thi này
+This calculator	Máy tính này
+This function disabled due to	Chức năng này bị tắt do
+Threshold	Ngưỡng
+Time Out	Hết giờ
+Time-based	Theo thời gian
+Tips	Mẹo
+To exit Examination Mode	Để thoát chế độ thi
+Toggle grid On/Off	Bật/tắt lưới
+Too Many Animations	Quá nhiều hoạt hình
+Too Many Columns	Quá nhiều cột
+Too Many Objects!	Quá nhiều đối tượng!
+Too Many Sectors	Quá nhiều hình quạt
+Too Many Trace Points	Quá nhiều điểm dò
+Too Many Variables	Quá nhiều biến
+Too Much Data	Quá nhiều dữ liệu
+Too many path levels	Quá nhiều cấp thư mục
+Too many plots	Quá nhiều đồ thị
+Too many samples	Quá nhiều mẫu
+Traces	Số vết
+Trigger	Kích hoạt
+Trigger unavailable	Không kích hoạt được
+U.List: Upper Boundary List	U.List: danh sách cận trên
+USB Flash / Unlock Exam Mode	USB Flash / Mở khóa chế độ thi
+USB connection	Kết nối USB
+Unavailable interval source	Nguồn khoảng không dùng được
+Underflow	Tràn dưới
+Unit Name	Tên đơn vị
+Unit₁	Đơn vị₁
+Unit₂	Đơn vị₂
+Unit₃	Đơn vị₃
+Unknown Format	Định dạng không rõ
+Unlock Exam Mode	Mở khóa chế độ thi
+Unlock Exam Mode?	Mở khóa chế độ thi?
+Unlocked Exam Mode	Đã mở khóa chế độ thi
+Unlocking Exam Mode	Đang mở khóa chế độ thi
+Updating Main Memory	Đang cập nhật bộ nhớ chính
+Updating	Đang cập nhật
+Uploaded	Đã tải lên
+Uploading Setup to CLAB\xe5\x94	Đang gửi thiết lập tới CLAB\xe5\x94
+Uploading Setup	Đang tải thiết lập lên
+Upper: Upper boundary	Upper: cận trên
+Use CLAB button as trigger	Dùng nút CLAB để kích hoạt
+Use Custom Sensor	Dùng cảm biến tùy chỉnh
+Used as a catalyst in automobile engines	Làm chất xúc tác trong động cơ ô tô
+Used as fuel at nuclear power plants	Làm nhiên liệu nhà máy điện hạt nhân
+Used as therapeutic medication	Dùng làm thuốc chữa bệnh
+Used for injection into holes	Dùng để tiêm vào lỗ
+Used for plating metal to make	Dùng mạ kim loại để làm
+Used in DVD discs	Dùng trong đĩa DVD
+Used in Global Positioning Systems	Dùng trong định vị toàn cầu
+Used in aircraft structures	Dùng trong kết cấu máy bay
+Used in aluminum cans	Dùng làm lon nhôm
+Used in applied research in	Dùng trong nghiên cứu ứng dụng
+Used in atomic clocks	Dùng trong đồng hồ nguyên tử
+Used in atomic reactor control rods	Làm thanh điều khiển lò phản ứng
+Used in balloons	Dùng trong bóng bay
+Used in bleaching agents	Dùng làm chất tẩy trắng
+Used in blue-light diodes	Dùng trong điốt ánh sáng xanh
+Used in bolts and nuts	Dùng làm bu lông, đai ốc
+Used in campground lighting	Dùng để thắp sáng khu cắm trại
+Used in ceramic scissors	Dùng làm kéo gốm
+Used in cockroach extermination	Dùng để diệt gián
+Used in copper wire	Dùng làm dây đồng
+Used in disinfectants	Dùng làm chất khử trùng
+Used in electric guitar pickups	Dùng trong bộ thu đàn ghi ta điện
+Used in fertilizers	Dùng làm phân bón
+Used in fluorescent substances	Dùng trong chất huỳnh quang
+Used in fountain pen tips	Dùng làm ngòi bút máy
+Used in gears and bearings	Dùng làm bánh răng, ổ bi
+Used in glass abrasives	Dùng làm chất mài kính
+Used in glass colorants	Dùng làm chất tạo màu thủy tinh
+Used in hard disks	Dùng trong đĩa cứng
+Used in high-temperature sensors	Dùng trong cảm biến nhiệt độ cao
+Used in hydrazine tanks	Dùng trong bình chứa hiđrazin
+Used in incandescent light bulb filaments	Dùng làm dây tóc bóng đèn
+Used in infrared lenses	Dùng trong thấu kính hồng ngoại
+Used in krypton light bulbs	Dùng trong bóng đèn kripton
+Used in lasers	Dùng trong laze
+Used in lead-acid batteries	Dùng trong ắc quy chì
+Used in liquid crystal displays (LCDs)	Dùng trong màn hình LCD
+Used in lithium batteries	Dùng trong pin liti
+Used in luminous paint	Dùng trong sơn dạ quang
+Used in magneto-optical discs	Dùng trong đĩa quang từ
+Used in manganese batteries	Dùng trong pin mangan
+Used in match heads	Dùng làm đầu que diêm
+Used in neodymium magnets	Dùng trong nam châm neodim
+Used in neon signs	Dùng trong đèn neon
+Used in nickel coins	Dùng làm tiền xu niken
+Used in nickel-cadmium batteries	Dùng trong pin niken-cađimi
+Used in nighttime illumination	Dùng để chiếu sáng ban đêm
+Used in optical fibers	Dùng trong sợi quang
+Used in photo sensitive drums	Dùng trong trống cảm quang
+Used in plated tin cans	Dùng làm lon mạ thiếc
+Used in platinum rings	Dùng làm nhẫn bạch kim
+Used in printer print heads	Dùng trong đầu in máy in
+Used in radiation dosimeters	Dùng trong liều kế bức xạ
+Used in rocket engine nozzles	Làm vòi phun động cơ tên lửa
+Used in semiconductors	Dùng trong chất bán dẫn
+Used in silver bromide photographic film	Dùng trong phim ảnh bạc bromua
+Used in silver coins	Dùng làm tiền xu bạc
+Used in sodium vapor lamps	Dùng trong đèn hơi natri
+Used in steel tower structures	Dùng làm kết cấu tháp thép
+Used in tantalum capacitors	Dùng trong tụ điện tantan
+Used in the magnetic focusing	Dùng để hội tụ từ trường
+Used in the manufacture of	Dùng để sản xuất
+Used in toothpaste	Dùng trong kem đánh răng
+Used in welding goggles	Dùng làm kính hàn
+Used in xenon lamps	Dùng trong đèn xenon
+Used sensors	Cảm biến đã dùng
+Used to increase the strength of tools	Dùng tăng độ bền dụng cụ
+User name will be deleted. OK?	Tên người dùng sẽ bị xóa. OK?
+Value too close	Giá trị quá gần
+Version ERROR	LỖI phiên bản
+View Value	Xem giá trị
+View window value is not suitable	Cửa sổ xem không phù hợp
+Wait for download	Chờ tải xuống
+Waiting for different value	Đang chờ giá trị khác
+Waiting for sample	Đang chờ mẫu
+Waiting for the 1st value	Đang chờ giá trị thứ 1
+Waiting for trigger	Đang chờ kích hoạt
+When stable, press [OK]	Khi ổn định, nhấn [OK]
+Whisker Color	Màu râu
+White/L	Trắng/L
+White/N	Trắng/N
+Work memory cleared	Đã xóa bộ nhớ làm việc
+X≠X1 and X≠X2	X≠X1 và X≠X2
+X≠X1 and X<X2	X≠X1 và X<X2
+X≠X1 and X<X2, X3<X	X≠X1 và X<X2, X3<X
+X-axis	Trục X
+X1<X and X≠X2	X1<X và X≠X2
+X1<X<X3 and X≠X2	X1<X<X3 và X≠X2
+X<X1, X2<X and X≠X3	X<X1, X2<X và X≠X3
+Y-axis	Trục Y
+Yellw/L	Vàng/L
+Yellw/N	Vàng/N
+Y₂-axis	Trục Y₂
+Zoom Factor	Hệ số thu phóng
+[0]: Key Help	[0]: Trợ giúp phím
+[Back]:Cancel	[Back]:Hủy
+[EXE]: Add Table	[EXE]: Thêm bảng
+[OK]: Change Setup	[OK]: Đổi thiết lập
+[OK]: Create new custom	[OK]: Tạo tùy chỉnh mới
+[OK]: Draw Again	[OK]: Vẽ lại
+[OK]: Enter this cell's ref	[OK]: Nhập ô tham chiếu
+[OK]: Grab Again	[OK]: Lấy lại
+[OK]: Initialize/Save Setup	[OK]: Khởi tạo/Lưu thiết lập
+[OK]: Paste	[OK]: Dán
+[OK]: Roll Again	[OK]: Gieo lại
+[OK]: See the latest graphs	[OK]: Xem đồ thị mới nhất
+[OK]: Setup	[OK]: Thiết lập
+[OK]: Spin Again	[OK]: Quay lại
+[OK]: Toss Again	[OK]: Tung lại
+[OK]: Try Again	[OK]: Thử lại
+[OK]: Update graphs	[OK]: Cập nhật đồ thị
+[TOOLS]: Choose Fit Function	[TOOLS]: Chọn hàm khớp
+[TOOLS]: Select a function	[TOOLS]: Chọn hàm
+[TOOLS][OK]: View Value	[TOOLS][OK]: Xem giá trị
+[\xe6\x90][→]: Select Figure	[\xe6\x90][→]: Chọn hình
+[\xe6\x92]/[\xe6\x93]: Select graph	[\xe6\x92]/[\xe6\x93]: Chọn đồ thị
+[\xe6\x92][\xe6\x93]: Select Mode	[\xe6\x92][\xe6\x93]: Chọn chế độ
+a calculator* not in	máy tính* không có trong
+a message appears	một thông báo hiện ra
+about samples\xe5\x94	về các mẫu\xe5\x94
+after entering	sau khi nhập
+already exists	đã tồn tại
+and Examination Mode	và chế độ thi
+and select Unlocked Exam Mode	và chọn Đã mở khóa chế độ thi
+arranged in a diamond lattice	xếp theo mạng kim cương
+at target to export data	tại đích để xuất dữ liệu
+atomic mass constant	hằng số khối lượng nguyên tử
+be terminated	bị kết thúc
+calculator is turned ON	máy tính được BẬT
+cannot be displayed	không hiển thị được
+characteristic impedance	trở kháng đặc trưng
+conductance quantum	lượng tử độ dẫn
+conventional value of	giá trị quy ước của
+d:df: Degrees of freedom of	d:df: bậc tự do của
+data	dữ liệu
+decrease in remaining	giảm phần còn lại
+denominator (Positive integer)	mẫu số (Số nguyên dương)
+detected	được phát hiện
+deviation (σ>0)	độ lệch (σ>0)
+df: Degrees of freedom	df: bậc tự do
+df: Degrees of freedom (df>0)	df: bậc tự do (df>0)
+electron magnetic moment	mômen từ electron
+electron mass	khối lượng electron
+elementary charge	điện tích nguyên tố
+exists	đã tồn tại
+fine-structure constant	hằng số cấu trúc tinh tế
+for gastric ulcers	chữa loét dạ dày
+gemstones	đá quý
+go to it and	đến đó và
+high-pressure vessels	bình chịu áp suất cao
+hour	giờ
+in population (0≤M integer)	trong tổng thể (0≤M nguyên)
+is exited	được thoát
+is not allowed for IB	không được phép cho IB
+it better looking and harder	đẹp hơn và cứng hơn
+lighter and harder than metal	nhẹ và cứng hơn kim loại
+magnetic flux quantum	lượng tử từ thông
+math	toán
+measurement icon	biểu tượng đo
+mod Regression	Hồi quy mod
+molar gas constant	hằng số khí
+molar volume of  ideal gas RT/p	thể tích mol khí lí tưởng RT/p
+more battery power	hao pin hơn
+muon magnetic moment	mômen từ muon
+muon mass	khối lượng muon
+n: Number of trials from	n: số phép thử từ
+n:df: Degrees of freedom of	n:df: bậc tự do của
+near volcanoes	gần núi lửa
+neutron magnetic moment	mômen từ nơtron
+neutron mass	khối lượng nơtron
+nuclear magneton	manhêton hạt nhân
+numerator (Positive integer)	tử số (Số nguyên dương)
+of MRI devices	của máy MRI
+of calculator	của máy tính
+of copy machines	của máy photocopy
+of gravitation	của trọng trường
+of sports facilities	của sân thể thao
+of vacuum	của chân không
+on your computer	trên máy vi tính
+or Vector	hoặc vectơ
+or folder name	hoặc tên thư mục
+or more	hoặc hơn
+or vector	hoặc vectơ
+p: Probability of success	p: xác suất thành công
+per	mỗi
+population (0≤n integer)	tổng thể (0≤n nguyên)
+press: [F3], [F1], [F1]	nhấn: [F3], [F1], [F1]
+proton magnetic moment	mômen từ proton
+proton mass	khối lượng proton
+radiation therapy	xạ trị
+random	ngẫu nhiên
+real number	số thực
+reduced Planck constant	hằng số Planck rút gọn
+relationship	quan hệ
+resistor	điện trở
+room temperature	nhiệt độ phòng
+sec	giây
+select Unlock Exam Mode	chọn Mở khóa chế độ thi
+settings	cài đặt
+standard acceleration of gravity	gia tốc trọng trường chuẩn
+storage memory	bộ nhớ lưu
+t:Low	t:Dưới
+tau mass	khối lượng tau
+terminate the USB connection	kết thúc kết nối USB
+the ExamMode App	ứng dụng ExamMode
+the Examination Mode	chế độ thi
+to form terraces	để tạo bậc thang
+uₙ versus n	uₙ theo n
+vacuum electric permittivity	hằng số điện chân không
+vacuum magnetic permeability	hằng số từ chân không
+von Klitzing constant	hằng số von Klitzing
+vₙ versus uₙ	vₙ theo uₙ
+when drilling oil wells	khi khoan giếng dầu
+will be changed	sẽ bị thay đổi
+will be skipped	sẽ bị bỏ qua
+without CAS capability	không có khả năng CAS
+work memory	bộ nhớ làm việc
+wₙ versus uₙ	wₙ theo uₙ
+wₙ versus vₙ	wₙ theo vₙ
+x: Data value	x: giá trị dữ liệu
+z:Low	z:Dưới
+Σuₙ versus n	Σuₙ theo n
+Σvₙ versus Σuₙ	Σvₙ theo Σuₙ
+Σwₙ versus Σuₙ	Σwₙ theo Σuₙ
+Σwₙ versus Σvₙ	Σwₙ theo Σvₙ
+λ: Mean (λ>0)	λ: trung bình (λ>0)
+μ: Population mean	μ: trung bình tổng thể
+σ: Population standard	σ: độ lệch chuẩn tổng thể
+\xe6\xf2 Grid	\xe6\xf2 Lưới
+My files\\%s	Tệp của tôi\\%s
+My files\\*	Tệp của tôi\\*
+Formulae: Edexcel	Công thức: Edexcel
+Formulae: GCSE	Công thức: GCSE
+Formulae: OCR	Công thức: OCR
+OCR: Booklet	OCR: Sổ công thức
+Formulae: the formulae on pages 2 and 3 of every OCR paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Công thức: các công thức ở trang 2 và 3 của mọi đề OCR, phần phải thuộc lòng, tờ GCSE, đường tròn đơn vị và giá trị đúng. OK ở dòng có mũi tên để mở màn hình tính nó. Môn của tôi trong Hệ thống > CG100+ đổi hội đồng thi
+Formulae: OCR MEI	Công thức: OCR MEI
+MEI: Booklet	MEI: Sổ công thức
+Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must learn by heart, the GCSE sheet, a unit circle and the exact values. OK on a row with an arrow opens the screen that works it out. My Subjects in System > CG100+ changes the board	Công thức: các công thức ở trang 2 và 3 của mọi đề OCR MEI, phần phải thuộc lòng, tờ GCSE, đường tròn đơn vị và giá trị đúng. OK ở dòng có mũi tên để mở màn hình tính nó. Môn của tôi trong Hệ thống > CG100+ đổi hội đồng thi
+Quotient rule: u=sin(@), v=cos(@)	Đạo hàm thương: u=sin(@), v=cos(@)
+Quotient rule: u=cos(@), v=sin(@)	Đạo hàm thương: u=cos(@), v=sin(@)
+Quotient rule: u=1, v=cos(@)	Đạo hàm thương: u=1, v=cos(@)
+Quotient rule: u=1, v=sin(@)	Đạo hàm thương: u=1, v=sin(@)
+Quotient rule: u	Đạo hàm thương: u
+Two real roots: b²-4ac>0	Hai nghiệm thực: b²-4ac>0
+No real roots: b²-4ac<0	Vô nghiệm thực: b²-4ac<0
+Differentiate again: d²y/dx²	Đạo hàm lần nữa: d²y/dx²
+Critical region: %s	Miền bác bỏ: %s
+Actual significance level: %s	Mức ý nghĩa thực tế: %s
+⑥0 has no solution: ⑥1>0	⑥0 vô nghiệm: ⑥1>0
+⑥0 has no solution: ⑥1≥0	⑥0 vô nghiệm: ⑥1≥0
+Substitution: U	Đổi biến: U
+Area = ⑥I(	Diện tích = ⑥I(
+Meet at x = ⑥0	Cắt nhau tại x = ⑥0
+] from ⑥%s to ⑥%s = 	] từ ⑥%s đến ⑥%s = 
+Area = %s	Diện tích = %s
+Power of x: a whole number	Số mũ của x: một số nguyên
+ to both sides	 vào hai vế
+ from both sides	 khỏi hai vế
+Divide both sides by	Chia hai vế cho
+, so the sign turns round	, nên đổi chiều
+Multiply each term by	Nhân mỗi hạng tử với
+Two numbers that multiply to	Hai số có tích là
+ and add to	 và có tổng là
+Take out the common factor	Đặt nhân tử chung
+: it gives 0, so	: được 0, nên
+ is a factor	 là nhân tử
+%sd is prime	%sd là số nguyên tố
+Take out	Đặt
+Half of	Nửa của
+Quotient	Thương
+Angle ABC=180-θ	Góc ABC=180-θ
+distance=|AP×d|/	khoảng cách=|AP×d|/
+Area=∫y (dx/dt) dt, y dx/dt	Diện tích=∫y (dx/dt) dt, y dx/dt
+General solution: Y	Nghiệm tổng quát: Y
+General solution: x	Nghiệm tổng quát: x
+Lower limit: %s=	Cận dưới: %s=
+Upper limit: %s=	Cận trên: %s=
+Mean=(∫f dx)/(b-a)	TB=(∫f dx)/(b-a)
+Put in %s=	Thay %s=
+Multiply both sides by M	Nhân hai vế với M
+Divide by -	Chia cho -
+Divide all three, the signs	Chia cả ba, đổi dấu
+Add to all three	Cộng vào cả ba
+Subtract from all three	Trừ khỏi cả ba
+Expand the brackets and collect	Khai triển và thu gọn
+Factorise by trying	Thử phân tích thành nhân tử
+A product is 0 when	Một tích bằng 0 khi
+Rejected (outside the domain	Loại (ngoài tập xác định
+Rejected (does not fit	Loại (không thỏa
+Remainder 0	Dư 0
+Same log both sides	Lấy cùng log hai vế
+Same base: k log	Cùng cơ số: k log
+Product rule	Quy tắc tích
+Chain rule	Quy tắc hàm hợp
+Chain rule: d	Quy tắc hàm hợp: d
+Add 1 to the power	Cộng 1 vào số mũ
+By parts	Từng phần
+So sin	Vậy sin
+So cos	Vậy cos
+So tan	Vậy tan
+Swap R	Đổi chỗ R
+The others	Các số còn lại
+Swap a and d	Đổi chỗ a và d
+Inverse = (1/det)	Nghịch đảo = (1/det)
+Each number's minor	Phần phụ của mỗi số
+Change the signs in	Đổi dấu trong
+Area = ⑥0	Diện tích = ⑥0
+Edges: AB4,AC2,BD	Cạnh: AB4,AC2,BD
+Distance: a whole number	Khoảng cách: số nguyên
+Keys: whole numbers	Khóa: các số nguyên
+Table Size: 1 to 50	Cỡ bảng: 1 đến 50
+Find %s:	Tìm %s:
+a and b: numbers	a và b: các số
+Bits: 1 to 32	Bit: 1 đến 32
+Different Signals: 2, 4, 8, 16	Số tín hiệu: 2, 4, 8, 16
+Bits for a Value: 1 to 64	Bit mỗi giá trị: 1 đến 64
+Bits for a Run: 1 to 32	Bit mỗi lượt: 1 đến 32
+True	Đúng
+False	Sai
+Inputs: at most 20	Đầu vào: tối đa 20
+Called With: numbers	Gọi với: các số
+Output: %s	Đầu ra: %s
+Tape: %s	Băng: %s
+My Files: %s	Tệp của tôi: %s
+New Document	Tài liệu mới
+(element %d)	(nguyên tố %d)
+Row %d:	Hàng %d:
+Node limits: D20,E15	Giới hạn đỉnh: D20,E15
+Value: %s	Giá trị: %s
+Equal: %s = %s, so q = %s	Bằng: %s = %s, nên q = %s
+Equal: %s = %s, so p = %s	Bằng: %s = %s, nên p = %s
+From: a letter	Từ: một chữ cái
+Edges: a whole number	Cạnh: số nguyên
+Value: a number	Giá trị: một số
+%s and %s	%s và %s
+Numbers: 7,3,12	Số: 7,3,12
+Bin holds: a number	Thùng chứa: một số
+Given: %s	Đã cho: %s
+Cost: %s	Chi phí: %s
+Arcs: %s	Cung: %s
+Upper bounds: 48,51	Cận trên: 48,51
+Lower bounds: 15,19	Cận dưới: 15,19
+Upper bound: %s	Cận trên: %s
+Lower bound: %s	Cận dưới: %s
+Delete: lower	Xóa: cận dưới
+Activity: its letter	Công việc: chữ của nó
+Change: no such activity	Đổi: không có công việc đó
+Its new duration: a number	Thời lượng mới: một số
+Shorten one by: a number	Rút ngắn một việc: một số
+ given	 đã cho
+ learn	 cần học
+$$$$ given	$$$$ đã cho
+$$$$ learn	$$$$ cần học
+%s:List %d	%s:DS %d
+Interest=P×[r	Lãi=P×[r
+100]×[days	100]×[số ngày
+Sell=[Cost	Giá bán=[Vốn
+1-[Margin	1-[Biên
+Margin=[Sell-Cost	Biên=[Bán-Vốn
+Sell]×100	Giá bán]×100
+Each year=[PV-FV	Mỗi năm=[PV-FV
+Year 1=%s×[%s	Năm 1=%s×[%s
+Equal to Heaven	Bằng Trời
+Hello, Destined One	Chào người hữu duyên
+72 changes, 1 staff	72 phép, 1 gậy
+108,000 li a leap	Một nhảy 108.000 dặm
+Only 500 years late	Chỉ trễ có 500 năm
+Cumulative Binomial	Nhị thức tích lũy
+%s is from another version of CG100+	%s thuộc phiên bản CG100+ khác
+Exit CG100+ and open it again. If this comes back, repair it with Casio Unlocked	Thoát CG100+ rồi mở lại. Nếu vẫn bị, sửa bằng Casio Unlocked
+Casio's apps	Ứng dụng của Casio
+Subject Forms	Dạng theo môn
+Find the least value of $%0$	Tìm giá trị nhỏ nhất của $%0$
+The curve $Y=%0$ has two stationary points. Find both values of x	Đường cong $Y=%0$ có hai điểm dừng. Tìm hai giá trị của x
+Find the gradient of $Y=%0$ where $x=%1$	Tìm hệ số góc của $Y=%0$ tại $x=%1$
+Find the tangent to $Y=%0$ at the point where $x=%1$	Tìm tiếp tuyến của $Y=%0$ tại điểm có $x=%1$
+Find the exact area between $Y=%0$, the x-axis and the lines $x=%3$ and $x=%4$	Tìm diện tích đúng giữa $Y=%0$, trục x và các đường $x=%3$, $x=%4$
+The curve $Y=%0$ and the x-axis enclose a region. Find its exact area	Đường cong $Y=%0$ và trục x giới hạn một miền. Tìm diện tích đúng của nó
+Find the exact area under $Y=%0$ between $x=0$ and $x=1$	Tìm diện tích đúng dưới $Y=%0$ từ $x=0$ đến $x=1$
+Integrate $xe^(@1x)$ with respect to x	Lấy tích phân $xe^(@1x)$ theo x
+Integrate $xsin(@1x)$ with respect to x	Lấy tích phân $xsin(@1x)$ theo x
+Find the exact area under $Y=x^(@1)ln(x)$ between $x=1$ and $x=2$	Tìm diện tích đúng dưới $Y=x^(@1)ln(x)$ từ $x=1$ đến $x=2$
+Find the gradient of the curve $%0$ at the point $(@1,@2)$	Tìm hệ số góc của đường $%0$ tại điểm $(@1,@2)$
+A curve has $x=%0$ and $Y=%1$. Find its gradient where $T=%2$	Đường cong có $x=%0$ và $Y=%1$. Tìm hệ số góc khi $T=%2$
+A curve has $x=%0$ and $Y=%1$. Find dy/dx in terms of t	Đường cong có $x=%0$ và $Y=%1$. Tìm dy/dx theo t
+Solve $%0$ for x from 0° to 360°. Give 3 significant figures	Giải $%0$ với x từ 0° đến 360°. Làm tròn 3 chữ số có nghĩa
+$%0$ is written as R sin(x+α) with R above 0. Find R exactly	$%0$ được viết thành R sin(x+α) với R dương. Tìm giá trị đúng của R
+$%0$ is written as R sin(x+α) with α acute. Find α in degrees, to 3 significant figures	$%0$ được viết thành R sin(x+α) với α nhọn. Tìm α theo độ, 3 chữ số có nghĩa
+In triangle ABC, a = %0 cm, b = %1 cm and C = %5°. Find c to 3 significant figures	Tam giác ABC có a = %0 cm, b = %1 cm và C = %5°. Tính c, 3 chữ số có nghĩa
+In triangle ABC, a = %0 cm, b = %1 cm and c = %2 cm. Find A to 3 significant figures	Tam giác ABC có a = %0 cm, b = %1 cm và c = %2 cm. Tính A, 3 chữ số có nghĩa
+In triangle ABC, c = %2 cm, A = %3° and B = %4°. Find a to 3 significant figures	Tam giác ABC có c = %2 cm, A = %3° và B = %4°. Tính a, 3 chữ số có nghĩa
+A sector has radius %0 cm and angle %1 radians. Find its area	Hình quạt có bán kính %0 cm, góc %1 radian. Tính diện tích
+An arc of a circle with radius %0 cm is %2 cm long. Find its angle in radians, to 3 significant figures	Một cung của đường tròn bán kính %0 cm dài %2 cm. Tính góc theo radian, 3 chữ số có nghĩa
+A sector has radius %0 cm and angle %1 radians. Find the area between its arc and its chord, to 3 significant figures	Hình quạt có bán kính %0 cm, góc %1 radian. Tính diện tích giữa cung và dây, 3 chữ số có nghĩa
+Find the centre of the circle $%0$	Tìm tâm của đường tròn $%0$
+Find the radius of the circle $%0$	Tìm bán kính của đường tròn $%0$
+$%0$ has equal roots. Find k	$%0$ có nghiệm kép. Tìm k
+$x^(2)+Kx+{@1*@1}=0$ has equal roots. Find both values of k	$x^(2)+Kx+{@1*@1}=0$ có nghiệm kép. Tìm hai giá trị của k
+$x-@1$ is a factor of $%0$. Factorise it fully	$x-@1$ là nhân tử của $%0$. Phân tích thành nhân tử hoàn toàn
+Write $%0$ in partial fractions	Viết $%0$ thành các phân thức đơn giản
+Expand $%0$ in ascending powers of x, up to the term in $x^(2)$	Khai triển $%0$ theo lũy thừa tăng của x, đến số hạng chứa $x^(2)$
+Find the coefficient of $x^(%2)$ in the expansion of $%0$	Tìm hệ số của $x^(%2)$ trong khai triển của $%0$
+Solve $%0$. Give 3 significant figures	Giải $%0$. Làm tròn 3 chữ số có nghĩa
+Solve $%0$. Give the exact answer	Giải $%0$. Cho đáp án đúng
+The sum of the first n terms of an arithmetic series is $%7$. Find its common difference	Tổng n số hạng đầu của cấp số cộng là $%7$. Tìm công sai
+The sum of the first n terms of an arithmetic series is $%7$. Find its nth term	Tổng n số hạng đầu của cấp số cộng là $%7$. Tìm số hạng thứ n
+Newton-Raphson for $%0=0$ starts at $x=%6$. Find the next value, to 3 significant figures	Newton-Raphson cho $%0=0$ bắt đầu tại $x=%6$. Tìm giá trị tiếp theo, 3 chữ số có nghĩa
+An iteration starts at $x=%6$. From each x the next one is $%4$. Do it twice, to 3 significant figures	Phép lặp bắt đầu tại $x=%6$. Từ mỗi x, số tiếp theo là $%4$. Lặp hai lần, 3 chữ số có nghĩa
+X is Normal with mean @1 and standard deviation @2. Find the probability that X is below {@1+@3}, to 3 significant figures	X phân phối chuẩn, trung bình @1, độ lệch chuẩn @2. Tính xác suất X nhỏ hơn {@1+@3}, 3 chữ số có nghĩa
+X is Normal with mean %0 and standard deviation %1. X is below x with probability %5. Find x to 3 significant figures	X phân phối chuẩn, trung bình %0, độ lệch chuẩn %1. X nhỏ hơn x với xác suất %5. Tìm x, 3 chữ số có nghĩa
+X is binomial with n = %0 and p = %1. Find P(X = %2) to 3 significant figures	X phân phối nhị thức, n = %0, p = %1. Tính P(X = %2), 3 chữ số có nghĩa
+X is binomial with n = %0 and p = %1. Find P(X≤%3) to 3 significant figures	X phân phối nhị thức, n = %0, p = %1. Tính P(X≤%3), 3 chữ số có nghĩa
+A car moving at %1 m/s speeds up at %3 m/s² for %4 s. Find its speed then	Một xe đang chạy %1 m/s tăng tốc %3 m/s² trong %4 s. Tính vận tốc lúc đó
+A car moving at %1 m/s speeds up at %3 m/s² for %4 s. Find how far it goes in that time	Một xe đang chạy %1 m/s tăng tốc %3 m/s² trong %4 s. Tính quãng đường đi được
+A car moving at %1 m/s speeds up steadily and goes %0 m in %4 s. Find its acceleration	Một xe đang chạy %1 m/s tăng tốc đều, đi %0 m trong %4 s. Tính gia tốc
+A particle on a line is $%1$ metres from O after t seconds. Find its velocity when $T=%8$	Một chất điểm trên đường thẳng cách O $%1$ mét sau t giây. Tìm vận tốc khi $T=%8$
+A particle on a line is $%1$ metres from O after t seconds. Find its acceleration when $T=%8$	Một chất điểm trên đường thẳng cách O $%1$ mét sau t giây. Tìm gia tốc khi $T=%8$
+A particle starts at O. Its velocity after t seconds is $%1$ m/s. Find its displacement from O when $T=%8$	Một chất điểm xuất phát từ O. Vận tốc sau t giây là $%1$ m/s. Tìm độ dời so với O khi $T=%8$
+A ball is kicked from level ground at %0 m/s, %1° above the horizontal. Find its greatest height, with g = 9.8 m/s², to 3 significant figures	Đá bóng từ mặt đất với %0 m/s, góc %1° so với phương ngang. Tính độ cao cực đại, g = 9.8 m/s², 3 chữ số có nghĩa
+A ball is kicked from level ground at %0 m/s, %1° above the horizontal. Find how far away it lands, with g = 9.8 m/s², to 3 significant figures	Đá bóng từ mặt đất với %0 m/s, góc %1° so với phương ngang. Tính tầm xa, g = 9.8 m/s², 3 chữ số có nghĩa
+Forces of (%1, %2) N and (%3, %4) N act on a mass of %7 kg. Find the size of its acceleration, to 3 significant figures	Các lực (%1, %2) N và (%3, %4) N tác dụng lên vật %7 kg. Tính độ lớn gia tốc, 3 chữ số có nghĩa
+$Z=%0$ and $W=%1$. Find $ZW$	$Z=%0$ và $W=%1$. Tính $ZW$
+$Z=%0$. Find the modulus of z exactly	$Z=%0$. Tìm giá trị đúng của môđun z
+$Z=%0$ and $W=%1$. Find $((Z)/(W))$ in the form a+bi	$Z=%0$ và $W=%1$. Viết $((Z)/(W))$ dạng a+bi
+The rows of a matrix are (%0) and (%1). Find its determinant	Ma trận có các hàng (%0) và (%1). Tính định thức
+The rows of a matrix are (%0) and (%1). Find both eigenvalues	Ma trận có các hàng (%0) và (%1). Tìm cả hai trị riêng
+The roots of $%0$ are α, β and γ. Find α²+β²+γ²	Các nghiệm của $%0$ là α, β, γ. Tính α²+β²+γ²
+Find the sum of $%0$ for r from 1 to %2	Tính tổng $%0$ với r từ 1 đến %2
+Find the Maclaurin series of $%0$ up to the term in $x^(2)$	Tìm chuỗi Maclaurin của $%0$ đến số hạng chứa $x^(2)$
+Find the exact area inside the polar curve $r=%0$	Tính diện tích đúng bên trong đường cực $r=%0$
+Find the vector product of (%0) and (%1)	Tính tích có hướng của (%0) và (%1)
+A (%0 kg, %2 m/s) hits B (%1 kg, %3 m/s, the same way) on a line. e = %6. Find the velocity of B after it, to 3 significant figures	A (%0 kg, %2 m/s) va vào B (%1 kg, %3 m/s, cùng chiều) trên một đường thẳng. e = %6. Tính vận tốc B sau va chạm, 3 chữ số có nghĩa
+X is Poisson with mean %0. Find P(X = %6) to 3 significant figures	X phân phối Poisson, trung bình %0. Tính P(X = %6), 3 chữ số có nghĩa
+Compared: EF	So sánh: EF
+The rest: 100-%s=%s %	Phần còn lại: 100-%s=%s %
+Genotypes: %s	Kiểu gen: %s
+Null hypothesis: %s	Giả thuyết không: %s
+Degrees of freedom=%s-%d=%s	Bậc tự do=%s-%d=%s
+Degrees of freedom=(%d-1)×(%d-1)	Bậc tự do=(%d-1)×(%d-1)
+Degrees of freedom=%s+%s-2	Bậc tự do=%s+%s-2
+Degrees of freedom=%d-1	Bậc tự do=%d-1
+Degrees of freedom=%d-2	Bậc tự do=%d-2
+Positive: an increase	Dương: tăng
+Difference=%s	Hiệu=%s
+Probability: Multiply	Xác suất: nhân
+Degrees of freedom: n1+n2-2	Bậc tự do: n1+n2-2
+Theoretical mass=%s×%s=%s g	Khối lượng lí thuyết=%s×%s=%s g
+Mass of C=%s×12.0=%s g	Khối lượng C=%s×12.0=%s g
+%dRatio %s	%dTỉ lệ %s
+Fill in: Atoms of M in it	Điền: số nguyên tử M trong đó
+Total gas after=%s=%s %s	Tổng khí sau=%s=%s %s
+rate=%s	tốc độ=%s
+Only solids there? Number 0 for them	Chỉ có chất rắn? Số mol: 0
+Let x be the change in pressure (%s)	Gọi x là độ thay đổi áp suất (%s)
+Kp=%s, with p=mole fraction×P	Kp=%s, với p=phần mol×P
+Total volume=%s+%s=%s dm³	Tổng thể tích=%s+%s=%s dm³
+Volume of base=①%s②%s②=%s dm³=%s cm³	Thể tích bazơ=①%s②%s②=%s dm³=%s cm³
+Only C, H, N and O tried: not S, Cl, Br, F	Chỉ thử C, H, N, O: không có S, Cl, Br, F
+More than one fits: the closest is first	Nhiều chất phù hợp: chất gần nhất ở đầu
+H=%s here: type the question's Ar	H=%s ở đây: nhập Ar của đề
+#You see (test added)\tIt is	#Thấy gì (thuốc thử)\tLà
+#Bromine water	#Nước brom
+Orange to colourless\tAlkene	Cam thành không màu\tAnken
+#Tollens', warm	#Thuốc thử Tollens, đun
+Silver mirror\tAldehyde	Có bạc bám\tAnđehit
+#Fehling's, warm	#Thuốc thử Fehling, đun
+Blue to brick-red solid\tAldehyde	Xanh thành rắn đỏ gạch\tAnđehit
+#NaHCO₃ solution	#Dung dịch NaHCO₃
+Fizzes\tCarboxylic acid	Sủi bọt\tAxit cacboxylic
+#Acidified K₂Cr₂O\xe5\xd7, warm	#K₂Cr₂O\xe5\xd7 axit, đun
+Orange to green\tPrimary or sec. alcohol	Cam thành lục\tAncol bậc 1, 2
+Orange to green\tAldehyde	Cam thành lục\tAnđehit
+Stays orange\tTertiary alcohol, ketone	Vẫn cam\tAncol bậc 3, xeton
+#NaOH warm, HNO₃, then AgNO₃	#NaOH đun, HNO₃, rồi AgNO₃
+White solid\tChloroalkane	Kết tủa trắng\tDẫn xuất clo
+Cream solid\tBromoalkane	Kết tủa kem\tDẫn xuất brom
+Yellow solid\tIodoalkane	Kết tủa vàng\tDẫn xuất iot
+#HNO₃, then AgNO₃	#HNO₃, rồi AgNO₃
+White, dissolves in dil. NH₃\tCl⁻	Trắng, tan trong NH₃ loãng\tCl⁻
+Cream, dissolves in conc. NH₃\tBr⁻	Kem, tan trong NH₃ đặc\tBr⁻
+Yellow, does not dissolve\tI⁻	Vàng, không tan\tI⁻
+#HCl, then BaCl₂	#HCl, rồi BaCl₂
+White solid\tSO₄²⁻	Kết tủa trắng\tSO₄²⁻
+#Dilute acid	#Axit loãng
+Fizzes, limewater goes cloudy\tCO₃²⁻	Sủi bọt, nước vôi đục\tCO₃²⁻
+#Warm with NaOH	#Đun với NaOH
+Gas turns damp red litmus blue\tNH₄⁺	Khí làm quỳ đỏ ẩm hóa xanh\tNH₄⁺
+#Red litmus paper	#Giấy quỳ đỏ
+Goes blue\tOH⁻	Hóa xanh\tOH⁻
+#Dilute H₂SO₄	#H₂SO₄ loãng
+White solid\tBa²⁺, Sr²⁺	Kết tủa trắng\tBa²⁺, Sr²⁺
+Green solid\tFe²⁺	Kết tủa lục\tFe²⁺
+Brown solid\tFe³⁺	Kết tủa nâu\tFe³⁺
+Blue solid\tCu²⁺	Kết tủa xanh\tCu²⁺
+White, dissolves in excess\tAl³⁺	Trắng, tan khi dư\tAl³⁺
+White, stays in excess\tMg²⁺	Trắng, không tan khi dư\tMg²⁺
+Faint white solid\tCa²⁺	Kết tủa trắng ít\tCa²⁺
+Blue-green solid\tCu²⁺	Kết tủa xanh lục\tCu²⁺
+Brown solid, fizzes\tFe³⁺	Kết tủa nâu, sủi bọt\tFe³⁺
+White solid, fizzes\tAl³⁺	Kết tủa trắng, sủi bọt\tAl³⁺
+#Excess NH₃	#NH₃ dư
+Deep blue solution\tCu²⁺	Dung dịch xanh đậm\tCu²⁺
+Mass of one ion=Mr/1000/L	Khối lượng một ion=Mr/1000/L
+Only solids on one side: Number 0 for them	Một vế chỉ có chất rắn: số mol 0
+Organic Tests	Nhận biết hữu cơ
+Tests for Ions	Nhận biết ion
+Together: %s	Gộp lại: %s
+Difference of two squares: %s(%s④2②-%s④2②)	Hiệu hai bình phương: %s(%s④2②-%s④2②)
+Difference of two squares: %s④2②-%s④2②	Hiệu hai bình phương: %s④2②-%s④2②
+Multiplied out: %s = %s	Nhân ra: %s = %s
+nth term=%s	số hạng thứ n=%s
+Differences: %s	Hiệu: %s
+Each term is the two before it added: %s	Mỗi số hạng là tổng hai số trước: %s
+Everything on one side: %s=0	Chuyển hết về một vế: %s=0
+Total: %s	Tổng: %s
+Multiplied: %s=%s	Đã nhân: %s=%s
+Total: %s=%s	Tổng: %s=%s
+%s when %s	%s khi %s
+Total=%s	Tổng=%s
+cube root of %s=	căn bậc ba của %s=
+Sum of interior angles=180(n-2)	Tổng góc trong=180(n-2)
+Ratio: 1st angle	Tỉ lệ: góc thứ 1
+Outside the opposite corner: 180-%s=%s°	Ngoài góc đối diện: 180-%s=%s°
+Cosine rule: %s④2②=%s④2②+%s④2②-2×%s×%s×cos %s°=%s	Định lí côsin: %s④2②=%s④2②+%s④2②-2×%s×%s×cos %s°=%s
+Bearing of B from C: %s180=%s°	Phương vị của B từ C: %s180=%s°
+Bearing of A from C: %s=%s°	Phương vị của A từ C: %s=%s°
+Base	Đáy
+Volumes: %s-%s=%s	Thể tích: %s-%s=%s
+Slant height: Pythagoras	Đường sinh: định lí Pythagore
+Surface area=%sk④2②=%s, k④2②=%s, k=%s	Diện tích mặt=%sk④2②=%s, k④2②=%s, k=%s
+Cost=%s×%s=%s	Chi phí=%s×%s=%s
+Real length=%s×%s=%s %s	Độ dài thật=%s×%s=%s %s
+Length on drawing=%s÷%s=%s cm	Độ dài trên bản vẽ=%s÷%s=%s cm
+Real area=%s×%s=%s %s	Diện tích thật=%s×%s=%s %s
+Area on drawing=%s÷%s=%s cm²	Diện tích trên vẽ=%s÷%s=%s cm²
+Corner: x	Góc: x
+Centre: x	Tâm: x
+Centre: y	Tâm: y
+Gradient of 1st line=①%s-%s②%s-%s②=%s	Hệ số góc đường 1=①%s-%s②%s-%s②=%s
+Change=%s-%s=%s	Thay đổi=%s-%s=%s
+New amount=%s×%s=%s	Số mới=%s×%s=%s
+Difference: %s-%s=%s	Hiệu: %s-%s=%s
+Interest=%s-%s=%s	Lãi=%s-%s=%s
+Amount invested=%s-%s=%s	Tiền đầu tư=%s-%s=%s
+Interest=%s×%s=%s	Lãi=%s×%s=%s
+Amount invested=①%s②%s②×100=%s	Tiền đầu tư=①%s②%s②×100=%s
+Total=%s+%s=%s	Tổng=%s+%s=%s
+Salary=%s+%s=%s	Lương=%s+%s=%s
+Total=%s×%s=%s	Tổng=%s×%s=%s
+Before: 2nd part	Trước: phần 2
+After: 2nd part	Sau: phần 2
+Total=%s÷%s=%s	Tổng=%s÷%s=%s
+Scale 1 : n, n is	Tỉ lệ 1 : n, n là
+Difference in y=%s-%s=%s	Hiệu y=%s-%s=%s
+New time=%d h %d min	Giờ mới=%d h %d phút
+ %d min	 %d phút
+%d min	%d phút
+Area=%s×%s=%s m²	Diện tích=%s×%s=%s m²
+Estimate=%s=%s	Ước lượng=%s=%s
+Exact value: %s	Giá trị đúng: %s
+Percentage: %s×100=%s %	Phần trăm: %s×100=%s %
+Multiply: %s=%s	Nhân: %s=%s
+Top: power	Tử: lũy thừa
+Bottom: power	Mẫu: lũy thừa
+Probability: top	Xác suất: tử
+The one left=1-%s=%s	Cái còn lại=1-%s=%s
+Times it happened=%s×%s=%s	Số lần xảy ra=%s×%s=%s
+Range=%s-%s=%s	Khoảng biến thiên=%s-%s=%s
+Interquartile range=%s-%s=%s	Khoảng tứ phân vị=%s-%s=%s
+Together: %s=%s=%s	Gộp lại: %s=%s=%s
+Sum: %s=%s	Tổng: %s=%s
+Number: %s=%s	Số: %s=%s
+If that is n: from	Nếu đó là n: từ
+Total=%s=%s	Tổng=%s=%s
+Not in the histogram: %s-%s=%s	Không có trong biểu đồ: %s-%s=%s
+The rest: 360-%s=%s °	Còn lại: 360-%s=%s °
+The rest: %s-%s=%s	Còn lại: %s-%s=%s
+All the groups: %s	Tất cả các nhóm: %s
+Value in base year=①%s②%s②×100=%s	Giá trị năm gốc=①%s②%s②×100=%s
+The other one=%d×%s-(%s)=%s	Số còn lại=%d×%s-(%s)=%s
+Area=%s×%s=%s	Diện tích=%s×%s=%s
+Area=%s	Diện tích=%s
+Specific charge=①Q②m②=①%s②%s②=%s C kg⁻¹	Điện tích riêng=①Q②m②=①%s②%s②=%s C kg⁻¹
+Neutrons=A-Z=%s-%s=%s	Nơtron=A-Z=%s-%s=%s
+1st time: v	Lần 1: v
+2nd time: v	Lần 2: v
+tan θ=%s or %s	tan θ=%s hoặc %s
+At that height: %s=%st-%st④2②, t=①%s\xe5\xbe%s②%s②	Ở độ cao đó: %s=%st-%st④2②, t=①%s\xe5\xbe%s②%s②
+Wanted near point: %s	Điểm cực cận cần: %s
+Difference=t-t₀	Hiệu=t-t₀
+the mark's rows	các hàng của dấu
+All %d screens are as expected.\n	Cả %d màn hình đúng như mong đợi.\n
+%d of %d screens are as expected.\n	%d trên %d màn hình đúng.\n
+%s after %d of %d checks.\n	%s sau %d trên %d phép kiểm.\n
+Stopped with AC	Đã dừng bằng AC
+Stopped by the USB cable	Đã dừng do cáp USB
+CG100+ ended	CG100+ đã kết thúc
+Selftest %d\n	Tự kiểm tra %d\n
+%d %s a part that isn't installed.\n	%d %s một phần chưa cài.\n
+check needs	phép kiểm cần
+checks need	phép kiểm cần
+What was drawn is in Database, My files.\n	Hình đã vẽ ở Cơ sở dữ liệu, Tệp của tôi.\n
+TOOLS Key	Phím TOOLS
+Add-in Menu	Menu add-in
+Extra Key	Phím phụ
+Exit Key	Phím thoát
+Solid (Casio)	Đặc (Casio)
+Light Tint	Phủ nhạt
+Dark Tint	Phủ đậm
+Hide on Scroll	Ẩn khi cuộn
+Shortcut Keys	Phím tắt
+the mark's room	chỗ của dấu
+GCSE Biology	Sinh học GCSE
+GCSE Chemistry	Hóa học GCSE
+GCSE Physics	Vật lí GCSE
+Its notes: Notes on HOME, or HOME's search	Ghi chú: Ghi chú trên HOME, hoặc ô tìm của HOME
+Your files are still there	Tệp của bạn vẫn còn
+TOOLS on Casio's HOME opens	TOOLS trên HOME của Casio mở
+Extra key on Casio's HOME	Phím phụ trên HOME Casio
+Exit to Casio's HOME	Thoát về HOME Casio
+What TOOLS opens on Casio's HOME	TOOLS mở gì trên HOME Casio
+Hold it down for the add-in menu	Giữ để mở menu add-in
+On Casio's HOME it does what TOOLS does	Trên HOME Casio nó làm như TOOLS
+TOOLS always works too	TOOLS vẫn luôn dùng được
+From any page straight to Casio's HOME	Từ trang bất kỳ về thẳng HOME Casio
+Leaves CG100+ from any page	Rời CG100+ từ trang bất kỳ
+Your work is saved	Bài của bạn đã lưu
+CG100+ was updated	CG100+ đã được cập nhật
+It starts again now	Giờ khởi động lại
+CG100+'s file is damaged	Tệp CG100+ bị hỏng
+CG100+'s file is missing	Thiếu tệp CG100+
+List %d: 	DS %d: 
+Real value: a number	Giá trị thực: một số
+Two points: b²-4ac>0	Hai điểm: b²-4ac>0
+No points: b²-4ac<0	Không có điểm: b²-4ac<0
+At least one: b²-4ac≥0	Ít nhất một: b²-4ac≥0
+Total = ⑥1 + ⑥2 = ⑥3	Tổng = ⑥1 + ⑥2 = ⑥3
+Total = ⑥0×⑥1 + ⑥2 = ⑥3	Tổng = ⑥0×⑥1 + ⑥2 = ⑥3
+The number: 1 to 200	Số: 1 đến 200
+x tends to: a number	x tiến đến: một số
+Top = ⑥0+	Tử = ⑥0+
+Bottom = ⑥0+	Mẫu = ⑥0+
+Top: ⑥0→0	Tử: ⑥0→0
+Bottom: ⑥0→0	Mẫu: ⑥0→0
+Put x = ⑥0 in ⑥1	Thay x = ⑥0 vào ⑥1
+For large x: y→0	Khi x lớn: y→0
+y-axis: (0, ⑥0)	Trục y: (0, ⑥0)
+x-axis: (⑥0, 0)	Trục x: (⑥0, 0)
+Discriminant = ⑥0	Biệt thức = ⑥0
+From and To: numbers	Từ và Đến: các số
+Then n=: 0 to 12	Rồi n=: 0 đến 12
+From x = %s, y = %s:	Từ x = %s, y = %s:
+Amplitude a = ⑥0	Biên độ a = ⑥0
+Greatest speed = aω = ⑥0	Tốc độ lớn nhất = aω = ⑥0
+Domain: %s	Tập xác định: %s
+Range: %s	Tập giá trị: %s
+Domain: all real x	Tập xác định: mọi x thực
+Critical value=%s	Giá trị tới hạn=%s
+Critical value: %s	Giá trị tới hạn: %s
+Power=%s	Lực kiểm định=%s
+Mean = 1÷λ, so λ = 1÷%s = %s	Trung bình = 1÷λ, nên λ = 1÷%s = %s
+Mean=%s	Trung bình=%s
+Variance=%s	Phương sai=%s
+Mean=1÷λ, SD=1÷λ	Trung bình=1÷λ, SD=1÷λ
+Variance=1÷λ²	Phương sai=1÷λ²
+Median=%s	Trung vị=%s
+Exact values: numbers	Giá trị đúng: các số
+Number: a whole number	Số: số nguyên
+Binary: %s	Nhị phân: %s
+A and B: whole numbers	A và B: số nguyên
+Bits: 2 to 16	Bit: 2 đến 16
+Bits: 1 to 16	Bit: 1 đến 16
+Check: %s × %s = %s	Thử: %s × %s = %s
+Check: %s %s %s = %s	Thử: %s %s %s = %s
+Absolute error = |%s - %s| = %s	Sai số tuyệt đối = |%s - %s| = %s
+Relative error = %s ÷ %s = %s	Sai số tương đối = %s ÷ %s = %s
+Value = %s	Giá trị = %s
+Relative error = %s ÷ %s = %s (%s%)	Sai số tương đối = %s ÷ %s = %s (%s%)
+Bits: 2 to 32	Bit: 2 đến 32
+Range: %s to %s	Phạm vi: %s đến %s
+Absolute error = %s	Sai số tuyệt đối = %s
+Colours = 2^%s = %s	Số màu = 2^%s = %s
+Colours: 2^%s = %s	Số màu: 2^%s = %s
+Divide By: 2 or more	Chia cho: từ 2 trở lên
+Data: whole numbers	Dữ liệu: số nguyên
+Data: %s	Dữ liệu: %s
+Denary: %s	Thập phân: %s
+Code: 0 to 65535	Mã: 0 đến 65535
+Different Values: 1 or more	Số giá trị khác nhau: từ 1
+Unsigned: 0 to %s	Không dấu: 0 đến %s
+Small angles: %s=0	Góc nhỏ: %s=0
+Stationary points: %s=0	Điểm dừng: %s=0
+Put in %s	Thay %s
+Its value: %s=0	Giá trị của nó: %s=0
+No real roots: no stationary points	Vô nghiệm thực: không có điểm dừng
+Gradient = -1÷(⑥0) = ⑥1	Hệ số góc = -1÷(⑥0) = ⑥1
+Area = ⑥0 + ⑥1 = ⑥2	Diện tích = ⑥0 + ⑥1 = ⑥2
+Terms: a whole number	Số hạng: số nguyên
+Estimate = %s (4 s.f.)	Ước lượng = %s (4 CSCN)
+Steps: a whole number	Số bước: số nguyên
+Limit=%s (%s)	Giới hạn=%s (%s)
+Rate: its value	Tốc độ: giá trị của nó
+Greatest: %s + %s = ⑥0, so %s = %s	Lớn nhất: %s + %s = ⑥0, nên %s = %s
+Greatest = ⑥0, so %s = %s	Lớn nhất = ⑥0, nên %s = %s
+Model: ⑥0	Mô hình: ⑥0
+Least=%s	Nhỏ nhất=%s
+Arc = rθ = ⑥0	Cung = rθ = ⑥0
+Area = ⑥0 + 2×(⑥1) = ⑥2	Diện tích = ⑥0 + 2×(⑥1) = ⑥2
+Mass: in kg, e.g. 2	Khối lượng: kg, vd 2
+Given: from	Đã cho: từ
+Find: from	Tìm: từ
+Divided by: e.g. 9, 11 or 12	Chia cho: vd 9, 11 hoặc 12
+New variable: in x, e.g. 3x-2	Biến mới: theo x, vd 3x-2
+Mean: 1\xf7λ	Trung bình: 1\xf7λ
+A before: u	A trước: u
+B before: u	B trước: u
+At rest: 0	Đứng yên: 0
+A after: v	A sau: v
+B after: v	B sau: v
+Impulse: on B, in N s	Xung lượng: lên B, N s
+Before: u	Trước: u
+After: v	Sau: v
+Power: in W (18 kW: 18000)	Công suất: W (18 kW: 18000)
+From rest: 0	Từ nghỉ: 0
+Points: (x,y)	Điểm: (x,y)
+Angle α	Góc α
+Point: x	Điểm: x
+Point: y	Điểm: y
+Vectors: Points A, B, C, D	Vectơ: các điểm A, B, C, D
+Rod's weight: in N	Trọng lượng thanh: N
+Vectors: Point on a Line	Vectơ: điểm trên đường thẳng
+Best fit: %s	Khớp tốt nhất: %s
+Total: a number	Tổng: một số
+Least Var(X)=0	Var(X) nhỏ nhất=0
+Range: e is from 0 to 1	Phạm vi: e từ 0 đến 1
+First fall: t = u÷g = ⑥0	Rơi lần đầu: t = u÷g = ⑥0
+Speed away = e×⑥0 = ⑥1	Tốc độ bật ra = e×⑥0 = ⑥1
+Velocity after = \x070	Vận tốc sau = \x070
+Impulse = m(v-u) = ⑥0×⑥1 = ⑥2	Xung lượng = m(v-u) = ⑥0×⑥1 = ⑥2
+Impulse = Ft: F = ⑥0÷⑥1 = ⑥2	Xung lượng = Ft: F = ⑥0÷⑥1 = ⑥2
+Energy lost = ①1②2③×⑥0(⑥1-⑥2) = ⑥3	Năng lượng mất = ①1②2③×⑥0(⑥1-⑥2) = ⑥3
+Velocity = ⑥0÷⑥1×(\x070) = \x071	Vận tốc = ⑥0÷⑥1×(\x070) = \x071
+Impulse = Ft = ⑥1×⑥0 = ⑥2	Xung lượng = Ft = ⑥1×⑥0 = ⑥2
+Impulse = Ft = (\x070)×⑥0 = \x071	Xung lượng = Ft = (\x070)×⑥0 = \x071
+Pt-Rd-(change in PE) = ①1②2③mv²-①1②2③mu²	Pt-Rd-(biến thiên thế năng) = ①1②2③mv²-①1②2③mu²
+Work done against friction = Fd = ⑥0	Công thắng ma sát = Fd = ⑥0
+Work done by it = Pd cos α = ⑥0	Công của nó = Pd cos α = ⑥0
+Work done by it = Pd = ⑥0	Công của nó = Pd = ⑥0
+Work done = F×d = ⑥0	Công = F×d = ⑥0
+Vertically: %s cos θ = mg	Phương đứng: %s cos θ = mg
+Vertically: T cos %s-S cos %s = mg	Phương đứng: T cos %s-S cos %s = mg
+Vertically: %s cos %s = mg	Phương đứng: %s cos %s = mg
+Period = 2π÷ω = ⑥0	Chu kì = 2π÷ω = ⑥0
+Angular speed = v÷r = ⑥0	Tốc độ góc = v÷r = ⑥0
+Height above the lowest point = r+r×⑥0 = ⑥1	Độ cao trên điểm thấp nhất = r+r×⑥0 = ⑥1
+Height above the lowest point = r-r×⑥0 = ⑥1	Độ cao trên điểm thấp nhất = r-r×⑥0 = ⑥1
+Height = ⑥0	Độ cao = ⑥0
+Distance across = ⑥0 sin %s×t = ⑥1	Khoảng cách ngang = ⑥0 sin %s×t = ⑥1
+Solution %d:	Nghiệm %d:
+Moments about %s	Mômen quanh %s
+Greatest range = U²÷(g(1-sin α)) = ⑥0	Tầm xa nhất = U²÷(g(1-sin α)) = ⑥0
+Greatest range = U²÷(g(1+sin α)) = ⑥0	Tầm xa nhất = U²÷(g(1+sin α)) = ⑥0
+Greatest = U²÷(g(1-sin α)) = ⑥0	Lớn nhất = U²÷(g(1-sin α)) = ⑥0
+Greatest = U²÷(g(1+sin α)) = ⑥0	Lớn nhất = U²÷(g(1+sin α)) = ⑥0
+Greatest = ⑥0	Lớn nhất = ⑥0
+Friction = μR = ⑥0	Ma sát = μR = ⑥0
+Left side = (⑥0)+⑥1(⑥2)	Vế trái = (⑥0)+⑥1(⑥2)
+Highest: x	Cao nhất: x
+Path: y	Quỹ đạo: y
+Work against resistance = ∫(⑥0)dx, ⑥1 to ⑥2, = ⑥3	Công thắng lực cản = ∫(⑥0)dx, ⑥1 đến ⑥2, = ⑥3
+Work against resistance = ⑥0-⑥1 = ⑥2	Công thắng lực cản = ⑥0-⑥1 = ⑥2
+Across: %s = T = ⑥0	Ngang: %s = T = ⑥0
+Across: %s = 0	Ngang: %s = 0
+Across: %s = T cos(%s-%s) = ⑥0	Ngang: %s = T cos(%s-%s) = ⑥0
+Across: %s = %s sin %s = ⑥0	Ngang: %s = %s sin %s = ⑥0
+Total force at A = ⑤F²+R²③ = ⑥0	Hợp lực tại A = ⑤F²+R²③ = ⑥0
+Vertically: T cos %s+R sin %s = ⑥0	Phương đứng: T cos %s+R sin %s = ⑥0
+Vertically: T cos %s = mg	Phương đứng: T cos %s = mg
+Vertically: T cos %s-T cos %s = mg	Phương đứng: T cos %s-T cos %s = mg
+Real roots: b²-4ac ≥ 0	Nghiệm thực: b²-4ac ≥ 0
+Complementary function: ⑥0	Nghiệm phần thuần nhất: ⑥0
+Put it in: ⑥0 = ⑥1	Thay vào: ⑥0 = ⑥1
+Particular solution: ⑥0	Nghiệm riêng: ⑥0
+Terms: %s, %s	Số hạng: %s, %s
+Point: (1,2) or (1,2,3)	Điểm: (1,2) hoặc (1,2,3)
+Elements: E,A,B,C	Phần tử: E,A,B,C
+Elements: 1,3,7,9	Phần tử: 1,3,7,9
+Not associative: not a group	Không kết hợp: không phải nhóm
+Check: %s×%s + %s×(%s) = %s	Thử: %s×%s + %s×(%s) = %s
+Any order: %s	Thứ tự bất kỳ: %s
+Divisible by: 4,6 or 2,3,5	Chia hết cho: 4,6 hoặc 2,3,5
+About: a number	Khoảng: một số
+Add them: ⑥0	Cộng lại: ⑥0
+Left side = ⑥0	Vế trái = ⑥0
+Right side = ⑥0	Vế phải = ⑥0
+Integral = ⑥0	Tích phân = ⑥0
+The line y = ⑥0	Đường thẳng y = ⑥0
+Directrix: x = ⑥0	Đường chuẩn: x = ⑥0
+Before: u = \x070, u.w = ⑥0	Trước: u = \x070, u.w = ⑥0
+After: v = \x070, v.w = ⑥0	Sau: v = \x070, v.w = ⑥0
+Impulse = m(v-u) = \x070	Xung lượng = m(v-u) = \x070
+Bias = E(M)-⑥0 = ⑥1	Độ chệch = E(M)-⑥0 = ⑥1
+Bias = E(T)-⑥0 = ⑥1	Độ chệch = E(T)-⑥0 = ⑥1
+Point: x,y	Điểm: x,y
+Residual=%s	Phần dư=%s
+Power: %s	Lực kiểm định: %s
+Subtract: %s = (%s+%s)×%s÷√n	Trừ: %s = (%s+%s)×%s÷√n
+Steps: 1 to 30	Số bước: 1 đến 30
+First n: 1 to 64	n đầu: 1 đến 64
+Sum Sₙ: n	Tổng Sₙ: n
+Another term: n	Số hạng khác: n
+Rejected: %s > 1	Loại: %s > 1
+Rejected: %s = 0	Loại: %s = 0
+Rejected: %s < 0	Loại: %s < 0
+Area=(1/2)ab sin C	Diện tích=(1/2)ab sin C
+Segment=(1/2)r²(θ-sin θ)	Viên phân=(1/2)r²(θ-sin θ)
+nth term=⑥0+⑥1(n-1)=⑥2	số hạng n=⑥0+⑥1(n-1)=⑥2
+Diagram: %s	Hình: %s
+nth term: n: a whole number	số hạng n: n: số nguyên
+Sum Sₙ: n: a whole number	Tổng Sₙ: n: số nguyên
+First term a=⑥0	Số hạng đầu a=⑥0
+Difference d=⑥0	Công sai d=⑥0
+Ratio r=⑥0	Công bội r=⑥0
+fill in nth term: n	điền số hạng thứ n: n
+Show: %s	Hiện: %s
+Variance = %s	Phương sai = %s
+Standard error = %s÷√n = %s÷√%s = %s	Sai số chuẩn = %s÷√n = %s÷√%s = %s
+Width: a number	Độ rộng: một số
+Width = 2×%s×%s÷√n ≤ %s	Độ rộng = 2×%s×%s÷√n ≤ %s
+Row %d: 	Hàng %d: 
+Degrees of freedom: (%d-1)×(%d-1) = %d	Bậc tự do: (%d-1)×(%d-1) = %d
+Mean = Σxf÷Σf = %s÷%s = %s	Trung bình = Σxf÷Σf = %s÷%s = %s
+Probability: 0 to 1	Xác suất: 0 đến 1
+Mean = np = %s×%s = %s	Trung bình = np = %s×%s = %s
+Outside: 1-%s = %s	Bên ngoài: 1-%s = %s
+Odd: P	Lẻ: P
+Even: P	Chẵn: P
+Mode=%s	Mốt=%s
+Mode = ⑥0	Mốt = ⑥0
+Equations: in z, w, z*, w*	Phương trình: theo z, w, z*, w*
+Sides: 3 to 12	Số cạnh: 3 đến 12
+Corner: ⑥0	Góc: ⑥0
+Side = ⑥0×sin ⑥1 = ⑥2	Cạnh = ⑥0×sin ⑥1 = ⑥2
+Side = ⑥0 sin ⑥1%s	Cạnh = ⑥0 sin ⑥1%s
+Greatest |z| = ⑥0+⑥1 = ⑥2	|z| lớn nhất = ⑥0+⑥1 = ⑥2
+Least |z|=0	|z| nhỏ nhất=0
+Least |z| = ⑥0-⑥1 = ⑥2	|z| nhỏ nhất = ⑥0-⑥1 = ⑥2
+Least |z| = ⑥1-⑥0 = ⑥2	|z| nhỏ nhất = ⑥1-⑥0 = ⑥2
+Points: (0,0),(1,0),(1,1)	Điểm: (0,0),(1,0),(1,1)
+First: %s	Thứ nhất: %s
+Then: %s	Rồi: %s
+Image: a rhombus	Ảnh: hình thoi
+Area = ⑥0×⑥1 = ⑥2	Diện tích = ⑥0×⑥1 = ⑥2
+Acute angle: 180°-%s°	Góc nhọn: 180°-%s°
+Length AB = ⑥0	Độ dài AB = ⑥0
+Its length = ⑥0	Độ dài của nó = ⑥0
+Divisible by: a whole number	Chia hết cho: số nguyên
+Sum = ⑥0+⑥1	Tổng = ⑥0+⑥1
+Differentiate: ⑥0	Đạo hàm: ⑥0
+Sum = F(n+1)-F(⑥0)	Tổng = F(n+1)-F(⑥0)
+From r: a whole number	Từ r: số nguyên
+Term = ⑥0	Số hạng = ⑥0
+Sum to infinity = ⑥0	Tổng vô hạn = ⑥0
+Sum passes: a number	Tổng vượt: một số
+Sum to infinity: a/(1-r)	Tổng vô hạn: a/(1-r)
+Bottom = ⑥0	Mẫu = ⑥0
+Top = %s	Tử = %s
+Up to power: a whole number	Đến lũy thừa: số nguyên
+Up to power: 1 to 12	Đến lũy thừa: 1 đến 12
+Put it in: ⑥0	Thay vào: ⑥0
+New root: in A, e.g. 2A-1	Nghiệm mới: theo A, vd 2A-1
+Put it in: ⑥0 = 0	Thay vào: ⑥0 = 0
+Discriminant ⑥0	Biệt thức ⑥0
+General solution: CF+PI	Nghiệm tổng quát: CF+PI
+Values at t: a number	Giá trị tại t: một số
+Mean = (1/(b-a))∫f(x)dx	Trung bình = (1/(b-a))∫f(x)dx
+Mean = ⑥0÷⑥1 = ⑥2	Trung bình = ⑥0÷⑥1 = ⑥2
+Express: in θ, e.g. sin(θ)⁵	Biểu diễn: theo θ, vd sin(θ)⁵
+Express: sin(θ)⁵, or sin(5θ)	Biểu diễn: sin(θ)⁵, hoặc sin(5θ)
+At rest: F≤μR	Đứng yên: F≤μR
+Going up: t	Đi lên: t
+Stage %d	Giai đoạn %d
+Triangle: |AB|	Tam giác: |AB|
+Slope angle: 0 to 90°	Góc nghiêng: 0 đến 90°
+Friction F=μR: R=%s N on m₁, %s N on m₂	Lực ma sát F=μR: R=%s N trên m₁, %s N trên m₂
+Friction F=μR=μm₁g	Lực ma sát F=μR=μm₁g
+Friction F=μR=%s×%s	Lực ma sát F=μR=%s×%s
+Front, m₁: −%s−T=%sa	Phía trước, m₁: −%s−T=%sa
+Behind, m₂: T−%s=%sa	Phía sau, m₂: T−%s=%sa
+Behind, m₂: −%s=%sa	Phía sau, m₂: −%s=%sa
+Bearing=%s°	Phương vị=%s°
+Across: %s m/s. Up: %s m/s	Ngang: %s m/s. Đứng: %s m/s
+Speed=√(%s²+%s)=%s m/s	Tốc độ=√(%s²+%s)=%s m/s
+Across: %s×%s=%s m	Ngang: %s×%s=%s m
+Height: %s+%s×%s−%s×%s²=%s m	Độ cao: %s+%s×%s−%s×%s²=%s m
+Speed=√(%s²+%s²)=%s m/s	Tốc độ=√(%s²+%s²)=%s m/s
+Friction F=μR	Lực ma sát F=μR
+Acceleration = gradient	Gia tốc = hệ số góc
+Average speed=%s÷%s=%s m/s	Tốc độ TB=%s÷%s=%s m/s
+At the start: t	Lúc đầu: t
+Complete the square: ⑥0	Tách bình phương đúng: ⑥0
+Two different real roots: b²-4ac > 0	Hai nghiệm thực phân biệt: b²-4ac > 0
+The number: a whole number	Số: số nguyên
+True: %s is %s	Đúng: %s là %s
+Not true: %s=%s	Không đúng: %s=%s
+Not true: %s=%d	Không đúng: %s=%d
+Consecutive: %s=%s+1	Liên tiếp: %s=%s+1
+Not true: %s	Không đúng: %s
+Area = ab sin C÷2	Diện tích = ab sin C÷2
+%s (obtuse)=	%s (tù)=
+%s (acute)=	%s (nhọn)=
+Bearing (i east, j north): %s°	Phương vị (i đông, j bắc): %s°
+Integral = ⑥0 + c	Tích phân = ⑥0 + c
+When x = ⑥0: dy/dx = ⑥1 = ⑥2	Khi x = ⑥0: dy/dx = ⑥1 = ⑥2
+When x = ⑥0: d²y/dx² = ⑥1	Khi x = ⑥0: d²y/dx² = ⑥1
+Terms: ⑥0, ⑥1, ⑥2	Số hạng: ⑥0, ⑥1, ⑥2
+Not both: P((%s∩%s)') = 1-%s = %s	Không cả hai: P((%s∩%s)') = 1-%s = %s
+Neither: 1-%s = %s	Không cái nào: 1-%s = %s
+Picked: 2 to 8	Chọn: 2 đến 8
+Not all the same: 1-%s = %s	Không giống hết: 1-%s = %s
+None: P(0)	Không có: P(0)
+All three: %s	Cả ba: %s
+Outside: %s-%s = %s	Bên ngoài: %s-%s = %s
+Outside=%s	Bên ngoài=%s
+One value has no standard\ndeviation: it divides by n-1	Một giá trị không có độ lệch\nchuẩn: công thức chia cho n-1
+Variance = Σ(x-\xc2)²÷(n-1) = %s÷%s = %s	Phương sai = Σ(x-\xc2)²÷(n-1) = %s÷%s = %s
+Variance = Σ(x-\xc2)²÷n = %s÷%s = %s	Phương sai = Σ(x-\xc2)²÷n = %s÷%s = %s
+Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(TB của %s)² = %s-%s×%s² = %s
+Variance = Sxx÷(n-1) = %s÷%s = %s	Phương sai = Sxx÷(n-1) = %s÷%s = %s
+Variance = Σx²÷n-\xc2²	Phương sai = Σx²÷n-\xc2²
+Percentile: 1 to 99	Phân vị: 1 đến 99
+Outlier: %s	Ngoại lệ: %s
+Mean: 1st %s	Trung bình: lần 1 %s
+At the start: %s=0	Lúc đầu: %s=0
+Start: %s	Bắt đầu: %s
+Limit: %s	Giới hạn: %s
+Arc = rθ = ⑥0×⑥1 = ⑥2	Cung = rθ = ⑥0×⑥1 = ⑥2
+Segment = ⑥0 - ⑥1 = ⑥2	Viên phân = ⑥0 - ⑥1 = ⑥2
+Segment = ⑥0 - ⑥1	Viên phân = ⑥0 - ⑥1
+Segment=%s	Viên phân=%s
+Sample mean: a number	Trung bình mẫu: một số
+A probability: 0 to 1	Xác suất: 0 đến 1
+Least: P(A)+P(B)-1, or 0	Nhỏ nhất: P(A)+P(B)-1, hoặc 0
+Max P(A∩B)	P(A∩B) lớn nhất
+Min P(A∩B)	P(A∩B) nhỏ nhất
+Greatest: %s+%s-%s	Lớn nhất: %s+%s-%s
+Least: %s+%s-%s	Nhỏ nhất: %s+%s-%s
+Max P(A∪B)	P(A∪B) lớn nhất
+Min P(A∪B)	P(A∪B) nhỏ nhất
+Conditional: P(A	Có điều kiện: P(A
+Not independent: P(A)×P(B)≠P(A∩B)	Không độc lập: P(A)×P(B)≠P(A∩B)
+A and B: %s, P(%s)=%s	A và B: %s, P(%s)=%s
+Subtract: %s=%sσ	Trừ: %s=%sσ
+Middle: %s	Ở giữa: %s
+Inflection: %s, %s	Điểm uốn: %s, %s
+Divide: e^(-%sk)=%s÷%s	Chia: e^(-%sk)=%s÷%s
+Intercept=%s	Tung độ gốc=%s
+Divide: %s÷%s=e^(%sx-%s x)	Chia: %s÷%s=e^(%sx-%s x)
+Critical value: 0 to 1	Giá trị tới hạn: 0 đến 1
+%s evidence to suggest\n%s correlation between\n___ and ___	%s bằng chứng để cho rằng có\n%s tương quan giữa\n___ và ___
+At rest: t	Đứng yên: t
+Radius = ⑥0	Bán kính = ⑥0
+Chord = ⑥0	Dây cung = ⑥0
+Angle=%s	Góc=%s
+Angle between the tangents = %s°	Góc giữa hai tiếp tuyến = %s°
+Angle=%s°	Góc=%s°
+gradient = ⑥0	hệ số góc = ⑥0
+Gradient = lim (h→0) (⑥0) = ⑥1	Hệ số góc = lim (h→0) (⑥0) = ⑥1
+Area=1÷2×%s sin %s	Diện tích=1÷2×%s sin %s
+Area=1÷2×%s sin %s, so %s=%s	Diện tích=1÷2×%s sin %s, nên %s=%s
+Everyone: %s	Tất cả: %s
+How many: %s	Bao nhiêu: %s
+How many=%s	Bao nhiêu=%s
+Mean = np = %1×%2 = %3	Trung bình = np = %1×%2 = %3
+Variance = np(1-p) = %1×%2×%3 = %4	Phương sai = np(1-p) = %1×%2×%3 = %4
+Mean = λ = %1	Trung bình = λ = %1
+Mean = μ = %1	Trung bình = μ = %1
+Variance = σ² = %1² = %2	Phương sai = σ² = %1² = %2
+Standard deviation = σ = %1	Độ lệch chuẩn = σ = %1
+Mean = 1÷p = 1÷%1 = %2	Trung bình = 1÷p = 1÷%1 = %2
+Variance = (1-p)÷p² = %1÷%2² = %3	Phương sai = (1-p)÷p² = %1÷%2² = %3
+Comment: Remove a Value	Nhận xét: bỏ một giá trị
+Comment: Compare	Nhận xét: so sánh
+Comment: Correlation	Nhận xét: tương quan
+Sampling: Simple Random	Lấy mẫu: ngẫu nhiên đơn
+Sampling: Systematic	Lấy mẫu: hệ thống
+Sampling: Stratified	Lấy mẫu: phân tầng
+Sampling: Design	Lấy mẫu: thiết kế
+No	Không
+Grades 9 to 12	Lớp 9–12
+Sci Constants	Hằng số khoa học
+Box: None	Hộp: không
