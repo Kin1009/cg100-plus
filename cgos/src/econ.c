@@ -543,18 +543,18 @@ static char const *info_at(int i) { return info_line[i]; }
 static void info_show(void (*behind)(void)) { popup_lines(info_at, info_n, 0, behind); }
 #define INFO(...) snprintf(info_line[info_n++], sizeof info_line[0], __VA_ARGS__)
 
+static char const *const wiring_lines[] = {
+    "Measure the calculator's", "TX first: 3.3 V at most.",
+    "2.5 mm plug:", "Sleeve: GND",
+    "Ring: calculator sends,", "  1k to the box's RX",
+    "Tip: calculator listens,", "  1k to the box's TX",
+    "Pins: 0 to 3.3 V only",
+};
+static char const *wiring_line(int i) { return TR(wiring_lines[i]); }
 static void wiring_help(void (*behind)(void))
 {
-    static char const *const lines[] = {
-        "Measure the calculator's", "TX first: 3.3 V at most.",
-        "2.5 mm plug:", "Sleeve: GND",
-        "Ring: calculator sends,", "  1k to the box's RX",
-        "Tip: calculator listens,", "  1k to the box's TX",
-        "Pins: 0 to 3.3 V only",
-    };
     info_n = 0;
-    char const *line(int i) { return TR(lines[i]); }
-    popup_lines(line, sizeof lines / sizeof *lines, 0, behind);
+    popup_lines(wiring_line, sizeof wiring_lines / sizeof *wiring_lines, 0, behind);
 }
 
 //--- the sensor list and a custom sensor's pages ---------------------------------------------------------------
