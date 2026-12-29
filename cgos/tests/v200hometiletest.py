@@ -363,7 +363,7 @@ if want('set'):
         for x in b: s = (s * 31 + x) & 0xffffffff
         return struct.pack('<I', s)
     st = tempfile.mkdtemp()
-    ROW = DISP + ' UP UP UP'                    # (Selector Animation, with both Off: Cursor and Background follow)
+    ROW = DISP + ' UP UP UP UP'                    # (Selector Animation, with both Off: Cursor and Background follow)
     r = L.run(ROW + ' OK IDLE', 0, store=st)
     d0 = open(st + '/CG100P.CFG', 'rb').read()
     n = SI.index('SI_SELANIM') + 1 - 80         # (the values up to it: a file of the version it came with)

@@ -360,7 +360,7 @@ static void cfg_write(void)
     for(int i = CFG_VALUES; i < SI_COUNT && i < CFG_SECOND; i++) f.v[f.n++] = set_v[i];
     for(int i = CFG_SECOND; i < SI_COUNT; i++) {
         g.v[g.n++] = set_v[i];
-        if(set_v[i] != factory[i]) cfg_third = true;
+        if(set_v[i] != (i == SI_TOPBAR ? settings_default_topbar : factory[i])) cfg_third = true;
     }
     c.sum = checksum(&c);
     f.c = c;
