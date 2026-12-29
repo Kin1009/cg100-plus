@@ -7,6 +7,7 @@
 #include "cards.h"
 #include "g4e.h"
 #include "eact_note.h"
+#include "lang.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -171,7 +172,7 @@ static char const *const figs[] = {
     "```fig 100\nbox 40 30 60 34 \"First\" fill:blue\nstep 2-\narrow 102 47 148 47\nbox 150 30 60 34 \"Then\" fill:green\nstep 3-\narrow 212 47 258 47\nbox 260 30 70 34 \"At last\" fill:yellow\nstep 1\ncap What there is to begin with.\nstep 2\ncap What happens next.\nstep 3\ncap How it ends.\n```",
 };
 int note_nfigs(void) { return (int)(sizeof figs / sizeof *figs); }
-char const *note_fig(int i) { return figs[i]; }
+char const *note_fig(int i) { return TR(figs[i]); }
 
 int note_split(char const *b, int n)
 {
@@ -263,7 +264,7 @@ static give_t const lines[] = {
 static give_t const *give(char const *title, give_t const *g, int n, uint8_t *at, void (*behind)(void), bool raw)
 {
     popitem_t it[40];
-    for(int i = 0; i < n; i++) it[i] = (popitem_t){ g[i].name, NULL, raw ? POP_RAW : 0 };
+    for(int i = 0; i < n; i++) it[i] = (popitem_t){ raw ? TR(g[i].name) : g[i].name, NULL, raw ? POP_RAW : 0 };
     int const r = popup_list(title, it, n, *at, behind);
     if(r < 0) return NULL;
     *at = (uint8_t)r;

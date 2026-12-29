@@ -27600,3 +27600,139 @@ No	Không
 Grades 9 to 12	Lớp 9–12
 Sci Constants	Hằng số khoa học
 Box: None	Hộp: không
+Gold	Vàng
+Silver	Bạc
+Copper	Đồng
+Lead	Chì
+Iron	Sắt
+Aluminium	Nhôm
+Zinc	Kẽm
+Sulfur	Lưu huỳnh
+Tin	Thiếc
+Nitrogen	Nitơ
+Sodium	Natri
+Potassium	Kali
+Mercury	Thủy ngân
+VERTEX	ĐỈNH
+FOCUS	TIÊU ĐIỂM
+DIRECTRIX	ĐƯỜNG CHUẨN
+ASYMPTOTES	TIỆM CẬN
+SYMMETRY	TRỤC ĐỐI XỨNG
+RADIUS	BÁN KÍNH
+CENTER	TÂM
+ROOT	NGHIỆM
+INTERSECT	GIAO ĐIỂM
+INTSECT	GIAO
+LATUS RECTUM	DÂY QUA TIÊU
+LATUS	DÂY
+RECTUM	QUA TIÊU
+ECCENTRICITY	TÂM SAI
+PARALLEL	SONG SONG
+ORTHOGONAL	VUÔNG GÓC
+COINCIDENT	TRÙNG NHAU
+RELATION	VỊ TRÍ
+PLANE	MẶT PHẲNG
+LINES	ĐƯỜNG
+CROSS X	CẮT X
+CROSS Y	CẮT Y
+CROSS Z	CẮT Z
+MAX	LỚN NHẤT
+MIN	NHỎ NHẤT
+UPPER	CẬN TRÊN
+LOWER	CẬN DƯỚI
+MODIFY	SỬA
+TRACE	DÒ
+PAN	DỜI
+PEN	BÚT
+BOX	KHUNG
+SAMPLE	MẪU
+TIME	THỜI GIAN
+INTEGER	SỐ NGUYÊN
+FILE	TỆP
+ERR	LỖI
+ERROR	LỖI
+NOT FOUND	KHÔNG THẤY
+Go ERROR	LỖI CHẠY
+OK?	Đồng ý?
+MAIN MEMORY CLEARED!	ĐÃ XÓA BỘ NHỚ CHÍNH!
+STORAGE MEMORY CLEARED!	ĐÃ XÓA BỘ LƯU TRỮ!
+DO NOT DISCONNECT USB	KHÔNG RÚT CÁP USB
+ Main Mem   :[1]	 Bộ nhớ chính:[1]
+FORMAT SETTING	CÀI ĐỊNH DẠNG
+SLOPE=	HỆ SỐ GÓC=
+StickStyle	Kiểu cột
+Freq(1)	Tần số(1)
+Freq(2)	Tần số(2)
+Index(n)	Chỉ số(n)
+Size(Byte)	Cỡ(Byte)
+Time(s)	T.gian(s)
+Time(ms)	T.gian(ms)
+Time(min)	T.gian(ph)
+Time(hour)	T.gian(giờ)
+Time(m:s)	T.gian(ph:s)
+(SUN)	(CN)
+(MON)	(T2)
+(TUE)	(T3)
+(WED)	(T4)
+(THU)	(T5)
+(FRI)	(T6)
+(SAT)	(T7)
+[STEP 1]	[BƯỚC 1]
+[STEP 2]	[BƯỚC 2]
+[STEP 3]	[BƯỚC 3]
+[STEP 4]	[BƯỚC 4]
+→YES	→CÓ
+X-ICEPT	GIAO Ox
+Y-ICEPT	GIAO Oy
+X-CAL	TÍNH X
+Y-CAL	TÍNH Y
+x-Cal	Tính x
+y-Cal	Tính y
+∫d\x90 ROOT	∫d\x90 NGHIỆM
+∫d\x90 ISECT	∫d\x90 GIAO
+∫d\x90 MIXED	∫d\x90 GỘP
+Eq	PT
+P(A) = %0, P(B) = %1 and P(A and B) = %2. Find P(A given B) to 3 significant figures	P(A) = %0, P(B) = %1 và P(A và B) = %2. Tính P(A khi biết B), 3 chữ số có nghĩa
+P(A) = %0, P(B) = %1 and P(A and B) = %2. Find P(A or B)	P(A) = %0, P(B) = %1 và P(A và B) = %2. Tính P(A hoặc B)
+P(at least one)=1-(1-p)^n > t	P(ít nhất một)=1-(1-p)^n > t
+Sxx = Σ(x-\xc2)² or Σx² - (Σx)² ÷ n	Sxx = Σ(x-\xc2)² hoặc Σx² - (Σx)² ÷ n
+y when x=0	y khi x=0
+#Big Data	#Dữ liệu lớn
+Big Data	Dữ liệu lớn
+line x y x y ...	line x y x y ...
+box x y wide high "words"	box x y rộng cao "chữ"
+text x y "words"	text x y "chữ"
+label x y tox toy "words"	label x y đếnx đếny "chữ"
+math x y "formula"	math x y "công thức"
+num x y "T = " number figures "s"	num x y "T = " số chữ_số "s"
+cap words	cap chữ
+view left top right bottom x0 x1 y0 y1	view trái trên phải dưới x0 x1 y0 y1
+curly x y x y bend	curly x y x y độ_cong
+spring x y x y turns half	spring x y x y vòng nửa_rộng
+ell x y rx ry turn	ell x y rx ry xoay
+arc x y r from to	arc x y r từ đến
+plot x^2 from to	plot x^2 từ đến
+grid x y high wide wide ...	grid x y cao rộng rộng ...
+slider A start low high by "name"	slider A đầu thấp cao bước "tên"
+clock Z seconds	clock Z giây
+MOTION	CHUYEN DONG
+HYPOTHESIS TEST	KIEM DINH
+TITRATION	CHUAN DO
+WORKING	BAI LAM
+```fig 130\nview 30 10 340 120 0 4 0 10\naxes "x" "y"\nplot x^2/2+1 1 3 fill:blue\nplot x^2/2+1 0 4 blue thick\ntick x 1 "1"\ntick x 3 "3"\ncap The area from 1 to 3.\n```	```fig 130\nview 30 10 340 120 0 4 0 10\naxes "x" "y"\nplot x^2/2+1 1 3 fill:blue\nplot x^2/2+1 0 4 blue thick\ntick x 1 "1"\ntick x 3 "3"\ncap Diện tích từ 1 đến 3.\n```
+```fig 110\nell 110 55 70 40 fill:green\ncircle 90 55 16 fill:purple\nlabel 90 55 230 30 "First name"\nlabel 150 70 230 80 "Second name"\n```	```fig 110\nell 110 55 70 40 fill:green\ncircle 90 55 16 fill:purple\nlabel 90 55 230 30 "Tên thứ nhất"\nlabel 150 70 230 80 "Tên thứ hai"\n```
+```fig 110\nline 60 20 300 20 300 90 200 90\nline 160 90 60 90 60 20\nbox 160 78 40 24 "R" fill:white\nline 172 10 172 30 full:white\nline 172 8 172 32\nline 180 14 180 26 thick\nbox 173 18 7 5 full:white\ntext 176 42 "cell"\n```	```fig 110\nline 60 20 300 20 300 90 200 90\nline 160 90 60 90 60 20\nbox 160 78 40 24 "R" fill:white\nline 172 10 172 30 full:white\nline 172 8 172 32\nline 180 14 180 26 thick\nbox 173 18 7 5 full:white\ntext 176 42 "pin"\n```
+```fig 90\ngrid 60 6 19 60 60 60\nrow "i" "total" "output" fill:blue bold\nrow "1" "1" ""\nrow "2" "3" ""\nrow "3" "6" "6"\n```	```fig 90\ngrid 60 6 19 60 60 60\nrow "i" "tổng" "ra" fill:blue bold\nrow "1" "1" ""\nrow "2" "3" ""\nrow "3" "6" "6"\n```
+```fig 130\nslider A 2 1 4 1 "Height A"\nslider B 1 1 4 1 "Waves B"\nview 30 10 340 120 0 6.3 -4 4\naxes "x" "y"\nplot A*sin(B*x) blue thick\n```	```fig 130\nslider A 2 1 4 1 "Độ cao A"\nslider B 1 1 4 1 "Số sóng B"\nview 30 10 340 120 0 6.3 -4 4\naxes "x" "y"\nplot A*sin(B*x) blue thick\n```
+```fig 100\nbox 40 30 60 34 "First" fill:blue\nstep 2-\narrow 102 47 148 47\nbox 150 30 60 34 "Then" fill:green\nstep 3-\narrow 212 47 258 47\nbox 260 30 70 34 "At last" fill:yellow\nstep 1\ncap What there is to begin with.\nstep 2\ncap What happens next.\nstep 3\ncap How it ends.\n```	```fig 100\nbox 40 30 60 34 "Đầu" fill:blue\nstep 2-\narrow 102 47 148 47\nbox 150 30 60 34 "Rồi" fill:green\nstep 3-\narrow 212 47 258 47\nbox 260 30 70 34 "Cuối" fill:yellow\nstep 1\ncap Lúc đầu có gì.\nstep 2\ncap Sau đó ra sao.\nstep 3\ncap Kết thúc thế nào.\n```
+# Motion: suvat\nA car speeds up steadily on a straight road.\nPress left and right on a slider to change it.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Final speed\n= V = U + A*T\n## Distance\n= S = U*T + 1/2*A*T^2\nCheck: $v^2 = u^2 + 2as$ gives the same speed.\n= V^2 = U^2 + 2*A*S\n## Speed against time\nThe area under the line is the distance.\n= graph U + A*x from 0 to 20\n## When has it gone 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n	# Chuyển động: suvat\nMột ô tô tăng tốc đều trên đường thẳng.\nBấm trái, phải trên thanh trượt để đổi.\n= U = 5 from 0 to 30 step 1\n= A = 2 from -5 to 5 step 0.5\n= T = 4 from 0 to 20 step 1\n## Vận tốc cuối\n= V = U + A*T\n## Quãng đường\n= S = U*T + 1/2*A*T^2\nKiểm tra: $v^2 = u^2 + 2as$ cho cùng vận tốc.\n= V^2 = U^2 + 2*A*S\n## Vận tốc theo thời gian\nDiện tích dưới đường là quãng đường.\n= graph U + A*x from 0 to 20\n## Khi nào đi được 100 m?\n= solve 100 = U*z + 1/2*A*z^2 for z from 0 to 1000\n
+# Hypothesis test: binomial\nA coin lands on heads 15 times in 20 throws. Is it biased towards heads? Test at the 5% level.\n## 1. What is known\nThrows, chance of heads, heads seen, level:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Hypotheses\nLet p be the probability of heads.\n**H0:** p = 0.5\n**H1:** p > 0.5 (one tail)\n## 3. The probability\nIf H0 is true, the number of heads X is B(n, p). At least x heads is 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. Compare and conclude\n= if Q < S: Reject H0. There is enough evidence at this level that the coin is biased towards heads. | Do not reject H0. There is not enough evidence at this level that the coin is biased towards heads.\n	# Kiểm định giả thuyết: nhị thức\nTung đồng xu 20 lần được 15 lần ngửa. Đồng xu có lệch về mặt ngửa không? Kiểm định ở mức 5%.\n## 1. Đã biết\nSố lần tung, xác suất ngửa, số lần ngửa, mức:\n= N = 20\n= P = 0.5\n= x = 15\n= S = 0.05\n## 2. Giả thuyết\nGọi p là xác suất ra mặt ngửa.\n**H0:** p = 0.5\n**H1:** p > 0.5 (một phía)\n## 3. Xác suất\nNếu H0 đúng, số lần ngửa X theo B(n, p). Ít nhất x lần ngửa là 1 - P(X <= x-1):\n= Q = 1 - BinomialCD(x-1,N,P) to 3 sf\n## 4. So sánh và kết luận\n= if Q < S: Bác bỏ H0. Ở mức này có đủ bằng chứng rằng đồng xu lệch về mặt ngửa. | Không bác bỏ H0. Ở mức này không đủ bằng chứng rằng đồng xu lệch về mặt ngửa.\n
+# Titration\n25.0 cm^3 of sodium hydroxide is neutralised by sulfuric acid.\nH2SO4 + 2NaOH: 1 mole of acid needs 2 moles of alkali.\n## 1. Titres (cm^3)\nWrite in your own concordant results.\n= A = 23.45\n= B = 23.55\nMean titre:\n= T = (A+B)/2 to 2 dp\n## 2. Moles of acid\nIts concentration (mol/dm^3), then times the volume in dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Moles of alkali\nTwice as many:\n= M = 2*N to 3 sf\n## 4. Concentration of alkali\nMoles / volume in dm^3, in mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n	# Chuẩn độ\n25.0 cm^3 dung dịch natri hydroxit được trung hòa bằng axit sunfuric.\nH2SO4 + 2NaOH: 1 mol axit cần 2 mol kiềm.\n## 1. Thể tích chuẩn độ (cm^3)\nGhi các kết quả phù hợp của bạn.\n= A = 23.45\n= B = 23.55\nThể tích trung bình:\n= T = (A+B)/2 to 2 dp\n## 2. Số mol axit\nNồng độ (mol/dm^3), rồi nhân với thể tích theo dm^3:\n= C = 0.1\n= N = C*T/1000 to 3 sf\n## 3. Số mol kiềm\nGấp đôi:\n= M = 2*N to 3 sf\n## 4. Nồng độ kiềm\nSố mol / thể tích theo dm^3, đơn vị mol/dm^3:\n= V = 25\n= K = M/(V/1000) to 3 sf\n
+Liquid	Lỏng
+Gas	Khí
+Solid (state)	Rắn
+No. (element)	Số
+No.57~71	Số 57~71
+No.89~103	Số 89~103
+La (cell)	Họ La
+Ac (cell)	Họ Ac
