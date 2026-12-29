@@ -88,8 +88,8 @@ int g4_put_text(expr_t *e, char const *s, int n)
         int k = utf8((uint8_t const *)s + i, n - i, &u), code = 0;
         if(u >= 0x100001 && u <= 0x10EFFF) code = u - 0x100000;     /* (never one of our tokens, 0xF000 up) */
         else for(unsigned c = 0; c < sizeof runs / sizeof *runs; c++) if(u >= runs[c].u && u < runs[c].u + runs[c].n) code = runs[c].c + (u - runs[c].u);
-        /* (a lone lead byte would swallow the next character when it is drawn) */
-        if(code == 0x7F || (code >= 0xE5 && code <= 0xE7) || (code > 0xFF && code >> 8 != 0x7F && (code >> 8 < 0xE5 || code >> 8 > 0xE7))
+        /* (a lone lead byte would swallow the next character when it is drawn; 0xE8 and 0xE9: our own signs and letters) */
+        if(code == 0x7F || (code >= 0xE5 && code <= 0xE7) || (code > 0xFF && code >> 8 != 0x7F && (code >> 8 < 0xE5 || code >> 8 > 0xE9))
            || (code > 0xFF && !(code & 0xFF))) code = '?';
         if(code) add_code(e, code);
         else {

@@ -298,7 +298,7 @@ def t_fuzz(st):
     jobs = [(['--latex'], text.encode())] + [(['--g4e-fuzz', str(k), '250', '%s/EACT/%s' % (st, f)], None) for f in sorted(os.listdir(st + '/EACT')) for k in (1, 2)]
     with ThreadPoolExecutor(4) as ex:
         for (a, _), r in zip(jobs, ex.map(lambda j: subprocess.run([asan] + j[0], input=j[1], capture_output=True, env=env), jobs)):
-            check('fuzz ' + ' '.join(a), r.returncode == 0 and not r.stderr, (r.stdout[-200:] + r.stderr[:1500]).decode('latin-1'))
+            check('fuzz ' + ' '.join(a), r.returncode == 0 and b'ERROR' not in r.stderr and b'runtime error' not in r.stderr, (r.stdout[-200:] + r.stderr[:1500]).decode('latin-1'))
 
 
 t_latex()

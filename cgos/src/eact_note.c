@@ -187,7 +187,7 @@ int note_split(char const *b, int n)
         }
         return e;
     }
-    if(*b == '|') while(e + 1 < n && b[e + 1] == '|') { e++; LINE(e); }
+    if(n && *b == '|') while(e + 1 < n && b[e + 1] == '|') { e++; LINE(e); }
     #undef LINE
     return e;
 }
