@@ -7,7 +7,7 @@ Written by Claude, 29 December 2026. Built and tested in the simulator only; not
 - Vietnamese mode is the language Tiếng Việt (System > Language) with the + on. There is no setting of its own, so there is one place to turn it back.
 - In it, Science and Maths (GCSE Maths, renamed Toán) open Vietnam's school pages for grades 9 to 12. The old English pages are still there, at the end of each list.
 - The Periodic Table shows school masses (whole numbers, chlorine 35.5) and each element's valency ("Hóa trị").
-- The pages are in their own part, `CGVN.CGP`. `science/` builds them as an add-in of their own, `Science.g3a`.
+- The pages are in their own part, `CGVN.CGP`. `science/` builds them as an add-in of their own, `.CGVNSCI.g3a` (a hidden name).
 
 ## Changing the pages
 
