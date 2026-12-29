@@ -36,7 +36,7 @@
 
    V200ANIM: System > Display Settings > Power-off's other styles: mode 3 has the picture behind the payload, packed
    (hook/offhook.c says how), made here a few ms at a time while nobody presses a key; mode 4 is Your Screen (no
-   picture). Bits 16 to 19 are the effect. A picture that does not fit: CG100+'s. */
+   picture), mode 5 Name with CRT (V210OFF). Bits 16 to 19 are the effect. A picture that does not fit: CG100+'s. */
 #include "oshook.h"
 #include "os.h"
 #include "settings.h"
@@ -75,7 +75,7 @@ int oshook_size(int mode, bool start, int still_n)
 static uint32_t made_of(int mode, boot_owner_t const *own)
 {
     uint32_t h = (offhook_sum ^ (uint32_t)mode) * 0x01000193 ^ offhook_len;
-    if((mode & 0xff) == 3) h = (h ^ off_sum()) * 0x01000193;
+    if((mode & 0xff) >= 3) h = (h ^ off_sum()) * 0x01000193;
     if(own) for(unsigned i = 0; i < sizeof *own; i++) h = (h ^ ((uint8_t const *)own)[i]) * 0x01000193;
     return h;
 }
@@ -110,6 +110,13 @@ bool oshook_build(uint8_t *buf, int mode, bool start, boot_owner_t const *own, u
     if(zinflate_packed(p, (int)offhook_len, offhook_z, (int)offhook_zlen) != (int)offhook_len) return false;
     put32(p + 8, mode);
     if(own) memcpy(p + offhook_owner, own, sizeof *own);
+    if((mode & 0xff) >= 3) {            /* V210OFF: the theme's colour; Name with CRT: its still's places too */
+        boot_look_t look;
+        memset(&look, 0, sizeof look);
+        if((mode & 0xff) == 5) boot_look(&look);
+        else off_tint(look.c);
+        memcpy(p + offhook_look, &look, sizeof look);
+    }
     if(still_n) memcpy(p + offhook_len, still, still_n);
     uint32_t h = 0x811C9DC5;
     for(uint32_t i = 0; i < offhook_len + still_n; i++) h = (h ^ p[i]) * 0x01000193;
@@ -313,7 +320,7 @@ void oshook_begin(void)
        the other). The extras off: likewise */
     if(!os_extras || lock_exists()) v = ST_CASIO;
     int mode = !(ids & 2) ? -1 : v == ST_CASIO ? (restart ? 2 : -1) : v == ST_OFF ? 0
-             : v == ST_CG && !fx ? 1 : v == ST_SCREEN ? 4 | fx : 3 | fx;
+             : v == ST_CG && !fx ? 1 : v == ST_SCREEN ? 4 : v == ST_NAME && !fx ? 5 : 3 | fx;
     if(restart) mode |= 0x100;
     bool want = mode >= 0 || start;
     boot_owner_t *own = mode >= 0 && (mode & 0xff) == 1 ? owner_picture(true) : NULL;
@@ -321,7 +328,7 @@ void oshook_begin(void)
     int cmp = want ? 16 + 32 * entries(mode, start) : 0;
     uint8_t got[16 + 64], is[16 + 64];
     int n = file_read(HOOK_FILE, got, want ? cmp : (int)sizeof got), still_n = 0;
-    bool pic = mode >= 0 && (mode & 0xff) == 3;
+    bool pic = mode >= 0 && ((mode & 0xff) == 3 || (mode & 0xff) == 5);
     if(pic && n == cmp) {               /* (its picture's size is the file's own) */
         still_n = (int)((uint32_t)got[24] << 24 | got[25] << 16 | got[26] << 8 | got[27]) - (int)offhook_len;
         if(still_n <= 0 || still_n > PACK_MAX + 2048) still_n = 0;

@@ -1,0 +1,6 @@
+form: XS_SECTOR
+ask: A sector has radius 6 and angle
+ask: 1.2 radians. Find its arc and its area.
+keys: 6 EXE 1.2 EXE NEXTTAB
+see: 7.2
+see: 21.6

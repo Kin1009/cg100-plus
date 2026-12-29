@@ -136,7 +136,6 @@ void gt_setup_menu(void (*under)(void))
 //--- the Function tab's Tools ---------------------------------------------------------
 
 /* The relation signs, as Change Symbol lists them */
-char const *const gt_rel_text[5] = { "=", ">", "<", "\x12", "\x10" };
 
 /* The Built-In Functions (Tools > Built-In Function) */
 #define Y_ "\xE6\xF0="

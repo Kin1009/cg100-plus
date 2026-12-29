@@ -7,6 +7,7 @@
    The file is written on a pause in the keys, when the page is left and at power-off, by fx_save: the old one is there until the
    new one is whole. What is being typed is in it too. */
 #include "os.h"
+#include "topbar.h"
 #include "osfont.h"
 #include "math2d.h"
 #include "catalog.h"
@@ -20,6 +21,7 @@
 #include "doc_cas.h"
 #include "casapp.h"
 #include "cas.h"
+#include "chk.h"
 #include "parts.h"
 #include <math.h>
 #include <stdio.h>
@@ -27,7 +29,7 @@
 #include <string.h>
 
 void db_status(char const *text);           /* database.c */
-bool eq_types_something(int k);             /* equation.c */
+bool eq_types_something(int k);             /* popup.c */
 
 #define BLUE    0x001f
 #define GREY    0x8410
@@ -366,6 +368,64 @@ static void answer_draw(live_t const *l, int k, int x, int L)
     m2_draw(l->res[k], x, L, NULL);
 }
 
+/* V210CHECK: rows of plain text, cut between words; their height */
+static int rows_text(char const *s, int y, bool drawn, uint16_t col)
+{
+    int const y0 = y;
+    while(*s) {
+        char t[120];
+        int n = 0, cut = 0;
+        while(s[n] && s[n] != '\n' && n < (int)sizeof t - 2) {
+            if((uint8_t)s[n] >= 0xe5 && (uint8_t)s[n] <= 0xe8 && s[n + 1]) { t[n] = s[n]; n++; }     /* (é is E6 0A: no new line) */
+            t[n] = s[n];
+            n++;
+            if(s[n] && s[n] != ' ' && s[n] != '\n') continue;
+            t[n] = 0;
+            if(menu_w(t) > X1 - X0 - 12 && cut) break;
+            cut = n;
+        }
+        if(!cut) cut = n;
+        t[cut] = 0;
+        if(drawn) os_text_raw(px(X0 + 12), py(y), OSF_MENU, col, t);
+        y += 20;
+        s += cut;
+        while(*s == ' ' || *s == '\n') s++;
+    }
+    return y - y0;
+}
+/* a line of working on a page that checks them: the verdict at its right, the first wrong one in a red box, why under it */
+static int step_marks(live_t const *l, int wide, int y, int L, int h, bool drawn)
+{
+    static char const *const words[] = { "", "Follows", "Follows, from a wrong line", "Can't tell", "Doesn't follow", "Doesn't follow" };
+    if(l->mark == DM_NONE) return h;
+    char const *t = words[l->mark];
+    int const tw = os_text_width(OSF_MENU, t);
+    bool const fits = wide + 14 + tw <= X1, box = l->mark == DM_FIRST;
+    int const ty = fits ? L + 4 : y + h;
+    if(drawn) {
+        if(box) fill(X1 - tw - 4, ty, X1 + 3, ty + 18, RED);
+        os_text(px(X1 - tw), py(ty), OSF_MENU, box ? OS_WHITE : l->mark == DM_NOT ? RED : l->mark == DM_FOLLOWS ? BLUE : GREY, t);
+    }
+    if(!fits) h += 20;
+    if(l->say) h += rows_text(l->say, y + h, drawn, OS_BLACK);
+    return l->try_ ? h + rows_text(TR("Try each answer: one was added above"), y + h, drawn, OS_BLACK) : h;
+}
+/* the page's own line: how it went */
+static char const *check_head(void)
+{
+    int steps = 0, bad = 0, open = 0, try_ = 0;
+    for(int i = 0; i < D.n; i++) if(D.ln[i].l) {
+        int const k = D.ln[i].l->kind, m = D.ln[i].l->mark;
+        if(k == DL_BAD) open++;
+        if(k != DL_STEP) continue;
+        steps += m != DM_NONE;
+        bad += m == DM_FIRST;
+        try_ += D.ln[i].l->try_;
+        open += m == DM_CANT;
+    }
+    return bad ? "The first wrong line is marked" : !steps ? "Checks each line with the one above" : open ? "No wrong line found, not all could be checked" : try_ ? "Every line follows. Try each answer" : "Every line follows";
+}
+
 /* ... and what stands under a line's answers */
 static int live_body(int i, int y, bool drawn);
 static int live_line(int i, int y, bool drawn)
@@ -389,6 +449,12 @@ static int live_body(int i, int y, bool drawn)
         if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, "Letters stay letters");
         return 22;
     }
+    if(l->kind == DL_CHECK) {
+        bool const new_ = D.n == 1 || (D.n == 2 && !D.ln[1].l && !D.ln[1].s[0]);
+        if(drawn) os_text(px(X0), py(y + 2), OSF_MENU, GREY, check_head());
+        if(drawn && new_) os_text(px(X0), py(y + 24), OSF_MENU, GREY, "Type your first line, then EXE");
+        return new_ ? 44 : 22;
+    }
     if(l->kind == DL_BAD && !typing) {
         int h = text_line(D.ln[i].s + 2, y, drawn);
         if(h < 20) h = 20;
@@ -398,7 +464,7 @@ static int live_body(int i, int y, bool drawn)
     expr_t const *e = typing ? ed : l->e;
     int w, up, down, x = X0;
     m2_measure(e, &w, &up, &down);
-    char const *kw = l->kind == DL_SOLVE ? "Solve" : l->kind == DL_GRAPH ? "Graph" : l->kind == DL_TABLE ? "Table" : l->kind == DL_IF ? "If" : l->kind == DL_ASSUME ? "Assume" : NULL;
+    char const *kw = l->kind == DL_SOLVE ? "Solve" : l->kind == DL_GRAPH ? "Graph" : l->kind == DL_TABLE ? "Table" : l->kind == DL_IF ? "If" : l->kind == DL_ASSUME ? "Assume" : l->how == CK_DERIV ? "Derivative" : l->how == CK_INTEG ? "Integral" : NULL;
     int rw = 0, ru = 0, rd = 0;
     char tag[16] = "";
     bool answers = !typing && l->nres && !(l->kind == DL_DEF && l->as == AS_AUTO && plain_number(l->e, l->rhs)) && l->kind != DL_IF && !l->relation;
@@ -425,6 +491,17 @@ static int live_body(int i, int y, bool drawn)
     }
     if(typing) return h;
     if(!l->ok && l->why[0]) { if(drawn) os_text(px(X0), py(y + h), OSF_MENU, RED, l->why); return h + 20; }
+    if(l->kind == DL_STEP) {
+        int wide = x + w;
+        if(l->r[0]) {                       /* the question's range, behind its line */
+            char t[80] = "", a[36], b[36];
+            m2_to_shown(l->r[0], a, sizeof a);
+            m2_to_shown(l->r[1], b, sizeof b);
+            snprintf(t, sizeof t, "%s to %s", a, b);
+            if(wide + 14 + menu_w(t) <= X1) { if(drawn) os_text_raw(px(wide + 14), py(L + 4), OSF_MENU, GREY, t); wide += 14 + menu_w(t); }
+        }
+        return step_marks(l, wide, y, L, h, drawn);
+    }
     if(l->relation && l->ok && l->kind != DL_IF) {
         char const *t = l->yes ? "True" : "False";
         int tw = os_text_width(OSF_MENU, t);
@@ -548,13 +625,15 @@ static void draw(void)
     db_status(t);
     if(ed) keypad_mod_icon(FR_X + 16, FR_Y);
     if(!D.n) { os_text(px(X0), py(TOP + 4), OSF_MENU, GREY, "Empty. Type a sum, or press TOOLS"); return; }
+    int const under = bar_open(TOP, (uint32_t)scroll, BAR_PAGE) ? TOP : 0;      /* V220TOPBAR */
     m2_clip(py(TOP), py(FR_H - 1));
-    for(int i = line_at(scroll); i < D.n && ys[i] < scroll + VIEW_H; i++, page_row_end()) {
+    for(int i = line_at(scroll > under ? scroll - under : 0); i < D.n && ys[i] < scroll + VIEW_H; i++, page_row_end()) {
         int y = TOP + ys[i] - scroll;
         if(!page_row(y, D.ln[i].h, TOP, TO_PAGE)) continue;
         if(i == cur) fill(1, y + 1, 3, y + D.ln[i].h - 2, BLUE);
         line(i, y, true);
     }
+    bar_close();
     m2_clip(0, DHEIGHT - 1);
     int total = ys[D.n];
     if(total > VIEW_H) {
@@ -589,7 +668,7 @@ static char *compose(live_t const *l, expr_t const *e)
     char *b = malloc(DOC_LINE + 1);
     int n = 0;
     if(!b) return NULL;
-    bool ok = add(b, &n, "= ") && (l->kind != DL_SOLVE || add(b, &n, "solve ")) && (l->kind != DL_ASSUME || add(b, &n, "assume ")) && (l->kind != DL_GRAPH || add(b, &n, "graph "))
+    bool ok = add(b, &n, "= ") && (l->kind != DL_SOLVE || add(b, &n, "solve ")) && (l->kind != DL_ASSUME || add(b, &n, "assume ")) && (!l->how || add(b, &n, l->how == CK_DERIV ? "derivative: " : "integral: ")) && (l->kind != DL_GRAPH || add(b, &n, "graph "))
         && (l->kind != DL_TABLE || add(b, &n, "table ")) && (l->kind != DL_IF || add(b, &n, "if ")) && add_expr(b, &n, e);
     if(ok && l->want >= 0) {
         expr_t *w = m2_new(NULL, 0, false);
@@ -1063,14 +1142,14 @@ static void range(void)
 {
     live_t *l = D.ln[cur].l;
     static char const *const names[3] = { "From", "To", "Step" };
-    int const want = l->kind == DL_SOLVE ? 2 : 3;
+    int const want = l->kind == DL_SOLVE || l->kind == DL_STEP ? 2 : 3;
     expr_t *r[3], *was[3] = { l->r[0], l->r[1], l->r[2] };
     static char const *const start[3] = { "0", "10", "1" };
     bool ok = true;
     for(int i = 0; i < 3; i++) {
         r[i] = l->r[i] ? m2_copy(l->r[i], NULL, 0) : m2_new(NULL, 0, false);
         if(!r[i]) { ok = false; continue; }
-        if(!l->r[i] && i < want && l->kind != DL_SOLVE && (l->kind != DL_GRAPH || i < 2)) { cursor_t c = { r[i], 0 }; m2_insert_string(&c, l->kind == DL_GRAPH && !i ? "\x87" "5" : l->kind == DL_GRAPH ? "5" : start[i]); }
+        if(!l->r[i] && i < want && l->kind != DL_SOLVE && (l->kind != DL_GRAPH || i < 2)) { cursor_t c = { r[i], 0 }; m2_insert_string(&c, l->kind == DL_GRAPH && !i ? "\x87" "5" : l->kind == DL_GRAPH ? "5" : l->kind == DL_STEP && i ? D.rad ? "2\xe6\x4f" : "360" : start[i]); }
     }
     for(int i = 0; i < want && ok && !(l->kind == DL_GRAPH && i == 2); i++) ok = ask_expr(names[i], r[i]);
     if(ok) {
@@ -1173,6 +1252,23 @@ static void insert(void)
         if(r > 0) insert_kind(r == 5 ? 6 : r);
         return;
     }
+    if(D.check) {
+        static popitem_t const c[] = { { "Next Line", NULL, 0 }, { "Derivative", NULL, 0 }, { "Integral", NULL, 0 }, { "New Question", NULL, 0 }, { "Text", NULL, 0 }, { "Picture", NULL, 0 } };
+        int r = popup_list("Insert", c, 6, 0, draw), q = 1, body;
+        if(r == 3) {                        /* a heading: the lines under it are compared from there */
+            char t[24];
+            for(int i = 0; i < D.n; i++) {
+                if(q == 1 && D.ln[i].l && D.ln[i].l->kind == DL_STEP) q = 2;      /* (one without a heading) */
+                q += heading_of(i, &body) == 2;
+            }
+            snprintf(t, sizeof t, "## Question %d", q);
+            if(!replace(D.n ? cur + 1 : 0, 0, t, 1)) return;
+            if(cur + 1 < D.n) cur++;
+        }
+        if(r == 4 || r == 5) insert_kind(r == 5 ? 6 : 1);
+        else if(r >= 0 && new_line(r == 1 ? "= derivative: " : r == 2 ? "= integral: " : "= ")) type_line(-1, true);
+        return;
+    }
     static popitem_t const it[] = { { "Maths", NULL, 0 }, { "Text", NULL, 0 }, { "Equation", NULL, 0 }, { "Graph", NULL, 0 }, { "Table", NULL, 0 }, { "If", NULL, 0 }, { "Picture", NULL, 0 } };
     insert_kind(popup_list("Insert", it, 7, 0, draw));
 }
@@ -1225,16 +1321,32 @@ static void angle(void)
     }
     else replace(at, 1, s, 1);
 }
-/* the page's switch: a CAS page, or numbers */
-static void letters(void)
+/* the page's switch: numbers, a CAS page, or one that checks its lines */
+static void page_kind(void)
 {
-    static char const *const it[2] = { "Stand for numbers", "Stay letters (CAS)" };
-    int r = popup_choose("Letters", it, 2, D.cas, draw);
-    if(r < 0 || r == D.cas) return;
-    int at = -1, body;
-    for(int i = 0; i < D.n; i++) if(D.ln[i].l && D.ln[i].l->kind == DL_CAS) at = i;
-    if(r) { at = D.n && heading_of(0, &body) ? 1 : 0; if(!replace(at, 0, "= letters", 1)) return; cur = at; show_cur(); }
-    else replace(at, 1, "", 0);
+    static char const *const it[3] = { "Letters are numbers", "Letters stay (CAS)", "Check my lines" }, *const s[3] = { "", "= letters", "= check" };
+    int const is = D.check ? 2 : D.cas;
+    int r = popup_choose("Page", it, D.check || PART_THERE(check) ? 3 : 2, is, draw), at = -1, body;
+    if(r < 0 || r == is) return;
+    for(int i = 0; i < D.n; i++) if(D.ln[i].l && D.ln[i].l->kind == (D.check ? DL_CHECK : DL_CAS)) at = i;
+    if(is) { replace(at, 1, s[r], r > 0); return; }
+    at = D.n && heading_of(0, &body) ? 1 : 0;
+    if(replace(at, 0, s[r], 1)) { cur = at; show_cur(); }
+}
+/* V210CHECK: what a line of working is: the next one, or the derivative or the integral of the one above */
+static void step_kind(void)
+{
+    static char const *const it[3] = { "The next line", "The derivative", "The integral" };
+    live_t *l = D.ln[cur].l;
+    int r = popup_choose("This line is", it, 3, l->how, draw);
+    if(r < 0 || r == l->how) return;
+    uint8_t const was = l->how;
+    l->how = (uint8_t)r;
+    char *s = compose(l, l->e);
+    l->how = was;
+    if(s) replace(cur, 1, s, 1);
+    else say("This line is too long", NULL);
+    free(s);
 }
 static void delete_line(void)
 {
@@ -1243,18 +1355,19 @@ static void delete_line(void)
 }
 static void tools(void)
 {
-    enum { T_INSERT, T_WORK, T_COPY, T_ANSWER, T_RANGE, T_TEXT, T_MOVE, T_DELETE, T_HEAD, T_FIND, T_ANGLE, T_LETTERS, T_UNDO, T_N };
-    static char const *const names[T_N] = { "Insert", "Show Working", "Copy Answer", "Answer", "From, To, Step", "Edit as Text", "Move Line", "Delete Line", "Headings", "Find", "Angle", "Letters", "Undo" };
+    enum { T_INSERT, T_WORK, T_COPY, T_STEP, T_ANSWER, T_RANGE, T_TEXT, T_MOVE, T_DELETE, T_HEAD, T_FIND, T_ANGLE, T_LETTERS, T_UNDO, T_N };
+    static char const *const names[T_N] = { "Insert", "Show Working", "Copy Answer", "This Line Is", "Answer", "From, To, Step", "Edit as Text", "Move Line", "Delete Line", "Headings", "Find", "Angle", "Page", "Undo" };
     live_t const *l = D.n ? D.ln[cur].l : NULL;
     int k = l ? l->kind : -1, id[T_N], n = 0;
     popitem_t it[T_N];
     for(int i = 0; i < T_N; i++) {
         if((i == T_WORK || i == T_COPY) && !(D.cas && (k == DL_SUM || k == DL_DEF || k == DL_SOLVE) && l->nres && !l->relation && (i == T_WORK || l->nres == 1))) continue;
         if(i == T_ANSWER && !((k == DL_SUM || k == DL_DEF || k == DL_SOLVE) && !l->relation)) continue;
-        if(i == T_RANGE && k != DL_GRAPH && k != DL_TABLE && k != DL_SOLVE && !(k == DL_DEF && plain_number(l->e, l->rhs))) continue;
+        if(i == T_STEP && k != DL_STEP) continue;
+        if(i == T_RANGE && k != DL_STEP && k != DL_GRAPH && k != DL_TABLE && k != DL_SOLVE && !(k == DL_DEF && plain_number(l->e, l->rhs))) continue;
         if((i == T_TEXT && !l) || (!D.n && i && i != T_ANGLE && i != T_LETTERS && i != T_UNDO) || (i == T_UNDO && !undo_at)) continue;
         id[n] = i;
-        it[n++] = (popitem_t){ i == T_RANGE && k == DL_DEF ? "Slider" : names[i], NULL, 0 };
+        it[n++] = (popitem_t){ i == T_RANGE && k == DL_DEF ? "Slider" : i == T_RANGE && k == DL_STEP ? "From, To" : names[i], NULL, 0 };
     }
     bool whole = popup_whole_frame;
     popup_whole_frame = true;
@@ -1264,6 +1377,7 @@ static void tools(void)
     case T_INSERT: insert(); break;
     case T_WORK: show_work(); break;
     case T_COPY: copy_answer(); break;
+    case T_STEP: step_kind(); break;
     case T_ANSWER: answer_as(); break;
     case T_RANGE: range(); break;
     case T_TEXT: edit_text(cur, cur + 1, (int)strlen(D.ln[cur].s)); break;
@@ -1272,7 +1386,7 @@ static void tools(void)
     case T_HEAD: headings(); break;
     case T_FIND: find(); break;
     case T_ANGLE: angle(); break;
-    case T_LETTERS: letters(); break;
+    case T_LETTERS: page_kind(); break;
     case T_UNDO: undo(false); break;
     }
 }
@@ -1389,7 +1503,8 @@ static void change(void)
     char name[FILE_NAME_MAX + 1];
     if(!l) { if(picture_of(D.ln[cur].s, name, sizeof name)) edit_text(cur, cur + 1, (int)strlen(D.ln[cur].s)); else edit_words(); }
     else if(l->kind == DL_ANGLE) angle();
-    else if(l->kind == DL_CAS) letters();
+    else if(l->kind == DL_CHECK && cur == D.n - 1) { if(new_line("= ")) type_line(-1, true); }
+    else if(l->kind == DL_CAS || l->kind == DL_CHECK) page_kind();
     else if(!l->e || l->kind == DL_BAD) edit_text(cur, cur + 1, (int)strlen(D.ln[cur].s));
     else edit_formula(-1);
 }
@@ -1446,7 +1561,7 @@ bool doc_open(char const *p, int at)
             if(l && l->kind == DL_DEF && plain_number(l->e, l->rhs)) edit_formula(k);
             else if(new_line("= ")) type_line(k, true);
         }
-        if(home) { if(leave()) break; home = false; }
+        if(home) { if(leave()) break; home = false; os_leave_drop(); }
     }
     vars_app_hook(NULL);
     if(ed) ed_end();
@@ -1539,13 +1654,14 @@ static int make(char const *start, char const *text, void (*behind)(void))
 }
 int doc_new(void (*behind)(void))
 {
-    static popitem_t const it[] = { { "Blank", NULL, 0 }, { "Example: Motion", NULL, 0 }, { "Example: Hypothesis Test", NULL, 0 }, { "Example: Titration", NULL, 0 }, { "CAS Page", NULL, 0 } };
-    static char const *const start[5] = { "", "MOTION", "HYPOTHESIS TEST", "TITRATION", "" };
-    static char const *const text[5] = { "", suvat, test, titration, "= letters\n" };
-    int r = popup_list("New Document", it, 5, 0, behind);
+    static popitem_t const it[] = { { "Blank", NULL, 0 }, { "Example: Motion", NULL, 0 }, { "Example: Hypothesis Test", NULL, 0 }, { "Example: Titration", NULL, 0 }, { "CAS Page", NULL, 0 }, { "Check My Working", NULL, 0 } };
+    static char const *const start[6] = { "", "MOTION", "HYPOTHESIS TEST", "TITRATION", "", "WORKING" };
+    static char const *const text[6] = { "", suvat, test, titration, "= letters\n", "= check" };
+    int r = popup_list("New Document", it, PART_THERE(check) ? 6 : 5, 0, behind);
     return r < 0 ? 0 : make(start[r], text[r], behind);
 }
 int doc_new_cas(void (*behind)(void)) { return make("", "= letters\n", behind); }
+int doc_new_check(void (*behind)(void)) { return make("WORKING", "= check", behind); }
 
 void doc_add(expr_t const *e, void (*behind)(void))
 {

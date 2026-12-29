@@ -1,0 +1,5 @@
+form: XS_FROOTS
+ask: x³ - 2x² + 5x - 7 = 0 has roots α, β, γ.
+ask: Find the equation with roots 2α, 2β, 2γ.
+keys: [x^3-2x²+5x-7=0] EXE EXE [2a] EXE NEXTTAB
+see: w³-4w²+20w-56 = 0

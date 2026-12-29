@@ -1,0 +1,5 @@
+form: XS_FSIM
+ask: In a simulation 48 of 100 values are
+ask: at most t. Estimate P(X < t).
+keys: 48 EXE 100 EXE NEXTTAB
+see: 0.48

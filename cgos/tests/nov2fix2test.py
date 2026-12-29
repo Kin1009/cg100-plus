@@ -51,7 +51,7 @@ Q9A = AP + ' 2 XTT PLUS 5 COMMA 5 XTT PLUS 1 COMMA 6 XTT PLUS 7 EXE'
 Q9C = Q9A + D(4) + ' 1 0 0 0 0 0 EXE' + ' EXE' * 4      # NOV3FIX1: past Sum Sₙ: n and the 2nd series rows
 # item 2: integrate((2x-8)ln x, x, 1, 4) from the "area" search (Q14b)
 # NOV3FIX3: "area" opens Equation > Area: Curve (2x-8)ln x, From 1, To 4, Line: x-axis (EXE opens it, EXE picks), Execute
-Q14 = '1 ' + S('area') + ' EXE LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE 1 EXE 4 EXE EXE EXE EXE'
+Q14 = '1 ' + S('area') + ' EXE LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE EXE EXE 1 EXE 4 EXE EXE'
 # item 3: factorthm with a letter (Q11a)
 Q11 = ('1 ' + S('factor theorem') + ' EXE XTT POW 3 RIGHT PLUS LPAR ALPHA FRAC PLUS 2 RPAR XTT SQUARE PLUS 2 LPAR ALPHA FRAC '
        'PLUS 2 RPAR XTT PLUS 8 COMMA XTT PLUS 2 EXE')
@@ -116,7 +116,7 @@ CASES = [
   ['Quotient rule: u=1, v=sin(θ)', 'du/dθ=0, dv/dθ=cos(θ)', '(1)/(sin(θ))', '(cos(θ))/(sin(θ))', '=-cosec(θ)cot(θ)'],
   ['Calculus: θ in radians', 'Chain rule']),
  ('diff(sin theta squared, theta) typed: power line, no cosec', '1 ' + S('dy') + ' EXE SIN SHIFT 2 RIGHT SQUARE COMMA SHIFT 2 EXE' + W + D(6), False,
-  ['dy/dθ=2(sin(θ))'], ['cosec']),
+  ['Chain rule: u=sin(θ)', 'dy/dθ = dy/du × du/dθ = 2sin(θ)×cos(θ)'], ['cosec']),
  ('Q15 Show That with diff(...) as Start: Shown', Q15ST, False, ['Show That', 'Shown', 'cosec(θ)='], ['ERROR', 'Check each field']),     # NOV3FIX2: the quotient rule's first line
  ('Q15 Show That end: -cosec cot, As required', Q15ST + D(7), False, ['=-cosec(θ)cot(θ)', 'As required'], []),
  ('Show That diff, a wrong Target: Not Equal, the derivative it is', Q15ST.replace(' MINUS ' + S('cosec'), ' ' + S('cosec')) + D(9), False,

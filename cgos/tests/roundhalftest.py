@@ -25,7 +25,7 @@ C = '''#include <stdio.h>
 #include <stdbool.h>
 #include <stdint.h>
 #define HALF_UP (1 + 1e-13)
-static struct { int edx; } bd;          /* (AQA: Edexcel's 3 s.f. leaves a whole number as it is) */
+static struct { int edx, sf3; } bd;     /* (AQA: the other boards' 3 s.f. leaves a whole number as it is) */
 #define board() (&bd)
 int xs_acc;
 #define num xsi_num

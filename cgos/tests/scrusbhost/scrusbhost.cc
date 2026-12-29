@@ -103,7 +103,7 @@ void reg_write(int o, uint32_t v)
 static bool yes(void) { return true; }
 static void nothing(void) {}
 gint_driver_t gint_drivers[1] = { { yes, nothing, nothing } };
-extern "C" { gint_driver_t drv_usb = { yes, nothing, nothing }; }
+#define drv_usb gint_drivers[0]              /* (its place in the list says which flag is its; v211usbtest.py leaves its declaration out) */
 unsigned char gint_driver_flags[1];
 
 extern "C" {

@@ -1,0 +1,5 @@
+form: XS_FDET
+ask: Factorise the determinant with rows
+ask: 1, 1, 1 and a, b, c and a², b², c².
+keys: [1,1,1] EXE [a,b,c] EXE [a²,b²,c²] EXE NEXTTAB
+see: (a-b)(b-c)(c-a)

@@ -687,7 +687,7 @@ generic_binary_op:
     }
 
     /* (CG100+: 1 < x and sorted([x, 1]) ask a class's own __gt__, as Python does) */
-    if (op >= MP_BINARY_OP_LESS && op <= MP_BINARY_OP_MORE_EQUAL && op != MP_BINARY_OP_EQUAL && mp_obj_is_instance_type(mp_obj_get_type(rhs)) && !mp_obj_is_instance_type(mp_obj_get_type(lhs))) {
+    if (op >= MP_BINARY_OP_LESS && op <= MP_BINARY_OP_MORE_EQUAL && op != MP_BINARY_OP_EQUAL && (mp_obj_is_instance_type(mp_obj_get_type(rhs)) || mp_obj_get_type(rhs) == mpy129_np) && !mp_obj_is_instance_type(mp_obj_get_type(lhs))) {
         mp_binary_op_t back = op == MP_BINARY_OP_LESS ? MP_BINARY_OP_MORE : op == MP_BINARY_OP_MORE ? MP_BINARY_OP_LESS
             : op == MP_BINARY_OP_LESS_EQUAL ? MP_BINARY_OP_MORE_EQUAL : MP_BINARY_OP_LESS_EQUAL;
         type = mp_obj_get_type(rhs);
@@ -1245,8 +1245,11 @@ void mp_load_method_maybe(mp_obj_t obj, qstr attr, mp_obj_t *dest) {
         mp_map_elem_t *elem = mp_map_lookup(locals_map, MP_OBJ_NEW_QSTR(attr), MP_MAP_LOOKUP);
         if (elem != NULL) {
             mp_convert_member_lookup(obj, type, elem->value, dest);
+            return;
         }
-        return;
+    }
+    if (mpy129_np != NULL) { // (CG100+: numpy's numbers are Python's own)
+        mpnp_attr(obj, attr, dest);
     }
 }
 

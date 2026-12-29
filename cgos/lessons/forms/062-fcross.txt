@@ -1,0 +1,5 @@
+form: XS_FCROSS
+ask: Find the vector product of
+ask: (1, 2, 3) and (2, 0, 1).
+keys: [1,2,3] EXE [2,0,1] EXE NEXTTAB
+see: (2, 5, -4)

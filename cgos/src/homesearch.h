@@ -29,7 +29,8 @@ enum { HS_APP,          /* a: the app (apps.h, HOME order) */
        HS_CAS,          /* V210CAS: the CAS app (cw_doc.c) */
        HS_HELP,         /* Calculate's Help page */
        HS_EXIT,         /* V200UX: leaves CG100+, as HOME's TOOLS does */
-       HS_FIN };        /* Financial's calculation a (fin.h FM_*), its Setup */
+       HS_FIN,          /* Financial's calculation a (fin.h FM_*), its Setup */
+       HS_DIFF };       /* V210DE: Slope Field (de.h), at a (DEW_*) */
 #define HSF_OVERRIDE 1  /* not listed itself: what catalog.c's topic row of the same label opens from HOME */
 #define HSF_KEYS 4      /* listed only when a word of the search is one of its keys */
 #define HSF_AQA 2       /* (documentation only) */
@@ -85,6 +86,7 @@ int hs_find_files(char const *words);   /* ... My files searched for them, the w
 
 /* home.c: app a opened from the search, as main.c's loop opens one (os_from_search set while it runs) */
 int home_eact(void) __attribute__((weak));
+extern bool home_files_out __attribute__((weak));
 int home_open_app(int a) __attribute__((weak));     /* (weak: tests link src/ without home.c) */
 extern bool os_from_search;     /* an app opened by HOME's search: BACK where it opened leaves it */
 

@@ -1,5 +1,5 @@
-calculate tools 6f6f4817d1704f8d
-calculate tools, down c2ee474039ba3c77
+calculate tools 2915691764782f68
+calculate tools, down d6e315adbe7b143c
 integration methods popup d9e4ca15187b2a49
 by substitution setup 5399d3f388de9766
 by substitution descriptions 728e2661a39c0895
@@ -7,14 +7,14 @@ by substitution typing cfc78d89d0841e35
 by substitution indefinite f6c3d55b49ccf430
 by substitution definite 8b1fa4d3126acecb
 by substitution definite, FORMAT eb3410305036e5b1
-by substitution working 7906d6f0ea16454b
+by substitution working e431473eb1f2ce4c
 by substitution one limit 573870db02a00bfc
 by substitution missing a548bf1a39082e70
 by parts setup 625908c224650d59
 by parts descriptions 9c9eaaa616383462
 by parts indefinite eaacfa0a6e04cc2d
 by parts definite 146e1327718e94a1
-by parts working 5513b37f8d1e1930
+by parts working 4070d637f4ca4d92
 match a form setup e402c1b6805c3784
 match a form descriptions 872731d1735f117f
 match a form exact aed04771a4529b72
@@ -59,18 +59,18 @@ r form R sin(x+a), FORMAT c4222d4ccac108f1
 r form R sin(x+a), FORMAT, down 10b185a4df5bdc37
 r form R cos(x-a) 7aec4e319e7013a5
 r form working c61acd4a9c9bd8d7
-show that popup 0c0e2777b5ed8bf2
 show that setup aec24f2e20a6dfb3
 show that descriptions 59810a2ab962e6ae
 show that shown 33f65ad6be29662f
 show that shown, down 0fc5104b6ed6a52a
 show that not equal 3bd71d596214edbe
-identity check setup 23fc902087da4696
-identity check identity fbb6cb819fabc985
-identity check working 4e500203d5b4947f
+check my working setup 0de0da5b1379eccc
+check my working, an identity 10b79cd610d8f100
+check my working, a lost root 8ae5c5d8001d243d
+check my working, a sign 4f5d0ad7b1d6339e
 ok pastes the expansion 4f17a335fcd854b7
 ok pastes the decimal 8de235f8c8dc0aa1
-a+bi tools bc1078719a2ece28
+a+bi tools 52790d452f8135d1
 complex series popup f8a6cec3e553339a
 complex series setup e1bce36d1700ee1d
 complex series descriptions 4e9bbc8b7b70af5c
@@ -82,7 +82,7 @@ series sum setup e3e0fc2c080b04d7
 series sum descriptions 0d47f080e19c9c82
 series sum to n 00fde1c4c0dff72a
 series sum to 10 c68c1360f71e1b5b
-series sum working f845b895fa8579dc
+series sum working aae4d2c8b4922316
 series sum missing de8abf7d93db26dd
 induction setup 202055bbb3c99933
 induction descriptions 23c769853bb16d7d

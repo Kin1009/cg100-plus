@@ -925,6 +925,17 @@ cx cas_trigsolve(cx eq, int s, cx lo, cx hi, cx half)
         else if(id) cas_work(id, 0);
         if(fac) cas_work("Factorise:", c_rel(R_EQ, fac, c_int(0)));
         else cas_work("In one function:", c_rel(R_EQ, top, c_int(0)));
+        if(!fac && nfac == 1) {                     /* v210work: 2s²-s-1 = 0 in it: factorised, or the formula */
+            int const err = cas_error;
+            cx co[3];
+            int const U = 20;                       /* (as cas_cmd.c's: a letter the factoriser knows) */
+            cx const p = c_free_of(top, U) ? replace(tops[0], Ks[0], c_sym(U)) : 0, b = p && cas_poly(p, U, co, 2) == 2 ? cas_factor(p) : 0;
+            if(!cas_error && b && c_free_of(b, s)) {
+                if(c_type(b) == C_MUL || c_type(b) == C_POW) cas_work("Factorise:", c_rel(R_EQ, replace(b, c_sym(U), Ks[0]), c_int(0)));
+                else if(!c_is(co[1], 0)) cas_work("Quadratic formula", 0);
+            }
+            cas_error = err;
+        }
         for(int j = 0; j < nfac; j++) {
             int err = cas_error;
             cx rs = cas_solve(replace(tops[j], Ks[j], c_sym(TMP)), TMP);

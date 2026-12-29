@@ -55,7 +55,7 @@ MENUS = {
     'Chemistry': ('os', Q('CHEMISTRY') + ' EXE', 8, 48, 24, {}, 0), 'Amount of Substance': ('os', Q('CHEMISTRY') + ' EXE EXE', 21, 48, 24, {}, 0),
     'Biology': ('os', Q('BIOLOGY') + ' EXE', 10, 48, 24, {}, 0), 'Physics': ('os', Q('PHYSICS') + ' EXE', 17, 48, 24, {}, 0),
     'GCSE Maths': ('os', Q('GCSE MATHS') + ' EXE', 17, 48, 24, GCSE, 0), 'GCSE Algebra': ('os', Q('GCSE MATHS') + ' EXE DOWN DOWN DOWN DOWN DOWN EXE', 9, 48, 24, GCSE, 0),
-    'Computer Science': ('os', Q('COMPUTER SCIENCE') + ' EXE', 8, 48, 24, {}, 0), 'Binary, Files, Bits': ('os', Q('COMPUTER SCIENCE') + ' EXE EXE', 9, 48, 24, {}, 0)}
+    'Computer Science': ('os', Q('COMPUTER SCIENCE') + ' EXE', 9, 48, 24, {}, 0), 'Binary, Files, Bits': ('os', Q('COMPUTER SCIENCE') + ' EXE EXE', 9, 48, 24, {}, 0)}
 def go(name, more='', **e):
     app, keys, n, y, h, env, _ = MENUS[name]
     return pic(app, (keys + ' ' + more).strip(), **dict(env, **e))

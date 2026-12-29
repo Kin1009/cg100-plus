@@ -188,13 +188,13 @@ def flow():
         out, _ = sim(keys, 'equation')
         n = far(out, 'inp1_ref/%s.png' % ref)
         check(n == 0, '%s (as the real OS: %d pixels apart)' % (what, n))
-    # Trig Solve (the CG100+ form): EXE down the fields, EXE on Execute solves
-    _, err = sim('DOWN DOWN DOWN EXE SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE EXE EXE EXE', 'equation', vanilla=False)
+    # Trig Equation (the CG100+ form): EXE down the fields, EXE on Execute solves
+    _, err = sim('DOWN DOWN DOWN EXE SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE EXE EXE EXE EXE', 'equation', vanilla=False)
     text = ' '.join(l.split(' ', 3)[3] for l in err.splitlines() if l.startswith('TEXT ') and len(l.split(' ', 3)) > 3)
-    check('Result' in text or 'x=' in text, 'Trig Solve: EXE down the fields, then EXE on Execute shows the result')
-    a, _ = sim('DOWN DOWN DOWN EXE SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE EXE EXE EXE', 'equation', vanilla=False)
+    check('Every root in' in text, 'Trig Equation: EXE down the fields, then EXE on Execute shows the result')
+    a, _ = sim('DOWN DOWN DOWN EXE SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE EXE EXE EXE EXE', 'equation', vanilla=False)
     b, _ = sim('DOWN DOWN DOWN EXE SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE NEXTTAB', 'equation', vanilla=False)
-    check(a == b, 'Trig Solve: EXE to Execute and EXE is the same result as NEXTTAB')
+    check(a == b, 'Trig Equation: EXE to Execute and EXE is the same result as NEXTTAB')
 
 keys_layer()
 power()

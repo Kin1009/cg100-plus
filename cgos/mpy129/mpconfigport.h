@@ -114,5 +114,8 @@ void mpy129_work(int n);
 #define MICROPY_VM_HOOK_COUNT 512
 #define MICROPY_VM_HOOK_LOOP if(--mpy129_ticks <= 0) mpy129_poll();
 
+/* V210NUMPY: import numpy.linalg as la */
+#define MICROPY_MODULE_BUILTIN_SUBPACKAGES (1)
+
 #define MP_STATE_PORT MP_STATE_VM
 #endif

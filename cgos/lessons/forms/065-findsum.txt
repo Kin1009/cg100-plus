@@ -1,0 +1,5 @@
+form: XS_FINDSUM
+ask: Prove by induction that
+ask: 1 + 2 + ... + n = n(n+1)/2.
+keys: 'r EXE FRAC [n(n+1)] DOWN 2 RIGHT EXE NEXTTAB
+see: Proved

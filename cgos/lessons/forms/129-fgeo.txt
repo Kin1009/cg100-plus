@@ -1,0 +1,6 @@
+form: XS_FGEO
+ask: Each try works with probability 0.2.
+ask: Find the probability that the third
+ask: is the first that works.
+keys: 0.2 EXE EXE 3 EXE NEXTTAB
+see: 0.128

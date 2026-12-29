@@ -260,6 +260,10 @@ func main() {
 		case "wait":
 			ms, _ := strconv.Atoi(v)
 			run(e, time.Duration(ms)*time.Millisecond)
+		case "waitus":
+			// V210LAND: wait in microseconds (a key at one place between two instructions of a key wait)
+			us, _ := strconv.Atoi(v)
+			run(e, time.Duration(us)*time.Microsecond)
 		case "long":
 			// SEC seconds of calculator time in 1 s slices (an off long enough for the OS's deep branch)
 			sec, _ := strconv.Atoi(v)
@@ -597,6 +601,20 @@ func main() {
 			readx, _ = strconv.ParseUint(v, 10, 64)
 		case "flash":
 			fmt.Printf("FLASH %.2f programs %d buffered %d erases %d\n", ms(), cg50emu.FlashPrograms, cg50emu.FlashBuffered, cg50emu.FlashErases)
+		case "slow":
+			// V210PACK: ENTRY:EXIT, a function that reads storage without lib/files.c (the loader's): readx= is for it too
+			as, xs, _ := strings.Cut(v, ":")
+			for i, x := range []string{as, xs} {
+				a, _ := strconv.ParseUint(x, 16, 32)
+				f := func(e *cg50emu.Emulator) {
+					id := e.AddBreakpoint(uint32(a))
+					e.SetBreakpointCondition(id, func(r *cg50emu.Regs) bool { reading = i == 0; return false })
+				}
+				pend = append(pend, f)
+				if e != nil {
+					f(e)
+				}
+			}
 		case "ops":
 			// ENTRY:EXIT,EXIT.. of lib/files.c's os_job: each storage call, its length and what it wrote
 			as, xs, _ := strings.Cut(v, ":")

@@ -32,7 +32,7 @@ EQREJ = 'SIN 2 XTT RPAR DIV SIN XTT RPAR PLUS COS 2 XTT RPAR DIV COS XTT RPAR SH
 F = 'XTT POW 3 RIGHT MINUS 2 XTT MINUS 5 EXE '                          # x^3-2x-5
 SCREENS = [
     # name, keys, degree
-    ('type list: Trig Solve lit', D3, False),
+    ('type list: Trig Equation lit', D3, False),
     ('type list: last row lit', D3 + 'DOWN DOWN DOWN', False),
     ('trig setup, Radian (0 to 2pi)', TRIG, False),
     ('trig setup, Degree (0 to 360)', TRIG, True),
@@ -43,6 +43,7 @@ SCREENS = [
     ('trig input descriptions, down 3', TRIG + 'TOOLS EXE DOWN DOWN DOWN', True),
     ('trig result sin2x=cos x', TRIG + EQ1 + 'NEXTTAB', True),
     ('trig result rejected 0 and 360', TRIG + EQREJ + 'NEXTTAB', True),
+    ('trig rejected 0 and 360, Working', TRIG + EQREJ + 'NEXTTAB TOOLS EXE', True),
     ('trig result rejected, FORMAT', TRIG + EQREJ + 'NEXTTAB FORMAT', True),
     ('trig result Radian exact', TRIG + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE NEXTTAB', False),
     ('trig result Radian decimal', TRIG + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE NEXTTAB FORMAT', False),
@@ -85,13 +86,13 @@ SCREENS = [
 ]
 # text that must be drawn (SIM_TEXTLOG) on a screen
 TEXTS = {
-    'trig setup, Radian (0 to 2pi)': ['Trig Solve', 'Eq:', 'From=', 'To=', 'rad'],
-    'trig input descriptions': ['Eq: the equation, in x or', 'From: where the range starts'],
+    'trig setup, Radian (0 to 2pi)': ['Trig Equation', 'Eq:', 'From=', 'To=', 'rad', 'Show it is:'],       # V210FIND: Solve a Question's form, the one there is now
+    'trig input descriptions': ['Eq: the equation, in x or', 'From, To: the range the'],
     'trig result sin2x=cos x': ['Every root in 0'],
-    'trig result rejected 0 and 360': ['Rejected: \\x90 = 0, 360', 'A denominator is 0 there: sin(\\x90)=0'],
+    'trig rejected 0 and 360, Working': ['Rejected: \\x90 = 0, 360', 'A denominator is 0 there: sin(\\x90)=0'],
     'trig tools': ['Input Descriptions'],
     'trig result tools': ['Show Working'],
-    'trig working': ['Working: Trig Solve'],
+    'trig working': ['Working: Trig Equation'],
     'trig missing equation': ['Fill in Eq:'],
     'simultaneous line and circle': ['Solution 1', 'Solution 2'],
     'circle popup': ['Through 3 Points', 'From its Equation'],
@@ -141,12 +142,12 @@ for (name, keys, deg), (h, ppm, log) in zip(SCREENS, res):
 h = lambda k, deg=False, vanilla=False: run(k, deg, vanilla)[0]
 R = TRIG + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE NEXTTAB'
 check('FORMAT twice is back to the exact result', h(R + ' FORMAT FORMAT') == h(R))
-check('FORMAT changes a result with exact values', h(R + ' FORMAT') != h(R))
+check('FORMAT leaves the roots exact (Solve a Question lists them so)', h(R + ' FORMAT') == h(R))
 check('BACK from the result is the Setup as it was', h(R + ' BACK') == h(TRIG + 'SIN XTT RPAR SHIFT LPAR 1 FRAC 2 EXE'))
-check('BACK from the Setup is the Type list, Trig Solve lit', h(TRIG + 'BACK') == h(D3))
+check('BACK from the Setup is the Type list, Trig Equation lit', h(TRIG + 'BACK') == h(D3))
 check('fields are kept after leaving', h(TRIG + EQ1 + 'BACK EXE', True) == h(TRIG + EQ1 + 'UP', True))
 check('DEL empties a field', h(TRIG + EQ1 + 'UP DEL UP', True) != h(TRIG + EQ1 + 'UP UP', True))
-check('EXE on Execute = NEXTTAB', h(TRIG + EQ1 + 'DOWN DOWN EXE', True) == h(TRIG + EQ1 + 'NEXTTAB', True))
+check('EXE on Execute = NEXTTAB', h(TRIG + EQ1 + 'DOWN DOWN DOWN EXE', True) == h(TRIG + EQ1 + 'NEXTTAB', True))
 check('UP from Simultaneous wraps to the last extra', h('UP') == h(D3 + 'DOWN DOWN DOWN DOWN DOWN DOWN'))      # NOV3FIX3: Area before it      # HOMES3: Differential Equation is last (NOV2FIX3: Lines and Points before it)
 check('Trig Solve in Radian then Degree: To follows the unit', h(TRIG) != h(TRIG, True))
 # extras off: Casio's three types, as before

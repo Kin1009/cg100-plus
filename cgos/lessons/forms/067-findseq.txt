@@ -1,0 +1,6 @@
+form: XS_FINDSEQ
+ask: A sequence has first term 1. Each next one
+ask: is 2u + 1. Prove that the nth term is
+ask: 2 to the power n, minus 1.
+keys: 1 EXE [2u+1] EXE 2 POW 'n RIGHT [-1] EXE NEXTTAB
+see: Proved

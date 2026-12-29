@@ -1,0 +1,6 @@
+form: XS_PARAM
+ask: A curve is x = t², y = 2t.
+ask: Find the tangent where t = 3.
+keys: [x²] EXE [2x] EXE 3 EXE NEXTTAB DOWN*2
+see: (9, 6)
+see: (x)÷(3)+3

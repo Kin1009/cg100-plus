@@ -1,0 +1,104 @@
+### a table of heights: a ball thrown up at 20 m/s
+import numpy as np
+t = np.linspace(0, 4, 9)
+h = 20 * t - 4.9 * t ** 2
+print(t)
+print(h.round(2))
+print("highest", h.max().round(3), "at", t[h.argmax()])
+print("in the air", (h > 0).sum(), "of", len(t))
+### marks: columns are papers, rows are people
+import numpy as np
+m = np.array([[62, 71, 58], [81, 77, 90], [45, 52, 49], [70, 66, 73]])
+print(m.mean(axis=0))
+print(m.mean(axis=1).round(1))
+print(m.std(axis=0, ddof=1).round(3))
+print(m[m[:, 0] > 60])
+print(np.sort(m, axis=0)[::-1])
+print(m.sum(axis=1).argmax())
+### three equations in three unknowns
+import numpy as np
+A = np.array([[2, 1, -1], [1, 3, 2], [1, 0, 1]])
+b = np.array([1, 13, 4])
+x = np.linalg.solve(A, b)
+print(x.round(9))
+print((abs(A @ x - b) < 1e-9).all())
+print(np.linalg.det(A).round(9))
+print(np.linalg.inv(A).round(4))
+### a line of best fit
+import numpy as np
+x = np.array([1, 2, 3, 4, 5, 6])
+y = np.array([2.1, 3.9, 6.2, 8.1, 9.8, 12.2])
+m, c = np.polyfit(x, y, 1)
+print(f"y = {m:.4f}x + {c:.4f}")
+r = ((x - x.mean()) * (y - y.mean())).mean() / (x.std() * y.std())
+print("r =", round(r, 6))
+print((y - np.polyval([m, c], x)).round(4))
+### the primes below 60, with a mask
+import numpy as np
+s = np.ones(60, dtype=bool)
+s[:2] = False
+for i in range(2, 8):
+    if s[i]:
+        s[i * i::i] = False
+print(np.nonzero(s)[0])
+print(s.sum())
+### the game of life: a blinker
+import numpy as np
+g = np.zeros((5, 5), dtype=int)
+g[2, 1:4] = 1
+for k in range(2):
+    n = sum(np.roll(np.roll(g, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1) if (i, j) != (0, 0))
+    g = ((n == 3) | ((g == 1) & (n == 2))).astype(int)
+    print(g)
+### the area under a curve, by three rules
+import numpy as np
+f = lambda x: np.exp(-x) * np.sin(x)
+x = np.linspace(0, np.pi, 101)
+y, h = f(x), x[1]
+print(round(np.trapezoid(y, x), 8))
+print(round(h / 3 * (y[0] + 4 * y[1:-1:2].sum() + 2 * y[2:-1:2].sum() + y[-1]), 8))
+print(round(f((x[1:] + x[:-1]) / 2).sum() * h, 8))
+### building arrays and taking them apart
+import numpy as np
+a = np.arange(12)
+b = a.reshape(3, 4)
+print(b.shape, b.size, b.ndim, b.dtype, b.itemsize)
+print(np.concatenate((b, b * 10), axis=1))
+print(np.concatenate((b[:1], b[-1:])), np.concatenate((b[:, :1], b[:, -1:]), axis=1))
+print(np.where(b % 2 == 0, b, -1))
+print(b.T.flatten())
+c = b.copy()
+c[1:, 2:] = 0
+print(c, b[2, 3])
+for row in b:
+    print(row.sum(), end=" ")
+print()
+### turning a shape
+import numpy as np
+a = np.radians(90)
+R = np.array([[np.cos(a), -np.sin(a)], [np.sin(a), np.cos(a)]])
+P = np.array([[1, 3, 3], [1, 1, 2]])
+print((R @ P).round(9) + 0)
+print((R @ R @ R @ R).round(9) + 0)
+### everything without np.
+from numpy import *
+x = linspace(0, pi, 4)
+print(sin(x).round(4), dot(x, x).round(5))
+print(sum([1, 2, 3]), max([4, 9]), abs(-2), round(2.567, 1))
+print(zeros(2), ones((1, 2)), eye(2))
+### where a curve crosses 0, by Newton's way, from many starts at once
+import numpy as np
+x = np.linspace(-3, 3, 7)
+for k in range(40):
+    x = x - (x ** 3 - 4 * x + 1) / (3 * x ** 2 - 4)
+print(np.sort(x.round(9)))
+### dice: what must be so whatever falls
+import numpy as np
+d = np.random.randint(1, 7, (2000, 2))
+s = d.sum(axis=1)
+print(d.shape, d.dtype, d.min(), d.max(), s.min() >= 2, s.max() <= 12)
+print(abs(s.mean() - 7) < 0.4, sum(int((d == k).sum() > 500) for k in range(1, 7)))
+p = np.random.rand(3000, 2)
+print(p.shape, p.dtype, (p >= 0).all(), (p < 1).all(), abs(4 * ((p ** 2).sum(axis=1) < 1).mean() - 3.14) < 0.2)
+print(type(np.random.rand()) is float, np.random.randint(5) in range(5), np.random.randint(3, 4))
+print((np.random.rand(20) == np.random.rand(20)).any())

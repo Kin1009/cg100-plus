@@ -1,0 +1,5 @@
+form: XS_FREG
+ask: x: 1, 2, 3, 4   y: 3, 5, 6, 9.
+ask: Find r and the regression line.
+keys: DOWN*6 [1,2,3,4] EXE [3,5,6,9] EXE NEXTTAB
+see: 0.981

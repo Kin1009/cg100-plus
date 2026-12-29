@@ -1,0 +1,5 @@
+form: XS_PROOF
+ask: Prove that n² + n is even
+ask: for every whole number n.
+keys: [n²+n] EXE NEXTTAB
+see: Proved

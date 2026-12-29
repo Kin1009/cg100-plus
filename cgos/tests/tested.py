@@ -12,7 +12,7 @@ DIR = os.environ.get('CG_TESTED_DIR') or os.path.expanduser('~/.cache/cg100-test
 BUILDS = (('cgos/CGOS.g3a', './build.sh cgos'), ('cgos/.CGGIAC.CGP', 'tools/build-giac.sh'), ('cgos/CGOS-cmtest.g3a', 'tools/build-codemap-test.sh'),
           ('hwbig/HwBig.g3a', 'CG_ROM_MIB=8 ./build.sh hwbig'), ('hwbig/HwBigF.g3a', 'CG_ROM_MIB=8 ./build.sh hwbig'))
 GIAC = ('cgos/giac', 'cgos/parts-info.json', 'tools/build-giac.sh')     # V200GIAC: all that giac's file is made of here; build-giac/of says of which commit
-CODE = ('cgos/src', 'cgos/giac', 'cgos/assets', 'cgos/mpy', 'cgos/mpy129', 'cgos/tools', 'cgos/CMakeLists.txt', 'cgos/parts-info.json', 'lib', 'hwbig', 'build.sh', 'tools')
+CODE = ('cgos/src', 'cgos/giac', 'cgos/assets', 'cgos/mpy', 'cgos/mpy129', 'cgos/numpy', 'cgos/tools', 'cgos/CMakeLists.txt', 'cgos/parts-info.json', 'lib', 'hwbig', 'build.sh', 'tools')
 
 
 def git(*a):

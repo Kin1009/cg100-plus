@@ -1,0 +1,5 @@
+form: XS_TRANS
+ask: (2, 5) is on the curve y = f(x).
+ask: Where is it on y = 2f(x) + 3?
+keys: EXE 2 EXE EXE EXE 3 EXE [(2,5)] EXE NEXTTAB
+see: (2, 13)

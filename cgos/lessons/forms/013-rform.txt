@@ -1,0 +1,6 @@
+form: XS_RFORM
+ask: Write 3sin x + 4cos x
+ask: as R sin(x + α).
+keys: [3sinx)+4cosx)] EXE NEXTTAB
+see: 5sin(x+53.13
+see: Max=5

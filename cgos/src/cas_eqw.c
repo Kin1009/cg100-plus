@@ -566,7 +566,28 @@ static cx m_exp(cx eq)
         }
         else {
             cx L1 = c_mul(e1, c_fn_raw(F_LN, b1)), L2 = c_fn(F_LN, r);
-            cas_work("Take ln of both sides:", EQ(L1, L2));
+            cx const pw = c_fn_raw(F_LN, c_raw(C_POW, (cx[]){ b1, e1 }, 2));        /* v210work: the law it rests on is a line of its own */
+            cas_work("Take ln of both sides:", EQ(pw, L2));
+            cas_work("The power comes to the front:", EQ(L1, L2));
+            if(c_type(e1) != C_SYM) {
+                cx const q = c_div(L2, c_fn_raw(F_LN, b1));
+                cx c1[3];
+                cas_work_text("", "Divide both sides by \x06" "0: \x06" "1 = \x06" "2", (cx[]){ c_fn_raw(F_LN, b1), e1, q }, 3);
+                int64_t n0, n1;
+                if(cas_poly(cas_expand(e1), V, c1, 1) == 1 && !cas_error && c_integer(c1[0], &n0) && c_integer(c1[1], &n1)) {
+                    char t[90];
+                    int const m = abs((int)n0);
+                    if(n0) {
+                        snprintf(t, sizeof t, n0 < 0 ? "Add %d to both sides: \x06" "0 = \x06" "1+%d" : "Subtract %d from both sides: \x06" "0 = \x06" "1-%d", m, m);
+                        cas_work_text("", t, (cx[]){ c_mul(c1[1], X()), q }, 2);
+                    }
+                    if(n1 != 1) {
+                        if(n0) snprintf(t, sizeof t, n0 < 0 ? "Divide both sides by %d: \x06" "0 = \x01\x06" "1+%d\x02%d\x03" : "Divide both sides by %d: \x06" "0 = \x01\x06" "1-%d\x02%d\x03", (int)n1, m, (int)n1);
+                        else snprintf(t, sizeof t, "Divide both sides by %d: \x06" "0 = \x01\x06" "1\x02%d\x03", (int)n1, (int)n1);
+                        cas_work_text("", t, (cx[]){ X(), q }, 2);
+                    }
+                }
+            }
             lin = c_sub(c_mul(e1, c_fn(F_LN, b1)), L2);
         }
         cx cf[3];

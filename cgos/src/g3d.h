@@ -40,6 +40,7 @@ void g3_free(void);
 bool g3_anything(void);                 /* some of it is inside the window */
 
 //--- g3d_draw.c ---------------------------------------------------------------------------
+extern int g3_top;                      /* V220TOPBAR: the picture's first row: PLOT_Y0, or 0 under a see-through top bar */
 extern double g3_theta, g3_phi;         /* the picture's angles, degrees */
 extern double g3_ct, g3_st, g3_cp, g3_sp;                       /* their cosines and sines, once g3_render() has worked them out */
 extern int g3_zoom;                     /* 18: Zoom Original; the picture's scale is 1024 / g3_zoom (measured) */

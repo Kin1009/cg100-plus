@@ -1,0 +1,6 @@
+form: XS_SUVAT
+ask: A car starts at 5 m/s and speeds up
+ask: by 2 m/s² for 6 s. How far does it go?
+keys: EXE 5 EXE EXE 2 EXE 6 EXE NEXTTAB
+see: 66
+see: 17

@@ -589,7 +589,7 @@ KEEP = [
     ('num ineq editor', 'numineq', 'DOWN OK DOWN OK 1 EXE 2', '', None, False, A_NUMINEQ),
     ('statistics setup', 'stat', 'RIGHT LEFT 4 EXE 5 EXE 6 EXE NEXTTAB DOWN DOWN', '', None, False, A_STAT),
     ('statistics list editor', 'stat', 'RIGHT LEFT 4 EXE 5 EXE RIGHT 7 EXE UP', '', None, False, A_STATT),
-    ('formula solver (extra)', 'equation', 'TOOLS OK OK 5 EXE 2 EXE', 'TOOLS OK OK', None, True, A_XFORM),
+    ('formula solver (extra)', 'equation', 'TOOLS 1 2 5 EXE 2 EXE', 'TOOLS 1 2', None, True, A_XFORM),
     ('free body (extra)', 'equation', 'TOOLS 1 UP EXE EXE 1 0 EXE 0 EXE EXE 1 4 EXE 0 EXE EXE 1 2 EXE 0 EXE',
      'TOOLS 1 UP EXE', 'TOOLS 1 EXE', True, A_XFB),
 ]

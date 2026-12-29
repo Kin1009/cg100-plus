@@ -1,0 +1,5 @@
+form: XS_FSAY
+ask: Explain why a Poisson distribution
+ask: is suitable.
+keys: EXE DOWN OK NEXTTAB
+see: independent

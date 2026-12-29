@@ -187,20 +187,20 @@ cx cas_solve_scaled(cx rel, int sym, bool *all);      /* one more letter, a posi
 /* Part 6 (cas_sim.c): 2 or 3 simultaneous equations; {x=..,y=..} or a list
    of those. *status 1 = infinitely many, 2 = none (empty list). 0 = cannot. */
 cx cas_simult(cx const *eqs, int n, int *status);
+extern bool cas_simult_sure;            /* V210SIMANY: ... and its answer is surely every solution (or surely none) */
+void cas_roots_lines(cx roots, int sym);        /* "Solve: x = 1 or x = 2" in the Working */
 
-/* Part 10 (cas_any.c): n equations of any kind in at most n letters; every point that fits them all, *np of them
-   in out[], nearest 0 first. cas_any_sym: the letters, cas_any_n of them (x, Y, Z, then by the alphabet).
-   cas_any_more: ANY_MORE there are more, out[] has the first ANY_SHOWN; ANY_MAYBE there may be (they were looked for
-   by numbers). ANY_NOTEQ: *bad is the equation. ANY_LETTER: more letters than equations. ANY_MEMORY: again after
-   cas_reset() with numbers set (Newton's method only). cas_any_stop: asked now and then, true gives ANY_STOPPED. */
+/* Part 10 (cas_any.c, V210SIMANY): 2 to 6 equations of any kind in as many letters or fewer: cas_simult() where that can do
+   it, else its own way (its lines in the Working). ANY_FOUND: *out is {x=..,y=..} or a
+   list of those, those nearest 0; *all: surely every one. ANY_NONE is proved, ANY_NOTFOUND only means that nothing was found.
+   ANY_LETTERS: more letters than equations. ANY_MEMORY: again after cas_reset() with numbers set (Newton's method only).
+   ANY_STOPPED: AC */
 #define ANY_MAX 6
-#define ANY_POINTS 32
-#define ANY_SHOWN 10
-enum { ANY_FOUND, ANY_NONE, ANY_INFINITE, ANY_NOTFOUND, ANY_NOTEQ, ANY_LETTER, ANY_MEMORY, ANY_STOPPED };
-enum { ANY_ALL, ANY_MAYBE, ANY_MORE };
-extern int cas_any_sym[ANY_MAX], cas_any_n, cas_any_more;
-extern bool (*cas_any_stop)(void);
-int cas_any(cx const *eqs, int n, cx out[][ANY_MAX], int *np, bool numbers, int *bad);
+enum { ANY_FOUND, ANY_NONE, ANY_INFINITE, ANY_NOTFOUND, ANY_LETTERS, ANY_MEMORY, ANY_STOPPED };
+int cas_any(cx const *eqs, int n, bool numbers, cx *out, bool *all);
+void cas_args_fix(char const *in, char *out, int size);     /* (cas_cmd.c) a typed line's functions and brackets as cas_parse reads them */
+int cas_any_letters(cx const *eqs, int n);              /* how many letters are in them */
+cx cas_snap_root(cx f, int sym, double x);              /* a root found as a decimal: p/q, a root, p/q e or pi where that fits exactly */
 
 /* Part 7 (cas_series.c): Maclaurin terms up to sym^n; binomial expansion of
    c(a+b sym)^p up to sym^n (all terms for a whole p), *valid = |x|<.. or 0 */

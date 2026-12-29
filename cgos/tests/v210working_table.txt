@@ -1,0 +1,224 @@
+# v210work: what a teacher wants to see. Written before the code (26 Dec 2026); each sum is a test (v210workingtest.py).
+# "> command", then its Working, line by line. The test leaves out spaces, and brackets around one number or letter.
+# a/b is a fraction, ^ a power. A line in the table is never changed to fit the code without the reason beside it.
+
+## GCSE: linear equations
+> solve(2x+3=11)
+Subtract 3 from both sides: 2x = 8
+Divide both sides by 2: x = 4
+> solve(5x-2=3x+8)
+Subtract 3x from both sides: 2x-2 = 8
+Add 2 to both sides: 2x = 10
+Divide both sides by 2: x = 5
+> solve(3(x+2)=21)
+Expand the brackets: 3x+6 = 21
+Subtract 6 from both sides: 3x = 15
+Divide both sides by 3: x = 5
+> solve(x/3+1=5)
+Subtract 1 from both sides: x/3 = 4
+Multiply both sides by 3: x = 12
+> solve((2x+1)/(3)=5)
+Multiply both sides by 3: 2x+1 = 15
+Subtract 1 from both sides: 2x = 14
+Divide both sides by 2: x = 7
+> solve(7-2x=1)
+Subtract 7 from both sides: -2x = -6
+Divide both sides by -2: x = 3
+> solve(2x+3<11)
+Subtract 3 from both sides: 2x < 8
+Divide both sides by 2: x < 4
+> solve(5-3x<11)
+Subtract 5 from both sides: -3x < 6
+Divide by -3, so the sign turns round: x > -2
+> solve(A*x+B=C,x)
+Subtract b from both sides: ax = c-b
+Divide both sides by a: x = (c-b)/a
+
+## Quadratics and more
+> solve(x^(2)-5x+6=0)
+Factorise: (x-2)(x-3) = 0
+One bracket must be 0: x-2 = 0 or x-3 = 0
+x = 2 or x = 3
+> solve(x^(2)=5x-6)
+Move everything to one side: x^2-5x+6 = 0
+Factorise: (x-2)(x-3) = 0
+One bracket must be 0: x-2 = 0 or x-3 = 0
+x = 2 or x = 3
+> solve(2x^(2)+3x-4=0)
+Quadratic formula
+b^2-4ac = 41
+x = (-3±√(41))/(2×2)
+x = (-3-√(41))/4 or x = (-3+√(41))/4
+> solve(x^(2)=5)
+Square root of both sides: x = ±√(5)
+x = -√(5) or x = √(5)
+> solve(x^(2)+4x+7=0)
+Quadratic formula
+b^2-4ac = -12
+Less than 0: no real roots
+> solve(sqrt(x+1)=3)
+Square both sides: x+1 = 9
+Subtract 1 from both sides: x = 8
+> solve((3)/(x)=6)
+Multiply both sides by x: 3 = 6x
+Divide both sides by 6: 1/2 = x
+
+## Brackets
+> expand((x+3)(x-2))
+Each term times each term: x^2-2x+3x-6
+Collect like terms: x^2+x-6
+> expand((2x+1)^(2))
+Write it twice: (2x+1)(2x+1)
+Each term times each term: 4x^2+2x+2x+1
+Collect like terms: 4x^2+4x+1
+> expand(3(x+4))
+Multiply each term by 3: 3x+12
+> factor(x^(2)-5x+6)
+Two numbers that multiply to 6 and add to -5: -2 and -3
+= (x-2)(x-3)
+> factor(2x^(2)+7x+3)
+Two numbers that multiply to 2×3 = 6 and add to 7: 1 and 6
+Split the middle term: 2x^2+x+6x+3
+Factorise in pairs: x(2x+1)+3(2x+1)
+= (2x+1)(x+3)
+> factor(x^(2)-9)
+Difference of two squares: x^2-3^2
+= (x-3)(x+3)
+> factor(6x^(2)+9x)
+Take out the common factor 3x: 3x(2x+3)
+> factor(x^(3)-6x^(2)+11x-6)
+Try x = 1: it gives 0, so x-1 is a factor
+Divide by it: (x-1)(x^2-5x+6)
+Two numbers that multiply to 6 and add to -5: -2 and -3
+= (x-1)(x-2)(x-3)
+> factor(360)
+360÷2 = 180
+180÷2 = 90
+90÷2 = 45
+45÷3 = 15
+15÷3 = 5
+5 is prime
+> compsq(x^(2)+6x+1)
+Half of 6 is 3: x^2+6x = (x+3)^2-9
+= (x+3)^2-9+1
+= (x+3)^2-8
+Turning point: {-3,-8}
+Discriminant: 32
+> simplify((x^(2)-9)/(x+3))
+Factorise: ((x-3)(x+3))/(x+3)
+Cancel x+3: x-3
+> partfrac((1)/((x+1)(x+2)))
+Factorise: (x+1)(x+2)
+Multiply by the bottom: 1 = A(x+2)+B(x+1)
+Put x = -1: 1 = A, so A = 1
+Put x = -2: 1 = -B, so B = -1
+
+## Differentiate
+> diff(x^(3)+2x)
+Differentiate term by term
+d/dx of x^3 = 3x^2
+d/dx of 2x = 2
+> diff(sqrt(x))
+Write as a power: x^(1/2)
+Times the power, then 1 less: 1/2x^(-1/2)
+> diff(x^(2)sin(x))
+Product rule: u= x^2
+v= sin(x)
+du/dx= 2x
+dv/dx= cos(x)
+u dv/dx + v du/dx
+= x^2×cos(x)+sin(x)×2x
+> diff((x)/(x+1))
+Quotient rule: u= x
+v= x+1
+du/dx= 1
+dv/dx= 1
+(v du/dx - u dv/dx)/v²
+= ((x+1)×1-x×1)/((x+1)^2)
+> diff((3x+1)^(5))
+Chain rule: u= 3x+1
+du/dx= 3
+y = u^5, dy/du = 5u^4
+dy/dx = dy/du × du/dx = 5(3x+1)^4×3
+> diff(e^(2x))
+Chain rule: u= 2x
+du/dx= 2
+y = e^u, dy/du = e^u
+dy/dx = dy/du × du/dx = e^(2x)×2
+> diff(ln(x^(2)+1))
+Chain rule: u= x^2+1
+du/dx= 2x
+y = ln(u), dy/du = 1/u
+dy/dx = dy/du × du/dx = 1/(x^2+1)×2x
+
+## Integrate
+> integrate(x^(2)+3x)
+Integrate term by term
+∫x^2 dx = x^3/3
+∫3x dx = 3x^2/2
+= x^3/3+3x^2/2+c
+> integrate(x^(2),x,0,3)
+Add 1 to the power, divide by the new power
+F(x)= x^3/3
+F(3)-F(0)=9-0
+F(b)-F(a)= 9
+> integrate(x*e^(x))
+By parts: u= x
+dv/dx= e^x
+du/dx= 1
+v= e^x
+uv - ∫v(du/dx)dx = xe^x-∫(e^x)dx
+= xe^x-e^x+c
+> integrate(ln(x))
+By parts: u= ln(x)
+dv/dx= 1
+du/dx= 1/x
+v= x
+uv - ∫v(du/dx)dx = xln(x)-∫(1)dx
+= xln(x)-x+c
+> integrate(2x(x^(2)+1)^(4))
+Take out 2: ∫x(x^2+1)^4 dx
+Substitution: u= x^2+1
+du/dx= 2x
+Integral in u: u^4/2
+Integrated: u^5/10
+= (x^2+1)^5/5+c
+> integrate(sin(x)^(2))
+Identity: 1/2-cos(2x)/2
+= x/2-sin(2x)/4+c
+
+# (2^x = 10 and ln x = 3 end with "Exactly one solution", as every equation of logs and powers has since 1.0.1)
+# (y+6 = 7: the letters first, as simult( has written it since critcalcfix; [[4,-2][-3,1]] is a drawn matrix)
+## Logs, simultaneous, trig, matrices
+> solve(2^(x)=10)
+Take ln of both sides: ln(2^x) = ln(10)
+The power comes to the front: xln(2) = ln(10)
+Exactly one solution: x = ln(10)/ln(2)
+> solve(ln(x)=3)
+Undo the log: x = e^3
+x = e^3
+Exactly one solution: x = e^3
+> simult(2x+Y=7,x-Y=2)
+(1) 2x+y = 7
+(2) x-y = 2
+(1)+(2): 3x = 9
+x = 3
+Put x = 3 in (1):
+y+6 = 7
+y = 1
+> trigsolve(2sin(x)=1,x,0,360)
+Every root in 0≤x≤360
+In one function: 2sin(x)-1 = 0
+So sin(x) = 1/2
+sin(x) = 1/2: principal value x = 30°
+The others: 180° minus it; add or take away 360°
+In the range: x = 30, 150
+> mdet(((1,2),(3,4)))
+ad-bc = 1×4-2×3
+det= -2
+det≠0: it has an inverse
+> minv(((1,2),(3,4)))
+ad-bc = 1×4-2×3
+det= -2
+Swap a and d, change the signs of b and c: [[4,-2][-3,1]]
+Inverse = (1/det) × this

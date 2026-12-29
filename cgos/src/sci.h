@@ -1,5 +1,6 @@
 /* CG100+: the science forms (Biology, Chemistry, Physics on HOME; + on only). One engine (sci.c) and one
    file of data per subject (sci_chem.c, sci_bio.c, sci_phys.c); sci_mr.c reads chemical formulae.
+   The engine is a part of its own (CGFORMS.CGP), open while a form or a list of them is; sci_core.c is what the core has of it.
    GCSE Maths (sci_gcse.c) is a subject too, in one .inc file per area.
 
    HOW TO ADD A FORM
@@ -47,7 +48,7 @@
 
    HOW TO ADD A SUBJECT
    Fill the subject's own file (sci_bio.c, sci_phys.c have an empty one ready): groups of forms in a sci_subject_t.
-   A subject in a new file: a pack and a part of its own (docs/ARCHITECTURE.md), its row in sci.c's subj[], and its row in the
+   A subject in a new file: a pack and a part of its own (docs/ARCHITECTURE.md), its row in sci_core.c's sci_subj[], and its row in the
    list of subjects (subject.h says how): its icon on HOME, My Subjects and the searches follow from that.
    Then: tools/langpack.py --check (a new text needs its line in lang/xx.tsv or lang/same.txt) and scitest's line in tests/baseline.txt.
 
@@ -230,7 +231,7 @@ double sci_ar(int z);                       /* AQA's periodic table, 1 decimal p
 char const *sci_el(int z);
 double sci_mr(sci_mol_t const *m);
 void sci_mr_sum(sci_mol_t const *m, char *out, int size);   /* "23.0+16.0+1.0" */
-void sci_pretty(char const *s, char *out, int size);        /* with small numbers and charges */
+void sci_pretty(char const *s, char *out, int size);        /* with small numbers and charges (sci_core.c) */
 char sci_auto_case(char const *s, int n, char c);           /* the letter c typed after s[0..n) */
 
 /* --- units the subjects share ---------------------------------------------------------- */
@@ -238,13 +239,26 @@ extern sci_unit_t const SU_MASS[], SU_KG[], SU_VOL[], SU_VOLCM[], SU_M3[], SU_CO
     SU_KJ[], SU_TIME[], SU_LEN[], SU_MOL[], SU_DENS[], SU_PC[], SU_KJMOL[], SU_VOLT[], SU_HZ[], SU_SPEED[];
 
 /* --- the screens ----------------------------------------------------------------------- */
-typedef struct { char const *name, *keys; } sci_row_t;      /* a form as HOME's search needs it (sci.c, the index: copies) */
+typedef struct { char const *name, *keys; } sci_row_t;      /* a form as HOME's search needs it (sci_core.c, the index: copies) */
 bool sci_run(sci_subject_t const *s);       /* its lists; true: HOME was pressed */
 bool sci_note_page(char const *title, char const *note);      /* sentences divided by \037 */
 int sci_list_pick(char const *const *names, int n, int *at);      /* HOME's Science cell: the subject's row, at too; -1 BACK, -2 HOME */
+bool sci_open(int i);                       /* form i of sci_form's list; true: HOME */
+bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the table it is, from that line on */
+
+/* --- in the core (sci_core.c): asked at every key of a search, and opens nothing ------------------------- */
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
 sci_row_t const *sci_form(int i, sci_subject_t const **s);
-bool sci_open(int i);                       /* form i of that list; true: HOME */
-bool sci_open_at(int i, int line);          /* V200SUBJSEARCH: its notes, or the table it is, from that line on */
+/* ... and between it and sci.c: */
+enum { NSUBJ = 4 };
+typedef struct { sci_subject_t const *s; late_t const *pack; } sci_place_t;
+extern sci_place_t const sci_subj[NSUBJ];
+part_kept_t const *sci_forms_of(int s);
+int sci_subject_of(sci_subject_t const *s); /* its row in sci_subj; NSUBJ: none */
+int sci_first_id(int s);                    /* the number of its first form; of NSUBJ: how many there are */
+bool sci_there(int s);                      /* it can be opened: its part and the engine's are installed */
+bool sci_practise(int id);                  /* Practise on form id; true: HOME. It and the next two: other parts, called by way of the core */
+bool sci_notes_run(int subject);
+bool sci_notes_open(int subject, int topic, int section);
 #endif

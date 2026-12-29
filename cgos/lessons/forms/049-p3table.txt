@@ -1,0 +1,7 @@
+form: XS_P3TABLE
+ask: 14 boys walk, 6 ride. 10 girls walk,
+ask: 20 ride. One is picked. Find P(a boy)
+ask: and P(walks).
+keys: [14,6] EXE [10,20] EXE NEXTTAB
+see: 0.4
+see: 0.48

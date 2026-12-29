@@ -85,6 +85,7 @@ from unlz import unlz
 part_file = {n: f for f, ns in re.findall(r'/\* PART (\S+) (\S+) \*/', ld) for n in ns.split(',')}
 FEW = 2048      # a part with fewer bytes of variables has them in the add-in's static RAM (a page of the heap is 4 KiB)
 read = set(re.split('[; ]+', (re.findall(r'/\* PART_TABLES (.*?) \*/', ld) or [''])[0]))
+inside = dict(p.split('=') for p in re.split('[; ]+', (re.findall(r'/\* PART_INSIDE (.*?) \*/', ld) or [''])[0]) if p)       # {a part: the only one that calls it}
 stub = {}       # {name of the part: its functions that others name}
 light = {}      # ... and those that other parts name
 reach = {}      # {name of the part: the parts it calls}
@@ -122,7 +123,7 @@ def part_objects():
             m = re.compile('.*[.]dir/' + f.replace('.', r'\.').replace('*', '.*') + '$')
             hit = [o for o in objs if m.match(o)]
             if not hit: sys.exit('coldlink: PARTS: %s is not in the link' % f)
-            for o in hit: owner[o] = n
+            for o in hit: owner.setdefault(o, n)        # (a file two of them name is in the first, as with the linker)
     makes, tables, uses, bss, there = {}, {}, set(), {}, {}
     for o in objs:
         for l in nm(o):
@@ -134,8 +135,15 @@ def part_objects():
     def variables(o): return {x[1]: int(x[2], 16) for x in (l.split() for l in subprocess.check_output([objcopy[:-4] + 'dump', '-h', o], text=True).splitlines()) if len(x) > 6 and x[1].startswith('.bss')}
     mine = [o for o in objs if o in owner]
     there.update(zip(mine, side_by_side(variables, mine)))
+    home = lambda o, n: n is not None and inside.get(owner.get(o)) == n         # (o is of a part that runs only inside n)
+    for s, o in uses:
+        if s in makes and owner.get(o) != makes[s] and makes[s] in inside and owner.get(o) != inside[makes[s]]: sys.exit('coldlink: %s calls %s of the part %s, which PART_INSIDE says only %s does' % (o, s, makes[s], inside[makes[s]]))
+        if s in makes and home(o, makes[s]): reach.setdefault(owner[o], set()).add(makes[s])
+    direct = {(s, o) for s, o in uses if home(o, makes.get(s, tables.get(s, owner.get(bss.get(s)))))}
+    uses -= direct
+    wrong = ['coldlink: %s reads %s, which is in the part %s: only its functions can be used from outside' % (o, s, tables[s]) for s, o in sorted(uses) if s in tables and owner.get(o) != tables[s] and s[1:] not in read]
+    if wrong: sys.exit('\n'.join(wrong))
     for s, o in sorted(uses):
-        if s in tables and owner.get(o) != tables[s] and s[1:] not in read: sys.exit('coldlink: %s reads %s, which is in the part %s: only its functions can be used from outside' % (o, s, tables[s]))
         if s in makes and owner.get(o) != makes[s]: (light if o in owner else stub).setdefault(makes[s], set()).add(s)
         if s in makes and o in owner and owner[o] != makes[s]: reach.setdefault(owner[o], set()).add(makes[s])
     # the variables: a part's own go to its .vars section (memory from its first opening on), those that anything else names stay in .bss
@@ -154,7 +162,7 @@ def part_objects():
         c = new[o]
         os.makedirs(os.path.dirname(c), exist_ok=True)
         # (its own functions _f are __pt_f from here on; those of other parts it calls by their light stubs, __pl_f)
-        subprocess.check_call([objcopy] + [a for s in sorted(named) if named[s] == n or (s, o) in uses for a in ('--redefine-sym', '%s=__p%s%s' % (s, 't' if named[s] == n else 'l', s))]
+        subprocess.check_call([objcopy] + [a for s in sorted(named) if named[s] == n or (s, o) in uses or (s, o) in direct for a in ('--redefine-sym', '%s=__p%s%s' % (s, 't' if named[s] == n or (s, o) in direct else 'l', s))]
             + [a for s in sorted(shared[o]) for a in ('--rename-section', '%s=.bss_shared.%s' % (s, s[5:] or 'all'))] + [o, c])
     side_by_side(renamed, owner.items())
     out_cmd = []
@@ -394,8 +402,9 @@ def link(z):
     a += ['    .global _late_list, _packed_end', '_late_list: .long ' + ', '.join(once + ['0'])]
     # (the parts: cgos/src/parts.h, part_t; the mark that says which files fit this add-in)
     if part_file:
+        if len(part_table(z)) > 64: sys.exit('coldlink: %d packs in parts, and parts.c has room for 64 (PARTS_MAX)' % len(part_table(z)))
         a += ['    .global _part_list, _part_set', '_part_list:']
-        a += ['    .long _late_%s, part_n%d, part_t%d, %d, %d, %d, %d, %d, _vars_%s_ram, _vars_%s_end, part_b%d' % (n, i, i, at, raw, len(d), word_sum(d), users(n), n, n, i) for i, (n, f, at, raw, d) in enumerate(part_table(z))] + ['    .long 0']
+        a += ['    .long _late_%s, part_n%d, part_t%d, %d, %d, %d, %d, %d, %d, _vars_%s_ram, _vars_%s_end, part_b%d' % (n, i, i, at, raw, len(d), word_sum(d), users(n) & 0xffffffff, users(n) >> 32, n, n, i) for i, (n, f, at, raw, d) in enumerate(part_table(z))] + ['    .long 0']
         a += ['_part_set: .asciz "CGSET:%s"' % set_id(z)]
         info = note().get('parts', {})
         for i, (n, f, *_) in enumerate(part_table(z)): a += ['part_b%d: .asciz "%s"' % (i, n), 'part_n%d: .asciz "%s"' % (i, f), 'part_t%d: .asciz "%s"' % (i, info.get(f, {}).get('title', f))]
@@ -464,7 +473,6 @@ coded()
 if part_file: part_objects()
 keep_list = sorted({l.split()[-1][11:] for o in objs if 'parts/obj/' in o for l in nm(o) if len(l.split()) == 3 and l.split()[-1].startswith('_part_keep_')})
 cmd += ['-Wl,-u,_part_keep_' + k for k in keep_list]
-if not lto and script is not None: sys.exit('coldlink: no link-time optimised files in cold.ld')
 empty = {n: (0, b'\0' * 4) for n in [''] + late}
 raw = link(empty)
 if lto and start_unit() != open('cold_unit.txt').read():

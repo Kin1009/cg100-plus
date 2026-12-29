@@ -20,6 +20,9 @@
 typedef struct { int32_t c[3]; } p3_t;
 typedef struct { int16_t x, y, w; uint16_t code; } s3_t;        /* a sixteenth of a pixel; depth: nearer is more */
 
+#undef PY0
+#define PY0 g3_top
+
 enum { P_FLAT = 1, P_WRAP = 2, P_CURVE = 4, P_THICK = 8, P_ALONG_T = 16, P_TWICE = 32 };        /* TWICE: X from minus to plus turned about the y axis covers its surface twice */
 typedef struct {
     uint8_t flags, obj, end_;           /* end_: a cylinder's end, 1 or 2 */

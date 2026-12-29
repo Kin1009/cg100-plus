@@ -1,0 +1,6 @@
+form: XS_OPT
+ask: A rectangle has perimeter 40 cm.
+ask: Find its largest area.
+keys: EXE DOWN*2 OK 40 EXE NEXTTAB
+see: 100
+see: 10

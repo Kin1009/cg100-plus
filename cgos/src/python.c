@@ -9,6 +9,7 @@
    - turtle and matplotlib.pyplot are Casio's own files, read from the OS in flash (py_text.c).
    CG100+'s extras: Undo and Redo (SHIFT BACK, SHIFT OK); BACK after an error opens the line that failed. */
 #include "apps.h"
+#include "topbar.h"
 #include "python.h"
 #include "parts.h"
 #include "osfont.h"
@@ -446,10 +447,11 @@ static void draw_editor(bool with_cursor)
         if(hs) drect(FR_X + at_right(313) - k + 1, FR_Y + 3 + r, FR_X + at_right(313), FR_Y + 3 + r, OS_WHITE);
         if(widest - hs >= w) drect(FR_X + at_right(318), FR_Y + 3 + r, FR_X + at_right(318) + k - 1, FR_Y + 3 + r, OS_WHITE);
     }
-    drect(FR_X, FR_Y + PY_TOP, FR_X + 27, FR_Y + at_bottom(191), GUTTER);
+    int const up = bar_open(PY_TOP, (uint32_t)top, BAR_PAGE);        /* V220TOPBAR */
+    drect(FR_X, FR_Y + (up ? 0 : PY_TOP), FR_X + 27, FR_Y + at_bottom(191), GUTTER);
     int m0 = clip ? (mark < cur ? mark : cur) : -1, m1 = clip ? (mark < cur ? cur : mark) : -1;
     static uint8_t col[PY_LINE + 1];
-    for(int r = 0; r <= PY_ROWS; r++) {
+    for(int r = -up; r <= PY_ROWS; r++) {
         int i = top + r, y = PY_TOP + PY_ROW * r;
         char t[8];
         snprintf(t, sizeof t, "%d", i + 1);
@@ -483,6 +485,7 @@ static void draw_editor(bool with_cursor)
             drect(FR_X + gx, FR_Y + y + 16, FR_X + ge, FR_Y + y + 17, GHOST);
         }
     }
+    bar_close();
     drect(FR_X, FR_Y + at_bottom(192), FR_X + FR_W - 1, FR_Y + at_bottom(192), OS_WHITE);
     cut();
     scrollbar(nlines, top);
@@ -935,6 +938,22 @@ static void cut_art(int i, int y, bool sel)
     }
 }
 
+/* V210NUMPY: numpy's rows say what each word is, and TOOLS shows an example */
+static void np_art(int i, int y, bool sel) { popup_art_whole = false; ring_art(i, y, sel); py_np_line(i, y, sel); }
+static char const *np_example;          /* picked there */
+static bool np_left;                    /* AC or HOME there: all of it closes */
+static int np_key(int k)
+{
+    if(k != K_TOOLS) return ring_key(k);
+    int i = popup_from, r;
+    popup_art = NULL; popup_key = NULL;
+    np_example = py_np_example(i, screen_behind, &r);
+    np_left = r < 0 && !stay();
+    popup_art = np_art; popup_key = np_key;
+    popup_art_whole = true;             /* (all of the list again, over that one) */
+    return np_example || np_left ? i | POP_PICK : i;
+}
+
 static bool catalog(py_word_t *out)
 {
     static struct { char const *name; int mask; } const groups[] = { { "Built-in", PW_BUILTIN }, { "math", PW_MATH }, { "random", PW_RANDOM },
@@ -944,14 +963,19 @@ static bool catalog(py_word_t *out)
         { "datetime", PW_DATETIME }, { "cmath", PW_CMATH }, { "array", PW_ARRAY }, { "binascii", PW_BINASCII },
         { "collections", PW_COLLECTIONS }, { "errno", PW_ERRNO }, { "functools", PW_FUNCTOOLS }, { "gc", PW_GC }, { "heapq", PW_HEAPQ },
         { "io", PW_IO }, { "json", PW_JSON }, { "re", PW_RE }, { "string", PW_STRING }, { "struct", PW_STRUCT }, { "sys", PW_SYS },
+        { "kandinsky", PW_KANDINSKY }, { "ion", PW_ION }, { "numpy", 0 },
         /* Casio's last two stay at the bottom, under the modules of the + */
         { "Symbol", PW_SYMBOL }, { "All", 0 } };
-    enum { GROUPS = sizeof groups / sizeof *groups, G_SYMBOL = GROUPS - 2, G_ALL = GROUPS - 1, G_CASIO = 6 };
-    int const n_groups = os_extras ? GROUPS : G_CASIO + 2;      /* (+ off: Casio's six, Symbol and All) */
-    int at[GROUPS];                 /* a row's group */
-    for(int i = 0; i < n_groups; i++) at[i] = os_extras || i < G_CASIO ? i : G_SYMBOL + i - G_CASIO;
+    enum { GROUPS = sizeof groups / sizeof *groups, G_SYMBOL = GROUPS - 2, G_ALL = GROUPS - 1, G_NUMPY = GROUPS - 3, G_CASIO = 6 };
+    bool const np = os_extras && py_np_there();
+    int at[GROUPS], n_groups = 0;   /* a row's group. + off: Casio's six, Symbol and All; numpy comes after os and time, if its file is there */
+    for(int i = 0; i < GROUPS; i++) {
+        if(i == G_NUMPY || (!os_extras && i >= G_CASIO && i < G_SYMBOL)) continue;
+        at[n_groups++] = i;
+        if(np && i == G_CASIO + 1) at[n_groups++] = G_NUMPY;
+    }
     if(!py_words()) { popup_message("Needs OS 02.20", NULL, screen_behind); return false; }
-    popitem_t root[GROUPS], *it = malloc(py_words() * sizeof *it);
+    popitem_t root[GROUPS], *it = malloc((py_words() + 200) * sizeof *it);
     char low[26][2];
     found = malloc(py_words() * sizeof *found);
     bool ok = false, leave = !it || !found;
@@ -990,7 +1014,18 @@ static bool catalog(py_word_t *out)
             }
             else snprintf(title, sizeof title, "Catalog > %s", groups[at[g]].name);
             n_found = 0;
-            for(int i = 0; i < py_words(); i++) {
+            bool const nps = at[g] == G_NUMPY;
+            np_example = NULL;
+            np_left = false;
+            if(nps) {
+                py_word_t *w;
+                free(found);
+                n_found = py_np_words(&w);
+                found = w;
+                for(int i = 0; i < n_found && i < py_words() + 200; i++) it[i] = (popitem_t){ w[i].all, NULL, POP_RAW };
+                if(!w) { popup_message("Memory ERROR", NULL, screen_behind); found = malloc(py_words() * sizeof *found); if(!found) leave = true; break; }
+            }
+            else for(int i = 0; i < py_words(); i++) {
                 py_word_t w;
                 py_word(i, &w);
                 if(w.mask & PW_HIDDEN || !(l >= 0 ? in_all(&w) : w.mask & groups[at[g]].mask) || (l >= 0 && first_letter(w.all) != l)) continue;
@@ -998,18 +1033,22 @@ static bool catalog(py_word_t *out)
                 for(int j = n_found - 1; l >= 0 && w.mask & PW_OWN && j >= 0 && j >= n_found - 4; j--) twin |= !strcmp(found[j].all, w.all);
                 if(twin) continue;
                 it[n_found] = (popitem_t){ w.all, NULL, POP_RAW };
-                if(os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
+                if(!os_extras && os_text_raw_width(OSF_MENU, w.all) > 279 && !cut_name && (cut_name = long_name(w.all))) { it[n_found].label = cut_name; cut_row = n_found; }
                 found[n_found++] = w;
             }
             bool rings = l < 0 && at[g] != G_SYMBOL;
-            popup_art = rings ? ring_art : number_art;
-            popup_key = rings ? ring_key : number_key;
+            popup_art = nps ? np_art : rings ? ring_art : number_art;
+            popup_key = nps ? np_key : rings ? ring_key : number_key;
             int r = popup_list(title, it, n_found, 0, screen_behind);
             popup_art = NULL; popup_key = NULL;
+            popup_art_whole = false;
             free(cut_name);
             cut_name = NULL;
+            if(nps && np_example) { *out = (py_word_t){ np_example, "", "", "", 0 }; ok = leave = true; break; }
+            if(np_left) r = -1;
             if(r >= 0) { *out = found[r]; ok = leave = true; break; }
-            leave = !stay();
+            if(nps && !(found = realloc(found, (py_words() + n_found) * sizeof *found))) leave = true;
+            leave |= !stay();
             if(leave || l < 0) break;
         }
     }
@@ -1184,7 +1223,7 @@ static void editor(void)
         return;
     case K_AC: delete_all(); return;
     case K_TOOLS: editor_tools(); return;
-    case K_CATALOG: if(catalog(&w)) type_word(w.pre, w.post); return;
+    case K_CATALOG: if(catalog(&w)) { ed[ed_n] = 0; type_word(py_np_pre(w.pre, ed, cur), w.post); } return;
     case K_VARIABLE:
         if(!variables(name)) return;
         if(strchr(name, '(')) { char *p = strchr(name, '(') + 1; char post[40]; strcpy(post, p); *p = 0; type_word(name, post); }
@@ -1290,7 +1329,8 @@ static void draw_shell(bool with_cursor)
     int lit = sh_sel < 0 ? prompt : sh_sel;
     if(lit < sh_top) sh_top = lit;
     if(lit >= sh_top + PY_ROWS) sh_top = lit - PY_ROWS + 1;
-    for(int i = sh_top, y = PY_TOP; i < total && page_row(y, PY_ROW, PY_TOP, TO_TABS); i++, y += PY_ROW, page_row_end()) {
+    int const up = bar_open(PY_TOP, (uint32_t)sh_top, sh_sel < 0 ? BAR_INPUT : BAR_PAGE);       /* V220TOPBAR */
+    for(int i = sh_top - up, y = PY_TOP - up * PY_ROW; i < total && page_row(y, PY_ROW, PY_TOP, TO_TABS); i++, y += PY_ROW, page_row_end()) {
         if(i == prompt) continue;
         row_t const *p = rows[i];
         int x0 = 0;
@@ -1319,6 +1359,7 @@ static void draw_shell(bool with_cursor)
             if(right) drect(FR_X + xr, FR_Y + y + 3 + k, FR_X + xr + n - 1, FR_Y + y + 3 + k, YELLOW);
         }
     }
+    bar_close();
     if(!py_live() || with_cursor || line_n || sh_sel >= 0 || !running) if(page_row(PY_TOP + PY_ROW * (prompt - sh_top), PY_ROW, PY_TOP, TO_TABS)) {
         int y = PY_TOP + PY_ROW * (prompt - sh_top), l = lead(), room = w - 1 - l;
         if(!py_waiting) for(int j = 0; j < 3; j++) py_char(PY_COL * j, y, OS_BLACK, '>');
@@ -1622,6 +1663,7 @@ static void close_app(void)
     shell_forget();
     free(ed); free(start); free(open_str); free(undo_buf); free(clip_text);
     py_words_free();
+    py_np_free();
     ed = NULL; start = NULL; open_str = NULL; undo_buf = NULL; clip_text = NULL;
     undo_forget();
     is_open = dirty = running = false;

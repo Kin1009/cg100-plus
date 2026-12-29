@@ -34,6 +34,7 @@
 #include "gt.h"
 #include "numfmt.h"
 #include "cards.h"
+#include "topbar.h"
 
 #include <math.h>
 #include <stdio.h>
@@ -54,12 +55,13 @@ bool keypad_type(cursor_t *c, int k);
 #define OX 191          /* the screen point of (0, 0) at the start, and the pointer's */
 #define OY 120
 #define TOP 23          /* the drawing's first row (under the status bar) */
+#define SEEN_TOP PAGE_TOP       /* V220TOPBAR: the first row it is drawn on: it goes on under a see-through bar */
 
 //--- Pixels -------------------------------------------------------------------------------------
 
 static void px(int x, int y, uint16_t c)
 {
-    if(x >= 0 && x < FR_W && y >= TOP && y < FR_H)
+    if(x >= 0 && x < FR_W && y >= SEEN_TOP && y < FR_H)
         gint_vram[DWIDTH * (FR_Y + y) + FR_X + x] = c;
 }
 static uint16_t getpx(int x, int y)
@@ -549,7 +551,7 @@ static double s2wy(double sy) { return vcy - (sy + yoff - OY) / vs; }
 /* V200SMOOTH: Graph Lines Smooth: a line as thin as Casio's, a selected one 3 wide */
 static bool smooth_seg(double x0, double y0, double x1, double y1, int w, uint16_t c)
 {
-    int const b[4] = { 0, TOP, FR_W - 1, FR_H - 1 };
+    int const b[4] = { 0, SEEN_TOP, FR_W - 1, FR_H - 1 };
     return ln_line(b, x0, y0, x1, y1, c, w ? GT_THIN + LN_WIDE : GT_THIN);
 }
 static void seg_px(int x0, int y0, int x1, int y1, uint16_t c)
@@ -568,7 +570,7 @@ static void seg_px(int x0, int y0, int x1, int y1, uint16_t c)
 /* the part of (x0, y0) + t (dx, dy), t in [t0, t1], on the screen (screen coordinates) */
 static bool clip(double x0, double y0, double dx, double dy, double *t0, double *t1)
 {
-    double p[4] = { -dx, dx, -dy, dy }, q[4] = { x0, FR_W - 1 - x0, y0 - (TOP - yoff) - 1, FR_H - yoff - 1 - y0 };
+    double p[4] = { -dx, dx, -dy, dy }, q[4] = { x0, FR_W - 1 - x0, y0 - (SEEN_TOP - yoff) - 1, FR_H - yoff - 1 - y0 };
     for(int i = 0; i < 4; i++) {
         if(p[i] == 0) { if(q[i] < 0) return false; continue; }
         double r = q[i] / p[i];
@@ -631,7 +633,7 @@ static void circle_px(int cx, int cy, int r, int w, uint16_t c)
     for(int x = 0, y = r, d = 2 - r; x <= y; x++) {
         for(int q = 0; q < (w ? 24 : 8); q++) {
             int Y0 = y - q / 8, i = q & 1 ? x : -x, j = q & 2 ? Y0 : -Y0, X = cx + (q & 4 ? j : i), Y = cy + (q & 4 ? i : j);
-            if(X < 0 || X >= FR_W || Y < TOP - 16 || Y >= FR_H) continue;
+            if(X < 0 || X >= FR_W || Y < SEEN_TOP - 16 || Y >= FR_H) continue;
             px(X, Y, c);
         }
         if(d < 0) d += 4 * x + 6;
@@ -644,7 +646,7 @@ static int n5;                  /* an attached angle: always 6 */
 static void round_px(double cx, double cy, double r, double a0, double a1, bool whole, int w, uint16_t c)
 {
     if(r <= 0 || r > 20000) return;
-    { int const b[4] = { 0, TOP, FR_W - 1, FR_H - 1 };
+    { int const b[4] = { 0, SEEN_TOP, FR_W - 1, FR_H - 1 };
       if(ln_arc(b, cx, cy, r, whole ? 0 : a0, whole ? 2 * M_PI : a1, c, w ? GT_THIN + LN_WIDE : GT_THIN)) return; }
     if(whole) { circle_px(ifl(cx + .5), ifl(cy + .5), ifl(r + .5), w, c); return; }
     /* (V101GEOM3, cgemu: 3 arcs, every pixel) an arc: straight pieces, one for each whole 5 degrees */
@@ -1337,10 +1339,10 @@ static void grid_axes(void)
             double sx, sy;
             w2s(x, 0, &sx, &sy);
             int X = ifl(sx + 0.5);
-            if(gr == 2) for(int y = TOP; y < FR_H; y++) px(X, y, 0xc618);
-            else for(double y = y0; y <= s2wy(TOP) + sp; y += sp) { w2s(x, y, &sx, &sy); px(X, ifl(sy + 0.5), 0x8410); }
+            if(gr == 2) for(int y = SEEN_TOP; y < FR_H; y++) px(X, y, 0xc618);
+            else for(double y = y0; y <= s2wy(SEEN_TOP) + sp; y += sp) { w2s(x, y, &sx, &sy); px(X, ifl(sy + 0.5), 0x8410); }
         }
-        if(gr == 2) for(double y = y0; y <= s2wy(TOP) + sp; y += sp) {
+        if(gr == 2) for(double y = y0; y <= s2wy(SEEN_TOP) + sp; y += sp) {
             double sx, sy;
             w2s(0, y, &sx, &sy);
             int Y = ifl(sy + 0.5);
@@ -1352,10 +1354,10 @@ static void grid_axes(void)
         w2s(0, 0, &sx, &sy);
         int X = ifl(sx + 0.5), Y = ifl(sy + 0.5);
         for(int x = 0; x < FR_W; x++) px(x, Y, OS_BLACK);
-        for(int y = TOP; y < FR_H; y++) px(X, y, OS_BLACK);
+        for(int y = SEEN_TOP; y < FR_H; y++) px(X, y, OS_BLACK);
         if(ax == 2 && sp > 0 && sp * vs >= 4) {
             for(double x = floor(s2wx(0) / sp) * sp; x <= s2wx(FR_W); x += sp) { w2s(x, 0, &sx, &sy); px(ifl(sx + .5), Y - 1, OS_BLACK); px(ifl(sx + .5), Y + 1, OS_BLACK); }
-            for(double y = floor(s2wy(FR_H) / sp) * sp; y <= s2wy(TOP); y += sp) { w2s(0, y, &sx, &sy); px(X - 1, ifl(sy + .5), OS_BLACK); px(X + 1, ifl(sy + .5), OS_BLACK); }
+            for(double y = floor(s2wy(FR_H) / sp) * sp; y <= s2wy(SEEN_TOP); y += sp) { w2s(0, y, &sx, &sy); px(X - 1, ifl(sy + .5), OS_BLACK); px(X + 1, ifl(sy + .5), OS_BLACK); }
         }
     }
 }
@@ -1520,7 +1522,7 @@ static void draw_curve(gob_t const *o, int style)      /* 0 plain, 1 under the p
             if(ok && fabs(sy) < 30000) handle((int)(x + .5), ifl(sy + .5), style);
         }
         if(hmode == 2) return;
-        bool smooth = ln_begin(0, TOP, FR_W - 1, FR_H - 1, w ? OS_BLACK : c, w ? GT_THIN + LN_WIDE : GT_THIN);
+        bool smooth = ln_begin(0, SEEN_TOP, FR_W - 1, FR_H - 1, w ? OS_BLACK : c, w ? GT_THIN + LN_WIDE : GT_THIN);
         double before = 0;
         for(int x = 0; x < FR_W; x++) {
             bool ok;
@@ -1646,7 +1648,7 @@ static void draw_label(int i)
     int w = os_text_raw_width(OSF_MENU, s);
     int lx = dx > 0 ? x + 2 : x - w;
     int ly = dy < 1e-6 ? y - 14 : y + 2;
-    if(ly >= TOP - 1 && ly + 14 <= FR_H - yoff + 1) put_own(lx, ly, OSF_MENU, o->fl & F_GREEN ? 0x07e0 : OS_BLACK, s);     /* (cgemu) all of it or none */
+    if(ly >= SEEN_TOP - 1 && ly + 14 <= FR_H - yoff + 1) put_own(lx, ly, OSF_MENU, o->fl & F_GREEN ? 0x07e0 : OS_BLACK, s);     /* (cgemu) all of it or none */
 }
 
 /* the first point of a figure being drawn: a small cross */
@@ -1705,6 +1707,10 @@ static void draw_all(void)
     os_clear();
     theme_canvas();
     bar(0, TOP, FR_W - 1, FR_H - 1, OS_WHITE);
+    double const at[3] = { vcx, vcy, vs };       /* V220TOPBAR: the drawing goes on under the bar */
+    uint32_t place = 2166136261u;
+    for(uint32_t i = 0, w; i < sizeof at / 4; i++) { memcpy(&w, (char const *)at + 4 * i, 4); place = (place ^ w) * 16777619u; }
+    bar_open(TOP, place | 1, BAR_PLOT);
     if(os_extras) b_paper();
     grid_axes();
     bool late = !err_up;            /* (cgemu) a curve under the pointer is drawn over the texts, the points and the letters */
@@ -1779,6 +1785,7 @@ static void draw_all(void)
         for(int x = imin(ax, bx); x <= imax(ax, bx); x++) { px(x, ay, PINK); px(x, by, PINK); }
         for(int y = imin(ay, by); y <= imax(ay, by); y++) { px(ax, y, PINK); px(bx, y, PINK); }
     }
+    bar_close();
     status_bar();
     if(os_extras) {                 /* + : the pointer under the cards and the bar of keys */
         if(!anim_on && !err_up && !in_popup && grasp) { bits32(mx, my, hand_in, 23, 24, 0xffdf); bits32(mx, my, hand, 23, 24, PINK); }

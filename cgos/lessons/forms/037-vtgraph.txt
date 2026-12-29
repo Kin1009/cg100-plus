@@ -1,0 +1,6 @@
+form: XS_VTGRAPH
+ask: A speed goes from 0 to 8 m/s in 5 s,
+ask: then stays 8 m/s until t = 12.
+ask: Find the distance.
+keys: 0 COMMA 5 COMMA 12 EXE 0 COMMA 8 COMMA 8 EXE NEXTTAB
+see: 76

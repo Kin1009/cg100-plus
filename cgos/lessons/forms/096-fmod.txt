@@ -1,0 +1,4 @@
+form: XS_FMOD
+ask: Solve 7x = 3 mod 11.
+keys: [7x=3] EXE 11 EXE NEXTTAB
+see: 2 (mod 11)

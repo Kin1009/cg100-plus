@@ -14,6 +14,7 @@
    whole and painted over each other. Everything is in the same place in both, so the full picture just takes over.
    No light and no shading. The calculator has no floating point unit: all of it is whole numbers. */
 #include "g3d_in.h"
+#include "topbar.h"
 #include "theme.h"
 #include "elog.h"
 #include "lines.h"
@@ -51,6 +52,7 @@ static int cx_, cy_;
 static int near_px;                     /* two pixels of depth: how far a line is in front of its surface */
 
 double g3_ct, g3_st, g3_cp, g3_sp;      /* of the two angles, worked out once a frame */
+int g3_top = 23;
 static void aim(void)
 {
     double t = g3_theta * M_PI / 180, p = g3_phi * M_PI / 180, s = 1024.0 / g3_zoom * 4096;
@@ -1166,7 +1168,11 @@ bool g3_render(uint16_t *to, bool quick, bool (*step)(int, int))
         return true;
     }
     count_work();
-    for(int y = PY0; y <= PY1 && !stopped; y += BAND) bands(y, y + BAND - 1 > PY1 ? PY1 : y + BAND - 1);
+    for(int y = PY0, e; y <= PY1 && !stopped; y = e + 1) {
+        e = y + BAND - 1 > PY1 ? PY1 : y + BAND - 1;
+        if(y < PLOT_Y0 && e >= PLOT_Y0) e = PLOT_Y0 - 1;        /* (V220TOPBAR: the plot's own bands as ever) */
+        bands(y, e);
+    }
     free(head); free(node); free(fp);
     head = NULL; node = NULL;
     ELOG(elog_doing, NULL, 0);

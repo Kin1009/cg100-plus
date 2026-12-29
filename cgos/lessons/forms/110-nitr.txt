@@ -1,0 +1,5 @@
+form: XS_NITR
+ask: Use Newton-Raphson from 2 to find
+ask: a root of x³ - 2x - 5 = 0.
+keys: EXE DOWN*4 OK [x^3-2x-5] EXE 2 EXE NEXTTAB
+see: 2.0945

@@ -65,6 +65,10 @@ Q(<genexpr>)
 Q(<string>)
 Q(<stdin>)
 Q(utf-8)
+// (CG100+, cgos/numpy)
+Q(numpy.ndarray)
+Q(numpy.linalg)
+Q(numpy.random)
 
 #if MICROPY_MODULE_FROZEN
 Q(.frozen)

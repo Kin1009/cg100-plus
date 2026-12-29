@@ -6,7 +6,9 @@
    test's. A part that can't be done stops the solution with the tool's own reason: a wrong answer is
    worse than none. */
 #include "txtadd.h"
+#include "cas_steps.h"
 #include "x_solve_in.h"
+#include "formio.h"
 #include "lang.h"
 #include <stdarg.h>
 #include "x_alg.h"
@@ -664,11 +666,12 @@ static bool t_area(A, uint8_t const *ch)
         line("x is in radians", false);
     }
     if(line_y && !a[2][0]) return fail("Missing Value", "Fill in Line y=", 2);
-    if(!a[3][0] != !a[4][0]) return fail("Missing Value", "Fill in both From and To, or neither", a[3][0] ? 4 : 3);
+    if(ch[1] == 2 && !a[3][0]) return fail("Missing Value", "Fill in From and To", 3);
+    if(!line_y && !a[3][0] != !a[4][0]) return fail("Missing Value", "Fill in both From and To, or neither", a[3][0] ? 4 : 3);
     char lo[200], hi[200];
     snprintf(lo, sizeof lo, "%s", a[3]);
     snprintf(hi, sizeof hi, "%s", a[4]);
-    if(!a[3][0]) {
+    if(!a[3][0] && !a[4][0]) {
         char c[500];
         snprintf(c, sizeof c, "solve(%s=%s)", a[0], line_y ? a[2] : "0");
         if(!cmd(c, 0)) return false;
@@ -695,10 +698,15 @@ static bool t_area(A, uint8_t const *ch)
     }
     if(!cas_ready()) return false;
     bool ok = true;
-    cx f = parse(a[0], 0, &ok), g = line_y ? parse(a[2], 2, &ok) : 0, L = parse(lo, 3, &ok), H = parse(hi, 4, &ok);
+    cx f = parse(a[0], 0, &ok), g = line_y ? parse(a[2], 2, &ok) : 0;
+    cx L = lo[0] ? parse(lo, 3, &ok) : 0, H = hi[0] ? parse(hi, 4, &ok) : 0;        /* (V210FIND: one end empty, Line y=: cas_area_region finds where they meet) */
     if(!ok) return false;
+    int ln_l = 0, ln_h = 0, used = 0;                   /* ln 4 stays as typed (not 2ln 2): the answer 6ln 4 - 5 */
+    if(sscanf(lo, "ln(%d)%n", &ln_l, &used) == 1 && !lo[used] && ln_l > 1) L = c_fn_raw(F_LN, c_int(ln_l));
+    used = 0;
+    if(sscanf(hi, "ln(%d)%n", &ln_h, &used) == 1 && !hi[used] && ln_h > 1) H = c_fn_raw(F_LN, c_int(ln_h));
     cas_area_wanted = true;
-    cx r = cas_area_region(f, S_X, L, H, line_y ? 1 : 0, g);
+    cx r = cas_area_region(f, S_X, L, H, ch[1], g);
     cas_area_wanted = false;
     if(!r || cas_error) return fail("Math ERROR", cas_area_why ? cas_area_why : "No exact integral found", -1);
     head("Area: integrate");
@@ -722,10 +730,17 @@ static void roots_row(char const *l, char const *x, cx r)
     for(int i = 0; i < m; i++) {
         expr_t *v = m2_new(NULL, 0, false);
         if(!v) break;
-        cas_show(c_type(r) == C_LIST ? c_arg(r, i) : r, v);
+        cx ri = c_type(r) == C_LIST ? c_arg(r, i) : r;
+        cas_show(ri, v);
         char t1[120], t2[60];
         m2_to_linear(e, t1, sizeof t1);
         m2_to_linear(v, t2, sizeof t2);
+        if(strstr(t2, "sin") || strstr(t2, "cos") || strstr(t2, "tan")) {      /* V210FIND: 1.107148718, not (pi-arcsin(4/5))/2: what the range in radians asks for (the Working keeps the exact line) */
+            cx d = cas_to_decimal(ri);
+            expr_t *w = d && !cas_error ? m2_new(NULL, 0, false) : NULL;
+            cas_error = 0;
+            if(w) { m2_free(v); v = w; cas_show(d, v); m2_to_linear(v, t2, sizeof t2); }
+        }
         if(i && strlen(t1) + strlen(t2) + 2 > 18) {   /* a new row when the next would not fit: every root in view */
             m2_insert_string(&c, ",");
             S->shown(NULL, e);
@@ -831,11 +846,19 @@ static void one_ln(char const *ans)
     if(den > 1) snprintf(w, sizeof w, "=%sln(%s/%s)", pt, sn, sd); else snprintf(w, sizeof w, "=%sln(%s)", pt, sn);
     answer_text(w);
 }
+/* partfrac: without the CAS's own identity lines when pfrac_identity writes them (no letters but x): not the same twice */
+static bool pfrac_cmd(char const *c, char const *f)
+{
+    cas_steps_own_identity = !strpbrk(f, "ABCDEFGHIJKLMNOPQRSTUVWXYZ");
+    bool const got = cmd(c, 0);
+    cas_steps_own_identity = false;
+    return got;
+}
 static bool t_pfrac(A, uint8_t const *ch)
 {
     char c[700], p[400];
     snprintf(c, sizeof c, "partfrac(%s)", a[0]);
-    if(!cmd(c, 0)) return false;
+    if(!pfrac_cmd(c, a[0])) return false;
     head("Partial fractions");
     cas_work_reset();
     if(!pfrac_typed(a[0], cas_last, p, sizeof p)) {     /* EDXFIX2 */
@@ -2692,11 +2715,11 @@ static bool t_proj(A)
 /* the answers to the accuracy asked (xs_acc: the form's Accuracy: row) */
 int xs_acc;
 static char const *const acc_name[] = { "", "3 s.f.", "4 s.f.", "5 s.f.", "1 d.p.", "2 d.p.", "3 d.p.", "4 d.p.", "5 d.p.", "2 s.f." };
-/* V110EDEXCEL: 3 s.f. is that board's own setting ("Inexact answers should be given to three significant figures"):
+/* V110EDEXCEL: 3 s.f. is those boards' own setting (board.h's sf3; Edexcel: "Inexact answers should be given to three significant figures"):
    an answer that is exact as it is (a whole number, 2.5) is not rounded or given zeros */
 static bool acc_exact(double v)
 {
-    if(!board()->edx || xs_acc != 1) return false;
+    if(!board()->sf3 || xs_acc != 1) return false;
     double k = v * (fabs(v) < 1 ? 1000 : fabs(v) < 10 ? 100 : fabs(v) < 100 ? 10 : 1);
     return fabs(k - round(k)) < 1e-9 * (1 + fabs(k));
 }
@@ -2775,6 +2798,26 @@ bool xs_carry_curve(void)
     for(int i = 0; i < ncy; i++) if(strcmp(cy[i].key, "curve")) m2_free(cy[i].e); else cy[k++] = cy[i];
     ncy = k;
     return k > 0;
+}
+/* V210FORMS: all of it put aside, and back, while another question is solved (x_eqx_io.inc) */
+typedef struct { int n; typeof(cy[0]) k[NCARRY]; } aside_t;
+void *xs_carry_aside(void)
+{
+    aside_t *p = malloc(sizeof *p);
+    if(!p) return NULL;
+    p->n = ncy;
+    memcpy(p->k, cy, sizeof cy);
+    ncy = 0;
+    return p;
+}
+void xs_carry_back(void *was)
+{
+    aside_t *p = was;
+    if(!p) return;
+    xs_carry_clear();
+    ncy = p->n;
+    memcpy(cy, p->k, sizeof cy);
+    free(p);
 }
 static int carry_at(char const *key) { for(int i = 0; i < ncy; i++) if(!strcmp(cy[i].key, key)) return i; return -1; }
 static void carry_e(char const *key, expr_t *e, bool given)      /* (takes e) */

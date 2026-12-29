@@ -82,6 +82,9 @@ check(num('timeout777', 'works', 'at') == 777 and num('timeout777', 'works', 'wa
 check(num('presses', 'works', 'got') == 4 and num('presses', 'works', 'state') == 1, 'works: 4 presses, state stays 1')
 for m in ('works', 'never', 'storm'):
     check(num('again', m, 'key') == 21 and 900 <= num('again', m, 'at') <= 916, '%s: a key let go between the scan and the sleep, pressed again: a new press (V200TEAR)' % m)
+    check(num('between', m, 'key') == 21 and num('between', m, 'at') == 900, '%s: a key that goes down between the scan and the sleep is seen at once, not a tick later (V210LAND): %s' % (m, row('between', m)))
+    check(num('between2', m, 'key') == 50 and num('between2', m, 'at') == 950, '%s: ... and with another held: %s' % (m, row('between2', m)))
+    check(num('idles', m, 'at') == 170 and num('idles', m, 'wakes') == 10, '%s: ... and cg_idle() alone sleeps a tick with a key down: %s' % (m, row('idles', m)))
 # never: today's behaviour, then given up
 check(num('idle10s', 'never', 'wakes') == 625, 'never: 10 s idle = 625 wakes (as today)')
 check(abs(num('first', 'never', 'at') - 3000) <= 16 and num('first', 'never', 'key') == 50, 'never: press seen within a tick')

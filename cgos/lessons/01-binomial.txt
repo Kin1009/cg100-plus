@@ -1,0 +1,14 @@
+title: Binomial Distribution
+find: binomial probability, binomial distribution, binompdf, exactly, trials
+ask: X has the distribution B(10, 0.5).
+ask: Find P(X = 3).
+see: 0.1171875
+
+HOME:Distribution | Open Distribution
+OK | Binomial
+OK 4 | Tail: X = for "exactly 3"
+DOWN*2 3 EXE | x: 3
+10 EXE | Numtrial: 10 trials
+0.5 EXE | p: the probability, 0.5
+DOWN EXE | Execute
+| P(X=3) = 0.117

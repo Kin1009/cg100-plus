@@ -11,7 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIM = HERE + '/../sim/build/sim'
 exe = scratch.DIR + '/cqharness-%d' % os.getpid()   # one per process: cqtest and wa1test run in parallel (run.sh)
 atexit.register(lambda: os.path.exists(exe) and os.remove(exe))
-SRC = ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')
+SRC = ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_steps.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')
 def build_harness():
     subprocess.check_call(['gcc', '-O1', '-g', '-I', HERE + '/../src', '-o', exe, HERE + '/castest.c'] + [HERE + '/../src/' + f for f in SRC] + ['-lm'])
 x = sp.Symbol('x', real=True)

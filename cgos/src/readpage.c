@@ -5,9 +5,23 @@
    screen, and so on. So nothing is ever cut in half at the top, and one press is one line, as before */
 #include "os.h"
 #include "theme.h"
+#include "topbar.h"
 
 int read_line(read_page_t const *r, int p) { return p && !r->stays ? p - 1 : p; }
 int read_y(read_page_t const *r, int p) { return p && !r->stays ? READ_TOP + 2 : r->body; }       /* (2: a root or a tall bracket stands a pixel over its line, and the status bar is black) */
+
+int read_from(read_page_t const *r, int p, int *y, int *title)
+{
+    int i = read_line(r, p);
+    *y = read_y(r, p);
+    *title = p && !r->stays ? -99 : READ_TOP;
+    if(*title >= 0 || !(BAR_CAN(bar_open)(*y, (uint32_t)p, BAR_PAGE))) return i;
+    while(i > 0 && *y > 0) *y -= r->high(--i);
+    if(!i && *y > 0) *title = *y - (r->body - READ_TOP);
+    return i;
+}
+
+void read_title(int y, char const *s) { if(y > -99) os_text(FR_X, FR_Y + y, os_text_width(OSF_MATH, s) > FR_W ? OSF_LARGE : OSF_MATH, 0x001f, s); }
 
 int read_fits(read_page_t const *r, int p)
 {
@@ -47,6 +61,7 @@ int read_key(read_page_t const *r, int k, int p)
 
 void read_bar(read_page_t const *r, int p)
 {
+    BAR_DO(bar_close)();
     if(!read_last(r)) return;
     int const t = !r->stays, y = t ? READ_TOP : r->body, track = r->end - 2 - y, all = r->n + t;
     int y0 = y + track * p / all, y1 = y + track * (read_fits(r, p) + t) / all - 1, x = FR_X + LIST_SB_X;

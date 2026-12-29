@@ -11,6 +11,7 @@
 
    The app was Kin1009's idea (PR #149, "USB1"); the pictures are tools/mklink.py's. */
 #include <stdio.h>
+#include <stdlib.h>
 #include "os.h"
 #include "osfont.h"
 #include "lang.h"
@@ -23,6 +24,8 @@
 #ifndef M2_HOST
 #include "usbflash.h"
 #include "cable.h"
+#include "backlight.h"
+#include <gint/kmalloc.h>
 #endif
 #include "elog.h"
 #include "parts.h"
@@ -135,6 +138,105 @@ static void usb_page_draw(cg_usb_kind_t kind, int page)
 static void casio_page(void (*behind)(void));
 static void state_look(bool start);
 static void (*session_behind)(void);
+
+//--- CG100+'s own file after a session (V210NEWCORE) -----------------------------------------
+
+/* CG100+ runs from RAM: a computer that has replaced CGOS.g3a has not changed what runs, and the new parts beside it are for the new one.
+   CORE_NEW: the file is whole and of another build; CORE_BAD: cut off or damaged, not to be started; CORE_CANT: not found out */
+enum { CORE_SAME, CORE_NEW, CORE_BAD, CORE_GONE, CORE_CANT };
+#if defined CG_COLD
+#include "parts.h"
+extern char const part_set[], cg_build_id[], cg_app_file[];     /* "CGSET:...", "CGBUILD:..." */
+#define G3A_CODE 0x7000
+#define G3A_PAGES 1280                  /* 5 MB: the largest there has been (1.0's with giac) */
+static uint32_t be32(uint8_t const *p) { return (uint32_t)p[0] << 24 | p[1] << 16 | p[2] << 8 | p[3]; }
+
+/* a page's bytes, added up. They are read where they lie in flash, a cache line at a time and never one from before the session */
+__attribute__((optimize("O2")))
+static uint32_t page_sum(uint32_t const *w)
+{
+    uint32_t s = 0;
+    for(int k = 0; k < 8; k++) {
+        uint32_t t = 0;                 /* two sums of 16 bits: 128 words fit */
+        for(int l = 0; l < 16; l++, w += 8) {
+            __asm__ volatile("ocbp @%0" :: "r"(w) : "memory");
+            for(int i = 0; i < 8; i++) t += (w[i] & 0xff00ff) + (w[i] >> 8 & 0xff00ff);
+        }
+        s += (t & 0xffff) + (t >> 16);
+    }
+    return s;
+}
+/* V210PACK: the file is packed, and what unpacks it has the marks as they are (cgos/stub): in its first 16 KB. One that is not packed has them
+   at the place they have in what runs */
+static bool same_text(uint32_t const *at, int size, char const *t)
+{
+    uint32_t own = (uint32_t)(uintptr_t)t - 0x00300000u + G3A_CODE;
+    for(uint32_t from = G3A_CODE; ; from++) {
+        if(from == G3A_CODE + 16384) from = own;
+        for(uint32_t i = 0; from + i < (uint32_t)size && ((char const *)(uintptr_t)at[(from + i) >> 12])[(from + i) & 4095] == t[i]; i++) if(!t[i]) return true;
+        if(from == own) return false;
+    }
+}
+static int core_look(void)
+{
+    enum { HEAD = 256 };
+    uint8_t *h = parts_alloc(HEAD + G3A_PAGES * 4);
+    if(!h) return CORE_CANT;
+    uint32_t const *at = (uint32_t const *)(void *)(h + HEAD);
+    int size = file_pages(cg_app_file, h, HEAD, 0, (uint32_t *)(void *)(h + HEAD), G3A_PAGES), r = CORE_BAD;
+    if(size < 0) r = size == -1 ? CORE_GONE : CORE_BAD;
+    else if(size > G3A_PAGES * 4096) r = CORE_CANT;
+    /* the header has the file's size and the sum of its bytes, without the sum itself: at 0x20, and the last four */
+    else if(size > G3A_CODE && !(size & 3) && ~be32(h + 0x10) == (uint32_t)size) {
+        uint32_t s = 0;
+        int whole = size >> 12;
+        for(int i = 0; i < whole; i++) s += page_sum((uint32_t const *)(uintptr_t)at[i]);
+        uint8_t const *p = whole << 12 < size ? (uint8_t const *)(uintptr_t)at[whole] : NULL;
+        for(int i = 0; i < (size & 4095); i++) {
+            if(!(i & 31)) __asm__ volatile("ocbp @%0" :: "r"(p + i) : "memory");
+            s += p[i];
+        }
+        uint8_t const *end = (uint8_t const *)(uintptr_t)at[(size - 4) >> 12] + ((size - 4) & 4095);
+        for(int i = 0; i < 4; i++) s -= h[0x20 + i] + end[i];
+        /* the set mark alone is not enough: it is made from the parts, and a build may differ in the core only */
+        if(s == be32(h + 0x20) && s == be32(end)) r = same_text(at, size, part_set) && same_text(at, size, cg_build_id) ? CORE_SAME : CORE_NEW;
+    }
+    kfree(h);
+    return r;
+}
+#else
+static int core_look(void)              /* SIM_NEWCORE: one of the numbers above */
+{
+#ifdef M2_HOST
+    char const *s = getenv("SIM_NEWCORE");
+    if(s) return atoi(s);
+#endif
+    return CORE_SAME;
+}
+#endif
+
+/* After a session: true: something was said. The new one is started by the loader (code 3: "it has replaced itself"), Casio's HOME is not shown.
+   All was saved before the session, and nothing is written from here on: the files are the new one's */
+static bool core_check(void (*behind)(void))
+{
+    int c = core_look();
+    if(c == CORE_SAME || c == CORE_CANT) return false;
+    behind();                           /* (as usb_say: the session's page is still on the panel) */
+    dupdate();
+    if(c == CORE_NEW) {
+        popup_tip = true;
+        popup_brief = 2000;
+        popup_message("CG100+ was updated.", "It starts again now.", behind);
+#ifndef M2_HOST
+        backlight_restore();
+        cg_quit();
+#endif
+        exit(3);
+    }
+    popup_message(c == CORE_BAD ? "CG100+'s file is damaged" : "CG100+'s file is missing", PART_REPAIR, behind);
+    return true;
+}
+
 uint16_t const *cg_usb_page(cg_usb_kind_t kind, cg_usb_page_t page)
 {
     if(!os_extras) return NULL;
@@ -190,6 +292,7 @@ static void casio_session(cg_usb_kind_t kind, void (*behind)(void))
     key_wait_release();
     os_keys_taken();            /* V200CATBACK: the keys were Casio's: none is kept for us */
     state_look(true);           /* the cable still in: no second box by itself */
+    if(ok && kind == CG_USB_FLASH && core_check(behind)) return;
     if(!ok) popup_message(cg_usb_cable() < 0 ? "Not on this OS version" : "Not enough memory",
                           cg_usb_cable() < 0 ? "(02.00 and 02.20 only)" : NULL, behind);
     else usb_say(cg_usb_said());

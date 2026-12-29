@@ -316,4 +316,11 @@ void mp_warning(const char *category, const char *msg, ...);
 #define mp_warning(...)
 #endif
 
+/* (CG100+, V210NUMPY: numpy, cgos/numpy, a part of its own; port.c) */
+extern const mp_obj_type_t *mpy129_np;                          // the array's type once numpy is there, else NULL
+mp_obj_t mpy129_extra(qstr name);                               // numpy or scipy; MP_OBJ_NULL: another name
+void mpy129_imported(qstr name);                                // a file was imported
+void mpnp_attr(mp_obj_t obj, qstr attr, mp_obj_t *dest);        // np.mean(x).round(2): of a number
+mp_obj_t mpnp_round(size_t n_args, const mp_obj_t *args);       // round(array, places)
+
 #endif // MICROPY_INCLUDED_PY_RUNTIME_H

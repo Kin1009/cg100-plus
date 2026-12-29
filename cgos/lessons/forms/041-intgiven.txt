@@ -1,0 +1,6 @@
+form: XS_INTGIVEN
+ask: The integral of f from 0 to 6 is 20,
+ask: and from 0 to 3 it is 8.
+ask: Find the integral of f from 3 to 6.
+keys: 0 EXE 6 EXE 20 EXE 0 EXE 3 EXE 8 EXE 3 EXE 6 EXE NEXTTAB
+see: 12

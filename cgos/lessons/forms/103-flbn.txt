@@ -1,0 +1,4 @@
+form: XS_FLBN
+ask: Find the 4th derivative of x²e^(3x).
+keys: [e^(3x)] EXE [x²] EXE 4 EXE NEXTTAB
+see: 108

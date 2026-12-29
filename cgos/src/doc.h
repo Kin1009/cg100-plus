@@ -27,6 +27,8 @@ bool doc_open(char const *path, int at);
 int doc_new(void (*behind)(void));
 /* a new CAS page: the same answers (the CAS icon of HOME, with what it needs checked) */
 int doc_new_cas(void (*behind)(void));
+/* V210CHECK: a new page that checks its lines: the same answers */
+int doc_new_check(void (*behind)(void));
 /* Calculate > TOOLS > Copy to Document */
 void doc_add(expr_t const *e, void (*behind)(void));
 
@@ -45,7 +47,7 @@ uint16_t dt_cat_code(char const *name);                 /* the Catalog's item of
 bool dt_same(expr_t const *a, expr_t const *b);
 
 //--- doc_calc.c --------------------------------------------------------------------------------
-enum { DL_TEXT, DL_SUM, DL_DEF, DL_FN, DL_SOLVE, DL_GRAPH, DL_TABLE, DL_IF, DL_ANGLE, DL_BAD, DL_PIC, DL_CAS, DL_ASSUME };
+enum { DL_TEXT, DL_SUM, DL_DEF, DL_FN, DL_SOLVE, DL_GRAPH, DL_TABLE, DL_IF, DL_ANGLE, DL_BAD, DL_PIC, DL_CAS, DL_ASSUME, DL_CHECK, DL_STEP };
 enum { AS_AUTO, AS_DEC, AS_SF, AS_DP };
 #define DOC_FNS  4                      /* functions of a graph or table */
 #define DOC_ROOTS 8
@@ -80,7 +82,13 @@ typedef struct {
     double *tab;                        /* graph: DOC_PTS for each function; table: x, f, g ... row by row */
     int rows;
     uint32_t in, out;                   /* what it was worked out from; changes when its answer does */
+    /* V210CHECK: a page that checks its lines (= check). Its formulas are DL_STEP there, and what they were (was) on any other page */
+    uint8_t was, how;                   /* how: CK_STEP ..., what is written before it: "derivative: ", "integral: " */
+    uint8_t mark, slip;                 /* DM_...: beside the line; chk.h's SLIP_... */
+    bool try_;                          /* the last line of a question, and an answer that squaring added is still in it */
+    char *say;                          /* why, rows with \n between them; NULL: none */
 } live_t;
+enum { DM_NONE, DM_FOLLOWS, DM_AFTER, DM_CANT, DM_NOT, DM_FIRST };      /* AFTER: it follows, from a wrong line. FIRST: the first wrong one */
 
 typedef struct {
     char *s;                            /* the line as it stands in the file, no line end */
@@ -92,6 +100,7 @@ typedef struct {
     dline_t *ln;
     int n, cap;
     bool cas;                           /* a CAS page (= letters): exact, a letter without a value stays a letter (doc_cas.h) */
+    bool check;                         /* V210CHECK: = check: each line is compared with the one above */
     bool rad;                           /* the document's own angle unit: degrees unless a line says = radians */
 } doc_t;
 

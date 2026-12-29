@@ -38,7 +38,7 @@ The pictures on this page are from the PC simulator.
 ### Vietnam
 
 - **Tiếng Việt** as a language of CG100+, with its own letters in every font.
-- **School science and maths for grades 9 to 12** when that language is on, and school atomic masses and valencies in the Periodic Table. The same pages build as an add-in of their own, `.CGVNSCI.g3a`.
+- **School science and maths for grades 9 to 12** when that language is on, and school atomic masses and valencies in the Periodic Table.
 - **105 C++ pages** for the school informatics contest (HSG Tin học), with search, in Computer Science.
 
 No teacher has checked these pages.
@@ -56,7 +56,7 @@ No teacher has checked these pages.
 ### Look
 
 - **Your own picture behind every screen**, from a PNG, BMP or JPEG ([how](docs/reports/REPORT-background.md)).
-- **A see-through top bar that can hide** in Calculate: System > Display Settings > Top Bar is Auto-Hide (the start: it goes while you look back through the history, and SHIFT or ALPHA brings it back), See-Through or Casio's solid bar ([report](docs/reports/REPORT-topbar.md)).
+- **A see-through top bar that can hide**, on every page: System > Display Settings > Top Bar is Light Tint (the start), Dark Tint or Casio's solid bar, and Hide on Scroll takes it away while you scroll down. It is upstream's ([report](docs/reports/REPORT-upstream-dec29.md)).
 - More themes, and the flag themes drawn as plain stripes.
 - Everything is written in the calculator's own fonts, notes included.
 
@@ -67,7 +67,7 @@ No teacher has checked these pages.
 - "Not enough memory" after using the calculator for a while ([what was wrong](docs/reports/REPORT-memkeep.md)).
 - The screen staying dim after a key ([report](docs/reports/REPORT-dimwake.md)).
 - What needs a missing part file is greyed out, and the part files are hidden.
-- Prob Sim is a part of its own, which makes room in the core.
+- Casio's apps (Graph&Table, Statistics, Prob Sim and the rest) are a part of their own, and the core is packed: 1.26 MB of 2.
 - [`mpm-menu/`](mpm-menu/README.md): the add-in menu that starts CG100+, redrawn. It is built separately.
 - The simulator and tests also run on macOS, and builds are cached.
 
@@ -93,7 +93,7 @@ On HOME, press CATALOG and type what the question asks for, like stationary poin
 
 A-level Maths, Further Maths, Biology, Chemistry, Physics, Computer Science and GCSE Maths. Only the ones you tick are shown.
 
-Maths is for AQA or Edexcel, and Further Maths for OCR and OCR MEI too. The sciences and Computer Science are made for AQA.
+A-level Maths and Further Maths have AQA, Edexcel, OCR and OCR MEI: each with its own formulae, its rounding and its order of topics. [OCR's page](docs/exam-boards/OCR-MATHS.md) says what is different there, what was checked and what is not there yet. The sciences and Computer Science are made for AQA.
 
 <p><img src="docs/img/subjects.png" width="792" alt="My Subjects, with a tick and an exam board for each subject"></p>
 
@@ -162,17 +162,24 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 
 ## Build and copy
 
-Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow (7-Zip makes the core a little smaller, and it may not fit without it):
+**Without installing anything:** [open it in GitHub Codespaces](https://codespaces.new/Kin1009/cg100-plus/tree/casio-latest), a Linux machine in your browser. The free hours are those of your own GitHub account. When it is ready, type in its terminal:
+
+    cgos/sim/page.py                    # try it: the simulator's screen and keys, on a page
+    ./build.sh cgos                     # build the files for the calculator
+    cgos/tests/run.sh --public cqtest   # run a test suite
+
+[More on that](docs/DEVELOPING.md#in-the-browser-github-codespaces), with how to get the files onto your calculator.
+
+**On your own PC:** Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow (7-Zip makes the core a little smaller, and it may not fit without it):
 
     git clone -b casio-latest https://github.com/Kin1009/cg100-plus && cd cg100-plus
     tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
     ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/.CG*.CGP
     ./build.sh eactivity            # eactivity/EACT.g3a and its part eactivity/.CGEACT.CGP
-    ./build.sh science              # science/.CGVNSCI.g3a, if you want it
 
 Copy the files to the top folder of the calculator in USB Flash mode. The part files' names start with ".", so your computer may hide them. Add-ins only open on a calculator that already has Casio Unlocked's add-in menu. The core and its parts must come from the same build.
 
-The part files are `.CGMATHS.CGP` (always needed), one for each subject, and a few for single apps. giac, the second maths engine, is left out unless you build with `CG_WITH_GIAC=1`; it needs the 15 MB storage that Casio Unlocked sets up.
+The part files are `.CGMATHS.CGP` and `.CGCASIO.CGP` (always needed), one for each subject, and a few for single apps. giac, the second maths engine, is left out unless you build with `CG_WITH_GIAC=1`; it needs the 15 MB storage that Casio Unlocked sets up.
 
 [docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator and the tests, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) how it is put together.
 
@@ -215,6 +222,7 @@ The `main` branch here is closer to upstream, with the additions that have been 
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
 - [giac and KhiCAS](https://www-fourier.univ-grenoble-alpes.fr/~parisse/giac.html) by Bernard Parisse.
 - [MicroPython](https://micropython.org) by Damien P. George and others.
+
 
 ## Licence
 

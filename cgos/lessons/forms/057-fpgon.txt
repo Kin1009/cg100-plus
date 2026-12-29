@@ -1,0 +1,6 @@
+form: XS_FPGON
+ask: A square has its centre at 0
+ask: and one corner at 2 + i.
+ask: Find the other corners.
+keys: 4 EXE [2+] SHIFT 9 EXE NEXTTAB
+see: -1+2i

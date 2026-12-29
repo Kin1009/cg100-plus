@@ -125,7 +125,7 @@ enum {
        setting: this), 2 Fade, 3 Zoom, 4 Push, 5 CRT (menuanim.h). Animation Speed: 0 Fast, 1 Normal, 2 Relaxed. Appended */
     SI_ANIMSPEED,
     /* V200ANIM: System > Display Settings > Power-off. SI_OFFANIM is its Style (offfx.h OS_*: 0 Off, 1 CG100+, 2 Casio as
-       before, 3 Your Screen, 4 Theme, 5 Minimal, 6 Name, 7 Your Own), SI_OFFFX its Effect (FX_*: 0 CRT, as before).
+       before, 3 Your Screen, 6 Name, 7 Your Own; 4 and 5 are gone), SI_OFFFX its Effect (FX_*: 0 CRT, 1 Fade).
        Start-up Animation: 0 Your Screen (it was called None), the default, 1 CG100+, 2 Fade, 3 CRT, 4 Your Own. Appended */
     SI_OFFFX, SI_STARTANIM,
     /* V200STOP: Calculate's SETTINGS > EXE on Old Line: EXE on a lit calculation of the history: 0 Copy, the default:
@@ -170,21 +170,24 @@ enum {
     /* V210NOTES: System > CG100+ > Notes on HOME (1 On, the default; 0 Off): the last icon on HOME (home.c). It and its row are only there with
        notes on the calculator. + on only. Appended: a file without it starts as a new one */
     SI_NOTESHOME,
+    /* V210KEYS: System > CG100+ > Shortcut Keys, for who uses Casio's OS beside CG100+. What TOOLS on Casio's HOME opens (0 the add-in menu,
+       as ever; 1 CG100+), a second key that does the same (0 none, 1 CATALOG, 2 VARIABLE): the loader's, by CUKEYS.BIN; and the keys that leave
+       CG100+ for Casio's HOME from any page (0 none, 1 SHIFT HOME, 2 ALPHA HOME: keywait.c). + on only. Appended: older files load as 0 */
+    SI_TOOLSOPEN, SI_INKEY, SI_OUTKEY,
+    /* (upstream's Bold Maths: not used here, the maths is always in CASIO's letters; its place stays, so that one file does for both) */
+    SI_BOLDMATHS,
+    /* V220TOPBAR: System > Display Settings > Top Bar (topbar.h TB_*: 0 Solid, Casio's; 1 Light Tint, the default; 2 Dark Tint) and Hide on
+       Scroll (0 Off; 1 On, the default). + on only. Appended: older files load as Light Tint and On */
+    SI_TOPBAR, SI_BARHIDE,
     /* BACKPIC: Display Settings > Background (bit 0: 0 Off, the default; 1 the picture in CG100P.BGP, backpic.c), and Picture Level
        (the rest: 0 Medium, 1 Soft, 2 Strong, theme.h BACK_*). + on only, and not in Light. Appended: older files load as Off, Medium */
     SI_BACKPIC,
-    /* Display Settings > Top Bar (calc.c): TOPBAR_*. + on only. Appended: older files load as Auto-Hide */
-    SI_TOPBAR,
+
     SI_COUNT
 };
 
 /* SI_OSSAVE's fourth bit (no value left in CG100P.CFG): Memory's Tools > Hide Hidden Files is off (explorer.c) */
 #define OSSAVE_DOTFILES 8
-
-/* SI_TOPBAR: see-through and away while Calculate's history is looked through; see-through; Casio's */
-#define TOPBAR_AUTO  0
-#define TOPBAR_CLEAR 1
-#define TOPBAR_SOLID 2
 
 /* SI_DISPLAY values */
 #define SD_FIX   0
@@ -200,12 +203,15 @@ extern int32_t set_gridspace;
    written when it is On, deleted when Off. Nothing is written if it already agrees. */
 bool settings_start_on(void);
 void settings_start_sync(void);
+int settings_key_caps(void);        /* V210KEYS: bit 0: this loader reads CUKEYS.BIN; bit 1: this OS image hands CATALOG and VARIABLE on */
 /* CLK1: the CPU clock follows Power Mode (Normal whenever CG100+'s extras are off) */
 void settings_power_apply(void);
 /* APPS1: System > Reset > Settings: every app's Settings item and System's CSV Format back
    to the factory values (Display, Power, Battery, Capture Format and CG100+'s own stay), saved */
 void settings_reset_setup(void);
 bool settings_text(int item, char const **label, char *out, int size);      /* a row's label and value (memview.c) */
+/* RESETALL: the same with CG100+ on: every setting as a new CG100+ has it (the subjects, the language and the country stay) */
+void settings_reset_all(void);
 static inline int set_get(int item) { return set_v[item]; }
 
 /* Getters for the apps (graph apps: Grid 0 On 1 Off 2 Line; Axes 0 On 1 Off 2 Scale) */
@@ -289,7 +295,7 @@ int settings_search_pride0(void);           /* V200PRIDE: the row of the Theme p
 int settings_search_geo0(void);             /* the first Geometry row */            /* V110GEOM: a Geometry row (found by its words, GEOMETRY typed) */
 bool settings_search_open(int i, void (*draw_behind)(void));
 extern uint8_t settings_default_angle;     /* GT5: the angle with no saved settings: 0 Degree */
-extern uint8_t settings_default_topbar;    /* the Top Bar with no saved one: TOPBAR_* */
+extern uint8_t settings_default_topbar;    /* Top Bar and Hide on Scroll with nothing saved: 1 Light Tint and On (Kin's choice); 0 Casio's bar */
 extern uint8_t settings_default_full;      /* V110FIXES: Full Screen with no CG100P.CFG: 1 On (the simulator: only SIM_FULLDEF=1) */
 extern uint8_t settings_default_start;     /* V200ONB: Start in CG100+ with no settings file yet: 1 On (the simulator: only SIM_STARTDEF=1) */
 extern uint8_t settings_default_anim;      /* V200ANIM: Opening and Selector Animations with no saved value: 1 Slide, On (the simulator: only SIM_ANIMDEF=1) */

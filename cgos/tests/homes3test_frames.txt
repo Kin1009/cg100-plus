@@ -1,17 +1,17 @@
-type list: Differential Equation lit 51e6496b9e527ee5
-DE popup 1cb3ec5dc92b0dbb
+type list: Differential Equation lit 884052931eacb5c3
+DE popup 847ccc8a4e4b4fc2
 first order setup 7a52ea26f9119a4f
 first order tools 56b21f87ca4f03e7
 first order descriptions 2c8479ae98d02627
 first order typing 176f1b481b75ba8a
 first order filled 638037f52ee1a145
-first order separable, from (0, 2) fb275d017916dba1
-first order separable, general 77f3148e9cd599ee
-first order linear, general d193d875d6d7291b
-first order linear, general, down 49abf7024d992ae8
-first order result tools 3bf9dd8dac7177a8
-first order working 878d07cbc99d07e4
-first order linear working 538756cb2d904dd7
+first order separable, from (0, 2) b00d8842670d8af0
+first order separable, general f25d625350031eb6
+first order linear, general 78874c3a39e242d8
+first order linear, general, down 81cef830b2a2e27e
+first order result tools efb0930652a7b674
+first order working 4b9e13631c0907a1
+first order linear working 3aaa9950421debfe
 first order missing a0306ac704d606ac
 first order x without y 07e51e4116171d82
 second order setup c331116066752db1
@@ -20,7 +20,7 @@ second order descriptions c8504e0a9cffc1bc
 second order general 334106d11c35f320
 second order with conditions 86707d0d855f63c9
 second order with conditions, FORMAT 215c3eb37fd568dd
-second order working bf329e16d2093294
+second order working d66bedb873d2588d
 second order complex roots f67c20805196b6be
 second order repeated root, sin x 285a310fdd449839
 second order letter K 3fadad074055213c
@@ -29,7 +29,7 @@ two equations setup 062983fe8a15cc4c
 two equations descriptions f51c6698f5b48778
 two equations general d87b190d75c6a9e5
 two equations from (1, 0) 34f4be1f06ec3503
-two equations working 816d94174d7c3a22
+two equations working 9f06536ff13ef215
 two equations not linear 07c52c2b9a917864
 form a DE popup d93207ac404c52a4
 proportional setup c4bd32c635c9db9a
@@ -45,12 +45,12 @@ solve it: First Order filled in e7a9fb39a0632c69
 solve it: descriptions 6c3467b641805464
 solve it: general 6bc1e0969d96663b
 solve it: from T=0, N=200 7ff709f9807f81a7
-solve it: working bd121ba80c3915f3
-solve it: K kept f816222b22124999
+solve it: working 52415e778956072a
+solve it: K kept 4d60b08378cac311
 tank setup f9338781cd8a391b
 tank descriptions 2479ab281a0bbbf9
 tank result 67756188e36f546a
-tank solved from 0 881932b00fada46d
+tank solved from 0 cff7700f98255b8f
 forces setup 04d94cc2b852396e
 forces descriptions 11ee39b10283599b
 forces write-as choice f361fd6a0e926c21

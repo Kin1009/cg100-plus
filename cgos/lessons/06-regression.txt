@@ -1,0 +1,14 @@
+title: Regression Line
+find: regression, correlation, pmcc, line of best fit, least squares
+ask: x: 1, 2, 3, 4   y: 3, 5, 6, 9.
+ask: Find the regression line and r.
+see: 0.98115578
+
+HOME:Statistics | Open Statistics
+1 EXE 2 EXE 3 EXE 4 EXE | List 1: the x values
+UP*4 RIGHT | Go to List 2
+3 EXE 5 EXE 6 EXE 9 EXE | List 2: the y values
+NEXTTAB | Setup
+DOWN OK 3 | Linear Regression (ax+b)
+UP*2 EXE | Execute
+| y = 1.9x + 1, r = 0.981

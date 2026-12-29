@@ -1,0 +1,6 @@
+form: XS_FLIN
+ask: Bags have mean 50 g and SD 2 g.
+ask: Find the probability that 4 of them
+ask: weigh less than 205 g in all.
+keys: DOWN*2 [50,2] EXE 4 EXE DOWN*8 205 EXE NEXTTAB
+see: 0.894

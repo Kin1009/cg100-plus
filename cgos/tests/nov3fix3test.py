@@ -78,11 +78,13 @@ def S(word): return '1 SHIFT CATALOG ' + ' '.join(L[c] for c in word.upper()) + 
 
 PI, NEG, FR, SQ, X, INT, TIMES = r'\xe6O', r'\x87', r'\xb9', r'\xe5\xc2', r'\x90', r'\xe6\xbb', r'\xa9'
 AREA = S('area of the shaded region') + 'EXE '                 # Equation > Area, on Curve y=
-X_AXIS = 'EXE EXE EXE'                                        # Line: EXE opens its list, EXE picks x-axis; Execute
-THROUGH = 'EXE DOWN DOWN EXE EXE'                            # ... Through curve at From and To; Execute
-LINE_Y = 'EXE DOWN EXE '                                      # ... y=: on Line y=
+# V210FIND: "area" opens Solve a Question's Area Between, the one form for it now: Curve, Line, (Line y=), From, To
+X_AXIS = 'EXE EXE '                                          # Line: EXE opens its list, EXE picks x-axis
+THROUGH = 'EXE DOWN DOWN EXE '                               # ... Through curve at From and To
+LINE_Y = 'EXE DOWN EXE '                                     # ... y=: on Line y=
+def area(curve, line, a, b): return AREA + curve + ' EXE ' + line + a + ' EXE ' + b + ' EXE EXE'
 # AQA 7357/1 Jun21 Q10b, the brief's keys
-Q10B = AREA + 'TAN SQUARE XTT EXE MINUS SHIFT 7 FRAC 4 RIGHT EXE SHIFT 7 FRAC 4 RIGHT EXE ' + THROUGH
+Q10B = area('TAN SQUARE XTT', THROUGH, 'MINUS SHIFT 7 FRAC 4 RIGHT', 'SHIFT 7 FRAC 4 RIGHT')
 Q10B_LINES = ['Line: y = tan((' + PI + ')' + FR + '(4))' + SQ + ' = 1',
               'Rectangle: ((' + PI + ')' + FR + '(4) - (' + NEG + '(' + PI + ')' + FR + '(4))) ' + TIMES + ' 1 = (' + PI + ')' + FR + '(2)',
               'tan' + SQ + X + ' = sec' + SQ + X + ' - 1',
@@ -90,23 +92,23 @@ Q10B_LINES = ['Line: y = tan((' + PI + ')' + FR + '(4))' + SQ + ' = 1',
               '[tan(' + X + ')-' + X + '] from (' + NEG + '(' + PI + ')' + FR + '(4)) to (' + PI + ')' + FR + '(4) = 2-(' + PI + ')' + FR + '(2)',
               'Area = (' + PI + ')' + FR + '(2) - (2-(' + PI + ')' + FR + '(2)) = ' + PI + '-2']
 # nov2 (AQA 7357/1 Jun22) Q14b
-Q14B = AREA + 'LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT EXE 1 EXE 4 EXE ' + X_AXIS
+Q14B = area('LPAR 2 XTT MINUS 8 RPAR SHIFT EXP XTT', X_AXIS, '1', '4')
 Q14B_LINES = ['By parts: u=ln(' + X + ')', 'dv/dx=2' + X + '-8', 'du/dx=(1)' + FR + '(' + X + ')', 'v=' + X + SQ + '-8' + X,
               'F(4)-F(1)=(24-16ln(4))-(15)' + FR + '(2)', 'Negative: the region is below the x-axis, so Area=32ln(2)-(33)' + FR + '(2)']
-FLAT = AREA + 'XTT SQUARE EXE 0 EXE 2 EXE ' + LINE_Y + '4 EXE EXE'              # x², 0 to 2, y=4: 16/3
-SLOPE = AREA + 'XTT SQUARE EXE 0 EXE 2 EXE ' + LINE_Y + '2 XTT EXE EXE'          # x², 0 to 2, y=2x: 4/3
-CROSS = AREA + 'XTT SQUARE EXE 0 EXE 2 EXE ' + LINE_Y + '1 EXE EXE'              # x², 0 to 2, y=1: crosses at 1, area 2
-HEIGHT = AREA + 'XTT EXE 0 EXE 1 EXE ' + THROUGH                                 # y=x: not at one height
-CROSSX = AREA + '4 XTT SIN 2 XTT RPAR EXE 0 EXE SHIFT 7 EXE ' + X_AXIS             # PFIX3's 4x sin 2x, 0 to pi: 4pi
+FLAT = area('XTT SQUARE', LINE_Y + '4 EXE ', '0', '2')              # x², 0 to 2, y=4: 16/3
+SLOPE = area('XTT SQUARE', LINE_Y + '2 XTT EXE ', '0', '2')          # x², 0 to 2, y=2x: 4/3
+CROSS = area('XTT SQUARE', LINE_Y + '1 EXE ', '0', '2')              # x², 0 to 2, y=1: crosses at 1, area 2
+HEIGHT = area('XTT', THROUGH, '0', '1')                                 # y=x: not at one height
+CROSSX = area('4 XTT SIN 2 XTT RPAR', X_AXIS, '0', 'SHIFT 7')             # PFIX3's 4x sin 2x, 0 to pi: 4pi
 W = ' TOOLS EXE'
 EQ_TYPES = 'HOME 2 '
 
 SCREENS = [  # (name, keys, vanilla, words drawn in order, words not drawn, Working lines in order)
-    ('Q10b: "area of the shaded region" opens Area', AREA, False, ['Area', 'Curve y=', 'From=', 'To=', 'Line:', 'x-axis'], ['Line y='], []),
+    ('Q10b: "area of the shaded region" opens Area', AREA, False, ['Area Between', 'Curve y=', 'Line:', 'x-axis', 'Line y=', '(for Line: y=)', 'From=', 'To='], ['Missing', 'Through'], []),
     ('Q10b: Area = pi-2, the lines on the Result', Q10B, False, ['Area=', PI + '-2', 'Line: y = tan(', ' = 1', 'Rectangle: ('],
      ['ERROR', 'No exact'], []),
     ('Q10b [W]: line, rectangle, identity, integral, limits, area', Q10B + W, False, ['Working: Area'], [], Q10B_LINES),
-    ('Q10b: Line: shows Through curve at From and To', Q10B + ' BACK', False, ['Line:', 'Through curve at From and To'], ['Line y='], []),
+    ('Q10b: Line: shows Through curve at From and To', Q10B + ' BACK', False, ['Line:', 'Through curve at From and To', '(for Line: y=)'], ['Missing'], []),
     ('Q14b: Area = 32 ln 2 - 33/2, by parts under it', Q14B, False, ['Area=', '32ln(2)-(33)' + FR + '(2)', 'By parts: u=ln('], ['(' + NEG], []),
     ('Q14b [W]: by parts, the limits, below the x-axis', Q14B + W, False, [], [], Q14B_LINES),
     ('Line y=4 (flat): 16/3', FLAT, False, ['Area=', '(16)' + FR + '(3)'], ['ERROR'], []),
@@ -118,25 +120,25 @@ SCREENS = [  # (name, keys, vanilla, words drawn in order, words not drawn, Work
     ('x-axis crossed (4x sin 2x, 0 to pi): 4pi', CROSSX, False, ['Area=', '4' + PI], ['ERROR'], []),
     ('x-axis crossed [W]: 4pi in 2 parts', CROSSX + W, False, ['Working: Area'], [],
      ['Crosses the x-axis at x =', 'So the area is in 2 parts:', 'Area = ' + PI + ' + |' + NEG + '3' + PI + '| = 4' + PI]),
-    ('No exact integral (e^(x²), 0 to 1): a sure decimal, said so', AREA + 'EXP XTT SQUARE EXE 0 EXE 1 EXE ' + X_AXIS, False,
+    ('No exact integral (e^(x²), 0 to 1): a sure decimal, said so', area('EXP XTT SQUARE', X_AXIS, '0', '1'), False,
      ['Area=', '1.462651746', 'No exact integral: the area as a decimal'], ['ERROR'], []),
     ('Through curve, y=x from 0 to 1: says it is not at one height', HEIGHT, False, ['Not one height at From and To'], ['Area='], []),
-    ('Line: y= with Line y= empty: Missing Value', AREA + 'XTT SQUARE EXE 0 EXE 2 EXE ' + LINE_Y + 'EXE EXE', False, ['Missing Value', 'Fill in Line y='], [], []),
-    ('Equation list: Area before Differential Equation', EQ_TYPES + 'UP UP', False, ['Area', 'Differential Equation'], [], []),
-    ('Equation list: Area opens its Setup', EQ_TYPES + 'UP UP EXE', False, ['Area', 'Curve y=', 'From=', 'To=', 'Line:'], [], []),
+    ('Line: y= with Line y= empty: Missing Value', area('XTT SQUARE', LINE_Y + 'EXE ', '0', '2'), False, ['Missing Value', 'Fill in Line y='], [], []),
+    ('Equation list: Area Between before Differential Equation', EQ_TYPES + 'UP UP', False, ['Area', 'Differential Equation'], [], []),
+    ('Equation list: Area opens its Setup', EQ_TYPES + 'UP UP EXE', False, ['Area Between', 'Curve y=', 'Line:', 'From=', 'To='], [], []),
     ('+ off: no Area in the Equation list', EQ_TYPES + 'UP UP', True, [], ['Area', 'Differential Equation'], []),
 ]
 
 # search: (query, first row, rows that must be on the first screen, rows (prefixes) never listed, only these rows)
 FM = ['cis()', 'cisbin()', 'induct()', 'rootpat()', 'mdet()']
 SEARCH = [
-    ('area of the shaded region', 'Area  Equation', [], ['integrate()', 'parea()', 'vtri()'], ['Area  Equation']),
-    ('region enclosed', 'Area  Equation', [], ['binomtest()'], ['Area  Equation']),
-    ('area', 'Area  Equation', [], ['integrate()', 'parea()', r'\xe6\xbb('], None),
-    ('shaded', 'Area  Equation', [], ['integrate()', 'parea()'], None),
-    ('region', 'Area  Equation', [], ['integrate()', 'parea()'], None),
-    ('enclosed', 'Area  Equation', [], ['integrate()', 'parea()'], None),
-    ('integrate', r'integrate()  Integral \xe6\xbb', [], ['Area  Equation'], None),
+    ('area of the shaded region', 'Area Between  Question', [], ['integrate()', 'parea()', 'vtri()'], ['Area Between  Question']),
+    ('region enclosed', 'Area Between  Question', [], ['binomtest()'], ['Area Between  Question']),
+    ('area', 'Area Between  Question', [], ['integrate()', 'parea()', r'\xe6\xbb('], None),
+    ('shaded', 'Area Between  Question', [], ['integrate()', 'parea()'], None),
+    ('region', 'Area Between  Question', [], ['integrate()', 'parea()'], None),
+    ('enclosed', 'Area Between  Question', [], ['integrate()', 'parea()'], None),
+    ('integrate', r'integrate()  Integral \xe6\xbb', [], ['Area Between  Question'], None),
     ('integral', r'integrate()  Integral \xe6\xbb', [], [], None),
     ('parametric area', 'parea()  Parametric Area', [], [], None),
     ('iterative formula', 'Fixed-Point Iteration  Equation', [], ['Arithmetic Series', 'Geometric Series'], None),
@@ -149,7 +151,7 @@ SEARCH = [
     ('term', None, [], ['Det', 'mdet()', r'r\xe5\xc2'], None),
     ('x axis', 'Lines and Points  Equation', [], [r'x\xa5', 'x1InvN', 'x2InvN'], None),
     ('gradient of c', 'paramdiff()  Parametric dy/dx', ['Tangent: parametric curve'], ['cot()', 'cosec()', 'compsq()'], None),
-    ('solve in the interval', 'Trig Solve  Equation', [], ['trigsolve()'], None),
+    ('solve in the interval', 'Trig Equation  Question', [], ['trigsolve()'], None),
     ('show that a root lies in the interval', 'Sign Change  Equation', [], [], None),
     ('dy', 'diff()  dy/dx: Differentiate', [], [], None),
     ('equation of the tangent', 'Tangent to y=f(x)', [], [], None),

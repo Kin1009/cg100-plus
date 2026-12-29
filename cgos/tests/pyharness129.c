@@ -46,6 +46,12 @@ void mpy_draw_text(int x, int y, char const *s, uint16_t c, int z) {}
 void mpy_draw_show(void) {}
 void mpy_draw_clear(void) {}
 int mpy_draw_key(void) { return 0; }
+static uint16_t nw[NW_W * NW_H];
+uint16_t *mpy_app_nw(void) { static bool on; if(!on) { on = true; memset(nw, 0xff, sizeof nw); } return nw; }
+void mpy_app_nw_drew(int a, int b) {}
+void mpy_app_nw_char(int x, int y, unsigned c, uint16_t i, uint16_t p) {}
+bool mpy_app_key(int k) { return false; }
+char const *mpy_app_numpy(void) { return getenv("PY_NONUMPY") ? "It isn't installed" : NULL; }
 bool mpy_fs_closed(char const *p) { return false; }
 int main(int c, char **v)
 {

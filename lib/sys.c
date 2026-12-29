@@ -311,8 +311,9 @@ void cg_idle_for(int ms)
     cg_clock_wait();
     cg_remote_idle();
     bool down = any_down(), kw_ok = cu_keywake_available(), armed;
-    extern bool key_all_up;                 /* (keys.c) */
+    extern bool key_all_up, key_unseen(void);       /* (keys.c) */
     key_all_up = !down;
+    if(down && key_unseen()) return;        /* V210LAND: it went down since the scan: no sleep */
     /* V110FIXES: every tick only while a host talks; a link nobody uses sleeps as with no cable (a
        message's interrupt ends the sleep) */
     ms = cg_idle_plan(&g_kw, ms, down || !settled(), kw_ok, cg_remote_busy(),

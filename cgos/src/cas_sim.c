@@ -1,6 +1,6 @@
 /* CG100+ symbolic core, part 6: simultaneous equations (K2).
    cas_simult(eqs, n, &status): unknowns are the letters in the equations
-   (x, y, z first). Linear systems: exact elimination (status 1 = infinitely
+   (x, y, z first). Linear systems (2 to 6): exact elimination (status 1 = infinitely
    many, 2 = none). Otherwise one equation linear in some unknown gives it in
    terms of the rest, which goes into the others (A-level "one linear, one
    quadratic"); real solutions only. Result: {x=1,y=2} or a list of those. */
@@ -10,7 +10,7 @@
 #include <stdio.h>
 #include <string.h>
 
-#define MAXV 3
+#define MAXV ANY_MAX
 
 /* PFIX4: a with sym replaced by w, nothing simplified: x^2 (4/x) + 4(4/x)^3 = 8x, the line before tidying */
 #pragma weak cas_eqwork                  /* castest.c links the engine without cas_eqw.c */
@@ -72,7 +72,7 @@ int64_t cas_surd_whole(cx v)
 }
 
 /* PFIX4: the real roots on one Working line, then each surd's other form (2 sqrt 2 = sqrt 8) */
-static void roots_lines(cx roots, int s)
+void cas_roots_lines(cx roots, int s)
 {
     cx re[CAS_WORK_REFS];
     int n = 0;
@@ -151,7 +151,7 @@ static cx simult_first(cx const *eqs, cx const *f, int const *v, int k, int u)
     cx fa = cas_factor(f[k]);
     if(fa && !cas_error && c_type(fa) != C_ADD) cas_work("", c_rel(R_EQ, fa, c_int(0)));
     cas_error = e0;
-    roots_lines(ra, a);
+    cas_roots_lines(ra, a);
     for(int i = 0; i < c_n(ra); i++) {
         cx va = c_arg(ra, i);
         if(!c_free_of(va, S_I)) continue;
@@ -165,7 +165,7 @@ static cx simult_first(cx const *eqs, cx const *f, int const *v, int k, int u)
         if(cas_error || !rb || c_type(rb) != C_LIST) { cas_error = e0; cas_work_trim(nw); return 0; }
         if(fb && !cas_error && c_type(fb) == C_MUL) cas_work("Factorise:", c_rel(R_EQ, fb, c_int(0)));
         cas_error = e0;
-        roots_lines(rb, b);
+        cas_roots_lines(rb, b);
         for(int j = 0; j < c_n(rb) && ns < 16; j++) {
             if(!c_free_of(c_arg(rb, j), S_I)) continue;
             cx val[2];
@@ -181,7 +181,7 @@ static cx simult_first(cx const *eqs, cx const *f, int const *v, int k, int u)
 /* CRITCALCFIX: linear equations solved as a student writes it: (1), (2), a multiple of each where one is needed, added or
    subtracted, the letter that is left, put back. Only whole-number and fraction coefficients. M: the rows, their last
    column the right side; false: not written (the caller says one line instead) */
-bool cas_simult_steps;
+bool cas_simult_steps, cas_simult_sure;
 typedef struct { cx a[MAXV + 1]; int id; } eqn_t;
 static int el_nv, el_next;
 static int const *el_v;
@@ -300,7 +300,7 @@ static bool el_lines(cx M[MAXV][MAXV + 1], int n, int const *v, cx const *val)
 {
     eqn_t e[MAXV];
     int e0 = cas_error, nw = cas_work_n();
-    char t[8];
+    char t[16];
     el_nv = n; el_v = v; el_next = n + 1;
     for(int i = 0; i < n; i++) {
         int64_t p, q;
@@ -319,6 +319,7 @@ cx cas_simult(cx const *eqs, int n, int *status)
 {
     cx f[MAXV];
     *status = 0;
+    cas_simult_sure = false;
     if(n < 2 || n > MAXV) return 0;
     for(int i = 0; i < n; i++)
         f[i] = c_type(eqs[i]) == C_REL ? (c_kind(eqs[i]) == R_EQ ? c_sub(c_arg(eqs[i], 0), c_arg(eqs[i], 1)) : 0) : eqs[i];
@@ -352,6 +353,7 @@ cx cas_simult(cx const *eqs, int n, int *status)
             piv[row++] = c;
         }
         if(cas_error) return 0;
+        cas_simult_sure = true;
         if(row == nv && cas_simult_steps) {
             cx val[MAXV];
             for(int r = 0; r < row; r++) val[piv[r]] = cas_simplify(M[r][nv]);
@@ -376,11 +378,17 @@ cx cas_simult(cx const *eqs, int n, int *status)
             cx other = cas_subst(f[1 - i], v[j], expr);
             int e0 = cas_error;
             cx roots = cas_solve(other, o);
+            {   /* V210SIMANY: a polynomial solved exactly has no other roots; anything else is for cas_any() to say */
+                bool exact = roots && !cas_error && !cas_solve_approx() && !c_has_float(roots);
+                cx t = exact ? cas_top(other) : 0;
+                cas_simult_sure = t && !cas_error && cas_poly(t, o, (cx[13]){ 0 }, 12) >= 1;
+                if(exact) cas_error = e0;
+            }
             int single = -1;                /* EDXALG: an equation in one unknown only: solved first (below) when this way gives decimals */
             for(int k = 0; k < 2; k++) for(int u = 0; u < 2; u++) if(c_free_of(f[k], v[u]) && !c_free_of(f[k], v[1 - u])) single = 2 * k + 1 - u;
             if(single >= 0 && !cas_error && roots && c_has_float(roots) && !c_has_float(f[0]) && !c_has_float(f[1])) {
                 cx r = simult_first(eqs, f, v, single / 2, single % 2);
-                if(r) return r;
+                if(r) return r;       /* (cas_simult_sure is false here) */
             }
             if(cas_error || !roots || (c_type(roots) == C_LIST && !c_n(roots))) {
                 /* EDXALG: two models set equal (45+220e^(0.05t) = 10+800e^(-0.05t)): solved as the mark scheme does */
@@ -423,7 +431,7 @@ cx cas_simult(cx const *eqs, int n, int *status)
                 else cas_work("So", c_rel(R_EQ, cas_together(cas_expand(other)), c_int(0)));
                 cas_error = e0;
             }
-            roots_lines(roots, o);
+            cas_roots_lines(roots, o);
             cx sols[16];
             int ns = 0;
             for(int k = 0; k < c_n(roots) && ns < 16; k++) {
@@ -432,6 +440,7 @@ cx cas_simult(cx const *eqs, int n, int *status)
                 cx val[2];
                 val[1 - j] = ro;
                 val[j] = cas_simplify(cas_subst(expr, o, ro));
+                if(!c_free_of(val[j], S_I) || !isfinite(cas_eval(val[j], NULL))) continue;    /* V210SIMANY: y = sqrt(-4) */
                 sols[ns++] = assign(v, val, 2);
             }
             if(ns == 0) { *status = 2; return c_list(NULL, 0); }

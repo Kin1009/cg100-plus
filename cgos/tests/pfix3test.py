@@ -100,7 +100,7 @@ D = lambda n: 'DOWN ' * n
 CALC, EQ, GT = 'HOME 1 ', 'HOME 2 ', 'HOME 5 '
 F14 = '4 XTT SIN 2 XTT RPAR '                                                  # 4x sin(2x)
 # NOV3FIX3: "area" opens Equation > Area (Curve, From, To, Line: x-axis): the area lines are its Working, under the answer
-TYPED = CALC + 'SHIFT CATALOG ' + word('AREA') + ' EXE ' + F14 + 'EXE 0 EXE SHIFT 7 EXE EXE EXE EXE '   # Q14 the paper's way
+TYPED = CALC + 'SHIFT CATALOG ' + word('AREA') + ' EXE ' + F14 + 'EXE EXE EXE 0 EXE SHIFT 7 EXE EXE '   # Q14 the paper's way
 TPL = CALC + 'CATALOG 2 3 ' + F14 + 'RIGHT 0 RIGHT SHIFT 7 EXE '              # the integral template, 0 to pi
 TI = CALC + 'TOOLS DOWN DOWN DOWN DOWN EXE '                              # Calculate > TOOLS > Integration Methods
 PARTS = TI + 'DOWN EXE ' + F14 + 'EXE DOWN 0 EXE SHIFT 7 EXE '               # By Parts, u empty, From 0 To pi
@@ -121,7 +121,7 @@ AREA_DEC = 'Area (crosses at 1.570796327) = 12.56637061'
 SCREENS = [  # (name, keys, vanilla, angle, app, words drawn, words not drawn)
     ('Q14 "area" search, Area: 4pi, the area', TYPED, False, 'deg', None, ['Area=', 'Take out 4', 'By parts: u=' + X], ['ERROR']),     # (the value is maths: the frame holds 4pi)
     ('Q14 "area" search, Area, FORMAT: decimals', TYPED + 'FORMAT', False, 'deg', None, ['Area=', 'Take out 4'], ['ERROR']),     # (the frame holds 12.56637061)
-    ('Q14 "area" search, Area, Working: the area lines', TYPED + 'TOOLS EXE ' + D(12), False, 'deg', None,
+    ('Q14 "area" search, Area, Working: the area lines', TYPED + 'TOOLS EXE ' + D(16), False, 'deg', None,
      ['Crosses the x-axis at x =', '[F(x)] from 0 to', 'Area = %s + |%s3%s| = 4%s' % (PI, '-', PI, PI)], []),
     # NOV1FIX3: the template typed from the Catalog asks for the integral, not the area: no area lines (nov1 Q8)
     ('Q14 integral template: no area line (not asked)', TPL, False, 'deg', None, [], [AREA_TXT]),

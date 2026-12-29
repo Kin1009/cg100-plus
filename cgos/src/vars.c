@@ -18,8 +18,12 @@
 #include "tlog.h"
 #include "batlog.h"
 #include "elog.h"
+#include "parts.h"
 #include <stdlib.h>
 #include <string.h>
+
+/* the relations of gt_fn[].rel (here, not in gt_setup.c: Main Memory shows them too, and a part's tables can't be read from outside) */
+char const *const gt_rel_text[5] = { "=", ">", "<", "\x12", "\x10" };
 
 enum { T_ALPHA = 1, T_LIST, T_VCT, T_MAT, T_FN, T_META, T_HIST,     /* T_HIST (HIST1): Calculate's history, as calc.c packs it */
        T_APP, T_EXACT, T_SYMANS,
@@ -976,7 +980,7 @@ static void (*app_pack)(void);
 void vars_app_hook(void (*pack)(void)) { app_pack = pack; }
 void vars_app_leave(void)
 {
-    if(app_pack) app_pack();
+    if(app_pack) part_run(app_pack);
     app_pack = NULL;
 }
 static void (*strip_idle)(void);
@@ -989,7 +993,7 @@ bool vars_idle_begin(bool force)
     if(!loaded) return false;
     if(!force && save_busy(&vfile)) return true;
     vars_off = force;
-    if(app_pack) app_pack();
+    if(app_pack) part_run(app_pack);
     vars_off = false;
     if(strip_on) { if(strip_idle) strip_idle(); return false; }
     return begin(false, !force);

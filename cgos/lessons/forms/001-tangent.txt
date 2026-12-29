@@ -1,0 +1,5 @@
+form: XS_TANGENT
+ask: Find the tangent to the curve
+ask: y = x² + 3x at x = 2.
+keys: [x²+3x] EXE 2 EXE NEXTTAB
+see: 7x-4

@@ -29,6 +29,10 @@ int rt_hold(int at);                    /* the place (a page's own number) at th
 #define RT_LABEL_H 16
 int rt_label(int x, int y, uint16_t color, char const *s, bool bold);
 int rt_label_width(char const *s, bool bold);
+/* V210SIGNS: code in a note: Casio's small maths letters (as in the Python app), all RT_CODE_W wide, one size whatever Text Size is */
+#define RT_CODE_W 9
+#define RT_CODE_BASE 13                 /* the base line, from the top row */
+void rt_code(int x, int y, uint16_t color, char const *s);      /* s in Casio's codes; a space draws nothing */
 void rt_sign(void);
 popitem_t rt_item(void);
 bool rt_choose(void (*behind)(void));   /* true: another size */

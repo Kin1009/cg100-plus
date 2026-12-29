@@ -1,0 +1,6 @@
+form: XS_FDRV
+ask: X is 0, 1, 2 with probabilities
+ask: 0.2, 0.5, 0.3. Find E(X) and Var(X).
+keys: [0,1,2] EXE [0.2,0.5,0.3] EXE NEXTTAB
+see: 1.1
+see: 0.49

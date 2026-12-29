@@ -1,0 +1,5 @@
+form: XS_BINOM
+ask: Expand (1 + 3x) to the power -2
+ask: as far as the term in x².
+keys: [(1+3x)^(-2)] EXE 3 EXE NEXTTAB
+see: 1-6x+27x²

@@ -126,6 +126,7 @@ bool py_give(void)
     stack = NULL;
 #endif
     PART_FORGET(pyplus);
+    PART_FORGET(numpy);
     return true;
 }
 
@@ -161,7 +162,9 @@ void py_stop(void)
     stack = NULL;
     PART_FORGET(python);
     PART_FORGET(pyplus);
+    PART_FORGET(numpy);
     free(canvas);
+    py_nw_free();
     canvas = NULL;
     py_waiting = py_drawn = false;
 }
@@ -198,6 +201,7 @@ static int go(void)
 #endif
     py_waiting = want == W_INPUT;
     if(py_waiting || !mpy_ok) py_drawn = false;
+    else py_nw_show(true);
 #ifndef M2_HOST
     os_script_on(false);
     os_keys_taken();                    /* what was pressed meanwhile was the script's */
@@ -228,8 +232,8 @@ bool py_syntax_ok(char const *s, int n)
 
 //--- what the interpreter asks for (mpy.h) ---------------------------------------------------
 
-static bool did_draw;           /* since the last look at the keys (mpy_draw_key) */
-void mpy_app_out(char const *s, unsigned n, bool error) { did_draw = true; py_shell_out(s, (int)n, error); }
+bool py_did_draw;               /* since the last look at the keys (mpy_draw_key) */
+void mpy_app_out(char const *s, unsigned n, bool error) { py_did_draw = true; py_shell_out(s, (int)n, error); }
 
 int mpy_app_input(char *out, int max)
 {
@@ -263,6 +267,18 @@ int py_app_call(int (*f)(void))
     to_app();
     return w_n;
 }
+/* V210NUMPY: (its arrays point into it, so it can't go while the interpreter has any) */
+static int numpy_open(void)
+{
+    int why = PART_OPEN(numpy);
+    if(!why) PART_HOLD(numpy);
+    return why;
+}
+char const *mpy_app_numpy(void)
+{
+    int why = py_app_call(numpy_open);
+    return why ? part_why(why) : NULL;
+}
 bool mpy_app_dir(char const *name)
 {
     int n;
@@ -276,12 +292,12 @@ void py_busy(void) { busy_draw(turn++); }
 #ifdef M2_HOST
 static uint32_t slept;
 uint32_t mpy_app_ms(void) { return cg_ms() + slept; }
-void mpy_app_sleep(int ms) { slept += ms; }
+void mpy_app_sleep(int ms) { py_nw_show(true); slept += ms; }
 #else
 uint32_t mpy_app_ms(void) { return cg_ms(); }
 /* V200POWER: when the script last waited by itself: a pause, or a look at the keys */
 static uint32_t waited_at;
-void mpy_app_sleep(int ms) { waited_at = cg_ms(); cg_nap(ms, 10); }      /* (a key ends it early: the caller looks at AC and goes on) */
+void mpy_app_sleep(int ms) { py_nw_show(true); waited_at = cg_ms(); cg_nap(ms, 10); }      /* (a key ends it early: the caller looks at AC and goes on) */
 #endif
 uint32_t mpy_app_clock(void) { return os_rtc_s(); }
 
@@ -317,7 +333,8 @@ bool mpy_app_ac(void)
         else if(plus && !stopped && os_script_save_due()) { py_app_call(os_script_save); busy_at = cg_ms(); }
     }
 #endif
-    if((int)(now - busy_at) >= 200 && !(plus && os_dimmed())) {     /* V200POWER: nothing turns on a dimmed screen */
+    py_nw_show(false);
+    if((int)(now - busy_at) >= 200 && !(plus && (os_dimmed() || py_nw_on()))) {     /* V200POWER: nothing turns on a dimmed screen */
         busy_at = now;
         py_busy();
         cg_update_rect(FR_X + at_right(354), FR_Y, FR_X + at_right(383), FR_Y + 22);
@@ -342,7 +359,7 @@ void mpy_draw_clear(void)
 }
 void mpy_draw_pixel(int x, int y, uint16_t c)
 {
-    did_draw = true;
+    py_did_draw = true;
     if((unsigned)x < DRAW_W && (unsigned)y < DRAW_H && canvas_get()) canvas[DRAW_W * y + x] = c;
 }
 int mpy_draw_get(int x, int y)
@@ -382,6 +399,7 @@ void mpy_draw_text(int x, int y, char const *s, uint16_t c, int size)
 
 void py_draw_screen(void)
 {
+    if(py_nw_screen()) return;
     os_clear();
     py_status(false);
     if(!canvas) return;
@@ -389,7 +407,7 @@ void py_draw_screen(void)
 }
 void mpy_draw_show(void)
 {
-    did_draw = true;
+    py_did_draw = true;
     canvas_get();
     py_drawn = true;
     py_draw_screen();
@@ -397,6 +415,21 @@ void mpy_draw_show(void)
     dupdate();
 }
 
+/* V200POWER: a loop that does nothing but look at the keys (looks less than 2 ms apart, nothing drawn or written between
+   them) sleeps between two looks, a key wakes it. Only with the +: Casio's own does not */
+#ifndef M2_HOST
+static int looks;
+static void look(void)
+{
+    static uint32_t looked;
+    keys_update();
+    waited_at = cg_ms();
+    if(py_did_draw || waited_at - looked >= 2) looks = 0;
+    py_did_draw = false;
+    if(plus && ++looks > 100) { py_nw_show(true); cg_nap(10, 5); mpy129_poll(); keys_update(); }
+    looked = cg_ms();
+}
+#endif
 /* getkey(): the key held now, row and column as on the keyboard (measured key by key: HOME 12 ... EXE 95), 0: none */
 int mpy_draw_key(void)
 {
@@ -406,18 +439,22 @@ int mpy_draw_key(void)
     held = -1;
     return k < 0 ? 0 : 10 * (10 - (k >> 4)) + (k & 15);
 #else
-    /* V200POWER: a loop that does nothing but look at the keys (looks less than 2 ms apart, nothing drawn or written between
-       them) sleeps between two looks, a key wakes it. Only with the +: Casio's own does not */
-    static int looks;
-    static uint32_t looked;
-    keys_update();
-    waited_at = cg_ms();
-    if(did_draw || waited_at - looked >= 2) looks = 0;
-    did_draw = false;
-    if(plus && ++looks > 100) { cg_nap(10, 5); mpy129_poll(); keys_update(); }
-    looked = cg_ms();
+    look();
     for(int r = 9; r >= 1; r--)
         for(int c = 1; c <= 6; c++) if(key_down(r << 4 | c)) { looks = 0; return 10 * (10 - r) + c; }
     return 0;
+#endif
+}
+bool mpy_app_key(int code)
+{
+#ifdef M2_HOST
+    if(held != code) return false;
+    held = -1;
+    return true;
+#else
+    look();
+    if(!key_down(code)) return false;
+    looks = 0;
+    return true;
 #endif
 }

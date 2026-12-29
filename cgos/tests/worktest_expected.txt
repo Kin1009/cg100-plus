@@ -3,6 +3,7 @@ WORKQ sin(2x)/sin(x)+cos(2x)/cos(x)=3
 WORK Every root in 0≤x≤360
 WORK Double angles, then sin²=1-cos²
 WORK In one function: 4cos(x)²-3cos(x)-1=0
+WORK Factorise: (cos(x)-1)(4cos(x)+1)=0
 WORK So cos(x) = −(1)/(4) or cos(x) = 1
 WORK cos(x) = −(1)/(4): principal value x = 104.4775122°
 WORK The others: 360° minus it; add or take away 360°
@@ -17,6 +18,7 @@ WORKQ sin(2x)/sin(x)+cos(2x)/cos(x)=3
 WORK Every root in 0≤x≤2π
 WORK Double angles, then sin²=1-cos²
 WORK In one function: 4cos(x)²-3cos(x)-1=0
+WORK Factorise: (cos(x)-1)(4cos(x)+1)=0
 WORK So cos(x) = −(1)/(4) or cos(x) = 1
 WORK cos(x) = −(1)/(4): principal value x = cos⁻¹(−(1)/(4))
 WORK The others: 2π minus it; add or take away 2π
@@ -44,6 +46,7 @@ WORKQ trigsolve(2sin(x)²+cos(x)=1,x,0,360)
 WORK Every root in 0≤x≤360
 WORK Use sin²=1-cos²
 WORK In one function: 2cos(x)²-cos(x)-1=0
+WORK Factorise: (cos(x)-1)(2cos(x)+1)=0
 WORK So cos(x) = −(1)/(2) or cos(x) = 1
 WORK cos(x) = −(1)/(2): principal value x = 120°
 WORK The others: 360° minus it; add or take away 360°
@@ -125,6 +128,7 @@ WORK R₁ = (35g)/(4)
 
 ## suvat
 WORKQ s=20, u=0, a=9.8
+WORK (a) Find v, t
 WORK Constant acceleration: s = ut + (1)/(2)at²
 WORK 20 = 0t + (1)/(2)×9.8t²
 WORK t = −2.0203 s
@@ -158,6 +162,7 @@ WORK S = 120
 
 ## triangle
 WORKQ a=5, b=6, A=50°
+WORK (a) Find c, B, C, Area
 WORK Cosine rule: a² = b² + c² - 2bc cos A
 WORK 5² = 6² + c² - 2×6c cos 50°
 WORK c = 1.8884

@@ -244,7 +244,7 @@ if __name__ == '__main__':
             f = free('suite', 1) if suites() else None          # (while suites run, half: they have time limits)
             if f is not None: os.close(f)
             want = int(os.environ.get('CG_JOBS') or (cpus() if f is not None else max(1, cpus() // 2)))
-            got = cpu(min(2, want), want)
+            got = cpu(min(2, want), want, wait=20)              # (three suites have a place each: with one here and waiting for a second, nobody would go on)
             have += got
             os.environ.update(CG_CPU='1', CG_JOBS=str(max(1, len(got))), SIM_JOBS=str(max(1, len(got))))
         for f in have:

@@ -1,0 +1,5 @@
+form: XS_FSIMP
+ask: Use Simpson's rule with 4 strips for the
+ask: integral of √(1 + x³) from 0 to 2.
+keys: DOWN SQRT [1+x^3] RIGHT EXE 0 EXE 2 EXE 4 EXE NEXTTAB
+see: 3.2396

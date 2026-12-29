@@ -109,6 +109,7 @@ char const *cs_rname(cs_sheet_t const *s, int r);
 char const *cs_cname(cs_sheet_t const *s, int c);
 void cs_sheet_fill(cs_sheet_t const *s, char const *v, int n);      /* "A:B:5/A:C:7"; a grid may begin with its names: "=A:B:C/" or "=A:B|X:Y/"; n < 0: emptied */
 void cs_sheet_text(cs_sheet_t const *s, char *out, int size);
+void cs_sheet_get(cs_sheet_t const *s, char *out, int size);        /* as cs_sheet_fill reads it, with tabs for : and new lines for / */
 int cs_sheet_bytes(cs_sheet_t const *s);                    /* all of a table as bytes, for Undo */
 void cs_sheet_save(cs_sheet_t const *s, uint8_t *to);
 void cs_sheet_load(cs_sheet_t const *s, uint8_t const *from);
@@ -133,6 +134,9 @@ extern cs_topic_t const dm_graphs, dm_nets, dm_flows, dm_paths, dm_lp, dm_games,
 typedef struct { char const *title; cs_topic_t const *const *topic; int n; } cs_subject_t;
 bool cs_run_for(cs_subject_t const *s);                 /* its topics, their tools; true: HOME */
 bool cs_open_for(cs_subject_t const *s, int i);         /* the i-th of its tools */
+struct fio_arg_t;
+int cs_io_for(cs_subject_t const *s, int op, struct fio_arg_t *q);     /* V210FORMS: formio.h's calls for a tool of it (cs_io.inc) */
+int dm_io(int op, struct fio_arg_t *q);
 extern cs_subject_t const dm_subject;                   /* dm.c */
 bool dm_run(void);                                      /* Solve a Question > Further: Discrete; true: HOME */
 bool dm_open_tool(int i);
@@ -148,6 +152,7 @@ bool cs_run(void);                                      /* its icon on HOME; tru
 bool cs_open_any(int i);                                /* (core) HOME's search: the i-th of all the tools, Discrete's behind Computer Science's */
 bool cs_open_tool(int i);                               /* the i-th of Computer Science's */
 bool cs_open_at(int i, int line);                       /* V200SUBJSEARCH: a page of facts, from that line of its text on */
+int cs_facts_n(void);                                   /* (core) how many pages with nothing to fill in: facts, C++ */
 int cs_facts_first(void);                               /* (core) the number of the first of those */
 bool cs_numbers(void (*behind)(void));                  /* Base-N > TOOLS: the number tools as a popup */
 bool cs_harness(void);                                  /* tests: SIM_CSTOOL="name" or "name;value;value..." */

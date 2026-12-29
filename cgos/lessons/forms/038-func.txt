@@ -1,0 +1,5 @@
+form: XS_FUNC
+ask: f(x) = 2x + 3.
+ask: Find the inverse of f.
+keys: [2x+3] EXE NEXTTAB
+see: (x)÷(2)-(3)÷(2)

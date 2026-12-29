@@ -96,10 +96,10 @@ ROUTES = [  # (name, keys, the answer line exactly (None: not checked), words dr
     ('3e^2x - 4 = 0', '3 e^ 2 x > - 4 = 0 EXE', '{(ln((4)\\xb9(3)))\\xb9(2)}', [], [], False),
     # search: the question's words
     ('search integral: integrate() first', 'srch:INTEGRAL', None, ['Search: INTEGRAL\nintegrate()'], [], False),
-    # NOV3FIX3: "area" opens Equation > Area (Curve y=, From, To, Line); integrate() and parea() are not listed for it
-    ('search area: the Area screen first, no integrate() or parea()', 'srch:AREA', None, ['Search: AREA\nArea  Equation'], ['integrate()', 'parea()'], False),
-    ('search are (3 letters): the Area screen first', 'srch:ARE', None, ['Search: ARE\nArea  Equation'], [], False),
-    ('search area EXE: Area, e^x from ln2 to ln5, the x-axis = 3', 'srch:AREA EXE e^ x > EXE ln 2 ) EXE ln 5 ) EXE EXE EXE EXE', None, ['Area=\n3\n'], [], False),
+    # NOV3FIX3: "area" opens Equation > Area (V210FIND: one form with Solve a Question's Area Between: Curve y=, Line, From, To); integrate() and parea() are not listed for it
+    ('search area: the Area Between form first, no integrate() or parea()', 'srch:AREA', None, ['Search: AREA\nArea Between  Question'], ['integrate()', 'parea()'], False),
+    ('search are (3 letters): the Area screen first', 'srch:ARE', None, ['Search: ARE\nArea Between  Question'], [], False),
+    ('search area EXE: Area, e^x from ln2 to ln5, the x-axis = 3', 'srch:AREA EXE e^ x > EXE EXE EXE ln 2 ) EXE ln 5 ) EXE EXE', None, ['Area=\n3\n'], [], False),
     ('search integral EXE: e^x 0..2', 'srch:INTEGRAL EXE e^ x > , 0 , 2 EXE', E2M1, [], [], False),
     ('search integral EXE: 1/x 1..4', 'srch:INTEGRAL EXE frac 1 v x > , 1 , 4 EXE', '2ln(2)', [], [], False),
     ('search integral EXE: 2/x 1..3', 'srch:INTEGRAL EXE frac 2 v x > , 1 , 3 EXE', '2ln(3)', [], [], False),

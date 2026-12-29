@@ -26,6 +26,7 @@ enum { EV_OK, EV_SYNTAX, EV_MATH, EV_NONREAL, EV_DIM, EV_ARG, EV_MEMORY,
        EV_NEEDLIST,                                       /* LST1: a number where a list must be */
        EV_POLAR,
        EV_STACK,
+       EV_CONV,                                           /* V210UNITS: "Conversion ERROR" (unit.h) */
        EV_STOP };                                         /* V200STOP: AC or SHIFT AC came (os.h work_stop): no message of its own */                                        /* GT4: "Stack ERROR" (function memories nested too deep: fn_fnmem.c) */                                        /* CX1: "Invalid Polar Form" (fn_cplx.c) */   /* a matrix where it cannot go, or none where one must */
 enum { ANGLE_RAD, ANGLE_DEG, ANGLE_GRA };
 
@@ -110,6 +111,7 @@ value_t ev_real(double d);                        /* a decimal */
 value_t ev_frac(int64_t num, int64_t den);        /* exact num/den */
 value_t ev_fail(int code, char const *reason);    /* raise EV_MATH / EV_SYNTAX / EV_NONREAL; returns 0 */
 bool ev_whole(value_t v, int64_t *n);             /* is v an exact whole number? */
+void ev_clear(void);
 int ev_error(void);                               /* LST1: the error raised so far on this line (EV_OK: none) */
 value_t ev_add(value_t a, value_t b);
 value_t ev_sub(value_t a, value_t b);

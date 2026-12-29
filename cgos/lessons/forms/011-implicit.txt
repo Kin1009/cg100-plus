@@ -1,0 +1,6 @@
+form: XS_IMPLICIT
+ask: Find the tangent to x² + y² = 25
+ask: at the point (3, 4).
+keys: [x²+y²=25] EXE 3 EXE 4 EXE NEXTTAB DOWN*2
+see: -(3)÷(4)
+see: (25)÷(4)

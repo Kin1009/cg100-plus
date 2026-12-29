@@ -68,6 +68,14 @@ extern const struct _mp_obj_module_t mpy_module_casioplot;
 #undef MODULE_DEF_CASIOPLOT
 #define MODULE_DEF_CASIOPLOT { MP_ROM_QSTR(MP_QSTR_casioplot), MP_ROM_PTR(&mpy_module_casioplot) },
 
+extern const struct _mp_obj_module_t mpy129_ion;
+#undef MODULE_DEF_ION
+#define MODULE_DEF_ION { MP_ROM_QSTR(MP_QSTR_ion), MP_ROM_PTR(&mpy129_ion) },
+
+extern const struct _mp_obj_module_t mpy129_kandinsky;
+#undef MODULE_DEF_KANDINSKY
+#define MODULE_DEF_KANDINSKY { MP_ROM_QSTR(MP_QSTR_kandinsky), MP_ROM_PTR(&mpy129_kandinsky) },
+
 extern const struct _mp_obj_module_t mp_module_math;
 #undef MODULE_DEF_MATH
 #define MODULE_DEF_MATH { MP_ROM_QSTR(MP_QSTR_math), MP_ROM_PTR(&mp_module_math) },
@@ -80,6 +88,8 @@ extern const struct _mp_obj_module_t mp_module_random;
 #define MICROPY_REGISTERED_MODULES \
     MODULE_DEF_BUILTINS \
     MODULE_DEF_CASIOPLOT \
+    MODULE_DEF_ION \
+    MODULE_DEF_KANDINSKY \
     MODULE_DEF_MATH \
     MODULE_DEF_RANDOM \
     MODULE_DEF__JSON \

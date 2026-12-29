@@ -884,7 +884,7 @@ static bool t_moments(A, uint8_t const *ch)
         line("(right only if that end is held down, by a chain or a hinge)", false);
         an("It tips about support %s", r1 < -1e-9 ? "2" : "1");
     }
-    if(isfinite(L) && isfinite(w) && isfinite(r2)) {
+    if(isfinite(L) && isfinite(w) && isfinite(r2) && !FIO_ON) {        /* (formio.h: the last one the student solved, not that one) */
         if(fabs(L - was_l) < 1e-9 && fabs(w - was_w) < 1e-6 * w && fabs(r2 - was_r) > 1e-6) {
             char x[40], y[40];
             snprintf(x, sizeof x, "%s%s", mt(nicen(ing ? was_r / g0 : was_r)), ing ? "g" : "");

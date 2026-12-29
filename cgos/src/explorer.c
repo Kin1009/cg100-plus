@@ -10,6 +10,7 @@
      folder is copied or deleted only if everything in it can be. */
 #include "os.h"
 #include "osfont.h"
+#include "slide.h"
 #include "theme.h"
 #include "memory.h"
 #include "explorer.h"
@@ -94,7 +95,7 @@ void fx_shown(char const *name, char *out, int size)
 bool fx_protected(char const *path)
 {
     /* the add-in, what starts it, the loader's program, an update by cable under way (all in the root) */
-    static char const *const own[] = { "CGOS.g3a", "CUSTART.BIN", "CUHOOKS.BIN", "mpm.bin", "PUTPART.BIN", "PUTROOM.BIN",
+    static char const *const own[] = { "CGOS.g3a", "CUSTART.BIN", "CUHOOKS.BIN", "CUKEYS.BIN", "mpm.bin", "PUTPART.BIN", "PUTROOM.BIN",
         EACT_FILE };
     if(strchr(path, '\\')) return false;
     for(unsigned i = 0; i < sizeof own / sizeof *own; i++) if(!ci_cmp(path, own[i])) return true;
@@ -234,74 +235,9 @@ static void again(char const *name)
     if(name) light(name);
 }
 
-/* s in width px, its end left out for "..." */
-static void cut_to(char t[2 * FX_PATH + 4], osfont_t f, char const *s, int width)
-{
-    snprintf(t, 2 * FX_PATH + 1, "%s", s);
-    if(os_text_raw_width(f, t) > width) {
-        int fit = 0;
-        for(int n = 0; s[n]; ) {
-            n += cudb_char_len(s + n);
-            memcpy(t, s, n);
-            strcpy(t + n, "...");
-            if(os_text_raw_width(f, t) > width) break;
-            fit = n;
-        }
-        memcpy(t, s, fit);
-        strcpy(t + fit, "...");
-    }
-}
-static void put_cut(int x, int y, osfont_t f, uint16_t c, char const *s, int width)
-{
-    char t[2 * FX_PATH + 4];
-    cut_to(t, f, s, width);
-    os_text_raw(FR_X + x, FR_Y + y, f, c, t);
-}
-
-/* The lit name where it is too long for its room (Kin1009's idea): it moves along until a key, to its end, waits there and starts
-   again. Only its own rows are drawn: as they are without a name (kept by name_room), the name, and what is beside its room */
-#define MOVE_MS   40
-#define MOVE_PX   2
-#define MOVE_REST 1000                  /* at both ends */
-static struct { uint16_t *was; int x, y, room; uint16_t c; char s[2 * FX_PATH + 4]; } mv;
-static void name_room(int x, int y, int room, char const *s, uint16_t c)    /* before the name is drawn */
-{
-    if(!mv.was) mv.was = malloc(24 * DWIDTH * 2);
-    if(!mv.was) return;
-    mv.x = FR_X + x, mv.y = FR_Y + y, mv.c = c;
-    mv.room = room;
-    strcpy(mv.s, s);
-    memcpy(mv.was, gint_vram + DWIDTH * mv.y, 24 * DWIDTH * 2);
-}
-static void name_at(int off)
-{
-    memcpy(gint_vram + DWIDTH * mv.y, mv.was, 24 * DWIDTH * 2);
-    os_text_raw(mv.x - off, mv.y + 3, OSF_MENU, mv.c, mv.s);
-    for(int r = 0; r < 24; r++) {
-        uint16_t *v = gint_vram + DWIDTH * (mv.y + r), *w = mv.was + DWIDTH * r;
-        int e = mv.x + mv.room;
-        memcpy(v, w, mv.x * 2);
-        memcpy(v + e, w + e, (DWIDTH - e) * 2);
-    }
-}
-static int name_wait(void)
-{
-    int k = -1, end = mv.room ? os_text_raw_width(OSF_MENU, mv.s) - mv.room : 0;
-    if(end <= 0) k = key_wait();
-    else for(int off = 0; k < 0; ) {
-        k = key_wait_timeout(off == 0 || off == end ? MOVE_REST : MOVE_MS);
-        if(k >= 0) break;
-        off = off == end ? 0 : off + MOVE_PX > end ? end : off + MOVE_PX;
-        name_at(off);
-        dupdate();
-    }
-    mv.room = 0;
-    return k;
-}
 
 static void draw(void)
 {
-    mv.room = 0;
     if(sel >= n_ent) sel = n_ent - 1;
     if(sel < 0) sel = 0;
     if(sel < top) top = sel;
@@ -324,7 +260,7 @@ static void draw(void)
         char p[FX_PATH + 2];
         snprintf(p, sizeof p, "\\%s", dir);
         fx_shown(p, s, sizeof s);
-        put_cut(84, 30, OSF_MENU, OS_BLACK, s, how_x - 84 - (*how ? 8 : 0));
+        row_fit_raw(FR_X + 84, FR_Y + 30, OSF_MENU, OS_BLACK, s, how_x - 84 - (*how ? 8 : 0), ROW_TITLE);
     }
     if(!n_ent)
         os_text(FR_X + (at_right(384) - os_text_width(OSF_MATH, "No Data")) / 2 - 3, FR_Y + at_mid_y(96), OSF_MATH, 0x8c51, "No Data");
@@ -335,8 +271,7 @@ static void draw(void)
         fx_shown(e->name, s, sizeof s);
         int room = e->folder ? at_right(350) - 36 : NAME_W;
         bool small = os_text_raw_width(OSF_MATH, s) > room;     /* (this one only: Casio's letters for the others) */
-        if(lit && small) name_room(36, y, room, s, OS_WHITE);
-        put_cut(36, y + (small ? 3 : 0), small ? OSF_MENU : OSF_MATH, lit ? OS_WHITE : OS_BLACK, s, room);
+        row_fit_raw(FR_X + 36, FR_Y + y + (small ? 3 : 0), small ? OSF_MENU : OSF_MATH, lit ? OS_WHITE : OS_BLACK, s, room, lit);
     }
     mem_scrollbar(n_ent, top);
     mem_tabs();
@@ -417,7 +352,7 @@ static void in_box(char out[2 * FX_PATH + 4], char const *name)
 {
     char s[2 * FILE_NAME_MAX + 2];
     fx_shown(name, s, sizeof s);
-    cut_to(out, OSF_MENU, s, 290);
+    text_cut(out, 2 * FX_PATH + 4, OSF_MENU, s, 290);
 }
 static bool ask(char const *q, char const *name)
 {
@@ -612,9 +547,7 @@ static void detail(void)
         mem_status();
         fx_shown(e->name, s, sizeof s);
         bool big = os_text_raw_width(OSF_MATH, s) <= at_right(376) - 18;
-        mv.room = 0;
-        if(!big) name_room(18, 24, at_right(376) - 18, s, OS_BLACK);
-        put_cut(18, big ? 24 : 27, big ? OSF_MATH : OSF_MENU, OS_BLACK, s, at_right(376) - 18);
+        row_fit_raw(FR_X + 18, FR_Y + (big ? 24 : 27), big ? OSF_MATH : OSF_MENU, OS_BLACK, s, at_right(376) - 18, ROW_TITLE);
         char const *kind = e->folder ? "Folder" : ext_is(e->name, ".txt") || ext_is(e->name, ".md") ? "Text File"
             : ext_is(e->name, ".g3a") ? "Add-In File" : mem_type(e->name);
         if(!strcmp(kind, "Unavailable File")) kind = "Other File";
@@ -625,7 +558,7 @@ static void detail(void)
         if(ok && fx_protected(path)) os_text(FR_X + 18, FR_Y + 126, OSF_MENU, BLUE, "Protected: CG100+ needs this file.");
         else os_text(FR_X + 18, FR_Y + at_bottom(192), OSF_MENU, 0x8410, "[OK]:Open");
         dupdate();
-        int k = name_wait();
+        int k = key_wait();
         if(k == K_HOME) { home = true; return; }
         if(k == K_UP || k == K_DOWN) sel = list_step(k, sel, n_ent);
         else if(k == K_OK || k == K_EXE) { key_wait_release(); popup_from = -1; return; }
@@ -730,7 +663,7 @@ int explorer_tab(void)
     while(!home) {
         draw();
         dupdate();
-        int k = name_wait();
+        int k = key_wait();
         if(k == K_HOME) break;
         if(k == K_PREVTAB || k == K_NEXTTAB) { ret = k; break; }
         if(k == K_BACK || (k == K_LEFT && depth)) {
@@ -757,8 +690,6 @@ int explorer_tab(void)
             if(up((uint8_t)ent[j].name[0]) == c) { sel = j; break; }
         }
     }
-    free(mv.was);
-    mv.was = NULL;
     free(ent);
     ent = NULL;
     n_ent = 0;

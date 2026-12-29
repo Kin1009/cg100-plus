@@ -1,0 +1,5 @@
+form: XS_FSUM
+ask: Find the sum of r(r + 1)
+ask: from r = 1 to n.
+keys: [r(r+1)] EXE NEXTTAB
+see: (n(n+1)(n+2))÷(3)

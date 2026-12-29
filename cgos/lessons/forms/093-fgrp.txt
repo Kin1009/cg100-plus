@@ -1,0 +1,5 @@
+form: XS_FGRP
+ask: Show that 1, 2, 3, 4 are a group when
+ask: multiplied mod 5.
+keys: DOWN 5 EXE [1,2,3,4] EXE NEXTTAB
+see: Order 4: 2, 3

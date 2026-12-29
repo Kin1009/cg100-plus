@@ -1,0 +1,5 @@
+form: XS_FSURF
+ask: Find the stationary point of
+ask: z = x² + y² - 2x.
+keys: DOWN [z=x²+y²-2x] EXE NEXTTAB
+see: (1, 0, -1)

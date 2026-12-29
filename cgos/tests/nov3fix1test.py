@@ -82,10 +82,11 @@ TN = 'T' + SUBN + '=(n)' + FR + '(2)(' + NEG + '36+0.75(n-1))'
 Q6B_LINES = [SN, TN, 'S' + SUBN + '=T' + SUBN + ': n=0 or n=41', 'n=0 rejected', '(no terms)', 'n=41']
 
 TQ = '9 SIN SQUARE SHIFT 2 PLUS SIN 2 SHIFT 2 SHIFT LPAR 8 EXE'
-Q8B = '2 DOWN DOWN DOWN EXE ' + TQ + ' 0 EXE 2 SHIFT 7 EXE EXE'          # critiques/nov3/q8b.keys, 2nd line
-Q8B_DEG = '2 DOWN DOWN DOWN EXE ' + TQ + ' EXE EXE EXE'                # 3rd line: From, To left as 0, 360
-Q8B_SEARCH = S('solve in the interval') + 'EXE ' + TQ + ' 0 EXE 2 SHIFT 7 EXE EXE'
-RAD_ROWS = [TH + '=', '1.11', ' rad', '(63.43' + DEG + ')', '1.82', '(104.04' + DEG + ')', '4.25', '(243.43' + DEG + ')', '4.96', '(284.04' + DEG + ')']
+Q8B = '2 DOWN DOWN DOWN EXE ' + TQ + ' 0 EXE 2 SHIFT 7 EXE EXE EXE'          # critiques/nov3/q8b.keys, 2nd line
+Q8B_DEG = '2 DOWN DOWN DOWN EXE ' + TQ + ' EXE EXE EXE EXE'                # 3rd line: From, To left as 0, 360
+Q8B_SEARCH = S('solve in the interval') + 'EXE ' + TQ + ' 0 EXE 2 SHIFT 7 EXE EXE EXE'
+# V210FIND: Solve a Question's Trig Equation is the one form: the roots after each other, every digit, in the range's own unit
+RAD_ROWS = [TH + '=1.107148718', '1.81577499', '4.248741371', '4.957367644']
 
 # the keys of nov2's questions as a novice pressed them later: Q12b, Q9a, Q9c, Q8a
 RECHECK = [
@@ -133,28 +134,28 @@ CASES = [
     ('2nd series with the same d: only at n=0, said plainly', ARS + ' DOWN DOWN DOWN DOWN 7 EXE 1 EXE DOWN DOWN DOWN DOWN 5 EXE 1 EXE EXE', False,
      ['only at n=0', 'no n&gt;0 makes them equal'.replace('&gt;', '>')], ['n=41'], []),
     # Q8b
-    ('Q8b setup: From, To typed in pi show rad', Q8B[:-4], False, ['Eq:', 'From=', '0', 'rad', 'To=', '2' + PI, 'rad'], [DEG], []),
+    ('Q8b setup: From, To typed in pi show rad', Q8B[:-8], False, ['Eq:', 'From=', '0', 'rad', 'To=', '2' + PI, 'rad'], [DEG], []),
     ('Q8b the novice\'s keys: 1.11, 1.82, 4.25, 4.96 rad, never No Solution', Q8B, False,
-     ['Every root in 0'] + RAD_ROWS, ['No Solution'], []),
-    ('Q8b [W]: more digits in the Working (radians)', Q8B + ' TOOLS EXE', False, [], [], [TH + '=1.107148718, 1.81577499, 4.248741371, 4.957367644']),
+     RAD_ROWS + ['Every root in 0'], ['No Solution'], []),
+    ('Q8b [W]: more digits in the Working (radians)', Q8B + ' TOOLS EXE', False, [], [], ['Principal value: 2' + TH + '=sin']),
     ('Q8b result: nothing past the right edge', Q8B, False, [], [], []),
-    ('Q8b default 0 to 360: degrees with radians', Q8B_DEG, False,
-     [TH + '=', '63.43', DEG, '(1.11 rad)', '104.04', DEG, '(1.82 rad)', '243.43', DEG, '(4.25 rad)', '284.04', DEG, '(4.96 rad)'], ['No Solution'], []),
-    ('Trig Solve exact roots in degrees: 30 deg (pi/6 rad)', '2 DOWN DOWN DOWN EXE 2 SIN SHIFT 2 SHIFT LPAR 1 EXE EXE EXE EXE', False,
-     ['30', DEG, '(' + PI + '/6 rad)', '150', DEG, '(5' + PI + '/6 rad)'], [], []),
-    ('Trig Solve exact roots in a pi range: pi/6 rad (30 deg)', '2 DOWN DOWN DOWN EXE 2 SIN SHIFT 2 SHIFT LPAR 1 EXE 0 EXE 2 SHIFT 7 EXE EXE', False,
-     [' rad', '(30' + DEG + ')', ' rad', '(150' + DEG + ')'], ['No Solution'], []),
+    ('Q8b default 0 to 360: degrees', Q8B_DEG, False,
+     [TH + '=63.43494882' + DEG, '104.0362435' + DEG, '243.4349488' + DEG, '284.0362435' + DEG], ['No Solution', ' rad'], []),
+    ('Trig Equation, exact roots in degrees: 30, 150', '2 DOWN DOWN DOWN EXE 2 SIN SHIFT 2 SHIFT LPAR 1 EXE EXE EXE EXE EXE', False,
+     [TH + '=30' + DEG + ', 150' + DEG], [], []),
+    ('Trig Equation, exact roots in a pi range: pi/6, 5pi/6', '2 DOWN DOWN DOWN EXE 2 SIN SHIFT 2 SHIFT LPAR 1 EXE 0 EXE 2 SHIFT 7 EXE EXE EXE', False,
+     [TH + '=(' + PI + ')' + r'\xb9' + '(6)', '(5' + PI + ')' + r'\xb9' + '(6)'], ['No Solution'], []),
     ('+ off: no Trig Solve in Equation (Casio\'s menu)', '2 DOWN DOWN DOWN EXE', True, ['Simultaneous'], ['Trig Solve', 'rad'], []),
     # search
     ('search "solve in the interval": Trig Solve first, no trigsolve()', S('solve in the interval'), False,
-     ['Trig Solve  Equation'], ['trigsolve('], []),
-    ('search "trig": Trig Solve first, no trigsolve()', S('trig'), False, ['Trig Solve  Equation'], ['trigsolve('], []),
-    ('search "interval": Trig Solve, no trigsolve()', S('interval'), False, ['Trig Solve  Equation', 'Sign Change  Equation'], ['trigsolve('], []),
-    ('search "solve cos": Trig Solve first', S('solve cos'), False, ['Trig Solve  Equation'], ['trigsolve('], []),
-    ('search "sin": Trig Solve listed', S('sin'), False, ['Trig Solve  Equation'], ['trigsolve('], []),
+     ['Trig Equation  Question'], ['trigsolve('], []),
+    ('search "trig": Trig Solve first, no trigsolve()', S('trig'), False, ['Trig Equation  Question'], ['trigsolve('], []),
+    ('search "interval": Trig Solve, no trigsolve()', S('interval'), False, ['Trig Equation  Question', 'Sign Change  Equation'], ['trigsolve('], []),
+    ('search "solve cos": Trig Solve first', S('solve cos'), False, ['Trig Equation  Question'], ['trigsolve('], []),
+    ('search "sin": Trig Solve listed', S('sin'), False, ['Trig Equation  Question'], ['trigsolve('], []),
     ('search "solve in the interval" EXE: the setup screen', S('solve in the interval') + 'EXE', False,
-     ['Trig Solve', 'Eq:', 'From=', 'To='], ['trigsolve('], []),
-    ('Q8b from search: 1.11, 1.82, 4.25, 4.96 rad', Q8B_SEARCH, False, ['Every root in 0'] + RAD_ROWS, ['No Solution'], []),
+     ['Trig Equation', 'Eq:', 'From=', 'To='], ['trigsolve('], []),
+    ('Q8b from search: 1.11, 1.82, 4.25, 4.96 rad', Q8B_SEARCH, False, RAD_ROWS + ['Every root in 0'], ['No Solution'], []),
     ('search "solve the equation": the general solvers first, not Trig Solve', S('solve the equation'), False,
      ['SolveN()', 'solve()'], ['Trig Solve'], []),
     ('search "equation of the tangent": not Trig Solve', S('equation of the tangent'), False, ['Tangent to y=f(x)'], ['Trig Solve'], []),

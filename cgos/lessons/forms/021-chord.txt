@@ -1,0 +1,5 @@
+form: XS_CHORD
+ask: Differentiate x² - 3x
+ask: from first principles.
+keys: [x²-3x] EXE NEXTTAB
+see: 2x-3

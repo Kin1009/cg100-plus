@@ -1,0 +1,5 @@
+form: XS_MSHM
+ask: Simple harmonic motion has amplitude 0.5 m
+ask: and period 2 s. Find the greatest speed.
+keys: 0.5 EXE 2 EXE NEXTTAB
+see: 1.57

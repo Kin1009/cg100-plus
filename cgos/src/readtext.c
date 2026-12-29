@@ -1,6 +1,7 @@
 /* V200FONT, CASIOFONT: the letters of what is read (readtext.h): CASIO's own, in three sizes */
 #include "readtext.h"
 #include "osfont.h"
+#include "math2d.h"
 #include "settings.h"
 #include "lang.h"
 #include "apps.h"
@@ -74,6 +75,19 @@ int rt_width(char const *s, bool bold) { return run((osfont_t)look[rt_size()].fo
 
 int rt_label(int x, int y, uint16_t color, char const *s, bool bold) { return run(OSF_NARROW, x, y, color, s, bold, true); }
 int rt_label_width(char const *s, bool bold) { return run(OSF_NARROW, 0, 0, 0, s, bold, false); }
+
+void rt_code(int x, int y, uint16_t color, char const *s)
+{
+#ifdef M2_HOST
+    if(sim_raw_log) sim_raw_log(x, y, OSF_MENU, s);
+#endif
+    for(; *s; s++, x += RT_CODE_W) {
+        uint8_t const c = (uint8_t)*s;
+        bool const two = (c == 0x7f || (c >= 0xe5 && c <= 0xe9)) && s[1];
+        if(two) s++;
+        if(c != ' ') m2_small_char(x - FR_X, y - FR_Y, two ? (uint16_t)(c << 8 | (uint8_t)*s) : c, color);
+    }
+}
 
 static bool set_size(int s)
 {

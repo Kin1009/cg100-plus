@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """PY129: MicroPython 1.29's generated headers (mpy129/genhdr) and mpy129/rename.h.
-Run after changing a .c or a switch in cgos/mpy129:   python3 tools/mkmpy129.py
+Run after changing a .c or a switch in cgos/mpy129 or cgos/numpy:   python3 tools/mkmpy129.py
 rename.h: 1.29 and Casio's 1.9.4 (cgos/mpy) are in one add-in and have the same names, so every global of 1.29 gets a p29_."""
 import glob, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'mpy129'))
-SRC = sorted(glob.glob('py/*.c') + glob.glob('*.c') + glob.glob('extmod/*.c') + glob.glob('shared/*/*.c'))
+SRC = sorted(glob.glob('py/*.c') + glob.glob('*.c') + glob.glob('extmod/*.c') + glob.glob('shared/*/*.c') + glob.glob('../numpy/*.c'))     # (V210NUMPY: numpy is written with the interpreter's own calls)
 H = 'genhdr/'
 def run(*a, **k): return subprocess.run(a, capture_output=True, text=True, check=True, **k).stdout
 def put(name, text):

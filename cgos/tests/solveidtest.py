@@ -43,7 +43,7 @@ for b in BOARDS:
         add('solve(%s): as before' % line + n, lambda line=line, b=b: calc(line, b), [want], ['True for', 'No Solution', 'ERROR'])
     add('an equation with EXE alone' + n, lambda b=b: calc('3(x+2)=3x+6', b, word=''), ['True for every x'], NOT)
     if b < 2:
-        add('Trig Solve' + n, lambda b=b: form('Trig Solve', 'trig solve', ['sin(x)^2+cos(x)^2=1'], b, True), ['True for every x', 'Both sides are 1'], ['24', 'No Solution'])
+        add('Trig Solve' + n, lambda b=b: form('Trig Equation', 'trig solve', ['sin(x)^2+cos(x)^2=1'], b, True), ['True for every x', 'Both sides are 1'], ['24', 'No Solution'])
         add('Trig Equation' + n, lambda b=b: form('Trig Equation', 'trig equation', ['3(x+2)=3x+6'], b, True), ['True for every x'], ['No Solution'])
     s = ['HOME', '2', 'DOWN', 'DOWN', 'EXE'] + keys('3(x+2)=3x+6') + ['EXE', 'NEXTTAB']
     add('Solver, + on' + n, lambda b=b, s=s: shown(play(s, b, False), 'NEXTTAB'), ['Lft=', 'Rgt=', 'True for every x, not only this one'])

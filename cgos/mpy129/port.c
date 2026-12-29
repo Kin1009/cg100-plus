@@ -66,6 +66,7 @@ bool mpy129_start(void)
     mp_pystack_init(pystack, pystack + PYSTACK);
     gc_init(heap, heap + heap_n);
     mp_init();
+    mpy129_np = NULL;
     MP_STATE_VM(mpy129_files) = NULL;   /* (what the last run left open was written; its memory is gone) */
     return true;
 }
@@ -305,6 +306,26 @@ mp_lexer_t *mp_lexer_new_from_file(qstr name)
     free(t);
     return mp_lexer_new_from_str_len(name, m, n, n + 1);
 }
+
+/* V210NUMPY: numpy is the part CGNUMPY.CGP, read at its first import and there until the interpreter goes */
+mp_obj_type_t const *mpy129_np;
+mp_obj_type_t const *mpnp_begin(void);
+mp_obj_t mpnp_module(void);
+void mpnp_pyplot(void);
+mp_obj_t mpy129_extra(qstr name)
+{
+    if(name != MP_QSTR_numpy) return MP_OBJ_NULL;
+    if(!mpy129_np) {
+        char const *why = mpy_app_numpy();
+        if(why) mp_raise_msg_varg(&mp_type_ImportError, MP_ERROR_TEXT("%q (CGNUMPY.CGP): %s"), name, why);
+        mpy129_np = mpnp_begin();
+        mpnp_pyplot();
+    }
+    mp_obj_t m = mpnp_module();
+    mp_obj_dict_store(MP_OBJ_FROM_PTR(&MP_STATE_VM(mp_loaded_modules_dict)), MP_OBJ_NEW_QSTR(name), m);
+    return m;
+}
+void mpy129_imported(qstr name) { if(mpy129_np && !strcmp(qstr_str(name), "matplotlib.pyplot")) mpnp_pyplot(); }
 
 void nlr_jump_fail(void *val) { (void)val; abort(); }
 mp_uint_t mp_hal_ticks_cpu(void) { return mp_hal_ticks_us(); }

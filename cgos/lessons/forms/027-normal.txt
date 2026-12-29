@@ -1,0 +1,5 @@
+form: XS_NORMAL
+ask: X has mean 50 and standard deviation 4.
+ask: Find P(X < 55).
+keys: 50 EXE 4 EXE EXE 55 EXE NEXTTAB
+see: 0.894

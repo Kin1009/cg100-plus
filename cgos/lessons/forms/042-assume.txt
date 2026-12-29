@@ -1,0 +1,5 @@
+form: XS_ASSUME
+ask: Two blocks are joined by a string.
+ask: State what is assumed about the string.
+keys: EXE OK NEXTTAB
+see: light

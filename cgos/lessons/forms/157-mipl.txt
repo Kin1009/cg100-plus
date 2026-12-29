@@ -1,0 +1,6 @@
+form: XS_MIPL
+ask: A ball is thrown up a 20° slope at 20 m/s,
+ask: at 30° to the slope.
+ask: Find how far up it lands.
+keys: 20 EXE 30 EXE DOWN 20 EXE NEXTTAB
+see: 29.7

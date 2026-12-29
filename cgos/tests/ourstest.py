@@ -2,7 +2,7 @@
 """What this version adds must still be there after a merge: a merge can drop a line without a conflict.
 
   every app on HOME by its letter or number, CATALOG where text is typed and nowhere else, the Science list (also when the tour was skipped),
-  Question's topics, Simultaneous (Curves) with its six rows, what can't be used in grey, Python's CATALOG on OS 02.00 too, the password's row, the search on HOME; and with the + off none of it
+  Question's topics, Simultaneous (Curves) with its rows, what can't be used in grey, Python's CATALOG on OS 02.00 too, the password's row, the search on HOME; and with the + off none of it
 
     tests/ourstest.py [-v]          SIM_BIN=path: another simulator; CG100_OS_200=path: an image of OS 02.00, for the checks on that version
 """
@@ -52,7 +52,7 @@ CASES = [
     ('no-catalog/system', 'HOME ALPHA TAN CATALOG', {}, ['System Manager'], ['Catalog', CATALOG]),
     # --- ours inside CASIO's apps
     ('simultaneous/no Any', 'HOME 2 OK UP', {}, ['Unknowns'], ['Any']),
-    ('simultaneous/curves', 'HOME 2 DOWN DOWN DOWN DOWN OK', {}, ['Simultaneous Curves', 'Eq2:', 'Eq6:'], []),
+    ('simultaneous/curves', 'HOME 2 DOWN DOWN DOWN DOWN OK', {}, ['Simultaneous Curves', 'Eq2:', 'Eq3:'], []),
     ('system/password', 'HOME ALPHA TAN' + ' DOWN' * 9, {}, ['Password/Username'], []),
     ('system/cg100+', 'HOME ALPHA TAN' + ' DOWN' * 10, {}, ['Password/Username', 'CG100+'], []),
     ('system/password-page', 'HOME ALPHA TAN' + ' DOWN' * 9 + ' OK', {}, ['Password & Username', 'None', 'Organization'], []),

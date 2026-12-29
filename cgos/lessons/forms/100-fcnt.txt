@@ -1,0 +1,5 @@
+form: XS_FCNT
+ask: How many ways are there
+ask: to choose 3 people from 5?
+keys: EXE DOWN*4 OK 5 EXE 3 EXE NEXTTAB
+see: 10 ways

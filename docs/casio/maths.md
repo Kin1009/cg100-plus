@@ -77,7 +77,7 @@ These tests ran in the PC simulator:
 
 | test | what it checks | passed |
 |---|---|---|
-| `anytest.py` | every solution against SymPy or mpmath, every message and screen of Simultaneous (Curves) | 152 of 152 |
+| `simanytest.py` | every solution against SymPy or mpmath, every message and screen of Simultaneous (Curves) | 152 of 152 |
 | `v200kinbigtest.py` | random lines and prime factors against Python's own whole numbers and fractions | 7927 of 7927 |
 | `ux8test.py` | TOOLS, SETTINGS and CATALOG while typing | 121 of 121 |
 | `v1solve2test.py` | the types, their search, what it opens, and their answers | 92 of 92 |

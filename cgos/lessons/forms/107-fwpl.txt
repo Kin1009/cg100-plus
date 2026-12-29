@@ -1,0 +1,5 @@
+form: XS_FWPL
+ask: w = 1/z, and z is on |z| = 2.
+ask: Where is w?
+keys: FRAC 1 DOWN 'z RIGHT EXE SHIFT CATALOG "abs EXE 'z RIGHT [=2] EXE NEXTTAB
+see: circle centre 0 radius (1)÷(2)

@@ -16,7 +16,9 @@ CACHE = os.path.join(os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.
 
 
 def inputs(app):
-    for top in ('src', 'assets', 'sim', 'mpy', 'mpy129'):
+    yield os.path.join(app, 'tools/lessoncheck.py')
+    yield os.path.join(app, 'tools/mklessons.py')
+    for top in ('src', 'assets', 'sim', 'mpy', 'mpy129', 'lessons'):
         for folder, sub, names in os.walk(os.path.join(app, top)):
             sub[:] = sorted(d for d in sub if not d.startswith('build') and d != '__pycache__')
             for n in sorted(names):
@@ -24,11 +26,28 @@ def inputs(app):
                     yield os.path.join(folder, n)
 
 
-def key(app):
+def key(app, *more):
     h = hashlib.sha256(b'3')
-    for f in [*inputs(app), OS_IMAGE]:
+    for f in [*inputs(app), *more]:
         h.update(os.path.basename(f).encode() + b'\0' + hashlib.sha256(open(f, 'rb').read()).digest())
     return h.hexdigest()[:32]
+
+
+def sources(app): return key(app)          # (without the OS image: what the simulator is made of)
+
+
+def simulator(app):
+    """build-st's, of the source as it is now: built only if it isn't (whoever calls this has its .lock)"""
+    d = os.path.join(app, 'sim/build-st')
+    of, now = os.path.join(d, 'of'), sources(app)
+    if not (os.path.exists(d + '/sim') and os.path.exists(of) and open(of).read() == now):
+        if os.path.exists(of): os.remove(of)
+        r = subprocess.run([os.path.join(app, 'sim/build.sh')], env=env(SIM_OUT='build-st'), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        if r.returncode:
+            sys.exit('the simulator does not build\n' + r.stdout.decode(errors='replace')[-3000:])
+        with open(of, 'w') as f:
+            f.write(now)
+    return d + '/sim'
 
 
 def wanted(app):
@@ -49,12 +68,12 @@ def run_check(sim, i, **more):
 
 
 def make(app):
-    sim = os.path.join(app, 'sim/build-st/sim')
-    # (it is part of the add-in's build: the same place and as many jobs, ../tools/cgcache.py)
-    place = {k: v for k, v in os.environ.items() if k in ('CG_SLOT', 'CG_CPU', 'SIM_JOBS')}
-    r = subprocess.run([os.path.join(app, 'sim/build.sh')], env=env(SIM_OUT='build-st', **place), stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    sim = simulator(app)
+    # V210SHOW: and every lesson of Show Me gets to the answer it says
+    r = subprocess.run([sys.executable, os.path.join(app, 'tools/lessoncheck.py'), sim], env=env(), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if r.returncode:
-        sys.exit('selftest-sums.py: the simulator does not build\n' + r.stdout.decode(errors='replace')[-3000:])
+        sys.exit('a lesson of Show Me (cgos/lessons/) does not end as it says\n' + r.stdout)
+    print('lessons:', r.stdout.strip())
     checks = wanted(app)
     with concurrent.futures.ThreadPoolExecutor(int(os.environ.get('CG_JOBS', 8))) as ex:
         # (OS 02.00: its HOME has one app less; its fonts are 02.20's, byte for byte: src/osfont.c)
@@ -75,7 +94,7 @@ def main():
         sums = [], []
         if os.path.exists(OS_IMAGE):
             os.makedirs(CACHE, exist_ok=True)
-            kept = os.path.join(CACHE, key(app) + '.json')
+            kept = os.path.join(CACHE, key(app, OS_IMAGE) + '.json')
             os.makedirs(os.path.join(app, 'sim/build-st'), exist_ok=True)
             with open(os.path.join(app, 'sim/build-st/.lock'), 'w') as lock:
                 fcntl.flock(lock, fcntl.LOCK_EX)

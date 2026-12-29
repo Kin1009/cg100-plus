@@ -1,0 +1,6 @@
+form: XS_STAT
+ask: Find the stationary points of
+ask: y = x³ - 3x + 1.
+keys: [x^3-3x+1] EXE NEXTTAB
+see: (1,-1)
+see: (-1,3)

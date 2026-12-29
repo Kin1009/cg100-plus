@@ -244,6 +244,9 @@ static struct { uint32_t mask; char const *module, *words; } const own[] = {
     { PW_STRING, "string", "ascii_letters ascii_lowercase ascii_uppercase capwords() digits punctuation" },
     { PW_STRUCT, "struct", "calcsize() pack(,) unpack(,)" },
     { PW_SYS, "sys", "exit() maxsize path stdout version" },
+    /* V210NUMPY: NumWorks' two */
+    { PW_KANDINSKY, "kandinsky", "color(,,) draw_string(,,) fill_rect(,,,,) get_pixel(,) set_pixel(,,)" },
+    { PW_ION, "ion", "KEY_BACK KEY_DOWN KEY_EXE KEY_LEFT KEY_OK KEY_RIGHT KEY_UP keydown()" },
 };
 static int words_n(void);
 static bool rom_word(int i, py_word_t *w);

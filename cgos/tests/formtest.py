@@ -244,7 +244,7 @@ def screen(keys, vanilla=False):
 
 exe = scratch.DIR + '/formtest-%d' % os.getpid()
 subprocess.check_call(['gcc', '-O1', '-g', '-fsanitize=address,undefined', '-DXF_HOST', '-I', SRC, '-o', exe,
-                       HERE + '/formtest.c', SRC + '/x_formula.c', SRC + '/distmath.c'] + [SRC + '/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')] + ['-lm'])
+                       HERE + '/formtest.c', SRC + '/x_formula.c', SRC + '/distmath.c'] + [SRC + '/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_steps.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')] + ['-lm'])
 run = subprocess.run([exe] + (['-v'] if VERBOSE else []), capture_output=True, text=True, errors='replace')
 os.remove(exe)
 print(run.stdout + run.stderr, end='')

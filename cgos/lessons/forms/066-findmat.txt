@@ -1,0 +1,5 @@
+form: XS_FINDMAT
+ask: M has rows 1, 1 and 0, 1. Prove that its
+ask: nth power has rows 1, n and 0, 1.
+keys: [1,1] EXE [0,1] EXE EXE [1,n] EXE [0,1] EXE NEXTTAB
+see: Proved

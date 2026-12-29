@@ -10,24 +10,28 @@ file(GLOB CGOS_MPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy/*.c" "${CM
 # PY129: ... and the one of the + (mpy129/: MicroPython 1.29, MIT); mpy129/rename.h keeps their names apart
 file(GLOB CGOS_MPY129 CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/py/*.c"
   "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/extmod/*.c" "${CMAKE_CURRENT_SOURCE_DIR}/mpy129/shared/*/*.c")
-set(CGOS_PYPLUS pyplus=mpy129/*.c.obj)      # (LATE, below)
-list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
+set(CGOS_PYPLUS pyplus=mpy129/*.c.obj,mpy/py/formatfloat.c.obj)      # (LATE, below: in front of python, for it prints decimals with that one's file)
+# V210NUMPY: numpy for the + 's Python, written with its interpreter's own calls
+file(GLOB CGOS_NUMPY CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/numpy/*.c")
+list(APPEND CGOS_SOURCES ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 cg100_addin(TARGET cgos FILE "CGOS.g3a" NAME "CG100+" ROM 3 ROM_K 2020
   ICON_UNS assets/icon-uns.png ICON_SEL assets/icon-sel.png
-  # V110FIN, V110G3D: the text of these files, and of every file that is link-time optimised (all but a few, below), is
-  # kept deflated and unpacked before main() (src/coldstr.c, a constructor): nothing of theirs may run before that
-  # (tests/v1fintest.py 7. checks it)
-  COLD conic.c help.c settings.c homesearch.c DEFLATE tools/deflate.py
+  # (V210PACK: no COLD files, whose text is deflated by itself: build.sh packs all of the add-in, cgos/stub/README.md)
+  DEFLATE tools/deflate.py
   # all the constants of these files, tables too, deflated: each pack is unpacked the first time its app (or for the
   # science forms, HOME's search too) is opened (src/coldstr.h)
-  LATE sci=src/sci.c.obj,src/sci_mr.c.obj bio=src/sci_bio.c.obj chem=src/sci_chem.c.obj phys=src/sci_phys.c.obj gcse=src/sci_gcse.c.obj solve=src/x_solve.c.obj,src/x_fbase.c.obj,src/x_fdrv.c.obj,src/x_eqx.c.obj,src/question.c.obj,src/qpics.c.obj,src/cas_any.c.obj,src/x_alg.c.obj,src/x_mech.c.obj furth=src/x_furth.c.obj catalog=src/catalog.c.obj formula=src/x_formula.c.obj,src/x_freebody.c.obj cas=src/cas.c.obj,src/cas_alg.c.obj,src/cas_cmd.c.obj,src/cas_eqw.c.obj,src/cas_ineq.c.obj,src/cas_int.c.obj,src/cas_lines.c.obj,src/cas_ode.c.obj,src/cas_series.c.obj,src/cas_show.c.obj,src/cas_sim.c.obj,src/cas_tools.c.obj,src/cas_trig.c.obj,src/cas_wk1.c.obj,src/giac_fb.c.obj,src/shortcall.c.obj qbig=src/qpics_big.c.obj,src/logos_q.c.obj notes=src/x_statnotes.c.obj cs=src/cs.c.obj,src/cs_*.c.obj,src/x_basen.c.obj disc=src/dm.c.obj,src/dm_*.c.obj test=src/selftest.c.obj apps=src/geom.c.obj,src/fin.c.obj,src/finmath.c.obj,src/fin_work.c.obj,src/fin_art.c.obj,src/cards.c.obj probsim=src/probsim.c.obj,src/probsim_anim_data.c.obj docs=src/doc.c.obj,src/doc_text.c.obj,src/doc_calc.c.obj,src/doc_cas.c.obj,src/backpick.c.obj casapp=src/cw_*.c.obj python=mpy/*.c.obj ${CGOS_PYPLUS} nview=src/nfig.c.obj,src/notes.c.obj vn=src/vnsch.c.obj
+  LATE ${CGOS_PYPLUS} sci=src/sci.c.obj,src/sci_mr.c.obj bio=src/sci_bio.c.obj chem=src/sci_chem.c.obj phys=src/sci_phys.c.obj gcse=src/sci_gcse.c.obj solve=src/x_solve.c.obj,src/qpics.c.obj,src/x_fbase.c.obj,src/x_fdrv.c.obj,src/x_eqx.c.obj,src/question.c.obj,src/x_usual.c.obj,src/x_alg.c.obj,src/x_mech.c.obj furth=src/x_furth.c.obj catalog=src/catalog.c.obj formula=src/x_formula.c.obj,src/x_freebody.c.obj check=src/chk.c.obj cas=src/cas.c.obj,src/cas_alg.c.obj,src/cas_any.c.obj,src/cas_cmd.c.obj,src/cas_eqw.c.obj,src/cas_ineq.c.obj,src/cas_int.c.obj,src/cas_lines.c.obj,src/cas_ode.c.obj,src/cas_series.c.obj,src/cas_show.c.obj,src/cas_sim.c.obj,src/cas_steps.c.obj,src/cas_why.c.obj,src/cas_tools.c.obj,src/cas_trig.c.obj,src/cas_wk1.c.obj,src/giac_fb.c.obj,src/shortcall.c.obj notes=src/x_statnotes.c.obj cs=src/cs.c.obj,src/cs_*.c.obj,src/x_basen.c.obj disc=src/dm.c.obj,src/dm_*.c.obj diff=src/de.c.obj,src/de_*.c.obj test=src/selftest.c.obj pract=src/practise.c.obj show=src/showme.c.obj apps=src/geom.c.obj,src/fin.c.obj,src/finmath.c.obj,src/fin_work.c.obj,src/fin_art.c.obj,src/cards.c.obj docs=src/doc.c.obj,src/doc_text.c.obj,src/doc_calc.c.obj,src/doc_cas.c.obj,src/backpick.c.obj casapp=src/cw_*.c.obj nview=src/nfig.c.obj,src/notes.c.obj,src/notepage.c.obj python=mpy/*.c.obj numpy=numpy/*.c.obj units=src/units.c.obj graph=src/gt_graph.c.obj,src/gt_sketch.c.obj,src/gt_func.c.obj,src/gt_table.c.obj,src/gt_exact.c.obj,src/gt_setup.c.obj,src/dyna.c.obj,src/recur_graph.c.obj solid=src/g3d.c.obj,src/g3d_draw.c.obj,src/g3d_points.c.obj,src/g3d_graph.c.obj,src/g3d_art.c.obj,src/conic_graph.c.obj stat=src/stat.c.obj,src/dist.c.obj,src/stattests.c.obj,src/recur.c.obj,src/statdist.c.obj sheet=src/sheet.c.obj,src/csvio.c.obj,src/matrix_ui.c.obj data=src/cudb_img.c.obj,src/db_assets.c.obj,src/dblearn.c.obj,src/dbtable.c.obj,src/dbconst.c.obj,src/database.c.obj prob=src/probsim.c.obj,src/probsim_anim_data.c.obj,src/probsim_rng.c.obj,src/equation.c.obj,src/solver.c.obj,src/numineq.c.obj qbig=src/qpics_big.c.obj,src/logos_q.c.obj vn=src/vnsch.c.obj
+
   # this one in memory of the heap; the others, that are no part, in static RAM (512 KiB for all: tests/latetest.py looks)
   HEAP catalog
   # (mpy/switch.S is not in one: both interpreters go through it)
   # and these, code and all, are files of their own, read when they are opened (docs/ARCHITECTURE.md, src/parts.h)
-  PARTS .CGPYTHON.CGP=python,pyplus .CGMATHS.CGP=solve,formula,cas,qbig .CGFURTH.CGP=furth .CGBIO.CGP=bio .CGCHEM.CGP=chem .CGPHYS.CGP=phys .CGGCSE.CGP=gcse .CGCS.CGP=cs .CGDISC.CGP=disc .CGAPPS.CGP=apps .CGPROB.CGP=probsim .CGTEST.CGP=test .CGDOCS.CGP=docs .CGCAS.CGP=casapp .CGNOTES.CGP=nview .CGVN.CGP=vn
+  PARTS .CGFORMS.CGP=sci .CGPYTHON.CGP=pyplus .CGPY194.CGP=python .CGNUMPY.CGP=numpy .CGMATHS.CGP=solve,formula,cas,check,qbig .CGFURTH.CGP=furth .CGBIO.CGP=bio .CGCHEM.CGP=chem .CGPHYS.CGP=phys .CGGCSE.CGP=gcse .CGCS.CGP=cs .CGDISC.CGP=disc .CGAPPS.CGP=apps .CGUNITS.CGP=units .CGDIFF.CGP=diff .CGTEST.CGP=test .CGPRACT.CGP=pract .CGSHOW.CGP=show .CGDOCS.CGP=docs .CGCAS.CGP=casapp .CGNOTES.CGP=nview .CGCASIO.CGP=graph,solid,stat,sheet,data,prob .CGVN.CGP=vn
+
   PARTS_NOTE parts-info.json
-  PART_TABLES sci_chem sci_bio sci_phys sci_gcse xf_forms
+  PART_INSIDE numpy=pyplus
+  # (SU_... and the forms that several subjects have: the engine's, that the subjects' tables point to; only its own code reads those)
+  PART_TABLES sci_chem sci_bio sci_phys sci_gcse xf_forms SU_MASS SU_KG SU_VOL SU_VOLCM SU_M3 SU_CONC SU_GDM SU_PRES SU_TEMP SU_ENERGY SU_KJ SU_TIME SU_LEN SU_MOL SU_DENS SU_PC SU_KJMOL SU_VOLT SU_HZ SU_SPEED sci_rf_f sci_rf_e sci_unc_f sci_unc_e
   SOURCES ${CGOS_SOURCES})
 # THEME1: the active theme's palette goes on the way to the display (src/theme.c)
 target_link_options(cgos PRIVATE -Wl,--wrap=dupdate -Wl,--wrap=cg_update_rect)
@@ -41,6 +45,7 @@ foreach(f eq ne lt le gt ge)
   target_link_options(cgos PRIVATE -Wl,--wrap=__${f}df2)
 endforeach()
 set_source_files_properties(${CGOS_MPY} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy;-DNDEBUG;-w;-fno-merge-constants")
+set_source_files_properties(${CGOS_NUMPY} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy129;-DNDEBUG;-w;-fno-merge-constants;-fno-rename-registers;-fno-schedule-insns2")
 if(CGOS_MPY129)
   set_source_files_properties(${CGOS_MPY129} PROPERTIES COMPILE_OPTIONS "-I${CMAKE_CURRENT_SOURCE_DIR}/mpy129;-DNDEBUG;-w;-fno-merge-constants")
   foreach(f vm gc map mpz runtime obj objfun)      # PY129: what every step of a script goes through, for speed
@@ -49,21 +54,21 @@ if(CGOS_MPY129)
 endif()
 # A small build loads faster and leaves the heap more (the core's limit: ROM_K above, a file of 2 MiB). Measured (V101GEOM3, V110G3D) on all of CG100+ at -Os: the passes switched off here
 # cost code on the SH-4, renaming registers saves some, and link-time optimisation saves 30 KB more (-flto=auto: 9 s a
-# build) and has all the text deflated (105 KB more). The flags must be the same in every file, or nothing is inlined
+# build). The flags must be the same in every file, or nothing is inlined
 # from one to another. Left as they were: what draws or inflates against the clock (3D Graph's picture, My files'
 # pictures, the theme's rows, the power-off effects), and from link-time optimisation the --wrap'd calls above (theme, elog, boot, keywait),
-# what runs before the text is unpacked (main, coldstr, inflate) and rigcfg (its id is patched in the file).
+# main, coldstr, inflate, and rigcfg (its id is patched in the file).
 # And the LATE files (x_formula, x_freebody, x_solve and its x_f..., x_eqx, x_alg, x_mech, x_statnotes, the science forms): unpacking theirs at the start made that longer (V110FMPURE:
 # the Further types' text: 25 ms)
 # V110FMMECH: and catalog, the search's text: with it a key pressed at once after a long off was heard 20 ms later (v200snaptest)
 # V110PYTHON: not the interpreter (mpy/): it keeps its own flags, and its stack switch is no code to move about
 set(CGOS_OWN ${CGOS_SOURCES})
-list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
+list(REMOVE_ITEM CGOS_OWN ${CGOS_MPY} ${CGOS_MPY129} ${CGOS_NUMPY} "${CMAKE_CURRENT_SOURCE_DIR}/mpy/switch.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/unlz.S" "${CMAKE_CURRENT_SOURCE_DIR}/src/softdf.S")
 foreach(f ${CGOS_OWN})
   get_filename_component(n "${f}" NAME_WE)
   if(NOT n MATCHES "^(g3d_draw|cudb_img|fxdraw|theme|inflate|keywait|boot)$")
     set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-move-loop-invariants -fno-tree-loop-im -fno-tree-dominator-opts -fno-caller-saves -fmerge-all-constants -fno-tree-sra -fno-reorder-blocks -fno-tree-pre -frename-registers -fno-tree-forwprop -fno-optimize-sibling-calls)
-    if(n MATCHES "^(sci.*|x_formula|x_freebody|x_solve|x_fbase|x_fdrv|x_furth|x_eqx|question|qpics|cas_any|x_alg|x_mech|x_statnotes|qpics_big|logos_q|catalog|cs|cs_.*|x_basen|dm|dm_.*|geom|fin|finmath|fin_work|fin_art|cards|probsim|probsim_anim_data|doc|doc_.*|cw_.*|backpick|nfig|notes|selftest|vnsch)$")          # (LATE, above)
+    if(n MATCHES "^(sci|sci_(mr|chem|bio|phys|gcse)|x_formula|x_freebody|x_solve|x_fbase|x_fdrv|x_furth|x_eqx|x_usual|x_alg|x_mech|qpics|x_statnotes|catalog|cs|cs_.*|x_basen|dm|dm_.*|geom|fin|finmath|fin_work|fin_art|cards|doc|doc_.*|cw_.*|de|de_.*|units|nfig|notes|notepage|selftest|practise|showme|question|qpics_big|logos_q|backpick|vnsch)$")          # (LATE, above)
       set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants -fno-guess-branch-probability)
       if(NOT n MATCHES "^(x_formula|sci_chem|sci_bio|sci_phys)$")          # (1 KB less; x_formula: 0.1 KB more; the others: LATE_CODE, below)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-tree-fre)
@@ -74,7 +79,7 @@ foreach(f ${CGOS_OWN})
       if(NOT n MATCHES "^(x_freebody|catalog)$")  # (forms: 13 KB less; what they reckon with is in the cas, eval and distmath files)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-inline-small-functions)
       endif()
-      if(n MATCHES "^(x_solve|x_fbase|x_fdrv|x_furth|x_eqx|question|cas_any|x_mech|catalog)$")
+      if(n MATCHES "^(x_solve|x_fbase|x_fdrv|x_furth|x_eqx|x_usual|question|x_mech|catalog)$")
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-tree-sink -fno-tree-copy-prop)
       endif()
       if(n STREQUAL "x_alg")
@@ -85,12 +90,17 @@ foreach(f ${CGOS_OWN})
       endif()
       # V200SIZE: parts are packed, and code whose registers and order are not shuffled packs 10 to 14 % smaller for 0.4 % more of it. Forms:
       # both; Geometry and Financial, which draw while a key is held, and the symbolic maths (below) keep the order, which is there for speed
-      if(n MATCHES "^(x_formula|x_freebody|x_solve|x_eqx|question|qpics|cas_any|x_alg|x_mech|cs|cs_.*|x_basen|dm|dm_.*|backpick|probsim|probsim_anim_data|doc|doc_.*|cw_.*|selftest)$")
-        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-rename-registers -fno-schedule-insns2)
-      elseif(n MATCHES "^(geom|fin|finmath|fin_work|fin_art|cards)$")
+      if(n MATCHES "^(sci|sci_mr|x_formula|x_freebody|x_solve|x_fbase|x_fdrv|x_furth|qpics|x_eqx|x_usual|x_alg|x_mech|x_statnotes|cs|cs_.*|x_basen|dm|dm_.*|doc|doc_.*|cw_.*|units|nfig|notes|notepage|selftest|practise|showme|question|backpick)$")
+        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-rename-registers -fno-schedule-insns2 -fno-delayed-branch -fno-tree-tail-merge)
+      elseif(n MATCHES "^(geom|fin|finmath|fin_work|fin_art|cards|de|de_.*)$")
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-rename-registers)
       endif()
-    elseif(n MATCHES "^(shortcall|giac_fb|cas(_[a-z0-9]*)?)$" AND NOT n STREQUAL "cas_core")         # (the symbolic maths, a part)
+    elseif(n MATCHES "^(gt_graph|gt_sketch|gt_func|gt_table|gt_exact|gt_setup|dyna|recur_graph|g3d|g3d_draw|g3d_points|g3d_graph|g3d_art|conic_graph|stat|dist|stattests|recur|statdist|sheet|csvio|matrix_ui|cudb_img|db_assets|dblearn|dbtable|dbconst|database|probsim|probsim_anim_data|probsim_rng|equation|solver|numineq)$")          # (CGCASIO.CGP: Casio's apps. V210PACK)
+      set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants -fno-rename-registers -fno-guess-branch-probability)
+      if(NOT n MATCHES "^(g3d.*|gt_graph|gt_func|dyna|recur_graph|conic_graph|probsim|cudb_img)$")      # (not what draws while a key is held)
+        set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-schedule-insns2)
+      endif()
+    elseif(n MATCHES "^(shortcall|giac_fb|chk|cas(_[a-z0-9]*)?)$" AND NOT n STREQUAL "cas_core")         # (the symbolic maths, a part)
       set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -fno-merge-constants -fno-rename-registers)
       if(n STREQUAL "cas")          # (what all of it goes through, for speed)
         set_property(SOURCE "${f}" APPEND PROPERTY COMPILE_OPTIONS -O2)

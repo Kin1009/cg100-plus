@@ -100,7 +100,7 @@ for r in ('Licence', 'Contributors', 'Exact Maths'): check('Version > TOOLS has 
 LINK = [r for r in walk('ALPHA 8') if r in ('USB Flash', 'OS Update', 'Screen Receiver (Beta)', 'When plugged in')]     # (not the small line under each)
 check('Link: its rows', len(LINK) == 4, LINK)
 for r in LINK: jobs.append((ALIAS.get(r, r), 'Link', r))
-OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects'}     # these rows' own pages, at once
+OWN = {'Welcome Tour': 'Welcome to CG100+', 'My Subjects': 'My Subjects', 'Shortcut Keys': 'Shortcut Keys'}     # these rows' own pages, at once
 def one(job):
     word, page, row = job
     ks = typed(word.replace('-', ' ').replace(' & ', ' '))
@@ -129,7 +129,7 @@ check("nothing lit is cleared by OK OK: INITIALIZE ALL's second OK asks", 'KEY O
 # 2. maths words --------------------------------------------------------------------------------------
 KEEP = """integral=integrate() derivative=diff() tangent=Tangent and Normal normal=Normal binomial=Binomial poisson=Poisson Cumulative Dist power=Binomial powers=Binomial
 index=Answer Form log=logcombine() expansion=Binomial quadratic=quadtp() cubic=solve() polynomial=Polynomial simultaneous=Simultaneous equation=Equation root=Sign Change
-iteration=Fixed-Point Iteration newton=Newton-Raphson trapezium=Trapezium Rule area=Area vector=Vectors: Points A, B, C circle=Circle: Centre, Radius, Points angle=Angle(,)
+iteration=Fixed-Point Iteration newton=Newton-Raphson trapezium=Trapezium Rule area=Area Between vector=Vectors: Points A, B, C circle=Circle: Centre, Radius, Points angle=Angle(,)
 radian=Angle sector=Arc and Sector cosine=cosrule() triangle=Triangle: Sine, Cosine Rule proof=Proof, Counter Example sequence=Sequence Behaviour series=Geometric Series
 arithmetic=Arithmetic Series limit=limit() distribution=Distribution mean=Mean, SD, quartiles histogram=Histogram: frequency density outlier=Mean, SD, Outliers, Compare
 regression=Regression hypothesis=Binomial Hypothesis Test critical=binomtest() suvat=Constant Acceleration speed=Speed of light light=Speed of light friction=Forces on a Slope, or Flat

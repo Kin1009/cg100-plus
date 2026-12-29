@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 work = tempfile.mkdtemp(prefix='sertest'); atexit.register(shutil.rmtree, work, True)      # a folder a run: worktrees test side by side
 exe = work + '/sertest'
 subprocess.check_call(['gcc', '-O1', '-g', '-fsanitize=address,undefined', '-I', HERE + '/../src', '-o', exe, HERE + '/castest.c']
-                      + [HERE + '/../src/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')] + ['-lm'])
+                      + [HERE + '/../src/' + f for f in ('cas.c', 'cas_alg.c', 'cas_int.c', 'cas_trig.c', 'cas_ineq.c', 'cas_sim.c', 'cas_steps.c', 'cas_series.c', 'cas_ode.c', 'cas_tools.c')] + ['-lm'])
 cases = [l.strip() for l in open(HERE + '/sertest_cases.txt') if l.strip()]
 got = subprocess.run([exe], input=''.join('series %s\n' % c for c in cases), capture_output=True, text=True).stdout.splitlines()
 exp_path = HERE + '/sertest_expected.txt'

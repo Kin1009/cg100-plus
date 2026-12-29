@@ -1,0 +1,4 @@
+form: XS_PARTS
+ask: Find the integral of x sin x.
+keys: [xsinx)] EXE NEXTTAB
+see: -xcos(x)+sin(x)+C

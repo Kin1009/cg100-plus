@@ -4,6 +4,7 @@
    Each logs its Working lines. */
 #include "gcse_on.h"
 #include "cas.h"
+#include "cas_steps.h"
 #include <math.h>
 #include <stddef.h>
 #include <string.h>
@@ -4027,6 +4028,7 @@ cx cas_mdet(cx m)
     int n = as_square(m, e);
     if(!n) return 0;
     if(n == 3) cas_work("Expand along the top row", 0);
+    cas_steps_det(e, n);
     cx d = cas_simplify(det_of(e, n));
     cas_work("det=", d);
     int u = -1;
@@ -4040,7 +4042,7 @@ cx cas_mdet(cx m)
         }
         cas_error = e0;
     }
-    else cas_work(c_is(d, 0) ? "det=0: singular, no inverse" : "det\xe6\x93" "0: it has an inverse", 0);
+    else cas_work(c_is(d, 0) ? "det=0: singular, no inverse" : "det\x11" "0: it has an inverse", 0);
     return d;
 }
 
@@ -4050,6 +4052,8 @@ cx cas_minv(cx m)
     cx e[16];
     int n = as_square(m, e);
     if(n < 2 || n > 3) return 0;
+    if(n == 3) cas_work("Expand along the top row", 0);
+    cas_steps_det(e, n);
     cx d = cas_simplify(det_of(e, n));
     cas_work("det=", d);
     if(c_is(d, 0)) { cas_work("det=0: singular, no inverse", 0); cas_error = CAS_MATH; return 0; }
@@ -4067,7 +4071,7 @@ cx cas_minv(cx m)
         }
         rows[i] = c_list(row, n);
     }
-    cas_work("Inverse = (1/det) \xa9 adjugate (cofactors, transposed)", 0);
+    cas_steps_inv(e, n);
     return c_list(rows, n);
 }
 

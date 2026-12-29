@@ -1,0 +1,4 @@
+form: XS_FZEQ
+ask: Solve z³ = 8.
+keys: [z^3=8] EXE NEXTTAB
+see: -1+√(3)i

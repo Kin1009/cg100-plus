@@ -5,7 +5,7 @@
 
 #include <stdbool.h>
 
-#define XQ_NTYPES 7         /* Trig Solve, Simultaneous (Curves), Circle, Numerical Methods, Lines and Points (NOV2FIX3), Area (NOV3FIX3), Differential Equation */
+#define XQ_NTYPES 7         /* Trig Solve, Simultaneous (Any), Circle, Numerical Methods, Lines and Points (NOV2FIX3), Area (NOV3FIX3), Differential Equation */
 
 char const *xq_type_name(int k);
 /* the type's picture at the right of its row (x, y: the row's corner) */
@@ -38,8 +38,8 @@ bool xq_dist_tool(int k, double p, void (*behind)(void));
 #include "math2d.h"
 bool xq_calc(int tool, expr_t **paste, void (*behind)(void));
 bool xq_calc_form(int tool, int item, expr_t **paste);
-bool xq_area_form(void);                /* NOV3FIX3: Equation > Area (search: area, shaded, region, enclosed) */
-bool xq_trig_form(void);                /* NOV3FIX1: Equation > Trig Solve (search: solve, trig, interval, sin ...) */
+bool xq_trig_with(struct expr const *e);     /* V210FIND: the same with its equation in it */
+bool xq_check(struct expr const *l1, struct expr const *l2);     /* V210CHECK: Check My Working, with these lines in it (NULL: none) */
 bool xq_lines_form(void);               /* NOV2FIX3: Equation > Lines and Points (search: closest, midpoint ...) */
 bool xq_num_form(int r);                /* NOV0FIX2: Sign Change, Newton-Raphson, Fixed-Point, Trapezium (search by topic) */     /* PFIX4: one form, no popup (search by topic) */
 /* Calculate in a+bi > TOOLS > Complex Series (Geometric, With nCr); *paste as xq_calc's */
@@ -56,6 +56,7 @@ bool xq_solve(void (*behind)(void));
 bool xq_solve_from(int t, void (*behind)(void));   /* ... with type t lit */
 bool xq_solve_form(int t);
 bool xq_solve_at(int t, void (*behind)(void));     /* V1SOLVE2: one type, from HOME's search */
+bool xq_solve_filled(int t, int choice, expr_t **e, int n);     /* V210DE: ... with its first list at choice and its fields filled (e[]: taken over) */
 bool xq_solve_only(int t);     /* V110SEARCH: the type's setup, no types list after it */
 char const *xq_solve_name(int t);
 char const *xq_solve_title(int t);          /* V200KINBIG: the shorter one, over its form */

@@ -3,7 +3,7 @@
 Graph&Table (src/x_eqx.c, HOMES4):
   Calculate > TOOLS > Integration Methods (By Substitution, By Parts, Match a Form,
   Mean Value, RMS Value), Expansions (Binomial with its Term in x^k, Maclaurin, From Known
-  Results), R Form, Show That (Show That, Identity Check); in a+bi > Complex Series
+  Results), Check My Working, R Form, Show That; in a+bi > Complex Series
   (Geometric, With nCr); OK on a Result puts the answer in the Calculate line.
   Recursion > TOOLS > Series Sum, Induction. Statistics > Calc > TOOLS > Linearise
   a Model. Graph&Table: Function tab > TOOLS > Transformation (y= row), Cartesian /
@@ -35,6 +35,7 @@ TI = 'TOOLS DOWN DOWN DOWN DOWN EXE '         # Calculate > TOOLS > Integration 
 TE = 'TOOLS DOWN DOWN DOWN DOWN DOWN EXE '    # ... Expansions
 TR = 'TOOLS UP UP EXE '                            # ... R Form
 TS = 'TOOLS UP EXE '                               # ... Show That
+CK = 'TOOLS UP UP UP EXE '                         # ... Check My Working (V210CHECK: it took Identity Check's place)
 CPL = 'SETTINGS 2 2 BACK '                         # Complex Mode a+bi
 TC = CPL + 'TOOLS UP EXE '                         # ... Complex Series
 K, N, R, A = 'ALPHA LPAR ', 'ALPHA 8 ', 'ALPHA 6 ', 'ALPHA XTT '
@@ -53,8 +54,8 @@ MAC = TE + 'DOWN EXE SIN 3 XTT RPAR EXE '
 KNOWN = TE + 'UP EXE SHIFT EXP 1 PLUS 2 XTT RPAR EXE '
 KNOWNE = TE + 'UP EXE SQRT 1 PLUS XTT RIGHT EXE DOWN 0 DOT 0 2 EXE '
 RF = TR + '3 EXE 4 EXE '
-SHOW = TS + 'EXE FRAC SIN 2 XTT RPAR DOWN 1 PLUS COS 2 XTT RPAR RIGHT EXE TAN XTT RPAR EXE '
-IDENT = TS + 'DOWN EXE SIN XTT RPAR SQUARE PLUS COS XTT RPAR SQUARE EXE 1 EXE '
+SHOW = TS + 'FRAC SIN 2 XTT RPAR DOWN 1 PLUS COS 2 XTT RPAR RIGHT EXE TAN XTT RPAR EXE '
+IDENT = CK + 'SIN XTT RPAR SQUARE PLUS COS XTT RPAR SQUARE EXE 1 EXE '
 CIS = TC + 'EXE LPAR 1 FRAC 2 RIGHT RPAR POW ' + K + 'RIGHT COS ' + K + 'XTT RPAR EXE '
 CISB = TC + 'DOWN EXE COS ' + K + 'XTT RPAR EXE ' + N + 'EXE '
 SUMS = 'TOOLS 2 ' + R + 'SQUARE EXE DOWN ' + N + 'EXE '
@@ -129,15 +130,15 @@ SCREENS = [
     ('r form R sin(x+a), FORMAT, down', RF + 'NEXTTAB FORMAT DOWN', C),
     ('r form R cos(x-a)', RF + 'OK DOWN DOWN DOWN DOWN EXE NEXTTAB', C),     # UX7: Best fit is the first form
     ('r form working', RF + 'NEXTTAB TOOLS EXE', C),
-    ('show that popup', TS, C),
-    ('show that setup', TS + 'EXE', C),
-    ('show that descriptions', TS + 'EXE TOOLS EXE', C),
+    ('show that setup', TS, C),
+    ('show that descriptions', TS + 'TOOLS EXE', C),
     ('show that shown', SHOW + 'NEXTTAB', C),
     ('show that shown, down', SHOW + 'NEXTTAB DOWN DOWN DOWN', C),
-    ('show that not equal', TS + 'EXE XTT SQUARE PLUS 2 XTT EXE XTT LPAR XTT PLUS 3 RPAR EXE NEXTTAB', C),
-    ('identity check setup', TS + 'DOWN EXE', C),
-    ('identity check identity', IDENT + 'NEXTTAB', C),
-    ('identity check working', IDENT + 'NEXTTAB TOOLS EXE', C),
+    ('show that not equal', TS + 'XTT SQUARE PLUS 2 XTT EXE XTT LPAR XTT PLUS 3 RPAR EXE NEXTTAB', C),
+    ('check my working setup', CK, C),
+    ('check my working, an identity', IDENT + 'NEXTTAB', C),
+    ('check my working, a lost root', CK + 'XTT SQUARE SHIFT LPAR 5 XTT EXE XTT SHIFT LPAR 5 EXE NEXTTAB', C),
+    ('check my working, a sign', CK + '3 MINUS LPAR XTT MINUS 2 RPAR EXE 3 MINUS XTT MINUS 2 EXE NEXTTAB', C),
     ('ok pastes the expansion', BIN + 'NEXTTAB OK', C),
     ('ok pastes the decimal', SUBD + 'NEXTTAB FORMAT OK', C),
     ('a+bi tools', CPL + 'TOOLS UP', C),
@@ -190,7 +191,7 @@ SCREENS = [
     ('dy/dx result', PAR + 'TOOLS 9 NEXTTAB', GT),
 ]
 TEXTS = {
-    'calculate tools, down': ['Expansions', 'Solve a Question', 'R Form', 'Show That', 'Integration Methods'],     # (V200ONB: Help is a setting, off) V1SOLVE: Solve a Question after Expansions
+    'calculate tools, down': ['Solve a Question', 'Units', 'Check My Working', 'R Form', 'Show That'],     # (V200ONB: Help is a setting, off) V1SOLVE: Solve a Question after Expansions
     'integration methods popup': ['By Substitution', 'By Parts', 'Match a Form', 'Mean Value', 'RMS Value'],
     'by substitution setup': ['f(x)=', 'u=', 'Limits (empty: none)', 'From=', 'To='],
     'by substitution descriptions': ['f(x): what to integrate,', 'u: the substitution, in x,'],
@@ -215,11 +216,13 @@ TEXTS = {
     'r form setup': ['a sin x+b cos x', 'a=', 'b=', 'Form:'],
     'r form choice': ['R sin(x-\\xe6@)', 'R cos(x+\\xe6@)', 'R cos(x-\\xe6@)'],
     'r form working': ['Working: R Form'],
-    'show that popup': ['Show That', 'Identity Check'],
     'show that setup': ['Start:', 'Target:'],
     'show that shown': ['Start:'],
     'show that not equal': ['True only for some x', 'Solution: x=0'],     # NOV1FIX3: not an identity: solved as an equation
-    'identity check setup': ['Left side:', 'Right side:'],
+    'check my working setup': ['Line 1:', 'Line 2:', 'Line 2 is:'],
+    'check my working, an identity': ['The same for every x'],
+    'check my working, a lost root': ['is lost: it fits only line 1', 'Divided by x, but x can be 0'],
+    'check my working, a sign': ['A sign: '],
     'a+bi tools': ['Complex Series', 'Show That'],
     'complex series popup': ['Geometric', 'With nCr'],
     'complex series setup': ['Term=', 'From k=', 'To k='],

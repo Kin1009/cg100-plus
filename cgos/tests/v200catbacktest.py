@@ -10,6 +10,8 @@ CG100+ as it is built for the calculator, in the emulator at the calculator's sp
 5. roll     keys typed one over the other, down to 20 ms apart: each one once, in their order
 6. sleep    the next key at every ms round the moment the calculator goes to sleep: seen at once, not when the sleep is over
 7. held     a key held: 500 ms, then 50 ms; none after it is let go
+8. gap      a key that goes down between the look at the keys and the sleep after it, at every 2 us: taken at once, not a tick later
+            (V210LAND: it was taken for one held on: 16 ms late, about one key in a thousand)
     python3 tests/v200catbacktest.py [-v] [part ...]
 Not published: it needs the emulator and the OS image. CG_V200ANIM_WORK: its folder. Prints 'passed N of M'."""
 import scratch
@@ -20,7 +22,7 @@ from PIL import Image
 os.environ.setdefault('CG_V200ANIM_WORK', os.path.join(scratch.DIR, 'v200catback'))
 import v200animemu as A
 V = '-v' in sys.argv
-PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['catalog', 'search', 'screens', 'slow', 'roll', 'sleep', 'held']
+PARTS = [a for a in sys.argv[1:] if a[0] != '-'] or ['catalog', 'search', 'screens', 'slow', 'roll', 'sleep', 'held', 'gap']
 passed = total = 0
 MS = 50
 
@@ -167,5 +169,20 @@ if 'held' in PARTS:
         t = [a for a, _ in keys_of(o.split('\nt0')[-1])]
         check('held %s, %d ms' % (name, ms), len(t) in want and max(t) <= ms + 20, '%d keys, the first repeat after %s ms, the last at %s' % (len(t), t[1:2], t[-1:]))
         if V: print('     %d keys' % len(t))
+
+if 'gap' in PARTS:
+    pre = ['load=' + state(), 'press=1', 'wait=900', 'press=1', 'wait=900', 'sliceus=50', 'bpt=%s:400' % FILTER]
+    scan = '%x' % A.sym('keys_update')
+    o = A.drv(*pre, 'bpt=%s:4000' % scan, 'down=4', 'wait=100', 'up=4', 'wait=60', 'sliceus=5', 't0', 'wait=40').split('\nt0')[-1]
+    at = [t for _, t in A.hits(o, scan)]
+    def gap(us):
+        o = A.drv(*pre, 'down=4', 'wait=100', 'up=4', 'wait=60', 'waitus=%d' % us, 'sliceus=5', 't0', 'down=5', 'wait=60', 'up=5', 'wait=60')
+        t = [t for t, k in keys_of(o.split('\nt0')[-1]) if k == CODE['5']]
+        return t[0] if t else 99
+    check('gap two looks at the keys, a tick apart', len(at) > 1 and 15 < at[1] - at[0] < 17, at)
+    offs = range(int(at[1] * 1000) - 40, int(at[1] * 1000) + 100, 2) if len(at) > 1 else []
+    r = list(zip(offs, pool.map(gap, offs))) or [(0, 99)]
+    check('gap a key at every 2 us round the second one: none later than 1 ms', max(t for _, t in r) < 1, [x for x in r if x[1] >= 1])
+    if V: print('     the longest %.2f ms' % max(t for _, t in r))
 
 print('passed %d of %d' % (passed, total))

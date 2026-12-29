@@ -1,0 +1,5 @@
+form: XS_FDIR
+ask: Find the direction cosines
+ask: of (2, -1, 2).
+keys: [2,-1,2] EXE NEXTTAB
+see: (2)÷(3)

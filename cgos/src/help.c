@@ -5,6 +5,7 @@
    Reached from Calculate's and HOME's TOOLS, SHIFT TOOLS in Calculate, System > CG100+ and the search.
    In a part: UP / DOWN a row, PGUP / PGDOWN a page, LEFT / RIGHT the part before / after. */
 #include "os.h"
+#include "topbar.h"
 #include "lang.h"
 #include "osfont.h"
 #include "catalog.h"
@@ -129,9 +130,18 @@ static char const *const help_page[] = {
     "#Python",                                                      /* PY129 */
     "It is MicroPython 1.29, newer than Casio's. Scripts written for Casio's Python run as they did.",
     "open() reads and writes your own files. The os module lists, renames and deletes them. CG100+'s and Casio's files are protected.",
-    "More to import: statistics, fractions, datetime, time, itertools, json, re, cmath and others. CATALOG lists what each one has.",
+    "More to import: statistics, fractions, datetime, time, itertools, json, re, cmath, numpy and others. Scripts made for a NumWorks (kandinsky, ion) run too. CATALOG lists what each one has.",
     "print(f\"{x:.2f}\") shows x to two decimals.",
     "AC stops a script. After an error, Editor opens at the line it is in.",
+    "#Working",
+    "TOOLS on an answer: Show Working, line by line, as in an exam.",
+    "There OK lights a line, UP and DOWN light another, OK again says why it is allowed.",
+    "#Units in Calculate",
+    "SHIFT VARIABLE (or TOOLS > Units) lists the units: type a number, then pick its unit. The ones used last are on top.",
+    "The answer gets a unit that fits. FORMAT on it: other units, base units, significant figures.",
+    "Convert to in the list makes 5[km] \xe6\x9e [m]. Metres and seconds can't be added: it says so.",
+    "[J]=[N]\xa9[m] asks if both sides have the same units. = is SHIFT (.",
+    "The letters M, G, N stay your own letters: a unit is always in [ ].",
     "#All Commands",
     "Each is typed as shown. What comes after \"if you like\" can be left out.",
     "@CMD",
@@ -206,15 +216,17 @@ static void draw(void)
     int const shown_ = shown();
     os_clear();
     os_status(ev_angle == ANGLE_DEG ? &img_calc_status_deg : ev_angle == ANGLE_GRA ? &img_calc_status_gra : &img_calc_status);     /* V110FIXES: it said Rad in Degree */
-    for(int k = 0, y = TOP; k < nrows - top && page_row(y, PITCH, TOP, TO_PAGE); k++, y += PITCH, page_row_end()) {
+    int const up = bar_open(TOP, (uint32_t)top, BAR_PAGE) ? top < 2 ? top : 2 : 0;       /* V220TOPBAR */
+    for(int k = -up, y = TOP - up * PITCH; k < nrows - top && page_row(y, PITCH, TOP, TO_PAGE); k++, y += PITCH, page_row_end()) {
         hline_t const *r = &rows[top + k];
         if(r->style == H_HEAD) {
             rt_text(FR_X + LEFT_X, FR_Y + y - !rt_sized(), 0x001f, r->t, rt_sized());
-            if(k > 0)                           /* a dotted rule over a heading */
+            if(top + k > 0 && k != 0)           /* a dotted rule over a heading */
                 for(int x = LEFT_X; x < FR_W - 8; x += 2) gint_vram[DWIDTH * (FR_Y + y - 2) + FR_X + x] = OS_BLACK;
         }
         else rt_text(FR_X + LEFT_X + INDENT + (r->style == H_MORE ? INDENT : 0), FR_Y + y - !rt_sized(), OS_BLACK, r->t, false);
     }
+    bar_close();
     /* the scrollbar, as Calculate's */
     int y0 = 24, y1 = FR_H - 3, track = y1 - y0 + 1;
     if(nrows > shown_) {

@@ -1,0 +1,5 @@
+form: XS_FMEAN
+ask: A sample of 16 has mean 53 and SD 6. Test
+ask: at 5% whether the mean is more than 50.
+keys: DOWN*2 16 EXE 53 EXE 6 EXE EXE EXE 50 EXE EXE DOWN OK 5 EXE NEXTTAB
+see: 1.753

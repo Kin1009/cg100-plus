@@ -25532,11 +25532,9 @@ The letters M, G, N stay your own letters: a unit is always in [ ]	Các chữ M,
 Periodic Table  Database	Tuần hoàn  Dữ liệu
 Physical Constants  Database	Hằng số vật lí  Dữ liệu
 My files  Database	Tệp của tôi  Dữ liệu
-Simultaneous (Any)  Equation	Hệ PT (bất kì)  Phương trình
 Slope Field  Equation	Trường hướng  Phương trình
 Phase Plane  Equation	Mặt phẳng pha  Phương trình
 Examples  Slope Field	Ví dụ  Trường hướng
-Simultaneous (Any)	Hệ PT (bất kì)
 In Calculate: [TOOLS], Solve a Question	Trong Tính toán: [TOOLS], Giải bài tập
 {Database}: Periodic Table, Constants	{Database}: Bảng tuần hoàn, Hằng số
 and My files: your own notes and PDFs	và Tệp của tôi: ghi chú và PDF của bạn
@@ -25673,7 +25671,6 @@ Convert to	Đổi sang
 %d significant figure	%d chữ số có nghĩa
 %d significant figures	%d chữ số có nghĩa
  (rise)	 (độ tăng)
-Simultaneous: Any	Hệ PT: bất kì
 Eq3: only for three letters;\nelse leave it empty	Eq3: chỉ khi có ba chữ;\nnếu không, để trống
 Eq4, Eq5, Eq6: one more for each\nmore letter	Eq4, Eq5, Eq6: mỗi chữ thêm\nmột phương trình
 Line 1: a line you know is\nright, e.g. x²=5x or (x+3)²	Dòng 1: dòng bạn biết là\nđúng, ví dụ x²=5x hoặc (x+3)²

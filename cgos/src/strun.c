@@ -1,7 +1,10 @@
 /* V200SELFTEST: what the self-test needs in the core (selftest.h) */
 #include "os.h"
 #include "selftest.h"
+#include "showme.h"
 #include "settings.h"
+#include "theme.h"
+#include "x_solve.h"
 #include "subject.h"
 #include "onboard.h"
 #include "parts.h"
@@ -17,6 +20,8 @@
 bool st_on, st_due;
 bool volatile st_ac;
 st_mark_t *st_mark;
+bool show_on, show_due;
+show_mark_t *show_mark;
 
 /* The settings of a new CG100+, but nothing that moves or fades by the clock, and what the calculator is set to left out */
 void st_settings(void)
@@ -43,6 +48,54 @@ int st_find_real(char const *pattern, void *out, int max)
     cg_file_fake = was;
     return n;
 }
+
+/* V210SHOW: the question types that have a lesson, in its order (tools/mklessons.py) */
+static uint8_t const show_types[] = {
+#include "showme_forms.inc"
+    0xff };
+int show_form_of(int t)
+{
+    for(int i = 0; i < (int)sizeof show_types - 1; i++) if(show_types[i] == t) return PART_THERE(show) ? i : -1;
+    return -1;
+}
+int show_form_type(int i) { return show_types[i]; }
+_Static_assert(XS_N < 0xff, "show_types");
+
+/* what a lesson has of the student's: how it looks and in which language. Region, angle and the like are a new CG100+'s, or the keys would do
+   something else */
+static uint8_t const looks[] = { SI_THEME, SI_LANG, SI_LARGETEXT, SI_GRAPHCOL, SI_LINES, SI_SMOOTHTEXT, SI_TEXTSIZE, SI_REGION };
+_Static_assert(sizeof looks < sizeof show_mark->look, "look");
+void show_look(void)
+{
+    for(unsigned i = 0; i < sizeof looks; i++) set_v[looks[i]] = show_mark->look[i];
+    os_full_screen = show_mark->look[sizeof looks];
+    set_v[SI_CARET] = set_v[SI_CARETBLINK] = 0;
+    theme_set(set_v[SI_THEME]);
+}
+static void show_look_keep(void)
+{
+    for(unsigned i = 0; i < sizeof looks; i++) show_mark->look[i] = set_v[looks[i]];
+    show_mark->look[sizeof looks] = os_full_screen;
+}
+#ifdef M2_HOST
+void sim_show_leave(void const *mark, int size);
+bool sim_show_mark(void *mark, int size);
+void show_leave(int state)
+{
+    if(!show_on) show_look_keep();
+    show_mark->state = (uint8_t)state;
+    sim_show_leave(show_mark, sizeof *show_mark);
+}
+void show_boot(void)
+{
+    if(!(show_mark = malloc(sizeof *show_mark))) return;
+    if(!sim_show_mark(show_mark, sizeof *show_mark)) { free(show_mark); show_mark = NULL; return; }
+    if(show_mark->state != SHOW_GO) { show_due = true; return; }
+    show_on = true;
+    cg_file_fake = (int (*)(cg_file_call_t const *))show_file;
+    show_begin();
+}
+#endif
 
 #ifndef M2_HOST
 static void picture_name(char *t, int size, int number) { snprintf(t, (size_t)size, "My files\\Selftest %d.png", number); }
@@ -79,11 +132,14 @@ bool st_picture_write(int number, void const *png, int size)
 _Static_assert(sizeof(st_mark_t) <= 4096, "the mark's room");
 extern char const cg_build_id[];
 
-static uint32_t words(st_mark_t const *m)
+#define SHOW_MAGIC 0x43475357u          /* "CGSW": a lesson's (showme.h), in the same place */
+_Static_assert(sizeof(show_mark_t) <= 4096, "the mark's room");
+/* Both: the magic, the build, ..., the sum of what is before it */
+static uint32_t words(void const *m, unsigned size)
 {
     uint32_t s = 0;
-    uint32_t const *p = (uint32_t const *)m;
-    for(unsigned i = 0; i < offsetof(st_mark_t, sum) / 4; i++) s = (s << 5 | s >> 27) ^ p[i];
+    uint32_t const *p = m;
+    for(unsigned i = 0; i < size / 4 - 1; i++) s = (s << 5 | s >> 27) ^ p[i];
     return s;
 }
 static uint32_t build_sum(void)
@@ -92,15 +148,29 @@ static uint32_t build_sum(void)
     for(char const *p = cg_build_id; *p; p++) s = s * 31 + (uint8_t)*p;
     return s;
 }
+static void mark_out(uint32_t *m, unsigned size, uint32_t magic)
+{
+    m[0] = magic;
+    m[1] = build_sum();
+    m[size / 4 - 1] = words(m, size);
+    MARK->magic = 0;
+    for(unsigned i = 1; i < size / 4; i++) ((uint32_t volatile *)MARK)[i] = m[i];
+    MARK->magic = magic;
+}
+static void *mark_in(unsigned size, uint32_t magic)      /* once */
+{
+    uint32_t *m;
+    if(!elog_ram() || MARK->magic != magic || !(m = malloc(size))) return NULL;
+    memcpy(m, MARK, size);
+    MARK->magic = 0;
+    if(m[size / 4 - 1] == words(m, size) && m[1] == build_sum()) return m;
+    free(m);
+    return NULL;
+}
 static void put_mark(void)
 {
-    st_mark->magic = MAGIC;
-    st_mark->build = build_sum();
     st_mark->when = os_rtc_s();
-    st_mark->sum = words(st_mark);
-    MARK->magic = 0;
-    for(unsigned i = 1; i < sizeof *st_mark / 4; i++) ((uint32_t volatile *)MARK)[i] = ((uint32_t *)st_mark)[i];
-    MARK->magic = MAGIC;
+    mark_out((uint32_t *)st_mark, sizeof *st_mark, MAGIC);
 }
 
 bool st_can(void) { return elog_ram(); }
@@ -127,28 +197,52 @@ static void tick(void)
     if(work_on) work_halt = WORK_BREAK;
 }
 
+/* from here on: files in memory, the keys not the app's, nothing by the clock */
+static void apart(late_t const *part, int (*files)(void const *), int bright)
+{
+    part_uses(part, 1);                 /* it answers the file calls: open to the end */
+    cg_keys_off = true;
+    cg_tick_hook = tick;
+    cg_file_fake = (int (*)(cg_file_call_t const *))files;
+    busy_quiet = true;                  /* and no OS hourglass over the page: main.c's busy_start comes later */
+    busy_start();
+    settings_default_anim = settings_default_start = 0;
+    if(backlight_init() && bright > 0) backlight_set(bright);
+}
+
+void show_leave(int state)
+{
+    if(!show_on) show_look_keep();
+    show_mark->state = (uint8_t)state;
+    show_mark->when = os_rtc_s();
+    mark_out((uint32_t *)show_mark, sizeof *show_mark, SHOW_MAGIC);
+    exit(3);
+}
+void show_boot(void)
+{
+    if(!(show_mark = mark_in(sizeof *show_mark, SHOW_MAGIC))) return;
+    int late = (int)(os_rtc_s() - show_mark->when);
+    if(show_mark->state != SHOW_GO) { show_due = true; return; }
+    if(late < -600 || late >= SOON_S || PART_OPEN(show) != PART_OK) { free(show_mark); show_mark = NULL; return; }
+    show_mark->state = SHOW_RUNS;       /* (found so at another start: it ended before its time) */
+    mark_out((uint32_t *)show_mark, sizeof *show_mark, SHOW_MAGIC);
+    extern late_t const late_show;
+    show_on = true;
+    apart(&late_show, show_file, show_mark->bright);
+    show_begin();
+}
+
 void st_boot(void)
 {
-    if(!elog_ram() || MARK->magic != MAGIC) return;
-    if(!(st_mark = malloc(sizeof *st_mark))) return;
-    memcpy(st_mark, MARK, sizeof *st_mark);
-    MARK->magic = 0;                    /* once */
+    if(!(st_mark = mark_in(sizeof *st_mark, MAGIC))) return;
     int late = (int)(os_rtc_s() - st_mark->when);
-    if(st_mark->sum != words(st_mark) || st_mark->build != build_sum()) { free(st_mark); st_mark = NULL; return; }
     if(st_mark->state == ST_GO && late > -600 && late < SOON_S && PART_OPEN(test) == PART_OK) {
         st_mark->state = ST_RUNS;       /* found so at another start: this one ended before its time */
         put_mark();
         extern late_t const late_test;
-        part_uses(&late_test, 1);       /* it answers the file calls: open to the end */
         st_on = true;
         st_ac = key_in(cg_start_keys, K_AC);    /* held while CG100+ started: cg_init() has waited for its release */
-        cg_keys_off = true;
-        cg_tick_hook = tick;
-        cg_file_fake = (int (*)(cg_file_call_t const *))st_file;
-        busy_quiet = true;              /* and no OS hourglass over the page: main.c's busy_start comes later */
-        busy_start();
-        settings_default_anim = settings_default_start = 0;
-        if(backlight_init() && st_mark->bright > 0) backlight_set(st_mark->bright);
+        apart(&late_test, st_file, st_mark->bright);
         st_begin();
         return;
     }

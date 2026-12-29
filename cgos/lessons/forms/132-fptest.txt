@@ -1,0 +1,6 @@
+form: XS_FPTEST
+ask: The mean was 5 calls an hour. In one hour
+ask: there are 9. Test at 5% whether
+ask: the mean has increased.
+keys: DOWN 5 EXE EXE DOWN OK 5 EXE 9 EXE NEXTTAB
+see: 0.068

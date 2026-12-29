@@ -1,0 +1,193 @@
+/* v210work: "Why?": OK on a line of a Working says in a sentence or two why it is allowed.
+   One table: how the line begins, as it is on an English screen (in the other languages render_work, cas_cmd.c, looks a row up while it is made), and the text. The longest beginning that fits is taken (and before all of them one
+   whose third text is in the line too; "<" stands for any of the four signs with "both sides", "$" for the end), so a line needs no mark of its own wherever it was written. Nothing in it is put together from pieces: tools/langlist.py has the texts for a translator.
+   A text is at most 122 characters: five lines of the box (tests/v210whytest.py measures them). */
+#include "cas_steps.h"
+#include <string.h>
+
+static struct { char const *line, *why, *with; } const whys[] = {
+    { "Subtract", "An equation stays true when you do the same to both sides. Taking this away leaves the letter with less around it.", "both sides" },
+    { "Add ", "An equation stays true when you do the same to both sides. Adding this cancels what was taken away.", "both sides" },
+    { "Subtract", "The same is taken from both sides, so the smaller side stays the smaller one.", "<" },
+    { "Add ", "The same is added to both sides, so the smaller side stays the smaller one.", "<" },
+    { "Divide both sides by", "Both sides are divided by the same positive number, so the smaller side stays the smaller one.", "<" },
+    { "Divide both sides by", "Dividing both sides by the same number (not 0) keeps them equal. It undoes the multiplying.", NULL },
+    { "Multiply both sides by", "Multiplying both sides by the same thing (not 0) keeps them equal. It gets rid of the fraction.", NULL },
+    { "Multiply both sides by M", "The inverse times the matrix is the identity, so the unknowns are left alone. The order matters for matrices.", NULL },
+    { "Divide by -", "Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So the sign has to turn round.", NULL },
+    { "Divide all three, the signs", "Dividing by a negative number swaps the order: 2 < 3, but -2 > -3. So both signs turn round.", NULL },
+    { "Divide all three parts", "All three parts are divided by the same positive number, so their order stays the same.", NULL },
+    { "Add to all three", "The same is added to all three parts, so their order stays the same.", NULL },
+    { "Subtract from all three", "The same is taken from all three parts, so their order stays the same.", NULL },
+    { "Divide by it", "A factor divides exactly, with nothing left over. The other bracket is what the division gives.", NULL },
+    { "Expand the brackets", "The number in front multiplies every term in the bracket, not only the first one.", NULL },
+    { "Expand the brackets and collect", "First every term in the bracket is multiplied, then the terms of the same kind are added together.", NULL },
+    { "Collect like terms", "Terms with the same letter and power count the same thing, so they can be added: 2x + 3x = 5x.", NULL },
+    { "Move everything to one side", "Taking the right side away from both sides leaves 0 there. A product that is 0 can be solved bracket by bracket.", NULL },
+    { "All on one side", "Taking the right side away from both sides leaves 0 there. Then it can be factorised or put in the formula.", NULL },
+    { "Factorise:", "A sum written as a product, with the same value for every x. Multiply the brackets out to check it.", NULL },
+    { "Factorise in pairs", "Each pair has a common factor. The bracket left over is the same both times, so it can be taken out too.", NULL },
+    { "Factorise by trying", "A sum written as a product, with the same value for every x. Multiply the brackets out to check it.", NULL },
+    { "One bracket must be 0", "Two numbers that multiply to 0: at least one of them is 0. So each bracket gives an answer.", NULL },
+    { "So the bracket is 0", "A square is 0 only when what is squared is 0. The answer counts as a repeated root.", NULL },
+    { "A product is 0 when", "If no factor were 0, the product could not be 0 either. So each factor is tried on its own.", NULL },
+    { "Quadratic formula", "It is completing the square done once for all a, b and c. It works for every quadratic equation.", NULL },
+    { "b\xe5\xc2-4ac", "This is under the root in the formula. Above 0: two roots, 0: one repeated root, below 0: no real roots.", NULL },
+    { "Discriminant", "b\xe5\xc2-4ac is under the root in the quadratic formula. Above 0: two roots, 0: one, below 0: no real roots.", NULL },
+    { "Less than 0: no real roots", "The formula needs the square root of this number. No real number has a negative square.", NULL },
+    { "Square root of both sides", "A positive number has two square roots, because (-3)\xe5\xc2 and 3\xe5\xc2 are both 9. So there are two answers.", NULL },
+    { "Square both sides", "If two sides are equal, their squares are equal. It can bring in extra answers, so put each one in the equation.", NULL },
+    { "Rejected (outside the domain", "A log or a square root of a negative is no real number. So this value can't be put in the equation you started with.", NULL },
+    { "Rejected (does not fit", "It solves the squared or rearranged equation, but not the one you started with. Put it in to see.", NULL },
+    { "Rejected (undefined)", "Something in the equation has no value here, such as a division by 0. So it can't be a solution.", NULL },
+    { "Each term times each term", "Every term of the first bracket multiplies every term of the second one. None may be left out.", NULL },
+    { "The first two brackets", "Three brackets are done two at a time. The order makes no difference to the result.", NULL },
+    { "Times the next bracket", "What the first brackets gave is multiplied by the next one, every term by every term.", NULL },
+    { "Write it twice", "A square means the bracket times itself. (a+b)\xe5\xc2 is not a\xe5\xc2+b\xe5\xc2: the middle terms are needed.", NULL },
+    { "Write the brackets out", "A power means the bracket times itself that many times.", NULL },
+    { "Multiply each term by", "The number in front multiplies every term in the bracket, not only the first one.", NULL },
+    { "Two numbers that multiply to", "With a number in front of x\xe5\xc2 they multiply to first times last. Then the middle term splits into pairs with one bracket.", "\xa9" },
+    { "Two numbers that multiply to", "(x+p)(x+q) is x\xe5\xc2+(p+q)x+pq. So p and q add to the middle number and multiply to the last one.", NULL },
+    { "Split the middle term", "The two parts add up to the middle term, so nothing has changed. Now it can be factorised in pairs.", NULL },
+    { "Difference of two squares", "(a-b)(a+b) is a\xe5\xc2-b\xe5\xc2, because the middle terms ab and -ab cancel.", NULL },
+    { "Take out the common factor", "Every term can be divided by it, so it goes in front of a bracket. Multiply out to check.", NULL },
+    { "Take out the number", "Every term can be divided by it, so it goes in front of a bracket.", NULL },
+    { "Take out ", "A number in front can be kept outside while you work on the rest. It multiplies the result at the end.", "\xe6\xbb" },
+    { "Try ", "The factor theorem: if x = a makes a polynomial 0, then x-a is a factor of it.", "it gives 0" },
+    { "Half of", "(x+h)\xe5\xc2 is x\xe5\xc2+2hx+h\xe5\xc2. So h is half the number in front of x, and h\xe5\xc2 has to be taken away again.", NULL },
+    { "Complete the square", "The x terms are written as one square, so x is in one place only. What was added is taken away again.", NULL },
+    { "Turning point", "A square is never below 0. The curve turns where the square is 0, and the number outside is its height there.", "{" },
+    { "Cancel", "Top and bottom are divided by the same factor. That is allowed where the factor is not 0.", NULL },
+    { "Multiply top and bottom by", "Multiplying top and bottom by the same thing is multiplying by 1, so the value stays the same.", NULL },
+    { "Clear the fraction", "Both sides are multiplied by the bottom, which is not 0. So they stay equal.", NULL },
+    { "Multiply by the bottom", "Both sides are multiplied by the whole bottom. In each part its own bracket cancels.", NULL },
+    { "Put ", "Both equations are true at the same time. So the value found in one can be used in the other.", " in (1)" },
+    { "Put ", "Both equations are true at the same time. So the value found in one can be used in the other.", " in (2)" },
+    { "Put x = ", "What is true for every x is true for this one. It is chosen so that all but one letter disappear.", ", so " },
+    { "Then match coefficients", "Two polynomials that are equal for every x have the same number in front of each power.", NULL },
+    { "Partial fractions", "One fraction split into a sum of simpler ones with the same value. Put them over one bottom to check.", NULL },
+    { "Remainder 0", "Nothing is left over, so the bracket divides exactly: it is a factor.", NULL },
+    { "(1)+(2)", "Equal things added to equal things are equal. The letter with opposite signs cancels.", NULL },
+    { "(1)-(2)", "Equal things taken from equal things leave equal things. The letter with the same number in front cancels.", NULL },
+    { "(2)-(1)", "Equal things taken from equal things leave equal things. The letter with the same number in front cancels.", NULL },
+    { "From equation 1", "Both equations are true at the same time, so what one says about a letter can be used in the other.", NULL },
+    { "From equation 2", "Both equations are true at the same time, so what one says about a letter can be used in the other.", NULL },
+    { "Substitute", "A letter can be replaced by anything that is equal to it.", NULL },
+    { "Rearrange", "The same is done to both sides, so they stay equal. The letter you want ends up on its own.", NULL },
+    { "Critical values:", "The sign can only change where the two sides are equal or have no value. So one test in each part is enough.", NULL },
+    { "Holds:", "One number from this part was tried and fits. The sign does not change inside a part, so all of it fits.", NULL },
+    { "Fails:", "One number from this part was tried and it is no solution. The sign stays the same inside a part, so none of it is.", NULL },
+    { "Take ln of both sides", "Equal positive numbers have equal logs. A log brings the unknown down from the power.", NULL },
+    { "The power comes to the front", "A law of logs: ln(a^n) is n ln(a). The power counts how many times ln(a) is added.", NULL },
+    { "Power law", "A law of logs: log(a^n) is n log(a).", NULL },
+    { "Power and add laws", "Laws of logs: n log(a) is log(a^n), and log(a)+log(b) is log(ab).", NULL },
+    { "Addition law", "A law of logs: log(a)+log(b) is log(ab), because powers of the base are added when you multiply.", NULL },
+    { "Subtraction law", "A law of logs: log(a)-log(b) is log(a/b), because powers of the base are subtracted when you divide.", NULL },
+    { "Addition and subtraction laws", "Laws of logs: a sum of logs is the log of the product, a difference is the log of the quotient.", NULL },
+    { "Same log both sides", "Different positive numbers have different logs. So if the logs are equal, the numbers are equal.", NULL },
+    { "Same base", "The same base to two different powers gives different numbers. So the powers must be equal.", NULL },
+    { "Same base: k log", "Laws of logs: k log(a) is log(a^k), and log(a)+log(b) is log(ab).", NULL },
+    { "Undo the log", "A log says which power of the base gives the number. So the number is the base to that power.", NULL },
+    { "Change of base", "log of b to the base a is ln(b)/ln(a): both ask how many times a is multiplied to make b.", NULL },
+    { "Undo the power", "The matching root undoes a power. With an even power there are two, plus and minus.", NULL },
+    { "Take the root", "The matching root undoes a power. An odd power has exactly one real root.", NULL },
+    { "Power on its own", "First everything else is moved away from the power, the same on both sides. Then the power can be undone.", NULL },
+    { "Let U =", "The same part appears more than once. One letter in its place makes the equation a simpler one.", NULL },
+    { "A quadratic in U", "With U in place of the repeated part it is an ordinary quadratic. Afterwards U is put back.", NULL },
+    { "Then each U", "Each value of U is put back to find x. U was only a short name.", NULL },
+    { "Exactly one solution", "Every step can be read backwards too. So this value solves the equation, and nothing else does.", NULL },
+    { "Differentiate term by term", "The gradient of a sum is the sum of the gradients. So each term can be done on its own.", NULL },
+    { "d/dx of", "Each term by the rule for its kind. A power: multiply by it, then make it 1 less. A plain number has gradient 0.", NULL },
+    { "Write as a power", "A root is a fraction as a power and 1/x is x to the power -1. Then one rule does them all.", NULL },
+    { "Times the power, then 1 less", "The rule for powers: x^n has the gradient n x^(n-1). A number in front stays there.", NULL },
+    { "Product rule", "Both factors change with x. So: u times the change of v, plus v times the change of u.", NULL },
+    { "u dv/dx + v du/dx", "While x moves a little, u and v both change. Each change is multiplied by the other factor, then they are added.", NULL },
+    { "Quotient rule", "For a fraction u/v. It is the product rule for u times 1/v, written over one bottom.", NULL },
+    { "(v du/dx - u dv/dx)", "The quotient rule. The order on top matters: v du/dx comes first, u dv/dx is taken away.", NULL },
+    { "Chain rule", "A function inside another one. Differentiate the outside with the inside as u, then multiply by the change of u.", NULL },
+    { "Chain rule: d", "How fast one thing changes with another, multiplied along the chain. Two of the rates give the third.", NULL },
+    { "dy/dx = dy/du", "y changes dy/du times as fast as u, and u changes du/dx times as fast as x. So the rates are multiplied.", NULL },
+    { "y = ", "The inside is called u, so the outside is an easy function of u. It can be differentiated on its own.", "dy/du" },
+    { "Differentiate again", "The second derivative is the gradient of the gradient. It says how the curve bends.", NULL },
+    { "Integrate term by term", "Differentiating a sum is done term by term, and integrating undoes it. So each term can be done on its own.", NULL },
+    { "\xe6\xbb", "Integrating undoes differentiating. Differentiate the right side and you get what was inside.", NULL },
+    { "Add 1 to the power", "It undoes the rule for differentiating a power. Differentiate the result to check it.", NULL },
+    { "Standard integral", "It is a derivative you know, read backwards. The formula booklet has a list of them.", NULL },
+    { "Standard result", "It is in the list every course uses. It is proved once and then used.", NULL },
+    { "By parts", "The product rule read backwards. u is chosen so that it gets simpler when it is differentiated.", NULL },
+    { "uv -", "The product rule read backwards: the integral of u dv/dx is uv minus the integral of v du/dx.", NULL },
+    { "The integral left, by parts again", "It is simpler than the one before, because u has lost a power. So the same rule is used once more.", NULL },
+    { "Reverse chain rule", "Differentiating would multiply by this number, so integrating divides by it.", NULL },
+    { "So x =", "Every x has to be written with U before integrating, and dx too.", "dU/dx" },
+    { "Substitution: U", "The chain rule read backwards. The inside becomes U, and dx is replaced by dU over the derivative of U.", NULL },
+    { "Integral in U", "Everything with x is now written with U, dx too. The value of the integral stays the same.", NULL },
+    { "Identity:", "Both forms have the same value for every x. This one is easier to work with.", NULL },
+    { "= ", "c stands for any number. It is there because the derivative of a number is 0, so any number could be added.", "+c$" },
+    { "F(x)=", "A function whose derivative is what is under the integral sign. +c is left out: it would cancel.", NULL },
+    { "F(b)-F(a)", "The integral up to b less the one up to a leaves what lies between. A constant would cancel.", NULL },
+    { "F(", "The integral up to the top number less the one up to the bottom number leaves what lies between.", ")-F(" },
+    { "F(r+1)-F(r)", "Added up for every r, everything between the first and the last cancels.", "F(r" },
+    { "F(r)-F(r+1)", "Added up for every r, everything between the first and the last cancels.", "F(r" },
+    { "Integrated:", "The integral in U, by the usual rules. Then U is replaced by what it stands for.", NULL },
+    { "So sin", "Everything else has been moved to the other side, the same on both. Now the angle can be found.", NULL },
+    { "So cos", "Everything else has been moved to the other side, the same on both. Now the angle can be found.", NULL },
+    { "So tan", "Everything else has been moved to the other side, the same on both. Now the angle can be found.", NULL },
+    { "sin", "The inverse key gives this one angle. The symmetry of the graph gives the others.", "principal value" },
+    { "cos", "The inverse key gives this one angle. The symmetry of the graph gives the others.", "principal value" },
+    { "tan", "The inverse key gives this one angle. The symmetry of the graph gives the others.", "principal value" },
+    { "det\x11", "A matrix has an inverse exactly when its determinant is not 0, because the inverse is divided by it.", NULL },
+    { "Swap R", "The rows can stand for equations, and the order of equations doesn't matter. This brings a good number to the front.", NULL },
+    { "#r", "A row can be divided by a number (not 0), like an equation. It makes the first number of the row 1.", NULL },
+    { "#c", "Taking a multiple of one row from another is what elimination does with equations. It makes the column 0.", NULL },
+    { "It is reduced already", "Every row starts with a 1, further right each time, and the rest of that column is 0. Nothing is left to do.", NULL },
+    { "It is in echelon form already", "Every row starts with a 1, further right each time, with only 0 below it. Nothing is left to do.", NULL },
+    { "#", "Divide by the smallest prime that goes in, again and again. The primes you divided by are the factors.", NULL },
+    { "Every root in", "sin, cos and tan repeat, so there are more answers than the calculator key gives. The range says which count.", NULL },
+    { "In one function", "With only one of sin, cos and tan left, the equation can be solved like one in x.", NULL },
+    { "The others", "sin, cos and tan take each value again at other angles. The symmetry of the graph shows where.", "add or take away" },
+    { "In the range", "Only answers in the range that was asked for count.", NULL },
+    { "ad-bc", "The determinant of a 2 by 2 matrix. It is how many times bigger the matrix makes an area.", NULL },
+    { "Expand along the top row", "Each number of the top row times the determinant left without its row and column, with signs + - +.", NULL },
+    { "det=", "If it is 0 the matrix squashes the plane or space flat and has no inverse.", NULL },
+    { "Swap a and d", "Multiply this by the matrix: ad-bc comes out on the diagonal and 0 elsewhere. So it only has to be divided by ad-bc.", NULL },
+    { "Inverse = (1/det)", "The matrix times this gives det on the diagonal and 0 elsewhere. Dividing by det leaves the identity.", NULL },
+    { "Each number's minor", "Cross out the row and column of a number. The determinant of what is left is its minor.", NULL },
+    { "Change the signs in", "The signs go + - + like a chessboard. They are the signs each number has when the determinant is expanded.", NULL },
+    { "Turn rows into columns", "With rows and columns swapped, the matrix times this has the determinant on its diagonal and 0 elsewhere.", NULL },
+};
+
+static bool has(char const *line, char const *with)
+{
+    int const n = (int)strlen(with), l = (int)strlen(line);
+    if(*with == '<') return strpbrk(line, "<>\x10\x12") && strstr(line, "both sides");
+    if(with[n - 1] == '$') return l >= n - 1 && !memcmp(line + l - (n - 1), with, n - 1);
+    return strstr(line, with);
+}
+/* the text's place in the table for a line in English, -1: there is none */
+int cas_why_at(char const *line)
+{
+    int best = -1;
+    size_t len = 0;
+    char const *d = line;               /* 360/2 = 180 with its sign, the prime factors: "#" in the table */
+    while(*d >= '0' && *d <= '9') d++;
+    if(d > line && (*d == '\xb9' || *d == '\xbb') && d[1] >= '0' && d[1] <= '9') line = "#";
+    if(*line == 'R' && line[1] >= '1' && line[1] <= '4') line = line[2] == ' ' && (line[3] == '\xb9' || line[3] == '\xbb') ? "#r" : "#c";     /* rows: R1 / 2, R2-3R1 */
+    for(unsigned i = 0; i < sizeof whys / sizeof *whys; i++) {
+        size_t n = strlen(whys[i].line);
+        if(strncmp(line, whys[i].line, n) || (whys[i].with && !has(line, whys[i].with))) continue;
+        if(whys[i].with) n += *whys[i].with == '<' ? 200 : 100;
+        if(n > len) { best = (int)i; len = n; }
+    }
+    return best;
+}
+char const *cas_why_text(int i) { return i >= 0 && i < (int)(sizeof whys / sizeof *whys) ? whys[i].why : NULL; }
+/* the text for a line into out; false: there is none */
+bool cas_why_of(char const *line, char *out, int size)
+{
+    char const *best = cas_why_text(cas_why_at(line));
+    if(!best || (int)strlen(best) >= size) return false;
+    strcpy(out, best);
+    return true;
+}
+/* for the tests: every line there is a text for */
+char const *cas_why_line(unsigned i) { return i < sizeof whys / sizeof *whys ? whys[i].line : NULL; }
