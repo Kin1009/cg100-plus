@@ -25900,50 +25900,7 @@ Top Bar	Thanh trên
 Auto-Hide	Tự ẩn
 See-Through	Trong mờ
 Dijkstra in C++	Dijkstra trong C++
-Voltage (V)	Điện áp (V)
-New Sensor	Cảm biến mới
-Sensor	Cảm biến
-2-Point Calibration	Hiệu chuẩn 2 điểm
-Use x only	Chỉ dùng x
-Point 1: value there	Điểm 1: giá trị tại đó
-Point 2: value there	Điểm 2: giá trị tại đó
-must differ	phải khác nhau
-Other	Khác
-Type a name first	Nhập tên trước
-Type f(x) first	Nhập f(x) trước
-Overwrite?	Ghi đè?
-Can't save	Không lưu được
-Check the name and storage	Xem lại tên và bộ nhớ
-Min %s   Max %s   Mean %s	Nhỏ nhất %s   Lớn nhất %s   TB %s
-Save CSV	Lưu CSV
-Store in Lists	Lưu vào danh sách
-No	Không
-[AC] Stop	[AC] Dừng
-Capturing	Đang đo
-See TOOLS: Wiring	Xem TOOLS: Nối dây
-Too fast for the box	Quá nhanh so với hộp đo
-Use a longer time	Chọn thời gian dài hơn
-The box said no	Hộp đo từ chối
-Connection lost	Mất kết nối
-Sample %d of %d	Mẫu %d / %d
-Manual Capture	Đo bằng tay
-Samples taken: %d	Số mẫu đã lấy: %d
-[EXE] Take one   [BACK] Done	[EXE] Lấy mẫu   [BACK] Xong
-Start Capture	Bắt đầu đo
-not on the box	hộp đo không có
-Samples	Số mẫu
-Time (s)	Thời gian (s)
-Trigger	Ngưỡng bắt đầu
-Graph and Table	Đồ thị và bảng
-Edit Sensor	Sửa cảm biến
-Delete Sensor	Xóa cảm biến
-Zero Channel	Đặt kênh về 0
-Wiring	Nối dây
-No sensors yet	Chưa có cảm biến
-No value to zero	Không có giá trị
-Samples [1~999]	Số mẫu [1~999]
-Time in seconds [0.001~3600]	Thời gian, giây [0.001~3600]
-First list [1~23]	Danh sách đầu [1~23]
+Vietnam school	Khoa học VN
 Measure the calculator's	Đo chân TX của máy
 TX first: 3.3 V at most.	trước: tối đa 3.3 V.
 2.5 mm plug:	Giắc 2.5 mm:
@@ -25952,22 +25909,52 @@ Ring: calculator sends,	Vòng giữa: máy gửi,
   1k to the box's RX	  1k tới RX của hộp
 Tip: calculator listens,	Đầu: máy nhận,
   1k to the box's TX	  1k tới TX của hộp
-Connected	Đã nối
-x=%s gives %s %s	x=%s cho %s %s
-f(x)=   (x: the value read)	f(x)=   (x: giá trị đọc được)
-Point 1: x read	Điểm 1: x đọc được
-Point 2: x read	Điểm 2: x đọc được
-The two readings	Hai số đọc
-The trigger's channel	Kênh ngưỡng
-is off	đang tắt
-Waiting for CH%d to rise to %s	Chờ CH%d tăng tới %s
-Waiting for CH%d to fall to %s	Chờ CH%d giảm tới %s
-CH%d rises to %s	CH%d tăng tới %s
-CH%d falls to %s	CH%d giảm tới %s
-CH%d rises	CH%d tăng
-CH%d falls	CH%d giảm
-Channel Number	Số kênh
-Box channel [0~9999]	Kênh của hộp [0~9999]
-Level (value read)	Mức (giá trị đọc)
 Pins: 0 to 3.3 V only	Chân: chỉ 0 đến 3.3 V
-Vietnam school	Khoa học VN
+f(x)=   (x: the box's value)	f(x)=   (x: giá trị của hộp)
+Use x only	Chỉ dùng x
+Box disconnected	Chưa nối hộp
+The points	Các điểm
+must differ	phải khác nhau
+Save the sensor	Lưu cảm biến
+Other	Khác
+Type a name first	Nhập tên trước
+Type f(x) first	Nhập f(x) trước
+Can't save	Không lưu được
+Check the name and storage	Xem lại tên và bộ nhớ
+No data	Chưa có dữ liệu
+msec, /msec	ms, /ms
+sec, /sec	giây, /giây
+min, /min	phút, /phút
+hour, /hour	giờ, /giờ
+ Level	 Mức
+ Direction	 Chiều
+ Countdown	 Đếm ngược
+Set time of measurement	Đặt thời gian đo
+Set sampling frequency	Đặt tần số lấy mẫu
+Set the start condition	Đặt điều kiện bắt đầu
+Set the measurement method	Đặt cách đo
+ AC  :Cancel	 AC  :Hủy
+Counting down	Đang đếm ngược
+Too fast for the box	Quá nhanh so với hộp đo
+Lower the frequency	Giảm tần số
+Too slow	Quá chậm
+Shorten the duration	Giảm thời gian
+The box said no	Hộp đo từ chối
+Measuring: %d s	Đang đo: %d s
+Connection lost	Mất kết nối
+[OK]: Sample %d of %d	[OK]: mẫu %d / %d
+Set the graph	Đặt đồ thị
+Box: ESP32	Hộp: ESP32
+Box Channel	Kênh của hộp
+Sensor   :%s	Cảm biến :%s
+Quantity :%s	Đại lượng:%s
+Unit     :%s	Đơn vị   :%s
+Box Ch.  :%d	Kênh hộp :%d
+Box channel	Kênh của hộp
+No value to change	Không có giá trị
+Box Version	Phiên bản hộp
+Wiring	Nối dây
+Box      :ESP32	Hộp      :ESP32
+Protocol :2	Giao thức:2
+Interval :%s ms	Khoảng   :%s ms
+First list [1~23]	Danh sách đầu [1~23]
