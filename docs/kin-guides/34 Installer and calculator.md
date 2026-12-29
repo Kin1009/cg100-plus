@@ -31,6 +31,24 @@ A made-up payload says nothing about the real files. The build refuses to open a
 3. The version in `cgos/parts-info.json` must be above upstream's release, or the installer downloads upstream's CG100+ instead.
 4. A new or removed part: the installer reads `parts.json`, but `src/selftest.rs` and the lists name parts by hand. Check them.
 
+## The notes for eActivity (Games and apps)
+
+Since 29 December 2026 the payload has a file more, `NOTES.BIN.zst`: all pages of [21](21%20Notes%20as%20eActivity%20pages%20and%20LaTeX.md). **Without it the app doesn't compile.** To add it, or to renew it after a text has changed:
+
+```bash
+python3 cgos/tools/allnotes.py /tmp/notes     # in cg100-plus, simulator built first
+tools/pack-payload.sh notes /tmp/notes        # in casio-unlocked, changes only this file in payload/
+target/release/casio-unlocked selftest --only-notes
+```
+
+- The drive counts in pieces of 4 KB, and most pages are smaller. So 3.4 MB of pages take about 8 MB. Everything fits only with the 15 MB storage; that is why each subject has a tick.
+- `CGNOTES.INF` on the drive holds a mark of each page the app copied. A page that doesn't match its mark was changed by the person: it stays, and the Done screen names it. Delete the page on the calculator to get the original back.
+- The code is `src/notes.rs`. `ONLY=notes HANDS=1 CG_NO_GIAC=1 tools/fake-calc.py` walks through the window with a pretend calculator.
+
+## The Mac app on GitHub's Macs
+
+`.github/workflows/mac.yml` builds and starts the app on Intel and Apple silicon, with the made-up payload. A Mac job that is **cancelled after 15 minutes with no steps got no Mac**. That says nothing about the code: start it again later. `docs/BUILD-MAC.md` has the steps and what was tried where.
+
 ## Self-test (Mac, real payload)
 
 ```bash
