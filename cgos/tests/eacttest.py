@@ -346,7 +346,7 @@ def t_lang():
         check('lang: New Page card, ' + l, (w in t and 'New Page' not in t) or not words, t)
     run(st, 'EXE SHIFT UP TOOLS NEXTTAB 7', '~Line', 'EXE IDLE', SIM_LANG='fr')
     check('lang: the memo is saved', any(l.startswith('  > Line') or l == '> Line' or l.strip() == '> Line' for l in show(st, 'TOOLS')), show(st, 'TOOLS'))
-    a, b = texts('EXE SHIFT UP'), texts('EXE SHIFT UP TOOLS PREVTAB 3')
+    a, b = texts('EXE SHIFT UP'), texts('EXE SHIFT UP TOOLS NEXTTAB NEXTTAB 3')
     check('lang: the list of memos', b.count('Line') > a.count('Line') and 'Ligne' not in b, b)
     shutil.rmtree(st)
 

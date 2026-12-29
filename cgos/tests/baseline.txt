@@ -210,6 +210,7 @@ anytest 152 152
 eqtabletest 103 103
 ourstest 49 49
 cntrytest 13 13
+eactnotetest 358 358
 eacttest 394 394
 locktest 154 154
 theme3test 144 144
@@ -293,7 +294,7 @@ v210usbscreensemutest 77 77
 v210usbscreenstest 54 54
 v210viewtest 108 108
 v211usbtest 320 320
-v210notestest 157 157
+v210notestest 158 158
 v210notesemutest 9 9
 backpictest 4997 4997
 memkeeptest 11 11

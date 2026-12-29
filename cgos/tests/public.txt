@@ -29,6 +29,8 @@ critpythonfixtest 21 12 5 image
 critsubjectsfixtest 76 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
+eactnotetest 356 0 15
+eacttest 394 0 25
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
@@ -63,7 +65,7 @@ gttest2 2 97 11 image
 homes2test 177 71 4 image
 homes3test 242 98 4 image
 homes4test 248 120 4 image
-homesearchtest 47 1 3 image
+homesearchtest 48 0 2
 imp2test 306 0 18
 inflate64test 22 0 29
 inp1test 85 10 4 image
@@ -234,7 +236,7 @@ v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
 v200crashtest 71 0 698
-v200cstest 1933 0 4
+v200cstest 2040 0 2
 v200dimtest 1496 24 71 image
 v200disctest 1550 0 15
 v200edgestest 669 86 224 image
@@ -286,15 +288,15 @@ v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210notesemutest 0 0 0 image
-v210notestest 157 0 8
+v210notestest 158 0 8
 v210recvtest 239 0 13
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
 v210viewtest 108 0 23
 v211usbtest 320 0 25
 vartest 122 31 31 image
+vnschtest 145 0 5 image
 wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
 wronganstest 137 0 16
-vnschtest 145 0 5 image

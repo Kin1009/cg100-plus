@@ -25787,7 +25787,173 @@ tangent	tan
 trapezium rule	quy tắc hình thang
 determinant	định thức
 variance	phương sai
+a drawing	một hình vẽ
+Next answer	Đáp án tiếp
+Show them	Hiện hết
+Text with LaTeX	Chữ và LaTeX
+Text and LaTeX	Chữ và LaTeX
+Note Line	Dòng ghi chú
+Drawing	Hình vẽ
+Show Answers	Hiện đáp án
+Cover Answers	Che đáp án
+Study	Ôn tập
+There is no page	Không có trang
+Greek	Chữ Hy Lạp
+Sets and Logic	Tập hợp và logic
+Arrows	Mũi tên
+Raised and Lowered	Chỉ số trên và dưới
+Drawing Words	Lệnh vẽ
+Can't be read	Không đọc được
+This can't be read:	Không đọc được chỗ này:
+Numbered	Đánh số
+Tick	Dấu đúng
+Statement	Khung ghi nhớ
+Formula: Given	Công thức: cho sẵn
+Formula: Learn	Công thức: cần nhớ
+Definition	Định nghĩa
+Line Across	Đường kẻ ngang
+Small Gap	Khoảng trống nhỏ
+Empty Drawing	Hình trống
+Area under a Graph	Diện tích dưới đồ thị
+Shapes and Names	Hình và tên gọi
+Curly Arrows	Mũi tên cong
+Circuit	Mạch điện
+Network	Mạng
+Trace Table	Bảng theo dõi biến
+Numbers to Change	Số thay đổi được
+Step by Step	Từng bước
+Square Root	Căn bậc hai
+Other Root	Căn bậc khác
+Lowered	Chỉ số dưới
+Integral with Limits	Tích phân có cận
+Logarithm	Lôgarit
+Column Vector	Vectơ cột
+Bar over It	Gạch trên
+Dot over It	Chấm trên
+Two Dots over It	Hai chấm trên
+Words	Chữ thường
+Formula on Its Own Line	Công thức riêng một dòng
+Bold	In đậm
+Link to a Page	Liên kết đến trang
+Link to a Form	Liên kết đến biểu mẫu
+Something Moving	Vật chuyển động
+Raised	Chỉ số trên
+Bullet Point	Gạch đầu dòng
+Symbols	Ký hiệu
+More Symbols	Ký hiệu khác
+More symbols	Ký hiệu khác
+Kind of Line	Loại dòng
+C++ Basics	C++ cơ bản
+What a program is	Lập trình là gì
+Program structure	Cấu trúc chương
+Variables, types	Biến, kiểu dữ liệu
+Operators, maths	Phép toán, hàm
+Formatting output	Định dạng dữ liệu
+Big O, speed	Độ phức tạp O
+Branches, loops	Rẽ nhánh, lặp
+If, else	Câu lệnh if
+Switch ... case	Lệnh switch
+Random numbers	Số ngẫu nhiên
+For loop	Vòng lặp for
+Finding errors	Tìm và sửa lỗi
+Functions, arrays	Hàm, mảng, chuỗi
+Functions	Hàm
+Files	Nhập xuất tệp
+1D arrays	Mảng một chiều
+Strings (@computing)	Chuỗi kí tự
+String functions	Hàm xử lí chuỗi
+2D arrays	Mảng hai chiều
+Grid walking	Duyệt trên lưới
+Search, sort	Tìm kiếm, sắp xếp
+Linear search	Tìm tuần tự
+Binary search	Tìm nhị phân
+Search the answer	Nhị phân đáp án
+Simple sorts	Sắp xếp đơn giản
+std::sort	Hàm sort
+Merge sort	Sắp xếp trộn
+Quick sort	Sắp xếp nhanh
+Counting sort	Đếm phân phối
+STL library	Thư viện STL
+vector (@computing)	vector
+stack	Ngăn xếp
+queue, deque	Hàng đợi
+priority_queue	Hàng đợi ưu tiên
+map	map, unordered_map
+STL algorithms	Thuật toán STL
+Prefix, pointers	Tiền tố, hai trỏ
+Prefix Sum Array	Mảng tổng tiền tố
+Suffix array sum	Mảng hậu tố
+Difference array	Mảng hiệu
+2D prefix sum	Tiền tố 2 chiều
+Two pointers	Hai con trỏ
+Sliding window	Cửa sổ trượt
+Merge two lists	Trộn hai dãy
+Kadane	Đoạn con lớn nhất
+Greedy, try all	Tham lam, vét cạn
+Greedy idea	Tham lam
+Interval choice	Chọn đoạn, lịch
+Try all cases	Vét cạn
+Backtracking	Quay lui
+Bit subsets	Tập con bằng bit
+Meet in middle	Chia đôi tập
+Number theory	Số học, tổ hợp
+Digits (@computing)	Tách chữ số
+Number bases	Hệ cơ số
+GCD, LCM	ƯCLN, BCNN
+Prime test	Kiểm tra nguyên tố
+Sieve	Sàng Eratosthenes
+Prime factors	Phân tích thừa số
+Mod, fast power	Chia dư, lũy thừa
+Combinations	Tổ hợp, Pascal
+Big numbers	Số rất lớn
+Dynamic program	Quy hoạch động
+DP idea	Ý tưởng QHĐ
+Coin change	Đổi tiền
+Knapsack	Cái túi
+Longest rising	Dãy con tăng
+Common subseq.	Dãy con chung
+Grid paths DP	QHĐ trên bảng
+Bitmask DP	QHĐ trạng thái
+Digit DP	QHĐ chữ số
+Tree DP	QHĐ trên cây
+Store a graph	Biểu diễn đồ thị
+DFS	DFS theo chiều sâu
+BFS	BFS chiều rộng
+Flood fill	Loang trên lưới
+Union-find	Hợp nhóm DSU
+Spanning tree	Cây khung nhỏ
+Topological sort	Sắp xếp tô pô
+Bridges, cuts	Cầu và khớp
+Strong parts, SCC	Liên thông mạnh
+LCA in a tree	Tổ tiên chung LCA
+Max flow	Luồng cực đại
+Data structures	Cấu trúc dữ liệu
+Linked list	Danh sách móc nối
+Binary tree	Cây nhị phân
+Monotonic stack	Stack đơn điệu
+Window maximum	Max cửa sổ trượt
+Fenwick tree	Cây Fenwick BIT
+Segment tree	Cây phân đoạn
+Sparse table	Bảng thưa
+Trie	Cây tiền tố Trie
+Strings, geometry	Xâu, hình học
+String hashing	Băm xâu
+KMP search	Tìm xâu KMP
+Z function	Hàm Z
+Rectangles	Hình chữ nhật
+Compress coords	Nén tọa độ
+Sweep line	Đường quét
+Convex hull	Bao lồi
+Game theory, Nim	Trò chơi Nim
+HSG exam guide	Ôn thi HSG
+Read the limits	Đọc giới hạn
+Check your work	Đối chiếu trâu
+Grade 9, city	HSG 9 thành phố
+Grade 12, city	HSG 12 thành phố
+National exam	HSG quốc gia
+C++ Programming	Lập trình C++
 Vietnam school	Khoa học VN
 Top Bar	Thanh trên
 Auto-Hide	Tự ẩn
 See-Through	Trong mờ
+Dijkstra in C++	Dijkstra trong C++

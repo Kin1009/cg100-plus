@@ -233,6 +233,18 @@ static int small_cell(uint16_t code, int *dx)       /* its advance, and where it
     return SMALL_ADV;
 }
 
+/* EACT4: a sign Casio's maths font has not (real numbers, an equilibrium's arrows), from the menu font's own: on the same base line, in a
+   cell of the font's width or its own when that is more */
+static __attribute__((noinline)) int own_glyph(int x, int y, uint16_t code, int small, bool draw)
+{
+    uint32_t r[18];
+    int const w = os_own_rows(code & 0xFF, r), cell = small ? SMALL_ADV : BIG_ADV, adv = w > cell ? w : cell;
+    x += (adv - w) / 2;
+    y += small ? 0 : 5;
+    for(int i = 0; draw && w && i < 18; i++) for(int j = 0; j < 24; j++) if(r[i] >> (23 - j) & 1) px(x + j, y + i);
+    return adv;
+}
+
 /* V110KEYS (measured): a bracket scrolled out of view still counts for the colours of the others */
 static void bracket_skip(uint16_t code)
 {
@@ -285,6 +297,7 @@ static int glyph(int x, int y, uint16_t code, int small)
         }
         return x - x0;
     }
+    if(code >> 8 == 0xE8) return own_glyph(x, y, code, small, true);
     if(small == 2) adv = small_cell(code, &dx);
     glyph1(x + dx, y, code, small);
     return adv;
@@ -293,6 +306,7 @@ static int glyph(int x, int y, uint16_t code, int small)
 static int code_width(uint16_t code, int small)
 {
     int adv = small ? SMALL_ADV : BIG_ADV, dx;
+    if(code >> 8 == 0xE8) return own_glyph(0, 0, code, small, false);
     if(code == 0x0F) return 2 * adv;    /* EZ1: drawn as ×10 */
     if(cat_token_const(code) >= 0) {       /* SCSYM */
         uint64_t const *m;

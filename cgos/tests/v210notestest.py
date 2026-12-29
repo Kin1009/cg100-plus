@@ -95,6 +95,7 @@ def block(body, **e):
     p = os.path.join(tempfile.mkdtemp(), 't.txt')
     open(p, 'w', encoding='utf-8').write(body)
     return int(re.search(r'^BLOCK .* h (\d+)', notes.sim(p, 't', '-1', e).stderr.decode('utf-8', 'replace'), re.M)[1]), notes.sim(p, 't', '0', dict(e, SIM_TEXTLOG='1')).stderr.decode('latin-1')
+check('3. a shape without corners and words far away stop nothing', block('```fig 60\npoly\ntext 9e9 -9e9 "x"\nbox 10 10 20 20\n```\n')[0] > 0)
 B = '| Against time | Gradient | Area |\n|---|---|---|\n| displacement | velocity | nothing useful |\n| velocity | acceleration | displacement |\n'
 check('3. a table with bold words is no higher', block(B)[0] == block(re.sub('(velocity|acceleration)', r'**\1**', B))[0], (block(B)[0], block(re.sub('(velocity|acceleration)', r'**\1**', B))[0]))
 W5 = ['Wonderfully', 'Extraordinarily', 'Characteristics', 'Thermodynamics', 'Electromagnetic']

@@ -20,7 +20,7 @@ has run on a calculator.
 
 ## Room in the core
 
-- `casio-latest`: CGOS.g3a 2,050,104 bytes, **47,048 left** of 2,097,152 (equations in the Table and Trace took about 6 KB).
+- `casio-latest`: CGOS.g3a 2,061,816 bytes, **35,336 left** of 2,097,152 (29 December, with the C++ pages and the notes in eActivity).
 - The fork's `main`: 2,066,764 bytes, **30,388 left** (same day, pull request 12 in).
 - Prob Sim left the core for that: `CGPROB.CGP`, 33 KB, copied with the other parts. How it was done, for the next time the core is full:
   - A whole app gives far more than its tables alone: 43 KB for Prob Sim, against 13 KB for its pictures. Recursion, Dyna Graph and Conic Graphs are apps like it, still in the core; not looked at yet.
@@ -58,10 +58,13 @@ Upstream 2.1 passes these; ours does not, so they are ours. Not bisected.
   `partstest` passed in the emulator, 401 of 402 (the busy ring on HOME, which that emulator shows on CASIO's own HOME too).
 - **Small menu fixes: done** (29 December). Python's CATALOG ends Symbol, All (so a suite that pressed `CATALOG 8` / `9` / `0` for All / os / time with the + on needs `7` / `8` for os / time and `CATALOG UP` for All). `{` `}` on SHIFT 6 and SHIFT x (the + only). Sci Constants and Formulae follow Unit Conversions in every country's Catalog. Main Memory entries are drawn as Memory's lists (`docs/shots/menufix/`). Kin's "colour glitch" report was dropped by Kin on 29 December without a change. Full run without the OS image (29 December): the suites below their record are the ones listed above as red before, `femboytest` and `v103themetest`; `ourstest` catalog/python and three `cntrytest` checks fail only on the stand-in (59/59 and 13/13 with the image). The run needs SymPy and NumPy (`pip install sympy numpy`), or five suites stop early. Not run on a calculator.
 - **Vietnamese mode and school pages: done** (29 December; `.CGVN.CGP`; "Vietnamese mode" in docs/ARCHITECTURE.md, test `vnschtest.py`). It is the language Tiếng Việt with the + on. Science and Toán show grades 9 to 12; the
-  Periodic Table shows school masses and valencies. `science/` builds `Science.g3a` on its own. The installer has to ship `.CGVN.CGP` (and `Science.g3a` if wanted). Comp Sci's content for HSG Tin học is a later item.
+  Periodic Table shows school masses and valencies. `science/` builds `.CGVNSCI.g3a` on its own. The installer has to ship `.CGVN.CGP` (and `.CGVNSCI.g3a` if wanted). Comp Sci's content for HSG Tin học is a later item.
   eActivity had stopped building after the Casio-letters and memory work (fixed: its part list, and `#pragma weak late_pyplus` in `py_run.c`). Kin has not read the pages. Not run on a calculator.
 - **Version:** this branch is 2.0.2.1 (`cgos/parts-info.json`). The installer prefers the online CG100+ when that is the same or later, so raise ours when upstream releases something newer.
 - **Graph&Table, any equation: done** (`docs/reports/REPORT-eqtable.md`). Upstream's engine (Equation rows) already drew them; it is the only one. New: the Table has a column for each y, Trace starts and jumps anywhere on the curve, equations up to about 500 characters. Graph lines are thicker (Normal 2.75 dots, `cgos/src/lines.c`), for every app that draws with them. `v200eqfasttest`'s pictures hold the line widths: after changing a width, record them from a build with only that change, with the real OS image. Not run on a calculator; the Table of an equation that isn't a quadratic in y is the one to time.
+- **Notes as eActivity pages, LaTeX in eActivity: done** (`docs/reports/REPORT-eactnotes.md`; `cgos/tools/notes.py pages DIR`; `eactnotetest.py`). A note line is chunk 8 of `.g4e`, drawn by the Notes app's code. `latex.c`,
+  `eact_note.c` and `eact.c` are only in `EACT.g3a` (the linker drops them from CGOS). Only two notes are written so far. Not run on a calculator.
+- **Missing parts and hidden names: done** (29 December; PR 19 brings it to main). Parts are `.CG*.CGP`; `part_path` (`cgos/src/parts.c`) opens whichever name carries this build's mark, so old names still work. What needs a part that isn't there is grey (`PART_THERE`, `OS_OFF_INK`, `POP_OFF`); HOME search and the Catalog leave a missing app's rows out. A shell or Python glob such as `CG*.CGP` skips the hidden files: write `.CG*.CGP` (GitHub's workflow needs `include-hidden-files` too). Python cannot open dot names, so the parts stay out of a script's reach. **Still to do:** the installer must write the new names and remove the old copies; run `cgos/tests/partstest.py` and the other emulator suites on the Mac. Not run on a calculator.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)
@@ -70,3 +73,4 @@ eActivity; flag and Femboy themes and the Nonbinary flag stack; Question's topic
 constants and formulae; Memory long names and editor; Prime Factorization in FORMAT; menu order for International; greyed menu items; Python CATALOG on OS 02.00 and Python
 1.29 pack; numbered menus, Geometry and Financial pages; add-ins on HOME; macOS build of the simulator and tests; build cache and CPU sharing; the mpm menu.
 Simultaneous (every solution) needs no PR: upstream 2.1 has it.
+- **Computer Science C++ pages: done** (29 December; `cgos/notes/cpp/`, `cgos/tools/cpp_pages.py`, guide 22 on cg100-guides). 105 pages, pull request 20 on the fork's main. Vietnamese opens on them; other languages have a C++ Programming row. Search matches names and key words, not page text. The grade 12 / national topic choice follows the Ministry's 2025 specialised informatics draft; no teacher has checked the Vietnamese. Core room on casio-latest about 35 KB. Not run on a calculator.
