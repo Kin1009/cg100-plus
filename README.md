@@ -16,6 +16,7 @@ The pictures on this page are from the PC simulator.
 
 - **eActivity**: pages that mix text, calculations, pictures, live graphs, the work of other apps, and notes with LaTeX formulas, tables and moving drawings. It is a second add-in, `EACT.g3a`. [How to use it](docs/casio/eactivity.md).
 - **Everything CG100+ has to read, as eActivity pages**: 448 `.g4e` pages in folders by subject and grade, which eActivity's list now shows. Make them with `python3 cgos/tools/allnotes.py FOLDER` (build the simulator first), or take them from [eActivity-Reimagined](https://github.com/Kin1009/eActivity-Reimagined/tree/master/pages). They need this newer eActivity and have only been opened in the simulator.
+- **E-CON5**: sensors on the 2.5 mm jack through an ESP32-C3 box you wire yourself, laid out after CASIO's data logger app: any channel number, your own sensor files, timed or manual capture, graph, table, lists and CSV. [How to use and wire it](docs/ECON5.md). Never run on a calculator or a board: measure the jack's voltage before connecting anything.
 - **Science** and **Periodic Table** on HOME. Science has Biology, Chemistry and Physics in one place.
 - **A password** for CG100+, asked at the start and after ON, with a recovery code. It does not encrypt anything. [How it works](docs/casio/system-link-password.md).
 

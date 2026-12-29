@@ -23250,12 +23250,6 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: boekje
 One value has no standard\ndeviation: it divides by n-1	Eén waarde heeft geen standaard-\nafwijking: er wordt door n-1 gedeeld
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(gemiddelde van %s)² = %s-%s×%s² = %s
-The .py file goes first:	Het .py-bestand gaat voor:
-%d Bytes	%d bytes
-C++ Programming	C++-programmeren
-Top Bar	Bovenbalk
-Auto-Hide	Auto-verbergen
-See-Through	Doorzichtig
 Measure the calculator's	Meet eerst de TX
 TX first: 3.3 V at most.	: hoogstens 3.3 V.
 2.5 mm plug:	2.5 mm-stekker:

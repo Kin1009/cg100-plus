@@ -68,6 +68,7 @@ All but the last were the same before the merge. What needs CASIO's OS in the em
   `eact_note.c` and `eact.c` are only in `EACT.g3a` (the linker drops them from CGOS). Every other page to read is made into a `.g4e` too: `cgos/tools/allnotes.py OUT` (448 pages in folders;
   `allnotestest.py`); eActivity's list has folders. Not run on a calculator.
 - **Missing parts and hidden names: done** (29 December; PR 19 brings it to main). Parts are `.CG*.CGP`; `part_path` (`cgos/src/parts.c`) opens whichever name carries this build's mark, so old names still work. What needs a part that isn't there is grey (`PART_THERE`, `OS_OFF_INK`, `POP_OFF`); HOME search and the Catalog leave a missing app's rows out. A shell or Python glob such as `CG*.CGP` skips the hidden files: write `.CG*.CGP` (GitHub's workflow needs `include-hidden-files` too). Python cannot open dot names, so the parts stay out of a script's reach. **Still to do:** the installer must write the new names and remove the old copies; run `cgos/tests/partstest.py` and the other emulator suites on the Mac. Not run on a calculator.
+- **E-CON5: done** (29 December; `docs/ECON5.md`, `docs/reports/REPORT-econ5.md`, `econtest.py`; part `.CGECON.CGP`; PRs 27 and 29 on the fork's main). HOME DOWN x5 OK. A measurement keeps the screen on (`os_awake`). Not run on a calculator or an ESP32.
 - A new app or big feature goes in a part of its own (`docs/ARCHITECTURE.md`, "how to add one").
 
 ## Not in the five small PRs (only on casio-latest, Kin to decide)

@@ -83,6 +83,8 @@ static char const *const colour_name[7] = { "\x03" "0Black", "\x03" "1Blue", "\x
                                             "\x03" "4Green", "\x03" "5Cyan", "\x03" "6Yellow" };
 static char const *const conv_name[4] = { "y=ax+b", "y=ax\xe5\xc2+bx+c", "y=a\xe5\x8d" "ln(x)+b", "y=f(x)" };
 
+void os_awake(void);            /* keywait.c */
+
 //--- the sensor box --------------------------------------------------------------------------------------------
 
 /* one question, its answer in r; the port is open */
@@ -1398,7 +1400,8 @@ static bool wait_start(void)
             char s[16];
             snprintf(s, sizeof s, "%d s", left);
             wait_draw(s, TR("Counting down..."));
-            if(cancels(key_wait_timeout(100))) return false;
+            os_awake();         /* (nobody presses a key meanwhile: no dimming, no Auto Power Off) */
+            if(cancels(os_key_wait_watch(100))) return false;
         }
     }
     return true;
@@ -1473,7 +1476,8 @@ static bool timed(void)
             graph_draw();
             dupdate();
         }
-        int k = key_wait_timeout(50);
+        os_awake();             /* a measurement is not idle time, however long */
+        int k = os_key_wait_watch(50);
         if(cancels(k)) stop = true;
         if(k == K_UP || k == K_DOWN) g_ch = (g_ch + (k == K_UP ? EC_COLS - 1 : 1)) % EC_COLS;
         if(!stop && cg_ms() - heard > 3000) lost = stop = true;

@@ -23438,12 +23438,6 @@ Formulae: the formulae on pages 2 and 3 of every OCR MEI paper, what you must le
 MEI: Booklet	MEI: caderno
 One value has no standard\ndeviation: it divides by n-1	Um só valor não tem desvio\npadrão: divide-se por n-1
 Sxx = Σ%s²-n×(mean of %s)² = %s-%s×%s² = %s	Sxx = Σ%s²-n×(média de %s)² = %s-%s×%s² = %s
-The .py file goes first:	O arquivo .py vem primeiro:
-%d Bytes	%d bytes
-C++ Programming	Programação C++
-Top Bar	Barra superior
-Auto-Hide	Ocultar auto
-See-Through	Translúcida
 Measure the calculator's	Meça primeiro o TX
 TX first: 3.3 V at most.	: 3.3 V no máximo.
 2.5 mm plug:	Ficha de 2.5 mm:

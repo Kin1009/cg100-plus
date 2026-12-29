@@ -1,4 +1,4 @@
-econtest 29 29
+econtest 44 44
 simtest 270 273
 disttest 547 547
 gttest2 543 552
@@ -229,7 +229,7 @@ partscachetest 53 53
 v201cachetest 8 8
 v200powertest 182 182
 v200crashtest 71 71
-v200kinfixtest 140 140
+v200kinfixtest 130 130
 memfilestest 267 267
 v200usbtest 163 163
 v200screentest 108 108
