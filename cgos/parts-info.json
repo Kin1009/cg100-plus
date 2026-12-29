@@ -152,6 +152,13 @@
     ".CGMATHS.CGP"
    ]
   },
+  ".CGECON.CGP": {
+   "title": "E-CON5 sensors",
+   "about": "The E-CON5 app: sensors on an ESP32-C3 on the 3-pin port, captured into lists, graphs and CSV",
+   "default": true,
+   "required": false,
+   "needs": []
+  },
   ".CGUNITS.CGP": {
    "title": "Units",
    "about": "Units in Calculate: 5 km/h × 20 min = 1.67 km, any unit into another, the physical constants with theirs",

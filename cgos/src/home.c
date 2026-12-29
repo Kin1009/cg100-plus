@@ -109,7 +109,7 @@ static int cas_n(void) { return os_extras && set_v[SI_CASHOME] == 1 ? 1 : 0; }
 bool app_missing(int a)
 {
     if(!os_extras) return false;
-    return (a == 12 && !PART_THERE(pyplus)) || ((a == 14 || a == 15) && !PART_THERE(apps)) || (a == 16 && !PART_THERE(probsim));     /* Python, Financial, Geometry, Prob Sim */
+    return (a == 12 && !PART_THERE(pyplus)) || ((a == 14 || a == 15) && !PART_THERE(apps)) || (a == 16 && !PART_THERE(probsim)) || (a == 20 && !PART_THERE(econ));     /* Python, Financial, Geometry, Prob Sim, E-CON5 */
 }
 static bool taken_update(bool look)     /* false: they are what they were. look: also whether each one's part is there (storage is searched) */
 {

@@ -21,6 +21,7 @@ drawing, search, settings. A part is a subject or an app that is opened now and 
 | `CGCAS.CGP` | CAS: what works a line out with giac, the menus by task, all commands, Working for matrices and Laplace (`cw_*.c`, docs/documents.md) | the app's screen is Calculate's (`calc.c`, `cas_on`); a CAS page is `CGDOCS.CGP`; fallback `CGMATHS.CGP`; exact answers beyond Calculate's: `CGGIAC.CGP` |
 | `CGDIFF.CGP` | Slope Field, Phase Plane: differential equations drawn (`de*.c`), from Equation and the search | `CGMATHS.CGP` |
 | `CGUNITS.CGP` | Units in Calculate: their arithmetic, lists, conversions (`units.c`; the letters' and Ans's units and what a line needs to know of them are `unit.c`, in the core) | |
+| `CGECON.CGP` | The E-CON5 app: sensors on an ESP32-C3 on the 3-pin port (docs/ECON5.md) | |
 | `.CGVN.CGP` | Vietnam's school science and maths, grades 9 to 12, while the language is Tiếng Việt (`vnsch.c`; the text: `cgos/vn/*.txt`, packed by `tools/mkvn.py`) | |
 | `CGNOTES.CGP` | What draws, lists and searches the subjects' notes (docs/NOTES.md). Not finished: `"listed": false` in parts-info.json keeps it out of `parts.json`, so no installer offers it | |
 | `CGNMATHS.CGP`, `CGNFURTH.CGP`, `CGNBIO.CGP`, `CGNCHEM.CGP`, `CGNPHYS.CGP`, `CGNCS.CGP`, `CGNGCSE.CGP` | A subject's notes; no code in them, no build makes them yet: `tools/notes.py build` (docs/NOTES.md, "The files") | `CGNOTES.CGP` |
@@ -146,6 +147,7 @@ until the script ends.
 | Slope Field | the symbolic maths (it reads the equations and solves the exact ones) | no row for it in Equation's Differential Equation, none in the search |
 | Geometry, Financial | the core only | the app says so; its rows are in no search |
 | Prob Sim | the core only | the app says so |
+| E-CON5 | the core only | the app says so |
 
 An AQA A-level student needs the core and A-level Maths. Further Maths, the sciences, Computer Science, GCSE and Python are choices. **The default is all of them:**
 nobody loses what CG100+ 1.0 had. Edexcel's A-level Maths shares its code with AQA's (one solver, one table), so it isn't a file of its own.

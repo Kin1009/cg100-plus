@@ -28,6 +28,7 @@ critpythonfixtest 21 12 19 image
 critsubjectsfixtest 75 0 2
 disttest 269 52 4 image
 dtabletest 43 0 2
+econtest 29 0 0
 edxalgebratest 98 0 7
 edxcalctest 60 0 6
 edxfix2test 165 0 6
@@ -68,8 +69,8 @@ inflate64test 22 0 29
 inp1test 85 10 4 image
 inp2test 49 32 5 image
 keys1test 23 39 4 image
-latecalltest 26 0 2
-latetest 2798 0 236
+latecalltest 28 0 1
+latetest 2907 0 157
 lettertest 3266 552 225 image
 leveltest 56 0 3
 listtest 589 43 7 image
@@ -81,7 +82,7 @@ menunumtest 608 0 61
 mpytest 55 0 4
 nb1test 57 0 2
 noexamtest 7 0 1
-noparttest 122 0 4
+noparttest 124 0 2
 normgttest 44 1 2 image
 notestest 94 3 4 image
 nov0fix1test 37 0 1
@@ -139,10 +140,10 @@ statvartest 84 0 1
 stdformtest 16 0 1
 tailtest 25 0 1
 theme2test 517 82 44 image counter
-topbartest 16 0 5
 themetest 1163 0 59
 titletest 40 0 2
 toktest 520 27 27 image
+topbartest 16 0 5
 tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 9 image
@@ -264,7 +265,7 @@ v200readingtest 1209 0 226
 v200realtest 0 45 0 image
 v200screenemu 0 37 0 emulator
 v200screentest 108 0 80
-v200selftest 459 0 6
+v200selftest 468 0 5
 v200selftestemu 0 1 0 image
 v200smoothtest 480 8 8 image
 v200snaptest 26 26 7 image emulator
@@ -310,8 +311,8 @@ v210workingtest 47 0 1
 v210worksweep 675 0 13
 v211usbtest 320 0 25
 vartest 122 31 31 image
+vnschtest 145 0 5 image
 wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
 wronganstest 137 0 16
-vnschtest 145 0 5 image

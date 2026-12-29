@@ -1452,6 +1452,7 @@ My files\\*
 Chữ của CG100+ bằng tiếng Anh
 (thiếu CGLANGVI.CGP)
 A-level (AQA)
+G4C1\nunit=%s\nf=%s\ne=
 GCSE (tiếng Anh)
 A-level (tiếng Anh)
 Khoa học

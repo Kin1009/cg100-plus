@@ -16,11 +16,10 @@ char const *const app_names[APP_COUNT] = {
    may be missing from the build; adding a file that defines one is all it takes.
    V200KINFIX: opening it says so in a pop-up over HOME (Kin1009's idea; it was a white page of its own) */
 os_next_t exam_run(void) __attribute__((weak));
-os_next_t econ_run(void) __attribute__((weak));
 
 bool app_coming(int app, void (*behind)(void))
 {
-    if(apps[app].run) return false;
+    if(apps[app].run && (app != 20 || os_extras)) return false;     /* (E-CON5: CG100+'s own, the + only) */
     popup_message(app_names[app], "Coming in a future update.", behind);
     return true;
 }
@@ -29,6 +28,7 @@ bool app_coming(int app, void (*behind)(void))
 os_next_t fin_run(void) { return PART_READY(apps, NULL) ? fin_main() : GO_HOME; }
 os_next_t geom_run(void) { return PART_READY(apps, NULL) ? geom_main() : GO_HOME; }
 os_next_t probsim_run(void) { return PART_READY(probsim, NULL) ? probsim_main() : GO_HOME; }
+os_next_t econ_run(void) { return PART_READY(econ, NULL) ? econ_main() : GO_HOME; }
 
 app_t const apps[APP_COUNT] = {
     {"calc", calc_run}, {"equation", eq_run}, {"dist", dist_run}, {"stat", stat_run}, {"gt", gt_run},
