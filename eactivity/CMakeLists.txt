@@ -23,7 +23,7 @@ cg100_addin(TARGET eact FILE "EACT.g3a" NAME "eActivity" ROM 3 ROM_K 2020
   PARTS .CGEACT.CGP=bio,chem,phys,gcse,solve,furth,formula,check,cas,cs,disc,diff,pract,show,apps,docs,casapp,nview,units,graph,solid,stat,sheet,data,prob,qbig,vn
   PARTS_NOTE parts-info.json
   PART_TABLES sci_chem sci_bio sci_phys sci_gcse xf_forms SU_MASS SU_KG SU_VOL SU_VOLCM SU_M3 SU_CONC SU_GDM SU_PRES SU_TEMP SU_ENERGY SU_KJ SU_TIME SU_LEN SU_MOL SU_DENS SU_PC SU_KJMOL SU_VOLT SU_HZ SU_SPEED sci_rf_f sci_rf_e sci_unc_f sci_unc_e
-  SOURCES src/main.c ${EACT_SOURCES} "${CGOS}/unlz.S" "${CGOS}/softdf.S")
+  SOURCES src/main.c ${EACT_SOURCES} "${CGOS}/unlz.S" "${CGOS}/mem.S" "${CGOS}/softdf.S")
 target_include_directories(eact PRIVATE "${CGOS}")
 # as cgos: the active theme's palette goes on the way to the display (theme.c)
 target_link_options(eact PRIVATE -Wl,--wrap=dupdate -Wl,--wrap=cg_update_rect)
