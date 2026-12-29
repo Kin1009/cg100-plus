@@ -1311,3 +1311,6 @@ zLow
 *.mpy
 Chữ của CG100+ bằng tiếng Anh
 (thiếu CGLANGVI.CGP)
+GCSE (tiếng Anh)
+A-level (tiếng Anh)
+Khoa học

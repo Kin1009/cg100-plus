@@ -48,6 +48,8 @@
 #include "database.h"
 #include "inflate.h"
 #include "homesearch.h"   /* V110SEARCH */
+#include "lang.h"
+#include "vnsch.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -194,9 +196,35 @@ static bool bracketed(int n)
     return wed && (wed[n - 1].bits & 1) ? !b : b;
 }
 
+/* Vietnamese: the school book's atomic mass, a whole number but for chlorine's 35.5 (a mass typed in stays as typed) */
+static char const *school_weight(int n)
+{
+    static char w[8];
+    if(n == 17) return "35.5";
+    snprintf(w, sizeof w, "%d", (int)(strtod(def_weight(n), NULL) + 0.5));
+    return w;
+}
 static char const *weight_plain(int n)
 {
-    return wed && (wed[n - 1].bits & 2) ? wed[n - 1].w : def_weight(n);
+    if(wed && (wed[n - 1].bits & 2)) return wed[n - 1].w;
+    return vn_mode() ? school_weight(n) : def_weight(n);
+}
+/* ... and its valencies (hoá trị), as school teaches them for an element's usual compounds; "" not taught */
+static char const *valency(int n)
+{
+    static char const *const v[104] = {
+        "I", "0", "I", "II", "III", "II, IV", "I, II, III, IV, V", "II", "I", "0",                          /* H-Ne */
+        "I", "II", "III", "IV", "III, V", "II, IV, VI", "I, III, V, VII", "0", "I", "II",                   /* Na-Ca */
+        "III", "II, III, IV", "II, III, IV, V", "II, III, VI", "II, IV, VII", "II, III", "II, III", "II", "I, II", "II",     /* Sc-Zn */
+        "III", "II, IV", "III, V", "II, IV, VI", "I, III, V, VII", "0", "I", "II", "III", "IV",             /* Ga-Zr */
+        "III, V", "II, III, VI", "IV, VII", "II, III, IV, VI, VIII", "III", "II, IV", "I", "II", "III", "II, IV",   /* Nb-Sn */
+        "III, V", "II, IV, VI", "I, III, V, VII", "0", "I", "II", "III", "III, IV", "III, IV", "III",       /* Sb-Nd */
+        "III", "II, III", "II, III", "III", "III, IV", "III", "III", "III", "III", "II, III",               /* Pm-Yb */
+        "III", "IV", "V", "II, IV, VI", "IV, VII", "IV, VIII", "III, IV", "II, IV", "I, III", "I, II",      /* Lu-Hg */
+        "I, III", "II, IV", "III, V", "II, IV", "I", "0", "I", "II", "III", "IV",                          /* Tl-Th */
+        "IV, V", "IV, VI", "IV, V", "III, IV", "III", "III", "III, IV", "III", "III", "III",               /* Pa-Fm */
+        "III", "II", "III" };                                                                             /* Md-Lr */
+    return n >= 1 && n <= 103 ? v[n - 1] : "";
 }
 
 static void weight_text(int n, char *out, int size)
@@ -495,6 +523,13 @@ static void draw_detail(void)
     static uint8_t const sbit[5] = { 0x10, 0x20, 0x04, 0x40, 0x80 };
     static char const *const sname[5] = { "Alkali Metal", "Alkaline Earth", "Halogen", "Noble Gas", LANG_ID(3092, "Rare Earth") };
     for(int i = 0; i < 5; i++) if(f & sbit[i]) { os_text(FR_X + 12, FR_Y + y + 57, OSF_MENU, OS_BLACK, sname[i]); break; }
+    if(vn_mode() && *valency(cur)) {        /* (on the series' line: after its name, where there is one) */
+        char hv[48];
+        snprintf(hv, sizeof hv, "%s %s", VN_VALENCY, valency(cur));
+        int x = 12;
+        for(int i = 0; i < 5; i++) if(f & sbit[i]) { x += os_text_width(OSF_MENU, sname[i]) + 12; break; }
+        os_text_raw(FR_X + x, FR_Y + y + 57, OSF_MENU, OS_BLACK, hv);
+    }
     ctext(0, y + 76, config(cur), 30);
     /* V200LANG: the OS has two lines to an element, in their order */
     char const *line[2];

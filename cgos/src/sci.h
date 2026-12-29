@@ -240,6 +240,7 @@ extern sci_unit_t const SU_MASS[], SU_KG[], SU_VOL[], SU_VOLCM[], SU_M3[], SU_CO
 /* --- the screens ----------------------------------------------------------------------- */
 typedef struct { char const *name, *keys; } sci_row_t;      /* a form as HOME's search needs it (sci.c, the index: copies) */
 bool sci_run(sci_subject_t const *s);       /* its lists; true: HOME was pressed */
+bool sci_note_page(char const *title, char const *note);      /* sentences divided by \037 */
 int sci_list_pick(char const *const *names, int n, int *at);      /* HOME's Science cell: the subject's row, at too; -1 BACK, -2 HOME */
 int sci_count(void);                        /* every form, for the searches */
 int sci_first(sci_subject_t const *s);      /* the number of its first form */
