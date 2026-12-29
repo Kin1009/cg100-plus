@@ -70,3 +70,4 @@ eActivity; flag and Femboy themes and the Nonbinary flag stack; Question's topic
 constants and formulae; Memory long names and editor; Prime Factorization in FORMAT; menu order for International; greyed menu items; Python CATALOG on OS 02.00 and Python
 1.29 pack; numbered menus, Geometry and Financial pages; add-ins on HOME; macOS build of the simulator and tests; build cache and CPU sharing; the mpm menu.
 Simultaneous (every solution) needs no PR: upstream 2.1 has it.
+- **Computer Science C++ pages: done** (29 December; `cgos/notes/cpp/`, `cgos/tools/cpp_pages.py`, guide 22 on cg100-guides). 105 pages, pull request 20 on the fork's main. Vietnamese opens on them; other languages have a C++ Programming row. Search matches names and key words, not page text. The grade 12 / national topic choice follows the Ministry's 2025 specialised informatics draft; no teacher has checked the Vietnamese. Core room on casio-latest about 35 KB. Not run on a calculator.
