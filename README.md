@@ -56,7 +56,7 @@ No teacher has checked these pages.
 ### Look
 
 - **Your own picture behind every screen**, from a PNG, BMP or JPEG ([how](docs/reports/REPORT-background.md)).
-- **A see-through top bar that can hide** in Calculate: System > Display Settings > Top Bar is Auto-Hide (the start: it goes while you look back through the history, and SHIFT or ALPHA brings it back), See-Through or Casio's solid bar ([report](docs/reports/REPORT-topbar.md)).
+- **A see-through top bar that can hide**, on every page: System > Display Settings > Top Bar is Light Tint (the start), Dark Tint or Casio's solid bar, and Hide on Scroll takes it away while you scroll down. It is upstream's ([report](docs/reports/REPORT-upstream-dec29.md)).
 - More themes, and the flag themes drawn as plain stripes.
 - Everything is written in the calculator's own fonts, notes included.
 
@@ -67,7 +67,7 @@ No teacher has checked these pages.
 - "Not enough memory" after using the calculator for a while ([what was wrong](docs/reports/REPORT-memkeep.md)).
 - The screen staying dim after a key ([report](docs/reports/REPORT-dimwake.md)).
 - What needs a missing part file is greyed out, and the part files are hidden.
-- Prob Sim is a part of its own, which makes room in the core.
+- Casio's apps (Graph&Table, Statistics, Prob Sim and the rest) are a part of their own, and the core is packed: 1.26 MB of 2.
 - [`mpm-menu/`](mpm-menu/README.md): the add-in menu that starts CG100+, redrawn. It is built separately.
 - The simulator and tests also run on macOS, and builds are cached.
 
@@ -179,7 +179,7 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 
 Copy the files to the top folder of the calculator in USB Flash mode. The part files' names start with ".", so your computer may hide them. Add-ins only open on a calculator that already has Casio Unlocked's add-in menu. The core and its parts must come from the same build.
 
-The part files are `.CGMATHS.CGP` (always needed), one for each subject, and a few for single apps. giac, the second maths engine, is left out unless you build with `CG_WITH_GIAC=1`; it needs the 15 MB storage that Casio Unlocked sets up.
+The part files are `.CGMATHS.CGP` and `.CGCASIO.CGP` (always needed), one for each subject, and a few for single apps. giac, the second maths engine, is left out unless you build with `CG_WITH_GIAC=1`; it needs the 15 MB storage that Casio Unlocked sets up.
 
 [docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator and the tests, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) how it is put together.
 
