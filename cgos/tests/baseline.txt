@@ -216,7 +216,7 @@ partstest 468 468
 partsgiactest 336 336
 noparttest 113 113
 v200cstest 1933 1933
-latecalltest 28 28
+latecalltest 26 26
 partscachetest 53 53
 v201cachetest 8 8
 v200powertest 182 182
