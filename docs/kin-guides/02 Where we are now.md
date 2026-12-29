@@ -1,6 +1,6 @@
 # Where we are now
 
-**This is the only status page. Update it, don't add another.** Last updated 29 December 2026, 19:25 (Vietnam).
+**This is the only status page. Update it, don't add another.** Last updated 29 December 2026, 19:35 (Vietnam).
 
 ## Commits
 
@@ -17,10 +17,9 @@ The Mac's `/Volumes/Code/cg100-plus` was at `682800c0`: fast-forward it first (3
 
 ## Still moving
 
-- The installer is being built and self-tested on the Mac from casio-latest `af67fcac` (older than the upstream merge).
-- The port thread is testing two small fixes: a strip of the top bar left in Notes, and the battery read twice at a start. No PR yet.
-- The two upstream PRs are **drafted, not opened** (project files, `upstream-pr/`). Test results still to be filled in. Links: none yet.
-- `docs/HANDOFF-queue.md` is a working note and is now on `main`: decide whether to leave it out of the upstream PR.
+- **Port thread (Mac):** running the emulator sets on `55c0ae86` and fixing two things: a strip of the top bar in Notes, and the battery icon staying full under the see-through top bar. No PR yet.
+- **Installer thread:** testing a build with CG100+ 2.0.2.2 and E-CON5 from `af67fcac`. It tests the installer only and **is not for flashing**. One more repack comes with the battery fix; that one is for Kin, with new steps on page 19.
+- **Upstream PRs:** drafted, not opened (project files, `upstream-pr/`). [PR 43](https://github.com/Kin1009/cg100-plus/pull/43) takes the internal handoff note out of `main`. Links to upstream PRs: none yet.
 
 ## Waiting for Kin
 
@@ -29,7 +28,7 @@ The Mac's `/Volumes/Code/cg100-plus` was at `682800c0`: fast-forward it first (3
 
 ## Next
 
-1. The two small fixes, into `casio-latest` then `main`.
+1. Port thread's fixes into `casio-latest`, then `main`.
 2. Installer self-test passes, then `upstream-2.0.4` into casio-unlocked `main`.
 3. Check upstream once more, fill in the test results, open the two PRs.
-4. On the Mac: the emulator sets on the merged build, then a new installer build.
+4. Final installer build with the fixed CG100+.

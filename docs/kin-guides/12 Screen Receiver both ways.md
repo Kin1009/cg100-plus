@@ -1,6 +1,6 @@
 # 12 Screen Receiver, both ways
 
-Written 26 December 2026, updated the same evening: **it is built now**, on the local branch `screen-receiver` (folder `/Volumes/Code/cg100-plus/.work/screen`). Not pushed.
+Written 26 December 2026. **It is built and part of CG100+ now** (`casio-latest` and `main`). The speed test files below stay for the third run, which Kin has not done.
 The first run on the real calculator is below. "Measured" means run on this Mac. "Read" means seen in the code. "Estimate" means worked out, not tested.
 
 ## What it does now

@@ -1,5 +1,7 @@
 # The 3-pin port (2.5 mm jack)
 
+> **29 December:** OS 2.20 with add-ins is installed on the 875, and E-CON5 is built on this port ([24](24%20E-CON5%20and%20the%20ESP32%20box.md)). The serial test below has still not been run, and it is still the first thing to do.
+
 Research by Claude, 27 December 2026. **Nothing here has run on a real calculator yet.** The test add-in was built, and its driver was checked on a PC against a small model of the chip.
 
 Files: the `3-pin port` folder in the project files has `Serial.g3a`, `serial-add-in.patch` (its source, for CG100P-Modded) and `esp32_link/esp32_link.ino`.

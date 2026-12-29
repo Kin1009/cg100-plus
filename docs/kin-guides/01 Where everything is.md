@@ -1,14 +1,12 @@
 # Where everything is
 
-> **Out of date (29 December).** Branches and folders are now in [31 Setting up](31%20Setting%20up.md). `casio-combined` and `.work/combo` are finished with. The work is on `casio-latest`. Only "Inside the code", "What must never be put online" and "Back it up" below still hold.
-
-> **Newer, 26 December 2026:** the work goes on in `/Volumes/Code/cg100-plus`, branch `casio-latest`, on the owner's newest code. CG100+ is `CGOS.g3a` plus files, not in flash. See [13 Porting to the newest upstream](13%20Porting%20to%20the%20newest%20upstream.md). Where this page says otherwise (`.work/combo`, `casio-combined`, sizes), that page is right.
+> **Out of date (29 December).** Parts of the lower half are old: for branches and folders use [31 Setting up](31%20Setting%20up.md). `casio-combined` and `.work/combo` are finished with.
 
 ## The short answer
 
-- **The project belongs in** `/Volumes/Code/cg100-plus`.
-- **The finished, joined-up work is in** `/Volumes/Code/cg100-plus/.work/combo`, on the branch `casio-combined`. Start new work from there.
-- **Online:** the owner's repository is `https://github.com/PointOfPressure/cg100-plus` (called `origin` in git). Kin's copy is `https://github.com/Kin1009/cg100-plus` (called `kin`).
+- **The project is in** `/Volumes/Code/cg100-plus`.
+- **The full version is the branch** `casio-latest`. Start new work from there.
+- **Online:** upstream is `https://github.com/PointOfPressure/cg100-plus` (called `origin` on the Mac). Kin's fork is `https://github.com/Kin1009/cg100-plus` (called `kin`).
 
 Older notes that say the code is in `casio-unlocked` are out of date.
 
@@ -22,16 +20,9 @@ List them:
 git -C /Volumes/Code/cg100-plus worktree list
 ```
 
-| Folder | Branch | What it is |
-| --- | --- | --- |
-| `.work/combo` | `casio-combined` | **Everything joined: use this** |
-| `.work/next` | `casio-main4` | Our work on the owner's newest code, without the three redesigns |
-| `.work/numbers` | `casio-menu-numbers` | Numbers on the full-screen menus. Its uncommitted files are Mac-only fixes: never commit them there |
-| `.work/test` | `casio-next` | Exactly what is in pull request 149 |
-| `.work/own` | none | The owner's code with only the Mac fixes, for comparing test scores |
-| the main folder | `casio-features` | Old and local only. **Never push it**: its history has a private path in it |
+Each job has its own folder under `.work/`; `git worktree list` says which branch each holds. `.work/combo`, `.work/next` and the others named in older notes are finished with.
 
-Branches called `backup-...` are safety copies. Leave them.
+**Never push the branch `casio-features`** (old, local only): its history has a private path in it. Branches called `backup-...` are safety copies. Leave them.
 
 ## Inside the code
 
@@ -81,9 +72,9 @@ Where to look for a thing in `cgos/src/`:
 
 ## Back it up
 
-Nothing since pull request 149 is online, so the newest work is only on this Mac. **A full backup is on the Desktop: `CG100+ backup 2026-12-24 (2).zip`**, with `HOW TO RESTORE.txt` inside. It was made on 24 December and doesn't have anything newer.
+`casio-latest` and `main` are on GitHub. Old local branches and worktrees are only on this Mac. **A full backup is on the Desktop: `CG100+ backup 2026-12-24 (2).zip`**, with `HOW TO RESTORE.txt` inside. It was made on 24 December and doesn't have anything newer.
 
-To make a quick new one, this command puts every branch of the main project in one file of about 80 MB, in under a minute. It does not hold the separate copies in `/Volumes/Code/casio-builds` (`financial-cards`, `geometry-toolbox`, `femboy-gay-themes`, the eActivity redesign) until their work is joined into `casio-combined`:
+To make a quick new one, this command puts every branch of the main project in one file of about 80 MB, in under a minute. It does not hold the separate copies in `/Volumes/Code/casio-builds` (`financial-cards`, `geometry-toolbox`, `femboy-gay-themes`, the eActivity redesign) until their work is joined into `casio-latest`:
 
 ```bash
 git -C /Volumes/Code/cg100-plus bundle create ~/Desktop/cg100-plus-backup.bundle --branches --tags

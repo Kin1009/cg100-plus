@@ -89,7 +89,7 @@ This gives a tree of main plus the upstream work, with conflicts only for what `
 - eActivity's `.g4e` notes: after notes changed, `cgos/sim/build.sh` then `python3 cgos/tools/allnotes.py OUT` (and update eActivity-Reimagined).
 - On the Mac: fetch, fast-forward `casio-latest`, run the emulator sets (`partstest.py` and the rest of `groups.txt`), and set `baseline.txt` from real counts.
 - Repack the installer with the new build, if parts were added or removed ([34](34%20Installer%20and%20calculator.md)).
-- Write the report `docs/reports/REPORT-upstream-DATE.md`: what was kept from which side and why. Update `docs/HANDOFF-queue.md` with the last merged commit, and page 02 here.
+- Write the report `docs/reports/REPORT-upstream-DATE.md`: what was kept from which side and why. Update `docs/HANDOFF-queue.md` (on `casio-latest` only, not `main`) with the last merged commit, and page 02 here.
 
 ## The installer's upstream
 

@@ -1,5 +1,7 @@
 # Recovery on OS 2.20 (875)
 
+> Written for the installer `casio-unlocked-220`. The rescue rules hold for every installer. Step 5 of "Installing" is only for that old one: it copies only `CGOS.g3a` and doesn't know the dotted part names, so don't use it for CG100+ any more.
+
 Written by Claude for Kin, 27 December 2026. The installer for 2.20 is finished and its self-test passes, with a pretend calculator. **Kin installed the 15 MB with it on the real 875 on 27 December, and it works.** Recovery with 2.20 has not been needed or tried on a real calculator. Only Kin runs anything against the calculator.
 
 Read this before the first write. The whole write takes about 8 minutes: first the storage is blanked (every file goes), then the OS is written. The start-up code (below 0x20000) is never written.

@@ -6,9 +6,9 @@ Written 26 December 2026, from doing it. "Upstream" is the owner's `main`, `Poin
 
 ## The short answer
 
-- **The port is the branch `casio-latest`**, checked out in `/Volumes/Code/cg100-plus`. It is on this Mac only: nothing is pushed.
-- **CG100+ is always a `.g3a` plus files.** The version that lived in flash and updated itself (`.CGU`) is dropped. Its branches (`flash-update`, `flash5-setup`) are kept but not used.
-- `casio-combined`, `casio-main4` and the `.work/combo` folder are finished with. Don't continue from them.
+- **Our version is the branch `casio-latest`**, pushed to Kin's fork. To update it from upstream, follow [32](32%20Updating%20to%20upstream.md).
+- **CG100+ is always a `.g3a` plus files.** The flash version is dropped. Its branches are kept but not used.
+- `casio-combined`, `casio-main4` and `.work/combo` are finished with.
 
 ## Why the first port broke
 
@@ -41,7 +41,7 @@ Written 26 December 2026, from doing it. "Upstream" is the owner's `main`, `Poin
 ## How upstream is built now
 
 - `CGOS.g3a` is the core and must stay **under 2 MiB (2,097,152 bytes)**. The old 3.6 MB limit in page 03 is no longer true.
-- Big subjects are **parts**, files next to it: `CGMATHS`, `CGPYTHON`, `CGFURTH`, `CGBIO`, `CGCHEM`, `CGPHYS`, `CGGCSE`, `CGCS`, `CGDISC`, `CGAPPS`, `CGGIAC`, `CGTEST`, and since 26 December `CGCAS`, `CGDOCS`, `CGFONT` and one `CGLANG..` for each language, all `.CGP`. Copy the ones that belong to the same build together.
+- Big subjects are **parts**, files next to it: `CGMATHS`, `CGPYTHON`, `CGFURTH`, `CGBIO`, `CGCHEM`, `CGPHYS`, `CGGCSE`, `CGCS`, `CGDISC`, `CGAPPS`, `CGGIAC`, `CGTEST`, and since 26 December `CGCAS`, `CGDOCS` and one `CGLANG..` for each language, all `.CG*.CGP`, hidden files (newer ones too: `docs/ARCHITECTURE.md` has the list; `CGFONT` is gone). Copy the ones that belong to the same build together.
 - A part may be missing on the calculator. Code that opens one asks first (`PART_THERE`), and its first line is `LATE(name);`.
 - Code that runs at every key, on every frame or from an interrupt can't be in a part.
 - `docs/ARCHITECTURE.md` has "how to add one".

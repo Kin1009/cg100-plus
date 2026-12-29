@@ -1,5 +1,7 @@
 # Pictures: what Kin chose, and what to do with them
 
+> **History (24 December).** The choices of looks still hold. The flash layout is dropped, the redesigns are built and pushed, and "Still waiting for Kin" at the end is no longer the list of open questions (see [35](35%20What%20was%20built.md)).
+
 Written 24 December 2026, 12:55 (Saigon). All pictures are in the `pictures` folder next to this file.
 "Kin chose" means Kin picked or approved it. Anything else says so.
 

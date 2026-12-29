@@ -112,13 +112,11 @@ the box answers. Values are thousandths (1.65 is `1650`), `-` for none. The comm
 
 ## For the next session
 
-- Code: cg100-plus PR 27 (into main), then a follow-up PR that redid the screens after CASIO's. Not yet on
-  casio-latest: wait for the upstream update, then bring both over, rerun econtest, latetest, noparttest,
-  v200selftest and put the handoff line in docs/HANDOFF-queue.md.
+- Code: on `casio-latest` and `main`. After a change rerun econtest, latetest, noparttest and v200selftest.
 - Match CASIO's screen pictures (the manual page of the fx-CG100 E-CON5), not only its words. Kin asked for them.
 - Serial.g3a is in this project's `3-pin port` folder; its steps are in guide 17.
 - A part may not call `file_*` (latetest): E-CON5's go through `cgos/src/econ_fs.c` in the core.
-- On casio-latest E-CON5 is HOME DOWN x5 OK; on main it is DOWN x5 RIGHT OK.
+- In the simulator's default HOME, E-CON5 is DOWN x5 OK.
 - The sketch compiles with arduino-cli from downloads.arduino.cc and the esp32 boards index, FQBN
   `esp32:esp32:esp32c3:CDCOnBoot=cdc`.
 - Pictures with Casio's font, beside CASIO's: /mnt/project-files/econ5/casio-vs-ours/.

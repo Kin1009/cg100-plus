@@ -2,7 +2,7 @@
 
 What makes CG100+ and installer builds slow, what is set up against it, and what to type. Written 27 December 2026.
 
-**Where the CG100+ part is:** local branch `build-cache`, not pushed. A folder has it once that branch is merged into its own. The installer part works in every folder already.
+**Where the CG100+ part is:** in `casio-latest` and `main`. The installer part works in every folder already.
 
 ## Why it was slow
 

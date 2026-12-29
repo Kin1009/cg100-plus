@@ -1,6 +1,6 @@
 # Background image (PNG, BMP and JPEG)
 
-By Claude, 27 December 2026. **Built. It has only run in the simulator, never on a calculator.** Local branch `background-image`, folder `/Volumes/Code/cg100-plus/.work/bg`. Nothing is pushed.
+By Claude, 27 December 2026. **Built. It has only run in the simulator, never on a calculator.** It is part of CG100+ now (`casio-latest` and `main`). The room figures below are history: after upstream's update there is plenty, and a picture chosen before that update has to be chosen again.
 
 Kin chose "faint pic on every screen", then "let user choose" for how strong it is.
 

@@ -36,6 +36,8 @@ The top bar (translucent, hide on scroll) is now **upstream's**, not ours.
 
 ## Open
 
+- With the see-through top bar, the battery icon stays full until an off and on. Being fixed on 29 December: don't flash a build from before the fix.
+- The upstream PR removes upstream's own fonts (Casio's letters only). Upstream may refuse that part.
 - Kin has not decided: flash the newer add-in menu image (it loses Kin's own `mpm` look), and whether to keep that look.
 - E-CON5: measure the jack's voltage before connecting anything. Tip = RX and ring = TX by the best sources, which disagree.
 - Screen Receiver: Kin's third speed test is not done. Popup leftovers seen once on the real screen were never reproduced.

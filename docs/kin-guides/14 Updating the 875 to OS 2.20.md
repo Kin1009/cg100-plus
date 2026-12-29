@@ -1,5 +1,7 @@
 # Updating the 875 to OS 2.20
 
+> **Done on 27 December:** the 875 runs OS 2.20 with 15 MB of storage. This page is the record of how. The "safe order" and "will need" parts are not work to do. Current flash steps: [34](34%20Installer%20and%20calculator.md).
+
 Written by Claude for Kin, 27 December 2026. Only Kin runs anything against the calculator.
 
 > **27 December, 07:29:** Kin says 2.20 is working on the calculator, with CASIO's driver on. So the updater does accept this 875. No log of `recover875 full` from today was found, so the old 15 MB storage may still be under 2.20. Don't change files on it until that is known.

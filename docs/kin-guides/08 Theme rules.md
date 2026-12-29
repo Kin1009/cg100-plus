@@ -8,7 +8,7 @@ Every screen is drawn in Casio's own colours: white page, black text, Casio blue
 - **Light is Casio's own look.** Nothing is changed in it, ever.
 - You never write "if the theme is dark" in a screen.
 
-There are 42 themes built in, plus up to 6 that people make on the calculator (System > Display Settings > Theme > New Theme, explained in `docs/THEMES.md`).
+There are more than 40 themes built in, plus up to 6 that people make on the calculator (System > Display Settings > Theme > New Theme, explained in `docs/THEMES.md`).
 
 ## The colours of a theme
 
@@ -78,7 +78,7 @@ CG100_SIM=$PWD/cgos/sim/build/sim python3.13 "~/Desktop/how to do CG100+ by Clau
 - Light page `FFF6FA`, dark page `1A1020`, selected row `C8317A` in both.
 - The table `fbx[]` in `theme.c` holds the extras. White text must stay readable **all along** a gradient, not only in the middle.
 - Femboy, Femboy (Gay) and Syrup are the only themes with a gradient.
-- More themes of this kind are being drawn in `/Volumes/Code/casio-builds/femboy-gay-themes`. Look there before starting another one.
+- Femboy (Gay) and its dark form are built in.
 
 ## The flag themes (Trans, Lesbian, Bi, Nonbinary, Pride, each also Dark)
 

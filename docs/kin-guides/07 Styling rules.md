@@ -74,7 +74,8 @@ Use Casio's own fonts through `os_text()`:
 - Never cut a word. Use a shorter word first, then wrap, then scroll.
 - Long popup text wraps between words, the box grows, then it scrolls.
 - Text the **user** typed goes through `os_text_raw()`, so that it is never translated.
-- New English text also needs the language list: `python3.13 cgos/tools/langlist.py`.
+- New English text also needs a line in each file in `cgos/lang/` (`python3 cgos/tools/langpack.py --check` says what is missing).
+- Every letter on every screen is Casio's: `os_text`, or `readtext.h` for long reading. Never add a font.
 
 ## Words
 
@@ -113,5 +114,5 @@ More in [08 Theme rules](08%20Theme%20rules.md).
 
 - A page that only shows things (Main Memory entries, `memview.c`) still looks like Casio's lists: `OSF_MATH` rows 24 px high, the whole row lit (`drect` black, then `theme_sel_rect`), the thin scroll bar. Small `OSF_MENU` text with no lit row looks unfinished; Kin called it ugly.
 - A table of numbers (a matrix) is ruled like a sheet, with the column and row numbers in blue.
-- `cg100-plus`'s `main` is upstream's newer code; `casio-latest` has Kin's extras. A menu fix may need porting by hand, not a cherry-pick.
+- A change goes into `casio-latest` and `main` (see [33](33%20Pull%20requests.md)). If the two differ, port by hand rather than cherry-pick.
 - Python's CATALOG needs the OS image for its words. To look at the menu's order without it, lift the `py_words()` check for one picture, then put it back.

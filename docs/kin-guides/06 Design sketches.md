@@ -46,7 +46,7 @@ python3.13 "~/Desktop/how to do CG100+ by Claude/scripts/screenshot.py" ~/Deskto
 python3.13 "~/Desktop/how to do CG100+ by Claude/scripts/ui_sketch.py" ~/Desktop/sketch.png
 ```
 
-It uses a Mac font, so its letters are close to Casio's but not the same width. Leave a little room. [Example](examples/sketch%20-%20made%20with%20ui_sketch.png).
+It uses a Mac font. **Kin's rule (29 December): every picture shown to Kin uses Casio's own font.** So use this script only for your own rough layout, and draw what you send inside the simulator (below, and "Pictures with Casio's font" in [31](31%20Setting%20up.md)). [Example](examples/sketch%20-%20made%20with%20ui_sketch.png).
 
 ## The most exact way: sketch inside the simulator
 

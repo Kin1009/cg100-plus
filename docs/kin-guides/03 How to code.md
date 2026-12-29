@@ -1,8 +1,6 @@
 # How to code CG100+
 
-> **Changed since 24 December (read first).** Branch from `casio-latest`, not `casio-combined`. The size limit is now **2,097,152 bytes** for the core, with big things in part files: copy `CGOS.g3a` with **all** its `.CG*.CGP` parts from one build. The old `mpm.bin` sizes in section 10 are history: see [19 Newer add-in menu](19%20Newer%20add-in%20menu%20for%202.20%20on%20the%20875.md). Current setup and test commands are in [31](31%20Setting%20up.md).
-
-> **Newer, 26 December 2026:** the work goes on in `/Volumes/Code/cg100-plus`, branch `casio-latest`, on the owner's newest code. CG100+ is `CGOS.g3a` plus files, not in flash. See [13 Porting to the newest upstream](13%20Porting%20to%20the%20newest%20upstream.md). Where this page says otherwise (`.work/combo`, `casio-combined`, sizes), that page is right.
+> Branch from `casio-latest` ([31 Setting up](31%20Setting%20up.md)). Where this page says `.work/own`, use a checkout of the code without your change.
 
 CG100+ is written in C. You can write and test nearly everything on the Mac, with no calculator.
 
@@ -103,35 +101,29 @@ The numbers, the theme, Full Screen and the scrolling all come with it.
 
 ## 6. Tests
 
-The tests are `cgos/tests/*test.py`. `cgos/tests/baseline.txt` has the expected scores, which **only ever go up**.
+The tests are `cgos/tests/*test.py`. `public.txt` has what a run without Casio's files reaches, `baseline.txt` what a full run reaches. Both **only ever go up**.
 
-Run one or more by name. The `2` is how many run at once:
-
-```bash
-python3.13 /Volumes/Code/cg100-plus/.work/suites.py $PWD 2 worktest wk1test
-```
-
-The scores go to the end of `cgos/tests/out/SCORES`. A line reads: name, your score, expected score, how it ended, seconds.
+On the Mac, run sets by name:
 
 ```bash
-tail -5 cgos/tests/out/SCORES
+source /Volumes/Code/cg100-plus/.work/env.sh
+cd /Volumes/Code/cg100-plus/cgos/tests
+python3 public.py run worktest wk1test --in-place --out /Volumes/Code/cg100-plus/.work/result.json
 ```
 
-- Don't rebuild the simulator while tests run.
-- With no names, it runs every set. That takes a long time.
-- A set below its expected score may be this Mac's fault. Run it in `.work/own` too and compare.
+- Build the simulator first, and don't rebuild it while tests run.
+- On Linux and for the full run, see [31 Setting up](31%20Setting%20up.md).
+- A set below its expected score may be the Mac's fault. Run the same set on the code without your change and compare.
 - Check maths against something independent, such as SymPy or a mark scheme. Never against our own output.
 - **Never change a test or `baseline.txt` just to make it pass.** If a screen changed on purpose, look at both pictures before you record the new one.
 
 ## 7. Size limit
 
-`CGOS.g3a` must stay **under 2,097,152 bytes** (2 MiB). Bigger subjects go in `.CGP` part files. Check:
+The core, `CGOS.g3a`, may be **2,097,152 bytes** at most, and the build stops above it. On 29 December it was about 1.27 MB, so there is room. A new big feature still goes in a part of its own (`docs/ARCHITECTURE.md`). Check:
 
 ```bash
 stat -f '%z bytes' cgos/CGOS.g3a
 ```
-
-To save space: reuse the shared code, keep pictures packed (section 5 of [the logo guide](05%20Logos,%20icons%20and%20UI.md)), and avoid big tables. How big parts are packed is under "Size" in `docs/DEVELOPING.md`: read it before you touch `LATE`, `SHARE` or `LATE_CODE`.
 
 ## 8. Rules that stop the calculator from freezing
 
@@ -166,42 +158,22 @@ To save space: reuse the shared code, keep pictures packed (section 5 of [the lo
 
 **Only with Kin's yes for this exact copy.** Copying an add-in is the safe way, and the only one described here. **Never flash the system** as part of coding.
 
-1. Plug in the cable and choose **USB Flash** on the calculator. It appears on the Mac as a drive. The name is usually `NO NAME`.
-2. Save the old file first:
+1. Plug in the cable and choose **USB Flash** on the calculator. It appears on the Mac as a drive, usually `NO NAME`.
+2. Copy the old `CGOS.g3a` and its hidden `.CG*.CGP` files to a folder on the Mac first.
+3. Copy the new `CGOS.g3a` and **all** its parts from the same build. If you use eActivity, copy `eactivity/EACT.g3a` and `.CGEACT.CGP` from that build too:
 
 ```bash
-cp "/Volumes/NO NAME/CGOS.g3a" ~/Desktop/CGOS-old.g3a
+cp cgos/CGOS.g3a cgos/.CG*.CGP "/Volumes/NO NAME/"
 ```
 
-3. Copy the new one, from your folder. If you use eActivity, copy `eactivity/EACT.g3a` **from the same build** too:
-
-```bash
-cp cgos/CGOS.g3a "/Volumes/NO NAME/CGOS.g3a"
-```
-
-4. Check that both are the same. No output means they are:
-
-```bash
-cmp cgos/CGOS.g3a "/Volumes/NO NAME/CGOS.g3a"
-```
-
+4. Compare each file with `cmp`. No output means they are the same.
 5. Eject it, and only then unplug:
 
 ```bash
 diskutil eject "/Volumes/NO NAME"
 ```
 
-**Before the first copy of the new version, check the menu program on the calculator (`mpm.bin`).** It starts CG100+. With the calculator in USB Flash:
-
-```bash
-stat -f '%z bytes' "/Volumes/NO NAME/mpm.bin"
-```
-
-- **14,176 bytes** is the original one. It does not clash with the new CG100+.
-- **About 18,048 bytes** is our older changed one. **Don't copy the new CG100+ next to it:** the emulator study found that turning OFF then crashes, because both use the same bit of memory.
-- Any other size, or no such file: stop and ask first.
-
-Also, the new file is over 3 MB. An older menu program can refuse a file above 2 MB, and this has not been tried on Kin's calculator. The old file you saved in step 2 is the way back.
+The current CG100+ wants a newer add-in menu (`mpm.bin`) than the one the working 875 has. **Use the installer for that**, and read [19 Newer add-in menu](19%20Newer%20add-in%20menu%20for%202.20%20on%20the%20875.md) and [34](34%20Installer%20and%20calculator.md) first.
 
 **If an error appears:** stop. Leave the cable in. Write down the exact words. Press nothing, and don't try to fix it by flashing. The tool that repaired it on 22 December is in `~/casio-probe-backup`.
 
@@ -215,6 +187,6 @@ Also, the new file is over 3 MB. An older menu program can refuse a file above 2
 
 1. Read the first error, not the last.
 2. Undo your last small step. Does it work again?
-3. Try the same thing in `.work/own`. If it is broken there too, it isn't yours.
+3. Try the same thing without your change. If it is broken there too, it isn't yours.
 4. Look in `docs/reports/` for a report on that part.
 5. Ask in the owner's repository, or in the Casio Unlocked Discord (the link is at the end of `AGENTS.md`).

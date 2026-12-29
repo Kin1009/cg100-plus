@@ -7,6 +7,8 @@
 
 ## Before a PR upstream
 
+The CG100+ PR of 29 December **removes upstream's own fonts** (their TeX-style maths and reading fonts), because of the Casio-font rule. Say that plainly in the text. Internal notes such as `docs/HANDOFF-queue.md` stay on `casio-latest` and are kept out of `main`.
+
 1. Update to upstream's newest commit ([32](32%20Updating%20to%20upstream.md)) and check once more right before opening.
 2. Tests finished, and their real results written into the text.
 3. The installer: its self-test passes with the real payload on the Mac.
