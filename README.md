@@ -1,16 +1,79 @@
-# CG100+
+# CG100+ (Kin's version)
 
-Casio's OS for the fx-CG100, drawn again as an add-in, with exact answers, written working and tools for your subjects inside its apps.
+This is [Kin](https://github.com/Kin1009)'s fork of [CG100+](https://github.com/PointOfPressure/cg100-plus), Casio's OS for the fx-CG100 drawn again as an add-in, with maths and science tools inside its apps.
 
-<p><img src="docs/img/calculator.webp" width="1000" alt="Three fx-CG100 calculators running CG100+: the working of an integral, HOME, and a surface in 3D Graph"></p>
+You are on **`casio-latest`**, the full version with everything Kin has added. It is version 2.0.2.1: upstream as of 27 December 2026 (2.0.1) with the memory fix of 2.0.2.
 
-**[Install it with Casio Unlocked](https://casio-unlocked.pages.dev)** · [Discord](https://discord.gg/RHapgDBtj7) · [Build](#build) · [Contribute](#contribute)
+> **This version has not been tested on a real calculator** in its current form. What is listed here has been checked in the PC simulator, and in part in an emulator running Casio's OS. There is no download of this version: [Casio Unlocked](https://casio.sayer.dev) installs the official CG100+. Use a build of this branch at your own risk.
 
-For the Casio fx-CG100, also sold as Graph Math+, model 876. It runs on OS 02.20, which the installer writes for you.
+![HOME with its added apps](docs/shots/casio/home.png)
 
-The apps, menus and keys are the ones you know, with more inside them. Casio's own OS stays on the calculator beside it.
+The pictures on this page are from the PC simulator.
 
-## What you get
+## What this version adds
+
+### New apps
+
+- **eActivity**: pages that mix text, calculations, pictures, live graphs and the work of other apps. It is a second add-in, `EACT.g3a`. [How to use it](docs/casio/eactivity.md).
+- **Science** and **Periodic Table** on HOME. Science has Biology, Chemistry and Physics in one place.
+- **A password** for CG100+, asked at the start and after ON, with a recovery code. It does not encrypt anything. [How it works](docs/casio/system-link-password.md).
+
+<p><img src="docs/shots/casio/science.png" width="792" alt="Science: the three sciences, Chemistry's topics, and the forms in Amount of Substance"></p>
+
+<p><img src="docs/shots/casio/eact-text.png" width="384" alt="An eActivity page with a heading, text and a calculation"></p>
+
+### Maths
+
+- **Question** opens on topics, each with its own short list and a picture for every type.
+- **Simultaneous (Curves)**: 2 to 6 equations of any kind, with every solution (the first ten when there is no end of them).
+- **Graph&Table**: an equation in x and y now has a table and can be traced anywhere. Equations can be much longer, and graph lines are thicker.
+- **Long whole numbers** up to 2700 digits, with Prime Factorization in FORMAT.
+- TOOLS and SETTINGS work while you are typing in a field.
+
+<p><img src="docs/shots/casio/question-list.png" width="396" alt="Question's list of topics"> <img src="docs/shots/casio/curves-two.png" width="396" alt="Two solutions of a pair of curves"></p>
+
+[More on the maths](docs/casio/maths.md).
+
+### Vietnam
+
+- **Tiếng Việt** as a language of CG100+, with its own letters in every font.
+- **School science and maths for grades 9 to 12** when that language is on, and school atomic masses and valencies in the Periodic Table. The same pages build as an add-in of their own, `Science.g3a`.
+- **105 C++ pages** for the school informatics contest (HSG Tin học), with search, in Computer Science.
+
+No teacher has checked these pages.
+
+### Python
+
+- More of `os` and `time`, `json` that behaves as on a computer, and compiled `.mpy` files. [What Python can do](docs/PYTHON.md).
+- The CATALOG no longer needs OS 02.20.
+
+### Link, files and memory
+
+- **Screen Receiver** has three choices: Casio's program on the computer, a faster one of ours (`tools/screenview_pc.py`), or the computer's screen on the calculator (`tools/screenrecv_pc.py`). [What was measured](docs/reports/REPORT-screenreceiver-smooth.md).
+- **Memory** shows what a Main Memory entry holds, can hide files whose names start with ".", and scrolls long names.
+
+### Look
+
+- **Your own picture behind every screen**, from a PNG, BMP or JPEG ([how](docs/reports/REPORT-background.md)).
+- More themes, and the flag themes drawn as plain stripes.
+- Everything is written in the calculator's own fonts, notes included.
+
+<p><img src="docs/shots/background/levels.png" width="792" alt="A background picture at its three strengths"></p>
+
+### Fixes and internals
+
+- "Not enough memory" after using the calculator for a while ([what was wrong](docs/reports/REPORT-memkeep.md)).
+- The screen staying dim after a key ([report](docs/reports/REPORT-dimwake.md)).
+- What needs a missing part file is greyed out, and the part files are hidden.
+- Prob Sim is a part of its own, which makes room in the core.
+- [`mpm-menu/`](mpm-menu/README.md): the add-in menu that starts CG100+, redrawn. It is built separately.
+- The simulator and tests also run on macOS, and builds are cached.
+
+The [guide to this version](docs/casio/README.md) lists where its screens differ from upstream's.
+
+## From CG100+
+
+Everything below comes with upstream CG100+ and is here too. The apps, menus and keys are the ones you know, with more inside them. It is for the fx-CG100, also sold as Graph Math+, model 876.
 
 ### Exact answers, with the working
 
@@ -52,10 +115,6 @@ Graphs with their roots, turning points and where they meet, as exact values whe
 
 Dyna Graph, Conic Graphs, Geometry, Financial, Statistics, Distribution, Recursion and Spreadsheet are there too, as on Casio's OS.
 
-### eActivity
-
-Pages that mix text, calculations, pictures, live graphs and the work of other apps. It is a second add-in, `EACT.g3a` with its part `CGEACT.CGP`, opened from its icon on HOME. [How to use it](docs/casio/eactivity.md).
-
 ### Python
 
 MicroPython 1.29, with files, statistics, fractions, json and more. Scripts written for Casio's Python still run. [What it can do](docs/PYTHON.md).
@@ -94,80 +153,61 @@ Light, Dark, OLED, Femboy, Syrup, Blueprint, high contrast and others. You can m
 - Search on HOME finds every app, tool, formula and setting by name.
 - SHIFT BACK undoes and SHIFT OK redoes, in any editor.
 - SHIFT 0 copies an answer and SHIFT . pastes it in another app.
-- CG100+ is in English, French, Spanish, Portuguese, Italian and Dutch, menus and its own pages. CAS and some of the exam content stay in English.
+- CG100+ is in English, French, Spanish, Portuguese, Italian, Dutch and Vietnamese, menus and its own pages. CAS and some of the exam content stay in English.
 - Larger text in menus, and graph colours for colour-blind eyes.
 - [Animations](docs/ANIMATIONS.md) for menus, power-off and start-up, in several styles. They can be turned off.
 - ON can open CG100+ straight away: System, Power Properties, Start in CG100+.
-- Simultaneous > Any solves equations of any kind in up to 6 letters.
-- A password for CG100+, under System ([guide](docs/casio/README.md)).
 
-## Install and update
+## Build and copy
 
-You need the calculator, its USB cable and a Windows or Linux computer.
+Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow (7-Zip makes the core a little smaller, and it may not fit without it):
 
-1. Get [Casio Unlocked](https://casio-unlocked.pages.dev), open it and plug the calculator in. The app says what to press at every step. The first time takes about 20 minutes, most of it waiting.
-2. On the calculator press HOME, then TOOLS, and open CG100+.
-3. To update, or to change your subjects, plug the calculator in and open the same app.
+    git clone -b casio-latest https://github.com/Kin1009/cg100-plus && cd cg100-plus
+    tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
+    ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/.CG*.CGP
+    ./build.sh eactivity            # eactivity/EACT.g3a and its part eactivity/.CGEACT.CGP
+    ./build.sh science              # science/Science.g3a, if you want it
 
-At the first install your files are copied to the computer and put back afterwards. The same app can put Casio's own OS back at any time.
+Copy the files to the top folder of the calculator in USB Flash mode. The part files' names start with ".", so your computer may hide them. Add-ins only open on a calculator that already has Casio Unlocked's add-in menu. The core and its parts must come from the same build.
 
-Coming from CG100+ 1.0? [What is new, and what the update does](docs/release-2.0.0/notes.md).
+The part files are `.CGMATHS.CGP` (always needed), one for each subject, and a few for single apps. giac, the second maths engine, is left out unless you build with `CG_WITH_GIAC=1`; it needs the 15 MB storage that Casio Unlocked sets up.
 
-## Going back to Casio's own screens
+[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator and the tests, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) how it is put together.
+
+## Back to Casio's own screens
 
 CG100+ has no switch that turns its additions off. Leave it instead, and you are in Casio's OS, unchanged:
 
 - To leave: HOME, TOOLS, OK, then HOME.
 - To come back: TOOLS on Casio's HOME, then EXE on CG100+.
 
-## The files on the calculator
-
-`CGOS.g3a` is CG100+ itself, the core. The `CG*.CGP` files beside it are its parts: one for each subject, one for Python, one for Geometry and Financial, one for Prob Sim. Only the ones you chose are there, and a part takes no memory until it is opened. `CGMATHS.CGP` is always needed. The core and its parts must come from the same version.
-
-`CGGIAC.CGP` is giac, a second maths engine for answers CG100+ can't find by itself. It needs the 15 MB storage that Casio Unlocked sets up.
-
-[How it is put together](docs/ARCHITECTURE.md).
-
 ## Known limits
 
-- Model 875, the older screen: CG100+ is experimental on it. It runs (its self-test passed on a real one), but expect bugs, and the storage stays 4.7 MB.
-- Much of 2.0.0 was tested in a simulator and in an emulator running Casio's OS, and less on a real calculator. If something is wrong, [open an issue](https://github.com/PointOfPressure/cg100-plus/issues) or say so on [Discord](https://discord.gg/RHapgDBtj7).
+- Model 875, the older screen: CG100+ is experimental on it. Expect bugs.
+- This version has not been run on a real calculator as it is now. The simulator says nothing about speed.
 - Not every answer is exact, and not every answer has its working. Where CG100+ finds no exact form you get a decimal, or it says that it can't do it.
 - Most of Casio's screens match the real OS pixel for pixel. Some still differ in small ways.
+- A few test sets score lower here than upstream. They are listed in [docs/HANDOFF-queue.md](docs/HANDOFF-queue.md).
 - PDFs have to be added with Casio Unlocked, which converts them. They are found by title, not by the words in them.
 
-## Build
-
-Linux x86_64, with curl, xz, git, cmake, make, gcc, libpng, and python3 with Pillow:
-
-    git clone https://github.com/PointOfPressure/cg100-plus && cd cg100-plus
-    tools/get-toolchain.sh          # the compiler and fxSDK, prebuilt, and gint-cu, built from source
-    ./build.sh cgos                 # cgos/CGOS.g3a, the core, and its parts cgos/CG*.CGP
-    ./build.sh eactivity            # eactivity/EACT.g3a and its part eactivity/CGEACT.CGP
-
-Copy those files to the top folder of the calculator in USB Flash mode. Add-ins only open on a calculator that has Casio Unlocked's add-in menu.
-
-[docs/DEVELOPING.md](docs/DEVELOPING.md) has the PC simulator, the tests, giac's part and the add-in base.
+## Upstream
 
 | Repository | What it is |
 |---|---|
-| [casio-unlocked](https://github.com/PointOfPressure/casio-unlocked) | the installer |
+| [cg100-plus](https://github.com/PointOfPressure/cg100-plus) | the official CG100+, which this is a fork of |
+| [casio-unlocked](https://github.com/PointOfPressure/casio-unlocked) | the installer ([Kin's fork](https://github.com/Kin1009/casio-unlocked)) |
 | [cu-loader](https://github.com/PointOfPressure/cu-loader) | the add-in loader and OS hooks |
 | [gint-cu](https://github.com/PointOfPressure/gint-cu) | the kernel CG100+ is linked with |
 | [khicas-cg100](https://github.com/PointOfPressure/khicas-cg100) | giac as built for CG100+ |
 | [cg100-sdk](https://github.com/PointOfPressure/cg100-sdk) | for writing your own add-ins |
 
-## Contribute
-
-[AGENTS.md](AGENTS.md) has the rules, for people and for coding agents. Issues labelled [agent-ready](https://github.com/PointOfPressure/cg100-plus/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready) say what to change, where, and how to check it. Every pull request is built and tested on GitHub.
-
-`main` is work in progress. Every job lands on it with its own commits, and says what it did in [docs/reports](docs/reports), with pictures in [docs/shots](docs/shots).
+The `main` branch here is closer to upstream, with the additions that have been split into small pull requests. [AGENTS.md](AGENTS.md) has the rules for changes.
 
 ## Credits
 
-- [PointOfPressure](https://github.com/PointOfPressure) makes and maintains it.
+- [PointOfPressure](https://github.com/PointOfPressure) makes and maintains CG100+.
 - [Criftal](https://github.com/Criftal): Edexcel, GCSE Maths, Biology, Chemistry, Physics, and statistics checked against real papers.
-- [Kin](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes.
+- [Kin](https://github.com/Kin1009): the MicroPython 1.29 port, Memory's file tools, Geometry's toolbox, Financial's cards, pictures in the question list, long whole numbers, and the Gay themes; and what this version adds, listed above.
 - [bash-zip](https://github.com/bash-zip): a fix to the simulator.
 - Thanks to OverheatedSyrup for support and early testing, and to hexfalk for support.
 - [gint](https://git.planet-casio.com/Lephenixnoir/gint) and the [fxSDK](https://git.planet-casio.com/Lephenixnoir/fxsdk) by Lephenixnoir, with the fx-CG100 port of gint from [cgdoom-cg100](https://github.com/cheparukhin/cgdoom-cg100) by Sasha Cheparukhin.
