@@ -288,7 +288,7 @@ v210cg50test 0 0 0 image loader emulator
 v210docemutest 0 0 0 image emulator
 v210doctest 87 0 7
 v210notesemutest 0 0 0 image
-v210notestest 157 0 8
+v210notestest 158 0 8
 v210recvtest 239 0 13
 v210usbscreensemutest 0 77 0 image
 v210usbscreenstest 49 5 1 image
