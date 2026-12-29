@@ -272,7 +272,7 @@ for (how, ask), o in zip(jobs, ex.map(lambda j: with_block(*j), jobs)):
     check('its symbolic maths %s, %s: damaged, not "not installed", no crash' % (how, ask), why(v[n], 'cas') == 3 and 'FAULT' not in o, (v, o[-300:]))
     if ask.startswith('an eq'): check('... one reason, asked twice', len(said) == 2, said)       # (error_popup's, with a reason under it)
     else: check('... one message, and one more when it is asked again, not when the first is gone', len(said) == 2 and said[1] - said[0] > 5000, said)
-    check('... CG100P.LOG: the file, the block, why', len(re.findall(rb'^part CGMATHS\.CGP, block cas: %s$' % REASON[how], log, re.M)) == 1 and b'emory for sym' not in log and b'Memory ERROR' not in log, log[:900])
+    check('... CG100P.LOG: the file, the block, why', len(re.findall(rb'^part \.CGMATHS\.CGP, block cas: %s$' % REASON[how], log, re.M)) == 1 and b'emory for sym' not in log and b'Memory ERROR' not in log, log[:900])
 
 #    A form of Further Maths needs three parts at once, 2 MB: opened, and the right screens, where there is little memory or none of it in one piece: a dark
 #    theme with Menu Animations (the screen's kept pictures are given back), after Computer Science and Discrete, after a script (its megabyte is given back)

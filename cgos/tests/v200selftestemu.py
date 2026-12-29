@@ -246,7 +246,7 @@ if 'fault' in jobs:
     check('fault: the picture is kept, 396 x 224', os.path.exists(p) and Image.open(p).size == (396, 224), sorted(now))
     check('fault: the crash is in the error log', b'Illegal instruction' in now.get('CG100P.LOG', b''), now.get('CG100P.LOG', b'')[:200])
     check('fault: and nothing else is, though its screen waited', now.get('CG100P.LOG', b'').count(b'\n== ') == 1, now.get('CG100P.LOG', b''))
-    now = {n: before.get(n, b) if re.match(r'CG\w*\.(CGP|g3a)$', n) else b for n, b in now.items()}   # (this build's own files)
+    now = {n: before.get(n, b) if re.match(r'\.?CG\w*\.(CGP|g3a)$', n) else b for n, b in now.items()}   # (this build's own files)
     check('fault: nothing else is different', differ(before, now, OURS + ('CG100P.LOG', 'My files/Selftest 1.png')) == [], differ(before, now, OURS))
     if os.path.exists(p): shutil.copy(p, W + '/wrong.png')
 if 'full' in jobs:
@@ -270,7 +270,7 @@ if less:
     check('parts: the log has which', any(': '.join(('Physics', "a part isn't installed")) in l for l in lines) and len(lines) <= 12, lines)
     check('parts: the rest is as expected', re.match(r'\d+ of %d screens' % SCREENS, first(d)[0]) and log_of(d).count(': as expected, ') == len(CHECKS) - len(lines), first(d))
     check('parts: no picture', not [n for n in files(d) if 'Selftest' in n], sorted(files(d)))
-    check('parts: giac was there', os.path.exists(d + '/CGGIAC.CGP') and not os.path.exists(d + '/CGPHYS.CGP'))
+    check('parts: giac was there', os.path.exists(d + '/.CGGIAC.CGP') and not os.path.exists(d + '/.CGPHYS.CGP'))
 
 # 7 -------------------------------------------------------------------------------------------------------------------------------------
 def lines_200(png):
