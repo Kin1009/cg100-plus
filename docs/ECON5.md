@@ -72,8 +72,8 @@ The box only reads what you wire and code, so three channels need three inputs t
 
 Only you copy to the calculator. Stop at the first step that fails and send a photo.
 
-1. **Measure the port** with the test add-in `Serial.g3a` (project files, folder `3-pin port`), which holds the
-   port open. E-CON5 opens it only for a moment, so a meter can't read it there. Nothing but a bare 2.5 mm plug
+1. **Measure the port** with a serial test add-in that holds the
+   port open and sends (`Serial.g3a`, built separately; it is not in this repository). E-CON5 opens the port only for a moment, so a meter can't read it there. Nothing but a bare 2.5 mm plug
    in the jack. Black probe on the sleeve, DC volts. Note tip and ring. Press 3 (sends for 20 seconds): the
    contact that drops is the calculator's TX; it should be the ring. **Above 3.6 V, stop: don't connect the
    ESP32 directly.**
