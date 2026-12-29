@@ -158,6 +158,7 @@
 - v210gcsenotestest.py (V210GCSENOTES): how the notes of the GCSE sciences are written: a cross is a mistake and no advice, no "!" and capitals for emphasis, tables as wide as
   their heads, no word wider than its box, practicals with their own specification's number, what is on the equation sheet; drawings that were wrong once; the search on HOME
 - topbartest.py: the top bar as a new CG100+ has it (Light Tint, Hide on Scroll), and a flag theme's stripes on it.
+- tabcolourtest.py: the bar of tabs in a theme: the lit tab is one colour whatever its words, in English and Vietnamese, E-CON5's and Conic Graphs' too.
 - v210notesemutest.py (V210NOTES): the notes on the calculator build in the emulator: the same pages as in the simulator, times (a page of twelve formulas, thin and Bold Maths), HOME and its search with the files and without
 - v210castest.py (V210CAS): CAS pages. 270 sums over all menus against SymPy and mpmath at random points (its path is found in the venv), sums that have no answer,
   the same in another order and without giac, every menu row and example, every line of a Working worked out again, the screens key by key

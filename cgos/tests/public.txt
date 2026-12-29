@@ -151,6 +151,7 @@ stattest 0 0 0 image
 stattest2 6 144 9 image
 statvartest 84 0 1
 stdformtest 16 0 1
+tabcolourtest 54 0 1
 tailtest 25 0 1
 theme2test 528 0 44 counter
 theme3test 144 0 3
@@ -248,8 +249,8 @@ v200carettest 335 0 111
 v200catbacktest 0 1 0 image
 v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
-v200cstest 2040 0 2
 v200crashtest 72 0 9
+v200cstest 2040 0 2
 v200dimtest 2040 24 105 image
 v200disctest 1550 0 15
 v200edgestest 693 80 220 image
