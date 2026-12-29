@@ -30,5 +30,4 @@ PointOfPressure/cg100-plus `main`, 7bc82ce1e: 1,174 commits since the last merge
 
 ## Checked
 
-Simulator with the OS image on a PC: the full run, then only what was red. Without the image: `cgos/tests/run.sh --public`. Not run: CASIO's OS in the emulator, and a calculator.
-Red before the merge as well: ux2test, ux9test, v101pythontest, v101filestest, v200disctest.
+Both builds; HOME, Calculate and the search looked at in the simulator. The suites are GitHub's run (`cgos/tests/run.sh --public`). The same merge on `casio-latest` had the full run with the OS image. Not run: CASIO's OS in the emulator, and a calculator.
