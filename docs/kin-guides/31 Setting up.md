@@ -91,7 +91,17 @@ python3 public.py run searchtest cqtest --in-place --out /Volumes/Code/cg100-plu
 
 - **On the Mac:** the driver and images are in `/Volumes/Code/casio-builds/brick-study-20261223/reserved-region/`. They hold Casio's OS: private, leave them as they are. The steps are in [13](13%20Porting%20to%20the%20newest%20upstream.md), "The emulator check". The sets that need it are those named in `cgos/tests/groups.txt`, for example `partstest.py`.
 - **In the cloud:** [23 Apps on the 875](23%20Apps%20on%20the%20875%20and%20testing%20them.md) has the emulator, the patch and the traps. It needs a private flash image.
-- The emulator does not show speed, power, the real keyboard, a cable or real flash.
+- The emulator does not show the screen light, the real keyboard, a cable or real flash. Its key times and idle use are good for comparing two builds, not as real times.
+
+### The emulator in the cloud (works since 30 December)
+
+Everything here is private and stays in a folder outside the repositories.
+
+1. Take the emulator's Go source from the Mac folder above (stage the files), and install Go.
+2. Make a flash image from Kin's dump: OS 02.20, pressure's loader hooks, then `tools/make-storage-patch.py 142 119` for 15 MB of storage. Without the patch the part files don't fit (error -4). Without the hooks TOOLS does nothing.
+3. Set `CG_EMU_GO` (source), `CG_V101_FLASH` (image), `CU_MPM` (menu file), `CG_EMU_STORE` (a folder for kept states), `CG100_OS` (the first 11,927,552 bytes of the dump), `CG_TOOLCHAIN`.
+4. Start a set through the Mac's `run.py SUITE`, two sets at a time. partstest takes about 13 minutes, the others 2 to 6.
+5. To know whether a red check is ours, run the same set on a second folder with pressure's newest commit. For the see-through bar, build once more with `settings_default_topbar = 0`.
 
 ## Pictures with Casio's font
 
