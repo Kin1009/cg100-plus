@@ -246,7 +246,8 @@ int __wrap_os_text(int x, int y, osfont_t font, uint16_t color, char const *str)
 {
     char const *shown = lang_cur ? lang_find(str) : str;
     fit_log(x, y, font, str, shown);
-    sim_raw_log(x, y, font, shown);
+    static int en = -1; if(en < 0) en = getenv("SIM_LOGEN") != NULL;
+    sim_raw_log(x, y, font, en ? str : shown);
     return __real_os_text(x, y, font, color, str);
 }
 /* V101SHEET: the Spreadsheet's cells in view (small maths font, drawn a glyph at a

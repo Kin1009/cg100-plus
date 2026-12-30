@@ -51,13 +51,29 @@ def compilers():
     os.environ.update(CCACHE_NOHASHDIR='1', CCACHE_BASEDIR=top, PATH=os.path.join(os.path.dirname(os.path.realpath(cgcache.__file__)), 'cc') + ':' + os.environ['PATH'])
 
 
+# TESTCOMBOS: the language and theme of each suite's simulator (combos.txt); a suite that is not in it: English, Light.
+# A check that sets SIM_LANG or SIM_THEME itself keeps its own. CG_COMBO=vi-dark: every suite as that one, to look at a failure
+COMBOS = {'en-light': {}, 'vi-light': {'SIM_LANG': 'vi'}, 'en-dark': {'SIM_THEME': 'femboydark'}, 'vi-dark': {'SIM_LANG': 'vi', 'SIM_THEME': 'femboydark'}}
+
+
+def combo(n):
+    c = os.environ.get('CG_COMBO')
+    if not c:
+        try:
+            with open('combos.txt') as f: c = dict(l.split()[:2] for l in f if l.strip() and l[0] != '#').get(n)
+        except OSError: pass
+    e = dict(COMBOS[c or 'en-light'])
+    if 'SIM_LANG' in e: e['SIM_LOGEN'] = '1'        # (the screen is Vietnamese, SIM_TEXTLOG still says the English the checks read)
+    return e
+
+
 def run(n):
     t0, tmp, note = time.time(), os.path.join(TOP, n), '%s/%s.left' % (OUT, n)
     os.makedirs(tmp, exist_ok=True)
     if os.path.exists(note): os.remove(note)
     with open('%s/%s.txt' % (OUT, n), 'wb') as f:
         p = subprocess.Popen([sys.executable, os.path.abspath(__file__), '--suite', n + '.py'], stdout=f, stderr=subprocess.STDOUT, start_new_session=True,
-                             env={**{k: v for k, v in os.environ.items() if k != 'SCORE_OUT'}, 'TMPDIR': tmp, 'CG_SLOT': '1'})
+                             env={**{k: v for k, v in os.environ.items() if k != 'SCORE_OUT'}, 'TMPDIR': tmp, 'CG_SLOT': '1', **combo(n)})
         with lock: going.add(p.pid)
         late = threading.Timer(LIMIT, lambda: os.killpg(p.pid, signal.SIGTERM))
         late.start()

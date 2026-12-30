@@ -105,6 +105,15 @@ static bool lang_load(int l)
 {
     lang_own_forget();
     if(l == LANG_EN) { lang_cur = LANG_EN; free(slots); slots = NULL; lang_own_load(l); return true; }
+#ifdef M2_HOST
+    /* TESTCOMBOS: the PC's stand-in image has none of the OS's tables: Vietnamese, which needs none, is still on */
+    if(!lang_known() && l >= LANG_OS_COUNT) {
+        static uint16_t none[SLOTS];
+        free(slots); slots = malloc(sizeof none); if(slots) memcpy(slots, none, sizeof none);
+        en_pack.n = 0; tr_pack = en_pack; lang_cur = (uint8_t)l; lang_own_load(l);
+        return true;
+    }
+#endif
     if(!lang_known()) return false;
     pack_at(&en_pack, en_place());
     if(!slots) {
