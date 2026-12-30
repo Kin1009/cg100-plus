@@ -29,6 +29,11 @@ The power-off's picture is made ahead, in a quiet moment, and reads the owner's 
 own hourglass, and nothing was drawn after it. These reads are quiet now. On a see-through bar CG100+ draws its own ring for a file being written:
 CASIO's is a black box there.
 
+## A new text size in a long text file
+
+Every letter in the large size was looked at row by row each time a line was measured. Its width is kept now (512 bytes). PLUS in My files' text page:
+277 ms, before 587.
+
 ## Tests that were wrong
 
 - critpythonemutest, "a big file": AC ends the script at once, then the 200,000 letters it had written are saved (1.5 s). The test asked for 1.2 s in all.
@@ -40,4 +45,11 @@ CASIO's is a black box there.
 - Reference pictures of v101filestest, gcseboardtest, ux2test and ux9test differ where our screens were changed (E-CON5's icon, "My Files", TOOLS'
   rows, the length of the Question list). Looked at one by one; they need recording again with the OS image.
 - The light's level and USB screens: the emulator doesn't have them.
-- The Question list takes about 22 ms a key, for its pictures.
+- v103perftest: 47 of 90, it was 15 of 82 (upstream b096f4654 in the same emulator: 87 of 93; this code with the bar set to Solid: 69 of 90). What is
+  left is what we show: a page is drawn on under the see-through bar (a moved graph is there after 66 ms, the part under the bar 0.1 s later), the
+  Question list's pictures (22 ms a key), Database and Table (4 to 5 ms a key).
+
+## The emulator's sets on this code
+
+partstest 550 of 550 (before: 542), v200powertest 150 of 182 (the 32 left all read the light), critpythonemutest 87 of 88 (the last one ends in CASIO's
+own first-start page, upstream too), v200animtest 308 of 314 (the 6 need the giac build). They ran before the text size change.
