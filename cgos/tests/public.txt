@@ -7,7 +7,7 @@ arrtest 2 20 1 image
 as2test 43 0 2
 backpictest 5117 0 900
 basen1test 104 101 10 image
-bat1test 152 7 3 image
+bat1test 153 7 3 image
 bat2test 86 18 94 image loader
 batlogtest 91 8 3 image loader
 boot1test 63 0 6
@@ -159,7 +159,7 @@ theme3test 144 0 3
 themetest 1894 0 54
 titletest 40 0 2
 toktest 520 27 27 image
-topbartest 14 0 5
+topbartest 27 0 9
 tpl1test 97 50 2 image
 unlztest 132 0 32
 ux2test 37 97 9 image

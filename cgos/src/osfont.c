@@ -392,15 +392,20 @@ static void math_char(int x, int y, int cell, uint16_t color)
 /* V110FILES: OSF_LARGE: a maths cell's inked columns (lo, the first; the width, 0 for an empty cell) */
 static int cell_ink(int cell, int *lo)
 {
+    /* (kept: a long text is measured letter by letter, and looking at 24 rows for each was 0.4 s of a new text size) */
+    static uint16_t kept[256];          /* 0x8000: known; lo, the width */
     if(cell < 0) { *lo = 0; return 0; }
+    uint16_t *k = cell < 256 ? &kept[cell] : NULL;
+    if(k && *k) { *lo = *k >> 8 & 31; return *k & 31; }
     uint8_t const *g = OS_AT(os_rom(MATH_BASE + 72 * cell));
     uint32_t all = 0;
     for(int r = 0; r < 24; r++, g += 3) all |= (g[0] << 16) | (g[1] << 8) | g[2];
-    if(!all) { *lo = 0; return 0; }
+    if(!all) { *lo = 0; if(k) *k = 0x8000; return 0; }
     int a = 0, b = 23;
     while(!(all & (0x800000u >> a))) a++;
     while(!(all & (0x800000u >> b))) b--;
     *lo = a;
+    if(k) *k = (uint16_t)(0x8000 | a << 8 | (b - a + 1));
     return b - a + 1;
 }
 

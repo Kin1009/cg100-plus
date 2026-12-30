@@ -557,7 +557,7 @@ case('src: keywait.c: the idle steps read the battery, and the dead off is Power
 fo = th[th.index('static void frame_out(void)\n{'):][:640]           # (every whole frame goes through it, __wrap_dupdate's too)
 case('src: theme.c: every frame and every rect sent puts the icon in, a frame before the see-through bar is mixed into it',
      th.count('batt_frame();') >= 2 and 'batt_frame();' in th[th.index('bool theme_make_ready(void)\n{'):][:640]
-     and -1 < fo.find('batt_frame();') < fo.find('bar_ready();') < fo.find('bar_in();')
+     and -1 < fo.find('batt_frame();') < fo.find('bar_ready();') < fo.find('bar_in(')
      and 'frame_out();' in th[th.index('void __wrap_dupdate(void)\n{'):][:640])
 case('src: main.c reads the level before the first screen', mn.index('batt_start();') < mn.index('home_run()'))
 

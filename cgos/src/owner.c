@@ -17,7 +17,11 @@ int file_delete(char const *name);
 static void old_read(char *name, char *org)
 {
     char b[2 * OWNER_MAX];
-    if(file_read(OLD_FILE, b, sizeof b) != (int)sizeof b) return;
+    bool was = busy_quiet;
+    busy_quiet = true;                  /* (a read nobody asked for: no busy icon, not even the OS's) */
+    int n = file_read(OLD_FILE, b, sizeof b);
+    busy_quiet = was;
+    if(n != (int)sizeof b) return;
     memcpy(name, b, OWNER_MAX);
     memcpy(org, b + OWNER_MAX, OWNER_MAX);
     name[OWNER_MAX - 1] = org[OWNER_MAX - 1] = 0;

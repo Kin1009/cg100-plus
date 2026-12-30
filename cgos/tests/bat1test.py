@@ -255,9 +255,19 @@ def power_properties():
     _, err = sim(H + ' DOWN OK 2 HOME 1 PAUSE=100000', 'os')
     check(events(err, 'DIM') == [60000], 'the setting holds in the other apps (Calculate: dim at 1 min)')
 
+def geometry_box():
+    """Geometry's blinking point: only its own box is sent, whatever level the battery's icon has (it is put into the frame as it is sent, so
+    the box went from the icon to the point: 50 times the pixels, every second)"""
+    px = {}
+    for batt in ('3', '2'):
+        _, err = sim('COMMA TOOLS 1 1 OK BACK PAUSE=10000', 'os', {'SIM_BATT': batt}, vanilla=False)
+        px[batt] = pause_line(err)
+    check(px['3'] and px['2'] and px['3'][3] >= 9 and px['2'][4] == px['3'][4] < 400 * px['3'][3], 'Geometry, the point blinks: the same small box with every battery icon (%s)' % px)
+
 keys_layer()
 light_layer()
 idle_screens()
+geometry_box()
 power_properties()
 blink_pictures()
 idle_steps()
