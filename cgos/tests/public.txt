@@ -25,7 +25,7 @@ cqtest 398 0 57
 critcalcfixtest 56 0 2
 critdatafixtest 84 0 2
 critgraphfixtest 556 16 19 image
-crithomefixtest 244 0 12
+crithomefixtest 246 0 12
 critpythonemutest 0 1 0 image
 critpythonfixtest 21 12 5 image
 critsubjectsfixtest 76 0 2
@@ -83,12 +83,12 @@ listtest 589 43 7 image
 loadertest 11 0 0
 locktest 149 0 18
 mattest 3205 60 11 image
-memfilestest 301 0 7
+memfilestest 306 0 7
 memkeeptest 11 0 4
 menunumtest 590 0 61
 mpytest 55 0 4
 nb1test 57 0 2
-nightlytest 206 0 40
+nightlytest 223 0 47
 noexamtest 7 0 1
 noparttest 200 0 5
 normgttest 44 1 2 image
@@ -115,7 +115,7 @@ onbtest 203 21 7 image emulator
 opt1test 176 231 27 image
 ourstest 58 1 2 image
 packcoreemutest 0 0 0 image
-packcoretest 45 0 7
+packcoretest 48 0 8
 packstest 3 45 0 image emulator
 partscachetest 0 0 0 image emulator
 partsgiactest 0 0 0 image giac emulator
@@ -252,7 +252,7 @@ v200charstest 134 0 4
 v200countrytest 56 0 2 emulator
 v200crashtest 72 0 9
 v200cstest 2040 0 2
-v200dimtest 2040 24 105 image
+v200dimtest 2043 24 95 image
 v200disctest 1550 0 15
 v200edgestest 693 80 220 image
 v200eqfastemutest 0 1 0 image
@@ -310,7 +310,7 @@ v210findgcsetest 1283 0 97
 v210findtest 835 0 17
 v210formstest 7508 0 193
 v210gcsenotestest 57 0 13
-v210ghfasttest 44 0 1
+v210ghfasttest 52 0 2
 v210glideemutest 0 0 0 image
 v210glidetest 131 2 77 image
 v210hinttest 37 0 1
@@ -342,9 +342,10 @@ v210whytest 1127 47 7 image
 v210workingtest 47 0 1
 v210worksweep 675 0 13
 v211usbtest 320 0 25
+v210wrongtest 194 0 8
 vartest 122 31 31 image
 vnschtest 145 0 5 image
 wa1test 614 0 59
 wk1test 39 0 1
 worktest 77 10 3 image
-wronganstest 137 0 16
+wronganstest 135 2 11

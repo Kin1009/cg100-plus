@@ -27911,3 +27911,17 @@ A phase boundary is	Ranh giới pha là
 1 d.p.	1 CSTP
 2 d.p.	2 CSTP
 3 d.p.	3 CSTP
+%s is not defined at %s	%s không xác định tại %s
+Diverges: %s is not defined at %s	Phân kỳ: %s không xác định tại %s
+Diverges: not defined at %s	Phân kỳ: không xác định tại %s
+F(x) has no finite limit as x∞⑥0	F(x) không có giới hạn hữu hạn khi x∞⑥0
+For ⑥0: ⑥1	Với ⑥0: ⑥1
+No root in this part	Không có nghiệm ở phần này
+No x found that works	Không tìm được x thỏa mãn
+Not defined at %s	Không xác định tại %s
+Range: not found	Tập giá trị: không tìm được
+The domain can't be found	Không tìm được tập xác định
+The insides are 0 at	Biểu thức bên trong bằng 0 tại
+The range can't be found	Không tìm được tập giá trị
+True for a whole stretch of x,\nnot only for single values	Đúng với cả một khoảng của x,\nkhông chỉ vài giá trị riêng lẻ
+⑥0 is not defined at ⑥1	⑥0 không xác định tại ⑥1

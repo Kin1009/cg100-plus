@@ -154,7 +154,7 @@ L = dict(A='XTT', B='FRAC', C='SQRT', D='POW', E='SQUARE', F='EXP', G='COMMA', H
 def word(w): return ' '.join(L[c] for c in w.upper())
 def run(keys, env=None):
     e = dict(os.environ, SIM_APP='os', SIM_TEXTLOG='1', SIM_MATHLOG='1')
-    for k in ('SIM_VANILLA', 'SIM_RAD', 'SIM_LOWER', 'SIM_THEME', 'SIM_FULL', 'SIM_STORE'): e.pop(k, None)
+    for k in ('SIM_VANILLA', 'SIM_RAD', 'SIM_LOWER', 'SIM_THEME', 'SIM_FULL', 'SIM_STORE', 'SIM_SMOOTHTEXT'): e.pop(k, None)
     if env: e.update(env)
     p = subprocess.run([SIM] + keys.split(), env=e, capture_output=True, timeout=300)
     return p.stderr.decode('latin1')
