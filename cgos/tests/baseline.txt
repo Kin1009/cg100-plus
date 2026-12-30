@@ -47,7 +47,7 @@ perf2test 48 48
 as2test 43 43
 wk1test 39 39
 inp1test 95 95
-bat1test 110 110
+bat1test 160 160
 rigtest 31 31
 inp2test 81 81
 ex1test 57 57
@@ -316,7 +316,7 @@ memkeeptest 11 11
 mpytest 55 55
 bracetest 4 4
 vnschtest 170 170
-topbartest 16 16
+topbartest 27 27
 v210unitstest 686 686
 v210unitsemutest 23 23
 v210numpytest 797 797
