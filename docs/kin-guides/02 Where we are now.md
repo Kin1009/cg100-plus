@@ -1,34 +1,28 @@
 # Where we are now
 
-**This is the only status page. Update it, don't add another.** Last updated 29 December 2026, 19:35 (Vietnam).
+**This is the only status page. Update it, don't add another.** Last updated 30 December 2026, 07:20 (Vietnam).
+
+## Upstream PRs: both open, waiting for pressure
+
+- [CG100+ PR 203](https://github.com/PointOfPressure/cg100-plus/pull/203)
+- [Casio Unlocked PR 5](https://github.com/PointOfPressure/casio-unlocked/pull/5)
 
 ## Commits
 
 | What | Commit |
 | --- | --- |
-| cg100-plus `casio-latest` | `55c0ae86` (PR 41, upstream merged) |
-| cg100-plus `main` | `45987a0f` (PR 42, the same files as casio-latest) |
-| Upstream cg100-plus, merged up to | `2552702d` |
-| casio-unlocked `main` | `0cb7e1f` |
-| casio-unlocked `upstream-2.0.4` | `8590d6d`, not yet in `main` |
+| cg100-plus `main` | `f52dc8d8` |
+| cg100-plus `casio-latest` | `ee3e08c2` |
+| Upstream cg100-plus, merged up to | `b096f465` |
+| casio-unlocked `main` (PR 5 is from this) | `44151a1` |
 | Version in `cgos/parts-info.json` | 2.0.2.2 |
 
-The Mac's `/Volumes/Code/cg100-plus` was at `682800c0`: fast-forward it first (31).
+## Kin's 875
 
-## Still moving
+- The newer add-in menu was flashed on 29 December and CG100+ runs (page 19).
+- A newer build is **ready and not yet installed**: `/Volumes/Code/casio-builds/os220-875/for-kin-613831424`. It needs only a CG100+ **Update** in USB Flash, **no OS write**. It is older than the last upstream merge. Steps are at the end of page 19.
 
-- **Port thread (Mac):** running the emulator sets on `55c0ae86` and fixing two things: a strip of the top bar in Notes, and the battery icon staying full under the see-through top bar. No PR yet.
-- **Installer thread:** testing a build with CG100+ 2.0.2.2 and E-CON5 from `af67fcac`. It tests the installer only and **is not for flashing**. One more repack comes with the battery fix; that one is for Kin, with new steps on page 19.
-- **Upstream PRs:** drafted, not opened (project files, `upstream-pr/`). [PR 43](https://github.com/Kin1009/cg100-plus/pull/43) takes the internal handoff note out of `main`. Links to upstream PRs: none yet.
+## Later
 
-## Waiting for Kin
-
-- Flash the newer add-in menu image or not, and whether to keep Kin's own `mpm` look (19). Best with a build made after the upstream merge.
+- `cu.bin` is the menu loader's new name for pressure's coming Casio Unlocked 2.1. Nothing changes until 2.1 is public; then the installer writes the same file as both `cu.bin` and `mpm.bin`, never puts an older menu over a newer one, and never lists a 2.1 file under "replaces" in `cgplus.json`.
 - The third Screen Receiver speed test (12).
-
-## Next
-
-1. Port thread's fixes into `casio-latest`, then `main`.
-2. Installer self-test passes, then `upstream-2.0.4` into casio-unlocked `main`.
-3. Check upstream once more, fill in the test results, open the two PRs.
-4. Final installer build with the fixed CG100+.

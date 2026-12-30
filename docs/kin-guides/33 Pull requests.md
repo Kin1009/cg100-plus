@@ -35,7 +35,7 @@ The backslash keeps GitHub from swallowing it. It shows as plain text there.
 
 No "Requested by" line in text that goes upstream. Fill in the headings of `.github/pull_request_template.md` where they fit. Say if `lib/` changed: the same change has to go to the `cg100-sdk` repository.
 
-The drafts of 29 December are in the project files, `upstream-pr/`.
+The texts of 29 December are in the project files, `upstream-pr/`. The open ones are [cg100-plus 203](https://github.com/PointOfPressure/cg100-plus/pull/203) and [casio-unlocked 5](https://github.com/PointOfPressure/casio-unlocked/pull/5). Both repositories are public, so leave Claude session links out of upstream PR text.
 
 ## Opening them
 

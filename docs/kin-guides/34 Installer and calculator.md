@@ -6,7 +6,7 @@ The installer is Casio Unlocked, a Rust app. **Its `payload/` folder holds CASIO
 
 | What | Where |
 | --- | --- |
-| The newest installer source | branch `upstream-2.0.4` of `Kin1009/casio-unlocked` |
+| The newest installer source | `main` of `Kin1009/casio-unlocked` (it has all of `upstream-2.0.4`) |
 | Its folder on the Mac | `/Volumes/Code/casio-builds/os220-875/installer-204` (its repository is `casio-builds/casio-unlocked-pr`, remotes `fork` and `origin`) |
 | Helper scripts | `casio-builds/os220-875/*.sh`, private, paths written for that folder. Read a script before running it |
 | Logs | `casio-builds/os220-875/logs/` |
@@ -63,7 +63,7 @@ cargo build --release          # the one that is used
 
 ## Flashing: only Kin
 
-An agent builds, tests and explains. **Kin presses, types and plugs in.** The steps for the current build are in [19 Newer add-in menu](19%20Newer%20add-in%20menu%20for%202.20%20on%20the%20875.md):
+An agent builds, tests and explains. **Kin presses, types and plugs in.** The 875 has had the newer add-in menu since 29 December, so a new CG100+ **needs no OS write**: see the end of [19 Newer add-in menu](19%20Newer%20add-in%20menu%20for%202.20%20on%20the%20875.md). The steps below are only for a time the OS must be written again:
 
 1. CASIO's Mac driver (`fxASPIDriver2`) **off**, batteries good, files copied to the Mac, Exam Mode off.
 2. A trial that writes nothing: calculator in OS Update, then `sudo <installer> dryrun storage`. It must name model 875, 02.20 and the storage image, and say `(files stay)`. Anything else: stop.
@@ -86,6 +86,7 @@ Read [16 Recovery on OS 2.20](16%20Recovery%20on%20OS%202.20.md) **before** any 
 | --- | --- |
 | 15 MB jailbreak with 2.20 (27 December) | Writing from OS ERROR after a real cut |
 | Erase and restore to 02.00 with the older tool | Erase and restore inside this app |
-| Rescue, then reading from OS ERROR | The newer add-in menu image |
+| Rescue, then reading from OS ERROR | USB and Exam Mode under the newer menu |
+| The newer add-in menu image (29 December) | |
 
-The installer that wrote the working system is `casio-unlocked-220` in the same folder. Keep it: it is the way back.
+`casio-unlocked-220` in the same folder wrote the older system. Keep it: it is the way back (page 19).
