@@ -231,7 +231,7 @@ v201cachetest 8 8
 v200powertest 182 182
 v200crashtest 72 72
 v200kinfixtest 130 130
-memfilestest 267 267
+memfilestest 306 306
 v200usbtest 163 163
 v200screentest 108 108
 v200screenemu 37 37
@@ -331,13 +331,13 @@ v210glidetest 133 133
 v210glideemutest 20 20
 greatsagetest 70 70
 v210newcoretest 64 64
-packcoretest 45 45
-packcoreemutest 68 68
+packcoretest 48 48
+packcoreemutest 118 118
 v210keystest 342 342
 v210keysemutest 96 96
 chemteststest 38 38
 v210findgcsetest 1283 1283
-v210ghfasttest 44 44
+v210ghfasttest 52 52
 nightlytest 206 206
 v210codespacetest 42 42
 resetalltest 243 243
