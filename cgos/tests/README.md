@@ -85,6 +85,7 @@
 - `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
 - `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
   right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `v210wrongtest.py`: the 62 causes the search found on 29 December 2026 (`night29dec.txt`) and the rest of each class: roots that only touch, |f| against its own -f, small numbers, poles ("Diverges"), inequalities that repeat, domain and range.
 - `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
   workflow's rules, and what was mended.
 
