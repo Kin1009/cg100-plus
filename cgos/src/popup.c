@@ -524,6 +524,7 @@ static void title_words(uint16_t c, char const *s, int left)
     row_fit(OS_X + (left ? left : 191 - (tw < w ? tw : w) / 2), OS_Y + 45, OSF_MENU, c, s, w, ROW_TITLE);
 }
 
+bool popup_title_name;
 static bool new_title;
 static void draw_rows(char const *title, popitem_t const *items, int n, int sel, int top,
                  void (*behind)(void), int rows)
@@ -587,16 +588,18 @@ static void draw_rows(char const *title, popitem_t const *items, int n, int sel,
            7 px after the first, the second 20 px after it (measured) */
         char first[32];
         head(first, sizeof first, title, (int)(gt - title));
+        char second[40];        /* a name of Python's: marked, or it is translated as the word it also is */
+        snprintf(second, sizeof second, popup_title_name ? LANG_RAW("%s") : "%s", gt + 3);
         /* V200LANG: too long for the title (278 is, 275 is not: measured in five languages): "..." for the first */
-        if(lang_cur && (gt == title || !strcmp(first, "\xe6\x9e") || os_text_width(OSF_MENU, first) + 20 + os_text_width(OSF_MENU, gt + 3) > 275)) strcpy(first, "\xe5\x94");
-        int w1 = os_text_width(OSF_MENU, first), w2 = os_text_width(OSF_MENU, gt + 3);
+        if(lang_cur && (gt == title || !strcmp(first, "\xe6\x9e") || os_text_width(OSF_MENU, first) + 20 + os_text_width(OSF_MENU, second) > 275)) strcpy(first, "\xe5\x94");
+        int w1 = os_text_width(OSF_MENU, first), w2 = os_text_width(OSF_MENU, second);
         if(os_extras && w2 > TITLE_W - w1 - 20) w2 = TITLE_W - w1 - 20;
         int x = 191 - (w1 + 20 + w2) / 2;
         os_text(OS_X + x, OS_Y + 45, OSF_MENU, OS_BLACK, first);
         for(int r = 0; r < 10; r++)
             for(int b = 0; b < 6; b++)
                 if((chevron_bits[r] >> (7 - b)) & 1) px(x + w1 + 7 + b, 49 + r, OS_BLACK);
-        row_fit(OS_X + x + w1 + 20, OS_Y + 45, OSF_MENU, OS_BLACK, gt + 3, w2, ROW_TITLE);
+        row_fit(OS_X + x + w1 + 20, OS_Y + 45, OSF_MENU, OS_BLACK, second, w2, ROW_TITLE);
     }
     else if(sel < popup_lead) {
         int const w = os_text_raw_width(OSF_MENU, popup_head);
