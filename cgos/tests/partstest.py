@@ -354,7 +354,7 @@ check('memory, dark, the symbolic maths damaged: that is said, once, not the mem
 #--- My Subjects (V200SUBJ): the installer's answers, put beside the parts, are taken over at the next start, saved, and deleted once they are;
 #    and what HOME reads for it shows no busy ring on the status bar
 from PIL import Image
-ring = lambda p: sum(x != (0, 0, 0) for x in Image.open(p).convert('RGB').crop((354, 1, 384, 22)).getdata())
+ring = lambda p: sum(min(x) > 200 for x in Image.open(p).convert('RGB').crop((354, 1, 384, 22)).getdata())        # (its white dots: the bar is Casio's black, or a tint)
 ANS = os.path.join(A.WORK, 'CGSUBJ.TXT')
 open(ANS, 'w', newline='').write('CG100+ subjects 1\r\nmaths=edexcel\r\nphysics\r\nastronomy=aqa\r\n')
 SHOT = '%s/s_subj_%%d.png' % A.WORK

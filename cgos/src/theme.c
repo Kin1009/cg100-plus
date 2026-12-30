@@ -3029,7 +3029,7 @@ static void frame_out(void)
 {
     if(!work_leaving && !st_on && !show_on) batt_frame();       /* BAT2: the battery icon of the level last read: before the mix, it looks for the icon in VRAM */
     bar_ready();
-    bool const in = bar_in();
+    bool const in = bar_in(0, 0, DWIDTH - 1, DHEIGHT - 1);
     frame_out_();
     if(in && bar_in_still()) { dma_transfer_wait(0); bar_out(); }
 }
@@ -3123,7 +3123,7 @@ static void rows_out(int y0, int y1, int x0, int x1)
     y0 = y0 < 0 ? 0 : y0 & ~7;
     y1 = y1 > DHEIGHT - 1 ? DHEIGHT - 1 : y1 | 7;
     if(y1 < y0) return;
-    bool const in = y0 < FR_Y + TOP_ROWS && bar_in();   /* V220TOPBAR: the blocks begin in the bar's rows when the page's first row is just under it */
+    bool const in = y0 < FR_Y + TOP_ROWS && bar_in(0, y0, DWIDTH - 1, y1);   /* V220TOPBAR: the blocks begin in the bar's rows when the page's first row is just under it */
     if(anim_on()) for(int y = y0; y <= y1; y++) anim_keep_box(0, y, DWIDTH - 1, y, anim_row(f, y), 0);
     if(!off_panel_take()) { if(in) bar_out(); return; }
     cg_panel_send(f, y0, y1 - y0 + 1, in);              /* (theme_present waits for it) */
@@ -3161,7 +3161,7 @@ static void rect_out(int x0, int y0, int x1, int y1)
     slide_sent(x0, y0, x1, y1);
     if(!theme_cur) {
         if(!off_panel_take()) return;
-        bool const in = y0 < FR_Y + TOP_ROWS && bar_in();       /* V220TOPBAR */
+        bool const in = y0 < FR_Y + TOP_ROWS && bar_in(x0, y0, x1, y1);       /* V220TOPBAR */
         __real_cg_update_rect(x0, y0, x1, y1);
         off_panel_give();
         if(anim_on() || step_block) {
