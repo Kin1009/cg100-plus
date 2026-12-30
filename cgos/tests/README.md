@@ -63,7 +63,9 @@
 - `public.txt`: for each suite how many checks pass that way, how many don't, its CPU seconds and what the rest needs (the OS image, the emulator, giac,
   the processor's instruction counter ...). Fewer passing or more failing is "worse". A suite with 0 passing isn't started.
 - `public.py` copies the checkout to a temporary folder and gives the suites an empty home, so nothing private on your PC helps a check to pass.
-  `run.sh --touched` ends with the same for the suites whose own files changed, and says if public.txt needs another number.
+  The suites get the same settings there as from run.sh (its `export SIM_` lines), so what fails only there fails for want of the image.
+- `run.sh --touched` ends with the same for the quick suites (up to 10 CPU seconds) and those whose own files changed. "GITHUB WILL BE RED for" one: mend it before you
+  push; it also says if public.txt needs another number. On the maintainer's PC a landing asks this too (`public.py touched --landing`, about a minute) and refuses what is worse than `main`.
 - On GitHub (`.github/workflows/build.yml`): one job builds, 14 run the suites, shared out by how long they took on `main` last time (`public.py plan`), one builds the
   simulator that checks its memory and runs the two suites that use it (`public.py` CHECKING), `result` writes the summary. What every suite said on each push to
   `main` is kept in GitHub's cache: a suite that is worse is compared with that, and what was no better there is not the change's fault. Only when nothing is kept of
@@ -83,6 +85,7 @@
 - `nightly-known.txt`: known ones, each with a reason. Mend rather than add.
 - `nightly_kinds.py` has the kinds of question. **A new form or command with an answer of its own needs a kind there**: how to make one, what is typed, what is
   right by SymPy or mpmath, never by CG100+. When the checker can't tell it says so (`Unsure`); a right answer called wrong costs more than a miss.
+- `v210wrongtest.py`: the 62 causes the search found on 29 December 2026 (`night29dec.txt`) and the rest of each class: roots that only touch, |f| against its own -f, small numbers, poles ("Diverges"), inequalities that repeat, domain and range.
 - `nightlytest.py`: the search itself: right answers pass, the same with a changed number are caught in every kind, a simulator that crashes, hangs or lies, the
   workflow's rules, and what was mended.
 
@@ -193,13 +196,14 @@
   minute): every check has its screens and the same ones on somebody else's calculator, no file is touched, the page, search, the kept picture. The second
   runs the real thing in the emulator, 100 s of calculator time a run: all as expected; AC at 30 places, batteries out, a cable, no room, and the user's files byte
   for byte the same; a build with two faults in it, which it has to name; OS 02.00; a part missing. `v200selftestemu.py fault` runs one part of it
-- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: six loaders start it and HOME is the unpacked one's to the pixel; ten damaged or cut
+- packcoreemutest.py (V210PACK): the packed CGOS.g3a in the emulator with Casio's OS: every loader there has been starts it and HOME is the unpacked one's to the pixel; six
+  made-up ways of starting it that can't work each get the page "CG100+ needs Casio Unlocked" and any key leaves it (V210CUBIN); ten damaged or cut
   off files, each with its message, AC, and the good one after it; how much later HOME comes; Casio's apps opened while HOME waits, and keys in the middle of that
 - v210newcoretest.py (V210NEWCORE): CGOS.g3a replaced while CG100+ runs, in a USB Flash session on Casio's OS: a new build starts by itself, the same one says nothing, a cut off,
   damaged or missing one is said and not started, a part of another build alone; the words in all six languages (the simulator)
 - v210keystest.py (V210KEYS): System > CG100+ > Shortcut Keys in the simulator: the page in six languages, CUKEYS.BIN and the settings file, SHIFT HOME and ALPHA HOME out of
   every app, popup and dialog, the questions for unsaved work. v210keysemutest.py: the same on Casio's OS in the emulator, with the loader and the OS image that know the keys (CU_KEYS,
-  ~/dev/cu-loader-v210keys built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
+  ~/dev/cu-loader-v210cubin built): each way in, each way out, 24 rounds, damaged files, older loaders and images.
 - v210landtest.py (V210LAND): in a theme, the tab bars and the lit rows of the five languages, on the screens of crashhunt's routes: Casio's own colours say what is
   one bar, one tab, one row (LAND_SIM=another build's simulator)
 - v210showtest.py, v210showemu.py (V210SHOW): Show Me (docs/LESSONS.md). The first, in the simulator (ten seconds): every lesson gets to its answer, in other

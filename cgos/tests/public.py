@@ -12,10 +12,13 @@ the others need: those are "skipped", never "passed".
                                       run on the same kind of machine; without them by public.txt's
     public.py report FILE... [--base FILE]    what a person reads (Markdown); --base: the results of the commit before, for the suites that got
                                       worse. Exit 1 if this change made a suite worse (--main: if any is)
+                                      --some: these are not all the suites, and need not be
     public.py worse FILE...           the names of the suites that are below public.txt
     public.py join FILE... --out FILE the parts' results in one file, what the next change is compared with. Exit 1, and no file, if a suite has none
     public.py update FILE... [-- suite...]    writes the results into public.txt
-    public.py touched [BASE]          runs the suites whose own test files changed, and says what public.txt should have"""
+    public.py touched [BASE]          the suites whose own test files changed and every quick one (QUICK CPU seconds): says which GitHub will be red for, and
+                                      what public.txt should have. Exit 1 if there is one that is worse
+        --landing                     in under two minutes on a PC with 24 threads: nothing longer than LONG, and none is started after LAST seconds"""
 import glob, json, os, re, shutil, signal, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -49,6 +52,10 @@ def write(r):
 # those that need the simulator that checks its memory (crashhunt.py): it takes as long to build as everything else together, so on GitHub a machine of its
 # own builds it and runs them, beside the others, which don't wait for it
 CHECKING = ('v1smalltest', 'v200crashtest')
+
+
+# touched(): a suite is quick up to so many CPU seconds (public.txt); at a landing none is longer than that, and none starts later than that
+QUICK, LONG, LAST = 10, 60, 45
 
 
 def theirs():
@@ -103,9 +110,11 @@ def suites_in(tests, names, tmp):
     """runs them in that tests folder; {suite: what came out}"""
     env = {k: v for k, v in os.environ.items() if not k.startswith(('CG', 'SIM_', 'GIT_', 'SCORE_', 'PYTHON')) or k in ('CG_SLOT', 'CG_CPU', 'CG_CPUS', 'CG_SUITES', 'CG_CACHE', 'CG_NO_CCACHE')}
     for d in ('home', 't'): os.makedirs(tmp + '/' + d, exist_ok=True)
+    # the settings run.sh gives the suites, from there: what passes there and not here is then the image's doing, not a setting's (V210GHRED)
+    env.update(re.findall(r'^export (SIM_\w+)=(\S+)', open(tests + '/run.sh').read(), re.M))
     out = tests + '/out-public'
     for d in (out, tests + '/out'): os.makedirs(d, exist_ok=True)       # (out/, as run.sh makes it: suites compile into it)
-    env.update(HOME=tmp + '/home', TMPDIR=tmp + '/t', SCORE_OUT='out-public', SIM_VANILLA='1', SIM_RAD='1', SIM_LOWER='0', HOST_NO_COUNTER='1', PYTHONPATH=python_path(),
+    env.update(HOME=tmp + '/home', TMPDIR=tmp + '/t', SCORE_OUT='out-public', HOST_NO_COUNTER='1', PYTHONPATH=python_path(),
                CG100_OS=os.path.join(tests, '../sim/build/standin.bin'), SUITE_TIMEOUT=os.environ.get('SUITE_TIMEOUT', '1500'),
                CG_QUICK_JOBS=os.environ.get('CG_QUICK_JOBS') or str(os.cpu_count()))
     subprocess.run([sys.executable, HERE + '/../sim/standin.py', env['CG100_OS']], check=True)        # (the base's checkout may not have it yet)
@@ -118,7 +127,7 @@ def suites_in(tests, names, tmp):
         if p.returncode: sys.exit('runsuites.py: exit %d' % p.returncode)
     cpu = {l.split()[0]: int(l.split()[1]) for l in open(out + '/cpu.txt')} if here else {}
     res = {}
-    for n in here:
+    for n in [n for n in here if n in cpu]:                              # (SUITE_LAST_START: some may not have been started)
         text = open('%s/%s.txt' % (out, n), encoding='utf-8', errors='replace').read()
         m = score.found(n, text)
         said = [l[:300] for l in text.splitlines() if l.strip() and not re.match(r'(ok|PASS|skipped \d+:)( |$)', l) and not re.search(r'\bok$', l) and not score.found(n, l)]
@@ -161,7 +170,7 @@ def run(a):
             for n, r in suites_in(root + '/cgos/tests', again, tmp).items():
                 if verdict(n, r, rec) != 'worse': r['second'] = True
                 res[n] = r
-        if root == ROOT or not here: res = {**res, **{n: {'passed': None, 'total': None, 'secs': 0, 'said': ['no such suite']} for n in names if n not in res}}
+        if root == ROOT or not here: res = {**res, **{n: {'passed': None, 'total': None, 'secs': 0, 'said': ['no such suite']} for n in names if n not in res and not os.path.exists('%s/%s.py' % (HERE, n))}}
     finally: shutil.rmtree(tmp, ignore_errors=True)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'w') as f: json.dump(res, f, indent=1)
@@ -259,17 +268,26 @@ def update(files, only):
     write({n: v for n, v in rec.items() if n in full()})
 
 
-def touched(b):
-    """the suites whose test files changed, for tests/run.sh --touched: their public numbers may be others now"""
+def touched(b, landing=False):
+    """for tests/run.sh --touched and a landing: what GitHub will say about the suites whose own files changed, and about the quick ones, whatever changed: a
+    new row in a menu breaks suites that nobody edited. How many are worse"""
     b = b or groups.base()
     own = [f[len(groups.T):].split('/')[0] for f in (groups.changed(b) or [] if b else []) if f.startswith(groups.T)]
     rec = recorded()
-    names = [n for n in full() if (n not in rec or rec[n][0]) and (n + '.py' in own or any(x in groups.text(n) and not x.endswith('.py') for x in own if x.startswith(n[:-4])))]
-    if not names: return
+    edited = lambda n: n + '.py' in own or any(x in groups.text(n) and not x.endswith('.py') for x in own if x.startswith(n[:-4]))
+    secs = lambda n: rec[n][2] if n in rec else 0
+    names = [n for n in theirs() if n not in CHECKING and (secs(n) <= QUICK or edited(n) and not (landing and secs(n) > LONG))]
+    names.sort(key=lambda n: (not edited(n), secs(n)))                   # (what there is no time for: the longer ones that nobody edited)
+    if landing: os.environ['SUITE_LAST_START'] = str(LAST)
     res = run(names)
-    said = [n for n in names if verdict(n, res[n], rec) != 'same']
-    for n in said: print('without the OS image %s: %s of %s (public.txt: %s)' % (n, res[n]['passed'], res[n]['total'], '%d, %d don\'t' % rec[n][:2] if n in rec else 'not there'))
-    if said: print('GitHub will show that. If it is right: tests/run.sh --public --update %s, and commit public.txt' % ' '.join(said))
+    said = {n: verdict(n, res[n], rec) for n in res}
+    said = {n: v for n, v in said.items() if v == 'worse' or v != 'same' and edited(n)}      # (a few pass more on this PC than there: it has more)
+    for n in said:
+        print('%s %s: %s of %s without the OS image (public.txt: %s)' % ('GITHUB WILL BE RED for' if said[n] == 'worse' else said[n] + ':', n, res[n]['passed'], res[n]['total'], '%d, %d don\'t' % rec[n][:2] if n in rec else 'not there'))
+        if said[n] == 'worse': print('\n'.join('    ' + x[:240] for x in res[n]['said'][:8]))
+    if len(res) < len(names): print('no time for %d of %d suites: GitHub runs them' % (len(names) - len(res), len(names)))
+    if set(said.values()) - {'worse'}: print('If that is right: tests/run.sh --public --update %s, and commit public.txt' % ' '.join(n for n in said if said[n] != 'worse'))
+    return list(said.values()).count('worse')
 
 
 def cli(k, a):
@@ -299,12 +317,14 @@ def cli(k, a):
         return 0
     if k in ('report', 'worse'):
         base = main = None
+        whole = '--some' not in a
+        a = [x for x in a if x != '--some']
         if '--main' in a: a.remove('--main'); main = True
         if '--base' in a: i = a.index('--base'); base = a[i + 1]; del a[i:i + 2]
         if k == 'worse':
             rec, res = recorded(), load(a)
             print(' '.join(n for n in res if verdict(n, res[n], rec) == 'worse')); return 0
-        text, bad, mine = report(a, base, main)
+        text, bad, mine = report(a, base, main, whole)
         print(text)
         # (what a test says is anybody's text: one line, and nothing GitHub reads as a command)
         for n, said in mine if os.environ.get('GITHUB_ACTIONS') else []: print('::error title=%s got worse::%s' % (n, said[:300].replace('%', '%25').replace('\r', ' ').replace('\n', ' ')), file=sys.stderr)
@@ -312,7 +332,10 @@ def cli(k, a):
     if k == 'update':
         i = a.index('--') if '--' in a else len(a)
         return update(a[:i], a[i + 1:])
-    if k == 'touched': return touched(a[0] if a else None)
+    if k == 'touched':
+        landing = '--landing' in a
+        a = [x for x in a if x != '--landing']
+        return touched(a[0] if a else None, landing) > 0
     print(__doc__); return 2
 
 

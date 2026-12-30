@@ -385,7 +385,7 @@ extern bool os_extras;
 /* V210KEYS: the exit code for it: the loader goes to Casio's HOME however CG100+ was opened (cu-loader src/loader.h; an older one: to its add-in
    menu if it was opened there, as before) */
 #define HOME_OUT       (-0x48)
-#define HOME_ADDIN     1000    /* + n: start add-in n of MPM's list */
+#define HOME_ADDIN     1000    /* + n: start add-in n of the add-in menu's list */
 /* EACT2: eActivity is an add-in of its own, EACT.g3a (../eactivity), opened from its cell on HOME. What it
    leaves in vars_resume for CG100+'s next start (an older CG100+ takes them for no app: HOME) */
 #define EACT_FILE      "EACT.g3a"

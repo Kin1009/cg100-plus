@@ -4,6 +4,7 @@
   plan       the parts have every suite once, about as much each, by the seconds measured there if there are any (public.py)
   page       its first three lines say what is wrong, where, and what to do, for each way a run can end
   join       what is kept of a push is whole, or it is not kept
+  landing    what a landing asks before it pushes: the suites' settings are the same here and there, the quick ones run whatever changed, in time (V210GHRED)
   build      ci-build.sh says in one line why something does not build
   rules      the workflow keeps to AGENTS.md: free machines, read only, actions pinned to a commit, an end for every job
     tests/v210ghfasttest.py [-v]"""
@@ -109,6 +110,54 @@ check('join: a part is missing: nothing is kept', join(a) == 1 and not os.path.e
 new = [n for n in P.theirs() if n not in rec]
 if new: put('r3.json', json.dumps({n: dict(passed=1, total=1, secs=1, said=[]) for n in new}))
 check('join: all of them', join(a, b, *([T + '/r3.json'] if new else [])) == 0 and set(json.load(open(T + '/k/results.json'))) >= set(now))
+
+# ---- landing
+put('q/run.sh', 'export SIM_VANILLA=1   # x\nexport SIM_LINES=1        # y\nexport SIM_NEW=7\n'); put('q/public.txt', '')
+class Stop(Exception): pass
+def seen(tests):
+    """the environment public.py gives the suites in that folder"""
+    got = {}
+    def popen(cmd, env=None, **k): got.update(env); raise Stop
+    keep = P.subprocess.Popen, P.subprocess.run
+    P.subprocess.Popen, P.subprocess.run = popen, lambda *a, **k: subprocess.CompletedProcess(a, 0, '', '')
+    os.environ['SIM_SMOOTHTEXT'] = '9'
+    put('q/zz.py', '')
+    try: P.suites_in(tests, ['zz' if tests.endswith('/q') else 'v210ghfasttest'], T + '/own')
+    except Stop: pass
+    finally: P.subprocess.Popen, P.subprocess.run = keep; del os.environ['SIM_SMOOTHTEXT']
+    return {k: v for k, v in got.items() if k.startswith('SIM_')}
+check('landing: the suites get run.sh\'s settings there too, a new one as well', seen(T + '/q') == {'SIM_VANILLA': '1', 'SIM_LINES': '1', 'SIM_NEW': '7'}, seen(T + '/q'))
+said = dict(re.findall(r'^export (SIM_\w+)=(\S+)', open(HERE + '/run.sh').read(), re.M))
+check('landing: ... those of the real one', len(said) >= 4 and seen(HERE) == said, (seen(HERE), said))      # (casiofont: no Smooth Text to turn off here)
+def landing(changed, bad=(), landing=True):
+    """(which suites it runs, how many are worse, what it says) when these files changed and these suites get worse"""
+    ran = []
+    def run(names):
+        ran.extend(names)
+        return {n: dict(passed=rec[n][0] - (n in bad), total=sum(rec[n][:2]), secs=1, said=['FAIL the row']) if n in rec else dict(passed=1, total=1, secs=1, said=[]) for n in names}
+    keep = P.run, P.groups.changed
+    P.run, P.groups.changed = run, lambda b: changed
+    o = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(o): n = P.touched('x', landing)
+    finally: P.run, P.groups.changed = keep; os.environ.pop('SUITE_LAST_START', None)
+    return ran, n, o.getvalue()
+two = ['v110filestest', 'v110mergetest']
+ran, n, o = landing(['cgos/src/sysapp.c'], two)
+check('landing: a row more in a menu breaks suites that nobody edited: they run, and it says so', set(two) <= set(ran) and n == 2 and all('GITHUB WILL BE RED for ' + s in o for s in two) and 'the row' in o, (n, o))
+check('landing: all well: nothing is said', landing(['cgos/src/sysapp.c'])[1:] == (0, ''), landing(['cgos/src/sysapp.c'])[1:])
+big = max((n for n in P.theirs() if n in rec), key=lambda n: rec[n][2])
+mid = next(n for n in P.theirs() if n in rec and P.QUICK < rec[n][2] <= P.LONG and n not in P.CHECKING)
+check('landing: an edited suite runs first; the longest is GitHub\'s, but a job hears about it', landing(['cgos/tests/%s.py' % mid])[0][0] == mid and big not in landing(['cgos/tests/%s.py' % big])[0]
+      and big in landing(['cgos/tests/%s.py' % big], landing=False)[0])
+check('landing: what always runs is a minute of this PC\'s time', sum(rec[n][2] for n in landing([])[0] if n in rec) < 24 * 60 and len(landing([])[0]) > 100, sum(rec[n][2] for n in landing([])[0] if n in rec))
+for n in 'abc': put('r/%s.py' % n, 'import time; time.sleep(1.2); print("passed 1 of 1")')
+os.makedirs(T + '/r/out', exist_ok=True)
+r = subprocess.run([sys.executable, HERE + '/runsuites.py', 'a', 'b', 'c'], cwd=T + '/r', env=dict({k: v for k, v in os.environ.items() if k not in ('SCORE_OUT', 'CG_TESTED_DIR')}, CG_QUICK_JOBS='1', SUITE_LAST_START='0.6'))
+check('landing: no suite is started when the time is over, the one that runs ends', r.returncode == 0 and [l.split()[0] for l in open(T + '/r/out/cpu.txt')] == ['a'], open(T + '/r/out/cpu.txt').read())
+part = put('part.json', json.dumps({some[0]: res()[some[0]]}))
+with contextlib.redirect_stdout(io.StringIO()): whole, few = P.cli('report', [part]), P.cli('report', [part, '--some'])
+check('landing: a page of some suites does not miss the others', whole and not few, (whole, few))
 
 # ---- build
 def build(sim='exit 0', cg='echo x > cgos/CGOS.g3a', src='printf("%d", 1);'):

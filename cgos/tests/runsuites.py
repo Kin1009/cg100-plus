@@ -6,7 +6,7 @@ used to wait until the last quick one was over, four at a time: ten minutes of s
 Output of each: out/<suite>.txt. out/cpu.txt gets a line for each: suite, CPU seconds (its own and those of
 everything it started), seconds by the clock. Each has a temporary folder of its own, TMPDIR, deleted after it; what it left in
 there itself is written to out/<suite>.left and score.py fails it for that (tests/scratch.py is how a suite leaves nothing). CG_TESTED_DIR/suites.json remembers
-the seconds by the clock for the next run's order."""
+the seconds by the clock for the next run's order. SUITE_LAST_START: after so many seconds no other suite is started (public.py)"""
 import atexit, ctypes, json, os, runpy, shlex, shutil, signal, subprocess, sys, tempfile, threading, time
 from concurrent.futures import ThreadPoolExecutor
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../tools'))
@@ -99,11 +99,12 @@ def main(a):
     slow = set(a[k + 1:])
     todo = sorted(a[:k] + a[k + 1:], key=lambda n: -last.get(n, 1e9))        # (one that never ran: first)
     free, busy = threading.Condition(), [0]
+    end = time.time() + float(os.environ.get('SUITE_LAST_START') or 1e9)
 
     def take():
         """the next suite: the longest that may start now"""
         with free:
-            while todo:
+            while todo and time.time() < end:
                 n = next((n for n in todo if n not in slow or busy[0] < jobs), None)
                 if n:
                     todo.remove(n)
