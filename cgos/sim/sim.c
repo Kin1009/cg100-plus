@@ -730,7 +730,7 @@ static void frame_sum(void)
     FILE *f = fopen(su, "a");
     if(f) { fprintf(f, "%08x %s\n", (unsigned)h, cost_key); fclose(f); }
 }
-static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(); frame_sum(); if(anim_frame) sim_anim(); if(in) bar_out(); }
+static void frame_sent(void) { static int ll = -1; if(&work_leaving && work_leaving) return; if(caret_restore) caret_restore(); if(ll < 0) ll = getenv("SIM_LANGLOG") != NULL; if(row_check()) memcpy(row_sent, gint_vram, sizeof row_sent); if(ll) fprintf(stderr, "LANGFRAME\n"); if(slide_sent) { if(part_x1 && !slide_out()) slide_sent(part_x0, part_y0, part_x1, part_y1); else slide_sent(0, 0, DWIDTH - 1, DHEIGHT - 1); } if(batt_frame) batt_frame(); /* BAT2: as theme.c's */ if(bar_ready) bar_ready(); cost_frames++; pz_frames++; if(theme_cur) panel_frame(); /* THEME1/THEME2: as the calculator's (theme.c) */ bool const in = bar_in && bar_in(0, 0, DWIDTH - 1, DHEIGHT - 1); frame_sum(); if(anim_frame) sim_anim(); if(in) bar_out(); }
 /* V200HOLD (os.h): the rows sent. SIM_ROWCHECK=1: a line on stderr for each ("ROWS y0 y1"), and "ROWS MISSED y" when a row
    outside them (or in them, a column outside x0-x1) is not what the panel had */
 void os_update_rows(int y0, int y1, int x0, int x1)
@@ -755,12 +755,10 @@ static void busy_shot(int x0, int y0, int x1, int y1)
     static uint16_t pan[DWIDTH * DHEIGHT];
     static int n;
     if(!n) for(int y = 0; y < DHEIGHT; y++) {
-        if(theme_cur) theme_row(pan + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
-        else memcpy(pan + DWIDTH * y, gint_vram + DWIDTH * y, DWIDTH * 2);
+        theme_shown(pan + DWIDTH * y, gint_vram + DWIDTH * y, 0, DWIDTH, y);
     }
     for(int y = y0; y <= y1; y++) {
-        if(theme_cur) theme_row(pan + DWIDTH * y + x0, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
-        else memcpy(pan + DWIDTH * y + x0, gint_vram + DWIDTH * y + x0, (x1 - x0 + 1) * 2);
+        theme_shown(pan + DWIDTH * y + x0, gint_vram + DWIDTH * y + x0, x0, x1 - x0 + 1, y);
     }
     char path[512];
     snprintf(path, sizeof path, "%s/%d.ppm", getenv("SIM_BUSYSHOT"), n++);

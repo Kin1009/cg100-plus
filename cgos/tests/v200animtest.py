@@ -870,7 +870,8 @@ if want('emu'):
             f, s, o = A.hold(A.installed('t_h%d%s' % (on, 'g' if g3a == A.E.GIAC else ''), dict(MENUANIM=on, THEME=0), g3a), pre, k, 3000, elf)
             one = lambda t: [x for i, x in enumerate(t) if not i or x - t[i - 1] > 2]       # (a page of flash not yet mapped: the same call twice)
             f = one(f)
-            return [t for t in f if t <= 3002], [t for t in f if t > 3002], s, o[-200:]
+            # (3025: the key goes up at 3000, and the frame that was being drawn then is still sent)
+            return [t for t in f if t <= 3025], [t for t in f if t > 3025], s, o[-200:]
         for bld in BUILDS:
             par(lambda on: pace((bld, HK[3], on)), (0, 1))
         J = [(b, h, on) for b in BUILDS for h in HK for on in (0, 1)]
