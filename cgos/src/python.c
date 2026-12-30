@@ -11,6 +11,7 @@
 #include "apps.h"
 #include "topbar.h"
 #include "python.h"
+#include "lang.h"
 #include "parts.h"
 #include "osfont.h"
 #include "math2d.h"
@@ -694,7 +695,7 @@ static bool list_get(void)
             for(int j = 0; j < i; j++) same += strrchr(names[j], '.') - names[j] - 1 > 8 && !strncmp(names[i] + 1, names[j] + 1, 6);
             snprintf(shown[i] + 7, sizeof *shown - 7, "~%d%s", same, dot);
         }
-        items[i] = (popitem_t){ shown[i], NULL, 0 };
+        items[i] = (popitem_t){ shown[i], NULL, POP_RAW };       /* (a file's name, never translated) */
     }
     free(f);
     return true;
@@ -980,7 +981,10 @@ static bool catalog(py_word_t *out)
     found = malloc(py_words() * sizeof *found);
     bool ok = false, leave = !it || !found;
     int g = 0, lt = 0;
-    for(int i = 0; i < n_groups; i++) root[i] = (popitem_t){ groups[at[i]].name, NULL, POP_CHEVRON };
+    for(int i = 0; i < n_groups; i++) {
+        bool const module = at[i] && at[i] < G_SYMBOL;      /* (a module's name is Python's: the same in every language) */
+        root[i] = (popitem_t){ groups[at[i]].name, NULL, POP_CHEVRON | (module ? POP_RAW : 0) };
+    }
     popup_exit_also = K_CATALOG;
     popup_whole_frame = true;           /* (the titles' chevrons) */
     while(!leave) {
@@ -1039,7 +1043,9 @@ static bool catalog(py_word_t *out)
             bool rings = l < 0 && at[g] != G_SYMBOL;
             popup_art = nps ? np_art : rings ? ring_art : number_art;
             popup_key = nps ? np_key : rings ? ring_key : number_key;
+            popup_title_name = l < 0 && at[g] && at[g] < G_SYMBOL;
             int r = popup_list(title, it, n_found, 0, screen_behind);
+            popup_title_name = false;
             popup_art = NULL; popup_key = NULL;
             popup_art_whole = false;
             free(cut_name);
@@ -1069,7 +1075,7 @@ static bool variables(char *name)
     int n = 0, r = -1;
     if(nm && it) {
         if(py_syntax_ok(ed, ed_n)) n = py_names(ed, ed_n, nm, MAX);     /* (measured: a syntax error, and the list is empty) */
-        for(int i = 0; i < n; i++) it[i] = (popitem_t){ nm[i], NULL, 0 };
+        for(int i = 0; i < n; i++) it[i] = (popitem_t){ nm[i], NULL, POP_RAW };   /* (the script's own names) */
         popup_whole_frame = true;
         r = popup_list("Variable", it, n, 0, screen_behind);
         popup_whole_frame = false;
